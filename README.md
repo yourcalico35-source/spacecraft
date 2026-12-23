@@ -4,7 +4,7 @@ Mod Fabric pour **Minecraft 26.2** qui reprend les mécaniques de *Space Enginee
 
 - Identifiant du mod : `spacecraft`. Version : `0.3.0`.
 - Numérotation : une mise à jour par semaine. Chaque mise à jour qui ajoute du contenu augmente le chiffre du milieu (`0.3.0`, puis `0.4.0`). Un build qui ne corrige que des bugs de la mise à jour en cours augmente le dernier chiffre (`0.3.1`). La version est réglée par `version` dans `gradle.properties`.
-- Les assets sont originaux, sauf ceux de la peinture et des tenues (voir ci-dessous). Les textures sont générées par `tools/gen_textures.py` et les sons sont ceux de Minecraft. Aucun asset ni texte de Space Engineers n'est repris.
+- Les assets sont originaux, sauf ceux de la peinture et des tenues (voir ci-dessous). Les textures sont générées par `tools/gen_textures.py` et les sons sont ceux de Minecraft, sauf ceux des propulseurs, synthétisés par `tools/thruster_sounds.py`. Aucun asset ni texte de Space Engineers n'est repris.
 - **Peinture** : d'après le mod [SC Painter](https://github.com/g0shtj0sh/spacecraft-addon) de **g0shtj0sh**, sous licence MIT. Les textures des finitions et l'icône du pistolet viennent de ce mod ; le texte de sa licence est dans `LICENSE_SC_PAINTER`, livré dans le jar.
 - Ce mod n'est ni affilié à Keen Software House ni approuvé par ce studio. *Space Engineers* est une marque de Keen Software House.
 - **Tenues** : d'après l'addon [SpaceCraft Suit](https://github.com/g0shtj0sh/spacecraft-addon/tree/main/communaute/spacecraft-suit) de **Maxou**, sous licence MIT. Leurs modèles, leur rendu et leur écran viennent de cet addon ; le texte de sa licence est dans `LICENSE_SPACECRAFT_SUIT`, livré dans le jar.
@@ -2241,7 +2241,7 @@ La feuille de route complète se trouve dans `docs/ARCHITECTURE.md`, §10.
 
 | Phase | Contenu | État |
 |---|---|---|
-| P0 | Fondations : projet Fabric 26.1.2, datagen, tests JUnit, GameTests serveur et client | fait ; reste : fichier de configuration et `/spacecraft version` |
+| P0 | Fondations : projet Fabric 26.1.2, datagen, tests JUnit, GameTests serveur et client | fait ; reste : `/spacecraft version` |
 | P1 | Socle industriel : minerais, composants, armures, grilles statiques, énergie, convoyeurs, kit de survie, raffinerie, assembleur | fait ; reste : essai réel à deux clients sur serveur dédié |
 | P2 | Vaisseaux I : assemblage et désassemblage, rendu, physique 6 axes, collisions avec le terrain, train d'atterrissage, stations ancrées, pilotage, HUD, machines à bord | fait ; reste : terrain insensible aux chocs, vaisseau inoccupé figé loin des joueurs |
 | P3 | Vaisseaux II, la vie à bord : marcher et sauter dans un vaisseau en mouvement, poser et casser des blocs à bord, menus en vol, sortie de poste debout, sièges passagers | fait (`docs/P3_DESIGN.md` §17 ; scission avec ré-attache des joueurs faite en P8) ; reste : essai sous latence réelle à deux clients, cape et fondu de caméra |
@@ -2256,7 +2256,7 @@ La feuille de route complète se trouve dans `docs/ARCHITECTURE.md`, §10.
 | 0.3.0 | Tenues, peinture, formes en vitre, coques d'un seul tenant, siège et cabine passager, tri et fabrication, projecteur par couches ; commande à distance et caméra : prise en main d'un drone par antenne, vue déportée, pilote automatique, caméras (vue, zoom, balayage, verrouillage), caméras liées par antenne, drones-missiles sans ogive, programmes | fait, tests automatiques (`docs/REMOTE_CONTROL_DESIGN.md`) ; reste : essai en jeu, et sur serveur dédié avec deux clients |
 
 Les documents de conception cités ici et dans le code (`docs/ARCHITECTURE.md`, `docs/P9_DESIGN.md`…) ne sont pas publiés.
-Ce qui reste, en quatre points principaux : pas de fichier de configuration, conflit de la touche G (palette de construction et « actions
+Ce qui reste, en quatre points principaux : vitesses, altitudes et puissances fixées dans le code, conflit de la touche G (palette de construction et « actions
 rapides » de 26.1), aucune campagne réelle sur serveur dédié avec deux clients sous latence, instance réelle avec Distant
 Horizons et un pack de shaders jamais vérifiée.
 
@@ -2312,7 +2312,7 @@ Points importants pour un joueur dans la version actuelle :
 - **Masses simplifiées.** Les blocs vanilla pèsent selon leur matériau et leur forme, mais le contenu des inventaires ne pèse rien.
 - **Batteries meulées.** Une batterie démontée rend ses composants, pas sa charge (comme dans Space Engineers).
 - **Mondes existants.** Les batteries chargées avec l'ancien équilibrage (1 MWh) sont ramenées à la nouvelle capacité au chargement.
-- **Pas de fichier de configuration.** Les réglages (taille maximale, vitesses, altitudes, puissances) sont fixés dans le code (`ShipSettings`, `BlockDefinitions`) ; seules les règles des armes se changent en jeu (`/spacecraft weapons`).
+- **Réglages fixés dans le code.** Les vitesses, les altitudes, les puissances et les masses ne se changent ni en jeu ni par un fichier (`ShipSettings`, `BlockDefinitions`). Les autres réglages se changent en jeu et se gardent avec le monde : les règles des armes avec `/spacecraft weapons` ; la taille des vaisseaux et des plans, la limite par joueur, les groupes, l'amarrage, les blocs vanilla, la commande à distance et les caméras avec [`/spacecraft config`](#réglages-du-serveur-spacecraft-config).
 - **Programmes** (P9) : pas de fonctions écrites par le joueur ni de listes modifiables ; une action ne prend effet qu'à la fin du lancement (une propriété relue juste après ne la voit pas encore) ; 64 actions par lancement ; la sortie n'est pas traduite.
 - **Armes.** Les munitions n'arrivent que par les convoyeurs ; une tourelle ne voit que les chunks chargés par le serveur (160 m autour d'un joueur sur un serveur par défaut), même réglée à 1 000 m (gatling) ou 2 000 m (lance-missiles), et un missile disparaît au bord des chunks chargés ; la tête d'une tourelle occupe la case au-dessus de sa monture sans y avoir de collision ; un traceur peut s'arrêter à l'écran sur un membre d'équipage que la balle traverse en réalité ; non testées sur un vrai serveur dédié avec plusieurs joueurs.
 - **Espace.** Balise et antenne ne font que signaler leur grille au GPS (portée 2 km au plus) ; l'antenne diffuse le nom du vaisseau qui la porte, et relie la commande à distance et les caméras de sa construction. Pas de relais d'antennes ni d'inventaire à distance, choix voulu. Une balise ne reçoit pas : on voit toutes les balises actives dont on est à portée. Les blocs (astéroïdes, constructions) de la tranche voisine ne sont jamais visibles à travers une frontière, ni ses objets et créatures ; pas de collision ni de tir à travers une frontière. Le joueur qui change de tranche voit 2 images d'écran de chargement. Les LOD de Distant Horizons ne sont pas masqués par la Terre ; la Voie lactée n'est pas vérifiée avec Distant Horizons ni avec un pack de shaders. Au-delà de 16 chunks de vue, l'espace coûte cher au client (voir [L'espace](#lespace)).
