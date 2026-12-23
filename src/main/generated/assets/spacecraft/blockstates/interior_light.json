@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "build_stage=complete,lit=false": {
+      "model": "spacecraft:block/interior_light"
+    },
+    "build_stage=complete,lit=true": {
+      "model": "spacecraft:block/interior_light_on"
+    },
+    "build_stage=damaged,lit=false": {
+      "model": "spacecraft:block/interior_light_damaged"
+    },
+    "build_stage=damaged,lit=true": {
+      "model": "spacecraft:block/interior_light_damaged"
+    },
+    "build_stage=frame,lit=false": {
+      "model": "spacecraft:block/construction_frame"
+    },
+    "build_stage=frame,lit=true": {
+      "model": "spacecraft:block/construction_frame"
+    },
+    "build_stage=partial,lit=false": {
+      "model": "spacecraft:block/interior_light_partial"
+    },
+    "build_stage=partial,lit=true": {
+      "model": "spacecraft:block/interior_light_partial"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+	"__comment": "Gabarit de débogage (tools/multicell_models.py debug) : case 012, indice 14.",
+	"textures": {
+		"particle": "#debug"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						14,
+						0,
+						15,
+						1
+					],
+					"texture": "#debug",
+					"cullface": "west"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:all_of",
+	"definitions": [
+		{
+			"type": "minecraft:weather",
+			"weather": "rain"
+		},
+		{
+			"type": "spacecraft-test:setting",
+			"setting": "weather_cost"
+		}
+	]
+}

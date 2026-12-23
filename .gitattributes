@@ -1,0 +1,6 @@
+# Fins de ligne normalisees en LF dans le depot (evite les conflits « fichier entier » CRLF/LF).
+* text=auto eol=lf
+gradlew.bat text eol=crlf
+*.png binary
+*.jar binary
+*.nbt binary

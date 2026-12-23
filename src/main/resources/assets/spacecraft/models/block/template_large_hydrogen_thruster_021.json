@@ -1,0 +1,195 @@
+{
+	"__comment": "Gabarit de la case 021 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "pompe ouest, entrée [021]",
+			"from": [
+				5.25,
+				0.5,
+				15
+			],
+			"to": [
+				9.25,
+				4.5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6.75,
+						11.5,
+						10.75,
+						15.5
+					],
+					"texture": "#steel"
+				},
+				"east": {
+					"uv": [
+						0,
+						11.5,
+						1,
+						15.5
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						15,
+						11.5,
+						16,
+						15.5
+					],
+					"texture": "#steel"
+				},
+				"up": {
+					"uv": [
+						5.25,
+						15,
+						9.25,
+						16
+					],
+					"texture": "#steel"
+				},
+				"down": {
+					"uv": [
+						5.25,
+						0,
+						9.25,
+						1
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "cloche, milieu 5 [021]",
+			"from": [
+				13.2214,
+				4.7975,
+				-2.1463
+			],
+			"to": [
+				17.7634,
+				6.2975,
+				13.7677
+			],
+			"rotation": {
+				"origin": [
+					15.4924,
+					5.5475,
+					5.8107
+				],
+				"x": 6.857,
+				"y": 0,
+				"z": 50.625
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						15.414,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				}
+			}
+		},
+		{
+			"name": "cloche, milieu 6 [021]",
+			"from": [
+				10.8956,
+				1.3167,
+				-2.1463
+			],
+			"to": [
+				15.4376,
+				2.8167,
+				13.7677
+			],
+			"rotation": {
+				"origin": [
+					13.1666,
+					2.0667,
+					5.8107
+				],
+				"x": 6.857,
+				"y": 0,
+				"z": 61.875
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						15.414,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

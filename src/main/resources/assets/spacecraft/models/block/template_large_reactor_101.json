@@ -1,0 +1,450 @@
+{
+	"__comment": "Gabarit de la case 101 de large_reactor, découpé par tools/multicell_models.py split depuis tools/maquettes/large_reactor.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#cradle"
+	},
+	"elements": [
+		{
+			"name": "calotte basse 0 [101]",
+			"from": [
+				6.44,
+				3.7,
+				0.16
+			],
+			"to": [
+				9.56,
+				5.7,
+				15.84
+			],
+			"rotation": {
+				"origin": [
+					8,
+					24,
+					8
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"south": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						9,
+						15.5,
+						11.5
+					],
+					"texture": "#sphere"
+				}
+			}
+		},
+		{
+			"name": "calotte basse 1 [101]",
+			"from": [
+				6.44,
+				3.7,
+				0.16
+			],
+			"to": [
+				9.56,
+				5.7,
+				15.84
+			],
+			"rotation": {
+				"origin": [
+					8,
+					24,
+					8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"south": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						9,
+						15.5,
+						11.5
+					],
+					"texture": "#sphere"
+				}
+			}
+		},
+		{
+			"name": "calotte basse 2 [101]",
+			"from": [
+				0.16,
+				3.7,
+				6.44
+			],
+			"to": [
+				15.84,
+				5.7,
+				9.56
+			],
+			"rotation": {
+				"origin": [
+					8,
+					24,
+					8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"west": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						9,
+						15.5,
+						11.5
+					],
+					"texture": "#sphere"
+				}
+			}
+		},
+		{
+			"name": "calotte basse 3 [101]",
+			"from": [
+				0.16,
+				3.7,
+				6.44
+			],
+			"to": [
+				15.84,
+				5.7,
+				9.56
+			],
+			"rotation": {
+				"origin": [
+					8,
+					24,
+					8
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"west": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						9,
+						15.5,
+						11.5
+					],
+					"texture": "#sphere"
+				}
+			}
+		},
+		{
+			"name": "calotte basse 4 [101]",
+			"from": [
+				0.16,
+				3.7,
+				6.44
+			],
+			"to": [
+				15.84,
+				5.7,
+				9.56
+			],
+			"rotation": {
+				"origin": [
+					8,
+					24,
+					8
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"west": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						9,
+						15.5,
+						11.5
+					],
+					"texture": "#sphere"
+				}
+			}
+		},
+		{
+			"name": "calotte basse 5 [101]",
+			"from": [
+				0.16,
+				3.7,
+				6.44
+			],
+			"to": [
+				15.84,
+				5.7,
+				9.56
+			],
+			"rotation": {
+				"origin": [
+					8,
+					24,
+					8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"west": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						9,
+						15.5,
+						11.5
+					],
+					"texture": "#sphere"
+				}
+			}
+		},
+		{
+			"name": "calotte basse 6 [101]",
+			"from": [
+				6.44,
+				3.7,
+				0.16
+			],
+			"to": [
+				9.56,
+				5.7,
+				15.84
+			],
+			"rotation": {
+				"origin": [
+					8,
+					24,
+					8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"south": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						9,
+						15.5,
+						11.5
+					],
+					"texture": "#sphere"
+				}
+			}
+		},
+		{
+			"name": "calotte basse 7 [101]",
+			"from": [
+				6.44,
+				3.7,
+				0.16
+			],
+			"to": [
+				9.56,
+				5.7,
+				15.84
+			],
+			"rotation": {
+				"origin": [
+					8,
+					24,
+					8
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"south": {
+					"uv": [
+						8.19,
+						10.5,
+						11.31,
+						8.5
+					],
+					"texture": "#sphere"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						9,
+						15.5,
+						11.5
+					],
+					"texture": "#sphere"
+				}
+			}
+		},
+		{
+			"name": "platine 101 [101]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				1,
+				16
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		}
+	]
+}

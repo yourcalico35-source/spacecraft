@@ -1,0 +1,12 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": [
+    "minecraft:raw_gold",
+    "minecraft:gold_ore",
+    "minecraft:deepslate_gold_ore"
+  ],
+  "result": {
+    "id": "minecraft:gold_ingot"
+  },
+  "time": 50
+}

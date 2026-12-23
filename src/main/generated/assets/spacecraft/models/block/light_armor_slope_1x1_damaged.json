@@ -1,0 +1,6 @@
+{
+  "parent": "spacecraft:block/template_armor_slope_1x1",
+  "textures": {
+    "all": "spacecraft:block/light_armor_block_damaged"
+  }
+}

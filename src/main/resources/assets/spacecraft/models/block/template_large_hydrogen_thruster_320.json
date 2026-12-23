@@ -1,0 +1,291 @@
+{
+	"__comment": "Gabarit de la case 320 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "fond de cloche [320]",
+			"from": [
+				0,
+				0,
+				13.5
+			],
+			"to": [
+				4,
+				1,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						15,
+						16,
+						16
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [320]",
+			"from": [
+				0,
+				1,
+				13.5
+			],
+			"to": [
+				3,
+				2,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13,
+						14,
+						16,
+						15
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [320]",
+			"from": [
+				0,
+				2,
+				13.5
+			],
+			"to": [
+				3,
+				3,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13,
+						13,
+						16,
+						14
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [320]",
+			"from": [
+				0,
+				3,
+				13.5
+			],
+			"to": [
+				2,
+				5,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						11,
+						16,
+						13
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [320]",
+			"from": [
+				0,
+				5,
+				13.5
+			],
+			"to": [
+				1,
+				6,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						10,
+						16,
+						11
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "cloche, sortie 27 [320]",
+			"from": [
+				1.4509,
+				1.5838,
+				0.131
+			],
+			"to": [
+				6.1509,
+				3.5838,
+				13.954
+			],
+			"rotation": {
+				"origin": [
+					3.8009,
+					2.5838,
+					7.0425
+				],
+				"x": 3.318,
+				"y": 0,
+				"z": 298.125
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						8,
+						16
+					],
+					"texture": "#nozzle_hot"
+				},
+				"south": {
+					"uv": [
+						0,
+						13.323,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						12.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				}
+			}
+		},
+		{
+			"name": "cloche, sortie 28 [320]",
+			"from": [
+				-0.9944,
+				5.2434,
+				0.131
+			],
+			"to": [
+				3.7056,
+				7.2434,
+				13.954
+			],
+			"rotation": {
+				"origin": [
+					1.3556,
+					6.2434,
+					7.0425
+				],
+				"x": 3.318,
+				"y": 0,
+				"z": 309.375
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						8,
+						16
+					],
+					"texture": "#nozzle_hot"
+				},
+				"south": {
+					"uv": [
+						0,
+						13.323,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						12.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

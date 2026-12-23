@@ -1,0 +1,6 @@
+{
+  "parent": "spacecraft:block/template_wheel_strut",
+  "textures": {
+    "strut": "spacecraft:block/wheel_strut"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "spacecraft:item/handheld_device",
+  "textures": {
+    "layer0": "spacecraft:item/construction_tool"
+  }
+}

@@ -1,0 +1,9546 @@
+{
+	"__comment": "Icône composite de small_reactor, générée par tools/multicell_models.py item (ne pas modifier à la main).",
+	"display": {
+		"gui": {
+			"rotation": [
+				30,
+				225,
+				0
+			],
+			"translation": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				0.3125,
+				0.3125,
+				0.3125
+			]
+		},
+		"ground": {
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"translation": [
+				0,
+				3,
+				0
+			],
+			"scale": [
+				0.125,
+				0.125,
+				0.125
+			]
+		},
+		"fixed": {
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"translation": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				0.25,
+				0.25,
+				0.25
+			]
+		},
+		"thirdperson_righthand": {
+			"rotation": [
+				75,
+				45,
+				0
+			],
+			"translation": [
+				0,
+				2.5,
+				0
+			],
+			"scale": [
+				0.1875,
+				0.1875,
+				0.1875
+			]
+		},
+		"firstperson_righthand": {
+			"rotation": [
+				0,
+				45,
+				0
+			],
+			"translation": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				0.2,
+				0.2,
+				0.2
+			]
+		},
+		"firstperson_lefthand": {
+			"rotation": [
+				0,
+				225,
+				0
+			],
+			"translation": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				0.2,
+				0.2,
+				0.2
+			]
+		}
+	},
+	"elements": [
+		{
+			"name": "pilier nord-ouest obn [000]",
+			"from": [
+				-8,
+				-8,
+				-8
+			],
+			"to": [
+				-3,
+				8,
+				-3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						11,
+						16,
+						16,
+						11
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "socle obn [000]",
+			"from": [
+				-5.5,
+				-7,
+				-5.5
+			],
+			"to": [
+				8,
+				2,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6,
+						13.5,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						2.5,
+						6,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						2.5,
+						2.5,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						1,
+						14.5,
+						14.5,
+						1
+					],
+					"texture": "#se_vent"
+				}
+			}
+		},
+		{
+			"name": "bague basse 0 obn [000]",
+			"from": [
+				4.9666,
+				2,
+				-7.25
+			],
+			"to": [
+				8,
+				3.5,
+				-5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.0334,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						11.0334,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 12 obn [000]",
+			"from": [
+				-7.25,
+				2,
+				4.9666
+			],
+			"to": [
+				-5.5,
+				3.5,
+				8
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						11.0334,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						11.0334,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						11.0334,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cuve pan 13 bas [000]",
+			"from": [
+				-6,
+				2,
+				5.215199999999999
+			],
+			"to": [
+				-4,
+				8,
+				10.7848
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 13 [000]",
+			"from": [
+				-7.25,
+				2,
+				4.9666
+			],
+			"to": [
+				-5.5,
+				3.5,
+				11.0334
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cuve pan 14 bas [000]",
+			"from": [
+				5.215199999999999,
+				2,
+				-6
+			],
+			"to": [
+				10.7848,
+				8,
+				-4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 14 [000]",
+			"from": [
+				4.9666,
+				2,
+				-7.25
+			],
+			"to": [
+				11.0334,
+				3.5,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve pan 15 bas [000]",
+			"from": [
+				5.215199999999999,
+				2,
+				-6
+			],
+			"to": [
+				10.7848,
+				8,
+				-4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 15 [000]",
+			"from": [
+				4.9666,
+				2,
+				-7.25
+			],
+			"to": [
+				11.0334,
+				3.5,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente nord montant g obn [000]",
+			"from": [
+				5.215199999999999,
+				2,
+				-6
+			],
+			"to": [
+				6.5,
+				8,
+				-4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.2848,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						8,
+						10,
+						6,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente nord appui obn [000]",
+			"from": [
+				6.5,
+				2,
+				-6
+			],
+			"to": [
+				8,
+				5,
+				-4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2.7848,
+						13,
+						4.2848,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						6,
+						14.5,
+						8,
+						13
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "fente nord lueur allumée obn [000]",
+			"from": [
+				6.5,
+				5,
+				-5
+			],
+			"to": [
+				8,
+				8,
+				-4
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						5.5,
+						8.5,
+						7,
+						11.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "fente ouest montant d obn [000]",
+			"from": [
+				-6,
+				2,
+				5.215199999999999
+			],
+			"to": [
+				-4,
+				8,
+				6.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						10,
+						8,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						0,
+						10,
+						1.2848,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente ouest appui obn [000]",
+			"from": [
+				-6,
+				2,
+				6.5
+			],
+			"to": [
+				-4,
+				5,
+				8
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						1.2848,
+						13,
+						2.7848,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						6,
+						16,
+						8,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente ouest lueur allumée obn [000]",
+			"from": [
+				-5,
+				5,
+				6.5
+			],
+			"to": [
+				-4,
+				8,
+				8
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"west": {
+					"uv": [
+						4,
+						8.5,
+						5.5,
+						11.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "gousset 3 bas [000]",
+			"from": [
+				7,
+				2,
+				-9.5
+			],
+			"to": [
+				9,
+				8,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						9,
+						8,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						9,
+						8,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "ailette 12 bas [000]",
+			"from": [
+				-7.4,
+				3.5,
+				7.625
+			],
+			"to": [
+				-6,
+				8,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 13 bas [000]",
+			"from": [
+				-7.4,
+				3.5,
+				7.625
+			],
+			"to": [
+				-6,
+				8,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 14 bas [000]",
+			"from": [
+				7.625,
+				3.5,
+				-7.4
+			],
+			"to": [
+				8.375,
+				8,
+				-6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 15 bas [000]",
+			"from": [
+				7.625,
+				3.5,
+				-7.4
+			],
+			"to": [
+				8.375,
+				8,
+				-6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "grille ouest n [000]",
+			"from": [
+				-6.5,
+				-5.5,
+				-0.5
+			],
+			"to": [
+				-5.5,
+				-0.5,
+				5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13.5,
+						8.5,
+						14.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						1.5,
+						8.5,
+						2.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1.5,
+						1.5,
+						7.5,
+						6.5
+					],
+					"texture": "#se_vent"
+				},
+				"up": {
+					"uv": [
+						1.5,
+						7.5,
+						2.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						1.5,
+						2.5,
+						2.5,
+						8.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "pupitre obn [000]",
+			"from": [
+				1.5,
+				-6.5,
+				-7
+			],
+			"to": [
+				8,
+				0.5,
+				-5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6.5,
+						0,
+						13,
+						7
+					],
+					"texture": "#console"
+				},
+				"west": {
+					"uv": [
+						13.5,
+						0,
+						15,
+						7
+					],
+					"texture": "#console"
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						6.5,
+						9.5
+					],
+					"texture": "#console"
+				},
+				"down": {
+					"uv": [
+						0,
+						9.5,
+						6.5,
+						8
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "pilier nord-est ebn [100]",
+			"from": [
+				19,
+				-8,
+				-8
+			],
+			"to": [
+				24,
+				8,
+				-3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						11,
+						16,
+						16,
+						11
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "socle ebn [100]",
+			"from": [
+				8,
+				-7,
+				-5.5
+			],
+			"to": [
+				21.5,
+				2,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2.5,
+						6,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						6,
+						13.5,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						2.5,
+						13.5,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						1,
+						1,
+						14.5,
+						14.5
+					],
+					"texture": "#se_vent",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "bague basse 0 ebn [100]",
+			"from": [
+				8,
+				2,
+				-7.25
+			],
+			"to": [
+				11.0334,
+				3.5,
+				-5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.0334,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						11.0334,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						11.0334,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve pan 1 bas [100]",
+			"from": [
+				5.215199999999999,
+				2,
+				-6
+			],
+			"to": [
+				10.7848,
+				8,
+				-4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 1 [100]",
+			"from": [
+				4.9666,
+				2,
+				-7.25
+			],
+			"to": [
+				11.0334,
+				3.5,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve pan 2 bas [100]",
+			"from": [
+				5.215199999999999,
+				2,
+				-6
+			],
+			"to": [
+				10.7848,
+				8,
+				-4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 2 [100]",
+			"from": [
+				4.9666,
+				2,
+				-7.25
+			],
+			"to": [
+				11.0334,
+				3.5,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve pan 3 bas [100]",
+			"from": [
+				20,
+				2,
+				5.215199999999999
+			],
+			"to": [
+				22,
+				8,
+				10.7848
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 3 [100]",
+			"from": [
+				21.5,
+				2,
+				4.9666
+			],
+			"to": [
+				23.25,
+				3.5,
+				11.0334
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "bague basse 4 ebn [100]",
+			"from": [
+				21.5,
+				2,
+				4.9666
+			],
+			"to": [
+				23.25,
+				3.5,
+				8
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						11.0334,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						11.0334,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "fente nord montant d ebn [100]",
+			"from": [
+				9.5,
+				2,
+				-6
+			],
+			"to": [
+				10.7848,
+				8,
+				-4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						1.2848,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						10,
+						8,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente nord appui ebn [100]",
+			"from": [
+				8,
+				2,
+				-6
+			],
+			"to": [
+				9.5,
+				5,
+				-4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.2848,
+						13,
+						2.7848,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						6,
+						16,
+						8,
+						14.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "fente nord lueur allumée ebn [100]",
+			"from": [
+				8,
+				5,
+				-5
+			],
+			"to": [
+				9.5,
+				8,
+				-4
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8.5,
+						5.5,
+						11.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "fente est montant g ebn [100]",
+			"from": [
+				20,
+				2,
+				5.215199999999999
+			],
+			"to": [
+				22,
+				8,
+				6.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						10,
+						6,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						4.2848,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente est appui ebn [100]",
+			"from": [
+				20,
+				2,
+				6.5
+			],
+			"to": [
+				22,
+				5,
+				8
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						2.7848,
+						13,
+						4.2848,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						13,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente est lueur allumée ebn [100]",
+			"from": [
+				20,
+				5,
+				6.5
+			],
+			"to": [
+				21,
+				8,
+				8
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"east": {
+					"uv": [
+						5.5,
+						8.5,
+						7,
+						11.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "gousset 0 bas [100]",
+			"from": [
+				7,
+				2,
+				-9.5
+			],
+			"to": [
+				9,
+				8,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						9,
+						8,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						9,
+						8,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "ailette 0 bas [100]",
+			"from": [
+				7.625,
+				3.5,
+				-7.4
+			],
+			"to": [
+				8.375,
+				8,
+				-6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 1 bas [100]",
+			"from": [
+				7.625,
+				3.5,
+				-7.4
+			],
+			"to": [
+				8.375,
+				8,
+				-6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 2 bas [100]",
+			"from": [
+				22,
+				3.5,
+				7.625
+			],
+			"to": [
+				23.4,
+				8,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 3 bas [100]",
+			"from": [
+				22,
+				3.5,
+				7.625
+			],
+			"to": [
+				23.4,
+				8,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "port du flanc est (1,0,0) est [100]",
+			"from": [
+				21.5,
+				-6,
+				-0.5
+			],
+			"to": [
+				24,
+				0,
+				5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.5,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						6,
+						8.5
+					],
+					"texture": "#se_port",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						6,
+						6,
+						0,
+						8.5
+					],
+					"texture": "#se_port",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "conduit du flanc est ebn [100]",
+			"from": [
+				21,
+				0,
+				1.5
+			],
+			"to": [
+				23,
+				8,
+				3.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0,
+						3,
+						8
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						13,
+						0,
+						15,
+						8
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						0,
+						6.5,
+						8
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						9.5,
+						0,
+						11.5,
+						8
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "pupitre ebn [100]",
+			"from": [
+				8,
+				-6.5,
+				-7
+			],
+			"to": [
+				14.5,
+				0.5,
+				-5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6.5,
+						7
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						15,
+						0,
+						13.5,
+						7
+					],
+					"texture": "#console"
+				},
+				"up": {
+					"uv": [
+						6.5,
+						8,
+						0,
+						9.5
+					],
+					"texture": "#console"
+				},
+				"down": {
+					"uv": [
+						0,
+						8,
+						6.5,
+						9.5
+					],
+					"texture": "#console",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "bouton d'arrêt [100]",
+			"from": [
+				11,
+				-3,
+				-7.5
+			],
+			"to": [
+				13,
+				-1,
+				-7
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						2,
+						12
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						3,
+						10,
+						2.5,
+						12
+					],
+					"texture": "#console"
+				},
+				"west": {
+					"uv": [
+						2.5,
+						10,
+						3,
+						12
+					],
+					"texture": "#console"
+				},
+				"up": {
+					"uv": [
+						2.5,
+						10,
+						4.5,
+						10.5
+					],
+					"texture": "#console"
+				},
+				"down": {
+					"uv": [
+						2.5,
+						12,
+						4.5,
+						11.5
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "pilier nord-ouest ohn [010]",
+			"from": [
+				-8,
+				8,
+				-8
+			],
+			"to": [
+				-3,
+				24,
+				-3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						11,
+						11,
+						16,
+						16
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "poutre nord ohn [010]",
+			"from": [
+				-3,
+				20,
+				-7
+			],
+			"to": [
+				8,
+				23,
+				-3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						0,
+						5,
+						3
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						5,
+						3,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						5,
+						10,
+						16,
+						6
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "poutre ouest ohn [010]",
+			"from": [
+				-7,
+				20,
+				-3
+			],
+			"to": [
+				-3,
+				23,
+				8
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						16,
+						3,
+						5,
+						6
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						5,
+						0,
+						16,
+						3
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						10,
+						16,
+						6
+					],
+					"texture": "#casing",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "bride 0 ohn [010]",
+			"from": [
+				4.9666,
+				17.5,
+				-7.25
+			],
+			"to": [
+				8,
+				19.5,
+				-5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.0334,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						11.0334,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 0 ohn [010]",
+			"from": [
+				5.3147,
+				19.5,
+				-5.5
+			],
+			"to": [
+				8,
+				21,
+				1.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10.6853,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						10.6853,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 12 ohn [010]",
+			"from": [
+				-7.25,
+				17.5,
+				4.9666
+			],
+			"to": [
+				-5.5,
+				19.5,
+				8
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						11.0334,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						11.0334,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						11.0334,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 12 ohn [010]",
+			"from": [
+				-5.5,
+				19.5,
+				5.3147
+			],
+			"to": [
+				1.5,
+				21,
+				8
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						10.6853,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						10.6853,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "cuve pan 13 haut [010]",
+			"from": [
+				-6,
+				8,
+				5.215199999999999
+			],
+			"to": [
+				-4,
+				19.5,
+				10.7848
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 13 [010]",
+			"from": [
+				-7.25,
+				17.5,
+				4.9666
+			],
+			"to": [
+				-5.5,
+				19.5,
+				11.0334
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 13 [010]",
+			"from": [
+				-5.5,
+				19.5,
+				5.3147
+			],
+			"to": [
+				1.5,
+				21,
+				10.685300000000002
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "cuve pan 14 haut [010]",
+			"from": [
+				5.215199999999999,
+				8,
+				-6
+			],
+			"to": [
+				10.7848,
+				19.5,
+				-4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 14 [010]",
+			"from": [
+				4.9666,
+				17.5,
+				-7.25
+			],
+			"to": [
+				11.0334,
+				19.5,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 14 [010]",
+			"from": [
+				5.3147,
+				19.5,
+				-5.5
+			],
+			"to": [
+				10.685300000000002,
+				21,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve pan 15 haut [010]",
+			"from": [
+				5.215199999999999,
+				8,
+				-6
+			],
+			"to": [
+				10.7848,
+				19.5,
+				-4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 15 [010]",
+			"from": [
+				4.9666,
+				17.5,
+				-7.25
+			],
+			"to": [
+				11.0334,
+				19.5,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 15 [010]",
+			"from": [
+				5.3147,
+				19.5,
+				-5.5
+			],
+			"to": [
+				10.685300000000002,
+				21,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente nord montant g ohn [010]",
+			"from": [
+				5.215199999999999,
+				8,
+				-6
+			],
+			"to": [
+				6.5,
+				19.5,
+				-4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.2848,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente nord linteau ohn [010]",
+			"from": [
+				6.5,
+				16.5,
+				-6
+			],
+			"to": [
+				8,
+				19.5,
+				-4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2.7848,
+						0,
+						4.2848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						8,
+						1.5
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "fente nord lueur allumée ohn [010]",
+			"from": [
+				6.5,
+				8,
+				-5
+			],
+			"to": [
+				8,
+				16.5,
+				-4
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						5.5,
+						0,
+						7,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "fente ouest montant d ohn [010]",
+			"from": [
+				-6,
+				8,
+				5.215199999999999
+			],
+			"to": [
+				-4,
+				19.5,
+				6.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						0,
+						8,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.2848,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente ouest linteau ohn [010]",
+			"from": [
+				-6,
+				16.5,
+				6.5
+			],
+			"to": [
+				-4,
+				19.5,
+				8
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						1.2848,
+						0,
+						2.7848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						1.5,
+						8,
+						3
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente ouest lueur allumée ohn [010]",
+			"from": [
+				-5,
+				8,
+				6.5
+			],
+			"to": [
+				-4,
+				16.5,
+				8
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"west": {
+					"uv": [
+						4,
+						0,
+						5.5,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "gousset 3 haut [010]",
+			"from": [
+				7,
+				8,
+				-9.5
+			],
+			"to": [
+				9,
+				20,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						9,
+						2,
+						11,
+						6
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "ailette 12 haut [010]",
+			"from": [
+				-7.4,
+				8,
+				7.625
+			],
+			"to": [
+				-6,
+				17.5,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 13 haut [010]",
+			"from": [
+				-7.4,
+				8,
+				7.625
+			],
+			"to": [
+				-6,
+				17.5,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 14 haut [010]",
+			"from": [
+				7.625,
+				8,
+				-7.4
+			],
+			"to": [
+				8.375,
+				17.5,
+				-6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 15 haut [010]",
+			"from": [
+				7.625,
+				8,
+				-7.4
+			],
+			"to": [
+				8.375,
+				17.5,
+				-6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "plateau ohn [010]",
+			"from": [
+				1,
+				19.5,
+				1
+			],
+			"to": [
+				8,
+				21.5,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						8,
+						8,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						15,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						15,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "moyeu ohn [010]",
+			"from": [
+				4,
+				21.5,
+				4
+			],
+			"to": [
+				8,
+				23,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						8,
+						8,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						12,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "barre cuivre 3 [010]",
+			"from": [
+				7.25,
+				21.75,
+				-7.5
+			],
+			"to": [
+				8.75,
+				22.75,
+				4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					21.75,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7,
+						2,
+						8.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"east": {
+					"uv": [
+						13.5,
+						2,
+						2,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"west": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"up": {
+					"uv": [
+						2,
+						3.5,
+						13.5,
+						2
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3.5
+					],
+					"texture": "#se_copper",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "pilier nord-est ehn [110]",
+			"from": [
+				19,
+				8,
+				-8
+			],
+			"to": [
+				24,
+				24,
+				-3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						11,
+						11,
+						16,
+						16
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "poutre nord ehn [110]",
+			"from": [
+				8,
+				20,
+				-7
+			],
+			"to": [
+				19,
+				23,
+				-3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5,
+						0,
+						16,
+						3
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						16,
+						3,
+						5,
+						6
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						16,
+						6,
+						5,
+						10
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "poutre est ehn [110]",
+			"from": [
+				19,
+				20,
+				-3
+			],
+			"to": [
+				23,
+				23,
+				8
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						16,
+						0,
+						5,
+						3
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						5,
+						3,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						6,
+						5,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "bride 0 ehn [110]",
+			"from": [
+				8,
+				17.5,
+				-7.25
+			],
+			"to": [
+				11.0334,
+				19.5,
+				-5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.0334,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						11.0334,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						11.0334,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 0 ehn [110]",
+			"from": [
+				8,
+				19.5,
+				-5.5
+			],
+			"to": [
+				10.6853,
+				21,
+				1.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						10.6853,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						10.6853,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve pan 1 haut [110]",
+			"from": [
+				5.215199999999999,
+				8,
+				-6
+			],
+			"to": [
+				10.7848,
+				19.5,
+				-4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 1 [110]",
+			"from": [
+				4.9666,
+				17.5,
+				-7.25
+			],
+			"to": [
+				11.0334,
+				19.5,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 1 [110]",
+			"from": [
+				5.3147,
+				19.5,
+				-5.5
+			],
+			"to": [
+				10.6853,
+				21,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve pan 2 haut [110]",
+			"from": [
+				5.215199999999999,
+				8,
+				-6
+			],
+			"to": [
+				10.7848,
+				19.5,
+				-4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 2 [110]",
+			"from": [
+				4.9666,
+				17.5,
+				-7.25
+			],
+			"to": [
+				11.0334,
+				19.5,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 2 [110]",
+			"from": [
+				5.3147,
+				19.5,
+				-5.5
+			],
+			"to": [
+				10.6853,
+				21,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve pan 3 haut [110]",
+			"from": [
+				20,
+				8,
+				5.215199999999999
+			],
+			"to": [
+				22,
+				19.5,
+				10.7848
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 3 [110]",
+			"from": [
+				21.5,
+				17.5,
+				4.9666
+			],
+			"to": [
+				23.25,
+				19.5,
+				11.0334
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 3 [110]",
+			"from": [
+				14.5,
+				19.5,
+				5.3147
+			],
+			"to": [
+				21.5,
+				21,
+				10.685300000000002
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "bride 4 ehn [110]",
+			"from": [
+				21.5,
+				17.5,
+				4.9666
+			],
+			"to": [
+				23.25,
+				19.5,
+				8
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						11.0334,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						11.0334,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 4 ehn [110]",
+			"from": [
+				14.5,
+				19.5,
+				5.3147
+			],
+			"to": [
+				21.5,
+				21,
+				8
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						10.6853,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						10.6853,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "fente nord montant d ehn [110]",
+			"from": [
+				9.5,
+				8,
+				-6
+			],
+			"to": [
+				10.7848,
+				19.5,
+				-4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.2848,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						8,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente nord linteau ehn [110]",
+			"from": [
+				8,
+				16.5,
+				-6
+			],
+			"to": [
+				9.5,
+				19.5,
+				-4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.2848,
+						0,
+						2.7848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						1.5,
+						8,
+						3
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "fente nord lueur allumée ehn [110]",
+			"from": [
+				8,
+				8,
+				-5
+			],
+			"to": [
+				9.5,
+				16.5,
+				-4
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.5,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "fente est montant g ehn [110]",
+			"from": [
+				20,
+				8,
+				5.215199999999999
+			],
+			"to": [
+				22,
+				19.5,
+				6.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						0,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						4.2848,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente est linteau ehn [110]",
+			"from": [
+				20,
+				16.5,
+				6.5
+			],
+			"to": [
+				22,
+				19.5,
+				8
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						2.7848,
+						0,
+						4.2848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						8,
+						1.5
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "fente est lueur allumée ehn [110]",
+			"from": [
+				20,
+				8,
+				6.5
+			],
+			"to": [
+				21,
+				16.5,
+				8
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"east": {
+					"uv": [
+						5.5,
+						0,
+						7,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "gousset 0 haut [110]",
+			"from": [
+				7,
+				8,
+				-9.5
+			],
+			"to": [
+				9,
+				20,
+				-5.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						9,
+						2,
+						11,
+						6
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "ailette 0 haut [110]",
+			"from": [
+				7.625,
+				8,
+				-7.4
+			],
+			"to": [
+				8.375,
+				17.5,
+				-6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 1 haut [110]",
+			"from": [
+				7.625,
+				8,
+				-7.4
+			],
+			"to": [
+				8.375,
+				17.5,
+				-6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 2 haut [110]",
+			"from": [
+				22,
+				8,
+				7.625
+			],
+			"to": [
+				23.4,
+				17.5,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 3 haut [110]",
+			"from": [
+				22,
+				8,
+				7.625
+			],
+			"to": [
+				23.4,
+				17.5,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "plateau ehn [110]",
+			"from": [
+				8,
+				19.5,
+				1
+			],
+			"to": [
+				15,
+				21.5,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						15,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						15,
+						8,
+						8,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						15,
+						0,
+						8,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "moyeu ehn [110]",
+			"from": [
+				8,
+				21.5,
+				4
+			],
+			"to": [
+				12,
+				23,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						12,
+						8,
+						8,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						12,
+						8,
+						16,
+						12
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "barre cuivre 0 [110]",
+			"from": [
+				7.25,
+				21.75,
+				-7.5
+			],
+			"to": [
+				8.75,
+				22.75,
+				4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					21.75,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7,
+						2,
+						8.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"east": {
+					"uv": [
+						13.5,
+						2,
+						2,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"west": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"up": {
+					"uv": [
+						2,
+						3.5,
+						13.5,
+						2
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3.5
+					],
+					"texture": "#se_copper",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "conduit du flanc est ehn [110]",
+			"from": [
+				21,
+				8,
+				1.5
+			],
+			"to": [
+				23,
+				17.5,
+				3.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						6.5,
+						3,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						13,
+						6.5,
+						15,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						6.5,
+						6.5,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						9.5,
+						6.5,
+						11.5,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13,
+						9.5,
+						15,
+						11.5
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "pilier sud-ouest obs [001]",
+			"from": [
+				-8,
+				-8,
+				19
+			],
+			"to": [
+				-3,
+				8,
+				24
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						11,
+						16,
+						16,
+						11
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "socle obs [001]",
+			"from": [
+				-5.5,
+				-7,
+				8
+			],
+			"to": [
+				8,
+				2,
+				21.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2.5,
+						6,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						6,
+						13.5,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						2.5,
+						0,
+						16,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						1,
+						1,
+						14.5,
+						14.5
+					],
+					"texture": "#se_vent"
+				}
+			}
+		},
+		{
+			"name": "bague basse 8 obs [001]",
+			"from": [
+				4.9666,
+				2,
+				21.5
+			],
+			"to": [
+				8,
+				3.5,
+				23.25
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.0334,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						11.0334,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve pan 9 bas [001]",
+			"from": [
+				5.215199999999999,
+				2,
+				20
+			],
+			"to": [
+				10.7848,
+				8,
+				22
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 9 [001]",
+			"from": [
+				4.9666,
+				2,
+				21.5
+			],
+			"to": [
+				11.0334,
+				3.5,
+				23.25
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve pan 10 bas [001]",
+			"from": [
+				5.215199999999999,
+				2,
+				20
+			],
+			"to": [
+				10.7848,
+				8,
+				22
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 10 [001]",
+			"from": [
+				4.9666,
+				2,
+				21.5
+			],
+			"to": [
+				11.0334,
+				3.5,
+				23.25
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "cuve pan 11 bas [001]",
+			"from": [
+				-6,
+				2,
+				5.215199999999999
+			],
+			"to": [
+				-4,
+				8,
+				10.7848
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 11 [001]",
+			"from": [
+				-7.25,
+				2,
+				4.9666
+			],
+			"to": [
+				-5.5,
+				3.5,
+				11.0334
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "bague basse 12 obs [001]",
+			"from": [
+				-7.25,
+				2,
+				8
+			],
+			"to": [
+				-5.5,
+				3.5,
+				11.0334
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						11.0334,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						11.0334,
+						10.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "fente sud montant d obs [001]",
+			"from": [
+				5.215199999999999,
+				2,
+				20
+			],
+			"to": [
+				6.5,
+				8,
+				22
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						10,
+						1.2848,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						10,
+						8,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente sud appui obs [001]",
+			"from": [
+				6.5,
+				2,
+				20
+			],
+			"to": [
+				8,
+				5,
+				22
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1.2848,
+						13,
+						2.7848,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						14.5,
+						6,
+						16
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "fente sud lueur allumée obs [001]",
+			"from": [
+				6.5,
+				5,
+				20
+			],
+			"to": [
+				8,
+				8,
+				21
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"south": {
+					"uv": [
+						4,
+						8.5,
+						5.5,
+						11.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "fente ouest montant g obs [001]",
+			"from": [
+				-6,
+				2,
+				9.5
+			],
+			"to": [
+				-4,
+				8,
+				10.7848
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						10,
+						6,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						4.2848,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente ouest appui obs [001]",
+			"from": [
+				-6,
+				2,
+				8
+			],
+			"to": [
+				-4,
+				5,
+				9.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						2.7848,
+						13,
+						4.2848,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						6,
+						14.5,
+						8,
+						13
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente ouest lueur allumée obs [001]",
+			"from": [
+				-5,
+				5,
+				8
+			],
+			"to": [
+				-4,
+				8,
+				9.5
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"west": {
+					"uv": [
+						5.5,
+						8.5,
+						7,
+						11.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "gousset 2 bas [001]",
+			"from": [
+				7,
+				2,
+				21.5
+			],
+			"to": [
+				9,
+				8,
+				25.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						9,
+						8,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						9,
+						8,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "ailette 8 bas [001]",
+			"from": [
+				7.625,
+				3.5,
+				22
+			],
+			"to": [
+				8.375,
+				8,
+				23.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 9 bas [001]",
+			"from": [
+				7.625,
+				3.5,
+				22
+			],
+			"to": [
+				8.375,
+				8,
+				23.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 10 bas [001]",
+			"from": [
+				-7.4,
+				3.5,
+				7.625
+			],
+			"to": [
+				-6,
+				8,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 11 bas [001]",
+			"from": [
+				-7.4,
+				3.5,
+				7.625
+			],
+			"to": [
+				-6,
+				8,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "port du dos (0,0,1) sud [001]",
+			"from": [
+				-0.5,
+				-6,
+				21.5
+			],
+			"to": [
+				5.5,
+				0,
+				24
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						8.5,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"west": {
+					"uv": [
+						8.5,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						6,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"down": {
+					"uv": [
+						0,
+						6,
+						6,
+						8.5
+					],
+					"texture": "#se_port"
+				}
+			}
+		},
+		{
+			"name": "conduit du dos obs [001]",
+			"from": [
+				1.5,
+				0,
+				21
+			],
+			"to": [
+				3.5,
+				8,
+				23
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						0,
+						6.5,
+						8
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						9.5,
+						0,
+						11.5,
+						8
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						3,
+						8
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						13,
+						0,
+						15,
+						8
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "grille ouest s [001]",
+			"from": [
+				-6.5,
+				-5.5,
+				10.5
+			],
+			"to": [
+				-5.5,
+				-0.5,
+				16.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13.5,
+						8.5,
+						14.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						1.5,
+						8.5,
+						2.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1.5,
+						1.5,
+						7.5,
+						6.5
+					],
+					"texture": "#se_vent"
+				},
+				"up": {
+					"uv": [
+						1.5,
+						2.5,
+						2.5,
+						8.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						1.5,
+						7.5,
+						2.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "pilier sud-est ebs [101]",
+			"from": [
+				19,
+				-8,
+				19
+			],
+			"to": [
+				24,
+				8,
+				24
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						16,
+						5,
+						0
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						11,
+						16,
+						16,
+						11
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "socle ebs [101]",
+			"from": [
+				8,
+				-7,
+				8
+			],
+			"to": [
+				21.5,
+				2,
+				21.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						6,
+						13.5,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						2.5,
+						6,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						13.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						14.5,
+						1,
+						1,
+						14.5
+					],
+					"texture": "#se_vent"
+				}
+			}
+		},
+		{
+			"name": "bague basse 4 ebs [101]",
+			"from": [
+				21.5,
+				2,
+				8
+			],
+			"to": [
+				23.25,
+				3.5,
+				11.0334
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						11.0334,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						11.0334,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cuve pan 5 bas [101]",
+			"from": [
+				20,
+				2,
+				5.215199999999999
+			],
+			"to": [
+				22,
+				8,
+				10.7848
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 5 [101]",
+			"from": [
+				21.5,
+				2,
+				4.9666
+			],
+			"to": [
+				23.25,
+				3.5,
+				11.0334
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cuve pan 6 bas [101]",
+			"from": [
+				5.215199999999999,
+				2,
+				20
+			],
+			"to": [
+				10.7848,
+				8,
+				22
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 6 [101]",
+			"from": [
+				4.9666,
+				2,
+				21.5
+			],
+			"to": [
+				11.0334,
+				3.5,
+				23.25
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "cuve pan 7 bas [101]",
+			"from": [
+				5.215199999999999,
+				2,
+				20
+			],
+			"to": [
+				10.7848,
+				8,
+				22
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 7 [101]",
+			"from": [
+				4.9666,
+				2,
+				21.5
+			],
+			"to": [
+				11.0334,
+				3.5,
+				23.25
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bague basse 8 ebs [101]",
+			"from": [
+				8,
+				2,
+				21.5
+			],
+			"to": [
+				11.0334,
+				3.5,
+				23.25
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						11.0334,
+						8,
+						14.0668,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						11.0334,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente est montant d ebs [101]",
+			"from": [
+				20,
+				2,
+				9.5
+			],
+			"to": [
+				22,
+				8,
+				10.7848
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						10,
+						8,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						0,
+						10,
+						1.2848,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente est appui ebs [101]",
+			"from": [
+				20,
+				2,
+				8
+			],
+			"to": [
+				22,
+				5,
+				9.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.2848,
+						13,
+						2.7848,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						14.5,
+						6,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente est lueur allumée ebs [101]",
+			"from": [
+				20,
+				5,
+				8
+			],
+			"to": [
+				21,
+				8,
+				9.5
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"east": {
+					"uv": [
+						4,
+						8.5,
+						5.5,
+						11.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "fente sud montant g ebs [101]",
+			"from": [
+				9.5,
+				2,
+				20
+			],
+			"to": [
+				10.7848,
+				8,
+				22
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4.2848,
+						10,
+						5.5696,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						8,
+						10,
+						6,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente sud appui ebs [101]",
+			"from": [
+				8,
+				2,
+				20
+			],
+			"to": [
+				9.5,
+				5,
+				22
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2.7848,
+						13,
+						4.2848,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						13,
+						6,
+						14.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "fente sud lueur allumée ebs [101]",
+			"from": [
+				8,
+				5,
+				20
+			],
+			"to": [
+				9.5,
+				8,
+				21
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"south": {
+					"uv": [
+						5.5,
+						8.5,
+						7,
+						11.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "gousset 1 bas [101]",
+			"from": [
+				7,
+				2,
+				21.5
+			],
+			"to": [
+				9,
+				8,
+				25.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						9,
+						8,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						9,
+						8,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "ailette 4 bas [101]",
+			"from": [
+				22,
+				3.5,
+				7.625
+			],
+			"to": [
+				23.4,
+				8,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 5 bas [101]",
+			"from": [
+				22,
+				3.5,
+				7.625
+			],
+			"to": [
+				23.4,
+				8,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 6 bas [101]",
+			"from": [
+				7.625,
+				3.5,
+				22
+			],
+			"to": [
+				8.375,
+				8,
+				23.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 7 bas [101]",
+			"from": [
+				7.625,
+				3.5,
+				22
+			],
+			"to": [
+				8.375,
+				8,
+				23.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					3.5,
+					8
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						10,
+						6.75,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						10,
+						7.4,
+						14.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						7.4,
+						10,
+						6,
+						14.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "grille du dos (1,0,1) [101]",
+			"from": [
+				10.5,
+				-5.5,
+				21.5
+			],
+			"to": [
+				16.5,
+				-0.5,
+				22.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1.5,
+						1.5,
+						7.5,
+						6.5
+					],
+					"texture": "#se_vent"
+				},
+				"east": {
+					"uv": [
+						1.5,
+						8.5,
+						2.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						13.5,
+						8.5,
+						14.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						2.5,
+						13.5,
+						8.5,
+						14.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						2.5,
+						1.5,
+						8.5,
+						2.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "grille du flanc est (1,0,1) [101]",
+			"from": [
+				21.5,
+				-5.5,
+				10.5
+			],
+			"to": [
+				22.5,
+				-0.5,
+				16.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.5,
+						8.5,
+						2.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						13.5,
+						8.5,
+						14.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						1.5,
+						1.5,
+						7.5,
+						6.5
+					],
+					"texture": "#se_vent"
+				},
+				"up": {
+					"uv": [
+						13.5,
+						2.5,
+						14.5,
+						8.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						13.5,
+						7.5,
+						14.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "pilier sud-ouest ohs [011]",
+			"from": [
+				-8,
+				8,
+				19
+			],
+			"to": [
+				-3,
+				24,
+				24
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						11,
+						11,
+						16,
+						16
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "poutre sud ohs [011]",
+			"from": [
+				-3,
+				20,
+				19
+			],
+			"to": [
+				8,
+				23,
+				23
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						3,
+						5,
+						6
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						5,
+						0,
+						16,
+						3
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						10,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "poutre ouest ohs [011]",
+			"from": [
+				-7,
+				20,
+				8
+			],
+			"to": [
+				-3,
+				23,
+				19
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						5,
+						3,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						16,
+						0,
+						5,
+						3
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						5,
+						10,
+						16,
+						6
+					],
+					"texture": "#casing",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "bride 8 ohs [011]",
+			"from": [
+				4.9666,
+				17.5,
+				21.5
+			],
+			"to": [
+				8,
+				19.5,
+				23.25
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.0334,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						11.0334,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 8 ohs [011]",
+			"from": [
+				5.3147,
+				19.5,
+				14.5
+			],
+			"to": [
+				8,
+				21,
+				21.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						10.6853,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						10.6853,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "cuve pan 9 haut [011]",
+			"from": [
+				5.215199999999999,
+				8,
+				20
+			],
+			"to": [
+				10.7848,
+				19.5,
+				22
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 9 [011]",
+			"from": [
+				4.9666,
+				17.5,
+				21.5
+			],
+			"to": [
+				11.0334,
+				19.5,
+				23.25
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 9 [011]",
+			"from": [
+				5.3147,
+				19.5,
+				14.5
+			],
+			"to": [
+				10.685300000000002,
+				21,
+				21.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "cuve pan 10 haut [011]",
+			"from": [
+				5.215199999999999,
+				8,
+				20
+			],
+			"to": [
+				10.7848,
+				19.5,
+				22
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 10 [011]",
+			"from": [
+				4.9666,
+				17.5,
+				21.5
+			],
+			"to": [
+				11.0334,
+				19.5,
+				23.25
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 10 [011]",
+			"from": [
+				5.3147,
+				19.5,
+				14.5
+			],
+			"to": [
+				10.685300000000002,
+				21,
+				21.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "cuve pan 11 haut [011]",
+			"from": [
+				-6,
+				8,
+				5.215199999999999
+			],
+			"to": [
+				-4,
+				19.5,
+				10.7848
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 11 [011]",
+			"from": [
+				-7.25,
+				17.5,
+				4.9666
+			],
+			"to": [
+				-5.5,
+				19.5,
+				11.0334
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 11 [011]",
+			"from": [
+				-5.5,
+				19.5,
+				5.3147
+			],
+			"to": [
+				1.5,
+				21,
+				10.6853
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "bride 12 ohs [011]",
+			"from": [
+				-7.25,
+				17.5,
+				8
+			],
+			"to": [
+				-5.5,
+				19.5,
+				11.0334
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						11.0334,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						11.0334,
+						10.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 12 ohs [011]",
+			"from": [
+				-5.5,
+				19.5,
+				8
+			],
+			"to": [
+				1.5,
+				21,
+				10.6853
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						10.6853,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						10.6853,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "fente sud montant d ohs [011]",
+			"from": [
+				5.215199999999999,
+				8,
+				20
+			],
+			"to": [
+				6.5,
+				19.5,
+				22
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.2848,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						8,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente sud linteau ohs [011]",
+			"from": [
+				6.5,
+				16.5,
+				20
+			],
+			"to": [
+				8,
+				19.5,
+				22
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1.2848,
+						0,
+						2.7848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						1.5,
+						8,
+						3
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "fente sud lueur allumée ohs [011]",
+			"from": [
+				6.5,
+				8,
+				20
+			],
+			"to": [
+				8,
+				16.5,
+				21
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.5,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "fente ouest montant g ohs [011]",
+			"from": [
+				-6,
+				8,
+				9.5
+			],
+			"to": [
+				-4,
+				19.5,
+				10.7848
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						4.2848,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente ouest linteau ohs [011]",
+			"from": [
+				-6,
+				16.5,
+				8
+			],
+			"to": [
+				-4,
+				19.5,
+				9.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						2.7848,
+						0,
+						4.2848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						8,
+						1.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente ouest lueur allumée ohs [011]",
+			"from": [
+				-5,
+				8,
+				8
+			],
+			"to": [
+				-4,
+				16.5,
+				9.5
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"west": {
+					"uv": [
+						5.5,
+						0,
+						7,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "gousset 2 haut [011]",
+			"from": [
+				7,
+				8,
+				21.5
+			],
+			"to": [
+				9,
+				20,
+				25.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						9,
+						2,
+						11,
+						6
+					],
+					"texture": "#se_dark",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "ailette 8 haut [011]",
+			"from": [
+				7.625,
+				8,
+				22
+			],
+			"to": [
+				8.375,
+				17.5,
+				23.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 9 haut [011]",
+			"from": [
+				7.625,
+				8,
+				22
+			],
+			"to": [
+				8.375,
+				17.5,
+				23.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 10 haut [011]",
+			"from": [
+				-7.4,
+				8,
+				7.625
+			],
+			"to": [
+				-6,
+				17.5,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 11 haut [011]",
+			"from": [
+				-7.4,
+				8,
+				7.625
+			],
+			"to": [
+				-6,
+				17.5,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "plateau ohs [011]",
+			"from": [
+				1,
+				19.5,
+				8
+			],
+			"to": [
+				8,
+				21.5,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						15,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						15,
+						8,
+						8,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						7,
+						15,
+						0
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "moyeu ohs [011]",
+			"from": [
+				4,
+				21.5,
+				8
+			],
+			"to": [
+				8,
+				23,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						12,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						12,
+						8,
+						8,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						12,
+						12,
+						16
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "barre cuivre 2 [011]",
+			"from": [
+				7.25,
+				21.75,
+				12
+			],
+			"to": [
+				8.75,
+				22.75,
+				23.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					21.75,
+					8
+				],
+				"axis": "y",
+				"angle": -45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						7,
+						2,
+						8.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"east": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"west": {
+					"uv": [
+						13.5,
+						2,
+						2,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"up": {
+					"uv": [
+						13.5,
+						2,
+						2,
+						3.5
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3.5
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "conduit du dos ohs [011]",
+			"from": [
+				1.5,
+				8,
+				21
+			],
+			"to": [
+				3.5,
+				17.5,
+				23
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						6.5,
+						6.5,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						9.5,
+						6.5,
+						11.5,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						1,
+						6.5,
+						3,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						13,
+						6.5,
+						15,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						9.5,
+						13,
+						11.5,
+						15
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "pilier sud-est ehs [111]",
+			"from": [
+				19,
+				8,
+				19
+			],
+			"to": [
+				24,
+				24,
+				24
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						11,
+						11,
+						16,
+						16
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "poutre est ehs [111]",
+			"from": [
+				19,
+				20,
+				8
+			],
+			"to": [
+				23,
+				23,
+				19
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						5,
+						0,
+						16,
+						3
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						16,
+						3,
+						5,
+						6
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						16,
+						6,
+						5,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "poutre sud ehs [111]",
+			"from": [
+				8,
+				20,
+				19
+			],
+			"to": [
+				19,
+				23,
+				23
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5,
+						3,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						16,
+						0,
+						5,
+						3
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						16,
+						6,
+						5,
+						10
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "bride 4 ehs [111]",
+			"from": [
+				21.5,
+				17.5,
+				8
+			],
+			"to": [
+				23.25,
+				19.5,
+				11.0334
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						11.0334,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						11.0334,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 4 ehs [111]",
+			"from": [
+				14.5,
+				19.5,
+				8
+			],
+			"to": [
+				21.5,
+				21,
+				10.6853
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						10.6853,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						10.6853,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cuve pan 5 haut [111]",
+			"from": [
+				20,
+				8,
+				5.215199999999999
+			],
+			"to": [
+				22,
+				19.5,
+				10.7848
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 5 [111]",
+			"from": [
+				21.5,
+				17.5,
+				4.9666
+			],
+			"to": [
+				23.25,
+				19.5,
+				11.0334
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 5 [111]",
+			"from": [
+				14.5,
+				19.5,
+				5.3147
+			],
+			"to": [
+				21.5,
+				21,
+				10.6853
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cuve pan 6 haut [111]",
+			"from": [
+				5.215199999999999,
+				8,
+				20
+			],
+			"to": [
+				10.7848,
+				19.5,
+				22
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 6 [111]",
+			"from": [
+				4.9666,
+				17.5,
+				21.5
+			],
+			"to": [
+				11.0334,
+				19.5,
+				23.25
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 6 [111]",
+			"from": [
+				5.3147,
+				19.5,
+				14.5
+			],
+			"to": [
+				10.6853,
+				21,
+				21.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "cuve pan 7 haut [111]",
+			"from": [
+				5.215199999999999,
+				8,
+				20
+			],
+			"to": [
+				10.7848,
+				19.5,
+				22
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 7 [111]",
+			"from": [
+				4.9666,
+				17.5,
+				21.5
+			],
+			"to": [
+				11.0334,
+				19.5,
+				23.25
+			],
+			"rotation": {
+				"origin": [
+					8,
+					17.5,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 7 [111]",
+			"from": [
+				5.3147,
+				19.5,
+				14.5
+			],
+			"to": [
+				10.6853,
+				21,
+				21.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					19.5,
+					8
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "bride 8 ehs [111]",
+			"from": [
+				8,
+				17.5,
+				21.5
+			],
+			"to": [
+				11.0334,
+				19.5,
+				23.25
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						11.0334,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						11.0334,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 8 ehs [111]",
+			"from": [
+				8,
+				19.5,
+				14.5
+			],
+			"to": [
+				10.6853,
+				21,
+				21.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						10.6853,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						10.6853,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "fente est montant d ehs [111]",
+			"from": [
+				20,
+				8,
+				9.5
+			],
+			"to": [
+				22,
+				19.5,
+				10.7848
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1.2848,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente est linteau ehs [111]",
+			"from": [
+				20,
+				16.5,
+				8
+			],
+			"to": [
+				22,
+				19.5,
+				9.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.2848,
+						0,
+						2.7848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						1.5,
+						8,
+						3
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "fente est lueur allumée ehs [111]",
+			"from": [
+				20,
+				8,
+				8
+			],
+			"to": [
+				21,
+				16.5,
+				9.5
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.5,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "fente sud montant g ehs [111]",
+			"from": [
+				9.5,
+				8,
+				20
+			],
+			"to": [
+				10.7848,
+				19.5,
+				22
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4.2848,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente sud linteau ehs [111]",
+			"from": [
+				8,
+				16.5,
+				20
+			],
+			"to": [
+				9.5,
+				19.5,
+				22
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2.7848,
+						0,
+						4.2848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						8,
+						1.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "fente sud lueur allumée ehs [111]",
+			"from": [
+				8,
+				8,
+				20
+			],
+			"to": [
+				9.5,
+				16.5,
+				21
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"south": {
+					"uv": [
+						5.5,
+						0,
+						7,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "gousset 1 haut [111]",
+			"from": [
+				7,
+				8,
+				21.5
+			],
+			"to": [
+				9,
+				20,
+				25.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						9,
+						2,
+						11,
+						6
+					],
+					"texture": "#se_dark",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "ailette 4 haut [111]",
+			"from": [
+				22,
+				8,
+				7.625
+			],
+			"to": [
+				23.4,
+				17.5,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 5 haut [111]",
+			"from": [
+				22,
+				8,
+				7.625
+			],
+			"to": [
+				23.4,
+				17.5,
+				8.375
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 6 haut [111]",
+			"from": [
+				7.625,
+				8,
+				22
+			],
+			"to": [
+				8.375,
+				17.5,
+				23.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 7 haut [111]",
+			"from": [
+				7.625,
+				8,
+				22
+			],
+			"to": [
+				8.375,
+				17.5,
+				23.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					8
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "plateau ehs [111]",
+			"from": [
+				8,
+				19.5,
+				8
+			],
+			"to": [
+				15,
+				21.5,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						15,
+						8,
+						8,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						15,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						15,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "moyeu ehs [111]",
+			"from": [
+				8,
+				21.5,
+				8
+			],
+			"to": [
+				12,
+				23,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						8,
+						8,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						12,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						12,
+						12,
+						16,
+						16
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "barre cuivre 1 [111]",
+			"from": [
+				7.25,
+				21.75,
+				12
+			],
+			"to": [
+				8.75,
+				22.75,
+				23.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					21.75,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						7,
+						2,
+						8.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"east": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"west": {
+					"uv": [
+						13.5,
+						2,
+						2,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"up": {
+					"uv": [
+						13.5,
+						2,
+						2,
+						3.5
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3.5
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				}
+			}
+		}
+	]
+}

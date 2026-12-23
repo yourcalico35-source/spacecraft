@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:wither_immune",
+      "required": false
+    },
+    "minecraft:structure_void"
+  ]
+}

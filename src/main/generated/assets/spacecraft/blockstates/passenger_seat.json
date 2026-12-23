@@ -1,0 +1,96 @@
+{
+  "variants": {
+    "build_stage=complete,facing=down": {
+      "model": "spacecraft:block/passenger_seat",
+      "x": 90
+    },
+    "build_stage=complete,facing=east": {
+      "model": "spacecraft:block/passenger_seat",
+      "y": 90
+    },
+    "build_stage=complete,facing=north": {
+      "model": "spacecraft:block/passenger_seat"
+    },
+    "build_stage=complete,facing=south": {
+      "model": "spacecraft:block/passenger_seat",
+      "y": 180
+    },
+    "build_stage=complete,facing=up": {
+      "model": "spacecraft:block/passenger_seat",
+      "x": 270
+    },
+    "build_stage=complete,facing=west": {
+      "model": "spacecraft:block/passenger_seat",
+      "y": 270
+    },
+    "build_stage=damaged,facing=down": {
+      "model": "spacecraft:block/passenger_seat_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=east": {
+      "model": "spacecraft:block/passenger_seat_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=north": {
+      "model": "spacecraft:block/passenger_seat_damaged"
+    },
+    "build_stage=damaged,facing=south": {
+      "model": "spacecraft:block/passenger_seat_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=up": {
+      "model": "spacecraft:block/passenger_seat_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=west": {
+      "model": "spacecraft:block/passenger_seat_damaged",
+      "y": 270
+    },
+    "build_stage=frame,facing=down": {
+      "model": "spacecraft:block/passenger_seat_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=east": {
+      "model": "spacecraft:block/passenger_seat_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=north": {
+      "model": "spacecraft:block/passenger_seat_frame"
+    },
+    "build_stage=frame,facing=south": {
+      "model": "spacecraft:block/passenger_seat_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=up": {
+      "model": "spacecraft:block/passenger_seat_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=west": {
+      "model": "spacecraft:block/passenger_seat_frame",
+      "y": 270
+    },
+    "build_stage=partial,facing=down": {
+      "model": "spacecraft:block/passenger_seat_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=east": {
+      "model": "spacecraft:block/passenger_seat_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=north": {
+      "model": "spacecraft:block/passenger_seat_partial"
+    },
+    "build_stage=partial,facing=south": {
+      "model": "spacecraft:block/passenger_seat_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=up": {
+      "model": "spacecraft:block/passenger_seat_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=west": {
+      "model": "spacecraft:block/passenger_seat_partial",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "spacecraft:assembling",
+  "basic": true,
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "spacecraft:silicon_wafer"
+    }
+  ],
+  "result": {
+    "id": "spacecraft:bulletproof_glass"
+  },
+  "time": 60
+}

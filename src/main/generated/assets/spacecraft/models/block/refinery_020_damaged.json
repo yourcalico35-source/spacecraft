@@ -1,0 +1,19 @@
+{
+  "parent": "spacecraft:block/template_refinery_020",
+  "textures": {
+    "casing": "spacecraft:block/refinery_casing_damaged",
+    "common": "spacecraft:block/machine_parts_damaged",
+    "console": "spacecraft:block/refinery_console_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "hearth": "spacecraft:block/refinery_hearth_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/refinery_vessel_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_port": "spacecraft:block/se_port_damaged",
+    "se_vent": "spacecraft:block/se_vent_damaged",
+    "vessel": "spacecraft:block/refinery_vessel_damaged"
+  }
+}

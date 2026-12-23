@@ -1,0 +1,749 @@
+{
+	"__comment": "Gabarit de la case 201 de large_reactor, découpé par tools/multicell_models.py split depuis tools/maquettes/large_reactor.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#cradle"
+	},
+	"elements": [
+		{
+			"name": "pan -56.25/056.25 [201]",
+			"from": [
+				-10.96,
+				19.8723,
+				-12.5
+			],
+			"to": [
+				-5.04,
+				28.1277,
+				-11
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					24,
+					8
+				],
+				"x": -56.25,
+				"y": -56.25,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.54,
+						8.3777,
+						14.46,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						1.29,
+						16,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						1.29,
+						14.5,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -56.25/078.75 [201]",
+			"from": [
+				-10.96,
+				19.8723,
+				-12.5
+			],
+			"to": [
+				-5.04,
+				28.1277,
+				-11
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					24,
+					8
+				],
+				"x": -56.25,
+				"y": -78.75,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.54,
+						8.3777,
+						14.46,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						1.29,
+						16,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						1.29,
+						14.5,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -56.25/101.25 [201]",
+			"from": [
+				-10.96,
+				19.8723,
+				-12.5
+			],
+			"to": [
+				-5.04,
+				28.1277,
+				-11
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					24,
+					8
+				],
+				"x": -56.25,
+				"y": -101.25,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.54,
+						8.3777,
+						14.46,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						1.29,
+						16,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						1.29,
+						14.5,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -56.25/123.75 [201]",
+			"from": [
+				-10.96,
+				19.8723,
+				-12.5
+			],
+			"to": [
+				-5.04,
+				28.1277,
+				-11
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					24,
+					8
+				],
+				"x": -56.25,
+				"y": -123.75,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.54,
+						8.3777,
+						14.46,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						1.29,
+						16,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						1.29,
+						14.5,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -33.75/078.75 [201]",
+			"from": [
+				-11.865,
+				19.8723,
+				-12.5
+			],
+			"to": [
+				-4.135,
+				28.1277,
+				-11
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					24,
+					8
+				],
+				"x": -33.75,
+				"y": -78.75,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.135,
+						8.3777,
+						15.865,
+						0.1223
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.385,
+						16,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.385,
+						14.5,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -33.75/101.25 [201]",
+			"from": [
+				-11.865,
+				19.8723,
+				-12.5
+			],
+			"to": [
+				-4.135,
+				28.1277,
+				-11
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					24,
+					8
+				],
+				"x": -33.75,
+				"y": -101.25,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.135,
+						8.3777,
+						15.865,
+						0.1223
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.385,
+						16,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.385,
+						14.5,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "platine 201 [201]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				1,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "longeron est 201 [201]",
+			"from": [
+				13,
+				1,
+				0
+			],
+			"to": [
+				16,
+				5,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						4
+					],
+					"texture": "#cradle",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						4
+					],
+					"texture": "#cradle"
+				},
+				"up": {
+					"uv": [
+						0,
+						4,
+						16,
+						7
+					],
+					"texture": "#cradle",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "selle est [201]",
+			"from": [
+				0.5,
+				1,
+				6
+			],
+			"to": [
+				9,
+				15.5,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7,
+						0.5,
+						15.5,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0.5,
+						0.5,
+						9,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						6,
+						0.5,
+						10,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						6,
+						0.5,
+						10,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "port du flanc est (2,0,1) est [201]",
+			"from": [
+				13,
+				5,
+				5
+			],
+			"to": [
+				16,
+				11,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						9,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"south": {
+					"uv": [
+						9,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						6,
+						9
+					],
+					"texture": "#se_port",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "manchon du flanc est (2,0,1) est [201]",
+			"from": [
+				8,
+				1,
+				4
+			],
+			"to": [
+				13,
+				12,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						4,
+						8,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						8,
+						4,
+						13,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						4,
+						4,
+						12,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						4,
+						4,
+						12,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						8,
+						4,
+						13,
+						12
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "conduit du flanc est (2,0,1) est 201 [201]",
+			"from": [
+				10.5,
+				12,
+				7
+			],
+			"to": [
+				12.5,
+				16,
+				9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3.5,
+						0,
+						5.5,
+						4
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						10.5,
+						0,
+						12.5,
+						4
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						7,
+						0,
+						9,
+						4
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						7,
+						0,
+						9,
+						4
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		}
+	]
+}

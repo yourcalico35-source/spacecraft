@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "spacecraft:block/landing_gear_front_partial",
+    "side": "spacecraft:block/landing_gear_side_partial",
+    "top": "spacecraft:block/landing_gear_side_partial"
+  }
+}

@@ -1,0 +1,671 @@
+{
+	"__comment": "Gabarit de la case 130 de refinery, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#vessel"
+	},
+	"elements": [
+		{
+			"name": "cuve A [130] [130]",
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				14,
+				7,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						9,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						0,
+						9,
+						8,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						14,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve B [130] [130]",
+			"from": [
+				0,
+				0,
+				2
+			],
+			"to": [
+				8,
+				8,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						0,
+						8,
+						14,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						0,
+						2,
+						8,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve C [130] [130]",
+			"from": [
+				0,
+				0,
+				5
+			],
+			"to": [
+				11,
+				9,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5,
+						7,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						0,
+						7,
+						11,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						0,
+						5,
+						11,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cerclage y48 B [130] [130]",
+			"from": [
+				0,
+				0,
+				1
+			],
+			"to": [
+				9,
+				1,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7,
+						4,
+						16,
+						5
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						15,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						9,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y48 C est [130] [130]",
+			"from": [
+				9,
+				0,
+				4
+			],
+			"to": [
+				12,
+				1,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						4,
+						7,
+						5
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						12,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						9,
+						4,
+						12,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y48 A [130] [130]",
+			"from": [
+				12,
+				0,
+				7
+			],
+			"to": [
+				15,
+				1,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						4,
+						4,
+						5
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						9,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						12,
+						7,
+						15,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "conduite nord-est 4 [130]",
+			"from": [
+				13,
+				0,
+				1
+			],
+			"to": [
+				15,
+				6,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						6,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						6,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						6,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						6,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "chapeau nord-est [130]",
+			"from": [
+				13,
+				6,
+				0
+			],
+			"to": [
+				16,
+				11,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5,
+						3,
+						10
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						13,
+						5,
+						16,
+						10
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						13,
+						5,
+						16,
+						10
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						5,
+						3,
+						10
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						16,
+						3
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						13,
+						13,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "lisse nord [130] [130]",
+			"from": [
+				0,
+				7,
+				0
+			],
+			"to": [
+				13,
+				10,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						6,
+						16,
+						9
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						6,
+						13,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						13,
+						3
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						13,
+						13,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "lisse est [130] [130]",
+			"from": [
+				13,
+				7,
+				3
+			],
+			"to": [
+				16,
+				10,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						6,
+						13,
+						9
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						3,
+						6,
+						16,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						13,
+						3,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						16,
+						13
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "cheminée collet [130]",
+			"from": [
+				3,
+				9,
+				6
+			],
+			"to": [
+				9,
+				10.5,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7,
+						5.5,
+						13,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						3,
+						5.5,
+						9,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						4,
+						5.5,
+						10,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						6,
+						5.5,
+						12,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						3,
+						6,
+						9,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cheminée fût [130]",
+			"from": [
+				3.5,
+				10.5,
+				6.5
+			],
+			"to": [
+				8.5,
+				14.5,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7.5,
+						1.5,
+						12.5,
+						5.5
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						3.5,
+						1.5,
+						8.5,
+						5.5
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						1.5,
+						9.5,
+						5.5
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						6.5,
+						1.5,
+						11.5,
+						5.5
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "cheminée bord [130]",
+			"from": [
+				3,
+				14.5,
+				6
+			],
+			"to": [
+				9,
+				16,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7,
+						0,
+						13,
+						1.5
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						3,
+						0,
+						9,
+						1.5
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						10,
+						1.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						12,
+						1.5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						10,
+						2,
+						16,
+						8
+					],
+					"texture": "#console",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						3,
+						4,
+						9,
+						10
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

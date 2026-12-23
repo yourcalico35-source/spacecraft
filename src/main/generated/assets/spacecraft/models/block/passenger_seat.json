@@ -1,0 +1,10 @@
+{
+  "parent": "spacecraft:block/template_passenger_seat",
+  "textures": {
+    "arms": "spacecraft:block/passenger_seat_arms",
+    "back": "spacecraft:block/pilot_seat_back",
+    "base": "spacecraft:block/pilot_seat_base",
+    "frame": "spacecraft:block/pilot_seat_frame",
+    "seat": "spacecraft:block/passenger_seat_cushion"
+  }
+}

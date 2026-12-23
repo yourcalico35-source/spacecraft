@@ -1,0 +1,9 @@
+{
+  "parent": "spacecraft:block/template_hangar_door_housing_phase3",
+  "textures": {
+    "front": "spacecraft:block/hangar_door_front_partial",
+    "housing": "spacecraft:block/hangar_door_housing_partial",
+    "side": "spacecraft:block/hangar_door_side_partial",
+    "top": "spacecraft:block/hangar_door_top_partial"
+  }
+}

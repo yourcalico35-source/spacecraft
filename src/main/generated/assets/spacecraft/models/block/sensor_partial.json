@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "spacecraft:block/sensor_front_partial",
+    "side": "spacecraft:block/sensor_side_partial",
+    "top": "spacecraft:block/sensor_top_partial"
+  }
+}

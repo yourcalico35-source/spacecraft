@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "spacecraft:block/ship_grinder_side",
+    "east": "spacecraft:block/ship_grinder_side",
+    "north": "spacecraft:block/ship_grinder_front",
+    "particle": "spacecraft:block/ship_grinder_side",
+    "south": "spacecraft:block/ship_grinder_back",
+    "up": "spacecraft:block/ship_grinder_side",
+    "west": "spacecraft:block/ship_grinder_side"
+  }
+}

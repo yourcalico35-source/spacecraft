@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "build_stage=complete": {
+      "fabric:type": "spacecraft:connected",
+      "model": "spacecraft:block/window_block",
+      "painted": {
+        "force_translucent": true,
+        "sprite": "spacecraft:block/connected/window_block_painted"
+      },
+      "tiles": {
+        "force_translucent": true,
+        "sprite": "spacecraft:block/connected/window_block"
+      }
+    },
+    "build_stage=damaged": {
+      "fabric:type": "spacecraft:connected",
+      "model": "spacecraft:block/window_block_damaged",
+      "painted": {
+        "force_translucent": true,
+        "sprite": "spacecraft:block/connected/window_block_painted_damaged"
+      },
+      "tiles": {
+        "force_translucent": true,
+        "sprite": "spacecraft:block/connected/window_block_damaged"
+      }
+    },
+    "build_stage=frame": {
+      "model": "spacecraft:block/construction_frame"
+    },
+    "build_stage=partial": {
+      "model": "spacecraft:block/window_block_partial"
+    }
+  }
+}

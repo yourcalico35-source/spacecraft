@@ -1,0 +1,16 @@
+{
+  "type": "spacecraft:assembling",
+  "basic": true,
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "ingredient": "spacecraft:silicon_wafer"
+    }
+  ],
+  "result": {
+    "id": "spacecraft:display"
+  },
+  "time": 40
+}

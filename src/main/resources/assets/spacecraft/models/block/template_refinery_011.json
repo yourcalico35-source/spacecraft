@@ -1,0 +1,326 @@
+{
+	"__comment": "Gabarit de la case 011 de refinery, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#vessel"
+	},
+	"elements": [
+		{
+			"name": "cuve A [011] [011]",
+			"from": [
+				2,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				8
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve B [011] [011]",
+			"from": [
+				8,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				14
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						14,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve C [011] [011]",
+			"from": [
+				5,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				11
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						5,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "paroi ouest [011] [011]",
+			"from": [
+				1,
+				0,
+				0
+			],
+			"to": [
+				5,
+				16,
+				13
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1,
+						0,
+						5,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						13,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "cerclage pied B [011] [011]",
+			"from": [
+				7,
+				0,
+				0
+			],
+			"to": [
+				16,
+				1,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						7,
+						4,
+						16,
+						5
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						4,
+						15,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						7,
+						0,
+						16,
+						15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage pied C ouest [011] [011]",
+			"from": [
+				5,
+				0,
+				0
+			],
+			"to": [
+				7,
+				1,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						5,
+						4,
+						7,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						0,
+						7,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 B [011] [011]",
+			"from": [
+				7,
+				15,
+				0
+			],
+			"to": [
+				16,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						7,
+						5,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						5,
+						15,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						7,
+						1,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 C ouest [011] [011]",
+			"from": [
+				5,
+				15,
+				0
+			],
+			"to": [
+				7,
+				16,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						5,
+						5,
+						7,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						5,
+						4,
+						7,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "conduite sud-ouest 2 [011]",
+			"from": [
+				1,
+				0,
+				13
+			],
+			"to": [
+				3,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				}
+			}
+		}
+	]
+}

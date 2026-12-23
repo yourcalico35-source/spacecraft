@@ -1,0 +1,27 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "count": 6,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "count": 2,
+      "ingredient": "spacecraft:nickel_ingot"
+    },
+    {
+      "ingredient": "spacecraft:silicon_wafer"
+    },
+    {
+      "count": 4,
+      "ingredient": "spacecraft:magnesium_powder"
+    },
+    {
+      "ingredient": "spacecraft:platinum_ingot"
+    }
+  ],
+  "result": {
+    "id": "spacecraft:missile"
+  },
+  "time": 120
+}

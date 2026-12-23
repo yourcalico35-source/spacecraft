@@ -1,0 +1,19 @@
+{
+  "parent": "spacecraft:block/template_large_reactor_211",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_damaged",
+    "console": "spacecraft:block/large_reactor_console_damaged",
+    "cradle": "spacecraft:block/large_reactor_cradle_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/large_reactor_cradle_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_grate": "spacecraft:block/se_grate_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_port": "spacecraft:block/se_port_damaged",
+    "sphere": "spacecraft:block/large_reactor_sphere_damaged",
+    "uranium": "spacecraft:block/large_reactor_uranium_damaged"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "spacecraft:block/template_sliding_door_lower_phase3",
+  "textures": {
+    "front": "spacecraft:block/sliding_door_front_lower_partial",
+    "side": "spacecraft:block/sliding_door_side_lower_partial",
+    "top": "spacecraft:block/sliding_door_top_partial"
+  }
+}

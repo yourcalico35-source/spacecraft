@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "spacecraft:block/construction_frame",
+    "side": "spacecraft:block/construction_frame",
+    "top": "spacecraft:block/construction_frame"
+  }
+}

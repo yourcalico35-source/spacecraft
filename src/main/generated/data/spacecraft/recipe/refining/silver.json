@@ -1,0 +1,12 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": [
+    "spacecraft:raw_silver",
+    "spacecraft:silver_ore",
+    "spacecraft:deepslate_silver_ore"
+  ],
+  "result": {
+    "id": "spacecraft:silver_ingot"
+  },
+  "time": 50
+}

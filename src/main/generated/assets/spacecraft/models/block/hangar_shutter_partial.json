@@ -1,0 +1,9 @@
+{
+  "parent": "spacecraft:block/template_hangar_shutter",
+  "textures": {
+    "front": "spacecraft:block/hangar_shutter_front_partial",
+    "side": "spacecraft:block/hangar_shutter_side_partial",
+    "slot": "spacecraft:block/hangar_shutter_slot_partial",
+    "top": "spacecraft:block/hangar_shutter_top_partial"
+  }
+}

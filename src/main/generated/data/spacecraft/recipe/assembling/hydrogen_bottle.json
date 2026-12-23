@@ -1,0 +1,19 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "ingredient": "spacecraft:nickel_ingot"
+    },
+    {
+      "ingredient": "spacecraft:cobalt_ingot"
+    }
+  ],
+  "result": {
+    "id": "spacecraft:hydrogen_bottle"
+  },
+  "time": 60
+}

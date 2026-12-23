@@ -1,0 +1,740 @@
+{
+  "variants": {
+    "build_stage=complete,facing=down,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3",
+      "x": 90
+    },
+    "build_stage=complete,facing=east,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3",
+      "y": 90
+    },
+    "build_stage=complete,facing=north,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0"
+    },
+    "build_stage=complete,facing=north,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1"
+    },
+    "build_stage=complete,facing=north,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2"
+    },
+    "build_stage=complete,facing=north,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3"
+    },
+    "build_stage=complete,facing=north,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0"
+    },
+    "build_stage=complete,facing=north,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1"
+    },
+    "build_stage=complete,facing=north,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2"
+    },
+    "build_stage=complete,facing=north,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3"
+    },
+    "build_stage=complete,facing=south,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3",
+      "y": 180
+    },
+    "build_stage=complete,facing=up,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3",
+      "x": 270
+    },
+    "build_stage=complete,facing=west,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3",
+      "y": 270
+    },
+    "build_stage=damaged,facing=down,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=east,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=north,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_damaged"
+    },
+    "build_stage=damaged,facing=north,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_damaged"
+    },
+    "build_stage=damaged,facing=north,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_damaged"
+    },
+    "build_stage=damaged,facing=north,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_damaged"
+    },
+    "build_stage=damaged,facing=north,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_damaged"
+    },
+    "build_stage=damaged,facing=north,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_damaged"
+    },
+    "build_stage=damaged,facing=north,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_damaged"
+    },
+    "build_stage=damaged,facing=north,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_damaged"
+    },
+    "build_stage=damaged,facing=south,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=up,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=west,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_damaged",
+      "y": 270
+    },
+    "build_stage=frame,facing=down,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=east,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=north,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_frame"
+    },
+    "build_stage=frame,facing=north,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_frame"
+    },
+    "build_stage=frame,facing=north,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_frame"
+    },
+    "build_stage=frame,facing=north,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_frame"
+    },
+    "build_stage=frame,facing=north,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_frame"
+    },
+    "build_stage=frame,facing=north,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_frame"
+    },
+    "build_stage=frame,facing=north,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_frame"
+    },
+    "build_stage=frame,facing=north,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_frame"
+    },
+    "build_stage=frame,facing=south,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=up,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=west,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_frame",
+      "y": 270
+    },
+    "build_stage=partial,facing=down,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=east,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=north,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_partial"
+    },
+    "build_stage=partial,facing=north,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_partial"
+    },
+    "build_stage=partial,facing=north,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_partial"
+    },
+    "build_stage=partial,facing=north,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_partial"
+    },
+    "build_stage=partial,facing=north,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_partial"
+    },
+    "build_stage=partial,facing=north,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_partial"
+    },
+    "build_stage=partial,facing=north,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_partial"
+    },
+    "build_stage=partial,facing=north,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_partial"
+    },
+    "build_stage=partial,facing=south,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=up,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=west,housing=false,phase=0": {
+      "model": "spacecraft:block/hangar_door_phase0_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,housing=false,phase=1": {
+      "model": "spacecraft:block/hangar_door_phase1_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,housing=false,phase=2": {
+      "model": "spacecraft:block/hangar_door_phase2_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,housing=false,phase=3": {
+      "model": "spacecraft:block/hangar_door_phase3_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,housing=true,phase=0": {
+      "model": "spacecraft:block/hangar_door_housing_phase0_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,housing=true,phase=1": {
+      "model": "spacecraft:block/hangar_door_housing_phase1_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,housing=true,phase=2": {
+      "model": "spacecraft:block/hangar_door_housing_phase2_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,housing=true,phase=3": {
+      "model": "spacecraft:block/hangar_door_housing_phase3_partial",
+      "y": 270
+    }
+  }
+}

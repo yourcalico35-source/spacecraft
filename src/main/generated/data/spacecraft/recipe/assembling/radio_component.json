@@ -1,0 +1,15 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "ingredient": "spacecraft:silicon_wafer"
+    }
+  ],
+  "result": {
+    "id": "spacecraft:radio_component"
+  },
+  "time": 60
+}

@@ -1,0 +1,32 @@
+{
+  "values": [
+    "spacecraft:cobalt_ore",
+    "spacecraft:deepslate_cobalt_ore",
+    "spacecraft:raw_cobalt_block",
+    "spacecraft:magnesium_ore",
+    "spacecraft:deepslate_magnesium_ore",
+    "spacecraft:raw_magnesium_block",
+    "spacecraft:silver_ore",
+    "spacecraft:deepslate_silver_ore",
+    "spacecraft:raw_silver_block",
+    "spacecraft:platinum_ore",
+    "spacecraft:deepslate_platinum_ore",
+    "spacecraft:raw_platinum_block",
+    "spacecraft:uranium_ore",
+    "spacecraft:deepslate_uranium_ore",
+    "spacecraft:raw_uranium_block",
+    "spacecraft:heavy_armor_block",
+    "spacecraft:heavy_armor_slope_1x1",
+    "spacecraft:heavy_armor_corner",
+    "spacecraft:heavy_armor_inv_corner",
+    "spacecraft:heavy_armor_half_block",
+    "spacecraft:heavy_armor_slope_2x1_base",
+    "spacecraft:heavy_armor_slope_2x1_tip",
+    "spacecraft:heavy_armor_corner_2x1_base",
+    "spacecraft:heavy_armor_corner_2x1_tip",
+    "spacecraft:heavy_armor_inv_corner_2x1_base",
+    "spacecraft:heavy_armor_inv_corner_2x1_tip",
+    "spacecraft:heavy_armor_sloped_corner",
+    "spacecraft:heavy_armor_inv_sloped_corner"
+  ]
+}

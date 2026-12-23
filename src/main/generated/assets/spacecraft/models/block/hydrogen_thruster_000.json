@@ -1,0 +1,20 @@
+{
+  "parent": "spacecraft:block/template_hydrogen_thruster_000",
+  "textures": {
+    "armor": "spacecraft:block/hydrogen_thruster_armor",
+    "common": "spacecraft:block/machine_parts",
+    "copper": "spacecraft:block/hydrogen_thruster_copper",
+    "dark": "spacecraft:block/hydrogen_thruster_dark",
+    "engine": "spacecraft:block/hydrogen_thruster_engine",
+    "frame": "spacecraft:block/machine_frame",
+    "glow": "spacecraft:block/hydrogen_thruster_glow",
+    "hazard": "spacecraft:block/hydrogen_thruster_hazard",
+    "nozzle": "spacecraft:block/hydrogen_thruster_nozzle",
+    "nozzle_col": "spacecraft:block/hydrogen_thruster_nozzle_col",
+    "nozzle_hot": "spacecraft:block/hydrogen_thruster_nozzle_hot",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/hydrogen_thruster_steel",
+    "steel": "spacecraft:block/hydrogen_thruster_steel"
+  }
+}

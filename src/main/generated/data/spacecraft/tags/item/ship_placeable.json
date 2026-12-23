@@ -1,0 +1,29 @@
+{
+  "values": [
+    "minecraft:stone",
+    "minecraft:cobblestone",
+    "minecraft:stone_bricks",
+    "minecraft:smooth_stone",
+    "minecraft:deepslate_bricks",
+    "minecraft:glass",
+    "minecraft:iron_block",
+    "minecraft:white_concrete",
+    "minecraft:light_gray_concrete",
+    "minecraft:gray_concrete",
+    "minecraft:black_concrete",
+    "minecraft:glowstone",
+    "minecraft:sea_lantern",
+    {
+      "id": "#minecraft:planks",
+      "required": false
+    },
+    {
+      "id": "#minecraft:logs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:wool",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+{
+	"__comment": "Gabarit de la case 212 de large_reactor, état active=true, découpé par tools/multicell_models.py split depuis tools/maquettes/large_reactor.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#cradle"
+	},
+	"elements": [
+		{
+			"name": "pan -11.25/123.75 [212]",
+			"from": [
+				3.926,
+				0.0193,
+				2.0117
+			],
+			"to": [
+				12.286,
+				8.2747,
+				3.5117
+			],
+			"rotation": {
+				"origin": [
+					8.106,
+					4.147,
+					2.7617
+				],
+				"x": -11.25,
+				"y": -123.75,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.07,
+						8.3777,
+						8.43,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.07,
+						16,
+						8.43
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.07,
+						14.5,
+						8.43
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -11.25/146.25 [212]",
+			"from": [
+				-1.4183,
+				0.0193,
+				7.356
+			],
+			"to": [
+				6.9417,
+				8.2747,
+				8.856
+			],
+			"rotation": {
+				"origin": [
+					2.7617,
+					4.147,
+					8.106
+				],
+				"x": -11.25,
+				"y": -146.25,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.07,
+						8.3777,
+						8.43,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.07,
+						16,
+						8.43
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.07,
+						14.5,
+						8.43
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan +11.25/123.75 [212]",
+			"from": [
+				3.926,
+				7.7253,
+				2.0117
+			],
+			"to": [
+				12.286,
+				15.9807,
+				3.5117
+			],
+			"rotation": {
+				"origin": [
+					8.106,
+					11.853,
+					2.7617
+				],
+				"x": 11.25,
+				"y": -123.75,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.07,
+						0.1223,
+						8.43,
+						8.3777
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						16,
+						0.1223,
+						14.5,
+						8.3777
+					],
+					"texture": "#sphere"
+				},
+				"west": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.07,
+						16,
+						8.43
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.07,
+						14.5,
+						8.43
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan +11.25/146.25 [212]",
+			"from": [
+				-1.4183,
+				7.7253,
+				7.356
+			],
+			"to": [
+				6.9417,
+				15.9807,
+				8.856
+			],
+			"rotation": {
+				"origin": [
+					2.7617,
+					11.853,
+					8.106
+				],
+				"x": 11.25,
+				"y": -146.25,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.07,
+						0.1223,
+						8.43,
+						8.3777
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						16,
+						0.1223,
+						14.5,
+						8.3777
+					],
+					"texture": "#sphere"
+				},
+				"west": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.07,
+						16,
+						8.43
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.07,
+						14.5,
+						8.43
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "frette basse 5 [212]",
+			"from": [
+				11.9,
+				4.4,
+				-12.385
+			],
+			"to": [
+				14,
+				5.9,
+				-3.615
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					8,
+					-8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0.115,
+						9,
+						8.885,
+						10.5
+					],
+					"texture": "#uranium"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						12.5,
+						3.5,
+						15.5
+					],
+					"texture": "#uranium"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						12.5,
+						3.5,
+						15.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "frette haute 5 [212]",
+			"from": [
+				11.9,
+				10.1,
+				-12.385
+			],
+			"to": [
+				14,
+				11.6,
+				-3.615
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					8,
+					-8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0.115,
+						9,
+						8.885,
+						10.5
+					],
+					"texture": "#uranium"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						12.5,
+						3.5,
+						15.5
+					],
+					"texture": "#uranium"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						12.5,
+						3.5,
+						15.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "lueur allumée 5 [212]",
+			"from": [
+				11.9,
+				5.9,
+				-12.225
+			],
+			"to": [
+				13.2,
+				10.1,
+				-3.775
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					8,
+					-8
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"east": {
+					"uv": [
+						0.025,
+						4.65,
+						8.475,
+						8.85
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "frette basse 6 [212]",
+			"from": [
+				-12.385,
+				4.4,
+				11.9
+			],
+			"to": [
+				-3.615,
+				5.9,
+				14
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					8,
+					-8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0.115,
+						9,
+						8.885,
+						10.5
+					],
+					"texture": "#uranium"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						12.5,
+						3.5,
+						15.5
+					],
+					"texture": "#uranium"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						12.5,
+						3.5,
+						15.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "frette haute 6 [212]",
+			"from": [
+				-12.385,
+				10.1,
+				11.9
+			],
+			"to": [
+				-3.615,
+				11.6,
+				14
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					8,
+					-8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0.115,
+						9,
+						8.885,
+						10.5
+					],
+					"texture": "#uranium"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						12.5,
+						3.5,
+						15.5
+					],
+					"texture": "#uranium"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						12.5,
+						3.5,
+						15.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "lueur allumée 6 [212]",
+			"from": [
+				-12.225,
+				5.9,
+				11.9
+			],
+			"to": [
+				-3.775,
+				10.1,
+				13.2
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					8,
+					-8
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"south": {
+					"uv": [
+						0.025,
+						4.65,
+						8.475,
+						8.85
+					],
+					"texture": "#uranium"
+				}
+			}
+		}
+	]
+}

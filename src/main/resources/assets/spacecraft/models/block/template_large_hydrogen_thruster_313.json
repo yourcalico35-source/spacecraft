@@ -1,0 +1,368 @@
+{
+	"__comment": "Gabarit de la case 313 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "platine [313]",
+			"from": [
+				0,
+				0,
+				14
+			],
+			"to": [
+				1,
+				16,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						0,
+						16,
+						16
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						1,
+						16
+					],
+					"texture": "#steel"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						2,
+						16
+					],
+					"texture": "#hazard"
+				}
+			}
+		},
+		{
+			"name": "cadre, est [313]",
+			"from": [
+				13,
+				0,
+				11
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3,
+						16
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						13,
+						0,
+						16,
+						16
+					],
+					"texture": "#steel",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#steel",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						11,
+						0,
+						16,
+						16
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "bras est [313]",
+			"from": [
+				1,
+				6,
+				12
+			],
+			"to": [
+				13,
+				10,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						6,
+						15,
+						10
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						1,
+						6,
+						13,
+						10
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						12,
+						6,
+						15,
+						10
+					],
+					"texture": "#steel"
+				},
+				"up": {
+					"uv": [
+						1,
+						12,
+						13,
+						15
+					],
+					"texture": "#steel"
+				},
+				"down": {
+					"uv": [
+						1,
+						1,
+						13,
+						4
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "conduite est [313]",
+			"from": [
+				9,
+				0,
+				4
+			],
+			"to": [
+				11,
+				14.5,
+				6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5,
+						1.5,
+						7,
+						16
+					],
+					"texture": "#copper"
+				},
+				"south": {
+					"uv": [
+						9,
+						1.5,
+						11,
+						16
+					],
+					"texture": "#copper"
+				},
+				"east": {
+					"uv": [
+						10,
+						1.5,
+						12,
+						16
+					],
+					"texture": "#copper"
+				},
+				"west": {
+					"uv": [
+						4,
+						1.5,
+						6,
+						16
+					],
+					"texture": "#copper"
+				}
+			}
+		},
+		{
+			"name": "pompe est, turbine 6 [313]",
+			"from": [
+				7.142,
+				20.5,
+				1
+			],
+			"to": [
+				10.358,
+				24.5,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8.75,
+					18.5,
+					1
+				],
+				"axis": "z",
+				"angle": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "pompe est, turbine 7 [313]",
+			"from": [
+				7.142,
+				20.5,
+				1
+			],
+			"to": [
+				10.358,
+				24.5,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8.75,
+					18.5,
+					1
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "pompe est, turbine 8 [313]",
+			"from": [
+				7.142,
+				20.5,
+				1
+			],
+			"to": [
+				10.358,
+				24.5,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8.75,
+					18.5,
+					1
+				],
+				"axis": "z",
+				"angle": 210
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

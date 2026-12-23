@@ -1,0 +1,6 @@
+{
+  "parent": "spacecraft:block/template_armor_corner",
+  "textures": {
+    "all": "spacecraft:block/light_armor_block"
+  }
+}

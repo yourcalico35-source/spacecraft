@@ -1,0 +1,14 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": [
+    "minecraft:stone",
+    "minecraft:cobblestone",
+    "minecraft:deepslate",
+    "minecraft:cobbled_deepslate"
+  ],
+  "result": {
+    "id": "spacecraft:refined_gravel"
+  },
+  "time": 20,
+  "yield": 0.5
+}

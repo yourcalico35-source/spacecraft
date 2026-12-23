@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "spacecraft:block/gatling_turret_side",
+    "east": "spacecraft:block/gatling_turret_side",
+    "north": "spacecraft:block/gatling_turret_front",
+    "particle": "spacecraft:block/gatling_turret_side",
+    "south": "spacecraft:block/gatling_turret_back",
+    "up": "spacecraft:block/gatling_turret_side",
+    "west": "spacecraft:block/gatling_turret_side"
+  }
+}

@@ -1,0 +1,638 @@
+{
+	"__comment": "Gabarit de la case 111 de large_ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_ion_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#shell"
+	},
+	"elements": [
+		{
+			"name": "coque F, haut est A [111]",
+			"from": [
+				12.781,
+				12.775,
+				1.5
+			],
+			"to": [
+				18.547,
+				14.775,
+				15.5
+			],
+			"rotation": {
+				"origin": [
+					15.664,
+					14.775,
+					1.5
+				],
+				"axis": "z",
+				"angle": -4.4764
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						5.766,
+						16
+					],
+					"texture": "#plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						5.766,
+						16
+					],
+					"texture": "#plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						5.766,
+						14
+					],
+					"texture": "#plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						5.766,
+						14
+					],
+					"texture": "#plate"
+				}
+			}
+		},
+		{
+			"name": "coque F, haut ouest A [111]",
+			"from": [
+				-2.547,
+				12.775,
+				1.5
+			],
+			"to": [
+				3.219,
+				14.775,
+				15.5
+			],
+			"rotation": {
+				"origin": [
+					0.336,
+					14.775,
+					1.5
+				],
+				"axis": "z",
+				"angle": 4.4764
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						5.766,
+						16
+					],
+					"texture": "#plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						5.766,
+						16
+					],
+					"texture": "#plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						5.766,
+						14
+					],
+					"texture": "#plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						5.766,
+						14
+					],
+					"texture": "#plate"
+				}
+			}
+		},
+		{
+			"name": "coque F, plat dessus [111]",
+			"from": [
+				3.11,
+				12.98,
+				1.5
+			],
+			"to": [
+				12.89,
+				14.98,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3.11,
+						1.02,
+						12.89,
+						3.02
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						3.11,
+						1.02,
+						12.89,
+						3.02
+					],
+					"texture": "#shell"
+				},
+				"up": {
+					"uv": [
+						3.11,
+						1.5,
+						12.89,
+						15.5
+					],
+					"texture": "#shell"
+				},
+				"down": {
+					"uv": [
+						3.11,
+						0.5,
+						12.89,
+						14.5
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "coque M, plat dessus [111]",
+			"from": [
+				3.26,
+				12.23,
+				15.5
+			],
+			"to": [
+				12.74,
+				14.23,
+				16
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						3.26,
+						15.5,
+						12.74,
+						16
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "cloison avant [111]",
+			"from": [
+				0,
+				12.5,
+				1.75
+			],
+			"to": [
+				1.5,
+				13.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14.5,
+						2.5,
+						16,
+						3.5
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "cloison avant [111]",
+			"from": [
+				14.5,
+				12.5,
+				1.75
+			],
+			"to": [
+				16,
+				13.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2.5,
+						1.5,
+						3.5
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "cloison avant [111]",
+			"from": [
+				0.5,
+				13.5,
+				1.75
+			],
+			"to": [
+				3.5,
+				14.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.5,
+						1.5,
+						15.5,
+						2.5
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "cloison avant [111]",
+			"from": [
+				12.5,
+				13.5,
+				1.75
+			],
+			"to": [
+				15.5,
+				14.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0.5,
+						1.5,
+						3.5,
+						2.5
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "échine, étage 1 [111]",
+			"from": [
+				3.6,
+				14.98,
+				2.25
+			],
+			"to": [
+				12.4,
+				15.5,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3.6,
+						0.5,
+						12.4,
+						1.02
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						3.6,
+						0.5,
+						12.4,
+						1.02
+					],
+					"texture": "#shell"
+				},
+				"east": {
+					"uv": [
+						1,
+						0.5,
+						13.75,
+						1.02
+					],
+					"texture": "#shell"
+				},
+				"west": {
+					"uv": [
+						2.25,
+						0.5,
+						15,
+						1.02
+					],
+					"texture": "#shell"
+				},
+				"up": {
+					"uv": [
+						3.6,
+						2.25,
+						12.4,
+						15
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "échine, étiquette [111]",
+			"from": [
+				4.6,
+				15.5,
+				2.75
+			],
+			"to": [
+				11.4,
+				16,
+				6.75
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						15.5,
+						6.8,
+						16
+					],
+					"texture": "#detail"
+				},
+				"east": {
+					"uv": [
+						0,
+						15.5,
+						4,
+						16
+					],
+					"texture": "#detail"
+				},
+				"west": {
+					"uv": [
+						0,
+						15.5,
+						4,
+						16
+					],
+					"texture": "#detail"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						6.8,
+						4
+					],
+					"texture": "#detail",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "échine, étage 2 [111]",
+			"from": [
+				4.6,
+				15.5,
+				6.75
+			],
+			"to": [
+				11.4,
+				16,
+				14.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4.6,
+						0,
+						11.4,
+						0.5
+					],
+					"texture": "#shell"
+				},
+				"east": {
+					"uv": [
+						1.5,
+						0,
+						9.25,
+						0.5
+					],
+					"texture": "#shell"
+				},
+				"west": {
+					"uv": [
+						6.75,
+						0,
+						14.5,
+						0.5
+					],
+					"texture": "#shell"
+				},
+				"up": {
+					"uv": [
+						4.6,
+						6.75,
+						11.4,
+						14.5
+					],
+					"texture": "#shell",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "panneau en relief F haut est [111]",
+			"from": [
+				13.381,
+				14.775,
+				2.5
+			],
+			"to": [
+				17.947,
+				15.075,
+				14.5
+			],
+			"rotation": {
+				"origin": [
+					15.664,
+					14.775,
+					1.5
+				],
+				"axis": "z",
+				"angle": -4.4764
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						4.566,
+						14.3
+					],
+					"texture": "#plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						4.566,
+						14.3
+					],
+					"texture": "#plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						12,
+						14.3
+					],
+					"texture": "#plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						12,
+						14.3
+					],
+					"texture": "#plate"
+				},
+				"up": {
+					"uv": [
+						0.6,
+						1,
+						5.166,
+						13
+					],
+					"texture": "#plate"
+				}
+			}
+		},
+		{
+			"name": "panneau en relief F haut ouest [111]",
+			"from": [
+				-1.947,
+				14.775,
+				2.5
+			],
+			"to": [
+				2.619,
+				15.075,
+				14.5
+			],
+			"rotation": {
+				"origin": [
+					0.336,
+					14.775,
+					1.5
+				],
+				"axis": "z",
+				"angle": 4.4764
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						4.566,
+						14.3
+					],
+					"texture": "#plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						4.566,
+						14.3
+					],
+					"texture": "#plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						12,
+						14.3
+					],
+					"texture": "#plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						12,
+						14.3
+					],
+					"texture": "#plate"
+				},
+				"up": {
+					"uv": [
+						0.6,
+						1,
+						5.166,
+						13
+					],
+					"texture": "#plate"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

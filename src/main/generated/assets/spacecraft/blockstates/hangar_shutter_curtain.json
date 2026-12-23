@@ -1,0 +1,852 @@
+{
+  "variants": {
+    "build_stage=complete,extent=1,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1",
+      "y": 270
+    },
+    "build_stage=complete,extent=1,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1"
+    },
+    "build_stage=complete,extent=1,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,extent=1,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1",
+      "z": 270
+    },
+    "build_stage=complete,extent=1,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=complete,extent=1,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,extent=1,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,extent=1,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1",
+      "x": 90
+    },
+    "build_stage=complete,extent=1,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,extent=1,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1",
+      "z": 180
+    },
+    "build_stage=complete,extent=1,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,extent=1,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1",
+      "z": 90
+    },
+    "build_stage=complete,extent=2,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2",
+      "y": 270
+    },
+    "build_stage=complete,extent=2,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2"
+    },
+    "build_stage=complete,extent=2,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,extent=2,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2",
+      "z": 270
+    },
+    "build_stage=complete,extent=2,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=complete,extent=2,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,extent=2,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,extent=2,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2",
+      "x": 90
+    },
+    "build_stage=complete,extent=2,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,extent=2,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2",
+      "z": 180
+    },
+    "build_stage=complete,extent=2,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,extent=2,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2",
+      "z": 90
+    },
+    "build_stage=complete,extent=3,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3",
+      "y": 270
+    },
+    "build_stage=complete,extent=3,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3"
+    },
+    "build_stage=complete,extent=3,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,extent=3,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3",
+      "z": 270
+    },
+    "build_stage=complete,extent=3,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=complete,extent=3,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,extent=3,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,extent=3,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3",
+      "x": 90
+    },
+    "build_stage=complete,extent=3,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,extent=3,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3",
+      "z": 180
+    },
+    "build_stage=complete,extent=3,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,extent=3,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3",
+      "z": 90
+    },
+    "build_stage=complete,extent=4,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4",
+      "y": 270
+    },
+    "build_stage=complete,extent=4,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4"
+    },
+    "build_stage=complete,extent=4,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,extent=4,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4",
+      "z": 270
+    },
+    "build_stage=complete,extent=4,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=complete,extent=4,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,extent=4,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,extent=4,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4",
+      "x": 90
+    },
+    "build_stage=complete,extent=4,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,extent=4,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4",
+      "z": 180
+    },
+    "build_stage=complete,extent=4,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,extent=4,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4",
+      "z": 90
+    },
+    "build_stage=damaged,extent=1,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,extent=1,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged"
+    },
+    "build_stage=damaged,extent=1,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,extent=1,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,extent=1,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,extent=1,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,extent=1,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,extent=1,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,extent=1,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,extent=1,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,extent=1,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,extent=1,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_damaged",
+      "z": 90
+    },
+    "build_stage=damaged,extent=2,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,extent=2,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged"
+    },
+    "build_stage=damaged,extent=2,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,extent=2,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,extent=2,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,extent=2,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,extent=2,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,extent=2,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,extent=2,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,extent=2,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,extent=2,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,extent=2,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_damaged",
+      "z": 90
+    },
+    "build_stage=damaged,extent=3,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,extent=3,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged"
+    },
+    "build_stage=damaged,extent=3,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,extent=3,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,extent=3,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,extent=3,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,extent=3,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,extent=3,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,extent=3,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,extent=3,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,extent=3,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,extent=3,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_damaged",
+      "z": 90
+    },
+    "build_stage=damaged,extent=4,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,extent=4,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged"
+    },
+    "build_stage=damaged,extent=4,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,extent=4,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,extent=4,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,extent=4,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,extent=4,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,extent=4,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,extent=4,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,extent=4,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,extent=4,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,extent=4,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_damaged",
+      "z": 90
+    },
+    "build_stage=frame,extent=1,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame",
+      "y": 270
+    },
+    "build_stage=frame,extent=1,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame"
+    },
+    "build_stage=frame,extent=1,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=frame,extent=1,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame",
+      "z": 270
+    },
+    "build_stage=frame,extent=1,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=frame,extent=1,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=frame,extent=1,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=frame,extent=1,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame",
+      "x": 90
+    },
+    "build_stage=frame,extent=1,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,extent=1,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame",
+      "z": 180
+    },
+    "build_stage=frame,extent=1,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=frame,extent=1,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_frame",
+      "z": 90
+    },
+    "build_stage=frame,extent=2,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame",
+      "y": 270
+    },
+    "build_stage=frame,extent=2,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame"
+    },
+    "build_stage=frame,extent=2,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=frame,extent=2,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame",
+      "z": 270
+    },
+    "build_stage=frame,extent=2,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=frame,extent=2,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=frame,extent=2,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=frame,extent=2,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame",
+      "x": 90
+    },
+    "build_stage=frame,extent=2,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,extent=2,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame",
+      "z": 180
+    },
+    "build_stage=frame,extent=2,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=frame,extent=2,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_frame",
+      "z": 90
+    },
+    "build_stage=frame,extent=3,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame",
+      "y": 270
+    },
+    "build_stage=frame,extent=3,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame"
+    },
+    "build_stage=frame,extent=3,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=frame,extent=3,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame",
+      "z": 270
+    },
+    "build_stage=frame,extent=3,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=frame,extent=3,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=frame,extent=3,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=frame,extent=3,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame",
+      "x": 90
+    },
+    "build_stage=frame,extent=3,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,extent=3,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame",
+      "z": 180
+    },
+    "build_stage=frame,extent=3,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=frame,extent=3,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_frame",
+      "z": 90
+    },
+    "build_stage=frame,extent=4,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame",
+      "y": 270
+    },
+    "build_stage=frame,extent=4,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame"
+    },
+    "build_stage=frame,extent=4,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=frame,extent=4,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame",
+      "z": 270
+    },
+    "build_stage=frame,extent=4,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=frame,extent=4,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=frame,extent=4,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=frame,extent=4,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame",
+      "x": 90
+    },
+    "build_stage=frame,extent=4,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,extent=4,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame",
+      "z": 180
+    },
+    "build_stage=frame,extent=4,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=frame,extent=4,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_frame",
+      "z": 90
+    },
+    "build_stage=partial,extent=1,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial",
+      "y": 270
+    },
+    "build_stage=partial,extent=1,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial"
+    },
+    "build_stage=partial,extent=1,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,extent=1,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial",
+      "z": 270
+    },
+    "build_stage=partial,extent=1,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,extent=1,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,extent=1,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,extent=1,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial",
+      "x": 90
+    },
+    "build_stage=partial,extent=1,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,extent=1,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial",
+      "z": 180
+    },
+    "build_stage=partial,extent=1,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,extent=1,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent1_partial",
+      "z": 90
+    },
+    "build_stage=partial,extent=2,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial",
+      "y": 270
+    },
+    "build_stage=partial,extent=2,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial"
+    },
+    "build_stage=partial,extent=2,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,extent=2,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial",
+      "z": 270
+    },
+    "build_stage=partial,extent=2,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,extent=2,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,extent=2,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,extent=2,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial",
+      "x": 90
+    },
+    "build_stage=partial,extent=2,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,extent=2,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial",
+      "z": 180
+    },
+    "build_stage=partial,extent=2,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,extent=2,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent2_partial",
+      "z": 90
+    },
+    "build_stage=partial,extent=3,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial",
+      "y": 270
+    },
+    "build_stage=partial,extent=3,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial"
+    },
+    "build_stage=partial,extent=3,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,extent=3,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial",
+      "z": 270
+    },
+    "build_stage=partial,extent=3,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,extent=3,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,extent=3,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,extent=3,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial",
+      "x": 90
+    },
+    "build_stage=partial,extent=3,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,extent=3,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial",
+      "z": 180
+    },
+    "build_stage=partial,extent=3,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,extent=3,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent3_partial",
+      "z": 90
+    },
+    "build_stage=partial,extent=4,orientation=down_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial",
+      "y": 270
+    },
+    "build_stage=partial,extent=4,orientation=down_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial"
+    },
+    "build_stage=partial,extent=4,orientation=east_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,extent=4,orientation=east_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial",
+      "z": 270
+    },
+    "build_stage=partial,extent=4,orientation=north_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,extent=4,orientation=north_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,extent=4,orientation=south_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,extent=4,orientation=south_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial",
+      "x": 90
+    },
+    "build_stage=partial,extent=4,orientation=up_x": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,extent=4,orientation=up_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial",
+      "z": 180
+    },
+    "build_stage=partial,extent=4,orientation=west_y": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,extent=4,orientation=west_z": {
+      "model": "spacecraft:block/hangar_shutter_curtain_extent4_partial",
+      "z": 90
+    }
+  }
+}

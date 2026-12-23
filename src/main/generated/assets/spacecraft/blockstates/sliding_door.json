@@ -1,0 +1,1108 @@
+{
+  "variants": {
+    "build_stage=complete,facing=down,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3",
+      "x": 90
+    },
+    "build_stage=complete,facing=east,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3",
+      "y": 90
+    },
+    "build_stage=complete,facing=north,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0"
+    },
+    "build_stage=complete,facing=north,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1"
+    },
+    "build_stage=complete,facing=north,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2"
+    },
+    "build_stage=complete,facing=north,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3"
+    },
+    "build_stage=complete,facing=north,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0"
+    },
+    "build_stage=complete,facing=north,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1"
+    },
+    "build_stage=complete,facing=north,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2"
+    },
+    "build_stage=complete,facing=north,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3"
+    },
+    "build_stage=complete,facing=north,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0"
+    },
+    "build_stage=complete,facing=north,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1"
+    },
+    "build_stage=complete,facing=north,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2"
+    },
+    "build_stage=complete,facing=north,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3"
+    },
+    "build_stage=complete,facing=south,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3",
+      "y": 180
+    },
+    "build_stage=complete,facing=up,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3",
+      "x": 270
+    },
+    "build_stage=complete,facing=west,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3",
+      "y": 270
+    },
+    "build_stage=damaged,facing=down,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=east,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=north,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_damaged"
+    },
+    "build_stage=damaged,facing=north,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_damaged"
+    },
+    "build_stage=damaged,facing=north,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_damaged"
+    },
+    "build_stage=damaged,facing=north,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_damaged"
+    },
+    "build_stage=damaged,facing=north,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_damaged"
+    },
+    "build_stage=damaged,facing=north,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_damaged"
+    },
+    "build_stage=damaged,facing=north,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_damaged"
+    },
+    "build_stage=damaged,facing=north,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_damaged"
+    },
+    "build_stage=damaged,facing=north,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_damaged"
+    },
+    "build_stage=damaged,facing=north,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_damaged"
+    },
+    "build_stage=damaged,facing=north,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_damaged"
+    },
+    "build_stage=damaged,facing=north,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_damaged"
+    },
+    "build_stage=damaged,facing=south,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=up,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=west,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_damaged",
+      "y": 270
+    },
+    "build_stage=frame,facing=down,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=east,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=north,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_frame"
+    },
+    "build_stage=frame,facing=north,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_frame"
+    },
+    "build_stage=frame,facing=north,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_frame"
+    },
+    "build_stage=frame,facing=north,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_frame"
+    },
+    "build_stage=frame,facing=north,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_frame"
+    },
+    "build_stage=frame,facing=north,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_frame"
+    },
+    "build_stage=frame,facing=north,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_frame"
+    },
+    "build_stage=frame,facing=north,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_frame"
+    },
+    "build_stage=frame,facing=north,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_frame"
+    },
+    "build_stage=frame,facing=north,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_frame"
+    },
+    "build_stage=frame,facing=north,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_frame"
+    },
+    "build_stage=frame,facing=north,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_frame"
+    },
+    "build_stage=frame,facing=south,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=up,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=west,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_frame",
+      "y": 270
+    },
+    "build_stage=partial,facing=down,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=east,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=north,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_partial"
+    },
+    "build_stage=partial,facing=north,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_partial"
+    },
+    "build_stage=partial,facing=north,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_partial"
+    },
+    "build_stage=partial,facing=north,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_partial"
+    },
+    "build_stage=partial,facing=north,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_partial"
+    },
+    "build_stage=partial,facing=north,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_partial"
+    },
+    "build_stage=partial,facing=north,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_partial"
+    },
+    "build_stage=partial,facing=north,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_partial"
+    },
+    "build_stage=partial,facing=north,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_partial"
+    },
+    "build_stage=partial,facing=north,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_partial"
+    },
+    "build_stage=partial,facing=north,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_partial"
+    },
+    "build_stage=partial,facing=north,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_partial"
+    },
+    "build_stage=partial,facing=south,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=up,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=west,half=lower,phase=0": {
+      "model": "spacecraft:block/sliding_door_lower_phase0_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=lower,phase=1": {
+      "model": "spacecraft:block/sliding_door_lower_phase1_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=lower,phase=2": {
+      "model": "spacecraft:block/sliding_door_lower_phase2_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=lower,phase=3": {
+      "model": "spacecraft:block/sliding_door_lower_phase3_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=single,phase=0": {
+      "model": "spacecraft:block/sliding_door_phase0_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=single,phase=1": {
+      "model": "spacecraft:block/sliding_door_phase1_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=single,phase=2": {
+      "model": "spacecraft:block/sliding_door_phase2_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=single,phase=3": {
+      "model": "spacecraft:block/sliding_door_phase3_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=upper,phase=0": {
+      "model": "spacecraft:block/sliding_door_upper_phase0_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=upper,phase=1": {
+      "model": "spacecraft:block/sliding_door_upper_phase1_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=upper,phase=2": {
+      "model": "spacecraft:block/sliding_door_upper_phase2_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=upper,phase=3": {
+      "model": "spacecraft:block/sliding_door_upper_phase3_partial",
+      "y": 270
+    }
+  }
+}

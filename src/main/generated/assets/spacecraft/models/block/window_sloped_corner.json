@@ -1,0 +1,9 @@
+{
+  "parent": "spacecraft:block/template_armor_sloped_corner",
+  "textures": {
+    "all": {
+      "force_translucent": true,
+      "sprite": "spacecraft:block/window_block"
+    }
+  }
+}

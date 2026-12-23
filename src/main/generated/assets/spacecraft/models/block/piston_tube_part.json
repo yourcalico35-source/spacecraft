@@ -1,0 +1,6 @@
+{
+  "parent": "spacecraft:block/template_piston_tube",
+  "textures": {
+    "tube": "spacecraft:block/piston_tube"
+  }
+}

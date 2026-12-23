@@ -1,0 +1,19 @@
+{
+  "parent": "spacecraft:block/template_large_reactor_000",
+  "textures": {
+    "common": "spacecraft:block/machine_parts",
+    "console": "spacecraft:block/large_reactor_console",
+    "cradle": "spacecraft:block/large_reactor_cradle",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/large_reactor_cradle",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_grate": "spacecraft:block/se_grate",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_port": "spacecraft:block/se_port",
+    "sphere": "spacecraft:block/large_reactor_sphere",
+    "uranium": "spacecraft:block/large_reactor_uranium"
+  }
+}

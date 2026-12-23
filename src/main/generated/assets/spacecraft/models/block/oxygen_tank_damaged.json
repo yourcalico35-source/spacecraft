@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "spacecraft:block/oxygen_tank_front_damaged",
+    "side": "spacecraft:block/oxygen_tank_side_damaged",
+    "top": "spacecraft:block/oxygen_tank_top_damaged"
+  }
+}

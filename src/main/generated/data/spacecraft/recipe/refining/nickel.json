@@ -1,0 +1,12 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": [
+    "spacecraft:raw_nickel",
+    "spacecraft:nickel_ore",
+    "spacecraft:deepslate_nickel_ore"
+  ],
+  "result": {
+    "id": "spacecraft:nickel_ingot"
+  },
+  "time": 40
+}

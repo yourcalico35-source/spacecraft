@@ -1,0 +1,414 @@
+{
+	"__comment": "Gabarit de la case 111 de refinery, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#vessel"
+	},
+	"elements": [
+		{
+			"name": "cuve A [111] [111]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				14,
+				16,
+				8
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						14,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve B [111] [111]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				8,
+				16,
+				14
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve C [111] [111]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				11,
+				16,
+				11
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						11,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						5,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cerclage pied B [111] [111]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				9,
+				1,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						4,
+						9,
+						5
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						1,
+						4,
+						16,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						9,
+						15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage pied C est [111] [111]",
+			"from": [
+				9,
+				0,
+				0
+			],
+			"to": [
+				12,
+				1,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						9,
+						4,
+						12,
+						5
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						4,
+						4,
+						16,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						9,
+						0,
+						12,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage pied A [111] [111]",
+			"from": [
+				12,
+				0,
+				0
+			],
+			"to": [
+				15,
+				1,
+				9
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						4,
+						15,
+						5
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						7,
+						4,
+						16,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						12,
+						0,
+						15,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 B [111] [111]",
+			"from": [
+				0,
+				15,
+				0
+			],
+			"to": [
+				9,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						5,
+						9,
+						6
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						1,
+						5,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						9,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 C est [111] [111]",
+			"from": [
+				9,
+				15,
+				0
+			],
+			"to": [
+				12,
+				16,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						9,
+						5,
+						12,
+						6
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						4,
+						5,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						9,
+						4,
+						12,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 A [111] [111]",
+			"from": [
+				12,
+				15,
+				0
+			],
+			"to": [
+				15,
+				16,
+				9
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						5,
+						15,
+						6
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						7,
+						5,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						12,
+						7,
+						15,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "conduite sud-est 2 [111]",
+			"from": [
+				13,
+				0,
+				13
+			],
+			"to": [
+				15,
+				16,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "spacecraft:block/template_cockpit_011",
+  "textures": {
+    "canopy": "spacecraft:block/cockpit_canopy_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "console": "spacecraft:block/cockpit_console_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "mass": "spacecraft:block/cockpit_mass_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/cockpit_mass_partial",
+    "se_chrome": "spacecraft:block/se_chrome_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_hazard": "spacecraft:block/se_hazard_partial",
+    "se_plate": "spacecraft:block/se_plate_partial",
+    "se_port": "spacecraft:block/se_port_partial",
+    "se_vent": "spacecraft:block/se_vent_partial",
+    "seat": "spacecraft:block/cockpit_seat_partial"
+  }
+}

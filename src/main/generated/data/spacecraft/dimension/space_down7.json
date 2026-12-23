@@ -1,0 +1,11 @@
+{
+  "type": "spacecraft:space",
+  "generator": {
+    "type": "spacecraft:asteroids",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "spacecraft:space"
+    },
+    "slice": -7
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#c:raw_materials/nickel",
+    "#c:raw_materials/silicon",
+    "#c:raw_materials/cobalt",
+    "#c:raw_materials/magnesium",
+    "#c:raw_materials/silver",
+    "#c:raw_materials/platinum",
+    "#c:raw_materials/uranium"
+  ]
+}

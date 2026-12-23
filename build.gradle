@@ -1,0 +1,317 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = 'spacecraft'
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"spacecraft" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+// Datagen (tache runDatagen) : sortie dans src/main/generated, ajoutee aux ressources.
+// client = true car les generateurs de modeles vanilla n'existent que cote client.
+fabricApi {
+	configureDataGeneration {
+		client = true
+		strictValidation = true
+	}
+	// GameTests Fabric dans le source set src/gametest (mod de test « spacecraft-test ») :
+	// runGameTest (serveur, branche sur check) et runClientGameTest (client, captures d'ecran).
+	configureTests {
+		createSourceSet = true
+		modId = "spacecraft-test"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// fabric-permissions-api (méta et permissions LuckPerms : limite de vaisseaux par grade, ShipLimits) : fourni par LuckPerms
+	// sur le serveur, jamais embarqué. Seule FabricPermissionsImpl l'importe, et seulement si le mod est chargé.
+	compileOnly files("libs/fabric-permissions-api-0.7.0.jar")
+
+	// Tests unitaires purs (physique, energie, orientations...)
+	testImplementation platform("org.junit:junit-bom:5.13.4")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+	// Le quota de polygones des tenues (SuitQuadBudgetTest) se compte sur leurs vrais modèles, écrits en Java côté client.
+	testImplementation sourceSets.client.output
+}
+
+// Les tests unitaires voient aussi les classes du client : ModelQuadBudgetTest compte les quads que la peinture y garde en mémoire.
+sourceSets.test {
+	compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+	runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+}
+
+// Test de compatibilite : `-PwithCompatMods` ajoute Sodium, Iris et Distant Horizons de l'instance
+// de jeu au classpath de dev (jeu non obfusque : les jars se chargent tels quels).
+// On peut restreindre la liste : `-PwithCompatMods=sodium,iris`.
+if (project.hasProperty('withCompatMods')) {
+	def wanted = project.property('withCompatMods').toString()
+	def prefixes = wanted && wanted != 'true' ? wanted.split(',')*.trim() : ['sodium', 'iris', 'DistantHorizons']
+	dependencies {
+		runtimeOnly fileTree(dir: project.property('instance_mods_dir'), includes: prefixes.collect { "${it}-*.jar" })
+	}
+}
+
+// Filtre facultatif des tests client : `-PclientTests=ShipLife,ShipPilot` (début des noms de classe), pour itérer vite.
+if (project.hasProperty('clientTests')) {
+	def clientTests = project.property('clientTests').toString()
+	tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+		jvmArgs "-Dspacecraft.clientTests=${clientTests}"
+	}
+}
+
+// Arguments JVM facultatifs du client de test, séparés par des virgules (ou des espaces) : mesures des micro-saccades avec le
+// tas du joueur et la campagne complète, `-PclientJvmArgs=-Xmx20000m,-Xms256m,-Dspacecraft.stutterFull=true`.
+if (project.hasProperty('clientJvmArgs')) {
+	def clientJvmArgs = project.property('clientJvmArgs').toString().trim().split(/[,\s]+/).toList()
+	tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+		jvmArgs clientJvmArgs
+	}
+}
+
+// Arguments JVM facultatifs du serveur de GameTest, séparés par des virgules (ou des espaces) : par exemple la sonde des
+// contacts avec les barrières des zones, `-PgameTestJvmArgs=-Dspacecraft.test.barrierProbe=true` (BarrierProbe), ou les seuils
+// stricts des tests de coût des réacteurs, lancés seuls, `-PgameTestJvmArgs=-Dspacecraft.test.strictCosts=true`
+// (docs/REACTOR_EXPLOSION_DESIGN.md, lot 6).
+if (project.hasProperty('gameTestJvmArgs')) {
+	def gameTestJvmArgs = project.property('gameTestJvmArgs').toString().trim().split(/[,\s]+/).toList()
+	tasks.matching { it.name == 'runGameTest' }.configureEach {
+		jvmArgs gameTestJvmArgs
+	}
+}
+
+// Monde neuf à chaque lancement des GameTests serveur. Sinon, build/run/gameTest/world garde les chunks de chaque lancement,
+// puisque chaque test se place à des coordonnées tirées au hasard. Le 2026-11-12, ce monde pesait 23 Go dans le dépôt
+// principal, et il rendait les tests de coût lents de façon reproductible : médiane de sixty_four_large_hydrogens à 0,47 ms
+// contre 0,24 à 0,29 ms dans un worktree neuf, pour le même code.
+def cleanGameTestWorld = tasks.register('cleanGameTestWorld', Delete) {
+	delete layout.buildDirectory.dir('run/gameTest/world')
+}
+tasks.matching { it.name == 'runGameTest' }.configureEach {
+	dependsOn cleanGameTestWorld
+}
+
+// Filtre facultatif des GameTests serveur : `-PgameTests=spacecraft-test:ship_split_game_tests_*` (selecteur vanilla
+// d'identifiants de tests : espace de noms du mod de test, classe et methode en snake_case, jokers * et ?).
+if (project.hasProperty('gameTests')) {
+	def gameTests = project.property('gameTests').toString()
+	tasks.matching { it.name == 'runGameTest' }.configureEach {
+		jvmArgs "-Dfabric-api.gametest.filter=${gameTests}"
+	}
+}
+
+// Lot « limite par défaut » (docs/OWNERSHIP.md §2.9, revue 3 de la limite, I-1) : un serveur de GameTest à part, sur un monde
+// neuf, qui ne lance que LimitDefaultsGameTests. Aucune limite n'y est jamais en usage : on y vérifie qu'avec les réglages par
+// défaut (limite à 0, aucune méta), connexion, poses et sauvegarde n'écrivent ni ship_limits.dat ni ship_bases.dat et ne font
+// aucun contrôle « nouvelle base ». Le lot principal lance aussi ce test, sans les vérifications de fichiers (d'autres tests
+// démarrent le suivi des bases). Branché sur check, après runGameTest.
+loom {
+	runs {
+		gameTestLimitDefaults {
+			inherit gameTest
+			name 'Game Test (limite par défaut)'
+			runDir 'build/run/gameTestLimitDefaults'
+			property 'fabric-api.gametest.filter', 'spacecraft-test:limit_defaults_game_tests_*'
+			property 'spacecraft.test.limitDefaults', 'true'
+			ideConfigGenerated false
+		}
+	}
+}
+
+abstract class AcceptRunEula extends DefaultTask {
+	@OutputFile
+	abstract RegularFileProperty getEulaFile()
+
+	@TaskAction
+	void write() {
+		def file = eulaFile.get().asFile
+		file.parentFile.mkdirs()
+		file.setText("eula=true${System.lineSeparator()}", 'UTF-8')
+	}
+}
+
+def acceptLimitDefaultsEula = tasks.register('acceptLimitDefaultsEula', AcceptRunEula) {
+	eulaFile = layout.buildDirectory.file('run/gameTestLimitDefaults/eula.txt')
+}
+def cleanLimitDefaultsWorld = tasks.register('cleanLimitDefaultsWorld', Delete) {
+	delete layout.buildDirectory.dir('run/gameTestLimitDefaults/world')
+}
+tasks.matching { it.name == 'runGameTestLimitDefaults' }.configureEach {
+	dependsOn acceptLimitDefaultsEula, cleanLimitDefaultsWorld
+	mustRunAfter 'runGameTest'
+}
+tasks.named('check') {
+	dependsOn 'runGameTestLimitDefaults'
+}
+
+test {
+	useJUnitPlatform()
+	// Les tests qui amorcent les registres vanilla (Bootstrap) démarrent la journalisation de Minecraft,
+	// qui écrit logs/ dans le répertoire courant : on la garde dans build/.
+	def junitDir = layout.buildDirectory.dir("junit").get().asFile
+	workingDir = junitDir
+	doFirst { junitDir.mkdirs() }
+	// Cartes PNG et statistiques du champ d'astéroïdes (AsteroidMapsTest) : build/asteroid_maps/.
+	systemProperty 'spacecraft.buildDir', layout.buildDirectory.get().asFile.absolutePath
+	// ModelQuadBudgetTest lit la référence des quads hors du mod dans les ressources du mod de test (hors de son classpath).
+	inputs.file('src/gametest/resources/spacecraft_quad_budget.properties').withPropertyName('quadBudgetReference')
+		.withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+// Identité du build du contrôle de version à la connexion (docs/ARCHITECTURE.md §5) : hash court du commit ; si l'arbre a des
+// modifications non commitées, « +dirty. » suivi d'un hash court de ces modifications (git diff HEAD, plus chemin et contenu des
+// fichiers non suivis hors ignorés), pour que deux arbres modifiés du même commit ne se confondent pas ; « unknown » sans git ou
+// hors d'un dépôt. ValueSource lue à l'exécution, à chaque build : compatible avec le cache de configuration, aucun processus
+// lancé pendant la configuration.
+abstract class GitCommitValueSource implements ValueSource<String, GitCommitValueSource.Params> {
+	interface Params extends ValueSourceParameters {
+		DirectoryProperty getRoot()
+	}
+
+	@javax.inject.Inject
+	abstract ExecOperations getExecOperations()
+
+	@Override
+	String obtain() {
+		try {
+			byte[] head = git('rev-parse', '--short=8', 'HEAD')
+			String hash = head == null ? null : new String(head, 'UTF-8').trim()
+			if (hash == null || !(hash ==~ /[0-9a-f]{4,40}/)) {
+				return 'unknown'
+			}
+			// Sans verrou optionnel : un build ne doit pas gêner une commande git lancée en même temps.
+			byte[] status = git('--no-optional-locks', 'status', '--porcelain')
+			if (status == null || status.length == 0) {
+				return hash
+			}
+			String changes = changesHash()
+			return changes == null ? hash + '+dirty' : hash + '+dirty.' + changes
+		} catch (Exception ignored) {
+			return 'unknown'
+		}
+	}
+
+	/** Hash court des modifications non commitées : diff complet (binaires compris), puis chaque fichier non suivi trié. */
+	private String changesHash() {
+		byte[] diff = git('--no-optional-locks', 'diff', 'HEAD', '--binary', '--no-ext-diff', '--no-textconv', '--no-color')
+		byte[] untracked = git('--no-optional-locks', 'ls-files', '--others', '--exclude-standard', '-z')
+		if (diff == null || untracked == null) {
+			return null
+		}
+		def digest = java.security.MessageDigest.getInstance('SHA-256')
+		update(digest, diff)
+		def root = parameters.root.get().asFile
+		def paths = new String(untracked, 'UTF-8').split('\u0000').findAll { !it.isEmpty() }.sort()
+		for (String path : paths) {
+			update(digest, path.getBytes('UTF-8'))
+			def file = new File(root, path)
+			update(digest, file.isFile() ? file.bytes : new byte[0])
+		}
+		return digest.digest().encodeHex().toString().substring(0, 8)
+	}
+
+	/** Longueur puis octets : deux suites différentes de morceaux ne donnent jamais le même flux. */
+	private static void update(java.security.MessageDigest digest, byte[] bytes) {
+		digest.update(java.nio.ByteBuffer.allocate(Long.BYTES).putLong(bytes.length).array())
+		digest.update(bytes)
+	}
+
+	private byte[] git(String... args) {
+		def root = parameters.root.get().asFile
+		def output = new ByteArrayOutputStream()
+		def result = execOperations.exec {
+			it.workingDir = root
+			it.commandLine(['git'] + args.toList())
+			it.standardOutput = output
+			it.errorOutput = new ByteArrayOutputStream()
+			it.ignoreExitValue = true
+		}
+		return result.exitValue == 0 ? output.toByteArray() : null
+	}
+}
+
+def buildCommit = providers.of(GitCommitValueSource) {
+	parameters.root = layout.projectDirectory
+}
+
+// L'identité du build va dans un fichier à part, spacecraft-build.properties (racine du jar, lu par LocalVersion), et non dans
+// fabric.mod.json : la normalisation ci-dessous l'écarte du classpath des tests, qui ne repassent pas après un simple commit.
+abstract class WriteBuildIdentity extends DefaultTask {
+	@Input
+	abstract Property<String> getCommit()
+
+	@OutputDirectory
+	abstract DirectoryProperty getOutputDir()
+
+	@TaskAction
+	void write() {
+		def file = outputDir.file('spacecraft-build.properties').get().asFile
+		file.parentFile.mkdirs()
+		file.setText("commit=${commit.get()}\n", 'UTF-8')
+	}
+}
+
+def generateBuildIdentity = tasks.register('generateBuildIdentity', WriteBuildIdentity) {
+	commit = buildCommit
+	outputDir = layout.buildDirectory.dir('generated/buildIdentity')
+}
+
+sourceSets.main.resources.srcDir(generateBuildIdentity)
+
+normalization {
+	runtimeClasspath {
+		properties('spacecraft-build.properties') {
+			ignoreProperty 'commit'
+		}
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+// Répertoire build/ des lancements de GameTests : le GameTest serveur (JVM du serveur dédié seule) y écrit son empreinte de
+// compatibilité, que le test client compare à celle du client (VersionCheckGameTests, VersionCheckDedicatedClientGameTest).
+def runBuildDir = layout.buildDirectory.get().asFile.absolutePath
+tasks.matching { it.name == 'runGameTest' || it.name == 'runClientGameTest' }.configureEach {
+	systemProperty 'spacecraft.buildDir', runBuildDir
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Copie le .jar compile dans le dossier mods/ de l'instance de jeu.
+tasks.register('deployToInstance', Copy) {
+	dependsOn tasks.named('jar')
+	from tasks.named('jar').flatMap { it.archiveFile }
+	into project.property('instance_mods_dir')
+}

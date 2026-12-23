@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "build_stage=complete,facing=east": {
+      "model": "spacecraft:block/wheel_suspension_1x1",
+      "y": 90
+    },
+    "build_stage=complete,facing=north": {
+      "model": "spacecraft:block/wheel_suspension_1x1"
+    },
+    "build_stage=complete,facing=south": {
+      "model": "spacecraft:block/wheel_suspension_1x1",
+      "y": 180
+    },
+    "build_stage=complete,facing=west": {
+      "model": "spacecraft:block/wheel_suspension_1x1",
+      "y": 270
+    },
+    "build_stage=damaged,facing=east": {
+      "model": "spacecraft:block/wheel_suspension_1x1_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=north": {
+      "model": "spacecraft:block/wheel_suspension_1x1_damaged"
+    },
+    "build_stage=damaged,facing=south": {
+      "model": "spacecraft:block/wheel_suspension_1x1_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=west": {
+      "model": "spacecraft:block/wheel_suspension_1x1_damaged",
+      "y": 270
+    },
+    "build_stage=frame,facing=east": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=north": {
+      "model": "spacecraft:block/construction_frame"
+    },
+    "build_stage=frame,facing=south": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=west": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 270
+    },
+    "build_stage=partial,facing=east": {
+      "model": "spacecraft:block/wheel_suspension_1x1_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=north": {
+      "model": "spacecraft:block/wheel_suspension_1x1_partial"
+    },
+    "build_stage=partial,facing=south": {
+      "model": "spacecraft:block/wheel_suspension_1x1_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=west": {
+      "model": "spacecraft:block/wheel_suspension_1x1_partial",
+      "y": 270
+    }
+  }
+}

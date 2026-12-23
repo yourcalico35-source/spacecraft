@@ -1,0 +1,6 @@
+{
+  "parent": "spacecraft:item/handheld_gun",
+  "textures": {
+    "layer0": "spacecraft:item/grinder"
+  }
+}

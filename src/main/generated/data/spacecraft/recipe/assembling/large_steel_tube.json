@@ -1,0 +1,14 @@
+{
+  "type": "spacecraft:assembling",
+  "basic": true,
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "minecraft:iron_ingot"
+    }
+  ],
+  "result": {
+    "id": "spacecraft:large_steel_tube"
+  },
+  "time": 40
+}

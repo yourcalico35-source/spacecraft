@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_battery_000",
+  "textures": {
+    "casing": "spacecraft:block/battery_casing_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "flank": "spacecraft:block/battery_flank_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "gauge": "spacecraft:block/battery_gauge_partial",
+    "lid": "spacecraft:block/battery_lid_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/battery_flank_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_vent": "spacecraft:block/se_vent_partial"
+  }
+}

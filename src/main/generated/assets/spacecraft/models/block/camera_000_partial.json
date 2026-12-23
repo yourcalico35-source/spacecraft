@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_camera_000_unlit",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "housing": "spacecraft:block/camera_housing_partial",
+    "optics": "spacecraft:block/camera_optics_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/camera_housing_partial",
+    "se_chrome": "spacecraft:block/se_chrome_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_plate": "spacecraft:block/se_plate_partial"
+  }
+}

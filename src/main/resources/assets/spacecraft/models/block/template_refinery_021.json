@@ -1,0 +1,428 @@
+{
+	"__comment": "Gabarit de la case 021 de refinery, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#vessel"
+	},
+	"elements": [
+		{
+			"name": "cuve A [021] [021]",
+			"from": [
+				2,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				8
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve B [021] [021]",
+			"from": [
+				8,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				14
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						14,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve C [021] [021]",
+			"from": [
+				5,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				11
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						5,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "paroi ouest [021] [021]",
+			"from": [
+				1,
+				0,
+				0
+			],
+			"to": [
+				5,
+				16,
+				13
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1,
+						0,
+						5,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						13,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 B [021] [021]",
+			"from": [
+				7,
+				0,
+				0
+			],
+			"to": [
+				16,
+				1,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						7,
+						4,
+						16,
+						5
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						4,
+						15,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						7,
+						0,
+						16,
+						15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 C ouest [021] [021]",
+			"from": [
+				5,
+				0,
+				0
+			],
+			"to": [
+				7,
+				1,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						5,
+						4,
+						7,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						0,
+						7,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y48 B [021] [021]",
+			"from": [
+				7,
+				15,
+				0
+			],
+			"to": [
+				16,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						7,
+						5,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						5,
+						15,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						7,
+						1,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y48 C ouest [021] [021]",
+			"from": [
+				5,
+				15,
+				0
+			],
+			"to": [
+				7,
+				16,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						5,
+						5,
+						7,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						5,
+						4,
+						7,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "conduite sud-ouest 3 [021]",
+			"from": [
+				1,
+				0,
+				13
+			],
+			"to": [
+				3,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "trou d'homme [021] [021]",
+			"from": [
+				12,
+				3,
+				14
+			],
+			"to": [
+				16,
+				12,
+				14.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						7,
+						12,
+						16
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						14,
+						4,
+						14.5,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						12,
+						14,
+						16,
+						14.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						12,
+						1.5,
+						16,
+						2
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "poignée du trou d'homme [021] [021]",
+			"from": [
+				14,
+				7,
+				14.5
+			],
+			"to": [
+				16,
+				8,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						14,
+						8,
+						16,
+						9
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8,
+						15,
+						9
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						14,
+						14.5,
+						16,
+						15
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						14,
+						1,
+						16,
+						1.5
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,924 @@
+{
+	"__comment": "Assembleur (fiche 01), case arrière (0,0,1) : cellule ouverte, pont roulant et bras, pièce, bac, mur-magasin, port du dos.",
+	"textures": {
+		"particle": "#panel"
+	},
+	"elements": [
+		{
+			"name": "B1 socle arriere",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				4,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#frame",
+					"rotation": 90,
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#frame",
+					"rotation": 90,
+					"cullface": "west"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#frame",
+					"rotation": 90,
+					"cullface": "south"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#panel"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#panel",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "B2 rail est",
+			"from": [
+				14,
+				14,
+				0
+			],
+			"to": [
+				16,
+				16,
+				14
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1,
+						0,
+						3,
+						14
+					],
+					"texture": "#frame",
+					"rotation": 90,
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						1,
+						0,
+						3,
+						14
+					],
+					"texture": "#frame",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						1,
+						0,
+						3,
+						14
+					],
+					"texture": "#frame",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						1,
+						0,
+						3,
+						14
+					],
+					"texture": "#frame"
+				}
+			}
+		},
+		{
+			"name": "B3 rail ouest",
+			"from": [
+				0,
+				14,
+				0
+			],
+			"to": [
+				2,
+				16,
+				14
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						1,
+						0,
+						3,
+						14
+					],
+					"texture": "#frame",
+					"rotation": 90,
+					"cullface": "west"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						3,
+						14
+					],
+					"texture": "#frame",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						1,
+						0,
+						3,
+						14
+					],
+					"texture": "#frame",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						1,
+						0,
+						3,
+						14
+					],
+					"texture": "#frame"
+				}
+			}
+		},
+		{
+			"name": "B4 etabli",
+			"from": [
+				3,
+				4,
+				0
+			],
+			"to": [
+				13,
+				6,
+				10
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						2,
+						10,
+						12
+					],
+					"texture": "#cell"
+				},
+				"east": {
+					"uv": [
+						0,
+						12,
+						10,
+						14
+					],
+					"texture": "#cell"
+				},
+				"west": {
+					"uv": [
+						2,
+						12,
+						12,
+						14
+					],
+					"texture": "#cell"
+				}
+			}
+		},
+		{
+			"name": "B5 poutre du pont roulant",
+			"from": [
+				2,
+				13,
+				4
+			],
+			"to": [
+				14,
+				16,
+				6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						0,
+						6,
+						12
+					],
+					"texture": "#frame",
+					"rotation": 90
+				},
+				"south": {
+					"uv": [
+						3,
+						0,
+						6,
+						12
+					],
+					"texture": "#frame",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame",
+					"rotation": 90,
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						3,
+						3
+					],
+					"texture": "#frame"
+				},
+				"west": {
+					"uv": [
+						1,
+						0,
+						3,
+						3
+					],
+					"texture": "#frame"
+				}
+			}
+		},
+		{
+			"name": "B6 chariot",
+			"from": [
+				6,
+				11,
+				3
+			],
+			"to": [
+				10,
+				13,
+				7
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						14,
+						2
+					],
+					"texture": "#cell"
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						14,
+						2
+					],
+					"texture": "#cell"
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						14,
+						2
+					],
+					"texture": "#cell"
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						14,
+						2
+					],
+					"texture": "#cell"
+				},
+				"up": {
+					"uv": [
+						10,
+						2,
+						14,
+						6
+					],
+					"texture": "#cell"
+				},
+				"down": {
+					"uv": [
+						10,
+						2,
+						14,
+						6
+					],
+					"texture": "#cell"
+				}
+			}
+		},
+		{
+			"name": "B7 bras",
+			"from": [
+				7,
+				9,
+				4
+			],
+			"to": [
+				9,
+				11,
+				6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						0,
+						16,
+						2
+					],
+					"texture": "#cell"
+				},
+				"south": {
+					"uv": [
+						14,
+						0,
+						16,
+						2
+					],
+					"texture": "#cell"
+				},
+				"east": {
+					"uv": [
+						14,
+						0,
+						16,
+						2
+					],
+					"texture": "#cell"
+				},
+				"west": {
+					"uv": [
+						14,
+						0,
+						16,
+						2
+					],
+					"texture": "#cell"
+				},
+				"down": {
+					"uv": [
+						14,
+						0,
+						16,
+						2
+					],
+					"texture": "#cell"
+				}
+			}
+		},
+		{
+			"name": "B8 avant-bras",
+			"from": [
+				7,
+				7,
+				4
+			],
+			"to": [
+				9,
+				9,
+				6
+			],
+			"rotation": {
+				"angle": 30,
+				"axis": "x",
+				"origin": [
+					8,
+					9,
+					5
+				]
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						2,
+						16,
+						4
+					],
+					"texture": "#cell"
+				},
+				"south": {
+					"uv": [
+						14,
+						2,
+						16,
+						4
+					],
+					"texture": "#cell"
+				},
+				"east": {
+					"uv": [
+						14,
+						2,
+						16,
+						4
+					],
+					"texture": "#cell"
+				},
+				"west": {
+					"uv": [
+						14,
+						2,
+						16,
+						4
+					],
+					"texture": "#cell"
+				},
+				"up": {
+					"uv": [
+						14,
+						2,
+						16,
+						4
+					],
+					"texture": "#cell"
+				},
+				"down": {
+					"uv": [
+						14,
+						4,
+						16,
+						6
+					],
+					"texture": "#cell"
+				}
+			}
+		},
+		{
+			"name": "B9 piece en cours",
+			"from": [
+				5,
+				6,
+				2
+			],
+			"to": [
+				11,
+				7,
+				5
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						10,
+						8,
+						16,
+						11
+					],
+					"texture": "#cell"
+				},
+				"north": {
+					"uv": [
+						10,
+						11,
+						16,
+						12
+					],
+					"texture": "#cell"
+				},
+				"south": {
+					"uv": [
+						10,
+						11,
+						16,
+						12
+					],
+					"texture": "#cell"
+				},
+				"east": {
+					"uv": [
+						10,
+						11,
+						13,
+						12
+					],
+					"texture": "#cell"
+				},
+				"west": {
+					"uv": [
+						10,
+						11,
+						13,
+						12
+					],
+					"texture": "#cell"
+				}
+			}
+		},
+		{
+			"name": "B10 bac a pieces",
+			"from": [
+				3,
+				4,
+				10
+			],
+			"to": [
+				13,
+				9,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						7,
+						13,
+						12
+					],
+					"texture": "#panel"
+				},
+				"east": {
+					"uv": [
+						4,
+						7,
+						6,
+						12
+					],
+					"texture": "#panel"
+				},
+				"west": {
+					"uv": [
+						10,
+						7,
+						12,
+						12
+					],
+					"texture": "#panel"
+				},
+				"up": {
+					"uv": [
+						1,
+						0,
+						3,
+						10
+					],
+					"texture": "#frame",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "B11 noyau du mur",
+			"from": [
+				1,
+				4,
+				12
+			],
+			"to": [
+				15,
+				15,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						1,
+						15,
+						12
+					],
+					"texture": "#panel"
+				},
+				"east": {
+					"uv": [
+						1,
+						1,
+						4,
+						12
+					],
+					"texture": "#panel"
+				},
+				"west": {
+					"uv": [
+						12,
+						1,
+						15,
+						12
+					],
+					"texture": "#panel"
+				},
+				"up": {
+					"uv": [
+						1,
+						12,
+						15,
+						15
+					],
+					"texture": "#panel"
+				},
+				"south": {
+					"uv": [
+						1,
+						1,
+						15,
+						12
+					],
+					"texture": "#panel"
+				}
+			}
+		},
+		{
+			"name": "B12 montant arriere-est",
+			"from": [
+				14,
+				4,
+				14
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame",
+					"cullface": "east"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame",
+					"cullface": "south"
+				},
+				"north": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame"
+				},
+				"west": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame"
+				},
+				"up": {
+					"uv": [
+						6,
+						0,
+						8,
+						2
+					],
+					"texture": "#frame",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "B13 montant arriere-ouest",
+			"from": [
+				0,
+				4,
+				14
+			],
+			"to": [
+				2,
+				16,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame",
+					"cullface": "west"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame",
+					"cullface": "south"
+				},
+				"north": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame"
+				},
+				"up": {
+					"uv": [
+						6,
+						0,
+						8,
+						2
+					],
+					"texture": "#frame",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "B14 lisse arriere",
+			"from": [
+				2,
+				14,
+				14
+			],
+			"to": [
+				14,
+				16,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame",
+					"rotation": 90,
+					"cullface": "south"
+				},
+				"up": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame",
+					"rotation": 90,
+					"cullface": "up"
+				},
+				"north": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						1,
+						0,
+						3,
+						12
+					],
+					"texture": "#frame",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "B15 manchon arriere",
+			"from": [
+				5,
+				5,
+				15
+			],
+			"to": [
+				11,
+				11,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						0,
+						14,
+						6
+					],
+					"texture": "#common",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						9,
+						14
+					],
+					"texture": "#common"
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						9,
+						14
+					],
+					"texture": "#common"
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						6,
+						9
+					],
+					"texture": "#common"
+				},
+				"down": {
+					"uv": [
+						0,
+						8,
+						6,
+						9
+					],
+					"texture": "#common"
+				}
+			}
+		}
+	]
+}

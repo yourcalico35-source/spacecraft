@@ -1,0 +1,8 @@
+{
+  "parent": "spacecraft:block/template_turret_head",
+  "textures": {
+    "back": "spacecraft:block/gatling_turret_head_back",
+    "front": "spacecraft:block/gatling_turret_head_front",
+    "side": "spacecraft:block/gatling_turret_head_side"
+  }
+}

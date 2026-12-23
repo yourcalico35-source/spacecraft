@@ -1,0 +1,64 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "#side"
+	},
+	"elements": [
+		{
+			"from": [3, 0, 3],
+			"to": [13, 9, 13],
+			"faces": {
+				"north": {"uv": [3, 7, 13, 16], "texture": "#front"},
+				"south": {"uv": [3, 7, 13, 16], "texture": "#back"},
+				"east": {"uv": [3, 7, 13, 16], "texture": "#side"},
+				"west": {"uv": [3, 7, 13, 16], "texture": "#side"},
+				"up": {"uv": [3, 3, 13, 13], "texture": "#side"},
+				"down": {"uv": [3, 3, 13, 13], "texture": "#side"}
+			}
+		},
+		{
+			"from": [5, 9, 5],
+			"to": [11, 11, 9],
+			"faces": {
+				"north": {"uv": [5, 1, 11, 3], "texture": "#front"},
+				"south": {"uv": [5, 1, 11, 3], "texture": "#back"},
+				"east": {"uv": [5, 1, 9, 3], "texture": "#side"},
+				"west": {"uv": [5, 1, 9, 3], "texture": "#side"},
+				"up": {"uv": [5, 5, 11, 9], "texture": "#side"}
+			}
+		},
+		{
+			"from": [4, 3, -1],
+			"to": [12, 7, 3],
+			"faces": {
+				"north": {"uv": [4, 9, 12, 13], "texture": "#side"},
+				"east": {"uv": [0, 9, 4, 13], "texture": "#side"},
+				"west": {"uv": [0, 9, 4, 13], "texture": "#side"},
+				"up": {"uv": [4, 0, 12, 4], "texture": "#side"},
+				"down": {"uv": [4, 0, 12, 4], "texture": "#side"}
+			}
+		},
+		{
+			"from": [5, 4, -8],
+			"to": [7, 6, -1],
+			"faces": {
+				"north": {"uv": [5, 2, 7, 4], "texture": "#front"},
+				"east": {"uv": [0, 6, 7, 8], "texture": "#side"},
+				"west": {"uv": [0, 6, 7, 8], "texture": "#side"},
+				"up": {"uv": [5, 0, 7, 7], "texture": "#side"},
+				"down": {"uv": [5, 0, 7, 7], "texture": "#side"}
+			}
+		},
+		{
+			"from": [9, 4, -8],
+			"to": [11, 6, -1],
+			"faces": {
+				"north": {"uv": [5, 2, 7, 4], "texture": "#front"},
+				"east": {"uv": [0, 6, 7, 8], "texture": "#side"},
+				"west": {"uv": [0, 6, 7, 8], "texture": "#side"},
+				"up": {"uv": [9, 0, 11, 7], "texture": "#side"},
+				"down": {"uv": [9, 0, 11, 7], "texture": "#side"}
+			}
+		}
+	]
+}

@@ -1,0 +1,440 @@
+{
+  "variants": {
+    "build_stage=complete,facing=down,roll=0": {
+      "model": "spacecraft:block/medical_room",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,roll=1": {
+      "model": "spacecraft:block/medical_room",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,facing=down,roll=2": {
+      "model": "spacecraft:block/medical_room",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,facing=down,roll=3": {
+      "model": "spacecraft:block/medical_room",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,facing=east,roll=0": {
+      "model": "spacecraft:block/medical_room",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,roll=1": {
+      "model": "spacecraft:block/medical_room",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=complete,facing=east,roll=2": {
+      "model": "spacecraft:block/medical_room",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,facing=east,roll=3": {
+      "model": "spacecraft:block/medical_room",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=complete,facing=north,roll=0": {
+      "model": "spacecraft:block/medical_room"
+    },
+    "build_stage=complete,facing=north,roll=1": {
+      "model": "spacecraft:block/medical_room",
+      "z": 90
+    },
+    "build_stage=complete,facing=north,roll=2": {
+      "model": "spacecraft:block/medical_room",
+      "z": 180
+    },
+    "build_stage=complete,facing=north,roll=3": {
+      "model": "spacecraft:block/medical_room",
+      "z": 270
+    },
+    "build_stage=complete,facing=south,roll=0": {
+      "model": "spacecraft:block/medical_room",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,roll=1": {
+      "model": "spacecraft:block/medical_room",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=complete,facing=south,roll=2": {
+      "model": "spacecraft:block/medical_room",
+      "x": 180
+    },
+    "build_stage=complete,facing=south,roll=3": {
+      "model": "spacecraft:block/medical_room",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=complete,facing=up,roll=0": {
+      "model": "spacecraft:block/medical_room",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,roll=1": {
+      "model": "spacecraft:block/medical_room",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=complete,facing=up,roll=2": {
+      "model": "spacecraft:block/medical_room",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=complete,facing=up,roll=3": {
+      "model": "spacecraft:block/medical_room",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=complete,facing=west,roll=0": {
+      "model": "spacecraft:block/medical_room",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,roll=1": {
+      "model": "spacecraft:block/medical_room",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,facing=west,roll=2": {
+      "model": "spacecraft:block/medical_room",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,facing=west,roll=3": {
+      "model": "spacecraft:block/medical_room",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,facing=down,roll=0": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,roll=1": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,facing=down,roll=2": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,facing=down,roll=3": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,facing=east,roll=0": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,roll=1": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=damaged,facing=east,roll=2": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,facing=east,roll=3": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=damaged,facing=north,roll=0": {
+      "model": "spacecraft:block/medical_room_damaged"
+    },
+    "build_stage=damaged,facing=north,roll=1": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "z": 90
+    },
+    "build_stage=damaged,facing=north,roll=2": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,facing=north,roll=3": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,facing=south,roll=0": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,roll=1": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=damaged,facing=south,roll=2": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 180
+    },
+    "build_stage=damaged,facing=south,roll=3": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=damaged,facing=up,roll=0": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,roll=1": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=damaged,facing=up,roll=2": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=damaged,facing=up,roll=3": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=damaged,facing=west,roll=0": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,roll=1": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,facing=west,roll=2": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,facing=west,roll=3": {
+      "model": "spacecraft:block/medical_room_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=frame,facing=down,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=frame,facing=down,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=frame,facing=down,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=frame,facing=east,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=frame,facing=east,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=frame,facing=east,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=frame,facing=north,roll=0": {
+      "model": "spacecraft:block/construction_frame"
+    },
+    "build_stage=frame,facing=north,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 90
+    },
+    "build_stage=frame,facing=north,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 180
+    },
+    "build_stage=frame,facing=north,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 270
+    },
+    "build_stage=frame,facing=south,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=frame,facing=south,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180
+    },
+    "build_stage=frame,facing=south,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=frame,facing=up,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=frame,facing=up,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=frame,facing=up,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=frame,facing=west,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=frame,facing=west,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,facing=west,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,facing=down,roll=0": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,roll=1": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,facing=down,roll=2": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,facing=down,roll=3": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,facing=east,roll=0": {
+      "model": "spacecraft:block/medical_room_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,roll=1": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=partial,facing=east,roll=2": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,facing=east,roll=3": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=partial,facing=north,roll=0": {
+      "model": "spacecraft:block/medical_room_partial"
+    },
+    "build_stage=partial,facing=north,roll=1": {
+      "model": "spacecraft:block/medical_room_partial",
+      "z": 90
+    },
+    "build_stage=partial,facing=north,roll=2": {
+      "model": "spacecraft:block/medical_room_partial",
+      "z": 180
+    },
+    "build_stage=partial,facing=north,roll=3": {
+      "model": "spacecraft:block/medical_room_partial",
+      "z": 270
+    },
+    "build_stage=partial,facing=south,roll=0": {
+      "model": "spacecraft:block/medical_room_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,roll=1": {
+      "model": "spacecraft:block/medical_room_partial",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=partial,facing=south,roll=2": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 180
+    },
+    "build_stage=partial,facing=south,roll=3": {
+      "model": "spacecraft:block/medical_room_partial",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=partial,facing=up,roll=0": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,roll=1": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=partial,facing=up,roll=2": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=partial,facing=up,roll=3": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=partial,facing=west,roll=0": {
+      "model": "spacecraft:block/medical_room_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,roll=1": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,facing=west,roll=2": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,facing=west,roll=3": {
+      "model": "spacecraft:block/medical_room_partial",
+      "x": 270,
+      "z": 270
+    }
+  }
+}

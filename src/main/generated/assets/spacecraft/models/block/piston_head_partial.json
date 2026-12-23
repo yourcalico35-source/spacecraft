@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "spacecraft:block/piston_head_side_partial",
+    "east": "spacecraft:block/piston_head_side_partial",
+    "north": "spacecraft:block/piston_head_front_partial",
+    "particle": "spacecraft:block/piston_head_side_partial",
+    "south": "spacecraft:block/piston_head_back_partial",
+    "up": "spacecraft:block/piston_head_side_partial",
+    "west": "spacecraft:block/piston_head_side_partial"
+  }
+}

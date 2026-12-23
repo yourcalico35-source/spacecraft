@@ -1,0 +1,396 @@
+{
+	"__comment": "Gabarit de la case 101 de large_ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_ion_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#shell"
+	},
+	"elements": [
+		{
+			"name": "coque F, bas est A [101]",
+			"from": [
+				12.781,
+				-0.775,
+				1.5
+			],
+			"to": [
+				18.547,
+				1.225,
+				15.5
+			],
+			"rotation": {
+				"origin": [
+					15.664,
+					1.225,
+					1.5
+				],
+				"axis": "z",
+				"angle": -175.5236
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						5.766,
+						16
+					],
+					"texture": "#plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						5.766,
+						16
+					],
+					"texture": "#plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						5.766,
+						14
+					],
+					"texture": "#plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						5.766,
+						14
+					],
+					"texture": "#plate"
+				}
+			}
+		},
+		{
+			"name": "coque F, bas ouest A [101]",
+			"from": [
+				-2.547,
+				-0.775,
+				1.5
+			],
+			"to": [
+				3.219,
+				1.225,
+				15.5
+			],
+			"rotation": {
+				"origin": [
+					0.336,
+					1.225,
+					1.5
+				],
+				"axis": "z",
+				"angle": -184.4764
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						5.766,
+						16
+					],
+					"texture": "#plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						5.766,
+						16
+					],
+					"texture": "#plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						5.766,
+						14
+					],
+					"texture": "#plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						5.766,
+						14
+					],
+					"texture": "#plate"
+				}
+			}
+		},
+		{
+			"name": "coque F, plat dessous [101]",
+			"from": [
+				3.11,
+				1.02,
+				1.5
+			],
+			"to": [
+				12.89,
+				3.02,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3.11,
+						12.98,
+						12.89,
+						14.98
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						3.11,
+						12.98,
+						12.89,
+						14.98
+					],
+					"texture": "#shell"
+				},
+				"up": {
+					"uv": [
+						3.11,
+						1.5,
+						12.89,
+						15.5
+					],
+					"texture": "#shell"
+				},
+				"down": {
+					"uv": [
+						3.11,
+						0.5,
+						12.89,
+						14.5
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "coque M, plat dessous [101]",
+			"from": [
+				3.26,
+				1.77,
+				15.5
+			],
+			"to": [
+				12.74,
+				3.77,
+				16
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						3.26,
+						0,
+						12.74,
+						0.5
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "cloison avant [101]",
+			"from": [
+				0.5,
+				1.5,
+				1.75
+			],
+			"to": [
+				3.5,
+				2.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.5,
+						13.5,
+						15.5,
+						14.5
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "cloison avant [101]",
+			"from": [
+				12.5,
+				1.5,
+				1.75
+			],
+			"to": [
+				15.5,
+				2.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0.5,
+						13.5,
+						3.5,
+						14.5
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "cloison avant [101]",
+			"from": [
+				0,
+				2.5,
+				1.75
+			],
+			"to": [
+				1.5,
+				3.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14.5,
+						12.5,
+						16,
+						13.5
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "cloison avant [101]",
+			"from": [
+				14.5,
+				2.5,
+				1.75
+			],
+			"to": [
+				16,
+				3.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12.5,
+						1.5,
+						13.5
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "quille avant [101]",
+			"from": [
+				4,
+				0.52,
+				3
+			],
+			"to": [
+				12,
+				1.02,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						14.98,
+						12,
+						15.48
+					],
+					"texture": "#dark"
+				},
+				"south": {
+					"uv": [
+						4,
+						14.98,
+						12,
+						15.48
+					],
+					"texture": "#dark"
+				},
+				"east": {
+					"uv": [
+						1,
+						14.98,
+						13,
+						15.48
+					],
+					"texture": "#dark"
+				},
+				"west": {
+					"uv": [
+						3,
+						14.98,
+						15,
+						15.48
+					],
+					"texture": "#dark"
+				},
+				"down": {
+					"uv": [
+						4,
+						1,
+						12,
+						13
+					],
+					"texture": "#dark"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

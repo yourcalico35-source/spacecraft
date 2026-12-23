@@ -1,0 +1,249 @@
+{
+	"__comment": "Gabarit sans émission de la case 110 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "gorge [110]",
+			"from": [
+				8,
+				0,
+				13.5
+			],
+			"to": [
+				16,
+				4,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						8,
+						16
+					],
+					"texture": "#glow_11"
+				}
+			}
+		},
+		{
+			"name": "gorge [110]",
+			"from": [
+				6,
+				4,
+				13.5
+			],
+			"to": [
+				16,
+				12,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4,
+						10,
+						12
+					],
+					"texture": "#glow_11"
+				}
+			}
+		},
+		{
+			"name": "gorge [110]",
+			"from": [
+				8,
+				12,
+				13.5
+			],
+			"to": [
+				16,
+				16,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						4
+					],
+					"texture": "#glow_11"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [110]",
+			"from": [
+				0,
+				0,
+				13.5
+			],
+			"to": [
+				8,
+				1,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						15,
+						16,
+						16
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [110]",
+			"from": [
+				0,
+				1,
+				13.5
+			],
+			"to": [
+				8,
+				4,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						12,
+						16,
+						15
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [110]",
+			"from": [
+				0,
+				4,
+				13.5
+			],
+			"to": [
+				6,
+				6,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						10,
+						16,
+						12
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [110]",
+			"from": [
+				0,
+				6,
+				13.5
+			],
+			"to": [
+				6,
+				10,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						6,
+						16,
+						10
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [110]",
+			"from": [
+				0,
+				10,
+				13.5
+			],
+			"to": [
+				6,
+				12,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						4,
+						16,
+						6
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [110]",
+			"from": [
+				0,
+				12,
+				13.5
+			],
+			"to": [
+				8,
+				15,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						1,
+						16,
+						4
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [110]",
+			"from": [
+				0,
+				15,
+				13.5
+			],
+			"to": [
+				8,
+				16,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						16,
+						1
+					],
+					"texture": "#dark"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

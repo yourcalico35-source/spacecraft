@@ -1,0 +1,357 @@
+{
+	"__comment": "Gabarit de la case 003 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "platine [003]",
+			"from": [
+				15,
+				4,
+				14
+			],
+			"to": [
+				16,
+				16,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1,
+						12
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						15,
+						0,
+						16,
+						12
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						14,
+						0,
+						15,
+						12
+					],
+					"texture": "#hazard"
+				},
+				"down": {
+					"uv": [
+						15,
+						1,
+						16,
+						2
+					],
+					"texture": "#hazard"
+				}
+			}
+		},
+		{
+			"name": "cadre, ouest [003]",
+			"from": [
+				0,
+				0,
+				11
+			],
+			"to": [
+				3,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13,
+						0,
+						16,
+						16
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						3,
+						16
+					],
+					"texture": "#steel",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						11,
+						0,
+						16,
+						16
+					],
+					"texture": "#steel",
+					"cullface": "west"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						3,
+						5
+					],
+					"texture": "#steel",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "raccord ouest [003]",
+			"from": [
+				2,
+				4,
+				3
+			],
+			"to": [
+				8,
+				12,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						4,
+						14,
+						12
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						2,
+						4,
+						8,
+						12
+					],
+					"texture": "#steel"
+				},
+				"east": {
+					"uv": [
+						5,
+						4,
+						13,
+						12
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						3,
+						4,
+						11,
+						12
+					],
+					"texture": "#steel"
+				},
+				"up": {
+					"uv": [
+						2,
+						3,
+						8,
+						11
+					],
+					"texture": "#steel"
+				},
+				"down": {
+					"uv": [
+						2,
+						5,
+						8,
+						13
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "cadre, bas [003]",
+			"from": [
+				3,
+				0,
+				11
+			],
+			"to": [
+				16,
+				3,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13,
+						13,
+						16
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						3,
+						13,
+						16,
+						16
+					],
+					"texture": "#steel",
+					"cullface": "south"
+				},
+				"up": {
+					"uv": [
+						3,
+						11,
+						16,
+						16
+					],
+					"texture": "#steel"
+				},
+				"down": {
+					"uv": [
+						3,
+						0,
+						16,
+						5
+					],
+					"texture": "#steel",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "conduite ouest [003]",
+			"from": [
+				5,
+				12,
+				4
+			],
+			"to": [
+				7,
+				16,
+				6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						0,
+						11,
+						4
+					],
+					"texture": "#copper"
+				},
+				"south": {
+					"uv": [
+						5,
+						0,
+						7,
+						4
+					],
+					"texture": "#copper"
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						12,
+						4
+					],
+					"texture": "#copper"
+				},
+				"west": {
+					"uv": [
+						4,
+						0,
+						6,
+						4
+					],
+					"texture": "#copper"
+				}
+			}
+		},
+		{
+			"name": "port ouest [003]",
+			"from": [
+				0,
+				5,
+				5
+			],
+			"to": [
+				2,
+				11,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						8,
+						8,
+						14
+					],
+					"texture": "#common"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						10,
+						14
+					],
+					"texture": "#common"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#common",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						8,
+						8,
+						10,
+						14
+					],
+					"texture": "#common"
+				},
+				"down": {
+					"uv": [
+						8,
+						8,
+						10,
+						14
+					],
+					"texture": "#common"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

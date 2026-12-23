@@ -1,0 +1,671 @@
+{
+	"__comment": "Gabarit de la case 100 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "gorge [100]",
+			"from": [
+				12,
+				14,
+				13.5
+			],
+			"to": [
+				16,
+				16,
+				14
+			],
+			"light_emission": 9,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						2
+					],
+					"texture": "#glow_10"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				14,
+				2,
+				13.5
+			],
+			"to": [
+				16,
+				3,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13,
+						2,
+						14
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				9,
+				3,
+				13.5
+			],
+			"to": [
+				16,
+				4,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						7,
+						13
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				7,
+				4,
+				13.5
+			],
+			"to": [
+				16,
+				5,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						11,
+						9,
+						12
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				5,
+				5,
+				13.5
+			],
+			"to": [
+				16,
+				6,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						11,
+						11
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				3,
+				6,
+				13.5
+			],
+			"to": [
+				16,
+				7,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						9,
+						13,
+						10
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				2,
+				7,
+				13.5
+			],
+			"to": [
+				16,
+				8,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						14,
+						9
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				1,
+				8,
+				13.5
+			],
+			"to": [
+				16,
+				9,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						7,
+						15,
+						8
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				0,
+				9,
+				13.5
+			],
+			"to": [
+				16,
+				10,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6,
+						16,
+						7
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				0,
+				10,
+				13.5
+			],
+			"to": [
+				16,
+				11,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5,
+						16,
+						6
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				0,
+				11,
+				13.5
+			],
+			"to": [
+				16,
+				13,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						3,
+						16,
+						5
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				0,
+				13,
+				13.5
+			],
+			"to": [
+				16,
+				14,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2,
+						16,
+						3
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				0,
+				14,
+				13.5
+			],
+			"to": [
+				12,
+				15,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						1,
+						16,
+						2
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [100]",
+			"from": [
+				0,
+				15,
+				13.5
+			],
+			"to": [
+				12,
+				16,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						16,
+						1
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "cloche, sortie 13 [100]",
+			"from": [
+				-0.5934,
+				5.6444,
+				0.131
+			],
+			"to": [
+				4.1066,
+				7.6444,
+				13.954
+			],
+			"rotation": {
+				"origin": [
+					1.7566,
+					6.6444,
+					7.0425
+				],
+				"x": 3.318,
+				"y": 0,
+				"z": 140.625
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						8,
+						16
+					],
+					"texture": "#nozzle_hot"
+				},
+				"south": {
+					"uv": [
+						0,
+						13.323,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						12.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				}
+			}
+		},
+		{
+			"name": "cloche, sortie 14 [100]",
+			"from": [
+				3.0662,
+				3.1991,
+				0.131
+			],
+			"to": [
+				7.7662,
+				5.1991,
+				13.954
+			],
+			"rotation": {
+				"origin": [
+					5.4162,
+					4.1991,
+					7.0425
+				],
+				"x": 3.318,
+				"y": 0,
+				"z": 151.875
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						8,
+						16
+					],
+					"texture": "#nozzle_hot"
+				},
+				"south": {
+					"uv": [
+						0,
+						13.323,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						12.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				}
+			}
+		},
+		{
+			"name": "cloche, sortie 15 [100]",
+			"from": [
+				7.1325,
+				1.5148,
+				0.131
+			],
+			"to": [
+				11.8325,
+				3.5148,
+				13.954
+			],
+			"rotation": {
+				"origin": [
+					9.4825,
+					2.5148,
+					7.0425
+				],
+				"x": 3.318,
+				"y": 0,
+				"z": 163.125
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						8,
+						16
+					],
+					"texture": "#nozzle_hot"
+				},
+				"south": {
+					"uv": [
+						0,
+						13.323,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						12.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				}
+			}
+		},
+		{
+			"name": "cloche, sortie 16 [100]",
+			"from": [
+				11.4493,
+				0.6561,
+				0.131
+			],
+			"to": [
+				16.1493,
+				2.6561,
+				13.954
+			],
+			"rotation": {
+				"origin": [
+					13.7993,
+					1.6561,
+					7.0425
+				],
+				"x": 3.318,
+				"y": 0,
+				"z": 174.375
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						8,
+						16
+					],
+					"texture": "#nozzle_hot"
+				},
+				"south": {
+					"uv": [
+						0,
+						13.323,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						13.823
+					],
+					"texture": "#nozzle_hot",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						12.7,
+						13.823
+					],
+					"texture": "#nozzle_hot"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

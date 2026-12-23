@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "spacecraft:block/ship_welder_side_damaged",
+    "east": "spacecraft:block/ship_welder_side_damaged",
+    "north": "spacecraft:block/ship_welder_front_damaged",
+    "particle": "spacecraft:block/ship_welder_side_damaged",
+    "south": "spacecraft:block/ship_welder_back_damaged",
+    "up": "spacecraft:block/ship_welder_side_damaged",
+    "west": "spacecraft:block/ship_welder_side_damaged"
+  }
+}

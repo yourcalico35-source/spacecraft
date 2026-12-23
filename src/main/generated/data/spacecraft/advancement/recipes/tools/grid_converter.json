@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_computer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "spacecraft:computer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spacecraft:grid_converter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_computer"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spacecraft:grid_converter"
+    ]
+  }
+}

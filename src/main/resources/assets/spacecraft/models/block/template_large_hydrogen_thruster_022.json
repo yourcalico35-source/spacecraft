@@ -1,0 +1,972 @@
+{
+	"__comment": "Gabarit de la case 022 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "pompe ouest, entrée [022]",
+			"from": [
+				5.25,
+				0.5,
+				0
+			],
+			"to": [
+				9.25,
+				4.5,
+				0.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15.5,
+						11.5,
+						16,
+						15.5
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						0,
+						11.5,
+						0.5,
+						15.5
+					],
+					"texture": "#steel"
+				},
+				"up": {
+					"uv": [
+						5.25,
+						0,
+						9.25,
+						0.5
+					],
+					"texture": "#steel"
+				},
+				"down": {
+					"uv": [
+						5.25,
+						15.5,
+						9.25,
+						16
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, carter [022]",
+			"from": [
+				1.5,
+				0,
+				7
+			],
+			"to": [
+				3.75,
+				5.5,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.25,
+						10.5,
+						14.5,
+						16
+					],
+					"texture": "#armor"
+				},
+				"south": {
+					"uv": [
+						1.5,
+						10.5,
+						3.75,
+						16
+					],
+					"texture": "#armor"
+				},
+				"west": {
+					"uv": [
+						7,
+						10.5,
+						15,
+						16
+					],
+					"texture": "#armor"
+				},
+				"up": {
+					"uv": [
+						1.5,
+						7,
+						3.75,
+						15
+					],
+					"texture": "#armor"
+				}
+			}
+		},
+		{
+			"name": "refoulement ouest [022]",
+			"from": [
+				6.25,
+				9,
+				3
+			],
+			"to": [
+				8.25,
+				11,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7.75,
+						5,
+						9.75,
+						7
+					],
+					"texture": "#copper"
+				},
+				"east": {
+					"uv": [
+						0,
+						5,
+						13,
+						7
+					],
+					"texture": "#copper"
+				},
+				"west": {
+					"uv": [
+						3,
+						5,
+						16,
+						7
+					],
+					"texture": "#copper"
+				},
+				"up": {
+					"uv": [
+						6.25,
+						3,
+						8.25,
+						16
+					],
+					"texture": "#copper"
+				},
+				"down": {
+					"uv": [
+						6.25,
+						0,
+						8.25,
+						13
+					],
+					"texture": "#copper"
+				}
+			}
+		},
+		{
+			"name": "cloche, arrière 6 [022]",
+			"from": [
+				13.576,
+				-0.0161,
+				-2.614
+			],
+			"to": [
+				17.744,
+				1.4839,
+				13.051
+			],
+			"rotation": {
+				"origin": [
+					15.66,
+					0.7339,
+					5.2185
+				],
+				"x": 14.001,
+				"y": 0,
+				"z": 61.875
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						0.5
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						15.665
+					],
+					"texture": "#nozzle"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, volute 1 [022]",
+			"from": [
+				5.441,
+				4.5,
+				0.5
+			],
+			"to": [
+				9.059,
+				9.25,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.618,
+						4.5
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, volute 2 [022]",
+			"from": [
+				5.441,
+				4.5,
+				0.5
+			],
+			"to": [
+				9.059,
+				9.25,
+				5
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					0.5
+				],
+				"axis": "z",
+				"angle": 30
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.618,
+						4.5
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, volute 3 [022]",
+			"from": [
+				5.441,
+				4.5,
+				0.5
+			],
+			"to": [
+				9.059,
+				9.25,
+				5
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					0.5
+				],
+				"axis": "z",
+				"angle": 60
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.618,
+						4.5
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, volute 4 [022]",
+			"from": [
+				5.441,
+				4.5,
+				0.5
+			],
+			"to": [
+				9.059,
+				9.25,
+				5
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					0.5
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.618,
+						4.5
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, volute 5 [022]",
+			"from": [
+				5.441,
+				4.5,
+				0.5
+			],
+			"to": [
+				9.059,
+				9.25,
+				5
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					0.5
+				],
+				"axis": "z",
+				"angle": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.618,
+						4.5
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, volute 9 [022]",
+			"from": [
+				5.441,
+				4.5,
+				0.5
+			],
+			"to": [
+				9.059,
+				9.25,
+				5
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					0.5
+				],
+				"axis": "z",
+				"angle": 240
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.618,
+						4.5
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, volute 10 [022]",
+			"from": [
+				5.441,
+				4.5,
+				0.5
+			],
+			"to": [
+				9.059,
+				9.25,
+				5
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					0.5
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.618,
+						4.5
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, volute 11 [022]",
+			"from": [
+				5.441,
+				4.5,
+				0.5
+			],
+			"to": [
+				9.059,
+				9.25,
+				5
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					0.5
+				],
+				"axis": "z",
+				"angle": 300
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.618,
+						4.5
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, volute 12 [022]",
+			"from": [
+				5.441,
+				4.5,
+				0.5
+			],
+			"to": [
+				9.059,
+				9.25,
+				5
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					0.5
+				],
+				"axis": "z",
+				"angle": 330
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.618,
+						12.75
+					],
+					"texture": "#pump"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.618,
+						4.5
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, corps 1 [022]",
+			"from": [
+				5.91,
+				4.5,
+				5
+			],
+			"to": [
+				8.59,
+				7.5,
+				16
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.68,
+						11
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, corps 2 [022]",
+			"from": [
+				5.91,
+				4.5,
+				5
+			],
+			"to": [
+				8.59,
+				7.5,
+				17
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					5
+				],
+				"axis": "z",
+				"angle": 30
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.68,
+						12
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, corps 3 [022]",
+			"from": [
+				5.91,
+				4.5,
+				5
+			],
+			"to": [
+				8.59,
+				7.5,
+				17
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					5
+				],
+				"axis": "z",
+				"angle": 60
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.68,
+						12
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, corps 4 [022]",
+			"from": [
+				5.91,
+				4.5,
+				5
+			],
+			"to": [
+				8.59,
+				7.5,
+				17
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					5
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.68,
+						12
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, corps 5 [022]",
+			"from": [
+				5.91,
+				4.5,
+				5
+			],
+			"to": [
+				8.59,
+				7.5,
+				17
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					5
+				],
+				"axis": "z",
+				"angle": 120
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.68,
+						12
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, corps 9 [022]",
+			"from": [
+				5.91,
+				4.5,
+				5
+			],
+			"to": [
+				8.59,
+				7.5,
+				17
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					5
+				],
+				"axis": "z",
+				"angle": 240
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.68,
+						12
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, corps 10 [022]",
+			"from": [
+				5.91,
+				4.5,
+				5
+			],
+			"to": [
+				8.59,
+				7.5,
+				17
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					5
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.68,
+						12
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, corps 11 [022]",
+			"from": [
+				5.91,
+				4.5,
+				5
+			],
+			"to": [
+				8.59,
+				7.5,
+				17
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					5
+				],
+				"axis": "z",
+				"angle": 300
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.68,
+						12
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, corps 12 [022]",
+			"from": [
+				5.91,
+				4.5,
+				5
+			],
+			"to": [
+				8.59,
+				7.5,
+				17
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					5
+				],
+				"axis": "z",
+				"angle": 330
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.68,
+						12
+					],
+					"texture": "#pump"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "spacecraft:block/event_controller_front_active",
+    "side": "spacecraft:block/event_controller_side",
+    "top": "spacecraft:block/event_controller_top"
+  }
+}

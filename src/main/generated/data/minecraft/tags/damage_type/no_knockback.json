@@ -1,0 +1,9 @@
+{
+  "values": [
+    "spacecraft:asphyxiation",
+    "spacecraft:bullet",
+    "spacecraft:ship_crash",
+    "spacecraft:impact",
+    "spacecraft:thruster_flame"
+  ]
+}

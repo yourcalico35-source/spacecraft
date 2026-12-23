@@ -1,0 +1,14 @@
+{
+  "type": "spacecraft:assembling",
+  "basic": true,
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "minecraft:iron_ingot"
+    }
+  ],
+  "result": {
+    "id": "spacecraft:steel_plate"
+  },
+  "time": 40
+}

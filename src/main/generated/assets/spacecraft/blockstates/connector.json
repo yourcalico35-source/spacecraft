@@ -1,0 +1,1312 @@
+{
+  "variants": {
+    "build_stage=complete,facing=down,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,facing=down,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,facing=down,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,facing=down,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,facing=down,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,facing=down,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,facing=down,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector",
+      "x": 90
+    },
+    "build_stage=complete,facing=down,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,facing=down,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,facing=down,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,facing=east,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_locked",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=complete,facing=east,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,facing=east,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=complete,facing=east,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_ready",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=complete,facing=east,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,facing=east,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=complete,facing=east,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector",
+      "y": 90
+    },
+    "build_stage=complete,facing=east,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=complete,facing=east,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,facing=east,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=complete,facing=north,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_locked"
+    },
+    "build_stage=complete,facing=north,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_locked",
+      "z": 90
+    },
+    "build_stage=complete,facing=north,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_locked",
+      "z": 180
+    },
+    "build_stage=complete,facing=north,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_locked",
+      "z": 270
+    },
+    "build_stage=complete,facing=north,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_ready"
+    },
+    "build_stage=complete,facing=north,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_ready",
+      "z": 90
+    },
+    "build_stage=complete,facing=north,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_ready",
+      "z": 180
+    },
+    "build_stage=complete,facing=north,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_ready",
+      "z": 270
+    },
+    "build_stage=complete,facing=north,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector"
+    },
+    "build_stage=complete,facing=north,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector",
+      "z": 90
+    },
+    "build_stage=complete,facing=north,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector",
+      "z": 180
+    },
+    "build_stage=complete,facing=north,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector",
+      "z": 270
+    },
+    "build_stage=complete,facing=south,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_locked",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_locked",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=complete,facing=south,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 180
+    },
+    "build_stage=complete,facing=south,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_locked",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=complete,facing=south,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_ready",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_ready",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=complete,facing=south,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 180
+    },
+    "build_stage=complete,facing=south,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_ready",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=complete,facing=south,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector",
+      "y": 180
+    },
+    "build_stage=complete,facing=south,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=complete,facing=south,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector",
+      "x": 180
+    },
+    "build_stage=complete,facing=south,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=complete,facing=up,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=complete,facing=up,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=complete,facing=up,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=complete,facing=up,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=complete,facing=up,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=complete,facing=up,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=complete,facing=up,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector",
+      "x": 270
+    },
+    "build_stage=complete,facing=up,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=complete,facing=up,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=complete,facing=up,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=complete,facing=west,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_locked",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,facing=west,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,facing=west,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_locked",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=complete,facing=west,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_ready",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,facing=west,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,facing=west,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_ready",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=complete,facing=west,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector",
+      "y": 270
+    },
+    "build_stage=complete,facing=west,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,facing=west,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,facing=west,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,facing=down,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,facing=down,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,facing=down,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,facing=down,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,facing=down,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,facing=down,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,facing=down,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,facing=down,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,facing=down,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,facing=down,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,facing=east,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=damaged,facing=east,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,facing=east,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=damaged,facing=east,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=damaged,facing=east,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,facing=east,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=damaged,facing=east,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=damaged,facing=east,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,facing=east,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=damaged,facing=north,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_damaged"
+    },
+    "build_stage=damaged,facing=north,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "z": 90
+    },
+    "build_stage=damaged,facing=north,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,facing=north,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,facing=north,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_damaged"
+    },
+    "build_stage=damaged,facing=north,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "z": 90
+    },
+    "build_stage=damaged,facing=north,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,facing=north,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,facing=north,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_damaged"
+    },
+    "build_stage=damaged,facing=north,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "z": 90
+    },
+    "build_stage=damaged,facing=north,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,facing=north,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,facing=south,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=damaged,facing=south,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 180
+    },
+    "build_stage=damaged,facing=south,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=damaged,facing=south,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=damaged,facing=south,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 180
+    },
+    "build_stage=damaged,facing=south,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=damaged,facing=south,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=damaged,facing=south,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 180
+    },
+    "build_stage=damaged,facing=south,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=damaged,facing=up,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=damaged,facing=up,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=damaged,facing=up,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=damaged,facing=up,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=damaged,facing=up,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=damaged,facing=up,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=damaged,facing=up,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,facing=up,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=damaged,facing=up,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=damaged,facing=up,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=damaged,facing=west,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,facing=west,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,facing=west,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,facing=west,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,facing=west,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,facing=west,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,facing=west,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,facing=west,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,facing=west,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=frame,facing=down,link=locked,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,link=locked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=frame,facing=down,link=locked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=frame,facing=down,link=locked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=frame,facing=down,link=ready,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,link=ready,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=frame,facing=down,link=ready,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=frame,facing=down,link=ready,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=frame,facing=down,link=unlinked,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90
+    },
+    "build_stage=frame,facing=down,link=unlinked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=frame,facing=down,link=unlinked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=frame,facing=down,link=unlinked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=frame,facing=east,link=locked,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,link=locked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=frame,facing=east,link=locked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=frame,facing=east,link=locked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=frame,facing=east,link=ready,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,link=ready,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=frame,facing=east,link=ready,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=frame,facing=east,link=ready,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=frame,facing=east,link=unlinked,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 90
+    },
+    "build_stage=frame,facing=east,link=unlinked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=frame,facing=east,link=unlinked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=frame,facing=east,link=unlinked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=frame,facing=north,link=locked,roll=0": {
+      "model": "spacecraft:block/construction_frame"
+    },
+    "build_stage=frame,facing=north,link=locked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 90
+    },
+    "build_stage=frame,facing=north,link=locked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 180
+    },
+    "build_stage=frame,facing=north,link=locked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 270
+    },
+    "build_stage=frame,facing=north,link=ready,roll=0": {
+      "model": "spacecraft:block/construction_frame"
+    },
+    "build_stage=frame,facing=north,link=ready,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 90
+    },
+    "build_stage=frame,facing=north,link=ready,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 180
+    },
+    "build_stage=frame,facing=north,link=ready,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 270
+    },
+    "build_stage=frame,facing=north,link=unlinked,roll=0": {
+      "model": "spacecraft:block/construction_frame"
+    },
+    "build_stage=frame,facing=north,link=unlinked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 90
+    },
+    "build_stage=frame,facing=north,link=unlinked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 180
+    },
+    "build_stage=frame,facing=north,link=unlinked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "z": 270
+    },
+    "build_stage=frame,facing=south,link=locked,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,link=locked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=frame,facing=south,link=locked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180
+    },
+    "build_stage=frame,facing=south,link=locked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=frame,facing=south,link=ready,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,link=ready,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=frame,facing=south,link=ready,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180
+    },
+    "build_stage=frame,facing=south,link=ready,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=frame,facing=south,link=unlinked,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180
+    },
+    "build_stage=frame,facing=south,link=unlinked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=frame,facing=south,link=unlinked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180
+    },
+    "build_stage=frame,facing=south,link=unlinked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=frame,facing=up,link=locked,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,link=locked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=frame,facing=up,link=locked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=frame,facing=up,link=locked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=frame,facing=up,link=ready,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,link=ready,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=frame,facing=up,link=ready,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=frame,facing=up,link=ready,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=frame,facing=up,link=unlinked,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270
+    },
+    "build_stage=frame,facing=up,link=unlinked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=frame,facing=up,link=unlinked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=frame,facing=up,link=unlinked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=frame,facing=west,link=locked,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,link=locked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=frame,facing=west,link=locked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,facing=west,link=locked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=frame,facing=west,link=ready,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,link=ready,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=frame,facing=west,link=ready,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,facing=west,link=ready,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=frame,facing=west,link=unlinked,roll=0": {
+      "model": "spacecraft:block/construction_frame",
+      "y": 270
+    },
+    "build_stage=frame,facing=west,link=unlinked,roll=1": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=frame,facing=west,link=unlinked,roll=2": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,facing=west,link=unlinked,roll=3": {
+      "model": "spacecraft:block/construction_frame",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,facing=down,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,facing=down,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,facing=down,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,facing=down,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,facing=down,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,facing=down,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,facing=down,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90
+    },
+    "build_stage=partial,facing=down,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,facing=down,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,facing=down,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,facing=east,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=partial,facing=east,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,facing=east,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=partial,facing=east,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=partial,facing=east,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,facing=east,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=partial,facing=east,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 90
+    },
+    "build_stage=partial,facing=east,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=partial,facing=east,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,facing=east,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=partial,facing=north,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_partial"
+    },
+    "build_stage=partial,facing=north,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "z": 90
+    },
+    "build_stage=partial,facing=north,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "z": 180
+    },
+    "build_stage=partial,facing=north,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "z": 270
+    },
+    "build_stage=partial,facing=north,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_partial"
+    },
+    "build_stage=partial,facing=north,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "z": 90
+    },
+    "build_stage=partial,facing=north,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "z": 180
+    },
+    "build_stage=partial,facing=north,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "z": 270
+    },
+    "build_stage=partial,facing=north,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_partial"
+    },
+    "build_stage=partial,facing=north,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "z": 90
+    },
+    "build_stage=partial,facing=north,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "z": 180
+    },
+    "build_stage=partial,facing=north,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "z": 270
+    },
+    "build_stage=partial,facing=south,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=partial,facing=south,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 180
+    },
+    "build_stage=partial,facing=south,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=partial,facing=south,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=partial,facing=south,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 180
+    },
+    "build_stage=partial,facing=south,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=partial,facing=south,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 180
+    },
+    "build_stage=partial,facing=south,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=partial,facing=south,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 180
+    },
+    "build_stage=partial,facing=south,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=partial,facing=up,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=partial,facing=up,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=partial,facing=up,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=partial,facing=up,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=partial,facing=up,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=partial,facing=up,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=partial,facing=up,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270
+    },
+    "build_stage=partial,facing=up,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=partial,facing=up,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=partial,facing=up,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=partial,facing=west,link=locked,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,link=locked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,facing=west,link=locked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,facing=west,link=locked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,facing=west,link=ready,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,link=ready,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,facing=west,link=ready,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,facing=west,link=ready,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,facing=west,link=unlinked,roll=0": {
+      "model": "spacecraft:block/connector_partial",
+      "y": 270
+    },
+    "build_stage=partial,facing=west,link=unlinked,roll=1": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,facing=west,link=unlinked,roll=2": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,facing=west,link=unlinked,roll=3": {
+      "model": "spacecraft:block/connector_partial",
+      "x": 270,
+      "z": 270
+    }
+  }
+}

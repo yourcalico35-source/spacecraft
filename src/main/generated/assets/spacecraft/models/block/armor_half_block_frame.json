@@ -1,0 +1,6 @@
+{
+  "parent": "spacecraft:block/template_armor_half_block",
+  "textures": {
+    "all": "spacecraft:block/construction_frame"
+  }
+}

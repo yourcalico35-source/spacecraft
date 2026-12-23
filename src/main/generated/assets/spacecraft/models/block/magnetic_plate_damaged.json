@@ -1,0 +1,7 @@
+{
+  "parent": "spacecraft:block/template_magnetic_plate",
+  "textures": {
+    "front": "spacecraft:block/magnetic_plate_front_damaged",
+    "side": "spacecraft:block/magnetic_plate_side_damaged"
+  }
+}

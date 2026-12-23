@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "spacecraft:block/gatling_gun_side_damaged",
+    "east": "spacecraft:block/gatling_gun_side_damaged",
+    "north": "spacecraft:block/gatling_gun_front_damaged",
+    "particle": "spacecraft:block/gatling_gun_side_damaged",
+    "south": "spacecraft:block/gatling_gun_back_damaged",
+    "up": "spacecraft:block/gatling_gun_side_damaged",
+    "west": "spacecraft:block/gatling_gun_side_damaged"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "spacecraft:block/template_test_footprint_123",
+  "textures": {
+    "debug": "spacecraft:block/multicell_debug",
+    "particle": "spacecraft:block/multicell_debug"
+  }
+}

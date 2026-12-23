@@ -1,0 +1,152 @@
+{
+	"__comment": "Gabarit de la case 022 de large_reactor, découpé par tools/multicell_models.py split depuis tools/maquettes/large_reactor.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#cradle"
+	},
+	"elements": [
+		{
+			"name": "pan +33.75/213.75 [022]",
+			"from": [
+				11.0117,
+				-1.1552,
+				4.904
+			],
+			"to": [
+				18.7417,
+				7.1002,
+				6.404
+			],
+			"rotation": {
+				"origin": [
+					14.8767,
+					2.9725,
+					5.654
+				],
+				"x": 33.75,
+				"y": 146.25,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.135,
+						0.1223,
+						15.865,
+						8.3777
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						16,
+						0.1223,
+						14.5,
+						8.3777
+					],
+					"texture": "#sphere"
+				},
+				"west": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.385,
+						16,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.385,
+						14.5,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan +33.75/236.25 [022]",
+			"from": [
+				6.481,
+				-1.1552,
+				0.3733
+			],
+			"to": [
+				14.211,
+				7.1002,
+				1.8733
+			],
+			"rotation": {
+				"origin": [
+					10.346,
+					2.9725,
+					1.1233
+				],
+				"x": 33.75,
+				"y": 123.75,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.135,
+						0.1223,
+						15.865,
+						8.3777
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						16,
+						0.1223,
+						14.5,
+						8.3777
+					],
+					"texture": "#sphere"
+				},
+				"west": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.385,
+						16,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.385,
+						14.5,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		}
+	]
+}

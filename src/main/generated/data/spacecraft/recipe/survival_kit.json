@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:crafting_table",
+    "F": "minecraft:furnace",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "IFI",
+    "RCR",
+    "III"
+  ],
+  "result": {
+    "id": "spacecraft:survival_kit"
+  }
+}

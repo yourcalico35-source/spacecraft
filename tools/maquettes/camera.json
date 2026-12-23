@@ -1,0 +1,189 @@
+{
+	"__comment": "Caméra (fiche 12, docs/models/FICHE_12_CAMERA.md) : 1x1x1, regarde au nord (axe optique = avant), fixée par une platine au sud. Caméra de surveillance qui ne remplit pas le cube : platine sombre 12 x 12 (z 14..16), tige chromée, rotule ambre (partie mobile), fût gris clair arrondi en gradins (Ø 10, z 3..10), bague chromée crantée et lentille Ø 6 en verre bleu nuit à l'avant (idée forte), casquette en saillie au-dessus, voyant maître (émission 15) sous la casquette, télémètre accolé au flanc est (émetteur et récepteur). Source : tools/maquettes/blockbench/camera.bbmodel. Textures : peintre camera de tools/block_art.py (housing, optics ; zones BLOCK_ZONES['camera']) et matières se_dark, se_plate, se_chrome.",
+	"block": "camera",
+	"size": [1, 1, 1],
+	"particle": "housing",
+	"elements": [
+		{
+			"name": "platine",
+			"from": [2, 2, 14],
+			"to": [14, 14, 16],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": [2, 2, 14, 14]},
+				"south": {"texture": "#se_dark", "uv": [2, 2, 14, 14]},
+				"east": {"texture": "#se_dark", "uv": [0, 2, 2, 14]},
+				"west": {"texture": "#se_dark", "uv": [14, 2, 16, 14]},
+				"up": {"texture": "#se_dark", "uv": [2, 14, 14, 16]},
+				"down": {"texture": "#se_dark", "uv": [2, 0, 14, 2]}
+			}
+		},
+		{
+			"name": "tige",
+			"from": [6.5, 6.5, 10],
+			"to": [9.5, 9.5, 14],
+			"faces": {
+				"east": {"texture": "#se_chrome", "uv": [2, 6.5, 6, 9.5]},
+				"west": {"texture": "#se_chrome", "uv": [10, 6.5, 14, 9.5]},
+				"up": {"texture": "#se_chrome", "uv": [6.5, 10, 9.5, 14]},
+				"down": {"texture": "#se_chrome", "uv": [6.5, 2, 9.5, 6]}
+			}
+		},
+		{
+			"name": "rotule, plateau",
+			"from": [5, 6, 11.5],
+			"to": [11, 10, 12.5],
+			"faces": {
+				"north": {"texture": "#optics", "uv": [0, 8, 6, 12]},
+				"south": {"texture": "#optics", "uv": [6, 8, 0, 12]},
+				"east": {"texture": "#optics", "uv": [1, 12.5, 5, 13.5], "rotation": 90},
+				"west": {"texture": "#optics", "uv": [1, 12.5, 5, 13.5], "rotation": 270},
+				"up": {"texture": "#optics", "uv": [0, 12.5, 6, 13.5]},
+				"down": {"texture": "#optics", "uv": [0, 13.5, 6, 12.5]}
+			}
+		},
+		{
+			"name": "rotule, collier",
+			"from": [6, 5, 11],
+			"to": [10, 11, 13],
+			"faces": {
+				"north": {"texture": "#optics", "uv": [0, 8, 6, 12], "rotation": 90},
+				"south": {"texture": "#optics", "uv": [0, 8, 6, 12], "rotation": 270},
+				"east": {"texture": "#optics", "uv": [0, 12.5, 6, 14.5], "rotation": 90},
+				"west": {"texture": "#optics", "uv": [0, 12.5, 6, 14.5], "rotation": 270},
+				"up": {"texture": "#optics", "uv": [1, 12.5, 5, 14.5]},
+				"down": {"texture": "#optics", "uv": [1, 14.5, 5, 12.5]}
+			}
+		},
+		{
+			"name": "fût, bras horizontal",
+			"from": [3, 5, 5],
+			"to": [13, 11, 10],
+			"faces": {
+				"north": {"texture": "#housing", "uv": [0, 2, 10, 8]},
+				"south": {"texture": "#housing", "uv": [0, 2, 10, 8]},
+				"east": {"texture": "#housing", "uv": [2, 10, 8, 15], "rotation": 90},
+				"west": {"texture": "#housing", "uv": [2, 10, 8, 15], "rotation": 270},
+				"up": {"texture": "#housing", "uv": [0, 10, 10, 15]},
+				"down": {"texture": "#housing", "uv": [0, 15, 10, 10]}
+			}
+		},
+		{
+			"name": "fût, bras vertical",
+			"from": [5, 3, 4],
+			"to": [11, 13, 9.5],
+			"faces": {
+				"north": {"texture": "#housing", "uv": [2, 0, 8, 10]},
+				"south": {"texture": "#housing", "uv": [2, 0, 8, 10]},
+				"east": {"texture": "#housing", "uv": [0, 10, 10, 15.5], "rotation": 90},
+				"west": {"texture": "#housing", "uv": [0, 10, 10, 15.5], "rotation": 270},
+				"down": {"texture": "#housing", "uv": [2, 15.5, 8, 10]}
+			}
+		},
+		{
+			"name": "fût, cœur",
+			"from": [4, 4, 3],
+			"to": [12, 12, 9],
+			"faces": {
+				"north": {"texture": "#housing", "uv": [1, 1, 9, 9]},
+				"south": {"texture": "#housing", "uv": [1, 1, 9, 9]},
+				"east": {"texture": "#housing", "uv": [1, 10, 9, 16], "rotation": 90},
+				"west": {"texture": "#housing", "uv": [1, 10, 9, 16], "rotation": 270},
+				"up": {"texture": "#housing", "uv": [1, 10, 9, 16]},
+				"down": {"texture": "#housing", "uv": [1, 16, 9, 10]}
+			}
+		},
+		{
+			"name": "bague, haut",
+			"from": [5, 11, 1.5],
+			"to": [11, 12, 3],
+			"faces": {
+				"north": {"texture": "#optics", "uv": [0, 6.5, 6, 7.5]},
+				"east": {"texture": "#optics", "uv": [14, 0, 15.5, 1]},
+				"west": {"texture": "#optics", "uv": [15.5, 0, 14, 1]},
+				"up": {"texture": "#optics", "uv": [8, 2, 14, 3.5]},
+				"down": {"texture": "#optics", "uv": [8, 1.5, 14, 0]}
+			}
+		},
+		{
+			"name": "bague, bas",
+			"from": [5, 4, 1.5],
+			"to": [11, 5, 3],
+			"faces": {
+				"north": {"texture": "#optics", "uv": [0, 7.5, 6, 6.5]},
+				"east": {"texture": "#optics", "uv": [14, 0, 15.5, 1]},
+				"west": {"texture": "#optics", "uv": [15.5, 0, 14, 1]},
+				"up": {"texture": "#optics", "uv": [8, 0, 14, 1.5]},
+				"down": {"texture": "#optics", "uv": [8, 3.5, 14, 2]}
+			}
+		},
+		{
+			"name": "bague, est",
+			"from": [11, 5, 1.5],
+			"to": [12, 11, 3],
+			"faces": {
+				"north": {"texture": "#optics", "uv": [0, 6.5, 6, 7.5], "rotation": 270},
+				"east": {"texture": "#optics", "uv": [8, 2, 14, 3.5], "rotation": 90},
+				"west": {"texture": "#optics", "uv": [8, 0, 14, 1.5], "rotation": 270},
+				"up": {"texture": "#optics", "uv": [14, 0, 15.5, 1], "rotation": 90},
+				"down": {"texture": "#optics", "uv": [14, 0, 15.5, 1], "rotation": 90}
+			}
+		},
+		{
+			"name": "bague, ouest",
+			"from": [4, 5, 1.5],
+			"to": [5, 11, 3],
+			"faces": {
+				"north": {"texture": "#optics", "uv": [0, 6.5, 6, 7.5], "rotation": 90},
+				"east": {"texture": "#optics", "uv": [8, 0, 14, 1.5], "rotation": 90},
+				"west": {"texture": "#optics", "uv": [8, 2, 14, 3.5], "rotation": 270},
+				"up": {"texture": "#optics", "uv": [14, 0, 15.5, 1], "rotation": 90},
+				"down": {"texture": "#optics", "uv": [14, 0, 15.5, 1], "rotation": 90}
+			}
+		},
+		{
+			"name": "lentille",
+			"from": [5, 5, 2.5],
+			"to": [11, 11, 3],
+			"faces": {
+				"north": {"texture": "#optics", "uv": [0, 0, 6, 6]}
+			}
+		},
+		{
+			"name": "casquette",
+			"from": [3, 13, 1],
+			"to": [13, 14, 10.5],
+			"faces": {
+				"north": {"texture": "#housing", "uv": [10, 0, 11, 10], "rotation": 270},
+				"south": {"texture": "#housing", "uv": [10, 0, 11, 10], "rotation": 270},
+				"east": {"texture": "#housing", "uv": [10, 0, 11, 9.5], "rotation": 270},
+				"west": {"texture": "#housing", "uv": [10, 0, 11, 9.5], "rotation": 270},
+				"up": {"texture": "#se_plate", "uv": [3, 1, 13, 10.5]},
+				"down": {"texture": "#se_plate", "uv": [3, 5.5, 13, 15]}
+			}
+		},
+		{
+			"name": "voyant",
+			"from": [5.5, 12, 3.5],
+			"to": [6.5, 13, 4],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"north": {"texture": "#optics", "uv": [14, 2, 15, 3]},
+				"east": {"texture": "#optics", "uv": [14, 3.5, 15, 4], "rotation": 90},
+				"west": {"texture": "#optics", "uv": [14, 3.5, 15, 4], "rotation": 270}
+			}
+		},
+		{
+			"name": "télémètre",
+			"from": [13, 7, 5],
+			"to": [15, 10, 9],
+			"faces": {
+				"north": {"texture": "#housing", "uv": [11.5, 0, 13.5, 3]},
+				"south": {"texture": "#housing", "uv": [13.5, 0, 15.5, 3]},
+				"east": {"texture": "#housing", "uv": [11.5, 4, 15.5, 7]},
+				"up": {"texture": "#housing", "uv": [13.5, 0, 15.5, 4]},
+				"down": {"texture": "#housing", "uv": [13.5, 4, 15.5, 0]}
+			}
+		}
+	]
+}

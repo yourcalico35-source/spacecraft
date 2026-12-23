@@ -1,0 +1,679 @@
+{
+	"__comment": "Gabarit de la case 000 de refinery, état active=true, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#vessel"
+	},
+	"elements": [
+		{
+			"name": "socle [000] [000]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				4,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						4
+					],
+					"texture": "#casing",
+					"cullface": "north"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						4
+					],
+					"texture": "#casing",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "embase [000] [000]",
+			"from": [
+				1,
+				4,
+				1
+			],
+			"to": [
+				16,
+				14,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2,
+						15,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1,
+						2,
+						16,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						1,
+						1,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "pied nord-ouest [000]",
+			"from": [
+				0,
+				4,
+				0
+			],
+			"to": [
+				3,
+				15,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13,
+						1,
+						16,
+						12
+					],
+					"texture": "#se_dark",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						1,
+						3,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						13,
+						1,
+						16,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						1,
+						3,
+						12
+					],
+					"texture": "#se_dark",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3,
+						3
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "pupitre [000]",
+			"from": [
+				4,
+				4,
+				0.5
+			],
+			"to": [
+				13,
+				12.5,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						9,
+						8.5
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						15,
+						3.5,
+						15.5,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0.5,
+						3.5,
+						1,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "auvent du pupitre [000]",
+			"from": [
+				3.5,
+				12.5,
+				0
+			],
+			"to": [
+				13.5,
+				13.5,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2.5,
+						2.5,
+						12.5,
+						3.5
+					],
+					"texture": "#se_dark",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						15,
+						2.5,
+						16,
+						3.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						2.5,
+						1,
+						3.5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						3.5,
+						0,
+						13.5,
+						1
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						3.5,
+						15,
+						13.5,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "voyant vert allumé [000]",
+			"from": [
+				9.5,
+				10.5,
+				0
+			],
+			"to": [
+				10.25,
+				11.25,
+				0.5
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						14.5,
+						0,
+						15.25,
+						0.75
+					],
+					"texture": "#console",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0,
+						15,
+						0.75
+					],
+					"texture": "#console"
+				},
+				"west": {
+					"uv": [
+						14.5,
+						0,
+						15,
+						0.75
+					],
+					"texture": "#console"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0,
+						15.25,
+						0.5
+					],
+					"texture": "#console"
+				},
+				"down": {
+					"uv": [
+						14.5,
+						0,
+						15.25,
+						0.5
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "voyant ambre [000]",
+			"from": [
+				10.75,
+				10.5,
+				0
+			],
+			"to": [
+				11.5,
+				11.25,
+				0.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.5,
+						0,
+						12.25,
+						0.75
+					],
+					"texture": "#console",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						15.5,
+						4.75,
+						16,
+						5.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						4.75,
+						0.5,
+						5.5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						10.75,
+						0,
+						11.5,
+						0.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						10.75,
+						15.5,
+						11.5,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "voyant rouge [000]",
+			"from": [
+				12,
+				10.5,
+				0
+			],
+			"to": [
+				12.75,
+				11.25,
+				0.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13,
+						0,
+						13.75,
+						0.75
+					],
+					"texture": "#console",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						15.5,
+						4.75,
+						16,
+						5.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						4.75,
+						0.5,
+						5.5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						12,
+						0,
+						12.75,
+						0.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						12,
+						15.5,
+						12.75,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cuve A [000] [000]",
+			"from": [
+				2,
+				14,
+				8
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						14,
+						2
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve B [000] [000]",
+			"from": [
+				8,
+				14,
+				2
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						2
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						16,
+						2
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve C [000] [000]",
+			"from": [
+				5,
+				14,
+				5
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						11,
+						2
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "paroi ouest [000] [000]",
+			"from": [
+				1,
+				14,
+				3
+			],
+			"to": [
+				5,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11,
+						0,
+						15,
+						2
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						13,
+						2
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						16,
+						2
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "cerclage pied B [000] [000]",
+			"from": [
+				7,
+				14,
+				1
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5,
+						9,
+						7
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						1,
+						5,
+						16,
+						7
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "cerclage pied C ouest [000] [000]",
+			"from": [
+				5,
+				14,
+				4
+			],
+			"to": [
+				7,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						5,
+						11,
+						7
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "conduite nord-ouest 1 [000]",
+			"from": [
+				1,
+				15,
+				1
+			],
+			"to": [
+				3,
+				16,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						1,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						1,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						1,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				}
+			}
+		}
+	]
+}

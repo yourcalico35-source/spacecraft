@@ -1,0 +1,9 @@
+{
+  "action.spacecraft.test_ping": "Test : relance",
+  "action.spacecraft.test_pulse": "Test : impulsion",
+  "action.spacecraft.test_throw": "Test : exception",
+  "action.spacecraft.test_throw_later": "Test : exception différée",
+  "block.spacecraft-test.keeping_crate": "Caisse qui garde son contenu (test)",
+  "block.spacecraft-test.spilling_crate": "Caisse qui recopie et lâche son contenu (test)",
+  "block.spacecraft-test.replacing_crate": "Caisse qui se remplace (test)"
+}

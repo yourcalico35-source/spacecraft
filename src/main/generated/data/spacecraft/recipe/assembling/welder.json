@@ -1,0 +1,20 @@
+{
+  "type": "spacecraft:assembling",
+  "basic": true,
+  "ingredients": [
+    {
+      "count": 5,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "ingredient": "spacecraft:nickel_ingot"
+    },
+    {
+      "ingredient": "spacecraft:refined_gravel"
+    }
+  ],
+  "result": {
+    "id": "spacecraft:welder"
+  },
+  "time": 60
+}

@@ -1,0 +1,1172 @@
+{
+	"__comment": "Gabarit de la case 023 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "pompe ouest, support [023]",
+			"from": [
+				5.75,
+				1,
+				7.5
+			],
+			"to": [
+				8.75,
+				4,
+				11
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						5,
+						12,
+						8.5,
+						15
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						7.5,
+						12,
+						11,
+						15
+					],
+					"texture": "#steel"
+				},
+				"up": {
+					"uv": [
+						5.75,
+						7.5,
+						8.75,
+						11
+					],
+					"texture": "#steel"
+				},
+				"down": {
+					"uv": [
+						5.75,
+						5,
+						8.75,
+						8.5
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "platine [023]",
+			"from": [
+				15,
+				0,
+				14
+			],
+			"to": [
+				16,
+				12,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4,
+						1,
+						16
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						15,
+						4,
+						16,
+						16
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						14,
+						4,
+						15,
+						16
+					],
+					"texture": "#hazard"
+				},
+				"up": {
+					"uv": [
+						15,
+						14,
+						16,
+						15
+					],
+					"texture": "#hazard"
+				}
+			}
+		},
+		{
+			"name": "cadre, ouest [023]",
+			"from": [
+				0,
+				0,
+				11
+			],
+			"to": [
+				3,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13,
+						0,
+						16,
+						16
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						3,
+						16
+					],
+					"texture": "#steel",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						11,
+						0,
+						16,
+						16
+					],
+					"texture": "#steel",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						11,
+						3,
+						16
+					],
+					"texture": "#steel",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "cadre, haut [023]",
+			"from": [
+				3,
+				13,
+				11
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						13,
+						3
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						3,
+						0,
+						16,
+						3
+					],
+					"texture": "#steel",
+					"cullface": "south"
+				},
+				"up": {
+					"uv": [
+						3,
+						11,
+						16,
+						16
+					],
+					"texture": "#steel",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						3,
+						0,
+						16,
+						5
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, traverse [023]",
+			"from": [
+				3,
+				1,
+				11
+			],
+			"to": [
+				8.75,
+				4,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7.25,
+						12,
+						13,
+						15
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						3,
+						12,
+						8.75,
+						15
+					],
+					"texture": "#steel"
+				},
+				"east": {
+					"uv": [
+						3,
+						12,
+						5,
+						15
+					],
+					"texture": "#steel"
+				},
+				"up": {
+					"uv": [
+						3,
+						11,
+						8.75,
+						13
+					],
+					"texture": "#steel"
+				},
+				"down": {
+					"uv": [
+						3,
+						3,
+						8.75,
+						5
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "échappement ouest, coude [023]",
+			"from": [
+				1.75,
+				10.5,
+				2.5
+			],
+			"to": [
+				4.75,
+				13,
+				9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.25,
+						3,
+						14.25,
+						5.5
+					],
+					"texture": "#steel"
+				},
+				"east": {
+					"uv": [
+						7,
+						3,
+						13.5,
+						5.5
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						2.5,
+						3,
+						9,
+						5.5
+					],
+					"texture": "#steel"
+				},
+				"up": {
+					"uv": [
+						1.75,
+						2.5,
+						4.75,
+						9
+					],
+					"texture": "#steel"
+				},
+				"down": {
+					"uv": [
+						1.75,
+						7,
+						4.75,
+						13.5
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, bouchon [023]",
+			"from": [
+				5.25,
+				0.5,
+				6
+			],
+			"to": [
+				9.25,
+				4.5,
+				7.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						5.25,
+						11.5,
+						9.25,
+						15.5
+					],
+					"texture": "#steel"
+				},
+				"east": {
+					"uv": [
+						8.5,
+						11.5,
+						10,
+						15.5
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						6,
+						11.5,
+						7.5,
+						15.5
+					],
+					"texture": "#steel"
+				},
+				"up": {
+					"uv": [
+						5.25,
+						6,
+						9.25,
+						7.5
+					],
+					"texture": "#steel"
+				},
+				"down": {
+					"uv": [
+						5.25,
+						8.5,
+						9.25,
+						10
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "refoulement ouest [023]",
+			"from": [
+				6.25,
+				9,
+				0
+			],
+			"to": [
+				8.25,
+				11,
+				10.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						5.5,
+						5,
+						16,
+						7
+					],
+					"texture": "#copper"
+				},
+				"west": {
+					"uv": [
+						0,
+						5,
+						10.5,
+						7
+					],
+					"texture": "#copper"
+				},
+				"up": {
+					"uv": [
+						6.25,
+						0,
+						8.25,
+						10.5
+					],
+					"texture": "#copper"
+				},
+				"down": {
+					"uv": [
+						6.25,
+						5.5,
+						8.25,
+						16
+					],
+					"texture": "#copper"
+				}
+			}
+		},
+		{
+			"name": "refoulement ouest, coude [023]",
+			"from": [
+				6,
+				8.75,
+				9.5
+			],
+			"to": [
+				8.5,
+				11.25,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7.5,
+						4.75,
+						10,
+						7.25
+					],
+					"texture": "#copper"
+				},
+				"south": {
+					"uv": [
+						6,
+						4.75,
+						8.5,
+						7.25
+					],
+					"texture": "#copper"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						4.75,
+						6.5,
+						7.25
+					],
+					"texture": "#copper"
+				},
+				"west": {
+					"uv": [
+						9.5,
+						4.75,
+						11.5,
+						7.25
+					],
+					"texture": "#copper"
+				},
+				"up": {
+					"uv": [
+						6,
+						9.5,
+						8.5,
+						11.5
+					],
+					"texture": "#copper"
+				},
+				"down": {
+					"uv": [
+						6,
+						4.5,
+						8.5,
+						6.5
+					],
+					"texture": "#copper"
+				}
+			}
+		},
+		{
+			"name": "refoulement ouest, traversée [023]",
+			"from": [
+				8.5,
+				9,
+				9.75
+			],
+			"to": [
+				16,
+				11,
+				11.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5,
+						7.5,
+						7
+					],
+					"texture": "#copper"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						5,
+						16,
+						7
+					],
+					"texture": "#copper"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						9.75,
+						16,
+						11.25
+					],
+					"texture": "#copper"
+				},
+				"down": {
+					"uv": [
+						8.5,
+						4.75,
+						16,
+						6.25
+					],
+					"texture": "#copper"
+				}
+			}
+		},
+		{
+			"name": "échappement ouest [023]",
+			"from": [
+				1.75,
+				4.5,
+				2.5
+			],
+			"to": [
+				4.75,
+				10.5,
+				5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.25,
+						5.5,
+						14.25,
+						11.5
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						1.75,
+						5.5,
+						4.75,
+						11.5
+					],
+					"texture": "#steel"
+				},
+				"east": {
+					"uv": [
+						10.5,
+						5.5,
+						13.5,
+						11.5
+					],
+					"texture": "#steel"
+				},
+				"west": {
+					"uv": [
+						2.5,
+						5.5,
+						5.5,
+						11.5
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "échappement ouest, sortie [023]",
+			"from": [
+				1.25,
+				10,
+				9
+			],
+			"to": [
+				5.25,
+				13.5,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10.75,
+						2.5,
+						14.75,
+						6
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						1.25,
+						2.5,
+						5.25,
+						6
+					],
+					"texture": "#engine"
+				},
+				"east": {
+					"uv": [
+						6,
+						2.5,
+						7,
+						6
+					],
+					"texture": "#engine"
+				},
+				"west": {
+					"uv": [
+						9,
+						2.5,
+						10,
+						6
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						1.25,
+						9,
+						5.25,
+						10
+					],
+					"texture": "#engine"
+				},
+				"down": {
+					"uv": [
+						1.25,
+						6,
+						5.25,
+						7
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, corps 1 [023]",
+			"from": [
+				5.91,
+				4.5,
+				0
+			],
+			"to": [
+				8.59,
+				7.5,
+				1
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						11,
+						2.68,
+						12
+					],
+					"texture": "#pump"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, turbine 1 [023]",
+			"from": [
+				5.642,
+				4.5,
+				1
+			],
+			"to": [
+				8.858,
+				8.5,
+				6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, turbine 2 [023]",
+			"from": [
+				5.642,
+				4.5,
+				1
+			],
+			"to": [
+				8.858,
+				8.5,
+				6
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					1
+				],
+				"axis": "z",
+				"angle": 30
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, turbine 3 [023]",
+			"from": [
+				5.642,
+				4.5,
+				1
+			],
+			"to": [
+				8.858,
+				8.5,
+				6
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					1
+				],
+				"axis": "z",
+				"angle": 60
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, turbine 4 [023]",
+			"from": [
+				5.642,
+				4.5,
+				1
+			],
+			"to": [
+				8.858,
+				8.5,
+				6
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					1
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, turbine 5 [023]",
+			"from": [
+				5.642,
+				4.5,
+				1
+			],
+			"to": [
+				8.858,
+				8.5,
+				6
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					1
+				],
+				"axis": "z",
+				"angle": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, turbine 9 [023]",
+			"from": [
+				5.642,
+				4.5,
+				1
+			],
+			"to": [
+				8.858,
+				8.5,
+				6
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					1
+				],
+				"axis": "z",
+				"angle": 240
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, turbine 10 [023]",
+			"from": [
+				5.642,
+				4.5,
+				1
+			],
+			"to": [
+				8.858,
+				8.5,
+				6
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					1
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, turbine 11 [023]",
+			"from": [
+				5.642,
+				4.5,
+				1
+			],
+			"to": [
+				8.858,
+				8.5,
+				6
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					1
+				],
+				"axis": "z",
+				"angle": 300
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "pompe ouest, turbine 12 [023]",
+			"from": [
+				5.642,
+				4.5,
+				1
+			],
+			"to": [
+				8.858,
+				8.5,
+				6
+			],
+			"rotation": {
+				"origin": [
+					7.25,
+					2.5,
+					1
+				],
+				"axis": "z",
+				"angle": 330
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						11.216,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.216,
+						5
+					],
+					"texture": "#engine"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

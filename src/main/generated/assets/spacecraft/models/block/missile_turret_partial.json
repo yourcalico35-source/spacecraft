@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "spacecraft:block/missile_turret_side_partial",
+    "east": "spacecraft:block/missile_turret_side_partial",
+    "north": "spacecraft:block/missile_turret_front_partial",
+    "particle": "spacecraft:block/missile_turret_side_partial",
+    "south": "spacecraft:block/missile_turret_back_partial",
+    "up": "spacecraft:block/missile_turret_side_partial",
+    "west": "spacecraft:block/missile_turret_side_partial"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "spacecraft:assembling",
+  "basic": true,
+  "ingredients": [
+    {
+      "count": 6,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "count": 2,
+      "ingredient": "spacecraft:nickel_ingot"
+    },
+    {
+      "count": 2,
+      "ingredient": "spacecraft:refined_gravel"
+    },
+    {
+      "ingredient": "spacecraft:silicon_wafer"
+    }
+  ],
+  "result": {
+    "id": "spacecraft:hand_drill"
+  },
+  "time": 80
+}

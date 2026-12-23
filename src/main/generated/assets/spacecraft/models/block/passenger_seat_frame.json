@@ -1,0 +1,10 @@
+{
+  "parent": "spacecraft:block/template_passenger_seat",
+  "textures": {
+    "arms": "spacecraft:block/construction_frame",
+    "back": "spacecraft:block/construction_frame",
+    "base": "spacecraft:block/construction_frame",
+    "frame": "spacecraft:block/construction_frame",
+    "seat": "spacecraft:block/construction_frame"
+  }
+}

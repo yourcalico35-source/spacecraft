@@ -1,0 +1,414 @@
+{
+	"__comment": "Gabarit de la case 002 de large_ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_ion_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#shell"
+	},
+	"elements": [
+		{
+			"name": "coque M, bas ouest B [002]",
+			"from": [
+				8.595,
+				0.727,
+				-0.5
+			],
+			"to": [
+				13.885,
+				2.727,
+				13.5
+			],
+			"rotation": {
+				"origin": [
+					11.24,
+					2.747,
+					-0.5
+				],
+				"axis": "z",
+				"angle": -192.5906
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						14,
+						5.29,
+						16
+					],
+					"texture": "#plate_side"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						0,
+						13.79,
+						14
+					],
+					"texture": "#plate_side"
+				}
+			}
+		},
+		{
+			"name": "coque M, bas ouest C [002]",
+			"from": [
+				4.473,
+				2.386,
+				-0.5
+			],
+			"to": [
+				8.959,
+				4.386,
+				13.5
+			],
+			"rotation": {
+				"origin": [
+					6.716,
+					4.386,
+					-0.5
+				],
+				"axis": "z",
+				"angle": -208.456
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						14,
+						4.486,
+						16
+					],
+					"texture": "#plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate"
+				},
+				"up": {
+					"uv": [
+						11.3,
+						0,
+						15.786,
+						14
+					],
+					"texture": "#plate"
+				}
+			}
+		},
+		{
+			"name": "coque M, bas ouest D [002]",
+			"from": [
+				1.472,
+				4.931,
+				-0.5
+			],
+			"to": [
+				5.464,
+				6.931,
+				13.5
+			],
+			"rotation": {
+				"origin": [
+					3.468,
+					6.951,
+					-0.5
+				],
+				"axis": "z",
+				"angle": -229.5425
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						14,
+						3.992,
+						16
+					],
+					"texture": "#plate_side"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.992,
+						14
+					],
+					"texture": "#plate_side"
+				}
+			}
+		},
+		{
+			"name": "coque M, bas ouest E [002]",
+			"from": [
+				-0.483,
+				8.3,
+				-0.5
+			],
+			"to": [
+				3.475,
+				10.3,
+				13.5
+			],
+			"rotation": {
+				"origin": [
+					1.496,
+					10.3,
+					-0.5
+				],
+				"axis": "z",
+				"angle": -249.4084
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						14,
+						3.958,
+						16
+					],
+					"texture": "#plate_side"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate_side"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						14,
+						16
+					],
+					"texture": "#plate_side"
+				},
+				"up": {
+					"uv": [
+						4.25,
+						0,
+						8.208,
+						14
+					],
+					"texture": "#plate_side"
+				}
+			}
+		},
+		{
+			"name": "coque M, fond du renfoncement ouest [002]",
+			"from": [
+				2.5,
+				12.123,
+				0
+			],
+			"to": [
+				4.5,
+				16,
+				13.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						13.5,
+						3.877
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "coque R, flanc ouest [002]",
+			"from": [
+				2.02,
+				12.46,
+				13.5
+			],
+			"to": [
+				4.02,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.98,
+						0,
+						13.98,
+						3.54
+					],
+					"texture": "#shell"
+				},
+				"west": {
+					"uv": [
+						13.5,
+						0,
+						16,
+						3.54
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "conduite ouest basse, z 32 [002]",
+			"from": [
+				1,
+				13.5,
+				0
+			],
+			"to": [
+				2.5,
+				15,
+				12.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						12.5,
+						1.5
+					],
+					"texture": "#pipe"
+				},
+				"up": {
+					"uv": [
+						0,
+						2,
+						1.5,
+						14.5
+					],
+					"texture": "#pipe"
+				},
+				"down": {
+					"uv": [
+						0,
+						2,
+						1.5,
+						14.5
+					],
+					"texture": "#pipe"
+				}
+			}
+		},
+		{
+			"name": "raccord arrière ouest [002]",
+			"from": [
+				0.6,
+				12.75,
+				12
+			],
+			"to": [
+				2.5,
+				16,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13.5,
+						0,
+						15.4,
+						3.25
+					],
+					"texture": "#dark"
+				},
+				"south": {
+					"uv": [
+						0.6,
+						0,
+						2.5,
+						3.25
+					],
+					"texture": "#dark"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						13.5,
+						3.25
+					],
+					"texture": "#dark"
+				},
+				"down": {
+					"uv": [
+						0.6,
+						2.5,
+						2.5,
+						4
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "collier de conduite ouest z 38 [002]",
+			"from": [
+				0.7,
+				13.2,
+				5.5
+			],
+			"to": [
+				2.5,
+				16,
+				6.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13.5,
+						0,
+						15.3,
+						2.8
+					],
+					"texture": "#dark"
+				},
+				"south": {
+					"uv": [
+						0.7,
+						0,
+						2.5,
+						2.8
+					],
+					"texture": "#dark"
+				},
+				"west": {
+					"uv": [
+						5.5,
+						0,
+						6.5,
+						2.8
+					],
+					"texture": "#dark"
+				},
+				"down": {
+					"uv": [
+						0.7,
+						9.5,
+						2.5,
+						10.5
+					],
+					"texture": "#dark"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

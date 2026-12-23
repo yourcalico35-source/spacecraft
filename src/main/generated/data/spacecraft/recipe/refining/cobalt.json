@@ -1,0 +1,12 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": [
+    "spacecraft:raw_cobalt",
+    "spacecraft:cobalt_ore",
+    "spacecraft:deepslate_cobalt_ore"
+  ],
+  "result": {
+    "id": "spacecraft:cobalt_ingot"
+  },
+  "time": 50
+}

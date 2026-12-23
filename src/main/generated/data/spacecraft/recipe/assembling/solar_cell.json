@@ -1,0 +1,16 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "ingredient": "spacecraft:nickel_ingot"
+    },
+    {
+      "count": 2,
+      "ingredient": "spacecraft:silicon_wafer"
+    }
+  ],
+  "result": {
+    "id": "spacecraft:solar_cell"
+  },
+  "time": 60
+}

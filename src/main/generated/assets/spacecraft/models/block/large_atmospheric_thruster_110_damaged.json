@@ -1,0 +1,14 @@
+{
+  "parent": "spacecraft:block/template_large_atmospheric_thruster_110",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_damaged",
+    "cowl": "spacecraft:block/large_atmospheric_thruster_cowl_damaged",
+    "dark": "spacecraft:block/large_atmospheric_thruster_dark_damaged",
+    "fan": "spacecraft:block/large_atmospheric_thruster_fan_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "lip": "spacecraft:block/large_atmospheric_thruster_lip_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/large_atmospheric_thruster_cowl_damaged"
+  }
+}

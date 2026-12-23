@@ -1,0 +1,14 @@
+{
+  "parent": "spacecraft:block/template_large_atmospheric_thruster_100",
+  "textures": {
+    "common": "spacecraft:block/machine_parts",
+    "cowl": "spacecraft:block/large_atmospheric_thruster_cowl",
+    "dark": "spacecraft:block/large_atmospheric_thruster_dark",
+    "fan": "spacecraft:block/large_atmospheric_thruster_fan",
+    "frame": "spacecraft:block/machine_frame",
+    "lip": "spacecraft:block/large_atmospheric_thruster_lip",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/large_atmospheric_thruster_cowl"
+  }
+}

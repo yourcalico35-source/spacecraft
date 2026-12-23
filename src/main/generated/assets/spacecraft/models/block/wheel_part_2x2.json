@@ -1,0 +1,7 @@
+{
+  "parent": "spacecraft:block/template_wheel_2x2",
+  "textures": {
+    "side": "spacecraft:block/wheel_side_2x2",
+    "tread": "spacecraft:block/wheel_tread"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "spacecraft:block/template_armor_corner_2x1_base",
+  "textures": {
+    "all": "spacecraft:block/heavy_armor_block_partial"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "spacecraft:block/template_hangar_shutter_curtain_extent2",
+  "textures": {
+    "curtain": "spacecraft:block/construction_frame",
+    "edge": "spacecraft:block/construction_frame",
+    "seal": "spacecraft:block/construction_frame"
+  }
+}

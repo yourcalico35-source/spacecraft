@@ -1,0 +1,26 @@
+{
+  "parent": "spacecraft:block/template_large_hydrogen_thruster_220",
+  "textures": {
+    "armor": "spacecraft:block/large_hydrogen_thruster_armor_damaged",
+    "common": "spacecraft:block/machine_parts_damaged",
+    "copper": "spacecraft:block/large_hydrogen_thruster_copper_damaged",
+    "dark": "spacecraft:block/large_hydrogen_thruster_dark_damaged",
+    "engine": "spacecraft:block/large_hydrogen_thruster_engine_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "glow_10": "spacecraft:block/large_hydrogen_thruster_glow_10_damaged",
+    "glow_11": "spacecraft:block/large_hydrogen_thruster_glow_11_damaged",
+    "glow_12": "spacecraft:block/large_hydrogen_thruster_glow_12_damaged",
+    "glow_20": "spacecraft:block/large_hydrogen_thruster_glow_20_damaged",
+    "glow_21": "spacecraft:block/large_hydrogen_thruster_glow_21_damaged",
+    "glow_22": "spacecraft:block/large_hydrogen_thruster_glow_22_damaged",
+    "hazard": "spacecraft:block/large_hydrogen_thruster_hazard_damaged",
+    "nozzle": "spacecraft:block/large_hydrogen_thruster_nozzle_damaged",
+    "nozzle_col": "spacecraft:block/large_hydrogen_thruster_nozzle_col_damaged",
+    "nozzle_hot": "spacecraft:block/large_hydrogen_thruster_nozzle_hot_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/large_hydrogen_thruster_steel_damaged",
+    "pump": "spacecraft:block/large_hydrogen_thruster_pump_damaged",
+    "steel": "spacecraft:block/large_hydrogen_thruster_steel_damaged"
+  }
+}

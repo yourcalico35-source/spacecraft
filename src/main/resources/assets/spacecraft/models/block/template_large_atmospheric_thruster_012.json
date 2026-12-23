@@ -1,0 +1,261 @@
+{
+	"__comment": "Gabarit de la case 012 de large_atmospheric_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_atmospheric_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#cowl"
+	},
+	"elements": [
+		{
+			"name": "capot 24 [012]",
+			"from": [
+				13.933,
+				13.7,
+				0.5
+			],
+			"to": [
+				18.067,
+				15.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16.5
+				],
+				"axis": "z",
+				"angle": 7.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.75,
+						7.5,
+						8.817,
+						8.5
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						4.317,
+						8,
+						2.25,
+						0
+					],
+					"texture": "#cowl"
+				}
+			}
+		},
+		{
+			"name": "capot 20 [012]",
+			"from": [
+				13.933,
+				13.7,
+				0.5
+			],
+			"to": [
+				18.067,
+				15.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16.5
+				],
+				"axis": "z",
+				"angle": 67.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.75,
+						7.5,
+						8.817,
+						8.5
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						2.067,
+						13.25,
+						0,
+						5.25
+					],
+					"texture": "#cowl"
+				}
+			}
+		},
+		{
+			"name": "capot 21 [012]",
+			"from": [
+				13.933,
+				13.7,
+				0.5
+			],
+			"to": [
+				18.067,
+				15.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16.5
+				],
+				"axis": "z",
+				"angle": 52.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.75,
+						7.5,
+						8.817,
+						8.5
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						2.067,
+						13.25,
+						0,
+						5.25
+					],
+					"texture": "#cowl"
+				}
+			}
+		},
+		{
+			"name": "capot 23 [012]",
+			"from": [
+				13.933,
+				13.7,
+				0.5
+			],
+			"to": [
+				18.067,
+				15.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16.5
+				],
+				"axis": "z",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.75,
+						7.5,
+						8.817,
+						8.5
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						2.067,
+						13.25,
+						0,
+						5.25
+					],
+					"texture": "#cowl"
+				}
+			}
+		},
+		{
+			"name": "capot 22 [012]",
+			"from": [
+				13.933,
+				13.7,
+				0.5
+			],
+			"to": [
+				18.067,
+				15.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16.5
+				],
+				"axis": "z",
+				"angle": 37.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.75,
+						7.5,
+						8.817,
+						8.5
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						6.567,
+						8,
+						4.5,
+						0
+					],
+					"texture": "#cowl"
+				}
+			}
+		},
+		{
+			"name": "capot 19 [012]",
+			"from": [
+				13.933,
+				13.7,
+				0.5
+			],
+			"to": [
+				18.067,
+				15.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16.5
+				],
+				"axis": "z",
+				"angle": 82.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.75,
+						7.5,
+						8.817,
+						8.5
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						4.317,
+						16,
+						2.25,
+						8
+					],
+					"texture": "#cowl"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

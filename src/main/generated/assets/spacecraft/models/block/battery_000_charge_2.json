@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_battery_000_charge_2",
+  "textures": {
+    "casing": "spacecraft:block/battery_casing",
+    "common": "spacecraft:block/machine_parts",
+    "flank": "spacecraft:block/battery_flank",
+    "frame": "spacecraft:block/machine_frame",
+    "gauge": "spacecraft:block/battery_gauge",
+    "lid": "spacecraft:block/battery_lid",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/battery_flank",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_vent": "spacecraft:block/se_vent"
+  }
+}

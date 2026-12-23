@@ -1,0 +1,966 @@
+{
+	"__comment": "Gabarit de la case 002 de cockpit, découpé par tools/multicell_models.py split depuis tools/maquettes/cockpit.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "plinthe, masse [002] [002]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				1,
+				2,
+				15
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						14,
+						15,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						1,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "lisse, masse [002] [002]",
+			"from": [
+				0,
+				8,
+				0
+			],
+			"to": [
+				1,
+				10.5,
+				15
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						15,
+						2.5
+					],
+					"texture": "#console",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						2.5,
+						15,
+						3.5
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						0,
+						3.5,
+						15,
+						4.5
+					],
+					"texture": "#console",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "masse, sous le danger [002] [002]",
+			"from": [
+				0,
+				10.5,
+				0
+			],
+			"to": [
+				2,
+				12,
+				15
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						4,
+						15,
+						5.5
+					],
+					"texture": "#mass",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "masse, devant le danger [002] [002]",
+			"from": [
+				0,
+				12,
+				0
+			],
+			"to": [
+				2,
+				15.5,
+				4
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0.5,
+						2,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						0.5,
+						4,
+						4
+					],
+					"texture": "#mass",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "masse, derrière le danger [002]",
+			"from": [
+				0,
+				12,
+				10
+			],
+			"to": [
+				2,
+				15.5,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						0.5,
+						16,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						10,
+						0.5,
+						15,
+						4
+					],
+					"texture": "#mass",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "masse, sur le danger [002] [002]",
+			"from": [
+				0,
+				15.5,
+				0
+			],
+			"to": [
+				2,
+				16,
+				15
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						15,
+						0.5
+					],
+					"texture": "#mass",
+					"cullface": "west"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						2,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "masse, plaque de danger [002]",
+			"from": [
+				0.5,
+				12,
+				4
+			],
+			"to": [
+				2,
+				15.5,
+				10
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						11,
+						6,
+						14.5
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "dos, montant [002] [002]",
+			"from": [
+				0,
+				2,
+				15
+			],
+			"to": [
+				2,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						0,
+						16,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						15,
+						0,
+						16,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "coque basse, masse [002] [002]",
+			"from": [
+				0.5,
+				2,
+				0
+			],
+			"to": [
+				1,
+				8,
+				15
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						8,
+						15,
+						14
+					],
+					"texture": "#mass"
+				}
+			}
+		},
+		{
+			"name": "plinthe, masse est [002] [002]",
+			"from": [
+				15,
+				0,
+				0
+			],
+			"to": [
+				16,
+				2,
+				15
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						14,
+						15,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						1,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "lisse, masse est [002] [002]",
+			"from": [
+				15,
+				8,
+				0
+			],
+			"to": [
+				16,
+				10.5,
+				15
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15,
+						0,
+						0,
+						2.5
+					],
+					"texture": "#console",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						2.5,
+						15,
+						3.5
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						0,
+						3.5,
+						15,
+						4.5
+					],
+					"texture": "#console",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "masse, sous le danger est [002] [002]",
+			"from": [
+				14,
+				10.5,
+				0
+			],
+			"to": [
+				16,
+				12,
+				15
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15,
+						4,
+						0,
+						5.5
+					],
+					"texture": "#mass",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						2,
+						15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "masse, devant le danger est [002] [002]",
+			"from": [
+				14,
+				12,
+				0
+			],
+			"to": [
+				16,
+				15.5,
+				4
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0.5,
+						2,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						4,
+						0.5,
+						0,
+						4
+					],
+					"texture": "#mass",
+					"cullface": "east"
+				}
+			}
+		},
+		{
+			"name": "masse, derrière le danger est [002]",
+			"from": [
+				14,
+				12,
+				10
+			],
+			"to": [
+				16,
+				15.5,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						0.5,
+						16,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						15,
+						0.5,
+						10,
+						4
+					],
+					"texture": "#mass",
+					"cullface": "east"
+				}
+			}
+		},
+		{
+			"name": "masse, sur le danger est [002] [002]",
+			"from": [
+				14,
+				15.5,
+				0
+			],
+			"to": [
+				16,
+				16,
+				15
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15,
+						0,
+						0,
+						0.5
+					],
+					"texture": "#mass",
+					"cullface": "east"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						2,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "masse, plaque de danger est [002]",
+			"from": [
+				14,
+				12,
+				4
+			],
+			"to": [
+				15.5,
+				15.5,
+				10
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						6,
+						11,
+						0,
+						14.5
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "dos, montant est [002] [002]",
+			"from": [
+				14,
+				2,
+				15
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						0,
+						16,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						15,
+						0,
+						16,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1,
+						14
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque basse, masse est [002] [002]",
+			"from": [
+				15,
+				2,
+				0
+			],
+			"to": [
+				15.5,
+				8,
+				15
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15,
+						8,
+						0,
+						14
+					],
+					"texture": "#mass"
+				}
+			}
+		},
+		{
+			"name": "dos, traverse basse [002]",
+			"from": [
+				0,
+				0,
+				15
+			],
+			"to": [
+				16,
+				2,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						1,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						15,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						1
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "dos, sous le port [002]",
+			"from": [
+				2,
+				2,
+				15
+			],
+			"to": [
+				14,
+				4,
+				15.75
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2,
+						12,
+						14,
+						14
+					],
+					"texture": "#mass"
+				},
+				"up": {
+					"uv": [
+						2,
+						15,
+						14,
+						15.75
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "dos, sur le port [002] [002]",
+			"from": [
+				2,
+				12,
+				15
+			],
+			"to": [
+				14,
+				16,
+				15.75
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2,
+						0,
+						14,
+						4
+					],
+					"texture": "#mass"
+				},
+				"down": {
+					"uv": [
+						2,
+						0.25,
+						14,
+						1
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "dos, port ouest [002]",
+			"from": [
+				2,
+				4,
+				15
+			],
+			"to": [
+				4,
+				12,
+				15.75
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2,
+						4,
+						4,
+						12
+					],
+					"texture": "#mass"
+				},
+				"east": {
+					"uv": [
+						0.25,
+						4,
+						1,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "dos, port est [002]",
+			"from": [
+				12,
+				4,
+				15
+			],
+			"to": [
+				14,
+				12,
+				15.75
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						4,
+						14,
+						12
+					],
+					"texture": "#mass"
+				},
+				"west": {
+					"uv": [
+						15,
+						4,
+						15.75,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "dos, fond du port [002]",
+			"from": [
+				4,
+				4,
+				14.5
+			],
+			"to": [
+				12,
+				12,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "port du dos [002]",
+			"from": [
+				5,
+				5,
+				15
+			],
+			"to": [
+				11,
+				11,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						7,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						6,
+						7
+					],
+					"texture": "#se_port"
+				},
+				"down": {
+					"uv": [
+						0,
+						6,
+						6,
+						7
+					],
+					"texture": "#se_port"
+				}
+			}
+		},
+		{
+			"name": "plancher, masse [002] [002]",
+			"from": [
+				1,
+				0,
+				0
+			],
+			"to": [
+				15,
+				1,
+				15
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						1,
+						1,
+						15,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		}
+	]
+}

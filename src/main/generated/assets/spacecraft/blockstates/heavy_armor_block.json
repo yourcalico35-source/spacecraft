@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "build_stage=complete": {
+      "fabric:type": "spacecraft:connected",
+      "model": "spacecraft:block/heavy_armor_block",
+      "tiles": "spacecraft:block/connected/heavy_armor_block"
+    },
+    "build_stage=damaged": {
+      "fabric:type": "spacecraft:connected",
+      "model": "spacecraft:block/heavy_armor_block_damaged",
+      "tiles": "spacecraft:block/connected/heavy_armor_block_damaged"
+    },
+    "build_stage=frame": {
+      "model": "spacecraft:block/construction_frame"
+    },
+    "build_stage=partial": {
+      "model": "spacecraft:block/heavy_armor_block_partial"
+    }
+  }
+}

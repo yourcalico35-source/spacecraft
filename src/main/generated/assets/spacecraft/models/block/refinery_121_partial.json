@@ -1,0 +1,19 @@
+{
+  "parent": "spacecraft:block/template_refinery_121",
+  "textures": {
+    "casing": "spacecraft:block/refinery_casing_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "console": "spacecraft:block/refinery_console_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "hearth": "spacecraft:block/refinery_hearth_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/refinery_vessel_partial",
+    "se_chrome": "spacecraft:block/se_chrome_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_plate": "spacecraft:block/se_plate_partial",
+    "se_port": "spacecraft:block/se_port_partial",
+    "se_vent": "spacecraft:block/se_vent_partial",
+    "vessel": "spacecraft:block/refinery_vessel_partial"
+  }
+}

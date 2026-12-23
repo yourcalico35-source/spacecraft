@@ -1,0 +1,26 @@
+{
+  "parent": "spacecraft:block/template_large_hydrogen_thruster_223",
+  "textures": {
+    "armor": "spacecraft:block/large_hydrogen_thruster_armor_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "copper": "spacecraft:block/large_hydrogen_thruster_copper_partial",
+    "dark": "spacecraft:block/large_hydrogen_thruster_dark_partial",
+    "engine": "spacecraft:block/large_hydrogen_thruster_engine_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "glow_10": "spacecraft:block/large_hydrogen_thruster_glow_10_partial",
+    "glow_11": "spacecraft:block/large_hydrogen_thruster_glow_11_partial",
+    "glow_12": "spacecraft:block/large_hydrogen_thruster_glow_12_partial",
+    "glow_20": "spacecraft:block/large_hydrogen_thruster_glow_20_partial",
+    "glow_21": "spacecraft:block/large_hydrogen_thruster_glow_21_partial",
+    "glow_22": "spacecraft:block/large_hydrogen_thruster_glow_22_partial",
+    "hazard": "spacecraft:block/large_hydrogen_thruster_hazard_partial",
+    "nozzle": "spacecraft:block/large_hydrogen_thruster_nozzle_partial",
+    "nozzle_col": "spacecraft:block/large_hydrogen_thruster_nozzle_col_partial",
+    "nozzle_hot": "spacecraft:block/large_hydrogen_thruster_nozzle_hot_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/large_hydrogen_thruster_steel_partial",
+    "pump": "spacecraft:block/large_hydrogen_thruster_pump_partial",
+    "steel": "spacecraft:block/large_hydrogen_thruster_steel_partial"
+  }
+}

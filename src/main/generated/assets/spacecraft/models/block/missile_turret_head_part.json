@@ -1,0 +1,8 @@
+{
+  "parent": "spacecraft:block/template_missile_turret_head",
+  "textures": {
+    "back": "spacecraft:block/missile_turret_head_back",
+    "front": "spacecraft:block/missile_turret_head_front",
+    "side": "spacecraft:block/missile_turret_head_side"
+  }
+}

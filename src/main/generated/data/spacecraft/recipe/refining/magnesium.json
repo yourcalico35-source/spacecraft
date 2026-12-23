@@ -1,0 +1,12 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": [
+    "spacecraft:raw_magnesium",
+    "spacecraft:magnesium_ore",
+    "spacecraft:deepslate_magnesium_ore"
+  ],
+  "result": {
+    "id": "spacecraft:magnesium_powder"
+  },
+  "time": 50
+}

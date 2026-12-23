@@ -1,0 +1,72 @@
+{
+	"__comment": "Gabarit de la case 302 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "cloche, arrière 22 [302]",
+			"from": [
+				-1.744,
+				14.5161,
+				-2.614
+			],
+			"to": [
+				2.424,
+				16.0161,
+				13.051
+			],
+			"rotation": {
+				"origin": [
+					0.34,
+					15.2661,
+					5.2185
+				],
+				"x": 14.001,
+				"y": 0,
+				"z": 241.875
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						0.5
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						15.665
+					],
+					"texture": "#nozzle"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

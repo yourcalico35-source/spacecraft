@@ -1,0 +1,27 @@
+{
+	"required": true,
+	"package": "com.spacecraft.test.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AsteroidDensityMixin",
+		"FrameProbeAsteroidMixin",
+		"FrameProbeClientLevelMixin",
+		"FrameProbeGalaxyMixin",
+		"FrameProbeHarnessMixin",
+		"FrameProbeMinecraftMixin",
+		"FrameProbePacketMixin",
+		"FrameProbeRenderMixin",
+		"FrameProbeRenderSystemMixin",
+		"FrameProbeSkyMixin",
+		"HarnessHaltMixin",
+		"HarnessStartMixin",
+		"HudOverlayAccessor",
+		"LoadingOverlayAccessor",
+		"SimpleCachedUnbakedRootAccessor",
+		"SteadyBlockLightMixin",
+		"UiScaleProbeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "spacecraft:construction_shortcut",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "spacecraft:item/construction_tool"
+    }
+  }
+}

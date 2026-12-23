@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "spacecraft:block/beacon_front",
+    "side": "spacecraft:block/beacon_side",
+    "top": "spacecraft:block/beacon_top"
+  }
+}

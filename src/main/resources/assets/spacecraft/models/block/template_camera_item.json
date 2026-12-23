@@ -1,0 +1,1030 @@
+{
+	"__comment": "Icône composite de camera, générée par tools/multicell_models.py item (ne pas modifier à la main).",
+	"display": {
+		"gui": {
+			"rotation": [
+				30,
+				225,
+				0
+			],
+			"translation": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				0.625,
+				0.625,
+				0.625
+			]
+		},
+		"ground": {
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"translation": [
+				0,
+				3,
+				0
+			],
+			"scale": [
+				0.25,
+				0.25,
+				0.25
+			]
+		},
+		"fixed": {
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"translation": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				0.5,
+				0.5,
+				0.5
+			]
+		},
+		"thirdperson_righthand": {
+			"rotation": [
+				75,
+				45,
+				0
+			],
+			"translation": [
+				0,
+				2.5,
+				0
+			],
+			"scale": [
+				0.375,
+				0.375,
+				0.375
+			]
+		},
+		"firstperson_righthand": {
+			"rotation": [
+				0,
+				45,
+				0
+			],
+			"translation": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				0.4,
+				0.4,
+				0.4
+			]
+		},
+		"firstperson_lefthand": {
+			"rotation": [
+				0,
+				225,
+				0
+			],
+			"translation": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				0.4,
+				0.4,
+				0.4
+			]
+		}
+	},
+	"elements": [
+		{
+			"name": "platine [000]",
+			"from": [
+				2,
+				2,
+				14
+			],
+			"to": [
+				14,
+				14,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						2,
+						14,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						2,
+						2,
+						14,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0,
+						2,
+						2,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						14,
+						2,
+						16,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						2,
+						14,
+						14,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						2,
+						0,
+						14,
+						2
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "tige [000]",
+			"from": [
+				6.5,
+				6.5,
+				10
+			],
+			"to": [
+				9.5,
+				9.5,
+				14
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						2,
+						6.5,
+						6,
+						9.5
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						10,
+						6.5,
+						14,
+						9.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						6.5,
+						10,
+						9.5,
+						14
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						6.5,
+						2,
+						9.5,
+						6
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "rotule, plateau [000]",
+			"from": [
+				5,
+				6,
+				11.5
+			],
+			"to": [
+				11,
+				10,
+				12.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						6,
+						12
+					],
+					"texture": "#optics"
+				},
+				"south": {
+					"uv": [
+						6,
+						8,
+						0,
+						12
+					],
+					"texture": "#optics"
+				},
+				"east": {
+					"uv": [
+						1,
+						12.5,
+						5,
+						13.5
+					],
+					"texture": "#optics",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						12.5,
+						5,
+						13.5
+					],
+					"texture": "#optics",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						12.5,
+						6,
+						13.5
+					],
+					"texture": "#optics"
+				},
+				"down": {
+					"uv": [
+						0,
+						13.5,
+						6,
+						12.5
+					],
+					"texture": "#optics"
+				}
+			}
+		},
+		{
+			"name": "rotule, collier [000]",
+			"from": [
+				6,
+				5,
+				11
+			],
+			"to": [
+				10,
+				11,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						6,
+						12
+					],
+					"texture": "#optics",
+					"rotation": 90
+				},
+				"south": {
+					"uv": [
+						0,
+						8,
+						6,
+						12
+					],
+					"texture": "#optics",
+					"rotation": 270
+				},
+				"east": {
+					"uv": [
+						0,
+						12.5,
+						6,
+						14.5
+					],
+					"texture": "#optics",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						12.5,
+						6,
+						14.5
+					],
+					"texture": "#optics",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						1,
+						12.5,
+						5,
+						14.5
+					],
+					"texture": "#optics"
+				},
+				"down": {
+					"uv": [
+						1,
+						14.5,
+						5,
+						12.5
+					],
+					"texture": "#optics"
+				}
+			}
+		},
+		{
+			"name": "fût, bras horizontal [000]",
+			"from": [
+				3,
+				5,
+				5
+			],
+			"to": [
+				13,
+				11,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2,
+						10,
+						8
+					],
+					"texture": "#housing"
+				},
+				"south": {
+					"uv": [
+						0,
+						2,
+						10,
+						8
+					],
+					"texture": "#housing"
+				},
+				"east": {
+					"uv": [
+						2,
+						10,
+						8,
+						15
+					],
+					"texture": "#housing",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						10,
+						8,
+						15
+					],
+					"texture": "#housing",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						10,
+						10,
+						15
+					],
+					"texture": "#housing"
+				},
+				"down": {
+					"uv": [
+						0,
+						15,
+						10,
+						10
+					],
+					"texture": "#housing"
+				}
+			}
+		},
+		{
+			"name": "fût, bras vertical [000]",
+			"from": [
+				5,
+				3,
+				4
+			],
+			"to": [
+				11,
+				13,
+				9.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						0,
+						8,
+						10
+					],
+					"texture": "#housing"
+				},
+				"south": {
+					"uv": [
+						2,
+						0,
+						8,
+						10
+					],
+					"texture": "#housing"
+				},
+				"east": {
+					"uv": [
+						0,
+						10,
+						10,
+						15.5
+					],
+					"texture": "#housing",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						10,
+						10,
+						15.5
+					],
+					"texture": "#housing",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						2,
+						15.5,
+						8,
+						10
+					],
+					"texture": "#housing"
+				}
+			}
+		},
+		{
+			"name": "fût, cœur [000]",
+			"from": [
+				4,
+				4,
+				3
+			],
+			"to": [
+				12,
+				12,
+				9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						1,
+						9,
+						9
+					],
+					"texture": "#housing"
+				},
+				"south": {
+					"uv": [
+						1,
+						1,
+						9,
+						9
+					],
+					"texture": "#housing"
+				},
+				"east": {
+					"uv": [
+						1,
+						10,
+						9,
+						16
+					],
+					"texture": "#housing",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						10,
+						9,
+						16
+					],
+					"texture": "#housing",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						1,
+						10,
+						9,
+						16
+					],
+					"texture": "#housing"
+				},
+				"down": {
+					"uv": [
+						1,
+						16,
+						9,
+						10
+					],
+					"texture": "#housing"
+				}
+			}
+		},
+		{
+			"name": "bague, haut [000]",
+			"from": [
+				5,
+				11,
+				1.5
+			],
+			"to": [
+				11,
+				12,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6.5,
+						6,
+						7.5
+					],
+					"texture": "#optics"
+				},
+				"east": {
+					"uv": [
+						14,
+						0,
+						15.5,
+						1
+					],
+					"texture": "#optics"
+				},
+				"west": {
+					"uv": [
+						15.5,
+						0,
+						14,
+						1
+					],
+					"texture": "#optics"
+				},
+				"up": {
+					"uv": [
+						8,
+						2,
+						14,
+						3.5
+					],
+					"texture": "#optics"
+				},
+				"down": {
+					"uv": [
+						8,
+						1.5,
+						14,
+						0
+					],
+					"texture": "#optics"
+				}
+			}
+		},
+		{
+			"name": "bague, bas [000]",
+			"from": [
+				5,
+				4,
+				1.5
+			],
+			"to": [
+				11,
+				5,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						7.5,
+						6,
+						6.5
+					],
+					"texture": "#optics"
+				},
+				"east": {
+					"uv": [
+						14,
+						0,
+						15.5,
+						1
+					],
+					"texture": "#optics"
+				},
+				"west": {
+					"uv": [
+						15.5,
+						0,
+						14,
+						1
+					],
+					"texture": "#optics"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						14,
+						1.5
+					],
+					"texture": "#optics"
+				},
+				"down": {
+					"uv": [
+						8,
+						3.5,
+						14,
+						2
+					],
+					"texture": "#optics"
+				}
+			}
+		},
+		{
+			"name": "bague, est [000]",
+			"from": [
+				11,
+				5,
+				1.5
+			],
+			"to": [
+				12,
+				11,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6.5,
+						6,
+						7.5
+					],
+					"texture": "#optics",
+					"rotation": 270
+				},
+				"east": {
+					"uv": [
+						8,
+						2,
+						14,
+						3.5
+					],
+					"texture": "#optics",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						14,
+						1.5
+					],
+					"texture": "#optics",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						14,
+						0,
+						15.5,
+						1
+					],
+					"texture": "#optics",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14,
+						0,
+						15.5,
+						1
+					],
+					"texture": "#optics",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "bague, ouest [000]",
+			"from": [
+				4,
+				5,
+				1.5
+			],
+			"to": [
+				5,
+				11,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6.5,
+						6,
+						7.5
+					],
+					"texture": "#optics",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						14,
+						1.5
+					],
+					"texture": "#optics",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						8,
+						2,
+						14,
+						3.5
+					],
+					"texture": "#optics",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						14,
+						0,
+						15.5,
+						1
+					],
+					"texture": "#optics",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14,
+						0,
+						15.5,
+						1
+					],
+					"texture": "#optics",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "lentille [000]",
+			"from": [
+				5,
+				5,
+				2.5
+			],
+			"to": [
+				11,
+				11,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#optics"
+				}
+			}
+		},
+		{
+			"name": "casquette [000]",
+			"from": [
+				3,
+				13,
+				1
+			],
+			"to": [
+				13,
+				14,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						11,
+						10
+					],
+					"texture": "#housing",
+					"rotation": 270
+				},
+				"south": {
+					"uv": [
+						10,
+						0,
+						11,
+						10
+					],
+					"texture": "#housing",
+					"rotation": 270
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						11,
+						9.5
+					],
+					"texture": "#housing",
+					"rotation": 270
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						11,
+						9.5
+					],
+					"texture": "#housing",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						3,
+						1,
+						13,
+						10.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						3,
+						5.5,
+						13,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "voyant [000]",
+			"from": [
+				5.5,
+				12,
+				3.5
+			],
+			"to": [
+				6.5,
+				13,
+				4
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						2,
+						15,
+						3
+					],
+					"texture": "#optics"
+				},
+				"east": {
+					"uv": [
+						14,
+						3.5,
+						15,
+						4
+					],
+					"texture": "#optics",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						14,
+						3.5,
+						15,
+						4
+					],
+					"texture": "#optics",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "télémètre [000]",
+			"from": [
+				13,
+				7,
+				5
+			],
+			"to": [
+				15,
+				10,
+				9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.5,
+						0,
+						13.5,
+						3
+					],
+					"texture": "#housing"
+				},
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.5,
+						3
+					],
+					"texture": "#housing"
+				},
+				"east": {
+					"uv": [
+						11.5,
+						4,
+						15.5,
+						7
+					],
+					"texture": "#housing"
+				},
+				"up": {
+					"uv": [
+						13.5,
+						0,
+						15.5,
+						4
+					],
+					"texture": "#housing"
+				},
+				"down": {
+					"uv": [
+						13.5,
+						4,
+						15.5,
+						0
+					],
+					"texture": "#housing"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,824 @@
+{
+  "variants": {
+    "build_stage=complete,facing=east,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=complete,facing=east,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_inner"
+    },
+    "build_stage=complete,facing=east,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=complete,facing=east,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_outer"
+    },
+    "build_stage=complete,facing=east,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope"
+    },
+    "build_stage=complete,facing=east,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=complete,facing=east,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=complete,facing=east,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,facing=east,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=complete,facing=north,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=complete,facing=north,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=complete,facing=north,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=complete,facing=north,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=complete,facing=north,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=complete,facing=north,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,facing=north,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=complete,facing=north,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,facing=north,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=complete,facing=north,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,facing=south,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_inner"
+    },
+    "build_stage=complete,facing=south,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=complete,facing=south,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_outer"
+    },
+    "build_stage=complete,facing=south,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=complete,facing=south,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=complete,facing=south,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,facing=south,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,facing=south,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=complete,facing=south,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,facing=west,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=complete,facing=west,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=complete,facing=west,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=complete,facing=west,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=complete,facing=west,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=complete,facing=west,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=complete,facing=west,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=complete,facing=west,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,facing=west,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=damaged,facing=east,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=damaged,facing=east,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner"
+    },
+    "build_stage=damaged,facing=east,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=damaged,facing=east,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer"
+    },
+    "build_stage=damaged,facing=east,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_damaged"
+    },
+    "build_stage=damaged,facing=east,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=damaged,facing=east,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=damaged,facing=east,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,facing=east,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_damaged",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=damaged,facing=north,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=damaged,facing=north,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=damaged,facing=north,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=damaged,facing=north,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=damaged,facing=north,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_damaged",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=damaged,facing=north,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,facing=north,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=damaged,facing=north,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,facing=north,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=damaged,facing=north,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_damaged",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,facing=south,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner"
+    },
+    "build_stage=damaged,facing=south,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=damaged,facing=south,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer"
+    },
+    "build_stage=damaged,facing=south,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=damaged,facing=south,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_damaged",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=damaged,facing=south,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,facing=south,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,facing=south,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=damaged,facing=south,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_damaged",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,facing=west,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=damaged,facing=west,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=damaged,facing=west,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=damaged,facing=west,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=damaged,facing=west,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_damaged",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=damaged,facing=west,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=damaged,facing=west,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=damaged,facing=west,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_damaged_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,facing=west,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_damaged",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=frame,facing=east,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=frame,facing=east,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner"
+    },
+    "build_stage=frame,facing=east,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=frame,facing=east,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer"
+    },
+    "build_stage=frame,facing=east,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_frame"
+    },
+    "build_stage=frame,facing=east,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=frame,facing=east,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=frame,facing=east,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,facing=east,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_frame",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=frame,facing=north,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=frame,facing=north,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=frame,facing=north,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=frame,facing=north,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=frame,facing=north,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_frame",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=frame,facing=north,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=frame,facing=north,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=frame,facing=north,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=frame,facing=north,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=frame,facing=north,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_frame",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=frame,facing=south,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner"
+    },
+    "build_stage=frame,facing=south,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=frame,facing=south,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer"
+    },
+    "build_stage=frame,facing=south,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=frame,facing=south,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_frame",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=frame,facing=south,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,facing=south,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,facing=south,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=frame,facing=south,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_frame",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=frame,facing=west,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=frame,facing=west,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=frame,facing=west,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=frame,facing=west,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=frame,facing=west,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_frame",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=frame,facing=west,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=frame,facing=west,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=frame,facing=west,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_frame_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=frame,facing=west,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_frame",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=partial,facing=east,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=partial,facing=east,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner"
+    },
+    "build_stage=partial,facing=east,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=partial,facing=east,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer"
+    },
+    "build_stage=partial,facing=east,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_partial"
+    },
+    "build_stage=partial,facing=east,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=partial,facing=east,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=partial,facing=east,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,facing=east,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_partial",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=partial,facing=north,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=partial,facing=north,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=partial,facing=north,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=partial,facing=north,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=partial,facing=north,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_partial",
+      "uvlock": true,
+      "y": 270
+    },
+    "build_stage=partial,facing=north,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,facing=north,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=partial,facing=north,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,facing=north,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "build_stage=partial,facing=north,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_partial",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,facing=south,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner"
+    },
+    "build_stage=partial,facing=south,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=partial,facing=south,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer"
+    },
+    "build_stage=partial,facing=south,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=partial,facing=south,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_partial",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=partial,facing=south,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,facing=south,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,facing=south,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=partial,facing=south,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_partial",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,facing=west,half=bottom,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=partial,facing=west,half=bottom,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=partial,facing=west,half=bottom,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "build_stage=partial,facing=west,half=bottom,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=partial,facing=west,half=bottom,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_partial",
+      "uvlock": true,
+      "y": 180
+    },
+    "build_stage=partial,facing=west,half=top,shape=inner_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=partial,facing=west,half=top,shape=inner_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=top,shape=outer_left": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "build_stage=partial,facing=west,half=top,shape=outer_right": {
+      "model": "spacecraft:block/light_armor_slope_partial_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,facing=west,half=top,shape=straight": {
+      "model": "spacecraft:block/light_armor_slope_partial",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    }
+  }
+}

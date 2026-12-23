@@ -1,0 +1,14 @@
+{
+  "parent": "spacecraft:block/template_remote_control_000_unlit",
+  "textures": {
+    "casing": "spacecraft:block/remote_control_casing_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "console": "spacecraft:block/remote_control_console_partial",
+    "dish": "spacecraft:block/remote_control_dish_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/remote_control_casing_partial",
+    "se_plate": "spacecraft:block/se_plate_partial"
+  }
+}

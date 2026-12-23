@@ -1,0 +1,628 @@
+{
+	"__comment": "Gabarit de la case 121 de refinery, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#vessel"
+	},
+	"elements": [
+		{
+			"name": "cuve A [121] [121]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				14,
+				16,
+				8
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						14,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve B [121] [121]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				8,
+				16,
+				14
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve C [121] [121]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				11,
+				16,
+				11
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						11,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						5,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 B [121] [121]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				9,
+				1,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						4,
+						9,
+						5
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						1,
+						4,
+						16,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						9,
+						15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 C est [121] [121]",
+			"from": [
+				9,
+				0,
+				0
+			],
+			"to": [
+				12,
+				1,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						9,
+						4,
+						12,
+						5
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						4,
+						4,
+						16,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						9,
+						0,
+						12,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 A [121] [121]",
+			"from": [
+				12,
+				0,
+				0
+			],
+			"to": [
+				15,
+				1,
+				9
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						4,
+						15,
+						5
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						7,
+						4,
+						16,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						12,
+						0,
+						15,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y48 B [121] [121]",
+			"from": [
+				0,
+				15,
+				0
+			],
+			"to": [
+				9,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						5,
+						9,
+						6
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						1,
+						5,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						9,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y48 C est [121] [121]",
+			"from": [
+				9,
+				15,
+				0
+			],
+			"to": [
+				12,
+				16,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						9,
+						5,
+						12,
+						6
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						4,
+						5,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						9,
+						4,
+						12,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y48 A [121] [121]",
+			"from": [
+				12,
+				15,
+				0
+			],
+			"to": [
+				15,
+				16,
+				9
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						5,
+						15,
+						6
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						7,
+						5,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						12,
+						7,
+						15,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "conduite sud-est 3 [121]",
+			"from": [
+				13,
+				0,
+				13
+			],
+			"to": [
+				15,
+				16,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "collecteur est [121] [121]",
+			"from": [
+				14,
+				7.25,
+				0
+			],
+			"to": [
+				15.5,
+				8.75,
+				13
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						14,
+						7.25,
+						15.5,
+						8.75
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						3,
+						7.25,
+						16,
+						8.75
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						7.25,
+						13,
+						8.75
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						14,
+						0,
+						15.5,
+						13
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						14,
+						3,
+						15.5,
+						16
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "vanne du collecteur [121] [121]",
+			"from": [
+				14,
+				6.5,
+				0
+			],
+			"to": [
+				16,
+				9.5,
+				1.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						14,
+						6.5,
+						16,
+						9.5
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						6.5,
+						16,
+						9.5
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						14,
+						0,
+						16,
+						1.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						14,
+						14.5,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "trou d'homme [121] [121]",
+			"from": [
+				0,
+				3,
+				14
+			],
+			"to": [
+				4,
+				12,
+				14.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						7,
+						16,
+						16
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						1.5,
+						4,
+						2,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0,
+						14,
+						4,
+						14.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						0,
+						1.5,
+						4,
+						2
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "poignée du trou d'homme [121] [121]",
+			"from": [
+				0,
+				7,
+				14.5
+			],
+			"to": [
+				2,
+				8,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						8,
+						2,
+						9
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						1,
+						8,
+						1.5,
+						9
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						14.5,
+						2,
+						15
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						2,
+						1.5
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		}
+	]
+}

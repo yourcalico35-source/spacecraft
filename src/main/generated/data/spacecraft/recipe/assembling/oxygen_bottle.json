@@ -1,0 +1,19 @@
+{
+  "type": "spacecraft:assembling",
+  "ingredients": [
+    {
+      "count": 3,
+      "ingredient": "minecraft:iron_ingot"
+    },
+    {
+      "ingredient": "spacecraft:nickel_ingot"
+    },
+    {
+      "ingredient": "spacecraft:silicon_wafer"
+    }
+  ],
+  "result": {
+    "id": "spacecraft:oxygen_bottle"
+  },
+  "time": 60
+}

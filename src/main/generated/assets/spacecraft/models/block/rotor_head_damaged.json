@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "spacecraft:block/rotor_head_side_damaged",
+    "east": "spacecraft:block/rotor_head_side_damaged",
+    "north": "spacecraft:block/rotor_head_front_damaged",
+    "particle": "spacecraft:block/rotor_head_side_damaged",
+    "south": "spacecraft:block/rotor_head_back_damaged",
+    "up": "spacecraft:block/rotor_head_side_damaged",
+    "west": "spacecraft:block/rotor_head_side_damaged"
+  }
+}

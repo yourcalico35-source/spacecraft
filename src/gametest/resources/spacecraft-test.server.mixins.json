@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.spacecraft.test.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"EntityManagerStorageAccessor",
+		"EntityStorageAccessor",
+		"PlayerPoseInvoker",
+		"VehicleListenerAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

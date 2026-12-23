@@ -1,0 +1,466 @@
+{
+	"__comment": "Gabarit de la case 010 de cockpit, découpé par tools/multicell_models.py split depuis tools/maquettes/cockpit.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "pare-brise, bas [010]",
+			"from": [
+				2.5,
+				0,
+				5.5
+			],
+			"to": [
+				13.5,
+				15.5563,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					0,
+					5
+				],
+				"axis": "x",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						2.5,
+						0,
+						13.5,
+						15.5563
+					],
+					"texture": "#canopy"
+				}
+			}
+		},
+		{
+			"name": "pare-brise, montant bas [010]",
+			"from": [
+				0,
+				0,
+				5
+			],
+			"to": [
+				2.5,
+				15.5563,
+				7.8284
+			],
+			"rotation": {
+				"origin": [
+					8,
+					0,
+					5
+				],
+				"axis": "x",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2.5,
+						15.5563
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2.5,
+						15.5563
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2.8284,
+						15.5563
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2.8284,
+						15.5563
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "coin du flanc 5 [010] [010]",
+			"from": [
+				0.25,
+				0,
+				13.1
+			],
+			"to": [
+				1,
+				0.2324,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						15.7676,
+						2.9,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						13.1,
+						15.7676,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "vitre latérale 0 [010] [010]",
+			"from": [
+				0.25,
+				0,
+				6.62
+			],
+			"to": [
+				0.75,
+				1.5801,
+				10.58
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						6.62,
+						14.4199,
+						10.58,
+						16
+					],
+					"texture": "#canopy"
+				}
+			}
+		},
+		{
+			"name": "vitre latérale 1 [010] [010]",
+			"from": [
+				0.25,
+				0,
+				10.58
+			],
+			"to": [
+				0.75,
+				4.1001,
+				13.1
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						10.58,
+						11.8999,
+						13.1,
+						16
+					],
+					"texture": "#canopy"
+				}
+			}
+		},
+		{
+			"name": "vitre latérale 2 [010] [010]",
+			"from": [
+				0.25,
+				0.2324,
+				13.1
+			],
+			"to": [
+				0.75,
+				8.0601,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						13.1,
+						7.9399,
+						16,
+						15.7676
+					],
+					"texture": "#canopy"
+				}
+			}
+		},
+		{
+			"name": "pare-brise, montant bas est [010]",
+			"from": [
+				13.5,
+				0,
+				5
+			],
+			"to": [
+				16,
+				15.5563,
+				7.8284
+			],
+			"rotation": {
+				"origin": [
+					8,
+					0,
+					5
+				],
+				"axis": "x",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						2.5,
+						15.5563
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						2.5,
+						15.5563
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2.8284,
+						15.5563
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2.8284,
+						15.5563
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coin du flanc 5 est [010] [010]",
+			"from": [
+				15,
+				0,
+				13.1
+			],
+			"to": [
+				15.75,
+				0.2324,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13.1,
+						15.7676,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						15.7676,
+						2.9,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "vitre latérale 0 est [010] [010]",
+			"from": [
+				15.25,
+				0,
+				6.62
+			],
+			"to": [
+				15.75,
+				1.5801,
+				10.58
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						6.62,
+						14.4199,
+						10.58,
+						16
+					],
+					"texture": "#canopy"
+				}
+			}
+		},
+		{
+			"name": "vitre latérale 1 est [010] [010]",
+			"from": [
+				15.25,
+				0,
+				10.58
+			],
+			"to": [
+				15.75,
+				4.1001,
+				13.1
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						10.58,
+						11.8999,
+						13.1,
+						16
+					],
+					"texture": "#canopy"
+				}
+			}
+		},
+		{
+			"name": "vitre latérale 2 est [010] [010]",
+			"from": [
+				15.25,
+				0.2324,
+				13.1
+			],
+			"to": [
+				15.75,
+				8.0601,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						13.1,
+						7.9399,
+						16,
+						15.7676
+					],
+					"texture": "#canopy"
+				}
+			}
+		},
+		{
+			"name": "pupitre [010]",
+			"from": [
+				2.5,
+				-0.5,
+				12.5
+			],
+			"to": [
+				13.5,
+				5.864,
+				15
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-0.5,
+					15
+				],
+				"axis": "x",
+				"angle": -45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						4.5,
+						11,
+						10.864
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						2.5,
+						6.364
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2.5,
+						6.364
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						2.5,
+						0,
+						13.5,
+						2.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "pupitre, écran [010]",
+			"from": [
+				3.5,
+				0.364,
+				15
+			],
+			"to": [
+				12.5,
+				4.864,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-0.5,
+					15
+				],
+				"axis": "x",
+				"angle": -45
+			},
+			"light_emission": 10,
+			"shade": false,
+			"faces": {
+				"south": {
+					"uv": [
+						1,
+						5.5,
+						10,
+						10
+					],
+					"texture": "#console"
+				}
+			}
+		}
+	]
+}

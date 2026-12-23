@@ -1,0 +1,31 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "#curtain"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 6],
+			"to": [16, 16, 10],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#curtain"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#curtain"},
+				"east": {"uv": [6, 0, 10, 16], "texture": "#edge", "cullface": "east"},
+				"west": {"uv": [6, 0, 10, 16], "texture": "#edge", "cullface": "west"},
+				"up": {"uv": [0, 6, 16, 10], "texture": "#edge", "cullface": "up"}
+			}
+		},
+		{
+			"from": [0, 0, 5.75],
+			"to": [16, 1, 10.25],
+			"faces": {
+				"north": {"uv": [0, 3, 16, 4], "texture": "#edge"},
+				"south": {"uv": [0, 3, 16, 4], "texture": "#edge"},
+				"east": {"uv": [5.5, 3, 10.5, 4], "texture": "#edge", "cullface": "east"},
+				"west": {"uv": [5.5, 3, 10.5, 4], "texture": "#edge", "cullface": "west"},
+				"up": {"uv": [0, 3, 16, 4], "texture": "#edge"},
+				"down": {"uv": [0, 3, 16, 4], "texture": "#edge"}
+			}
+		}
+	]
+}

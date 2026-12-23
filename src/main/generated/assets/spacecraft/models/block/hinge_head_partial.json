@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "spacecraft:block/hinge_head_side_partial",
+    "east": "spacecraft:block/hinge_head_side_partial",
+    "north": "spacecraft:block/hinge_head_front_partial",
+    "particle": "spacecraft:block/hinge_head_side_partial",
+    "south": "spacecraft:block/hinge_head_back_partial",
+    "up": "spacecraft:block/hinge_head_side_partial",
+    "west": "spacecraft:block/hinge_head_side_partial"
+  }
+}

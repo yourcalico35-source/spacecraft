@@ -1,0 +1,507 @@
+{
+	"__comment": "Gabarit de la case 002 de large_reactor, découpé par tools/multicell_models.py split depuis tools/maquettes/large_reactor.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#cradle"
+	},
+	"elements": [
+		{
+			"name": "pan -33.75/213.75 [002]",
+			"from": [
+				11.0117,
+				8.8998,
+				4.904
+			],
+			"to": [
+				18.7417,
+				17.1552,
+				6.404
+			],
+			"rotation": {
+				"origin": [
+					14.8767,
+					13.0275,
+					5.654
+				],
+				"x": -33.75,
+				"y": 146.25,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.135,
+						8.3777,
+						15.865,
+						0.1223
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.385,
+						16,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.385,
+						14.5,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -33.75/236.25 [002]",
+			"from": [
+				6.481,
+				8.8998,
+				0.3733
+			],
+			"to": [
+				14.211,
+				17.1552,
+				1.8733
+			],
+			"rotation": {
+				"origin": [
+					10.346,
+					13.0275,
+					1.1233
+				],
+				"x": -33.75,
+				"y": 123.75,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.135,
+						8.3777,
+						15.865,
+						0.1223
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.385,
+						16,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.385,
+						14.5,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "platine 002 [002]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				1,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						0,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "pied sud-ouest [002]",
+			"from": [
+				0,
+				1,
+				9
+			],
+			"to": [
+				7,
+				5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						11,
+						7,
+						15
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						11,
+						7,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						9,
+						11,
+						16,
+						15
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						9,
+						7,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "colonne sud-ouest [002]",
+			"from": [
+				1.7389,
+				5,
+				9.7611
+			],
+			"to": [
+				6.2389,
+				8.5,
+				14.2611
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9.7611,
+						7.5,
+						14.2611,
+						11
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						1.7389,
+						7.5,
+						6.2389,
+						11
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						1.7389,
+						7.5,
+						6.2389,
+						11
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						9.7611,
+						7.5,
+						14.2611,
+						11
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						1.7389,
+						9.7611,
+						6.2389,
+						14.2611
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "bras sud-ouest [002]",
+			"from": [
+				6.3805,
+				11.4,
+				1.0863
+			],
+			"to": [
+				8.8805,
+				13.9,
+				15.6527
+			],
+			"rotation": {
+				"origin": [
+					7.6305,
+					12.65,
+					8.3695
+				],
+				"x": -45,
+				"y": 135,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						13.5,
+						11.5,
+						16,
+						14
+					],
+					"texture": "#cradle"
+				},
+				"east": {
+					"uv": [
+						14.7832,
+						9,
+						0.2168,
+						11.5
+					],
+					"texture": "#cradle"
+				},
+				"west": {
+					"uv": [
+						0.2168,
+						9,
+						14.7832,
+						11.5
+					],
+					"texture": "#cradle"
+				},
+				"up": {
+					"uv": [
+						0.2168,
+						11.5,
+						14.7832,
+						9
+					],
+					"texture": "#cradle",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						0.2168,
+						9,
+						14.7832,
+						11.5
+					],
+					"texture": "#cradle",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "longeron sud 002 [002]",
+			"from": [
+				7,
+				1,
+				13
+			],
+			"to": [
+				16,
+				5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						9,
+						4
+					],
+					"texture": "#cradle"
+				},
+				"south": {
+					"uv": [
+						7,
+						0,
+						16,
+						4
+					],
+					"texture": "#cradle",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						13,
+						0,
+						16,
+						4
+					],
+					"texture": "#cradle"
+				},
+				"up": {
+					"uv": [
+						7,
+						7,
+						16,
+						4
+					],
+					"texture": "#cradle"
+				}
+			}
+		},
+		{
+			"name": "longeron ouest 002 [002]",
+			"from": [
+				0,
+				1,
+				0
+			],
+			"to": [
+				3,
+				5,
+				9
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						3,
+						4
+					],
+					"texture": "#cradle"
+				},
+				"east": {
+					"uv": [
+						7,
+						0,
+						16,
+						4
+					],
+					"texture": "#cradle"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						9,
+						4
+					],
+					"texture": "#cradle",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						7,
+						9,
+						4
+					],
+					"texture": "#cradle",
+					"rotation": 90
+				}
+			}
+		}
+	]
+}

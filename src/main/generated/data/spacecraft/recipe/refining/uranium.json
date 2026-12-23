@@ -1,0 +1,12 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": [
+    "spacecraft:raw_uranium",
+    "spacecraft:uranium_ore",
+    "spacecraft:deepslate_uranium_ore"
+  ],
+  "result": {
+    "id": "spacecraft:uranium_ingot"
+  },
+  "time": 60
+}

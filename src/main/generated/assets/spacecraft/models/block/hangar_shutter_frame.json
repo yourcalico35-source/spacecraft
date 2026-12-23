@@ -1,0 +1,9 @@
+{
+  "parent": "spacecraft:block/template_hangar_shutter",
+  "textures": {
+    "front": "spacecraft:block/construction_frame",
+    "side": "spacecraft:block/construction_frame",
+    "slot": "spacecraft:block/construction_frame",
+    "top": "spacecraft:block/construction_frame"
+  }
+}

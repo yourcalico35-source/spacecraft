@@ -1,0 +1,12 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": [
+    "minecraft:raw_copper",
+    "minecraft:copper_ore",
+    "minecraft:deepslate_copper_ore"
+  ],
+  "result": {
+    "id": "minecraft:copper_ingot"
+  },
+  "time": 40
+}

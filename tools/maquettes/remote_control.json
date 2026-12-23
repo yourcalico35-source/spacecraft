@@ -1,0 +1,264 @@
+{
+	"__comment": "Commande à distance (fiche 11, docs/models/FICHE_11_COMMANDE_DISTANCE.md) : 1x1x1, face avant au nord = avant du vaisseau pour le pilote automatique, tête radio au-dessus = haut. Caisson gris clair bas (y 0..9, cadre de 2 px) : plaque basse, quatre montants, lisses à y 7..9, noyau en retrait (pont à y = 8) ; baie avant : écran de liaison 6 x 4 (émission 10) à réticule de verrouillage, barres de signal, voyant maître (émission 15) dans l'angle haut-droit ; dos à grille d'aération. Idée forte : sur le pont, une parabole Ø 8 tournée de 22,5 degrés autour de x (regard vers l'avant et le haut), cornet sur une hampe, moyeu au dos, tenue par deux étriers ambre. Source : tools/maquettes/blockbench/remote_control.bbmodel. Textures : peintre remote_control de tools/block_art.py (casing, console, dish ; zones BLOCK_ZONES['remote_control']) et matière se_plate.",
+	"block": "remote_control",
+	"size": [1, 1, 1],
+	"particle": "casing",
+	"elements": [
+		{
+			"name": "plaque basse",
+			"from": [0, 0, 0],
+			"to": [16, 2, 16],
+			"faces": {
+				"north": {"texture": "#casing", "uv": [0, 0, 16, 2]},
+				"south": {"texture": "#casing", "uv": [0, 0, 16, 2]},
+				"east": {"texture": "#casing", "uv": [0, 0, 16, 2]},
+				"west": {"texture": "#casing", "uv": [0, 0, 16, 2]},
+				"up": {"texture": "#se_plate", "uv": [0, 0, 16, 16]},
+				"down": {"texture": "#se_plate", "uv": [0, 0, 16, 16]}
+			}
+		},
+		{
+			"name": "montant avant-est",
+			"from": [14, 2, 0],
+			"to": [16, 9, 2],
+			"faces": {
+				"north": {"texture": "#casing", "uv": [0, 14, 7, 16], "rotation": 90},
+				"south": {"texture": "#casing", "uv": [8, 16, 15, 14], "rotation": 90},
+				"east": {"texture": "#casing", "uv": [0, 16, 7, 14], "rotation": 90},
+				"west": {"texture": "#casing", "uv": [8, 14, 15, 16], "rotation": 90},
+				"up": {"texture": "#casing", "uv": [12, 2, 14, 4], "rotation": 90}
+			}
+		},
+		{
+			"name": "montant avant-ouest",
+			"from": [0, 2, 0],
+			"to": [2, 9, 2],
+			"faces": {
+				"north": {"texture": "#casing", "uv": [0, 16, 7, 14], "rotation": 90},
+				"south": {"texture": "#casing", "uv": [8, 14, 15, 16], "rotation": 90},
+				"east": {"texture": "#casing", "uv": [8, 16, 15, 14], "rotation": 90},
+				"west": {"texture": "#casing", "uv": [0, 14, 7, 16], "rotation": 90},
+				"up": {"texture": "#casing", "uv": [12, 2, 14, 4]}
+			}
+		},
+		{
+			"name": "montant arrière-est",
+			"from": [14, 2, 14],
+			"to": [16, 9, 16],
+			"faces": {
+				"north": {"texture": "#casing", "uv": [8, 14, 15, 16], "rotation": 90},
+				"south": {"texture": "#casing", "uv": [0, 16, 7, 14], "rotation": 90},
+				"east": {"texture": "#casing", "uv": [0, 14, 7, 16], "rotation": 90},
+				"west": {"texture": "#casing", "uv": [8, 16, 15, 14], "rotation": 90},
+				"up": {"texture": "#casing", "uv": [12, 2, 14, 4], "rotation": 180}
+			}
+		},
+		{
+			"name": "montant arrière-ouest",
+			"from": [0, 2, 14],
+			"to": [2, 9, 16],
+			"faces": {
+				"north": {"texture": "#casing", "uv": [8, 16, 15, 14], "rotation": 90},
+				"south": {"texture": "#casing", "uv": [0, 14, 7, 16], "rotation": 90},
+				"east": {"texture": "#casing", "uv": [8, 14, 15, 16], "rotation": 90},
+				"west": {"texture": "#casing", "uv": [0, 16, 7, 14], "rotation": 90},
+				"up": {"texture": "#casing", "uv": [12, 2, 14, 4], "rotation": 270}
+			}
+		},
+		{
+			"name": "lisse avant",
+			"from": [2, 7, 0],
+			"to": [14, 9, 2],
+			"faces": {
+				"north": {"texture": "#casing", "uv": [0, 2, 12, 4]},
+				"south": {"texture": "#casing", "uv": [0, 6, 12, 8]},
+				"up": {"texture": "#casing", "uv": [0, 4, 12, 6]},
+				"down": {"texture": "#casing", "uv": [0, 8, 12, 6]}
+			}
+		},
+		{
+			"name": "lisse arrière",
+			"from": [2, 7, 14],
+			"to": [14, 9, 16],
+			"faces": {
+				"north": {"texture": "#casing", "uv": [0, 6, 12, 8]},
+				"south": {"texture": "#casing", "uv": [0, 2, 12, 4]},
+				"up": {"texture": "#casing", "uv": [0, 4, 12, 6], "rotation": 180},
+				"down": {"texture": "#casing", "uv": [0, 6, 12, 8]}
+			}
+		},
+		{
+			"name": "lisse est",
+			"from": [14, 7, 2],
+			"to": [16, 9, 14],
+			"faces": {
+				"east": {"texture": "#casing", "uv": [0, 2, 12, 4]},
+				"west": {"texture": "#casing", "uv": [0, 6, 12, 8]},
+				"up": {"texture": "#casing", "uv": [0, 4, 12, 6], "rotation": 90},
+				"down": {"texture": "#casing", "uv": [0, 6, 12, 8], "rotation": 90}
+			}
+		},
+		{
+			"name": "lisse ouest",
+			"from": [0, 7, 2],
+			"to": [2, 9, 14],
+			"faces": {
+				"east": {"texture": "#casing", "uv": [0, 6, 12, 8]},
+				"west": {"texture": "#casing", "uv": [0, 2, 12, 4]},
+				"up": {"texture": "#casing", "uv": [0, 4, 12, 6], "rotation": 270},
+				"down": {"texture": "#casing", "uv": [0, 6, 12, 8], "rotation": 270}
+			}
+		},
+		{
+			"name": "noyau",
+			"from": [1, 2, 2],
+			"to": [15, 8, 15],
+			"faces": {
+				"north": {"texture": "#console", "uv": [0, 0, 14, 6]},
+				"south": {"texture": "#casing", "uv": [0, 8, 14, 14]},
+				"east": {"texture": "#se_plate", "uv": [1, 8, 14, 14]},
+				"west": {"texture": "#se_plate", "uv": [2, 8, 15, 14]},
+				"up": {"texture": "#se_plate", "uv": [1, 2, 15, 15]}
+			}
+		},
+		{
+			"name": "écran",
+			"from": [7, 2.5, 1.5],
+			"to": [13, 6.5, 2],
+			"light_emission": 10,
+			"shade": false,
+			"faces": {
+				"north": {"texture": "#console", "uv": [0, 12, 6, 16]},
+				"east": {"texture": "#console", "uv": [8, 12, 12, 12.5], "rotation": 90},
+				"west": {"texture": "#console", "uv": [8, 12, 12, 12.5], "rotation": 270},
+				"up": {"texture": "#console", "uv": [8, 12, 14, 12.5]},
+				"down": {"texture": "#console", "uv": [8, 12.5, 14, 12]}
+			}
+		},
+		{
+			"name": "voyant",
+			"from": [2.5, 5.5, 1.5],
+			"to": [3.5, 6.5, 2],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"north": {"texture": "#console", "uv": [14, 0, 15, 1]},
+				"east": {"texture": "#console", "uv": [14, 1.5, 15, 2], "rotation": 90},
+				"west": {"texture": "#console", "uv": [14, 1.5, 15, 2], "rotation": 270},
+				"up": {"texture": "#console", "uv": [14, 1.5, 15, 2]},
+				"down": {"texture": "#console", "uv": [14, 1.5, 15, 2]}
+			}
+		},
+		{
+			"name": "étrier est",
+			"from": [12, 8, 7],
+			"to": [13.5, 13, 9],
+			"faces": {
+				"north": {"texture": "#dish", "uv": [10.5, 8, 12, 13]},
+				"south": {"texture": "#dish", "uv": [12, 8, 10.5, 13]},
+				"east": {"texture": "#dish", "uv": [8, 8, 10, 13]},
+				"west": {"texture": "#dish", "uv": [10, 8, 8, 13]},
+				"up": {"texture": "#dish", "uv": [12.5, 8, 14, 10]}
+			}
+		},
+		{
+			"name": "étrier ouest",
+			"from": [2.5, 8, 7],
+			"to": [4, 13, 9],
+			"faces": {
+				"north": {"texture": "#dish", "uv": [10.5, 8, 12, 13]},
+				"south": {"texture": "#dish", "uv": [12, 8, 10.5, 13]},
+				"east": {"texture": "#dish", "uv": [10, 8, 8, 13]},
+				"west": {"texture": "#dish", "uv": [8, 8, 10, 13]},
+				"up": {"texture": "#dish", "uv": [12.5, 8, 14, 10]}
+			}
+		},
+		{
+			"name": "parabole, bras horizontal",
+			"from": [4, 9.3, 8],
+			"to": [12, 15.3, 9],
+			"rotation": {
+				"origin": [8, 12.3, 8],
+				"axis": "x",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {"texture": "#dish", "uv": [0, 1, 8, 7]},
+				"south": {"texture": "#dish", "uv": [8, 1, 16, 7]},
+				"east": {"texture": "#dish", "uv": [1, 8, 7, 9], "rotation": 90},
+				"west": {"texture": "#dish", "uv": [1, 8, 7, 9], "rotation": 270},
+				"up": {"texture": "#dish", "uv": [0, 8, 8, 9]},
+				"down": {"texture": "#dish", "uv": [0, 9, 8, 8]}
+			}
+		},
+		{
+			"name": "parabole, bras vertical",
+			"from": [5, 8.3, 8.5],
+			"to": [11, 16.3, 9.5],
+			"rotation": {
+				"origin": [8, 12.3, 8],
+				"axis": "x",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {"texture": "#dish", "uv": [1, 0, 7, 8]},
+				"south": {"texture": "#dish", "uv": [9, 0, 15, 8]},
+				"east": {"texture": "#dish", "uv": [0, 8, 8, 9], "rotation": 90},
+				"west": {"texture": "#dish", "uv": [0, 8, 8, 9], "rotation": 270},
+				"up": {"texture": "#dish", "uv": [1, 8, 7, 9]},
+				"down": {"texture": "#dish", "uv": [1, 9, 7, 8]}
+			}
+		},
+		{
+			"name": "moyeu",
+			"from": [6.5, 10.8, 9.5],
+			"to": [9.5, 13.8, 11],
+			"rotation": {
+				"origin": [8, 12.3, 8],
+				"axis": "x",
+				"angle": 22.5
+			},
+			"faces": {
+				"south": {"texture": "#dish", "uv": [0, 10, 3, 13]},
+				"east": {"texture": "#dish", "uv": [3, 10, 6, 11.5], "rotation": 90},
+				"west": {"texture": "#dish", "uv": [3, 10, 6, 11.5], "rotation": 270},
+				"up": {"texture": "#dish", "uv": [3, 10, 6, 11.5]},
+				"down": {"texture": "#dish", "uv": [3, 11.5, 6, 10]}
+			}
+		},
+		{
+			"name": "hampe du cornet",
+			"from": [7.25, 11.55, 5],
+			"to": [8.75, 13.05, 8],
+			"rotation": {
+				"origin": [8, 12.3, 8],
+				"axis": "x",
+				"angle": 22.5
+			},
+			"faces": {
+				"east": {"texture": "#dish", "uv": [3, 13.5, 0, 15]},
+				"west": {"texture": "#dish", "uv": [0, 13.5, 3, 15]},
+				"up": {"texture": "#dish", "uv": [0, 13.5, 3, 15], "rotation": 90},
+				"down": {"texture": "#dish", "uv": [0, 13.5, 3, 15], "rotation": 270}
+			}
+		},
+		{
+			"name": "cornet",
+			"from": [6.75, 11.05, 4],
+			"to": [9.25, 13.55, 5],
+			"rotation": {
+				"origin": [8, 12.3, 8],
+				"axis": "x",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {"texture": "#dish", "uv": [3.5, 12, 6, 14.5]},
+				"south": {"texture": "#dish", "uv": [6, 12, 3.5, 14.5]},
+				"east": {"texture": "#dish", "uv": [3.5, 15, 6, 16], "rotation": 90},
+				"west": {"texture": "#dish", "uv": [3.5, 15, 6, 16], "rotation": 270},
+				"up": {"texture": "#dish", "uv": [3.5, 15, 6, 16]},
+				"down": {"texture": "#dish", "uv": [3.5, 16, 6, 15]}
+			}
+		}
+	]
+}

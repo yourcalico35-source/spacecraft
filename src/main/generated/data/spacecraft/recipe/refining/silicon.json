@@ -1,0 +1,12 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": [
+    "spacecraft:raw_silicon",
+    "spacecraft:silicon_ore",
+    "spacecraft:deepslate_silicon_ore"
+  ],
+  "result": {
+    "id": "spacecraft:silicon_wafer"
+  },
+  "time": 40
+}

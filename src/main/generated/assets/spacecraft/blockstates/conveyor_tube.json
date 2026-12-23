@@ -1,0 +1,272 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_core"
+      },
+      "when": {
+        "build_stage": "complete"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm",
+        "x": 90
+      },
+      "when": {
+        "build_stage": "complete",
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm",
+        "x": 270
+      },
+      "when": {
+        "build_stage": "complete",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm"
+      },
+      "when": {
+        "build_stage": "complete",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm",
+        "y": 180
+      },
+      "when": {
+        "build_stage": "complete",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm",
+        "y": 270
+      },
+      "when": {
+        "build_stage": "complete",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm",
+        "y": 90
+      },
+      "when": {
+        "build_stage": "complete",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_core_partial"
+      },
+      "when": {
+        "build_stage": "partial"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_partial",
+        "x": 90
+      },
+      "when": {
+        "build_stage": "partial",
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_partial",
+        "x": 270
+      },
+      "when": {
+        "build_stage": "partial",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_partial"
+      },
+      "when": {
+        "build_stage": "partial",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_partial",
+        "y": 180
+      },
+      "when": {
+        "build_stage": "partial",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_partial",
+        "y": 270
+      },
+      "when": {
+        "build_stage": "partial",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_partial",
+        "y": 90
+      },
+      "when": {
+        "build_stage": "partial",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_core_damaged"
+      },
+      "when": {
+        "build_stage": "damaged"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_damaged",
+        "x": 90
+      },
+      "when": {
+        "build_stage": "damaged",
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_damaged",
+        "x": 270
+      },
+      "when": {
+        "build_stage": "damaged",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_damaged"
+      },
+      "when": {
+        "build_stage": "damaged",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_damaged",
+        "y": 180
+      },
+      "when": {
+        "build_stage": "damaged",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_damaged",
+        "y": 270
+      },
+      "when": {
+        "build_stage": "damaged",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_damaged",
+        "y": 90
+      },
+      "when": {
+        "build_stage": "damaged",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_core_frame"
+      },
+      "when": {
+        "build_stage": "frame"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_frame",
+        "x": 90
+      },
+      "when": {
+        "build_stage": "frame",
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_frame",
+        "x": 270
+      },
+      "when": {
+        "build_stage": "frame",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_frame"
+      },
+      "when": {
+        "build_stage": "frame",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_frame",
+        "y": 180
+      },
+      "when": {
+        "build_stage": "frame",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_frame",
+        "y": 270
+      },
+      "when": {
+        "build_stage": "frame",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "spacecraft:block/conveyor_tube_arm_frame",
+        "y": 90
+      },
+      "when": {
+        "build_stage": "frame",
+        "east": "true"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1314 @@
+{
+	"__comment": "Gabarit de la case 111 de small_reactor, état active=true, découpé par tools/multicell_models.py split depuis tools/maquettes/small_reactor.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#casing"
+	},
+	"elements": [
+		{
+			"name": "pilier sud-est ehs [111]",
+			"from": [
+				11,
+				0,
+				11
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						11,
+						11,
+						16,
+						16
+					],
+					"texture": "#casing",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "poutre est ehs [111]",
+			"from": [
+				11,
+				12,
+				0
+			],
+			"to": [
+				15,
+				15,
+				11
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						5,
+						0,
+						16,
+						3
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						16,
+						3,
+						5,
+						6
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						16,
+						6,
+						5,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "poutre sud ehs [111]",
+			"from": [
+				0,
+				12,
+				11
+			],
+			"to": [
+				11,
+				15,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5,
+						3,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						16,
+						0,
+						5,
+						3
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						16,
+						6,
+						5,
+						10
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "bride 4 ehs [111]",
+			"from": [
+				13.5,
+				9.5,
+				0
+			],
+			"to": [
+				15.25,
+				11.5,
+				3.0334
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						11.0334,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						11.0334,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 4 ehs [111]",
+			"from": [
+				6.5,
+				11.5,
+				0
+			],
+			"to": [
+				13.5,
+				13,
+				2.6853
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						10.6853,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						10.6853,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cuve pan 5 haut [111]",
+			"from": [
+				12,
+				0,
+				-2.7848
+			],
+			"to": [
+				14,
+				11.5,
+				2.7848
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 5 [111]",
+			"from": [
+				13.5,
+				9.5,
+				-3.0334
+			],
+			"to": [
+				15.25,
+				11.5,
+				3.0334
+			],
+			"rotation": {
+				"origin": [
+					0,
+					9.5,
+					0
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 5 [111]",
+			"from": [
+				6.5,
+				11.5,
+				-2.6853
+			],
+			"to": [
+				13.5,
+				13,
+				2.6853
+			],
+			"rotation": {
+				"origin": [
+					0,
+					11.5,
+					0
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cuve pan 6 haut [111]",
+			"from": [
+				-2.7848,
+				0,
+				12
+			],
+			"to": [
+				2.7848,
+				11.5,
+				14
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 6 [111]",
+			"from": [
+				-3.0334,
+				9.5,
+				13.5
+			],
+			"to": [
+				3.0334,
+				11.5,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					0,
+					9.5,
+					0
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 6 [111]",
+			"from": [
+				-2.6853,
+				11.5,
+				6.5
+			],
+			"to": [
+				2.6853,
+				13,
+				13.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					11.5,
+					0
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "cuve pan 7 haut [111]",
+			"from": [
+				-2.7848,
+				0,
+				12
+			],
+			"to": [
+				2.7848,
+				11.5,
+				14
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 7 [111]",
+			"from": [
+				-3.0334,
+				9.5,
+				13.5
+			],
+			"to": [
+				3.0334,
+				11.5,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					0,
+					9.5,
+					0
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						14.0668,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 7 [111]",
+			"from": [
+				-2.6853,
+				11.5,
+				6.5
+			],
+			"to": [
+				2.6853,
+				13,
+				13.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					11.5,
+					0
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "bride 8 ehs [111]",
+			"from": [
+				0,
+				9.5,
+				13.5
+			],
+			"to": [
+				3.0334,
+				11.5,
+				15.25
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						11.0334,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				},
+				"down": {
+					"uv": [
+						11.0334,
+						10.5,
+						8,
+						12.25
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 8 ehs [111]",
+			"from": [
+				0,
+				11.5,
+				6.5
+			],
+			"to": [
+				2.6853,
+				13,
+				13.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						10.6853,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						10.6853,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "fente est montant d ehs [111]",
+			"from": [
+				12,
+				0,
+				1.5
+			],
+			"to": [
+				14,
+				11.5,
+				2.7848
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1.2848,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente est linteau ehs [111]",
+			"from": [
+				12,
+				8.5,
+				0
+			],
+			"to": [
+				14,
+				11.5,
+				1.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						1.2848,
+						0,
+						2.7848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						1.5,
+						8,
+						3
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "fente est lueur allumée ehs [111]",
+			"from": [
+				12,
+				0,
+				0
+			],
+			"to": [
+				13,
+				8.5,
+				1.5
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"east": {
+					"uv": [
+						4,
+						0,
+						5.5,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "fente sud montant g ehs [111]",
+			"from": [
+				1.5,
+				0,
+				12
+			],
+			"to": [
+				2.7848,
+				11.5,
+				14
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4.2848,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente sud linteau ehs [111]",
+			"from": [
+				0,
+				8.5,
+				12
+			],
+			"to": [
+				1.5,
+				11.5,
+				14
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2.7848,
+						0,
+						4.2848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						8,
+						1.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "fente sud lueur allumée ehs [111]",
+			"from": [
+				0,
+				0,
+				12
+			],
+			"to": [
+				1.5,
+				8.5,
+				13
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"south": {
+					"uv": [
+						5.5,
+						0,
+						7,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "gousset 1 haut [111]",
+			"from": [
+				-1,
+				0,
+				13.5
+			],
+			"to": [
+				1,
+				12,
+				17.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						9,
+						2,
+						11,
+						6
+					],
+					"texture": "#se_dark",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "ailette 4 haut [111]",
+			"from": [
+				14,
+				0,
+				-0.375
+			],
+			"to": [
+				15.4,
+				9.5,
+				0.375
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 5 haut [111]",
+			"from": [
+				14,
+				0,
+				-0.375
+			],
+			"to": [
+				15.4,
+				9.5,
+				0.375
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 6 haut [111]",
+			"from": [
+				-0.375,
+				0,
+				14
+			],
+			"to": [
+				0.375,
+				9.5,
+				15.4
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 7 haut [111]",
+			"from": [
+				-0.375,
+				0,
+				14
+			],
+			"to": [
+				0.375,
+				9.5,
+				15.4
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "plateau ehs [111]",
+			"from": [
+				0,
+				11.5,
+				0
+			],
+			"to": [
+				7,
+				13.5,
+				7
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						15,
+						8,
+						8,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						15,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						15,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "moyeu ehs [111]",
+			"from": [
+				0,
+				13.5,
+				0
+			],
+			"to": [
+				4,
+				15,
+				4
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						8,
+						8,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						8,
+						8,
+						12,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						12,
+						12,
+						16,
+						16
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "barre cuivre 1 [111]",
+			"from": [
+				-0.75,
+				13.75,
+				4
+			],
+			"to": [
+				0.75,
+				14.75,
+				15.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					13.75,
+					0
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						7,
+						2,
+						8.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"east": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"west": {
+					"uv": [
+						13.5,
+						2,
+						2,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"up": {
+					"uv": [
+						13.5,
+						2,
+						2,
+						3.5
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3.5
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				}
+			}
+		}
+	]
+}

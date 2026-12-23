@@ -1,0 +1,1855 @@
+package com.spacecraft.ship.attach;
+
+import com.spacecraft.SpaceCraft;
+import com.spacecraft.mixin.ServerGamePacketListenerImplAccessor;
+import com.spacecraft.network.payload.EntityShipAttachPayload;
+import com.spacecraft.network.payload.ShipAttachStatePayload;
+import com.spacecraft.network.payload.ShipLocalMovePayload;
+import com.spacecraft.network.payload.ShipViewPayload;
+import com.spacecraft.registry.ModAttachments;
+import com.spacecraft.ship.ShipEntity;
+import com.spacecraft.ship.ShipManager;
+import com.spacecraft.ship.ShipRegistry;
+import com.spacecraft.ship.assembly.ShipRelocations;
+import com.spacecraft.ship.interact.ShipBreakTracker;
+import com.spacecraft.ship.math.ShipTransform;
+import com.spacecraft.survival.SuitService;
+import com.spacecraft.survival.SuitSettings;
+import com.spacecraft.survival.impact.PlayerImpacts;
+import com.spacecraft.survival.respawn.RespawnService;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Predicate;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.Event;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.util.Mth;
+import net.minecraft.util.Util;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Serveur : attache des joueurs aux vaisseaux (vie à bord). Le client fait foi sur sa position locale (il simule sa
+ * physique contre son propre stockage du vaisseau) ; le serveur fait foi sur l'état d'attache : il valide chaque pas
+ * ({@link ShipMoveValidator}), accepte ou refuse les revendications, impose corrections et détachements, et place le
+ * joueur dans le monde à chaque fin de tick de niveau avec <em>sa</em> pose du vaisseau.
+ *
+ * <p>Anticheat vanilla : pendant l'attache, les paquets de position vanilla passent par la branche « passager » de
+ * {@code handleMovePlayer} (mixin C3a) ; l'état « en l'air » vanilla est effacé à l'attache (les paquets vanilla ne le
+ * mettent plus à jour), le vol à bord est jugé ici ; au détachement, la position et l'élan (vitesse du point du vaisseau +
+ * vitesse locale) sont recalculés avec la pose que voyait le client ({@link ShipPoseHistory}), puis {@code resetPosition}
+ * et un délai de grâce absorbent la transition.
+ *
+ * <p>Bornes (audit de sécurité du 2026-12-05, 1.H1 et 1.H2), quand le serveur contrôle les déplacements (ni propriétaire
+ * d'une partie solo, ni règle {@code PLAYER_MOVEMENT_CHECK} coupée, comme vanilla) :
+ * <ul>
+ *   <li>seau de pas ({@link StepBudget}) : la distance locale acceptée est bornée par tick serveur, quel que soit le nombre
+ *       de paquets ;</li>
+ *   <li>{@code poseTick} annoncé ramené dans {@code [t − 64, t]}, aussi pour compter les ticks d'un pas, jamais plus de
+ *       {@link AttachSettings#poseTickRewind} ticks derrière le plus grand retenu dans la session (claims, pas, détachements), ni
+ *       plus que le retard maximal du client derrière le tick courant ({@code maxPoseLag} : 16 ticks plus la latence plafonnée) ;</li>
+ *   <li>revendication : une par tick (la suivante reportée à la fin du tick, après le placement), boîte libre aussi dans le
+ *       monde (en coordonnées monde, exacte), chemin local libre depuis la position serveur (aucune paroi du vaisseau traversée),
+ *       chemin dans le monde balayé ({@link CarrySweep}, autres vaisseaux à la pose que voyait le client), celle du vaisseau
+ *       quitté depuis au plus {@link AttachSettings#reclaimWindow} ticks joignable depuis le point du détachement ; distance prise
+ *       dans le seau de pas, longueur balayée dans le seau de balayage ;</li>
+ *   <li>joueur porté balayé dans le monde ({@link CarrySweep}, toute la distance) à chaque placement de fin de tick, détachement
+ *       annoncé ou forcé : au premier nouveau contact avec le monde ou un autre vaisseau, détachement forcé
+ *       {@link Reason#OBSTRUCTED} au point atteint ; détaché, il est sorti des jeux de contact. Un détachement dont le balayage
+ *       dépasse le seau de balayage ou le plafond part de la pose courante ;</li>
+ *   <li>restauration à bord (reconnexion, transition orbitale) seulement vers une place joignable depuis le vaisseau
+ *       ({@link CarrySweep#restorable}) ; sinon le joueur reste où il est ;</li>
+ *   <li>collisions comme vanilla : boîte de départ jugée à la pose du dernier pas accepté, aucun nouveau contact
+ *       ({@link ShipMoveValidator}) ;</li>
+ *   <li>détachement hors des limites du vaisseau élargies de {@link AttachSettings#serverBoundsMargin}, ou après
+ *       {@link AttachSettings#maxUnsupportedTicks} ticks (règle vanilla de {@code getMaximumFlyingTicks}) sans aucun bloc
+ *       autour, ticks de descente non comptés, sauf vol permis (serveur {@code allow-flight}, créatif), jetpack utilisable,
+ *       lévitation ou apesanteur (compteur à zéro) ;</li>
+ *   <li>vitesse connue ({@code setKnownMovement} : projectiles, lances, portée de mêlée) = vitesse du point du vaisseau
+ *       + déplacement local accepté ÷ ticks, jamais la vitesse annoncée par le client (règle appliquée aussi en solo).</li>
+ * </ul>
+ *
+ * <p>Rejeu des collisions : blocs du vaisseau et blocs du monde ({@link ShipWorldShapes}) à la pose du {@code poseTick}
+ * retenu, comme la physique du client (P3_DESIGN §19).
+ *
+ * <p>Séquences (robustesse sous latence) : le client numérote ses transitions ({@code clientSeq}) et renvoie la
+ * dernière imposition vue ({@code serverSeqSeen}) ; un payload antérieur à une imposition est ignoré, et le client
+ * n'applique une imposition que si elle répond à sa séquence courante.
+ *
+ * <p>Tout s'exécute sur le thread serveur (récepteurs de payloads Fabric et événements de tick).
+ */
+public final class ServerShipAttachments {
+	/** Au-delà de cette taille, une coordonnée locale est absurde (déconnexion évitée : simple refus). */
+	private static final double MAX_LOCAL_COORDINATE = 30_000.0;
+	/** Vitesse locale annoncée plafonnée (blocs/tick) avant d'en faire un élan monde. */
+	private static final double MAX_LOCAL_SPEED = 10.0;
+	/** Délai de grâce de l'anticheat après une transition (ticks), comme après une impulsion vanilla. */
+	private static final int TRANSITION_GRACE_TICKS = 10;
+	/** Ticks sans pas après un pas de descente encore comptés comme descente (paquets groupés par le réseau). */
+	private static final int FALL_GRACE_TICKS = 2;
+	/** Chute locale à partir de laquelle l'atterrissage blesse (comme vanilla : au-delà de 3 blocs). */
+	private static final double SAFE_FALL = 3.0;
+
+	/** Raisons d'un détachement imposé (journal et tests). */
+	public enum Reason {
+		TELEPORT, SHIP_GONE, DEAD, SPECTATOR, PASSENGER, SLEEPING, EXTERNAL_MOVE, TOO_MANY_CORRECTIONS, INVALID, DISASSEMBLED,
+		/** Transition orbitale (P6b) : détaché sans déplacement avant le changement de dimension, ré-attaché à l'arrivée. */
+		ORBIT_TRANSIT,
+		/** Pas annoncé, ou position tenue, hors des limites du vaisseau élargies de la marge du serveur (audit 2026-12-05, 1.H2). */
+		OUT_OF_BOUNDS,
+		/** Trop longtemps sans aucun bloc autour, sans vol permis, jetpack, lévitation ni apesanteur (audit 2026-12-05, 1.H2). */
+		FLOATING,
+		/**
+		 * Porté par le vaisseau contre un bloc du monde ou d'un autre vaisseau (balayage du placement, audit 2026-12-05, 1.H2) :
+		 * raclé, il reste au point du contact.
+		 */
+		OBSTRUCTED
+	}
+
+	/** État de session d'un joueur, conservé entre ses attaches (séquences, corrections, diffusion, compteurs). */
+	public static final class Session {
+		int lastClientSeq;
+		int serverSeq;
+		int consecutiveCorrections;
+		long lastCorrectionTick = Long.MIN_VALUE / 2;
+		/** Dernier {@code poseTick} accepté, déjà ramené dans {@code [t − 64, t]}. */
+		double lastPoseTick = Double.NaN;
+		/** Plus grand {@code poseTick} retenu dans la session, claims, pas et détachements compris, acceptés ou non (1.H2). */
+		double poseTickFloor = Double.NaN;
+		/** Tick serveur de la dernière revendication traitée (1.H2 : une par tick). */
+		long lastClaimTick = Long.MIN_VALUE / 2;
+		/** Revendication reçue dans un tick qui en a déjà traité une : reportée à la fin du tick suivant. */
+		@Nullable ShipLocalMovePayload deferredClaim;
+		/** Dernier détachement (1.H2) : vaisseau, pieds locaux du point où le joueur a été posé, tick serveur. */
+		@Nullable DetachMark detachMark;
+		double localFall;
+		/** Seau de pas (1.H2), gardé d'une attache à l'autre. */
+		final StepBudget stepBudget = new StepBudget();
+		/** Seau de balayage dans le monde des revendications et détachements (1.H2, quatrième passage). */
+		final StepBudget sweepBudget = new StepBudget();
+		/** Ticks serveur sans aucun bloc autour, descentes non comptées, depuis le dernier appui (1.H2). */
+		int unsupportedTicks;
+		/** Point le plus bas atteint selon la gravité locale depuis le dernier appui, et tick du dernier pas qui y descendait. */
+		double floatDeepest = Double.NaN;
+		long lastFallTick = Long.MIN_VALUE / 2;
+		long lastBroadcastTick = Long.MIN_VALUE / 2;
+		@Nullable EntityShipAttachPayload lastBroadcast;
+		/** Compteurs (tests, débogage). */
+		public int corrections;
+		public int rejectedClaims;
+		public int acceptedClaims;
+		/** Pas refusés faute de place dans le seau de pas (1.H2). */
+		public int budgetRefusals;
+		/** Revendications reportées au tick suivant (une par tick, 1.H2). */
+		public int deferredClaims;
+		/** Détachements au contact d'un obstacle (balayage du placement, 1.H2). */
+		public int obstructions;
+		/**
+		 * Balayages refusés (seau de balayage vide, plafond, vaisseau téléporté depuis le {@code poseTick}) : revendication refusée,
+		 * ou détachement ramené à la pose courante (1.H2, quatrième passage).
+		 */
+		public int sweepRefusals;
+		/** Restaurations à bord refusées : place hors d'atteinte depuis le vaisseau (1.H2, quatrième passage). */
+		public int unsafeRestores;
+		public int forcedDetaches;
+		/** Téléportations serveur du joueur (mixin C3c), dont celles reçues pendant l'attache. */
+		public int teleports;
+		public int teleportsWhileAttached;
+		public @Nullable Reason lastForcedReason;
+		/** Restauration après reconnexion en attente du vaisseau (ancre), depuis ce tick, abandonnée après ce délai. */
+		@Nullable ShipAnchor restore;
+		long restoreSince;
+		int restoreTimeout = AttachSettings.restoreTimeout;
+		/** Ticks déjà attendus pour cette ancre avant la reconnexion ({@link ShipAnchor#waited}) : comptés dans le délai. */
+		int restoreWaited;
+		/** Condition revue sur le vaisseau chargé avant l'attache (réapparition), et suite en cas de refus ; null : aucune. */
+		@Nullable Predicate<ShipEntity> restoreGuard;
+		@Nullable Runnable restoreDenied;
+		/** Restauration à distance ({@link RemoteRestore}, cinquième passage) ; null : vaisseau attendu près du joueur, à l'ancre. */
+		@Nullable RemoteRestore remote;
+		/**
+		 * Point d'attente d'une restauration protégée ({@link RemoteRestore#shielded}) et son niveau, tant que le bouclier tient ; null :
+		 * pas de bouclier, ou levé (première action du joueur, ou éloigné du point, {@link #isShieldedWait}).
+		 */
+		@Nullable Vec3 shieldPoint;
+		@Nullable ResourceKey<Level> shieldLevel;
+		/** Vrai pendant la téléportation de la restauration (elle ne l'annule pas). */
+		boolean restoring;
+		/** Attache à faire en fin de tick : sortie d'un poste de pilotage, debout dans le vaisseau. */
+		@Nullable PendingExit pendingExit;
+		/** Non attaché, face aux coques en mouvement (1.H2, sixième passage, {@link HullGuard}) : vues, poses jugées, seau. */
+		final HullView hullView = new HullView();
+		/** Déplacements vanilla refusés par le garde des coques (nouveau contact avec une coque en mouvement à la pose vue). */
+		public int hullRefusals;
+		/** Poussées du garde des coques (rejeu à l'arrêt, fin de tick d'un client muet), avec téléportation du client. */
+		public int hullPushes;
+		/** Fins de tick où le joueur restait dans une coque sans sortie libre à {@link AttachSettings#hullPinnedReach} blocs. */
+		public int hullPinned;
+		/** Fins de tick où le joueur était écrasé par une coque (huitième passage, {@link HullGuard#crushTick}) : dégâts de suffocation. */
+		public int hullCrushTicks;
+
+		/** Dernière imposition envoyée (le client renvoie la plus grande vue). */
+		public int serverSeq() {
+			return serverSeq;
+		}
+
+		/** {@code poseTick} retenu du dernier pas accepté, ou NaN (tests). */
+		public double lastPoseTick() {
+			return lastPoseTick;
+		}
+
+		public int lastClientSeq() {
+			return lastClientSeq;
+		}
+	}
+
+	/**
+	 * Sortie de poste à attacher : vaisseau, pieds et regard locaux ; tick du niveau et compteur des téléportations de la session à la
+	 * programmation (contre-revue du treizième passage, I1 : seule la téléportation de la descente doit suivre).
+	 */
+	record PendingExit(int shipId, Vec3 feet, float yaw, float pitch, long tick, int teleports) {
+	}
+
+	/** Place retenue d'une restauration : verdict ; pieds et regard locaux si {@link CarrySweep.Restore#SAFE}. */
+	public record RestorePlace(CarrySweep.Restore verdict, Vec3 feet, float yaw, float pitch) {
+		public static RestorePlace of(CarrySweep.Restore verdict) {
+			return new RestorePlace(verdict, Vec3.ZERO, 0.0F, 0.0F);
+		}
+	}
+
+	/** Recherche de la place d'une restauration sur le vaisseau chargé ({@code load} : chunks manquants chargés sur le champ). */
+	@FunctionalInterface
+	public interface PlaceFinder {
+		RestorePlace find(ServerPlayer player, ShipEntity ship, boolean load);
+	}
+
+	/**
+	 * Restauration à distance (audit du 2026-12-05, 1.H2, cinquième passage) : le vaisseau est attendu dans le niveau {@code level},
+	 * près de {@code shipPosition} (registre, ou pose d'arrivée d'une transition), chargé par un ticket ({@link #RESTORE_TICKET}) sans
+	 * que le joueur s'y rende ; le joueur n'y est téléporté qu'une fois une place jugée sûre. {@code finder} : place à bord (null :
+	 * l'ancre) ; {@code refused} : suite d'un refus, après la fin de l'attente (null : message, le joueur reste où il est) ;
+	 * {@code shielded} : le joueur attend au point d'apparition du monde (réapparition) et y est protégé des dégâts, jusqu'à sa première
+	 * action ou qu'il s'éloigne du point ({@link #isShieldedWait}, contre-revue du cinquième passage, M5).
+	 */
+	public record RemoteRestore(ResourceKey<Level> level, Vec3 shipPosition, @Nullable PlaceFinder finder, @Nullable Runnable refused,
+		boolean shielded) {
+		RemoteRestore movedTo(ResourceKey<Level> destination, Vec3 position) {
+			return new RemoteRestore(destination, position, finder, refused, shielded);
+		}
+	}
+
+	/**
+	 * Chargement (sans simulation) autour d'un vaisseau qu'une restauration à distance attend, renouvelé à chaque tick d'attente ; puis
+	 * autour de celui où un joueur vient d'être attaché, le temps que ses propres tickets arrivent ({@link #serverAttach}).
+	 */
+	public static final TicketType RESTORE_TICKET = Registry.register(BuiltInRegistries.TICKET_TYPE, SpaceCraft.id("restore"),
+		new TicketType(100L, TicketType.FLAG_LOADING));
+	/** Rayon (chunks) du ticket d'une restauration à distance : le chunk du vaisseau et ses voisins sont complets, ses entités lues. */
+	private static final int RESTORE_TICKET_RADIUS = 2;
+	/** Phase des écouteurs d'action qui lèvent le bouclier d'une attente ({@link #isShieldedWait}) : avant ceux qui refusent l'action. */
+	private static final Identifier SHIELD_PHASE = SpaceCraft.id("restore_shield");
+	/** Éloignement (carré, blocs) du point d'attente qui lève le bouclier. */
+	private static final double SHIELD_RANGE_SQR = 1.0;
+
+	/** Point de détachement (repère du vaisseau quitté) : départ de la continuité d'une revendication qui suit (1.H2). */
+	record DetachMark(int shipId, Vec3 feet, long tick) {
+	}
+
+	private static final Map<UUID, Session> SESSIONS = new HashMap<>();
+
+	private ServerShipAttachments() {
+	}
+
+	public static void register() {
+		ServerPlayNetworking.registerGlobalReceiver(ShipLocalMovePayload.TYPE, (payload, context) -> onLocalMove(context.player(), payload));
+		ServerPlayNetworking.registerGlobalReceiver(ShipViewPayload.TYPE, (payload, context) -> HullGuard.onView(context.player(), payload));
+		ServerTickEvents.END_LEVEL_TICK.register(ServerShipAttachments::endLevelTick);
+		ServerTickEvents.END_SERVER_TICK.register(ShipBreakTracker::tick);
+		// Les observateurs qui commencent à suivre un joueur attaché reçoivent son état (sinon ils le verraient flotter).
+		EntityTrackingEvents.START_TRACKING.register((entity, observer) -> {
+			if (entity instanceof ServerPlayer player && ShipAttachable.isAttached(player)
+				&& ServerPlayNetworking.canSend(observer, EntityShipAttachPayload.TYPE)) {
+				ServerPlayNetworking.send(observer, broadcastPayload(player, ShipAttachable.of(player)));
+			}
+		});
+		// Arrivée : un joueur sauvegardé à bord (ancre) attend que son vaisseau soit chargé pour y être restauré.
+		ServerPlayerEvents.JOIN.register(ServerShipAttachments::onJoin);
+		// Départ du joueur (thread serveur, avant sa sauvegarde, ancre comprise) : sa session n'a plus d'objet. Une restauration en
+		// attente laisse son attente dans l'ancre (M6) : une reconnexion en boucle ne relance pas le délai, ni le ticket qui va avec.
+		ServerPlayerEvents.LEAVE.register(ServerShipAttachments::leave);
+		// Mémoires de l'écrasement des joueurs partis (dixième passage) : rien ne passe d'un monde à l'autre.
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> CrushArchive.clear());
+		// Bouclier de l'attente au point d'apparition (M5) : levé à la première action du joueur, comme l'invulnérabilité vanilla tant
+		// que le client n'a pas chargé le monde. Une attaque portée sous le bouclier est annulée ; les autres actions ont lieu, sans
+		// bouclier. Phase d'avance : une action refusée par un autre écouteur le lève aussi.
+		AttackEntityCallback.EVENT.addPhaseOrdering(SHIELD_PHASE, Event.DEFAULT_PHASE);
+		AttackEntityCallback.EVENT.register(SHIELD_PHASE, (player, level, hand, entity, hit) ->
+			actedUnderShield(player, "attaque") ? InteractionResult.FAIL : InteractionResult.PASS);
+		UseItemCallback.EVENT.addPhaseOrdering(SHIELD_PHASE, Event.DEFAULT_PHASE);
+		UseItemCallback.EVENT.register(SHIELD_PHASE, (player, level, hand) -> passAfter(player, "objet utilisé"));
+		UseBlockCallback.EVENT.addPhaseOrdering(SHIELD_PHASE, Event.DEFAULT_PHASE);
+		UseBlockCallback.EVENT.register(SHIELD_PHASE, (player, level, hand, hit) -> passAfter(player, "bloc utilisé ou posé"));
+		UseEntityCallback.EVENT.addPhaseOrdering(SHIELD_PHASE, Event.DEFAULT_PHASE);
+		UseEntityCallback.EVENT.register(SHIELD_PHASE, (player, level, hand, entity, hit) -> passAfter(player, "entité utilisée"));
+		AttackBlockCallback.EVENT.addPhaseOrdering(SHIELD_PHASE, Event.DEFAULT_PHASE);
+		AttackBlockCallback.EVENT.register(SHIELD_PHASE, (player, level, hand, pos, direction) -> passAfter(player, "bloc frappé"));
+		PlayerBlockBreakEvents.BEFORE.addPhaseOrdering(SHIELD_PHASE, Event.DEFAULT_PHASE);
+		PlayerBlockBreakEvents.BEFORE.register(SHIELD_PHASE, (level, player, pos, state, blockEntity) -> {
+			actedUnderShield(player, "bloc cassé");
+			return true;
+		});
+		// Entités embarquées (P8, lot D) : objets et créatures, le serveur fait foi ; après les joueurs en fin de tick.
+		CarriedEntities.register();
+	}
+
+	/**
+	 * Départ du joueur (thread serveur, avant sa sauvegarde, ancre comprise) : sa session n'a plus d'objet ; les mémoires de
+	 * l'écrasement de son garde sont gardées quelques minutes et rendues à son retour (dixième passage, B-1 : {@link CrushArchive}).
+	 * Publique pour les tests (reconnexion simulée).
+	 */
+	public static void leave(ServerPlayer player) {
+		Session leaving = SESSIONS.remove(player.getUUID());
+		ShipAnchor anchor = player.getAttached(ModAttachments.SHIP_ANCHOR);
+		if (leaving != null && leaving.restore != null && anchor != null) {
+			player.setAttached(ModAttachments.SHIP_ANCHOR, anchor.withWaited(restoreWaited(player, leaving)));
+		}
+		if (leaving != null) {
+			CrushArchive.save(player, leaving.hullView);
+		}
+		ShipBreakTracker.forget(player.getUUID());
+	}
+
+	/** Session du joueur (créée à la demande). */
+	public static Session session(ServerPlayer player) {
+		return SESSIONS.computeIfAbsent(player.getUUID(), id -> new Session());
+	}
+
+	public static @Nullable Session existingSession(ServerPlayer player) {
+		return SESSIONS.get(player.getUUID());
+	}
+
+	/** Vaisseau porteur d'un joueur attaché, ou null. */
+	public static @Nullable ShipEntity shipOf(ServerPlayer player) {
+		ShipAttachment attachment = ShipAttachable.of(player);
+		if (attachment == null) {
+			return null;
+		}
+		ShipEntity ship = ShipManager.get(player.level()).byId(attachment.shipId);
+		return ship == null || ship.isRemoved() ? null : ship;
+	}
+
+	/** Joueurs attachés à ce vaisseau. */
+	public static List<ServerPlayer> attachedTo(ShipEntity ship) {
+		List<ServerPlayer> result = new ArrayList<>();
+		if (ship.level() instanceof ServerLevel level) {
+			for (ServerPlayer player : level.players()) {
+				ShipAttachment attachment = ShipAttachable.of(player);
+				if (attachment != null && attachment.shipId == ship.getId()) {
+					result.add(player);
+				}
+			}
+		}
+		return result;
+	}
+
+	/**
+	 * Vrai si au moins un joueur est attaché à ce vaisseau (appelé à chaque tick du vaisseau). O(1) : instantané par niveau, refait au
+	 * plus une fois par tick ou à chaque changement d'occupation ({@link AttachedShips}, audit du 2026-12-05, 5.H1).
+	 */
+	public static boolean hasAttached(ShipEntity ship) {
+		return ship.level() instanceof ServerLevel level && AttachedShips.hasAttached(level, ship.getId());
+	}
+
+	// --- Réception -----------------------------------------------------------------------------
+
+	/** Réception de {@link ShipLocalMovePayload} (thread serveur) ; public pour les tests, qui injectent des payloads. */
+	public static void onLocalMove(ServerPlayer player, ShipLocalMovePayload move) {
+		if (!move.isFinite()) {
+			// Comme vanilla pour un paquet de position non fini.
+			player.connection.disconnect(Component.translatable("multiplayer.disconnect.invalid_player_movement"));
+			return;
+		}
+		Session session = session(player);
+		if (move.clientSeq() < session.lastClientSeq || move.serverSeqSeen() < session.serverSeq) {
+			// Antérieur à une imposition que le client n'avait pas encore vue : sans objet.
+			return;
+		}
+		session.lastClientSeq = move.clientSeq();
+		ShipAttachment attachment = ShipAttachable.of(player);
+		if (move.isDetach()) {
+			if (attachment != null) {
+				detachFromClient(player, session, attachment, move);
+			}
+			return;
+		}
+		dispatch(player, session, attachment, move);
+	}
+
+	/** Pas ou revendication (payload déjà admis par les séquences) : vaisseau valide, puis revendication ou pas local. */
+	private static void dispatch(ServerPlayer player, Session session, @Nullable ShipAttachment attachment, ShipLocalMovePayload move) {
+		ShipEntity ship = ShipManager.get(player.level()).byId(move.shipId());
+		if (ship == null || ship.isRemoved() || ship.isUnreadable() || !isEligible(player) || move.feet().lengthSqr() > MAX_LOCAL_COORDINATE * MAX_LOCAL_COORDINATE) {
+			if (attachment != null) {
+				forceDetach(player, Reason.INVALID, true);
+			} else {
+				impose(player, session, ShipAttachStatePayload.Kind.REJECT, -1, Vec3.ZERO, 0.0F, 0.0F);
+			}
+			return;
+		}
+		if (attachment == null || attachment.shipId != ship.getId()) {
+			claim(player, session, ship, move, attachment);
+		} else {
+			step(player, session, ship, attachment, move);
+		}
+	}
+
+	/**
+	 * Revendication d'attache (ou transfert vers un autre vaisseau) : {@link ShipMoveValidator#claim} à la pose du {@code poseTick}
+	 * retenu ; quand le serveur contrôle les déplacements (1.H2) :
+	 * <ul>
+	 *   <li>une seule par tick : la suivante est reportée à la fin du tick suivant (le joueur n'est pas renvoyé en arrière) ;</li>
+	 *   <li>boîte du joueur libre dans le monde à l'œil annoncé ;</li>
+	 *   <li>chemin local, de la position serveur ramenée à la pose retenue jusqu'aux pieds annoncés, sans nouveau contact avec les
+	 *       blocs du vaisseau, ou redressé sur le pont très penché qu'il touche ({@link #claimPath}) ;</li>
+	 *   <li>juste après un détachement du même vaisseau, continuité locale depuis le point de détachement ({@link #reclaimPath}) ;</li>
+	 *   <li>chemin du monde libre de sa position serveur au point où il sera placé ({@link CarrySweep}, autres vaisseaux depuis leur
+	 *       pose au {@code poseTick}), sa longueur prise dans le seau de balayage ({@link #sweepAffordable}) ;</li>
+	 *   <li>distance de l'œil serveur à l'œil annoncé, et chemin local d'une telle revendication, pris dans le seau de pas.</li>
+	 * </ul>
+	 * Créatif : ni monde libre, ni balayage, ni collisions des chemins locaux (comme le rejeu des pas).
+	 */
+	private static void claim(ServerPlayer player, Session session, ShipEntity ship, ShipLocalMovePayload move, @Nullable ShipAttachment previous) {
+		boolean checked = movementChecked(player);
+		long now = player.level().getGameTime();
+		if (checked && session.lastClaimTick == now) {
+			// Deux revendications dans le même tick (paquets groupés par le réseau, ou boucle d'un client modifié) : la dernière
+			// est traitée à la fin du tick suivant, avec toutes les règles.
+			session.deferredClaim = move;
+			session.deferredClaims++;
+			return;
+		}
+		session.lastClaimTick = now;
+		double poseTick = effectivePoseTick(player, session, ship, move.poseTick());
+		ShipTransform pose = historicalPose(ship, poseTick);
+		AABB bounds = AttachFrames.localBounds(ship);
+		AABB box = AttachFrames.localBox(player, move.feet());
+		Vec3 claimedEye = AttachFrames.eyeWorld(pose, move.feet(), player.getEyeHeight());
+		Vec3 serverEye = player.getEyePosition();
+		double pointSpeed = ship.poseHistory().pointVelocityPerTick(poseTick, claimedEye).length();
+		// En jetpack comme en vol créatif, la zone suffit : pas d'appui exigé sous le joueur.
+		boolean flying = player.getAbilities().flying || SuitService.jetpackUsable(player);
+		boolean swept = sweepChecked(player);
+		DetachMark mark = session.detachMark;
+		boolean reclaim = checked && mark != null && mark.shipId() == ship.getId() && now - mark.tick() <= AttachSettings.reclaimWindow;
+		double localPath = reclaim ? move.feet().distanceTo(mark.feet()) : 0.0;
+		Vec3 placement = AttachFrames.worldPosition(ship.getTransform(), move.feet(), player.getEyeHeight());
+		// Autres vaisseaux depuis la pose que voyait le client (un vaisseau amarré au porteur bouge avec lui) ; un transfert part de la
+		// place courante du joueur, à la pose courante.
+		double sweepFrom = previous == null ? poseTick : now;
+		// Téléportation non confirmée (huitième passage, BL-3) : la position est au serveur, le client ne l'a pas encore ; refusée.
+		boolean awaiting = checked && ((ServerGamePacketListenerImplAccessor) player.connection).spacecraft$awaitingPosition() != null;
+		boolean ok = !awaiting && bounds != null && ShipMoveValidator.claim(ship.getStorage(), bounds, box, claimedEye, serverEye, pointSpeed, flying)
+			&& (!swept || worldFree(player, claimedEye))
+			&& (!checked || player.isCreative() || claimPath(player, ship, pose, claimStart(player, ship, pose, poseTick, serverEye, previous), move.feet(), previous != null))
+			&& (!reclaim || reclaimPath(player, ship, mark, move.feet(), now));
+		boolean unaffordable = false;
+		if (ok && swept) {
+			unaffordable = !sweepAffordable(player, session, ship, poseTick, player.position(), placement);
+			ok = !unaffordable && CarrySweep.clear(player, ship, player.position(), placement, sweepFrom);
+		}
+		ok = ok && (!checked || takeStepBudget(player, session, claimedEye.distanceTo(serverEye) + localPath));
+		if (!ok) {
+			session.rejectedClaims++;
+			SpaceCraft.LOGGER.debug("Attache de {} au vaisseau {} refusée (œil annoncé {}, serveur {}{})", player.getScoreboardName(), ship.getId(),
+				claimedEye, serverEye, reclaim ? ", juste après un détachement" : "");
+			if (previous != null && unaffordable) {
+				// Transfert refusé sans balayage (seau de balayage vide, plafond, vaisseau téléporté depuis le poseTick) : rien ne dit
+				// que le joueur a quitté le vaisseau précédent ; il y reste, à la place que le serveur lui connaît.
+				impose(player, session, ShipAttachStatePayload.Kind.SERVER_ATTACH, previous.shipId, previous.feet, previous.yaw, previous.pitch);
+				return;
+			}
+			if (previous != null) {
+				// Transfert refusé : le joueur quitte le vaisseau précédent là où le serveur le tenait.
+				ShipAttachable.set(player, null);
+				player.removeAttached(ModAttachments.SHIP_ANCHOR);
+				broadcast(player, EntityShipAttachPayload.detached(player.getId(), now));
+				session.detachMark = new DetachMark(previous.shipId, previous.feet, now);
+				if (swept) {
+					Vec3 settled = CarrySweep.settle(player, player.position());
+					player.setPos(settled.x, settled.y, settled.z);
+				}
+			}
+			impose(player, session, ShipAttachStatePayload.Kind.REJECT, ship.getId(), Vec3.ZERO, 0.0F, 0.0F);
+			// Le client reprend la position que le serveur connaît (il s'était déjà déplacé dans le repère du vaisseau) ; pendant l'attente
+			// d'une confirmation, à la confirmation (aucun nouvel identifiant, HullGuard#resync).
+			HullGuard.resync(player);
+			return;
+		}
+		if (previous == null && move.has(ShipLocalMovePayload.ON_GROUND) && player.fallDistance > 0.0) {
+			// Atterrissage sur le vaisseau après une chute dans le monde.
+			player.causeFallDamage(player.fallDistance, 1.0F, player.damageSources().fall());
+		}
+		player.resetFallDistance();
+		ShipAttachment attachment = new ShipAttachment(ship.getId(), ship.getUUID(), move.feet(), move.yaw(), Mth.clamp(move.pitch(), -90.0F, 90.0F));
+		// Vitesse locale inconnue tant qu'aucun pas n'a été accepté dans ce repère (1.H1 : jamais celle annoncée).
+		apply(attachment, move, Vec3.ZERO);
+		ShipAttachable.set(player, attachment);
+		HullGuard.onAttached(player);
+		session.acceptedClaims++;
+		session.pendingExit = null;
+		session.restore = null;
+		session.consecutiveCorrections = 0;
+		session.lastPoseTick = poseTick;
+		session.localFall = 0.0;
+		session.detachMark = null;
+		resetFloating(session);
+		clearVanillaFloating(player);
+		player.stopFallFlying();
+		// Chocs du personnage : l'élan monde devient la vitesse relative au vaisseau (pose que voyait le client).
+		PlayerImpacts.onAttached(player, ship, pose, poseTick, move.feet());
+		impose(player, session, ShipAttachStatePayload.Kind.CONFIRM, ship.getId(), move.feet(), move.yaw(), move.pitch());
+		placeInWorld(player, ship, attachment);
+		SpaceCraft.LOGGER.debug("{} attaché au vaisseau {} en {}", player.getScoreboardName(), ship.getId(), move.feet());
+	}
+
+	/**
+	 * Pas local d'un joueur déjà attaché à ce vaisseau : pas maximal et collisions ({@link ShipMoveValidator}), puis, quand le
+	 * serveur contrôle les déplacements, seau de pas et limites du vaisseau (1.H2). La vitesse locale retenue est celle du pas
+	 * accepté (1.H1).
+	 */
+	private static void step(ServerPlayer player, Session session, ShipEntity ship, ShipAttachment attachment, ShipLocalMovePayload move) {
+		// Tick de pose retenu (P3 §11, 1.H2) avant de compter les ticks du pas : un tick futur est ramené au tick serveur, un tick
+		// passé ne recule pas de plus de 3 ticks derrière le plus grand retenu ; l'écart est compté entre 1 et 5 ticks.
+		double poseTick = effectivePoseTick(player, session, ship, move.poseTick());
+		int ticks = Double.isNaN(session.lastPoseTick) ? 1 : Mth.clamp((int) Math.round(poseTick - session.lastPoseTick), 1, 5);
+		boolean checkSpeed = movementChecked(player);
+		boolean checkCollision = !player.isCreative() && !player.isSpectator();
+		AABB oldBox = AttachFrames.localBox(player, attachment.feet);
+		// Blocs du monde ramenés dans le repère local à la pose que voyait le client : même règle que sa physique ; la boîte de
+		// départ est jugée à la pose où elle a été acceptée.
+		ShipWorldShapes world = new ShipWorldShapes(player.level(), historicalPose(ship, poseTick));
+		ShipMoveValidator.Verdict verdict = ShipMoveValidator.move(ship.getStorage(), world, startWorld(player, session, ship), oldBox,
+			contactHeight(player, move), attachment.feet, move.feet(), attachment.onGround, player.maxUpStep(), ticks, checkSpeed, checkCollision);
+		if (checkSpeed && verdict == ShipMoveValidator.Verdict.OK) {
+			if (outOfBounds(player, ship, move.feet())) {
+				// Hors des limites du vaisseau et de la marge : le joueur quitte le vaisseau là où il était encore accepté (le
+				// client honnête se détache lui-même bien avant).
+				SpaceCraft.LOGGER.warn("{} : pas annoncé hors des limites du vaisseau {} ({}), détaché", player.getScoreboardName(), ship.getId(),
+					move.feet());
+				forceDetach(player, Reason.OUT_OF_BOUNDS, ship, null, true);
+				return;
+			}
+			if (!takeStepBudget(player, session, move.feet().distanceTo(attachment.feet))) {
+				// Seau de pas vide : trop de distance pour le temps écoulé, quel que soit le nombre de paquets.
+				session.budgetRefusals++;
+				verdict = ShipMoveValidator.Verdict.CORRECT;
+			}
+		}
+		if (verdict != ShipMoveValidator.Verdict.OK) {
+			session.consecutiveCorrections++;
+			if (session.consecutiveCorrections > AttachSettings.maxCorrections) {
+				SpaceCraft.LOGGER.warn("{} : {} pas refusés de suite à bord du vaisseau {}, détaché", player.getScoreboardName(),
+					session.consecutiveCorrections, ship.getId());
+				forceDetach(player, Reason.TOO_MANY_CORRECTIONS, ship, null, true);
+				return;
+			}
+			long now = player.level().getGameTime();
+			if (now - session.lastCorrectionTick >= AttachSettings.correctionCooldown) {
+				session.lastCorrectionTick = now;
+				session.corrections++;
+				SpaceCraft.LOGGER.debug("{} : pas local refusé ({} → {}), correction", player.getScoreboardName(), attachment.feet, move.feet());
+				impose(player, session, ShipAttachStatePayload.Kind.CORRECTION, ship.getId(), attachment.feet, attachment.yaw, attachment.pitch);
+			}
+			// Chocs du personnage : le pas suivant partira d'un point périmé (ou corrigé), pas d'une vitesse d'un tick.
+			PlayerImpacts.onCorrected(player);
+			return;
+		}
+		session.consecutiveCorrections = 0;
+		session.lastPoseTick = poseTick;
+		Vec3 delta = move.feet().subtract(attachment.feet);
+		boolean onGround = move.has(ShipLocalMovePayload.ON_GROUND);
+		// Chute locale, dégâts à l'atterrissage (comme vanilla : au-delà de 3 blocs, sauf vol créatif, en jetpack, ou dans le
+		// régime des chocs du personnage, qui juge alors l'atterrissage).
+		boolean carried = player.getAbilities().flying || SuitService.jetpackUsable(player) || PlayerImpacts.owns(player);
+		if (onGround) {
+			if (session.localFall > SAFE_FALL && !carried) {
+				player.causeFallDamage(session.localFall, 1.0F, player.damageSources().fall());
+			}
+			session.localFall = 0.0;
+		} else if (delta.y < 0.0 && !carried) {
+			session.localFall -= delta.y;
+		} else if (carried) {
+			session.localFall = 0.0;
+		}
+		Vec3 previousFeet = attachment.feet;
+		// Vitesse locale connue du serveur (1.H1) : le pas accepté, rapporté aux ticks client qu'il couvre.
+		apply(attachment, move, delta.scale(1.0 / ticks));
+		PlayerImpacts.onLocalStep(player, ship, previousFeet, move.feet());
+		player.checkMovementStatistics(delta.x, delta.y, delta.z);
+		playStepSoundForOthers(player, ship, attachment, delta);
+		if (move.has(ShipLocalMovePayload.JUMPED)) {
+			// Recopie de ServerPlayer#jumpFromGround (statistique et faim).
+			player.awardStat(Stats.JUMP);
+			player.causeFoodExhaustion(player.isSprinting() ? 0.2F : 0.05F);
+		}
+		player.resetLastActionTime();
+	}
+
+	/**
+	 * Bruits de pas d'un joueur attaché, pour les autres joueurs (le client joue les siens) : vanilla les déclenche dans
+	 * {@code Entity#move}, que le serveur n'exécute pas pour un joueur attaché ; le bloc porteur est celui du vaisseau.
+	 */
+	private static void playStepSoundForOthers(ServerPlayer player, ShipEntity ship, ShipAttachment attachment, Vec3 delta) {
+		if (!attachment.onGround || player.isSilent() || player.isShiftKeyDown()) {
+			return;
+		}
+		attachment.stepDistance += (float) delta.horizontalDistance() * 0.6F;
+		if (attachment.stepDistance < attachment.nextStep) {
+			return;
+		}
+		attachment.nextStep = attachment.stepDistance + 1.0F;
+		BlockPos support = ShipLocalCollider.supportingBlock(ship.getStorage(), AttachFrames.localBox(player, attachment.feet), attachment.feet);
+		if (support != null) {
+			SoundType sound = ship.getBlockState(support).getSoundType();
+			player.level().playSound(player, player.getX(), player.getY(), player.getZ(), sound.getStepSound(), SoundSource.PLAYERS,
+				sound.getVolume() * 0.15F, sound.getPitch());
+		}
+	}
+
+	/**
+	 * Applique un pas accepté (ou une revendication) : pieds, regard et drapeaux annoncés ; la vitesse locale est
+	 * {@code velocity}, établie par le serveur (audit du 2026-12-05, 1.H1), jamais celle annoncée par le client, qui ferait
+	 * hériter flèches et lances d'une vitesse fictive.
+	 */
+	private static void apply(ShipAttachment attachment, ShipLocalMovePayload move, Vec3 velocity) {
+		attachment.feet = move.feet();
+		attachment.velocity = clampSpeed(velocity);
+		attachment.yaw = move.yaw();
+		attachment.pitch = Mth.clamp(move.pitch(), -90.0F, 90.0F);
+		attachment.onGround = move.has(ShipLocalMovePayload.ON_GROUND);
+		attachment.horizontalCollision = move.has(ShipLocalMovePayload.HORIZONTAL_COLLISION);
+		attachment.minorHorizontalCollision = move.has(ShipLocalMovePayload.MINOR_HORIZONTAL_COLLISION);
+	}
+
+	/**
+	 * Détachement annoncé par le client : position et élan calculés avec la pose qu'il voyait. Quand le serveur contrôle les
+	 * déplacements (1.H2), le point de départ est aussi balayé dans le repère du monde depuis le dernier placement
+	 * ({@link CarrySweep}, déplacement local nul compris, toute la distance) : bloqué, le joueur part du point du contact, et le
+	 * client est corrigé. Un balayage plus long que le seau de balayage ou le plafond ({@link #sweepAffordable}) n'est pas fait :
+	 * le joueur part de la pose courante (balayée depuis le dernier placement, un tick au plus).
+	 */
+	private static void detachFromClient(ServerPlayer player, Session session, ShipAttachment attachment, ShipLocalMovePayload move) {
+		ShipEntity ship = ShipManager.get(player.level()).byId(attachment.shipId);
+		ShipAttachable.set(player, null);
+		boolean corrected = false;
+		if (ship != null && !ship.isRemoved()) {
+			double poseTick = effectivePoseTick(player, session, ship, move.poseTick());
+			ShipTransform pose = historicalPose(ship, poseTick);
+			ShipTransform heard = pose;
+			// Le point de départ annoncé est validé comme un pas ordinaire (seau de pas et limites compris) ; sinon on part du
+			// dernier point accepté.
+			boolean checkSpeed = movementChecked(player);
+			ShipMoveValidator.Verdict verdict = ShipMoveValidator.move(ship.getStorage(), new ShipWorldShapes(player.level(), pose),
+				startWorld(player, session, ship), AttachFrames.localBox(player, attachment.feet), contactHeight(player, move), attachment.feet,
+				move.feet(), attachment.onGround, player.maxUpStep(), 1, checkSpeed, !player.isCreative() && !player.isSpectator());
+			boolean accepted = verdict == ShipMoveValidator.Verdict.OK && (!checkSpeed || !outOfBounds(player, ship, move.feet())
+				&& takeStepBudget(player, session, move.feet().distanceTo(attachment.feet)));
+			Vec3 feet = accepted ? move.feet() : attachment.feet;
+			Vec3 target = AttachFrames.worldPosition(pose, feet, player.getEyeHeight());
+			if (sweepChecked(player) && attachment.lastPlacedPosition != Vec3.ZERO
+				&& !sweepAffordable(player, session, ship, poseTick, attachment.lastPlacedPosition, target)) {
+				// Balayage trop long, seau vide ou vaisseau téléporté depuis : départ à la pose courante, client corrigé.
+				poseTick = player.level().getGameTime();
+				pose = ship.getTransform();
+				target = AttachFrames.worldPosition(pose, feet, player.getEyeHeight());
+			}
+			Vec3 placed = sweptPlacement(player, ship, attachment, target);
+			corrected = !placed.equals(target) || pose != heard;
+			Vec3 eye = placed.add(0.0, player.getEyeHeight(), 0.0);
+			feet = AttachFrames.feetFromEye(pose, eye, player.getEyeHeight());
+			Vec3 pointVelocity = ship.poseHistory().pointVelocityPerTick(poseTick, eye);
+			// Élan local annoncé (le client garde le sien) : il ne sert ici qu'à l'attente de l'anticheat vanilla, bornée au pas
+			// maximal quand le serveur contrôle les déplacements (un pas plus rapide aurait été refusé à bord).
+			Vec3 local = checkSpeed ? clampLength(move.velocity(), AttachSettings.maxStepPerTick) : clampSpeed(move.velocity());
+			Vec3 velocity = pointVelocity.add(pose.toWorldDir(local));
+			player.setPos(placed.x, placed.y, placed.z);
+			followAwaitingTeleport(player);
+			player.setDeltaMovement(velocity);
+			player.level().getChunkSource().move(player);
+			PlayerImpacts.onDetached(player, ship, pose, poseTick, feet);
+			session.detachMark = new DetachMark(ship.getId(), feet, player.level().getGameTime());
+			// Coques en mouvement (1.H2, huitième passage, BL-1) : la place vaut au tick de la pose qui a servi au placement : la pose
+			// retenue si le joueur y est placé ; maintenant s'il a été placé ailleurs (balayage arrêté entre le dernier placement, à la
+			// pose courante, et la cible) ou que le serveur a remplacé la pose ({@code poseTick} vaut alors déjà maintenant).
+			HullGuard.seed(player, ship, corrected ? player.level().getGameTime() : poseTick, attachment.feet);
+		} else {
+			PlayerImpacts.onDetached(player, null, null, 0.0, attachment.feet);
+		}
+		endTransition(player);
+		broadcast(player, EntityShipAttachPayload.detached(player.getId(), player.level().getGameTime()));
+		if (corrected) {
+			// Départ balayé : le client, qui se croit plus loin, reprend la position du serveur.
+			player.connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
+		}
+		SpaceCraft.LOGGER.debug("{} détaché du vaisseau {} (client) en {}", player.getScoreboardName(), attachment.shipId, player.position());
+	}
+
+	// --- Impositions ---------------------------------------------------------------------------
+
+	/**
+	 * Détachement imposé par le serveur. Avec {@code placeAtShip}, le joueur est d'abord placé au point courant du
+	 * vaisseau avec l'élan de ce point ; sinon (téléportation imminente) sa position est laissée telle quelle.
+	 */
+	public static void forceDetach(ServerPlayer player, Reason reason, boolean placeAtShip) {
+		ShipAttachment attachment = ShipAttachable.of(player);
+		if (attachment != null) {
+			forceDetach(player, reason, placeAtShip ? ShipManager.get(player.level()).byId(attachment.shipId) : null);
+		}
+	}
+
+	/** Détachement imposé, placé au point courant de {@code placeAt} (vaisseau en cours de retrait compris) s'il est donné. */
+	public static void forceDetach(ServerPlayer player, Reason reason, @Nullable ShipEntity placeAt) {
+		forceDetach(player, reason, placeAt, null, false);
+	}
+
+	/**
+	 * Détachement imposé. Placé (si {@code placeAt} est donné) aux pieds monde {@code placement}, ou au point courant du vaisseau
+	 * balayé depuis le dernier placement quand le serveur contrôle les déplacements (1.H2 : un détachement imposé ne fait pas
+	 * traverser un mur) ; la position est renvoyée au client si le balayage l'a changée, ou toujours avec {@code correct}.
+	 */
+	private static void forceDetach(ServerPlayer player, Reason reason, @Nullable ShipEntity placeAt, @Nullable Vec3 placement, boolean correct) {
+		ShipAttachment attachment = ShipAttachable.of(player);
+		if (attachment == null) {
+			return;
+		}
+		ShipEntity ship = placeAt != null && placeAt.getId() == attachment.shipId ? placeAt : null;
+		ShipAttachable.set(player, null);
+		Session session = session(player);
+		long now = player.level().getGameTime();
+		boolean corrected = correct;
+		if (ship != null) {
+			ShipTransform pose = ship.getTransform();
+			Vec3 target = AttachFrames.worldPosition(pose, attachment.feet, player.getEyeHeight());
+			Vec3 placed = placement != null ? settled(player, placement) : sweptPlacement(player, ship, attachment, target);
+			corrected |= !placed.equals(target);
+			Vec3 eye = placed.add(0.0, player.getEyeHeight(), 0.0);
+			Vec3 feet = AttachFrames.feetFromEye(pose, eye, player.getEyeHeight());
+			Vec3 velocity = AttachFrames.pointVelocityPerTick(ship, pose, eye).add(pose.toWorldDir(attachment.velocity));
+			player.setPos(placed.x, placed.y, placed.z);
+			player.setDeltaMovement(velocity);
+			player.level().getChunkSource().move(player);
+			PlayerImpacts.onDetached(player, ship, pose, now, feet);
+			session.detachMark = new DetachMark(ship.getId(), feet, now);
+		} else {
+			PlayerImpacts.onDetached(player, null, null, 0.0, attachment.feet);
+		}
+		// Placé au point du vaisseau ou laissé à sa position (dernier placement à bord) : une téléportation encore en attente y
+		// tombera, avant que le garde des coques note sa cible.
+		followAwaitingTeleport(player);
+		// Coques en mouvement (1.H2, huitième passage, BL-1) : placé au point courant du vaisseau (ou laissé à sa position, portée
+		// jusqu'à maintenant), la place vaut maintenant ; un vaisseau en mouvement qui la recouvre en sort le joueur.
+		HullGuard.seed(player, ship, now, attachment.feet);
+		session.forcedDetaches++;
+		session.lastForcedReason = reason;
+		impose(player, session, ShipAttachStatePayload.Kind.FORCED_DETACH, attachment.shipId, Vec3.ZERO, 0.0F, 0.0F);
+		endTransition(player);
+		broadcast(player, EntityShipAttachPayload.detached(player.getId(), now));
+		if (corrected) {
+			// Le client se détache là où il se voit : il reprend la position du serveur.
+			player.connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
+		}
+		SpaceCraft.LOGGER.debug("{} détaché du vaisseau {} : {}", player.getScoreboardName(), attachment.shipId, reason);
+	}
+
+	/**
+	 * Attache imposée par le serveur (sortie de poste, reconnexion, scission) : le joueur est placé au point local
+	 * donné, le client en est informé ({@code SERVER_ATTACH}). Les pieds doivent être libres (vérifié ici).
+	 */
+	public static boolean serverAttach(ServerPlayer player, ShipEntity ship, Vec3 feet, float yaw, float pitch) {
+		return serverAttach(player, ship, feet, yaw, pitch, Vec3.ZERO, false);
+	}
+
+	/**
+	 * Attache imposée avec une vitesse locale et un état « au sol » repris (transition orbitale : le joueur garde son
+	 * mouvement dans le repère du vaisseau).
+	 */
+	public static boolean serverAttach(ServerPlayer player, ShipEntity ship, Vec3 feet, float yaw, float pitch, Vec3 localVelocity, boolean onGround) {
+		if (!isEligible(player) || ship.isRemoved() || !ShipLocalCollider.isFree(ship.getStorage(), AttachFrames.localBox(player, feet))) {
+			return false;
+		}
+		ShipAttachment attachment = new ShipAttachment(ship.getId(), ship.getUUID(), feet, yaw, Mth.clamp(pitch, -90.0F, 90.0F));
+		attachment.velocity = clampSpeed(localVelocity);
+		attachment.onGround = onGround;
+		ShipAttachable.set(player, attachment);
+		HullGuard.onAttached(player);
+		Session session = session(player);
+		session.consecutiveCorrections = 0;
+		session.lastPoseTick = Double.NaN;
+		session.localFall = 0.0;
+		resetFloating(session);
+		clearVanillaFloating(player);
+		player.resetFallDistance();
+		player.stopFallFlying();
+		PlayerImpacts.onServerAttached(player, ship);
+		impose(player, session, ShipAttachStatePayload.Kind.SERVER_ATTACH, ship.getId(), feet, yaw, pitch);
+		// Joueur venu d'ailleurs : ses tickets de chargement n'arrivent qu'un ou plusieurs ticks plus tard. Un vaisseau tout juste chargé
+		// (une simple lecture de son chunk suffit, comme celle de vanilla à la réapparition) repartirait avant, et le joueur en tomberait.
+		((ServerLevel) ship.level()).getChunkSource().addTicketWithRadius(RESTORE_TICKET, ship.chunkPosition(), RESTORE_TICKET_RADIUS);
+		placeInWorld(player, ship, attachment);
+		return true;
+	}
+
+	/**
+	 * Chute locale reprise par la physique ordinaire à bord (fin du régime des chocs du personnage, jetpack coupé dans la
+	 * gravité d'un vaisseau) : au moins {@code height} blocs, la hauteur équivalente à l'élan vers le bas.
+	 */
+	public static void seedLocalFall(ServerPlayer player, double height) {
+		Session session = session(player);
+		session.localFall = Math.max(session.localFall, height);
+	}
+
+	/** Mixin C3c : une téléportation (commande, perle, portail, montée en selle…) détache d'abord, avant le paquet de position. */
+	public static void onTeleport(ServerPlayer player) {
+		Session session = session(player);
+		session.teleports++;
+		if (session.restore != null && !session.restoring) {
+			// Téléporté ailleurs avant d'avoir retrouvé son vaisseau : plus de restauration.
+			endRestore(player, session, true);
+		}
+		if (ShipAttachable.isAttached(player)) {
+			session.teleportsWhileAttached++;
+			forceDetach(player, Reason.TELEPORT, false);
+		}
+		HullGuard.onTeleport(player);
+	}
+
+	/**
+	 * Mixin C3l (par C3c) : renvoi vanilla d'une téléportation non confirmée ({@code updateAwaitingTeleport}, plus de 20 ticks)
+	 * d'un joueur attaché. Sa cible est le dernier placement à bord ({@link #followAwaitingTeleport}) : ce n'est pas une
+	 * téléportation, rien n'est détaché ni rompu ; seul le compteur des téléportations (identifiant vanilla) avance.
+	 */
+	public static void onTeleportResent(ServerPlayer player) {
+		session(player).teleports++;
+	}
+
+	/**
+	 * Une téléportation vanilla en attente de confirmation (descente de siège suivie d'une attache, restauration, renvoi…) : sa
+	 * cible suit la position que le mod vient d'imposer au joueur (placement à bord, point de détachement), pour que la
+	 * confirmation tombe sur la position serveur en vigueur et non sur un point périmé (faille de la sortie de poste en vol :
+	 * {@code EXTERNAL_MOVE}, puis traversée des blocs). Aucune cible n'est créée ni effacée : rien n'attend, rien ne change.
+	 */
+	static void followAwaitingTeleport(ServerPlayer player) {
+		if (player.connection == null) {
+			return;
+		}
+		ServerGamePacketListenerImplAccessor connection = (ServerGamePacketListenerImplAccessor) player.connection;
+		if (connection.spacecraft$awaitingPosition() != null) {
+			connection.spacecraft$setAwaitingPosition(player.position());
+		}
+	}
+
+	/**
+	 * Vaisseau retiré (supprimé, vidé, déchargé, désassemblé) : ses joueurs sont détachés avec la pose courante ; ses
+	 * entités embarquées aussi, ou, s'il est seulement déchargé, figées en attendant son retour (P8, lot D).
+	 */
+	public static void onShipRemoved(ShipEntity ship) {
+		for (ServerPlayer player : attachedTo(ship)) {
+			forceDetach(player, Reason.SHIP_GONE, ship);
+		}
+		CarriedEntities.onShipRemoved(ship);
+	}
+
+	/**
+	 * Envoie une décision au joueur. Toute décision qui change l'état du client fait avancer la séquence serveur : les
+	 * payloads qu'il a envoyés avant de la voir sont alors ignorés. Une confirmation ne change rien chez lui : elle ne
+	 * l'avance pas (sinon ses pas en vol pendant un aller-retour seraient perdus).
+	 */
+	private static void impose(ServerPlayer player, Session session, ShipAttachStatePayload.Kind kind, int shipId, Vec3 feet, float yaw, float pitch) {
+		if (kind != ShipAttachStatePayload.Kind.CONFIRM) {
+			session.serverSeq++;
+		}
+		if (ServerPlayNetworking.canSend(player, ShipAttachStatePayload.TYPE)) {
+			ServerPlayNetworking.send(player, new ShipAttachStatePayload(session.serverSeq, session.lastClientSeq, shipId, kind, feet, yaw, pitch));
+		}
+	}
+
+	/**
+	 * Fin d'une transition vers le monde : l'anticheat vanilla repart de la position courante, avec un délai de grâce ;
+	 * l'ancre de reconnexion n'a plus d'objet.
+	 */
+	private static void endTransition(ServerPlayer player) {
+		player.removeAttached(ModAttachments.SHIP_ANCHOR);
+		player.connection.resetPosition();
+		player.connection.resetFlyingTicks();
+		player.applyPostImpulseGraceTime(TRANSITION_GRACE_TICKS);
+	}
+
+	// --- Fin de tick ---------------------------------------------------------------------------
+
+	/**
+	 * Après le tick des entités (les vaisseaux ont bougé) : chaque joueur attaché est placé dans le monde avec la pose courante de son
+	 * vaisseau, ou détaché si son état n'est plus valide ; puis la revendication reportée du tick précédent est traitée, depuis cette
+	 * place à jour. Quand le serveur contrôle les déplacements, le placement est balayé depuis le précédent ({@link CarrySweep},
+	 * 1.H2) : porté contre un bloc du monde ou d'un autre vaisseau, le joueur est détaché au point du contact
+	 * ({@link Reason#OBSTRUCTED}).
+	 */
+	static void endLevelTick(ServerLevel level) {
+		if (level.players().isEmpty()) {
+			return;
+		}
+		for (ServerPlayer player : List.copyOf(level.players())) {
+			endPlayerTick(player, level);
+			Session existing = existingSession(player);
+			if (existing != null && existing.deferredClaim != null) {
+				ShipLocalMovePayload deferred = existing.deferredClaim;
+				existing.deferredClaim = null;
+				// Toujours la dernière transition du client, sans imposition depuis : elle vaut encore.
+				if (deferred.clientSeq() == existing.lastClientSeq && deferred.serverSeqSeen() >= existing.serverSeq) {
+					dispatch(player, existing, ShipAttachable.of(player), deferred);
+				}
+			}
+		}
+	}
+
+	/**
+	 * Fin de tick d'un joueur : sortie de poste ou restauration s'il n'est pas attaché, puis coques en mouvement sur un client muet
+	 * ({@link HullGuard#endTick}) ; sinon placement (ou détachement).
+	 */
+	private static void endPlayerTick(ServerPlayer player, ServerLevel level) {
+		ShipAttachment attachment = ShipAttachable.of(player);
+		if (attachment == null) {
+			Session session = existingSession(player);
+			if (session != null && session.pendingExit != null) {
+				attachAfterSeatExit(player, session, level);
+			}
+			if (session != null && session.restore != null) {
+				tryRestore(player, session, level);
+			}
+			HullGuard.endTick(player);
+			HullGuard.crushTick(player);
+			return;
+		}
+		Reason invalid = invalidReason(player, attachment);
+		if (invalid != null) {
+			forceDetach(player, invalid, invalid != Reason.EXTERNAL_MOVE && invalid != Reason.SHIP_GONE);
+			return;
+		}
+		ShipEntity ship = ShipManager.get(level).byId(attachment.shipId);
+		Session session = session(player);
+		Reason floating = movementChecked(player) ? floatingReason(player, session, ship, attachment) : null;
+		if (floating != null) {
+			SpaceCraft.LOGGER.warn("{} : {} à bord du vaisseau {} ({}), détaché", player.getScoreboardName(),
+				floating == Reason.FLOATING ? "en l'air sans appui depuis " + session.unsupportedTicks + " ticks" : "hors des limites", ship.getId(),
+				attachment.feet);
+			forceDetach(player, floating, true);
+			return;
+		}
+		if (sweepChecked(player) && attachment.lastPlacedPosition != Vec3.ZERO) {
+			Vec3 target = AttachFrames.worldPosition(ship.getTransform(), attachment.feet, player.getEyeHeight());
+			boolean teleported = teleportedSincePlacement(ship, attachment);
+			double fraction = CarrySweep.firstContact(player, ship, attachment.lastPlacedPosition, target, attachment.lastPlacedTick, teleported);
+			if (fraction <= 1.0 && !CarrySweep.detour(player, ship, attachment.lastPlacedPosition, target, attachment.lastPlacedTick, teleported)) {
+				session.obstructions++;
+				SpaceCraft.LOGGER.debug("{} : porté par le vaisseau {} contre un obstacle, détaché", player.getScoreboardName(), ship.getId());
+				forceDetach(player, Reason.OBSTRUCTED, ship,
+					CarrySweep.reached(player, ship, attachment.lastPlacedPosition, target, attachment.lastPlacedTick, fraction, teleported), true);
+				return;
+			}
+		}
+		placeInWorld(player, ship, attachment);
+		EntityShipAttachPayload state = broadcastPayload(player, attachment);
+		long now = level.getGameTime();
+		EntityShipAttachPayload previous = session.lastBroadcast;
+		boolean changed = previous == null || !sameState(previous, state);
+		if (changed || now - session.lastBroadcastTick >= AttachSettings.keepalive) {
+			if (changed && previous != null && previous.shipId() == state.shipId() && previous.tick() < now - 1) {
+				// Après une pause, l'état précédent valait jusqu'au tick dernier : le redater évite aux observateurs
+				// d'interpoler le départ sur toute la durée de la pause.
+				broadcast(player, new EntityShipAttachPayload(previous.entityId(), previous.shipId(), now - 1, previous.feet(), previous.yaw(),
+					previous.pitch(), previous.headYaw(), previous.flags()));
+			}
+			broadcast(player, state);
+		}
+	}
+
+	/**
+	 * Place le joueur attaché dans le monde (ancrage à l'œil) et remet à zéro la chute vanilla (la chute locale est comptée à
+	 * bord). Le compteur de vol vanilla n'est plus remis à zéro ici (audit du 2026-12-05, 1.H2) : l'état « en l'air » vanilla
+	 * est effacé à l'attache, et le vol à bord est jugé par {@link #floatingReason}. Une téléportation vanilla encore en attente
+	 * (sortie de poste, restauration, réapparition, transit) suit le placement ({@link #followAwaitingTeleport}).
+	 */
+	private static void placeInWorld(ServerPlayer player, ShipEntity ship, ShipAttachment attachment) {
+		ShipTransform pose = ship.getTransform();
+		Vec3 eye = AttachFrames.eyeWorld(pose, attachment.feet, player.getEyeHeight());
+		player.setPos(eye.x, eye.y - player.getEyeHeight(), eye.z);
+		followAwaitingTeleport(player);
+		attachment.lastPlacedPosition = player.position();
+		attachment.lastPlacedTick = player.level().getGameTime();
+		attachment.lastPlacedTeleports = ship.teleportCount();
+		player.level().getChunkSource().move(player);
+		player.resetFallDistance();
+		if (player.isFallFlying()) {
+			player.stopFallFlying();
+		}
+		player.setOnGroundWithMovement(attachment.onGround, attachment.horizontalCollision, Vec3.ZERO);
+		Vec3 relative = pose.toWorldDir(attachment.velocity);
+		player.setDeltaMovement(relative);
+		// Les projectiles tirés héritent de la vitesse absolue : celle du vaisseau en ce point (connue du serveur) et la vitesse
+		// locale du dernier pas accepté (1.H1), pas celle qu'annonce le client.
+		player.setKnownMovement(AttachFrames.pointVelocityPerTick(ship, pose, eye).add(relative));
+		// Ancre de reconnexion (sauvegardée avec le joueur), mise à jour seulement si elle change.
+		ShipAnchor anchor = player.getAttached(ModAttachments.SHIP_ANCHOR);
+		if (anchor == null || !anchor.shipUuid().equals(ship.getUUID()) || !anchor.feet().equals(attachment.feet) || anchor.yaw() != attachment.yaw
+			|| anchor.pitch() != attachment.pitch) {
+			player.setAttached(ModAttachments.SHIP_ANCHOR, new ShipAnchor(ship.getUUID(), attachment.feet, attachment.yaw, attachment.pitch));
+		}
+	}
+
+	// --- Reconnexion et sortie de poste --------------------------------------------------------
+
+	/**
+	 * Arrivée d'un joueur sauvegardé à bord : restauration en attente. Le client gèle son mouvement ({@code PENDING}) ;
+	 * le serveur attend que le vaisseau soit chargé ({@link #tryRestore}), au plus {@link AttachSettings#restoreTimeout}
+	 * ticks.
+	 *
+	 * <p>Si le vaisseau a changé de dimension pendant l'absence du joueur (transition orbitale, P6b), le registre des
+	 * vaisseaux le dit. Quand le serveur contrôle les déplacements (cinquième passage) : restauration à distance
+	 * ({@link RemoteRestore}), le vaisseau chargé par un ticket et le joueur gardé à sa position de déconnexion, dans sa dimension,
+	 * jusqu'au verdict ; refusée, il y reste. Sinon (solo, créatif), comme avant : le joueur est d'abord téléporté au point de son
+	 * ancre transformé par la pose connue du vaisseau, dans sa dimension (le vaisseau s'y charge avec lui), puis la restauration
+	 * commence, comme une réapparition à bord.
+	 *
+	 * <p>Lien de réapparition vers ce vaisseau (mort, puis déconnexion avant le chargement du vaisseau) : l'accès à la station
+	 * est revu sur le vaisseau chargé, avant l'attache, comme à la réapparition ({@link RespawnService#restoreGuard}, audit du
+	 * 2026-12-05, 2.H2) ; refusé, le lien est rompu et le joueur n'est pas attaché à bord.
+	 *
+	 * <p>Aucune sortie de poste ne passe une reconnexion (contre-revue du treizième passage, C1) : une session déjà là à l'arrivée
+	 * n'en garde pas.
+	 */
+	static void onJoin(ServerPlayer player) {
+		Session existing = existingSession(player);
+		if (existing != null) {
+			existing.pendingExit = null;
+		}
+		ShipAnchor anchor = player.getAttached(ModAttachments.SHIP_ANCHOR);
+		RemoteRestore remote = null;
+		if (anchor != null && !ShipAttachable.isAttached(player)) {
+			ShipRegistry.Entry entry = ShipRegistry.get(player.level().getServer()).get(anchor.shipUuid());
+			ServerLevel level = entry != null ? player.level().getServer().getLevel(entry.dimension()) : null;
+			if (entry != null && level != null && level != player.level()) {
+				if (restoreChecked(player)) {
+					SpaceCraft.LOGGER.info("{} : son vaisseau {} est passé en {}, restauration à distance", player.getScoreboardName(),
+						anchor.shipUuid(), entry.dimension().identifier());
+					remote = new RemoteRestore(entry.dimension(), entry.position(), null, null, false);
+				} else {
+					Vec3 world = AttachFrames.worldPosition(entry.transform(), anchor.feet(), player.getEyeHeight());
+					Vec3 view = AttachFrames.worldView(entry.transform().rotation(), anchor.yaw(), anchor.pitch());
+					SpaceCraft.LOGGER.info("{} : son vaisseau {} est passé en {}, téléporté au point de son ancre", player.getScoreboardName(),
+						anchor.shipUuid(), entry.dimension().identifier());
+					player.teleport(new TeleportTransition(level, world, Vec3.ZERO, AttachFrames.yawOf(view), AttachFrames.pitchOf(view),
+						TeleportTransition.DO_NOTHING));
+				}
+			}
+		}
+		Predicate<ShipEntity> guard = anchor == null ? null : RespawnService.restoreGuard(player, anchor.shipUuid());
+		beginRestore(player, AttachSettings.restoreTimeout, guard, guard == null ? null : () -> RespawnService.revokedAtRestore(player), remote);
+	}
+
+	/** Vaisseau dont le joueur attend la restauration (reconnexion, réapparition), ou null. */
+	public static @Nullable UUID restoringShip(ServerPlayer player) {
+		Session session = existingSession(player);
+		return session != null && session.restore != null ? session.restore.shipUuid() : null;
+	}
+
+	/**
+	 * Exécute une téléportation sans annuler la restauration en attente du joueur (le mixin C3c l'annule sinon) :
+	 * transition orbitale d'un vaisseau qu'un joueur attend.
+	 */
+	public static void teleportKeepingRestore(ServerPlayer player, Runnable teleport) {
+		Session session = session(player);
+		boolean previous = session.restoring;
+		session.restoring = true;
+		try {
+			teleport.run();
+		} finally {
+			session.restoring = previous;
+		}
+		if (session.restore != null) {
+			// Le délai repart : le vaisseau vient d'arriver dans la nouvelle dimension.
+			session.restoreSince = player.level().getGameTime();
+		}
+	}
+
+	/**
+	 * Transition orbitale d'un vaisseau qu'un joueur attend (cinquième passage) : quand le serveur contrôle ses déplacements,
+	 * l'attente se poursuit à distance ({@link RemoteRestore}) vers la pose d'arrivée, sans téléportation avant le verdict ; le délai
+	 * repart. Faux (rien n'est changé) sinon : l'appelant téléporte le joueur au point de son ancre, comme avant
+	 * ({@link #teleportKeepingRestore}).
+	 */
+	public static boolean followRestoreRemotely(ServerPlayer player, ShipEntity ship) {
+		Session session = existingSession(player);
+		if (session == null || session.restore == null || !restoreChecked(player)) {
+			return false;
+		}
+		ResourceKey<Level> level = ship.level().dimension();
+		Vec3 position = ship.position();
+		session.remote = session.remote != null ? session.remote.movedTo(level, position) : new RemoteRestore(level, position, null, null, false);
+		session.restoreSince = player.level().getGameTime();
+		return true;
+	}
+
+	/** Oublie la sortie de poste programmée du joueur (transition orbitale : il est rassis, pas attaché debout). */
+	public static void cancelSeatExit(ServerPlayer player) {
+		Session session = existingSession(player);
+		if (session != null) {
+			session.pendingExit = null;
+		}
+	}
+
+	/**
+	 * Restauration en attente vers l'ancre du joueur ({@code SHIP_ANCHOR}) : reconnexion, ou réapparition à bord d'un
+	 * vaisseau déchargé (P5). Le client gèle son mouvement ({@code PENDING}) ; le serveur attend que le vaisseau soit chargé
+	 * ({@link #tryRestore}), au plus {@code timeout} ticks. Sans ancre, ou déjà attaché, rien.
+	 */
+	public static void beginRestore(ServerPlayer player, int timeout) {
+		beginRestore(player, timeout, null, null);
+	}
+
+	/**
+	 * Comme {@link #beginRestore(ServerPlayer, int)} ; {@code guard} : condition revue sur le vaisseau une fois chargé, avant
+	 * l'attache (réapparition : accès à la station, audit du 2026-12-05, 2.H2) ; refusée, la restauration s'arrête sans
+	 * téléportation ni attache et {@code denied} prend la suite.
+	 */
+	public static void beginRestore(ServerPlayer player, int timeout, @Nullable Predicate<ShipEntity> guard, @Nullable Runnable denied) {
+		beginRestore(player, timeout, guard, denied, null);
+	}
+
+	/** Comme {@link #beginRestore(ServerPlayer, int, Predicate, Runnable)} ; {@code remote} : restauration à distance, ou null. */
+	public static void beginRestore(ServerPlayer player, int timeout, @Nullable Predicate<ShipEntity> guard, @Nullable Runnable denied,
+		@Nullable RemoteRestore remote) {
+		ShipAnchor anchor = player.getAttached(ModAttachments.SHIP_ANCHOR);
+		if (anchor == null || ShipAttachable.isAttached(player)) {
+			return;
+		}
+		Session session = session(player);
+		session.restore = anchor;
+		session.restoreSince = player.level().getGameTime();
+		session.restoreTimeout = timeout;
+		session.restoreWaited = Math.max(0, anchor.waited());
+		session.restoreGuard = guard;
+		session.restoreDenied = denied;
+		session.remote = remote;
+		boolean shielded = remote != null && remote.shielded();
+		session.shieldPoint = shielded ? player.position() : null;
+		session.shieldLevel = shielded ? player.level().dimension() : null;
+		impose(player, session, ShipAttachStatePayload.Kind.PENDING, -1, anchor.feet(), anchor.yaw(), anchor.pitch());
+		SpaceCraft.LOGGER.debug("{} : restauration à bord du vaisseau {} en attente", player.getScoreboardName(), anchor.shipUuid());
+	}
+
+	/**
+	 * Fin de tick : le vaisseau de l'ancre est-il chargé ? Si oui, téléportation au point local et attache imposée. Quand le serveur
+	 * contrôle les déplacements (1.H2, quatrième et cinquième passages), la place doit être joignable depuis le vaisseau
+	 * ({@link CarrySweep#judge}) : le vaisseau a pu être garé, depuis la déconnexion, la place contre l'intérieur d'une base, ou
+	 * perdre les blocs sous elle. Sinon, ni téléportation ni attache : le joueur reste à sa position de déconnexion (ou la suite du
+	 * refus d'une restauration à distance prend le relais). Restauration à distance ({@link RemoteRestore}) : le vaisseau est cherché
+	 * dans son niveau, chargé par un ticket tant qu'il manque ; le joueur n'y est téléporté qu'après le verdict.
+	 *
+	 * <p>Joueur mort (tué pendant l'attente, ou encore mort à la reconnexion), assis, endormi ou spectateur : la restauration
+	 * s'arrête avant que la place soit jugée, sans téléportation (contre-revue du cinquième passage, I1 ; l'attache le refuserait de
+	 * toute façon). Délai compté depuis la première attente de l'ancre, reconnexions comprises ({@link ShipAnchor#waited}, M6) :
+	 * passé, plus de ticket.
+	 */
+	private static void tryRestore(ServerPlayer player, Session session, ServerLevel level) {
+		ShipAnchor anchor = session.restore;
+		RemoteRestore remote = session.remote;
+		if (!isEligible(player)) {
+			player.sendSystemMessage(Component.translatable("message.spacecraft.ship.restore_failed"));
+			endRestore(player, session, true);
+			return;
+		}
+		player.connection.resetFlyingTicks();
+		// Éloigné du point d'attente : le bouclier tombe dès ce tick (et ne revient pas s'il y retourne) ; l'attente continue.
+		shieldActive(player, session);
+		boolean expired = restoreWaited(player, session) > session.restoreTimeout;
+		ServerLevel target = remote != null ? player.level().getServer().getLevel(remote.level()) : level;
+		ShipEntity ship = null;
+		if (target != null) {
+			// Vaisseau scindé ou absorbé pendant l'absence du joueur (P8, lot C) : l'ancre suit les relocalisations du registre.
+			ShipAnchor resolved = ShipRelocations.resolveAnchor(target, anchor);
+			if (resolved != anchor) {
+				anchor = resolved;
+				session.restore = resolved;
+				player.setAttached(ModAttachments.SHIP_ANCHOR, resolved);
+			}
+			ship = target.getEntity(anchor.shipUuid()) instanceof ShipEntity loaded && !loaded.isRemoved() && !loaded.isUnreadable() ? loaded : null;
+			if (ship == null && remote != null && !expired) {
+				// Le joueur n'est pas là pour charger le vaisseau : un ticket le fait (renouvelé à chaque tick d'attente).
+				target.getChunkSource().addTicketWithRadius(RESTORE_TICKET, ChunkPos.containing(BlockPos.containing(remote.shipPosition())),
+					RESTORE_TICKET_RADIUS);
+			}
+		}
+		if (ship != null && session.restoreGuard != null && !session.restoreGuard.test(ship)) {
+			Runnable denied = session.restoreDenied;
+			endRestore(player, session, true);
+			if (denied != null) {
+				denied.run();
+			}
+			return;
+		}
+		// Vaisseau pas encore chargé, place encore occupée, ou blocs du monde pas encore chargés autour d'elle : on attend.
+		RestorePlace place = ship == null ? RestorePlace.of(CarrySweep.Restore.NOT_LOADED)
+			: remote != null && remote.finder() != null ? remote.finder().find(player, ship, true) : anchorPlace(player, ship, anchor, remote != null);
+		if (place.verdict() == CarrySweep.Restore.UNSAFE) {
+			session.unsafeRestores++;
+			SpaceCraft.LOGGER.warn("{} : place {} à bord du vaisseau {} hors d'atteinte depuis le vaisseau, restauration refusée",
+				player.getScoreboardName(), anchor.feet(), ship.getUUID());
+			Runnable refused = remote != null ? remote.refused() : null;
+			if (refused == null) {
+				player.sendSystemMessage(Component.translatable("message.spacecraft.ship.restore_unsafe"));
+			}
+			endRestore(player, session, true);
+			if (refused != null) {
+				refused.run();
+			}
+			return;
+		}
+		if (place.verdict() == CarrySweep.Restore.SAFE) {
+			ShipTransform pose = ship.getTransform();
+			Vec3 world = AttachFrames.worldPosition(pose, place.feet(), player.getEyeHeight());
+			Vec3 view = AttachFrames.worldView(pose.rotation(), place.yaw(), place.pitch());
+			ServerPlayer arrived = player;
+			session.restoring = true;
+			try {
+				if (ship.level() != player.level()) {
+					// Restauration à distance dans une autre dimension : le joueur ne la rejoint qu'ici, la place jugée sûre.
+					arrived = player.teleport(new TeleportTransition((ServerLevel) ship.level(), world, Vec3.ZERO, AttachFrames.yawOf(view),
+						AttachFrames.pitchOf(view), TeleportTransition.DO_NOTHING));
+				}
+				if (arrived != null) {
+					arrived.connection.teleport(world.x, world.y, world.z, AttachFrames.yawOf(view), AttachFrames.pitchOf(view));
+				}
+			} finally {
+				session.restoring = false;
+			}
+			session.restore = null;
+			session.restoreGuard = null;
+			session.restoreDenied = null;
+			session.remote = null;
+			session.shieldPoint = null;
+			if (arrived == null || !serverAttach(arrived, ship, place.feet(), place.yaw(), place.pitch())) {
+				endRestore(arrived != null ? arrived : player, session, true);
+			}
+			return;
+		}
+		if (expired) {
+			player.sendSystemMessage(Component.translatable("message.spacecraft.ship.restore_failed"));
+			endRestore(player, session, true);
+		}
+	}
+
+	/** Ticks attendus pour l'ancre en cours de restauration : avant la reconnexion ({@link ShipAnchor#waited}), puis depuis. */
+	private static int restoreWaited(ServerPlayer player, Session session) {
+		long since = Math.max(0L, player.level().getGameTime() - session.restoreSince);
+		return (int) Math.min(Integer.MAX_VALUE, session.restoreWaited + since);
+	}
+
+	/**
+	 * Réapparition à bord en attente au point d'apparition du monde ({@link RemoteRestore#shielded}) : le joueur y est protégé des
+	 * dégâts et n'en inflige aucun, comme vanilla tant que le client n'a pas chargé le monde (M5). Le bouclier tombe à sa première
+	 * action (attaque, objet utilisé, bloc frappé, cassé, utilisé ou posé, entité utilisée) ou dès qu'il s'éloigne d'environ un bloc
+	 * du point d'attente ; il ne revient pas. L'attente, elle, continue.
+	 */
+	public static boolean isShieldedWait(ServerPlayer player) {
+		Session session = existingSession(player);
+		return session != null && shieldActive(player, session);
+	}
+
+	/** Bouclier de l'attente encore actif ; éloigné du point d'attente (autre niveau compris), le joueur le perd ici. */
+	private static boolean shieldActive(ServerPlayer player, Session session) {
+		if (session.shieldPoint == null) {
+			return false;
+		}
+		if (session.restore == null || session.remote == null || !session.remote.shielded()) {
+			session.shieldPoint = null;
+			return false;
+		}
+		if (!player.level().dimension().equals(session.shieldLevel) || player.position().distanceToSqr(session.shieldPoint) > SHIELD_RANGE_SQR) {
+			dropShield(player, session, "éloigné du point d'attente");
+		}
+		return session.shieldPoint != null;
+	}
+
+	/** Action du joueur (écouteurs de {@link #register}) : vrai s'il était protégé, et le bouclier vient de tomber. */
+	private static boolean actedUnderShield(Player player, String action) {
+		if (!(player instanceof ServerPlayer serverPlayer)) {
+			return false;
+		}
+		Session session = existingSession(serverPlayer);
+		if (session == null || !shieldActive(serverPlayer, session)) {
+			return false;
+		}
+		dropShield(serverPlayer, session, action);
+		return true;
+	}
+
+	private static InteractionResult passAfter(Player player, String action) {
+		actedUnderShield(player, action);
+		return InteractionResult.PASS;
+	}
+
+	private static void dropShield(ServerPlayer player, Session session, String cause) {
+		session.shieldPoint = null;
+		SpaceCraft.LOGGER.debug("{} : bouclier de l'attente levé ({})", player.getScoreboardName(), cause);
+	}
+
+	/**
+	 * Place de l'ancre {@code anchor} à bord du vaisseau chargé : en attente tant qu'elle est occupée par un bloc du vaisseau ; sinon
+	 * jugée ({@link #restoreSafety}).
+	 */
+	private static RestorePlace anchorPlace(ServerPlayer player, ShipEntity ship, ShipAnchor anchor, boolean load) {
+		if (!ShipLocalCollider.isFree(ship.getStorage(), AttachFrames.localBox(player, anchor.feet()))) {
+			return RestorePlace.of(CarrySweep.Restore.NOT_LOADED);
+		}
+		return new RestorePlace(restoreSafety(player, ship, anchor.feet(), load), anchor.feet(), anchor.yaw(), anchor.pitch());
+	}
+
+	private static void endRestore(ServerPlayer player, Session session, boolean release) {
+		session.restore = null;
+		session.restoreGuard = null;
+		session.restoreDenied = null;
+		session.remote = null;
+		session.shieldPoint = null;
+		player.removeAttached(ModAttachments.SHIP_ANCHOR);
+		if (release) {
+			impose(player, session, ShipAttachStatePayload.Kind.RELEASE, -1, Vec3.ZERO, 0.0F, 0.0F);
+		}
+	}
+
+	/** Restauration en attente (tests). */
+	public static boolean isRestorePending(ServerPlayer player) {
+		Session session = existingSession(player);
+		return session != null && session.restore != null;
+	}
+
+	/**
+	 * Sortie d'un poste de pilotage ({@code ShipEntity#getDismountLocationForPassenger}) : le joueur sera attaché debout à
+	 * ce point local en fin de tick, une fois descendu (la descente le téléporte au point monde correspondant). Rien pour un joueur
+	 * déconnecté (contre-revue du treizième passage, C1) : l'écouteur de départ le fait descendre après le retrait de sa session, et
+	 * une session recréée ici garderait la sortie jusqu'à sa reconnexion, qui l'attacherait au vaisseau où qu'il soit (comme le
+	 * cavalier, onzième passage, M-10.1).
+	 */
+	public static void scheduleSeatExit(ServerPlayer player, ShipEntity ship, Vec3 feet, float yaw, float pitch) {
+		if (player.hasDisconnected()) {
+			return;
+		}
+		Session session = session(player);
+		session.pendingExit = new PendingExit(ship.getId(), feet, yaw, pitch, player.level().getGameTime(), session.teleports);
+	}
+
+	/**
+	 * Attache de la sortie de poste programmée, en fin de tick. Abandonnée si elle n'est plus celle de la descente qui vient d'avoir
+	 * lieu (contre-revue du treizième passage, I1) : programmée avant le tick précédent (une descente faite entre deux ticks, au
+	 * traitement des paquets, est attachée à la fin du tick qui suit), ou si le compteur des téléportations n'est pas celui de la
+	 * programmation plus un (la descente elle-même) : une vraie téléportation venue après (perle, commande, autre mod) l'emporte, le
+	 * joueur reste à sa destination ; sans la téléportation de la descente, il reste où il est. Puis vaisseau chargé, joueur ni
+	 * passager ni inéligible, place libre ({@link #serverAttach}) ; sinon il reste au point de la descente, face au garde des coques.
+	 */
+	private static void attachAfterSeatExit(ServerPlayer player, Session session, ServerLevel level) {
+		PendingExit exit = session.pendingExit;
+		session.pendingExit = null;
+		long elapsed = level.getGameTime() - exit.tick();
+		if (elapsed < 0L || elapsed > 1L || session.teleports != exit.teleports() + 1) {
+			SpaceCraft.LOGGER.debug("{} : sortie de poste du vaisseau {} abandonnée ({} ticks, {} téléportations depuis)", player.getScoreboardName(),
+				exit.shipId(), elapsed, session.teleports - exit.teleports());
+			return;
+		}
+		ShipEntity ship = ShipManager.get(level).byId(exit.shipId());
+		if (ship != null && !player.isPassenger() && isEligible(player)) {
+			serverAttach(player, ship, exit.feet(), exit.yaw(), exit.pitch());
+		}
+	}
+
+	private static @Nullable Reason invalidReason(ServerPlayer player, ShipAttachment attachment) {
+		ShipEntity ship = ShipManager.get(player.level()).byId(attachment.shipId);
+		if (ship == null || ship.isRemoved() || ship.isUnreadable()) {
+			return Reason.SHIP_GONE;
+		}
+		if (player.isDeadOrDying()) {
+			return Reason.DEAD;
+		}
+		if (player.isSpectator()) {
+			return Reason.SPECTATOR;
+		}
+		if (player.isPassenger()) {
+			return Reason.PASSENGER;
+		}
+		if (player.isSleeping()) {
+			return Reason.SLEEPING;
+		}
+		double tolerance = AttachSettings.externalMoveTolerance;
+		if (attachment.lastPlacedPosition != Vec3.ZERO && player.position().distanceToSqr(attachment.lastPlacedPosition) > tolerance * tolerance) {
+			// Déplacé par un tiers sans téléportation (autre mod) : on ne l'écrase pas.
+			return Reason.EXTERNAL_MOVE;
+		}
+		return null;
+	}
+
+	public static boolean isEligible(ServerPlayer player) {
+		return player.isAlive() && !player.isSpectator() && !player.isPassenger() && !player.isSleeping();
+	}
+
+	// --- Diffusion aux observateurs ------------------------------------------------------------
+
+	private static EntityShipAttachPayload broadcastPayload(ServerPlayer player, ShipAttachment attachment) {
+		return new EntityShipAttachPayload(player.getId(), attachment.shipId, player.level().getGameTime(), attachment.feet, attachment.yaw,
+			attachment.pitch, attachment.yaw, attachment.onGround ? EntityShipAttachPayload.ON_GROUND : 0);
+	}
+
+	private static boolean sameState(EntityShipAttachPayload a, EntityShipAttachPayload b) {
+		return a.shipId() == b.shipId() && a.feet().equals(b.feet()) && a.yaw() == b.yaw() && a.pitch() == b.pitch() && a.flags() == b.flags();
+	}
+
+	private static void broadcast(ServerPlayer player, EntityShipAttachPayload payload) {
+		Session session = session(player);
+		session.lastBroadcast = payload;
+		session.lastBroadcastTick = player.level().getGameTime();
+		for (ServerPlayer observer : PlayerLookup.tracking(player)) {
+			if (observer != player && ServerPlayNetworking.canSend(observer, EntityShipAttachPayload.TYPE)) {
+				ServerPlayNetworking.send(observer, payload);
+			}
+		}
+	}
+
+	// --- Outils ---------------------------------------------------------------------------------
+
+	/** Tick de pose annoncé ramené dans l'historique du vaisseau ({@code [maintenant − profondeur, maintenant]}). */
+	private static double clampPoseTick(ShipEntity ship, double poseTick) {
+		long now = ship.level().getGameTime();
+		return Mth.clamp(poseTick, now - AttachSettings.poseHistoryTicks, now);
+	}
+
+	/**
+	 * Tick de pose retenu pour un payload (revendication, pas, détachement) : ramené dans l'historique du vaisseau et, quand le
+	 * serveur contrôle les déplacements (1.H2) :
+	 * <ul>
+	 *   <li>jamais plus de {@link AttachSettings#poseTickRewind} ticks derrière le plus grand retenu dans la session, qu'il ait été
+	 *       accepté ou non (recul seulement : rien ne borne un tick plus récent, sinon l'heure du serveur). Sans cela, un
+	 *       détachement au tick t suivi d'une revendication à t − 64 déplaçait le joueur de 64 ticks de vitesse du vaisseau. Le client
+	 *       honnête ne recule que sous un à-coup du serveur (resynchronisation de son horloge de lecture) : ses ticks sont alors
+	 *       relevés de quelques ticks ;</li>
+	 *   <li>jamais plus vieux que le retard du client ({@link #maxPoseLag}) : une première revendication, ou un client qui tient
+	 *       son {@code poseTick} bas, ne dispose pas des 64 ticks de l'historique.</li>
+	 * </ul>
+	 */
+	private static double effectivePoseTick(ServerPlayer player, Session session, ShipEntity ship, double announced) {
+		double poseTick = announced;
+		if (movementChecked(player)) {
+			poseTick = Math.max(poseTick, ship.level().getGameTime() - maxPoseLag(player));
+			if (!Double.isNaN(session.poseTickFloor)) {
+				poseTick = Math.max(poseTick, session.poseTickFloor - AttachSettings.poseTickRewind);
+			}
+		}
+		poseTick = clampPoseTick(ship, poseTick);
+		session.poseTickFloor = Double.isNaN(session.poseTickFloor) ? poseTick : Math.max(session.poseTickFloor, poseTick);
+		return poseTick;
+	}
+
+	/**
+	 * Retard maximal (ticks) d'un {@code poseTick} sur l'heure du serveur : retard d'affichage des vaisseaux chez le client et sa
+	 * latence mesurée, plafonnée comme pour {@code noBlocksAround} ({@link ShipBlocksAround#lagTicks}), plus la dérive tolérée de
+	 * son horloge de lecture ({@link AttachSettings#poseLagMargin}).
+	 */
+	static double maxPoseLag(ServerPlayer player) {
+		return ShipBlocksAround.lagTicks(player.connection.latency()) + AttachSettings.poseLagMargin;
+	}
+
+	/**
+	 * Revendication du vaisseau quitté il y a au plus {@link AttachSettings#reclaimWindow} ticks (1.H2) : le chemin local du point
+	 * de détachement aux pieds annoncés est jugé comme un pas, quels que soient les ticks de pose annoncés : au plus le pas maximal
+	 * par tick écoulé, sans nouveau contact avec les blocs du vaisseau (sauf créatif ; la distance est prise dans le seau par
+	 * l'appelant ; ce que la boîte du point de détachement recoupe déjà, jugé selon la mémoire de l'écrasement,
+	 * {@link HullGuard#claimReachable}). Sans cela, un détachement à une pose ancienne suivi d'une revendication à la pose courante
+	 * déplaçait le joueur de quelques ticks de vitesse du vaisseau, à travers les cloisons, sans rien prendre dans le seau.
+	 */
+	private static boolean reclaimPath(ServerPlayer player, ShipEntity ship, DetachMark mark, Vec3 feet, long now) {
+		Vec3 delta = feet.subtract(mark.feet());
+		double max = AttachSettings.maxStepPerTick * Math.max(1L, now - mark.tick());
+		if (delta.lengthSqr() > max * max) {
+			return false;
+		}
+		if (player.isCreative()) {
+			return true;
+		}
+		return HullGuard.claimReachable(player, ship, AttachFrames.localBox(player, mark.feet()), delta);
+	}
+
+	/**
+	 * Revendication (1.H2, quatrième passage) : chemin local, dans le repère du vaisseau revendiqué à la pose retenue, du départ
+	 * {@code start} ({@link #claimStart}) aux pieds annoncés, sans nouveau contact avec ses blocs
+	 * ({@link HullGuard#claimReachable} : ce que la boîte de départ recoupe déjà est jugé selon la mémoire de l'écrasement, dixième
+	 * passage, I-1). Une station au repos ne se traverse pas par sa porte, ses barreaux ou sa vitre, quelle que soit la vitesse, et
+	 * sans marque de détachement : revendiquer un troisième vaisseau entre-temps n'y change rien.
+	 *
+	 * <p>Joueur non attaché contre le pont d'un vaisseau penché de plus de 60° (le champ de gravité du vaisseau l'y a fait tomber) : debout
+	 * dans le monde, sa boîte ancrée à l'œil traverse ce pont. Son départ est alors aussi celui où il se redresse
+	 * ({@link AttachFrames#uprightFeet}), si son corps, droit dans le monde, ne recoupe pas la coque (un joueur en travers d'une paroi ne la
+	 * passe pas en se redressant du côté de son œil), et si toute la boîte redressée est libre. À cette inclinaison elle contient l'œil que
+	 * le serveur connaît : aucune paroi entre les deux, rien de plus ne se traverse.
+	 */
+	private static boolean claimPath(ServerPlayer player, ShipEntity ship, ShipTransform pose, @Nullable Vec3 start, Vec3 feet, boolean transfer) {
+		if (start == null) {
+			return false;
+		}
+		if (HullGuard.claimReachable(player, ship, AttachFrames.localBox(player, start), feet.subtract(start))) {
+			return true;
+		}
+		if (transfer || pose.toWorldDir(new Vec3(0.0, 1.0, 0.0)).y > AttachSettings.attachMaxTiltCos) {
+			return false;
+		}
+		AABB body = AttachFrames.localBox(player, AttachFrames.worldPosition(pose, start, player.getEyeHeight()));
+		if (HullPath.overlaps(ship.getStorage(), pose, body, AttachSettings.contactSlack)) {
+			return false;
+		}
+		Vec3 upright = AttachFrames.uprightFeet(player, pose, start);
+		AABB box = AttachFrames.localBox(player, upright).deflate(AttachSettings.contactSlack);
+		return ShipLocalCollider.isFree(ship.getStorage(), box) && ShipLocalCollider.clearPath(ship.getStorage(), box, feet.subtract(upright));
+	}
+
+	/**
+	 * Départ local du chemin d'une revendication ({@link #claimPath}) : la position serveur ramenée à la pose retenue ; pour un joueur
+	 * non attaché qui revendique un vaisseau en mouvement ({@link HullGuard#moving} : même critère que les candidats du garde, un
+	 * vaisseau arrêté pendant la fenêtre compte), contrôlé, la place où la coque l'a poussé depuis sa dernière pose jugée
+	 * ({@link HullGuard#claimStart}, 1.H2, sixième et septième passages : sans cela, un {@code poseTick} avancé plaçait la position
+	 * serveur derrière la paroi). Null : position engloutie dans la coque, revendication refusée.
+	 */
+	private static @Nullable Vec3 claimStart(ServerPlayer player, ShipEntity ship, ShipTransform pose, double poseTick, Vec3 serverEye,
+		@Nullable ShipAttachment previous) {
+		if (previous == null && HullGuard.guarded(player) && HullGuard.moving(player, ship)) {
+			return HullGuard.claimStart(player, ship, pose, poseTick);
+		}
+		if (previous != null) {
+			// Transfert (huitième passage, I-6) : l'œil sur le vaisseau quitté à la même pose retenue que le revendiqué (le client les
+			// voyait ensemble), pas l'œil serveur, porté jusqu'à maintenant : un vaisseau amarré ou volant de conserve le placerait
+			// sinon d'autant à l'intérieur du revendiqué.
+			ShipEntity from = ShipManager.get(player.level()).byId(previous.shipId);
+			if (from != null && !from.isRemoved()) {
+				Vec3 eye = AttachFrames.eyeWorld(historicalPose(from, poseTick), previous.feet, player.getEyeHeight());
+				return AttachFrames.feetFromEye(pose, eye, player.getEyeHeight());
+			}
+		}
+		return AttachFrames.feetFromEye(pose, serverEye, player.getEyeHeight());
+	}
+
+	/**
+	 * Seau de balayage (1.H2, quatrième passage) : prend la longueur du balayage dans le monde d'une revendication ou d'un
+	 * détachement, de {@code from} à {@code to}. Faux, sans rien prendre ni balayer, si le seau n'en a pas assez, au-delà du plafond
+	 * ({@link CarrySweep#MAX_SWEEP}), ou si le vaisseau a été téléporté depuis le {@code poseTick} (le client le voyait ailleurs) :
+	 * la revendication est refusée, le détachement part de la pose courante.
+	 */
+	private static boolean sweepAffordable(ServerPlayer player, Session session, ShipEntity ship, double poseTick, Vec3 from, Vec3 to) {
+		double length = from.distanceTo(to);
+		if (length > CarrySweep.MAX_SWEEP || ship.teleportedSince(poseTick) || !session.sweepBudget.tryTake(length,
+			player.level().getServer().getTickCount(), Util.getNanos(), AttachSettings.sweepBudgetPerTick, AttachSettings.sweepBudgetCapacity)) {
+			session.sweepRefusals++;
+			SpaceCraft.LOGGER.debug("{} : balayage de {} blocs refusé (seau de balayage, plafond ou téléportation)", player.getScoreboardName(),
+				length);
+			return false;
+		}
+		return true;
+	}
+
+	/**
+	 * Verdict de restauration à bord : {@link CarrySweep#restorable} (chunks manquants chargés sur le champ avec {@code load}) quand
+	 * la restauration est contrôlée ({@link #restoreChecked}, le critère qui choisit aussi la restauration à distance), sinon
+	 * toujours sûre. Un joueur inéligible (mort…) n'arrive jamais ici ({@link #tryRestore}).
+	 */
+	private static CarrySweep.Restore restoreSafety(ServerPlayer player, ShipEntity ship, Vec3 feet, boolean load) {
+		return restoreChecked(player) ? CarrySweep.restorable(player, ship, feet, load) : CarrySweep.Restore.SAFE;
+	}
+
+	/**
+	 * Transition orbitale (1.H2, quatrième et cinquième passages) : place où ré-attacher un joueur porté, pieds locaux {@code feet}
+	 * au départ. Sa place si elle est joignable depuis le vaisseau d'arrivée ({@link CarrySweep#judge}) ; sinon (en plein saut
+	 * au-dessus d'un obstacle, jetpack près de la coque, tête dans un bloc à l'arrivée) son point sûr, posé sur le bloc du vaisseau
+	 * sous lui, s'il est libre dans le monde ; sinon le haut du vaisseau dans la colonne la plus proche ({@link CarrySweep#roofPlace}).
+	 * Les chunks du monde qui manquent sont chargés sur le champ (le vaisseau vient d'arriver). Null si rien de tout cela n'est libre :
+	 * le joueur, déjà détaché, reste où il est. {@code feet} tel quel si le serveur ne contrôle pas ses déplacements.
+	 */
+	public static @Nullable Vec3 transitPlace(ServerPlayer player, ShipEntity ship, Vec3 feet) {
+		if (!sweepChecked(player)) {
+			return feet;
+		}
+		CarrySweep.Judgement judgement = CarrySweep.judge(player, ship, feet, true);
+		if (judgement.verdict() == CarrySweep.Restore.SAFE) {
+			return feet;
+		}
+		session(player).unsafeRestores++;
+		Vec3 safe = judgement.safeFeet();
+		Vec3 place = safe != null && ShipLocalCollider.isFree(ship.getStorage(), AttachFrames.localBox(player, safe)) ? safe
+			: CarrySweep.roofPlace(player, ship, feet, true);
+		SpaceCraft.LOGGER.warn("{} : place {} à bord du vaisseau {} hors d'atteinte à l'arrivée ({}), {}", player.getScoreboardName(), feet,
+			ship.getUUID(), judgement.verdict(), place != null ? "reposé en " + place : "pas d'attache");
+		return place;
+	}
+
+	/**
+	 * Balayage du joueur porté dans le repère du monde ({@link CarrySweep}, 1.H2) : quand le serveur contrôle les déplacements, hors
+	 * créatif et spectateur (comme le rejeu des pas), joueur vivant et sans monture (son placement ne vient alors plus du vaisseau).
+	 */
+	private static boolean sweepChecked(ServerPlayer player) {
+		return movementChecked(player) && !player.isCreative() && !player.isSpectator() && player.isAlive() && !player.isPassenger();
+	}
+
+	/**
+	 * Restauration contrôlée (cinquième passage) : le serveur contrôle les déplacements du joueur, hors créatif et spectateur. Choisit
+	 * la restauration à distance et le jugement de la place ({@link #restoreSafety}). Ne dit rien de la vie du joueur : une
+	 * restauration en attente s'arrête, sans jugement ni téléportation, dès que le joueur est mort ou inéligible
+	 * ({@link #tryRestore}).
+	 */
+	public static boolean restoreChecked(ServerPlayer player) {
+		return movementChecked(player) && !player.isCreative() && !player.isSpectator();
+	}
+
+	/**
+	 * Pieds monde d'un joueur attaché qui quitte le vaisseau vers {@code target} (1.H2) : balayés depuis le dernier placement (ligne
+	 * droite, ou détour d'un chemin court) puis sortis des jeux de contact des blocs du monde et des vaisseaux ({@link CarrySweep}) ;
+	 * {@code target} si le serveur ne contrôle pas ses déplacements.
+	 */
+	private static Vec3 sweptPlacement(ServerPlayer player, ShipEntity ship, ShipAttachment attachment, Vec3 target) {
+		if (!sweepChecked(player)) {
+			return target;
+		}
+		Vec3 placed = target;
+		if (attachment.lastPlacedPosition != Vec3.ZERO) {
+			boolean teleported = teleportedSincePlacement(ship, attachment);
+			double fraction = CarrySweep.firstContact(player, ship, attachment.lastPlacedPosition, target, attachment.lastPlacedTick, teleported);
+			if (fraction <= 1.0 && !CarrySweep.detour(player, ship, attachment.lastPlacedPosition, target, attachment.lastPlacedTick, teleported)) {
+				placed = CarrySweep.reached(player, ship, attachment.lastPlacedPosition, target, attachment.lastPlacedTick, fraction, teleported);
+			}
+		}
+		return CarrySweep.settle(player, placed);
+	}
+
+	/**
+	 * Le porteur a-t-il été téléporté par le serveur ({@link ShipEntity#markTeleported}) depuis le dernier placement du joueur ?
+	 * Compteur relevé au placement, pas une comparaison de ticks : une téléportation entre deux ticks (commande) et une téléportation
+	 * dans le tick avant le placement comptent toutes deux pour le seul placement suivant, jamais pour celui d'après.
+	 */
+	private static boolean teleportedSincePlacement(ShipEntity ship, ShipAttachment attachment) {
+		return ship.teleportCount() != attachment.lastPlacedTeleports;
+	}
+
+	/** Pieds monde imposés, sortis des jeux de contact (monde et vaisseaux) quand le serveur contrôle les déplacements. */
+	private static Vec3 settled(ServerPlayer player, Vec3 feet) {
+		return sweepChecked(player) ? CarrySweep.settle(player, feet) : feet;
+	}
+
+	/**
+	 * Blocs du monde à la pose du dernier pas accepté (où la boîte de départ a été validée), ou à la pose courante après une attache
+	 * imposée (où le serveur a placé le joueur).
+	 */
+	private static ShipWorldShapes startWorld(ServerPlayer player, Session session, ShipEntity ship) {
+		return new ShipWorldShapes(player.level(), Double.isNaN(session.lastPoseTick) ? ship.getTransform() : historicalPose(ship, session.lastPoseTick));
+	}
+
+	/**
+	 * Hauteur de la boîte des tests de nouveau contact : celle que connaît le serveur, ou celle d'un joueur accroupi si le client
+	 * l'annonce (la pose du serveur suit d'un tick la touche reçue : s'accroupir pour entrer sous un plafond bas n'est pas un
+	 * nouveau contact).
+	 */
+	private static double contactHeight(ServerPlayer player, ShipLocalMovePayload move) {
+		double height = player.getBbHeight();
+		return move.has(ShipLocalMovePayload.CROUCHING) ? Math.min(height, player.getDimensions(Pose.CROUCHING).height()) : height;
+	}
+
+	/**
+	 * Revendication (1.H2) : la boîte vanilla du joueur, à l'œil annoncé transformé par la pose retenue, ne recoupe aucun bloc du
+	 * monde (contacts de surface et jeu de contact exclus). Testée en coordonnées monde, elle est exacte quelle que soit la pose du
+	 * vaisseau : le client honnête revendique depuis la position où sa physique vanilla l'a laissé, libre.
+	 */
+	private static boolean worldFree(ServerPlayer player, Vec3 eye) {
+		Vec3 feet = eye.subtract(0.0, player.getEyeHeight(), 0.0);
+		AABB box = AttachFrames.box(player.getBbWidth(), player.getBbHeight(), feet).deflate(AttachSettings.contactSlack);
+		return player.level().noBlockCollision(null, box);
+	}
+
+	private static ShipTransform historicalPose(ShipEntity ship, double poseTick) {
+		ShipTransform pose = ship.poseHistory().at(poseTick);
+		return pose != null ? pose : ship.getTransform();
+	}
+
+	private static Vec3 clampSpeed(Vec3 velocity) {
+		return clampLength(velocity, MAX_LOCAL_SPEED);
+	}
+
+	private static Vec3 clampLength(Vec3 velocity, double max) {
+		double length = velocity.length();
+		return length > max ? velocity.scale(max / length) : velocity;
+	}
+
+	// --- Bornes du déplacement à bord (audit de sécurité du 2026-12-05, 1.H2) --------------------
+
+	/**
+	 * Le serveur contrôle-t-il les déplacements de ce joueur ? Comme l'anticheat vanilla : pas pour le propriétaire d'une partie
+	 * solo, ni quand la règle {@code PLAYER_MOVEMENT_CHECK} est coupée. Pas maximal, seau de pas, limites du vaisseau et vol sans
+	 * appui en dépendent : le solo garde son comportement d'avant l'audit. Sans propriétaire (serveur dédié), rien n'est alloué :
+	 * lu à chaque fin de tick de chaque joueur par le garde des coques.
+	 */
+	static boolean movementChecked(ServerPlayer player) {
+		MinecraftServer server = player.level().getServer();
+		// Seul un serveur intégré a un propriétaire (isSingleplayerOwner le vérifie aussi) : nameAndId() alloue.
+		return !(server.isSingleplayer() && server.isSingleplayerOwner(player.nameAndId())) && player.level().getGameRules().get(GameRules.PLAYER_MOVEMENT_CHECK);
+	}
+
+	/** Boîte locale aux pieds {@code feet} hors des limites des blocs du vaisseau élargies de la marge du serveur. */
+	static boolean outOfBounds(ServerPlayer player, ShipEntity ship, Vec3 feet) {
+		AABB bounds = AttachFrames.localBounds(ship);
+		return bounds == null || !AttachFrames.localBox(player, feet).intersects(bounds.inflate(AttachSettings.serverBoundsMargin));
+	}
+
+	/** Prend la distance d'un pas dans le seau de pas du joueur ; faux s'il n'y en a pas assez ({@link StepBudget}). */
+	private static boolean takeStepBudget(ServerPlayer player, Session session, double distance) {
+		return session.stepBudget.tryTake(distance, player.level().getServer().getTickCount(), Util.getNanos(), AttachSettings.stepBudgetPerTick,
+			AttachSettings.stepBudgetCapacity);
+	}
+
+	/**
+	 * Fin de tick, joueur attaché dont le serveur contrôle les déplacements : {@link Reason#OUT_OF_BOUNDS} si sa position tenue
+	 * est hors des limites élargies (blocs retirés sous lui, client muet), {@link Reason#FLOATING} s'il est resté plus de
+	 * {@link #maxUnsupportedTicks} ticks serveur sans aucun bloc autour, null sinon. Le compteur avance d'un tick par appel,
+	 * que le client envoie des pas ou non (comme le compteur de vol vanilla), sauf en descente ({@link #descending}) ; il reste à
+	 * zéro en apesanteur, où rien ne limite la dérive : au retour de la gravité, le joueur a de nouveau tout son délai.
+	 */
+	private static @Nullable Reason floatingReason(ServerPlayer player, Session session, ShipEntity ship, ShipAttachment attachment) {
+		if (outOfBounds(player, ship, attachment.feet)) {
+			return Reason.OUT_OF_BOUNDS;
+		}
+		if (mayFloat(player) || blocksAround(player, ship, attachment.feet)) {
+			resetFloating(session);
+			return null;
+		}
+		Vec3 gravity = ShipLocalGravity.at(ship, ship.getTransform(), player, attachment.feet);
+		double g = gravity.length();
+		if (!(g > SuitSettings.freeOrientationExitGravity)) {
+			// Apesanteur (seuil de la dérive, ZeroGravityDrift) : le joueur dérive sans tomber.
+			resetFloating(session);
+			return null;
+		}
+		if (descending(player, session, attachment, gravity.scale(1.0 / g))) {
+			return null;
+		}
+		session.unsupportedTicks++;
+		return session.unsupportedTicks > maxUnsupportedTicks(g) ? Reason.FLOATING : null;
+	}
+
+	/** Compteur de vol sans appui à zéro (appui, vol permis, apesanteur, attache). */
+	private static void resetFloating(Session session) {
+		session.unsupportedTicks = 0;
+		session.floatDeepest = Double.NaN;
+		session.lastFallTick = Long.MIN_VALUE / 2;
+	}
+
+	/**
+	 * Descente, non comptée comme vol (règle vanilla de {@code clientIsFloating} : déplacement vertical sous −0,03125) : le dernier
+	 * pas accepté descend de plus de {@link AttachSettings#fallPerTick} par tick selon la gravité locale ({@code down}), vers un
+	 * point plus bas que tous ceux atteints depuis le dernier appui, il y a au plus {@link #FALL_GRACE_TICKS} ticks (des paquets
+	 * groupés par le réseau laissent des ticks sans pas). Un client qui alterne montées et descentes ne tombe que sur ses nouveaux
+	 * points bas : il ne plane pas plus longtemps que ne dure une chute jusqu'au bas des limites.
+	 */
+	private static boolean descending(ServerPlayer player, Session session, ShipAttachment attachment, Vec3 down) {
+		long now = player.level().getGameTime();
+		double depth = attachment.feet.dot(down);
+		if (Double.isNaN(session.floatDeepest)) {
+			session.floatDeepest = depth;
+		} else if (depth > session.floatDeepest) {
+			session.floatDeepest = depth;
+			if (attachment.velocity.dot(down) > AttachSettings.fallPerTick) {
+				session.lastFallTick = now;
+			}
+		}
+		return now - session.lastFallTick <= FALL_GRACE_TICKS;
+	}
+
+	/**
+	 * Vol permis à bord sans appui, avec les exemptions de l'anticheat vanilla : vol autorisé par le serveur ({@code allow-flight},
+	 * voir {@link AttachSettings#judgeFloatingWhenFlightAllowed}), créatif (ou vol donné par un autre mod, {@code mayfly}),
+	 * lévitation ; et celle du mod : jetpack utilisable (il brûle de l'hydrogène pour se maintenir, SuitTicker). L'apesanteur est jugée à
+	 * part ({@link #floatingReason}). Pas le régime des chocs du personnage : il couvre aussi un joueur qui pèse dans le champ d'un vaisseau
+	 * voisin ({@link PlayerImpacts#owns}).
+	 */
+	private static boolean mayFloat(ServerPlayer player) {
+		return player.level().getServer().allowFlight() && !AttachSettings.judgeFloatingWhenFlightAllowed || player.getAbilities().mayfly
+			|| SuitService.jetpackUsable(player) || player.hasEffect(MobEffects.LEVITATION);
+	}
+
+	/**
+	 * Un bloc autre que l'air (du vaisseau, ou du monde à la pose courante, s'il est chargé) à moins de
+	 * {@link AttachSettings#supportReach} de la boîte du joueur, dans toutes les directions (la gravité locale suit la pose) :
+	 * la règle de {@code noBlocksAround} vanilla.
+	 */
+	static boolean blocksAround(ServerPlayer player, ShipEntity ship, Vec3 feet) {
+		AABB area = AttachFrames.localBox(player, feet).inflate(AttachSettings.supportReach);
+		if (ShipLocalCollider.hasBlockIn(ship.getStorage(), area)) {
+			return true;
+		}
+		// Sol du monde sous un pont surélevé, mur voisin de la coque.
+		return player.level().getBlockStatesIfLoaded(ship.getTransform().toWorldAabb(area)).anyMatch(state -> !state.isAir());
+	}
+
+	/**
+	 * Ticks sans appui tolérés sous la gravité locale {@code gravity} (hors apesanteur), comme {@code getMaximumFlyingTicks}
+	 * vanilla : {@link AttachSettings#maxUnsupportedTicks} à la gravité vanilla d'un joueur (0,08), multipliés par {@code 0,08 / g}
+	 * sous une gravité plus faible (un saut y dure plus longtemps).
+	 */
+	private static int maxUnsupportedTicks(double gravity) {
+		return Mth.ceil(AttachSettings.maxUnsupportedTicks * Math.max(0.08 / gravity, 1.0));
+	}
+
+	/**
+	 * Attache : l'état « en l'air » vanilla tiré du dernier paquet de position d'avant l'attache ne vaut plus (les paquets
+	 * vanilla passent par la branche « passager » pendant l'attache et ne le mettront plus à jour) ; le compteur de vol repart
+	 * de zéro. Il n'est plus remis à zéro à chaque tick : le vol à bord est jugé par {@link #floatingReason}.
+	 */
+	private static void clearVanillaFloating(ServerPlayer player) {
+		if (player.connection != null) {
+			((ServerGamePacketListenerImplAccessor) player.connection).spacecraft$setClientFloating(false);
+			player.connection.resetFlyingTicks();
+		}
+	}
+
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "spacecraft:block/piston_side_damaged",
+    "east": "spacecraft:block/piston_side_damaged",
+    "north": "spacecraft:block/piston_front_damaged",
+    "particle": "spacecraft:block/piston_side_damaged",
+    "south": "spacecraft:block/piston_back_damaged",
+    "up": "spacecraft:block/piston_side_damaged",
+    "west": "spacecraft:block/piston_side_damaged"
+  }
+}

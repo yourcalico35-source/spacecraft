@@ -1,0 +1,686 @@
+{
+	"__comment": "Gabarit de la case 223 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "platine [223]",
+			"from": [
+				0,
+				0,
+				14
+			],
+			"to": [
+				16,
+				12,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4,
+						16,
+						16
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						0,
+						4,
+						16,
+						16
+					],
+					"texture": "#steel"
+				},
+				"up": {
+					"uv": [
+						0,
+						14,
+						16,
+						15
+					],
+					"texture": "#hazard"
+				}
+			}
+		},
+		{
+			"name": "cadre, haut [223]",
+			"from": [
+				0,
+				13,
+				11
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						3
+					],
+					"texture": "#steel"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						3
+					],
+					"texture": "#steel",
+					"cullface": "south"
+				},
+				"up": {
+					"uv": [
+						0,
+						11,
+						16,
+						16
+					],
+					"texture": "#steel",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						5
+					],
+					"texture": "#steel"
+				}
+			}
+		},
+		{
+			"name": "refoulement est, descente [223]",
+			"from": [
+				9.5,
+				0,
+				9.5
+			],
+			"to": [
+				11.5,
+				11.25,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						4.75,
+						6.5,
+						16
+					],
+					"texture": "#copper"
+				},
+				"south": {
+					"uv": [
+						9.5,
+						4.75,
+						11.5,
+						16
+					],
+					"texture": "#copper"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						4.75,
+						6.5,
+						16
+					],
+					"texture": "#copper"
+				},
+				"west": {
+					"uv": [
+						9.5,
+						4.75,
+						11.5,
+						16
+					],
+					"texture": "#copper"
+				},
+				"up": {
+					"uv": [
+						9.5,
+						9.5,
+						11.5,
+						11.5
+					],
+					"texture": "#copper"
+				}
+			}
+		},
+		{
+			"name": "refoulement est, traversée [223]",
+			"from": [
+				9.5,
+				9,
+				9.75
+			],
+			"to": [
+				16,
+				11,
+				11.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5,
+						6.5,
+						7
+					],
+					"texture": "#copper"
+				},
+				"south": {
+					"uv": [
+						9.5,
+						5,
+						16,
+						7
+					],
+					"texture": "#copper"
+				},
+				"up": {
+					"uv": [
+						9.5,
+						9.75,
+						16,
+						11.25
+					],
+					"texture": "#copper"
+				},
+				"down": {
+					"uv": [
+						9.5,
+						4.75,
+						16,
+						6.25
+					],
+					"texture": "#copper"
+				}
+			}
+		},
+		{
+			"name": "cloche, épaule 28 [223]",
+			"from": [
+				-1.71,
+				3.999,
+				-14.773
+			],
+			"to": [
+				1.71,
+				4.999,
+				-3.264
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-8,
+					-3.264
+				],
+				"x": 42.394,
+				"y": 0,
+				"z": 309.375
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						1.5,
+						0,
+						2,
+						11.509
+					],
+					"texture": "#nozzle_col",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1.5,
+						0,
+						2,
+						11.509
+					],
+					"texture": "#nozzle_col",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.42,
+						11.509
+					],
+					"texture": "#nozzle_col"
+				}
+			}
+		},
+		{
+			"name": "cloche, épaule 29 [223]",
+			"from": [
+				-1.71,
+				3.999,
+				-14.773
+			],
+			"to": [
+				1.71,
+				4.999,
+				-3.264
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-8,
+					-3.264
+				],
+				"x": 42.394,
+				"y": 0,
+				"z": 320.625
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						1.5,
+						0,
+						2,
+						11.509
+					],
+					"texture": "#nozzle_col",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1.5,
+						0,
+						2,
+						11.509
+					],
+					"texture": "#nozzle_col",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.42,
+						11.509
+					],
+					"texture": "#nozzle_col"
+				}
+			}
+		},
+		{
+			"name": "cloche, épaule 30 [223]",
+			"from": [
+				-1.71,
+				3.999,
+				-14.773
+			],
+			"to": [
+				1.71,
+				4.999,
+				-3.264
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-8,
+					-3.264
+				],
+				"x": 42.394,
+				"y": 0,
+				"z": 331.875
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						1.5,
+						0,
+						2,
+						11.509
+					],
+					"texture": "#nozzle_col",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1.5,
+						0,
+						2,
+						11.509
+					],
+					"texture": "#nozzle_col",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.42,
+						11.509
+					],
+					"texture": "#nozzle_col"
+				}
+			}
+		},
+		{
+			"name": "cloche, épaule 31 [223]",
+			"from": [
+				-1.71,
+				3.999,
+				-14.773
+			],
+			"to": [
+				1.71,
+				4.999,
+				-3.264
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-8,
+					-3.264
+				],
+				"x": 42.394,
+				"y": 0,
+				"z": 343.125
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						1.5,
+						0,
+						2,
+						11.509
+					],
+					"texture": "#nozzle_col",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1.5,
+						0,
+						2,
+						11.509
+					],
+					"texture": "#nozzle_col",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.42,
+						11.509
+					],
+					"texture": "#nozzle_col"
+				}
+			}
+		},
+		{
+			"name": "cloche, épaule 32 [223]",
+			"from": [
+				-1.71,
+				3.999,
+				-14.773
+			],
+			"to": [
+				1.71,
+				4.999,
+				-3.264
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-8,
+					-3.264
+				],
+				"x": 42.394,
+				"y": 0,
+				"z": 354.375
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						1.5,
+						0,
+						2,
+						11.509
+					],
+					"texture": "#nozzle_col",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1.5,
+						0,
+						2,
+						11.509
+					],
+					"texture": "#nozzle_col",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.42,
+						11.509
+					],
+					"texture": "#nozzle_col"
+				}
+			}
+		},
+		{
+			"name": "col 1 [223]",
+			"from": [
+				0,
+				0,
+				5.5
+			],
+			"to": [
+				2.626,
+				1.8,
+				7.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						10.626,
+						9.8
+					],
+					"texture": "#nozzle_col"
+				},
+				"up": {
+					"uv": [
+						10.626,
+						0,
+						13.252,
+						2
+					],
+					"texture": "#nozzle_col"
+				}
+			}
+		},
+		{
+			"name": "chambre 1 [223]",
+			"from": [
+				0,
+				0,
+				7.5
+			],
+			"to": [
+				2.387,
+				4,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						10.387,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						2.387,
+						0,
+						4.774,
+						4
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "chambre 16 [223]",
+			"from": [
+				-2.387,
+				0,
+				7.5
+			],
+			"to": [
+				2.387,
+				4,
+				11.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-8,
+					7.5
+				],
+				"axis": "z",
+				"angle": 337.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						12.774,
+						12
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.774,
+						4
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "injecteur 1 [223]",
+			"from": [
+				0,
+				0,
+				11.5
+			],
+			"to": [
+				2.785,
+				6,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						10.785,
+						14
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						10.785,
+						8,
+						13.57,
+						14
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						2.785,
+						0,
+						5.57,
+						1.5
+					],
+					"texture": "#engine"
+				}
+			}
+		},
+		{
+			"name": "injecteur 16 [223]",
+			"from": [
+				-2.785,
+				-2,
+				11.5
+			],
+			"to": [
+				2.785,
+				6,
+				13
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-8,
+					11.5
+				],
+				"axis": "z",
+				"angle": 337.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						13.57,
+						16
+					],
+					"texture": "#engine"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						13.57,
+						16
+					],
+					"texture": "#engine"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						5.57,
+						1.5
+					],
+					"texture": "#engine"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

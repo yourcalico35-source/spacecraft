@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "spacecraft:block/gyroscope_top",
+    "side": "spacecraft:block/gyroscope_side"
+  }
+}

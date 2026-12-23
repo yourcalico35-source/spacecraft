@@ -1,0 +1,377 @@
+{
+	"__comment": "Gabarit de la case 020 de refinery, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#vessel"
+	},
+	"elements": [
+		{
+			"name": "cuve A [020] [020]",
+			"from": [
+				2,
+				0,
+				8
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						14,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve B [020] [020]",
+			"from": [
+				8,
+				0,
+				2
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						16
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						16,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve C [020] [020]",
+			"from": [
+				5,
+				0,
+				5
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						11,
+						16
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "paroi ouest [020] [020]",
+			"from": [
+				1,
+				0,
+				3
+			],
+			"to": [
+				5,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11,
+						0,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						13,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 B [020] [020]",
+			"from": [
+				7,
+				0,
+				1
+			],
+			"to": [
+				16,
+				1,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4,
+						9,
+						5
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						1,
+						4,
+						16,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						7,
+						1,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y32 C ouest [020] [020]",
+			"from": [
+				5,
+				0,
+				4
+			],
+			"to": [
+				7,
+				1,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						4,
+						11,
+						5
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						4,
+						7,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y48 B [020] [020]",
+			"from": [
+				7,
+				15,
+				1
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5,
+						9,
+						6
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						1,
+						5,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						7,
+						0,
+						16,
+						15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cerclage y48 C ouest [020] [020]",
+			"from": [
+				5,
+				15,
+				4
+			],
+			"to": [
+				7,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						5,
+						11,
+						6
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						5,
+						0,
+						7,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "plaque signalétique [020] [020]",
+			"from": [
+				12,
+				2,
+				1.5
+			],
+			"to": [
+				16,
+				7,
+				2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						8,
+						8,
+						13
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						1.5,
+						9,
+						2,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						12,
+						1.5,
+						16,
+						2
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						12,
+						14,
+						16,
+						14.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "conduite nord-ouest 3 [020]",
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				3,
+				16,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#console",
+					"rotation": 90
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,459 @@
+{
+	"__comment": "Gabarit de la case 101 de large_atmospheric_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_atmospheric_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#cowl"
+	},
+	"elements": [
+		{
+			"name": "grilles d'inverseur 7 [101]",
+			"from": [
+				-1.936,
+				29.7,
+				4.5
+			],
+			"to": [
+				1.936,
+				30.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					16.5
+				],
+				"axis": "z",
+				"angle": -97.5
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						1.936,
+						6,
+						0,
+						0
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "grilles d'inverseur 8 [101]",
+			"from": [
+				-1.936,
+				29.7,
+				4.5
+			],
+			"to": [
+				1.936,
+				30.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					16.5
+				],
+				"axis": "z",
+				"angle": -112.5
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						1.936,
+						6,
+						0,
+						0
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "grilles d'inverseur 9 [101]",
+			"from": [
+				-1.936,
+				29.7,
+				4.5
+			],
+			"to": [
+				1.936,
+				30.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					16.5
+				],
+				"axis": "z",
+				"angle": -127.5
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						1.936,
+						6,
+						0,
+						0
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "grilles d'inverseur 10 [101]",
+			"from": [
+				-1.936,
+				29.7,
+				4.5
+			],
+			"to": [
+				1.936,
+				30.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					16.5
+				],
+				"axis": "z",
+				"angle": -142.5
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						1.936,
+						6,
+						0,
+						0
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "grilles d'inverseur 11 [101]",
+			"from": [
+				-1.936,
+				29.7,
+				4.5
+			],
+			"to": [
+				1.936,
+				30.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					16.5
+				],
+				"axis": "z",
+				"angle": -157.5
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						1.936,
+						6,
+						0,
+						0
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "grilles d'inverseur 12 [101]",
+			"from": [
+				-1.936,
+				29.7,
+				4.5
+			],
+			"to": [
+				1.936,
+				30.7,
+				16.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					16.5
+				],
+				"axis": "z",
+				"angle": -172.5
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						1.936,
+						6,
+						0,
+						0
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "capot mobile 7 [101]",
+			"from": [
+				-2.041,
+				29.7,
+				-2.5
+			],
+			"to": [
+				2.041,
+				31.5,
+				4.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					4.5
+				],
+				"axis": "z",
+				"angle": -97.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6.75,
+						7.5,
+						8.791,
+						8.4
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						8.791,
+						3.5,
+						6.75,
+						0
+					],
+					"texture": "#cowl"
+				}
+			}
+		},
+		{
+			"name": "capot mobile 8 [101]",
+			"from": [
+				-2.041,
+				29.7,
+				-2.5
+			],
+			"to": [
+				2.041,
+				31.5,
+				4.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					4.5
+				],
+				"axis": "z",
+				"angle": -112.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6.75,
+						7.5,
+						8.791,
+						8.4
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						8.791,
+						3.5,
+						6.75,
+						0
+					],
+					"texture": "#cowl"
+				}
+			}
+		},
+		{
+			"name": "capot mobile 9 [101]",
+			"from": [
+				-2.041,
+				29.7,
+				-2.5
+			],
+			"to": [
+				2.041,
+				31.5,
+				4.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					4.5
+				],
+				"axis": "z",
+				"angle": -127.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6.75,
+						7.5,
+						8.791,
+						8.4
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						8.791,
+						3.5,
+						6.75,
+						0
+					],
+					"texture": "#cowl"
+				}
+			}
+		},
+		{
+			"name": "capot mobile 10 [101]",
+			"from": [
+				-2.041,
+				29.7,
+				-2.5
+			],
+			"to": [
+				2.041,
+				31.5,
+				4.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					4.5
+				],
+				"axis": "z",
+				"angle": -142.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6.75,
+						7.5,
+						8.791,
+						8.4
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						8.791,
+						3.5,
+						6.75,
+						0
+					],
+					"texture": "#cowl"
+				}
+			}
+		},
+		{
+			"name": "capot mobile 11 [101]",
+			"from": [
+				-2.041,
+				29.7,
+				-2.5
+			],
+			"to": [
+				2.041,
+				31.5,
+				4.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					4.5
+				],
+				"axis": "z",
+				"angle": -157.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6.75,
+						7.5,
+						8.791,
+						8.4
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						8.791,
+						3.5,
+						6.75,
+						0
+					],
+					"texture": "#cowl"
+				}
+			}
+		},
+		{
+			"name": "capot mobile 12 [101]",
+			"from": [
+				-2.041,
+				29.7,
+				-2.5
+			],
+			"to": [
+				2.041,
+				31.5,
+				4.5
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16,
+					4.5
+				],
+				"axis": "z",
+				"angle": -172.5
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6.75,
+						7.5,
+						8.791,
+						8.4
+					],
+					"texture": "#cowl"
+				},
+				"up": {
+					"uv": [
+						8.791,
+						3.5,
+						6.75,
+						0
+					],
+					"texture": "#cowl"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "spacecraft:construction_component",
+    "D": "spacecraft:display",
+    "P": "spacecraft:steel_plate",
+    "T": "spacecraft:computer"
+  },
+  "pattern": [
+    " D ",
+    "CTC",
+    " P "
+  ],
+  "result": {
+    "id": "spacecraft:grid_converter"
+  }
+}

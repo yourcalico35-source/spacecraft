@@ -1,0 +1,6 @@
+{
+  "parent": "spacecraft:block/template_missile",
+  "textures": {
+    "body": "spacecraft:block/missile_body"
+  }
+}

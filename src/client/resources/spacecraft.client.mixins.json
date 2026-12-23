@@ -1,0 +1,40 @@
+{
+	"required": true,
+	"package": "com.spacecraft.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"plugin": "com.spacecraft.client.mixin.SpaceCraftClientMixinPlugin",
+	"client": [
+		"AbstractContainerScreenAccessor",
+		"AvatarRendererMixin",
+		"BossHealthOverlayAccessor",
+		"CameraMixin",
+		"ClientLevelWeatherMixin",
+		"EntityClientMixin",
+		"EntityRendererMixin",
+		"FaceBakeryAccessor",
+		"GameRendererRemoteViewMixin",
+		"GuiGraphicsExtractorMixin",
+		"GuiMixin",
+		"HudMixin",
+		"HumanoidModelMixin",
+		"ItemInHandRendererRemoteViewMixin",
+		"KeyboardInputMixin",
+		"LevelEventHandlerMixin",
+		"LevelExtractorMixin",
+		"LivingEntityClientMixin",
+		"LivingEntityRendererMixin",
+		"LocalPlayerMixin",
+		"MinecraftMixin",
+		"MouseHandlerMixin",
+		"OptionsScreenMixin",
+		"SkyRendererMixin",
+		"SoundEngineMixin",
+		"WeatherEffectRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

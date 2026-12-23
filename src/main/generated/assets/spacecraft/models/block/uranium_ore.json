@@ -1,0 +1,7 @@
+{
+  "parent": "spacecraft:block/ore_overlay",
+  "textures": {
+    "base": "minecraft:block/stone",
+    "overlay": "spacecraft:block/uranium_ore_overlay"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "spacecraft:block/small_cargo_container_front",
+    "side": "spacecraft:block/small_cargo_container_side",
+    "top": "spacecraft:block/small_cargo_container_top"
+  }
+}

@@ -1,0 +1,266 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "#frame"
+	},
+	"elements": [
+		{
+			"name": "plinth",
+			"from": [1, 0, 1],
+			"to": [15, 2, 15],
+			"faces": {
+				"north": {"uv": [0, 14, 14, 16], "texture": "#base"},
+				"south": {"uv": [0, 14, 14, 16], "texture": "#base"},
+				"west": {"uv": [0, 14, 14, 16], "texture": "#base"},
+				"east": {"uv": [0, 14, 14, 16], "texture": "#base"},
+				"up": {"uv": [0, 0, 14, 14], "texture": "#base"},
+				"down": {"uv": [0, 0, 14, 14], "texture": "#base", "cullface": "down"}
+			}
+		},
+		{
+			"name": "riser",
+			"from": [5, 2, 4],
+			"to": [11, 4, 12],
+			"faces": {
+				"north": {"uv": [1, 0, 7, 2], "texture": "#frame"},
+				"south": {"uv": [1, 0, 7, 2], "texture": "#frame"},
+				"west": {"uv": [0, 0, 8, 2], "texture": "#frame"},
+				"east": {"uv": [8, 0, 0, 2], "texture": "#frame"}
+			}
+		},
+		{
+			"name": "rear_mast",
+			"from": [6, 2, 12],
+			"to": [10, 8, 14],
+			"faces": {
+				"south": {"uv": [12, 0, 16, 6], "texture": "#frame"},
+				"west": {"uv": [7, 7, 9, 13], "texture": "#frame"},
+				"east": {"uv": [9, 7, 7, 13], "texture": "#frame"}
+			}
+		},
+		{
+			"name": "pan_tray",
+			"from": [5, 4, 3],
+			"to": [11, 5, 11],
+			"faces": {
+				"north": {"uv": [1, 2, 7, 3], "texture": "#frame"},
+				"west": {"uv": [0, 2, 8, 3], "texture": "#frame"},
+				"east": {"uv": [8, 2, 0, 3], "texture": "#frame"}
+			}
+		},
+		{
+			"name": "pan_cushion",
+			"from": [4, 5, 2],
+			"to": [12, 7, 12],
+			"faces": {
+				"north": {"uv": [0, 10, 8, 12], "texture": "#seat"},
+				"west": {"uv": [0, 10, 10, 12], "texture": "#seat"},
+				"east": {"uv": [10, 10, 0, 12], "texture": "#seat"},
+				"up": {"uv": [0, 0, 8, 10], "texture": "#seat"}
+			}
+		},
+		{
+			"name": "pan_bolster_left",
+			"from": [4, 7, 5],
+			"to": [5, 8, 11],
+			"faces": {
+				"north": {"uv": [6, 12, 7, 13], "texture": "#seat"},
+				"east": {"uv": [0, 12, 6, 13], "texture": "#seat"},
+				"up": {"uv": [11, 9, 12, 15], "texture": "#seat"}
+			}
+		},
+		{
+			"name": "pan_bolster_right",
+			"from": [11, 7, 5],
+			"to": [12, 8, 11],
+			"faces": {
+				"north": {"uv": [6, 12, 7, 13], "texture": "#seat"},
+				"west": {"uv": [0, 12, 6, 13], "texture": "#seat"},
+				"up": {"uv": [11, 9, 12, 15], "texture": "#seat"}
+			}
+		},
+		{
+			"name": "arm_left",
+			"from": [1, 7, 3],
+			"to": [4, 10, 14],
+			"faces": {
+				"north": {"uv": [11, 7, 14, 10], "texture": "#frame"},
+				"south": {"uv": [11, 7, 14, 10], "texture": "#frame"},
+				"west": {"uv": [0, 4, 11, 7], "texture": "#frame"},
+				"east": {"uv": [11, 4, 0, 7], "texture": "#frame"},
+				"up": {"uv": [0, 4, 3, 15], "texture": "#controls"}
+			}
+		},
+		{
+			"name": "arm_right",
+			"from": [12, 7, 3],
+			"to": [15, 10, 14],
+			"faces": {
+				"north": {"uv": [11, 7, 14, 10], "texture": "#frame"},
+				"south": {"uv": [11, 7, 14, 10], "texture": "#frame"},
+				"west": {"uv": [0, 4, 11, 7], "texture": "#frame"},
+				"east": {"uv": [11, 4, 0, 7], "texture": "#frame"},
+				"up": {"uv": [0, 4, 3, 15], "texture": "#controls"}
+			}
+		},
+		{
+			"name": "arm_post_left",
+			"from": [1, 2, 7],
+			"to": [4, 7, 11],
+			"faces": {
+				"north": {"uv": [4, 7, 7, 12], "texture": "#frame"},
+				"south": {"uv": [4, 7, 7, 12], "texture": "#frame"},
+				"west": {"uv": [0, 7, 4, 12], "texture": "#frame"},
+				"east": {"uv": [4, 7, 0, 12], "texture": "#frame"}
+			}
+		},
+		{
+			"name": "arm_post_right",
+			"from": [12, 2, 7],
+			"to": [15, 7, 11],
+			"faces": {
+				"north": {"uv": [4, 7, 7, 12], "texture": "#frame"},
+				"south": {"uv": [4, 7, 7, 12], "texture": "#frame"},
+				"west": {"uv": [0, 7, 4, 12], "texture": "#frame"},
+				"east": {"uv": [4, 7, 0, 12], "texture": "#frame"}
+			}
+		},
+		{
+			"name": "console_left_keypad",
+			"from": [1, 10, 3],
+			"to": [5, 12, 7],
+			"rotation": {"angle": 25, "axis": "x", "origin": [3, 10, 3]},
+			"faces": {
+				"north": {"uv": [4, 4, 8, 6], "texture": "#controls"},
+				"south": {"uv": [4, 4, 8, 6], "texture": "#controls"},
+				"west": {"uv": [4, 4, 8, 6], "texture": "#controls"},
+				"east": {"uv": [4, 4, 8, 6], "texture": "#controls"},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#controls"}
+			}
+		},
+		{
+			"name": "console_right_screen",
+			"from": [11, 10, 3],
+			"to": [15, 12, 7],
+			"rotation": {"angle": 25, "axis": "x", "origin": [13, 10, 3]},
+			"faces": {
+				"north": {"uv": [4, 4, 8, 6], "texture": "#controls"},
+				"south": {"uv": [4, 4, 8, 6], "texture": "#controls"},
+				"west": {"uv": [4, 4, 8, 6], "texture": "#controls"},
+				"east": {"uv": [4, 4, 8, 6], "texture": "#controls"},
+				"up": {"uv": [4, 0, 8, 4], "texture": "#controls"}
+			}
+		},
+		{
+			"name": "stick_left_rod",
+			"from": [2, 10, 8],
+			"to": [3, 12, 9],
+			"rotation": {"angle": 12, "axis": "x", "origin": [2.5, 10, 8.5]},
+			"faces": {
+				"north": {"uv": [12, 0, 13, 2], "texture": "#controls"},
+				"south": {"uv": [12, 0, 13, 2], "texture": "#controls"},
+				"west": {"uv": [12, 0, 13, 2], "texture": "#controls"},
+				"east": {"uv": [12, 0, 13, 2], "texture": "#controls"}
+			}
+		},
+		{
+			"name": "stick_left_grip",
+			"from": [1.5, 12, 7.5],
+			"to": [3.5, 14, 9.5],
+			"rotation": {"angle": 12, "axis": "x", "origin": [2.5, 10, 8.5]},
+			"faces": {
+				"north": {"uv": [10, 0, 12, 2], "texture": "#controls"},
+				"south": {"uv": [10, 0, 12, 2], "texture": "#controls"},
+				"west": {"uv": [10, 0, 12, 2], "texture": "#controls"},
+				"east": {"uv": [10, 0, 12, 2], "texture": "#controls"},
+				"up": {"uv": [8, 0, 10, 2], "texture": "#controls"}
+			}
+		},
+		{
+			"name": "stick_right_rod",
+			"from": [13, 10, 8],
+			"to": [14, 12, 9],
+			"rotation": {"angle": 12, "axis": "x", "origin": [13.5, 10, 8.5]},
+			"faces": {
+				"north": {"uv": [12, 0, 13, 2], "texture": "#controls"},
+				"south": {"uv": [12, 0, 13, 2], "texture": "#controls"},
+				"west": {"uv": [12, 0, 13, 2], "texture": "#controls"},
+				"east": {"uv": [12, 0, 13, 2], "texture": "#controls"}
+			}
+		},
+		{
+			"name": "stick_right_grip",
+			"from": [12.5, 12, 7.5],
+			"to": [14.5, 14, 9.5],
+			"rotation": {"angle": 12, "axis": "x", "origin": [13.5, 10, 8.5]},
+			"faces": {
+				"north": {"uv": [10, 0, 12, 2], "texture": "#controls"},
+				"south": {"uv": [10, 0, 12, 2], "texture": "#controls"},
+				"west": {"uv": [10, 0, 12, 2], "texture": "#controls"},
+				"east": {"uv": [10, 0, 12, 2], "texture": "#controls"},
+				"up": {"uv": [8, 0, 10, 2], "texture": "#controls"}
+			}
+		},
+		{
+			"name": "back_shell",
+			"from": [3, 4.5, 12],
+			"to": [13, 12.5, 14],
+			"rotation": {"angle": 12, "axis": "x", "origin": [8, 5.5, 11]},
+			"faces": {
+				"north": {"uv": [0, 0, 10, 8], "texture": "#back"},
+				"south": {"uv": [0, 0, 10, 8], "texture": "#back"},
+				"west": {"uv": [10, 0, 12, 8], "texture": "#back"},
+				"east": {"uv": [12, 0, 10, 8], "texture": "#back"},
+				"up": {"uv": [0, 8, 10, 10], "texture": "#back"}
+			}
+		},
+		{
+			"name": "back_cushion",
+			"from": [4, 5.5, 10],
+			"to": [12, 11.5, 12],
+			"rotation": {"angle": 12, "axis": "x", "origin": [8, 5.5, 11]},
+			"faces": {
+				"north": {"uv": [8, 0, 16, 6], "texture": "#seat"},
+				"west": {"uv": [14, 6, 16, 12], "texture": "#seat"},
+				"east": {"uv": [16, 6, 14, 12], "texture": "#seat"},
+				"up": {"uv": [0, 10, 8, 12], "texture": "#seat"}
+			}
+		},
+		{
+			"name": "headrest_mount",
+			"from": [6, 11.5, 11],
+			"to": [10, 12.5, 12],
+			"rotation": {"angle": 12, "axis": "x", "origin": [8, 5.5, 11]},
+			"faces": {
+				"north": {"uv": [0, 3, 4, 4], "texture": "#frame"},
+				"west": {"uv": [4, 3, 5, 4], "texture": "#frame"},
+				"east": {"uv": [4, 3, 5, 4], "texture": "#frame"}
+			}
+		},
+		{
+			"name": "headrest",
+			"from": [5, 12.5, 10],
+			"to": [11, 15.5, 12],
+			"rotation": {"angle": 12, "axis": "x", "origin": [8, 5.5, 11]},
+			"faces": {
+				"north": {"uv": [8, 6, 14, 9], "texture": "#seat"},
+				"south": {"uv": [2, 3, 8, 6], "texture": "#back"},
+				"west": {"uv": [14, 6, 16, 9], "texture": "#seat"},
+				"east": {"uv": [16, 6, 14, 9], "texture": "#seat"},
+				"up": {"uv": [1, 10, 7, 12], "texture": "#seat"}
+			}
+		},
+		{
+			"name": "spine_rib",
+			"from": [6, 5.5, 14],
+			"to": [10, 9.5, 15],
+			"rotation": {"angle": 12, "axis": "x", "origin": [8, 5.5, 11]},
+			"faces": {
+				"south": {"uv": [12, 0, 16, 4], "texture": "#back"},
+				"west": {"uv": [12, 4, 13, 8], "texture": "#back"},
+				"east": {"uv": [12, 4, 13, 8], "texture": "#back"},
+				"up": {"uv": [12, 8, 16, 9], "texture": "#back"}
+			}
+		}
+	]
+}

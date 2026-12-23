@@ -1,0 +1,12 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": [
+    "spacecraft:raw_platinum",
+    "spacecraft:platinum_ore",
+    "spacecraft:deepslate_platinum_ore"
+  ],
+  "result": {
+    "id": "spacecraft:platinum_ingot"
+  },
+  "time": 60
+}

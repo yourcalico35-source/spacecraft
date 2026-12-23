@@ -1,0 +1,255 @@
+{
+	"__comment": "Gabarit de la case 210 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "gorge [210]",
+			"from": [
+				0,
+				0,
+				13.5
+			],
+			"to": [
+				8,
+				4,
+				14
+			],
+			"light_emission": 9,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						12,
+						16,
+						16
+					],
+					"texture": "#glow_21"
+				}
+			}
+		},
+		{
+			"name": "gorge [210]",
+			"from": [
+				0,
+				4,
+				13.5
+			],
+			"to": [
+				10,
+				12,
+				14
+			],
+			"light_emission": 9,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						4,
+						16,
+						12
+					],
+					"texture": "#glow_21"
+				}
+			}
+		},
+		{
+			"name": "gorge [210]",
+			"from": [
+				0,
+				12,
+				13.5
+			],
+			"to": [
+				8,
+				16,
+				14
+			],
+			"light_emission": 9,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						16,
+						4
+					],
+					"texture": "#glow_21"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [210]",
+			"from": [
+				8,
+				0,
+				13.5
+			],
+			"to": [
+				16,
+				1,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						15,
+						8,
+						16
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [210]",
+			"from": [
+				8,
+				1,
+				13.5
+			],
+			"to": [
+				16,
+				4,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						8,
+						15
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [210]",
+			"from": [
+				10,
+				4,
+				13.5
+			],
+			"to": [
+				16,
+				6,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						6,
+						12
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [210]",
+			"from": [
+				10,
+				6,
+				13.5
+			],
+			"to": [
+				16,
+				10,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6,
+						6,
+						10
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [210]",
+			"from": [
+				10,
+				10,
+				13.5
+			],
+			"to": [
+				16,
+				12,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4,
+						6,
+						6
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [210]",
+			"from": [
+				8,
+				12,
+				13.5
+			],
+			"to": [
+				16,
+				15,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						1,
+						8,
+						4
+					],
+					"texture": "#dark"
+				}
+			}
+		},
+		{
+			"name": "fond de cloche [210]",
+			"from": [
+				8,
+				15,
+				13.5
+			],
+			"to": [
+				16,
+				16,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						1
+					],
+					"texture": "#dark"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

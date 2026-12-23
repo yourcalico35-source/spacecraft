@@ -1,0 +1,24 @@
+{
+  "values": [
+    "spacecraft:nickel_ore",
+    "spacecraft:deepslate_nickel_ore",
+    "spacecraft:raw_nickel_block",
+    "spacecraft:silicon_ore",
+    "spacecraft:deepslate_silicon_ore",
+    "spacecraft:raw_silicon_block",
+    "spacecraft:light_armor_block",
+    "spacecraft:light_armor_slope",
+    "spacecraft:light_armor_slope_1x1",
+    "spacecraft:light_armor_corner",
+    "spacecraft:light_armor_inv_corner",
+    "spacecraft:light_armor_half_block",
+    "spacecraft:light_armor_slope_2x1_base",
+    "spacecraft:light_armor_slope_2x1_tip",
+    "spacecraft:light_armor_corner_2x1_base",
+    "spacecraft:light_armor_corner_2x1_tip",
+    "spacecraft:light_armor_inv_corner_2x1_base",
+    "spacecraft:light_armor_inv_corner_2x1_tip",
+    "spacecraft:light_armor_sloped_corner",
+    "spacecraft:light_armor_inv_sloped_corner"
+  ]
+}

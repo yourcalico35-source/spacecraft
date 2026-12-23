@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "minecraft:daylight_detector",
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "GGG",
+    "IDI",
+    "III"
+  ],
+  "result": {
+    "id": "spacecraft:solar_panel"
+  }
+}

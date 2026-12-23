@@ -1,0 +1,261 @@
+{
+	"__comment": "Gabarit de la case 101 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "cloche, milieu 13 [101]",
+			"from": [
+				0.1815,
+				6.7424,
+				-2.1463
+			],
+			"to": [
+				4.7235,
+				8.2424,
+				13.7677
+			],
+			"rotation": {
+				"origin": [
+					2.4525,
+					7.4924,
+					5.8107
+				],
+				"x": 6.857,
+				"y": 0,
+				"z": 140.625
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						15.414,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				}
+			}
+		},
+		{
+			"name": "cloche, milieu 14 [101]",
+			"from": [
+				3.6623,
+				4.4166,
+				-2.1463
+			],
+			"to": [
+				8.2043,
+				5.9166,
+				13.7677
+			],
+			"rotation": {
+				"origin": [
+					5.9333,
+					5.1666,
+					5.8107
+				],
+				"x": 6.857,
+				"y": 0,
+				"z": 151.875
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						15.414,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				}
+			}
+		},
+		{
+			"name": "cloche, milieu 15 [101]",
+			"from": [
+				7.53,
+				2.8145,
+				-2.1463
+			],
+			"to": [
+				12.072,
+				4.3145,
+				13.7677
+			],
+			"rotation": {
+				"origin": [
+					9.801,
+					3.5645,
+					5.8107
+				],
+				"x": 6.857,
+				"y": 0,
+				"z": 163.125
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						15.414,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				}
+			}
+		},
+		{
+			"name": "cloche, milieu 16 [101]",
+			"from": [
+				11.6358,
+				1.9978,
+				-2.1463
+			],
+			"to": [
+				16.1778,
+				3.4978,
+				13.7677
+			],
+			"rotation": {
+				"origin": [
+					13.9068,
+					2.7478,
+					5.8107
+				],
+				"x": 6.857,
+				"y": 0,
+				"z": 174.375
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						15.414,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

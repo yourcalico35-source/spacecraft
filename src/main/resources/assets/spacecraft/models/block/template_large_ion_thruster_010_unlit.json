@@ -1,0 +1,1063 @@
+{
+	"__comment": "Gabarit sans émission de la case 010 de large_ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_ion_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#shell"
+	},
+	"elements": [
+		{
+			"name": "tuyère, lèvre 3 [010]",
+			"from": [
+				21.919,
+				13.9,
+				0
+			],
+			"to": [
+				26.081,
+				15.8,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					0
+				],
+				"axis": "z",
+				"angle": 37.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						0,
+						12.662,
+						1.5
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						8.5,
+						1.5,
+						12.662,
+						3
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, lèvre 4 [010]",
+			"from": [
+				21.919,
+				13.9,
+				0
+			],
+			"to": [
+				26.081,
+				15.8,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					0
+				],
+				"axis": "z",
+				"angle": 52.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						0,
+						12.662,
+						1.5
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						8.5,
+						1.5,
+						12.662,
+						3
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, lèvre 5 [010]",
+			"from": [
+				21.919,
+				13.9,
+				0
+			],
+			"to": [
+				26.081,
+				15.8,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					0
+				],
+				"axis": "z",
+				"angle": 67.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						0,
+						12.662,
+						1.5
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						8.5,
+						1.5,
+						12.662,
+						3
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, lèvre 6 [010]",
+			"from": [
+				21.919,
+				13.9,
+				0
+			],
+			"to": [
+				26.081,
+				15.8,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					0
+				],
+				"axis": "z",
+				"angle": 82.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						0,
+						12.662,
+						1.5
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						8.5,
+						1.5,
+						12.662,
+						3
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, cône 3 [010]",
+			"from": [
+				21.946,
+				12.947,
+				-1.497
+			],
+			"to": [
+				26.054,
+				14.197,
+				11.341
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					11.341
+				],
+				"x": 6.71,
+				"y": 0,
+				"z": 37.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.108,
+						12.838
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						4.15,
+						0,
+						8.258,
+						12.838
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, cône 4 [010]",
+			"from": [
+				21.946,
+				12.947,
+				-1.497
+			],
+			"to": [
+				26.054,
+				14.197,
+				11.341
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					11.341
+				],
+				"x": 6.71,
+				"y": 0,
+				"z": 52.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.108,
+						12.838
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						4.15,
+						0,
+						8.258,
+						12.838
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, cône 5 [010]",
+			"from": [
+				21.946,
+				12.947,
+				-1.497
+			],
+			"to": [
+				26.054,
+				14.197,
+				11.341
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					11.341
+				],
+				"x": 6.71,
+				"y": 0,
+				"z": 67.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.108,
+						12.838
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						4.15,
+						0,
+						8.258,
+						12.838
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, cône 6 [010]",
+			"from": [
+				21.946,
+				12.947,
+				-1.497
+			],
+			"to": [
+				26.054,
+				14.197,
+				11.341
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					11.341
+				],
+				"x": 6.71,
+				"y": 0,
+				"z": 82.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.108,
+						12.838
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						4.15,
+						0,
+						8.258,
+						12.838
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, bague 3 [010]",
+			"from": [
+				21.985,
+				14.3,
+				6.5
+			],
+			"to": [
+				26.015,
+				15.3,
+				8
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					6.5
+				],
+				"axis": "z",
+				"angle": 37.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						3,
+						12.53,
+						4.5
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, bague 4 [010]",
+			"from": [
+				21.985,
+				14.3,
+				6.5
+			],
+			"to": [
+				26.015,
+				15.3,
+				8
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					6.5
+				],
+				"axis": "z",
+				"angle": 52.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						3,
+						12.53,
+						4.5
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, bague 5 [010]",
+			"from": [
+				21.985,
+				14.3,
+				6.5
+			],
+			"to": [
+				26.015,
+				15.3,
+				8
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					6.5
+				],
+				"axis": "z",
+				"angle": 67.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						3,
+						12.53,
+						4.5
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, bague 6 [010]",
+			"from": [
+				21.985,
+				14.3,
+				6.5
+			],
+			"to": [
+				26.015,
+				15.3,
+				8
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					6.5
+				],
+				"axis": "z",
+				"angle": 82.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						3,
+						12.53,
+						4.5
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, gradin 4 [010]",
+			"from": [
+				22.17,
+				10.25,
+				5
+			],
+			"to": [
+				25.83,
+				13.9,
+				9
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					5
+				],
+				"axis": "z",
+				"angle": 52.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.66,
+						3.65
+					],
+					"texture": "#chrome_in"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						0,
+						8.16,
+						4
+					],
+					"texture": "#chrome_in"
+				}
+			}
+		},
+		{
+			"name": "tuyère, gradin 5 [010]",
+			"from": [
+				22.17,
+				10.25,
+				5
+			],
+			"to": [
+				25.83,
+				13.9,
+				9
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					5
+				],
+				"axis": "z",
+				"angle": 67.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.66,
+						3.65
+					],
+					"texture": "#chrome_in"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						0,
+						8.16,
+						4
+					],
+					"texture": "#chrome_in"
+				}
+			}
+		},
+		{
+			"name": "tuyère, gradin 6 [010]",
+			"from": [
+				22.17,
+				10.25,
+				5
+			],
+			"to": [
+				25.83,
+				13.9,
+				9
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					5
+				],
+				"axis": "z",
+				"angle": 82.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.66,
+						3.65
+					],
+					"texture": "#chrome_in"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						0,
+						8.16,
+						4
+					],
+					"texture": "#chrome_in"
+				}
+			}
+		},
+		{
+			"name": "grille d'émission [010]",
+			"from": [
+				13,
+				0,
+				9
+			],
+			"to": [
+				16,
+				3,
+				9.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13,
+						3,
+						16
+					],
+					"texture": "#glow_01"
+				}
+			}
+		},
+		{
+			"name": "grille d'émission [010]",
+			"from": [
+				14,
+				3,
+				9
+			],
+			"to": [
+				16,
+				5,
+				9.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						11,
+						2,
+						13
+					],
+					"texture": "#glow_01"
+				}
+			}
+		},
+		{
+			"name": "grille d'émission [010]",
+			"from": [
+				15,
+				5,
+				9
+			],
+			"to": [
+				16,
+				7,
+				9.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						9,
+						1,
+						11
+					],
+					"texture": "#glow_01"
+				}
+			}
+		},
+		{
+			"name": "collier 3 [010]",
+			"from": [
+				22.025,
+				12,
+				12.75
+			],
+			"to": [
+				25.975,
+				15,
+				18
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					12.75
+				],
+				"axis": "z",
+				"angle": 37.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						0,
+						8.45,
+						3
+					],
+					"texture": "#trim"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.95,
+						5.25
+					],
+					"texture": "#trim"
+				}
+			}
+		},
+		{
+			"name": "collier 4 [010]",
+			"from": [
+				22.025,
+				12,
+				12.75
+			],
+			"to": [
+				25.975,
+				15,
+				18
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					12.75
+				],
+				"axis": "z",
+				"angle": 52.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						0,
+						8.45,
+						3
+					],
+					"texture": "#trim"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.95,
+						5.25
+					],
+					"texture": "#trim"
+				}
+			}
+		},
+		{
+			"name": "collier 5 [010]",
+			"from": [
+				22.025,
+				12,
+				12.75
+			],
+			"to": [
+				25.975,
+				15,
+				18
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					12.75
+				],
+				"axis": "z",
+				"angle": 67.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						0,
+						8.45,
+						3
+					],
+					"texture": "#trim"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.95,
+						5.25
+					],
+					"texture": "#trim"
+				}
+			}
+		},
+		{
+			"name": "collier 6 [010]",
+			"from": [
+				22.025,
+				12,
+				12.75
+			],
+			"to": [
+				25.975,
+				15,
+				18
+			],
+			"rotation": {
+				"origin": [
+					24,
+					0,
+					12.75
+				],
+				"axis": "z",
+				"angle": 82.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						0,
+						8.45,
+						3
+					],
+					"texture": "#trim"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.95,
+						5.25
+					],
+					"texture": "#trim"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

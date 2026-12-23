@@ -1,0 +1,9 @@
+{
+  "action.spacecraft.test_ping": "Test: ping",
+  "action.spacecraft.test_pulse": "Test: pulse",
+  "action.spacecraft.test_throw": "Test: throw",
+  "action.spacecraft.test_throw_later": "Test: throw later",
+  "block.spacecraft-test.keeping_crate": "Keeping crate (test)",
+  "block.spacecraft-test.spilling_crate": "Spilling crate (test)",
+  "block.spacecraft-test.replacing_crate": "Replacing crate (test)"
+}

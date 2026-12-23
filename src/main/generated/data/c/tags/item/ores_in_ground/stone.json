@@ -1,0 +1,11 @@
+{
+  "values": [
+    "spacecraft:nickel_ore",
+    "spacecraft:silicon_ore",
+    "spacecraft:cobalt_ore",
+    "spacecraft:magnesium_ore",
+    "spacecraft:silver_ore",
+    "spacecraft:platinum_ore",
+    "spacecraft:uranium_ore"
+  ]
+}

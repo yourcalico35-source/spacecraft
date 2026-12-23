@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_conveyor_sorter_item",
+  "textures": {
+    "bay": "spacecraft:block/conveyor_sorter_bay",
+    "casing": "spacecraft:block/conveyor_sorter_casing",
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/conveyor_sorter_casing",
+    "ports": "spacecraft:block/conveyor_sorter_ports",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_port": "spacecraft:block/se_port"
+  }
+}

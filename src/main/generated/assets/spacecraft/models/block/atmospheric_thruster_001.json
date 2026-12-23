@@ -1,0 +1,14 @@
+{
+  "parent": "spacecraft:block/template_atmospheric_thruster_001",
+  "textures": {
+    "common": "spacecraft:block/machine_parts",
+    "cowl": "spacecraft:block/atmospheric_thruster_cowl",
+    "dark": "spacecraft:block/atmospheric_thruster_dark",
+    "fan": "spacecraft:block/atmospheric_thruster_fan",
+    "frame": "spacecraft:block/machine_frame",
+    "lip": "spacecraft:block/atmospheric_thruster_lip",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/atmospheric_thruster_cowl"
+  }
+}

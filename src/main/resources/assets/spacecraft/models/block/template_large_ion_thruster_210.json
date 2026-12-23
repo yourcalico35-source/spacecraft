@@ -1,0 +1,1069 @@
+{
+	"__comment": "Gabarit de la case 210 de large_ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_ion_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#shell"
+	},
+	"elements": [
+		{
+			"name": "tuyère, lèvre 19 [210]",
+			"from": [
+				-10.081,
+				13.9,
+				0
+			],
+			"to": [
+				-5.919,
+				15.8,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					0
+				],
+				"axis": "z",
+				"angle": 277.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						0,
+						12.662,
+						1.5
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						8.5,
+						1.5,
+						12.662,
+						3
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, lèvre 20 [210]",
+			"from": [
+				-10.081,
+				13.9,
+				0
+			],
+			"to": [
+				-5.919,
+				15.8,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					0
+				],
+				"axis": "z",
+				"angle": 292.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						0,
+						12.662,
+						1.5
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						8.5,
+						1.5,
+						12.662,
+						3
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, lèvre 21 [210]",
+			"from": [
+				-10.081,
+				13.9,
+				0
+			],
+			"to": [
+				-5.919,
+				15.8,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					0
+				],
+				"axis": "z",
+				"angle": 307.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						0,
+						12.662,
+						1.5
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						8.5,
+						1.5,
+						12.662,
+						3
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, lèvre 22 [210]",
+			"from": [
+				-10.081,
+				13.9,
+				0
+			],
+			"to": [
+				-5.919,
+				15.8,
+				1.5
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					0
+				],
+				"axis": "z",
+				"angle": 322.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						4.5,
+						12.662,
+						6.4
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						0,
+						12.662,
+						1.5
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						8.5,
+						1.5,
+						12.662,
+						3
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, cône 19 [210]",
+			"from": [
+				-10.054,
+				12.947,
+				-1.497
+			],
+			"to": [
+				-5.946,
+				14.197,
+				11.341
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					11.341
+				],
+				"x": 6.71,
+				"y": 0,
+				"z": 277.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.108,
+						12.838
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						4.15,
+						0,
+						8.258,
+						12.838
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, cône 20 [210]",
+			"from": [
+				-10.054,
+				12.947,
+				-1.497
+			],
+			"to": [
+				-5.946,
+				14.197,
+				11.341
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					11.341
+				],
+				"x": 6.71,
+				"y": 0,
+				"z": 292.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.108,
+						12.838
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						4.15,
+						0,
+						8.258,
+						12.838
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, cône 21 [210]",
+			"from": [
+				-10.054,
+				12.947,
+				-1.497
+			],
+			"to": [
+				-5.946,
+				14.197,
+				11.341
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					11.341
+				],
+				"x": 6.71,
+				"y": 0,
+				"z": 307.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.108,
+						12.838
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						4.15,
+						0,
+						8.258,
+						12.838
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, cône 22 [210]",
+			"from": [
+				-10.054,
+				12.947,
+				-1.497
+			],
+			"to": [
+				-5.946,
+				14.197,
+				11.341
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					11.341
+				],
+				"x": 6.71,
+				"y": 0,
+				"z": 322.5
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						12.838,
+						14.75
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.108,
+						12.838
+					],
+					"texture": "#chrome"
+				},
+				"down": {
+					"uv": [
+						4.15,
+						0,
+						8.258,
+						12.838
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, bague 19 [210]",
+			"from": [
+				-10.015,
+				14.3,
+				6.5
+			],
+			"to": [
+				-5.985,
+				15.3,
+				8
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					6.5
+				],
+				"axis": "z",
+				"angle": 277.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						3,
+						12.53,
+						4.5
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, bague 20 [210]",
+			"from": [
+				-10.015,
+				14.3,
+				6.5
+			],
+			"to": [
+				-5.985,
+				15.3,
+				8
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					6.5
+				],
+				"axis": "z",
+				"angle": 292.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						3,
+						12.53,
+						4.5
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, bague 21 [210]",
+			"from": [
+				-10.015,
+				14.3,
+				6.5
+			],
+			"to": [
+				-5.985,
+				15.3,
+				8
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					6.5
+				],
+				"axis": "z",
+				"angle": 307.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						3,
+						12.53,
+						4.5
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, bague 22 [210]",
+			"from": [
+				-10.015,
+				14.3,
+				6.5
+			],
+			"to": [
+				-5.985,
+				15.3,
+				8
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					6.5
+				],
+				"axis": "z",
+				"angle": 322.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						6.5,
+						12.53,
+						7.5
+					],
+					"texture": "#chrome"
+				},
+				"up": {
+					"uv": [
+						8.5,
+						3,
+						12.53,
+						4.5
+					],
+					"texture": "#chrome"
+				}
+			}
+		},
+		{
+			"name": "tuyère, gradin 19 [210]",
+			"from": [
+				-9.83,
+				10.25,
+				5
+			],
+			"to": [
+				-6.17,
+				13.9,
+				9
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					5
+				],
+				"axis": "z",
+				"angle": 277.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.66,
+						3.65
+					],
+					"texture": "#chrome_in"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						0,
+						8.16,
+						4
+					],
+					"texture": "#chrome_in"
+				}
+			}
+		},
+		{
+			"name": "tuyère, gradin 20 [210]",
+			"from": [
+				-9.83,
+				10.25,
+				5
+			],
+			"to": [
+				-6.17,
+				13.9,
+				9
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					5
+				],
+				"axis": "z",
+				"angle": 292.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.66,
+						3.65
+					],
+					"texture": "#chrome_in"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						0,
+						8.16,
+						4
+					],
+					"texture": "#chrome_in"
+				}
+			}
+		},
+		{
+			"name": "tuyère, gradin 21 [210]",
+			"from": [
+				-9.83,
+				10.25,
+				5
+			],
+			"to": [
+				-6.17,
+				13.9,
+				9
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					5
+				],
+				"axis": "z",
+				"angle": 307.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.66,
+						3.65
+					],
+					"texture": "#chrome_in"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						0,
+						8.16,
+						4
+					],
+					"texture": "#chrome_in"
+				}
+			}
+		},
+		{
+			"name": "grille d'émission [210]",
+			"from": [
+				0,
+				0,
+				9
+			],
+			"to": [
+				3,
+				3,
+				9.5
+			],
+			"light_emission": 9,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						13,
+						13,
+						16,
+						16
+					],
+					"texture": "#glow_21"
+				}
+			}
+		},
+		{
+			"name": "grille d'émission [210]",
+			"from": [
+				0,
+				3,
+				9
+			],
+			"to": [
+				2,
+				5,
+				9.5
+			],
+			"light_emission": 9,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						11,
+						16,
+						13
+					],
+					"texture": "#glow_21"
+				}
+			}
+		},
+		{
+			"name": "grille d'émission [210]",
+			"from": [
+				0,
+				5,
+				9
+			],
+			"to": [
+				1,
+				7,
+				9.5
+			],
+			"light_emission": 9,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						9,
+						16,
+						11
+					],
+					"texture": "#glow_21"
+				}
+			}
+		},
+		{
+			"name": "collier 19 [210]",
+			"from": [
+				-9.975,
+				12,
+				12.75
+			],
+			"to": [
+				-6.025,
+				15,
+				18
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					12.75
+				],
+				"axis": "z",
+				"angle": 277.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						0,
+						8.45,
+						3
+					],
+					"texture": "#trim"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.95,
+						5.25
+					],
+					"texture": "#trim"
+				}
+			}
+		},
+		{
+			"name": "collier 20 [210]",
+			"from": [
+				-9.975,
+				12,
+				12.75
+			],
+			"to": [
+				-6.025,
+				15,
+				18
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					12.75
+				],
+				"axis": "z",
+				"angle": 292.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						0,
+						8.45,
+						3
+					],
+					"texture": "#trim"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.95,
+						5.25
+					],
+					"texture": "#trim"
+				}
+			}
+		},
+		{
+			"name": "collier 21 [210]",
+			"from": [
+				-9.975,
+				12,
+				12.75
+			],
+			"to": [
+				-6.025,
+				15,
+				18
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					12.75
+				],
+				"axis": "z",
+				"angle": 307.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						0,
+						8.45,
+						3
+					],
+					"texture": "#trim"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.95,
+						5.25
+					],
+					"texture": "#trim"
+				}
+			}
+		},
+		{
+			"name": "collier 22 [210]",
+			"from": [
+				-9.975,
+				12,
+				12.75
+			],
+			"to": [
+				-6.025,
+				15,
+				18
+			],
+			"rotation": {
+				"origin": [
+					-8,
+					0,
+					12.75
+				],
+				"axis": "z",
+				"angle": 322.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						0,
+						8.45,
+						3
+					],
+					"texture": "#trim"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.95,
+						5.25
+					],
+					"texture": "#trim"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

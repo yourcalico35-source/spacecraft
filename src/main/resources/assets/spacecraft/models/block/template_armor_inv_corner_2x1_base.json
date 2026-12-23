@@ -1,0 +1,8 @@
+{
+	"fabric:type": "spacecraft:armor_shape",
+	"parent": "minecraft:block/block",
+	"shape": "inv_corner_2x1_base",
+	"textures": {
+		"particle": "#all"
+	}
+}

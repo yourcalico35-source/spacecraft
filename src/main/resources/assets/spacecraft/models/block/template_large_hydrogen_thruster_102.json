@@ -1,0 +1,528 @@
+{
+	"__comment": "Gabarit de la case 102 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "cloche, arrière 12 [102]",
+			"from": [
+				-0.4061,
+				11.4961,
+				-2.614
+			],
+			"to": [
+				3.7619,
+				12.9961,
+				13.051
+			],
+			"rotation": {
+				"origin": [
+					1.6779,
+					12.2461,
+					5.2185
+				],
+				"x": 14.001,
+				"y": 0,
+				"z": 129.375
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						0.5
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						15.665
+					],
+					"texture": "#nozzle"
+				}
+			}
+		},
+		{
+			"name": "cloche, arrière 13 [102]",
+			"from": [
+				2.1621,
+				8.9279,
+				-2.614
+			],
+			"to": [
+				6.3301,
+				10.4279,
+				13.051
+			],
+			"rotation": {
+				"origin": [
+					4.2461,
+					9.6779,
+					5.2185
+				],
+				"x": 14.001,
+				"y": 0,
+				"z": 140.625
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						0.5
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						15.665
+					],
+					"texture": "#nozzle"
+				}
+			}
+		},
+		{
+			"name": "cloche, arrière 14 [102]",
+			"from": [
+				5.1821,
+				6.91,
+				-2.614
+			],
+			"to": [
+				9.3501,
+				8.41,
+				13.051
+			],
+			"rotation": {
+				"origin": [
+					7.2661,
+					7.66,
+					5.2185
+				],
+				"x": 14.001,
+				"y": 0,
+				"z": 151.875
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						0.5
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						15.665
+					],
+					"texture": "#nozzle"
+				}
+			}
+		},
+		{
+			"name": "cloche, arrière 15 [102]",
+			"from": [
+				8.5377,
+				5.5201,
+				-2.614
+			],
+			"to": [
+				12.7057,
+				7.0201,
+				13.051
+			],
+			"rotation": {
+				"origin": [
+					10.6217,
+					6.2701,
+					5.2185
+				],
+				"x": 14.001,
+				"y": 0,
+				"z": 163.125
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						0.5
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						15.665
+					],
+					"texture": "#nozzle"
+				}
+			}
+		},
+		{
+			"name": "cloche, arrière 16 [102]",
+			"from": [
+				12.1,
+				4.8115,
+				-2.614
+			],
+			"to": [
+				16.268,
+				6.3115,
+				13.051
+			],
+			"rotation": {
+				"origin": [
+					14.184,
+					5.5615,
+					5.2185
+				],
+				"x": 14.001,
+				"y": 0,
+				"z": 174.375
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						0.5
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						10.5,
+						15.665
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						12.168,
+						15.665
+					],
+					"texture": "#nozzle"
+				}
+			}
+		},
+		{
+			"name": "collecteur 9 [102]",
+			"from": [
+				-2.006,
+				12.875,
+				12.5
+			],
+			"to": [
+				3.262,
+				17.375,
+				15
+			],
+			"rotation": {
+				"origin": [
+					0.628,
+					15.125,
+					13.75
+				],
+				"axis": "z",
+				"angle": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						13.268,
+						12.5
+					],
+					"texture": "#copper"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						13.268,
+						12.5
+					],
+					"texture": "#copper"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						5.268,
+						2.5
+					],
+					"texture": "#copper"
+				}
+			}
+		},
+		{
+			"name": "collecteur 10 [102]",
+			"from": [
+				0.8149,
+				9.1989,
+				12.5
+			],
+			"to": [
+				6.0829,
+				13.6989,
+				15
+			],
+			"rotation": {
+				"origin": [
+					3.4489,
+					11.4489,
+					13.75
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						13.268,
+						12.5
+					],
+					"texture": "#copper"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						13.268,
+						12.5
+					],
+					"texture": "#copper"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						5.268,
+						2.5
+					],
+					"texture": "#copper"
+				}
+			}
+		},
+		{
+			"name": "collecteur 11 [102]",
+			"from": [
+				4.491,
+				6.378,
+				12.5
+			],
+			"to": [
+				9.759,
+				10.878,
+				15
+			],
+			"rotation": {
+				"origin": [
+					7.125,
+					8.628,
+					13.75
+				],
+				"axis": "z",
+				"angle": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						13.268,
+						12.5
+					],
+					"texture": "#copper"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						13.268,
+						12.5
+					],
+					"texture": "#copper"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						5.268,
+						2.5
+					],
+					"texture": "#copper"
+				}
+			}
+		},
+		{
+			"name": "collecteur 12 [102]",
+			"from": [
+				8.772,
+				4.6048,
+				12.5
+			],
+			"to": [
+				14.04,
+				9.1048,
+				15
+			],
+			"rotation": {
+				"origin": [
+					11.406,
+					6.8548,
+					13.75
+				],
+				"axis": "z",
+				"angle": 165
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						13.268,
+						12.5
+					],
+					"texture": "#copper"
+				},
+				"south": {
+					"uv": [
+						8,
+						8,
+						13.268,
+						12.5
+					],
+					"texture": "#copper"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						5.268,
+						2.5
+					],
+					"texture": "#copper"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

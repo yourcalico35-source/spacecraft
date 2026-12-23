@@ -1,0 +1,135 @@
+{
+	"__comment": "Gabarit de la case 001 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#steel"
+	},
+	"elements": [
+		{
+			"name": "cloche, milieu 11 [001]",
+			"from": [
+				10.8956,
+				13.1833,
+				-2.1463
+			],
+			"to": [
+				15.4376,
+				14.6833,
+				13.7677
+			],
+			"rotation": {
+				"origin": [
+					13.1666,
+					13.9333,
+					5.8107
+				],
+				"x": 6.857,
+				"y": 0,
+				"z": 118.125
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						15.414,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				}
+			}
+		},
+		{
+			"name": "cloche, milieu 12 [001]",
+			"from": [
+				13.2214,
+				9.7025,
+				-2.1463
+			],
+			"to": [
+				17.7634,
+				11.2025,
+				13.7677
+			],
+			"rotation": {
+				"origin": [
+					15.4924,
+					10.4525,
+					5.8107
+				],
+				"x": 6.857,
+				"y": 0,
+				"z": 129.375
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						15.414,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				},
+				"east": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						2,
+						0,
+						2.5,
+						15.914
+					],
+					"texture": "#nozzle",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4.542,
+						15.914
+					],
+					"texture": "#nozzle"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

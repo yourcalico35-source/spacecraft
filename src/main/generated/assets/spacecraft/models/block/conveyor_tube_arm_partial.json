@@ -1,0 +1,7 @@
+{
+  "parent": "spacecraft:block/conveyor_tube_arm",
+  "textures": {
+    "particle": "spacecraft:block/conveyor_tube_partial",
+    "tube": "spacecraft:block/conveyor_tube_partial"
+  }
+}

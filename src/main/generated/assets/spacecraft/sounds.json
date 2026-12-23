@@ -1,0 +1,124 @@
+{
+  "suit.visor_close": {
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "pitch": 2.0,
+        "volume": 0.2
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.suit.visor_close"
+  },
+  "suit.visor_open": {
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "pitch": 1.7,
+        "volume": 0.28
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.suit.visor_open"
+  },
+  "thruster.atmospheric.loop": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/atmospheric_loop",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.thruster.atmospheric"
+  },
+  "thruster.atmospheric.loop_vacuum": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/atmospheric_loop_vacuum",
+        "preload": true
+      }
+    ]
+  },
+  "thruster.hydrogen.loop": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/hydrogen_loop",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.thruster.hydrogen"
+  },
+  "thruster.hydrogen.loop_vacuum": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/hydrogen_loop_vacuum",
+        "preload": true
+      }
+    ]
+  },
+  "thruster.hydrogen.start": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/hydrogen_start",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.thruster.hydrogen.start"
+  },
+  "thruster.hydrogen.start_vacuum": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/hydrogen_start_vacuum",
+        "preload": true
+      }
+    ]
+  },
+  "thruster.hydrogen.stop": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/hydrogen_stop",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.thruster.hydrogen.stop"
+  },
+  "thruster.hydrogen.stop_vacuum": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/hydrogen_stop_vacuum",
+        "preload": true
+      }
+    ]
+  },
+  "thruster.ion.loop": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/ion_loop",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.thruster.ion"
+  },
+  "thruster.ion.loop_vacuum": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/ion_loop_vacuum",
+        "preload": true
+      }
+    ]
+  },
+  "thruster.ion.stop": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/ion_stop",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.thruster.ion.stop"
+  },
+  "thruster.ion.stop_vacuum": {
+    "sounds": [
+      {
+        "name": "spacecraft:thruster/ion_stop_vacuum",
+        "preload": true
+      }
+    ]
+  }
+}

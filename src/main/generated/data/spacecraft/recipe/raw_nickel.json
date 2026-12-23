@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "spacecraft:raw_nickel_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "spacecraft:raw_nickel"
+  }
+}

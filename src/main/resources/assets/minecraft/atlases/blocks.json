@@ -1,0 +1,11 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^spacecraft$",
+        "path": "^block/paint/.*_[ns]$"
+      }
+    }
+  ]
+}

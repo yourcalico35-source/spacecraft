@@ -1,0 +1,12 @@
+{
+  "parent": "spacecraft:block/template_assembler_001",
+  "textures": {
+    "cell": "spacecraft:block/assembler_cell",
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "head": "spacecraft:block/assembler_head",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/machine_panel"
+  }
+}

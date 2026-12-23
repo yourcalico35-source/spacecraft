@@ -1,0 +1,1304 @@
+{
+	"__comment": "Gabarit de la case 010 de small_reactor, état active=true, découpé par tools/multicell_models.py split depuis tools/maquettes/small_reactor.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#casing"
+	},
+	"elements": [
+		{
+			"name": "pilier nord-ouest ohn [010]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				5,
+				16,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						5,
+						16
+					],
+					"texture": "#casing",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						11,
+						11,
+						16,
+						16
+					],
+					"texture": "#casing",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "poutre nord ohn [010]",
+			"from": [
+				5,
+				12,
+				1
+			],
+			"to": [
+				16,
+				15,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						0,
+						5,
+						3
+					],
+					"texture": "#casing"
+				},
+				"south": {
+					"uv": [
+						5,
+						3,
+						16,
+						6
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing"
+				},
+				"down": {
+					"uv": [
+						5,
+						10,
+						16,
+						6
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "poutre ouest ohn [010]",
+			"from": [
+				1,
+				12,
+				5
+			],
+			"to": [
+				5,
+				15,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						16,
+						3,
+						5,
+						6
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						5,
+						0,
+						16,
+						3
+					],
+					"texture": "#casing"
+				},
+				"up": {
+					"uv": [
+						5,
+						10,
+						16,
+						6
+					],
+					"texture": "#casing",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						5,
+						6,
+						16,
+						10
+					],
+					"texture": "#casing",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "bride 0 ohn [010]",
+			"from": [
+				12.9666,
+				9.5,
+				0.75
+			],
+			"to": [
+				16,
+				11.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.0334,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						11.0334,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						11.0334,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 0 ohn [010]",
+			"from": [
+				13.3147,
+				11.5,
+				2.5
+			],
+			"to": [
+				16,
+				13,
+				9.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10.6853,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						10.6853,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 12 ohn [010]",
+			"from": [
+				0.75,
+				9.5,
+				12.9666
+			],
+			"to": [
+				2.5,
+				11.5,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						11.0334,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						11.0334,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						11.0334,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 12 ohn [010]",
+			"from": [
+				2.5,
+				11.5,
+				13.3147
+			],
+			"to": [
+				9.5,
+				13,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						10.6853,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						10.6853,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "cuve pan 13 haut [010]",
+			"from": [
+				2,
+				0,
+				13.2152
+			],
+			"to": [
+				4,
+				11.5,
+				18.7848
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 13 [010]",
+			"from": [
+				0.75,
+				9.5,
+				12.9666
+			],
+			"to": [
+				2.5,
+				11.5,
+				19.0334
+			],
+			"rotation": {
+				"origin": [
+					16,
+					9.5,
+					16
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "couvercle 13 [010]",
+			"from": [
+				2.5,
+				11.5,
+				13.3147
+			],
+			"to": [
+				9.5,
+				13,
+				18.6853
+			],
+			"rotation": {
+				"origin": [
+					16,
+					11.5,
+					16
+				],
+				"axis": "y",
+				"angle": -22.5
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "cuve pan 14 haut [010]",
+			"from": [
+				13.2152,
+				0,
+				2
+			],
+			"to": [
+				18.7848,
+				11.5,
+				4
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 14 [010]",
+			"from": [
+				12.9666,
+				9.5,
+				0.75
+			],
+			"to": [
+				19.0334,
+				11.5,
+				2.5
+			],
+			"rotation": {
+				"origin": [
+					16,
+					9.5,
+					16
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 14 [010]",
+			"from": [
+				13.3147,
+				11.5,
+				2.5
+			],
+			"to": [
+				18.6853,
+				13,
+				9.5
+			],
+			"rotation": {
+				"origin": [
+					16,
+					11.5,
+					16
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "cuve pan 15 haut [010]",
+			"from": [
+				13.2152,
+				0,
+				2
+			],
+			"to": [
+				18.7848,
+				11.5,
+				4
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "bride 15 [010]",
+			"from": [
+				12.9666,
+				9.5,
+				0.75
+			],
+			"to": [
+				19.0334,
+				11.5,
+				2.5
+			],
+			"rotation": {
+				"origin": [
+					16,
+					9.5,
+					16
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						14.0668,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						10.5,
+						14.0668,
+						12.25
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						8,
+						12.25,
+						14.0668,
+						10.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "couvercle 15 [010]",
+			"from": [
+				13.3147,
+				11.5,
+				2.5
+			],
+			"to": [
+				18.6853,
+				13,
+				9.5
+			],
+			"rotation": {
+				"origin": [
+					16,
+					11.5,
+					16
+				],
+				"axis": "y",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8,
+						13.3706,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						13.3706,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente nord montant g ohn [010]",
+			"from": [
+				13.2152,
+				0,
+				2
+			],
+			"to": [
+				14.5,
+				11.5,
+				4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.2848,
+						0,
+						5.5696,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						8,
+						0,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente nord linteau ohn [010]",
+			"from": [
+				14.5,
+				8.5,
+				2
+			],
+			"to": [
+				16,
+				11.5,
+				4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2.7848,
+						0,
+						4.2848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						8,
+						1.5
+					],
+					"texture": "#vessel",
+					"rotation": 270
+				}
+			}
+		},
+		{
+			"name": "fente nord lueur allumée ohn [010]",
+			"from": [
+				14.5,
+				0,
+				3
+			],
+			"to": [
+				16,
+				8.5,
+				4
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						5.5,
+						0,
+						7,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "fente ouest montant d ohn [010]",
+			"from": [
+				2,
+				0,
+				13.2152
+			],
+			"to": [
+				4,
+				11.5,
+				14.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						6,
+						0,
+						8,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.2848,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente ouest linteau ohn [010]",
+			"from": [
+				2,
+				8.5,
+				14.5
+			],
+			"to": [
+				4,
+				11.5,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						1.2848,
+						0,
+						2.7848,
+						3
+					],
+					"texture": "#vessel"
+				},
+				"down": {
+					"uv": [
+						6,
+						1.5,
+						8,
+						3
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "fente ouest lueur allumée ohn [010]",
+			"from": [
+				3,
+				0,
+				14.5
+			],
+			"to": [
+				4,
+				8.5,
+				16
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"west": {
+					"uv": [
+						4,
+						0,
+						5.5,
+						8.5
+					],
+					"texture": "#uranium"
+				}
+			}
+		},
+		{
+			"name": "gousset 3 haut [010]",
+			"from": [
+				15,
+				0,
+				-1.5
+			],
+			"to": [
+				17,
+				12,
+				2.5
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						9,
+						2,
+						13,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						9,
+						2,
+						11,
+						6
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "ailette 12 haut [010]",
+			"from": [
+				0.6,
+				0,
+				15.625
+			],
+			"to": [
+				2,
+				9.5,
+				16.375
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16
+				],
+				"axis": "y",
+				"angle": -11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 13 haut [010]",
+			"from": [
+				0.6,
+				0,
+				15.625
+			],
+			"to": [
+				2,
+				9.5,
+				16.375
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16
+				],
+				"axis": "y",
+				"angle": -33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"south": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 14 haut [010]",
+			"from": [
+				15.625,
+				0,
+				0.6
+			],
+			"to": [
+				16.375,
+				9.5,
+				2
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16
+				],
+				"axis": "y",
+				"angle": 33.75
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "ailette 15 haut [010]",
+			"from": [
+				15.625,
+				0,
+				0.6
+			],
+			"to": [
+				16.375,
+				9.5,
+				2
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					16
+				],
+				"axis": "y",
+				"angle": 11.25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						2,
+						6.75,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"east": {
+					"uv": [
+						7.4,
+						2,
+						6,
+						11.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						7.4,
+						11.5
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "plateau ohn [010]",
+			"from": [
+				9,
+				11.5,
+				9
+			],
+			"to": [
+				16,
+				13.5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						8,
+						8,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						15,
+						10
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						15,
+						7
+					],
+					"texture": "#vessel"
+				}
+			}
+		},
+		{
+			"name": "moyeu ohn [010]",
+			"from": [
+				12,
+				13.5,
+				12
+			],
+			"to": [
+				16,
+				15,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						8,
+						8,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"west": {
+					"uv": [
+						8,
+						8,
+						12,
+						9.5
+					],
+					"texture": "#vessel"
+				},
+				"up": {
+					"uv": [
+						8,
+						8,
+						12,
+						12
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "barre cuivre 3 [010]",
+			"from": [
+				15.25,
+				13.75,
+				0.5
+			],
+			"to": [
+				16.75,
+				14.75,
+				12
+			],
+			"rotation": {
+				"origin": [
+					16,
+					13.75,
+					16
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7,
+						2,
+						8.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"east": {
+					"uv": [
+						13.5,
+						2,
+						2,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"west": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3
+					],
+					"texture": "#se_copper"
+				},
+				"up": {
+					"uv": [
+						2,
+						3.5,
+						13.5,
+						2
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						2,
+						2,
+						13.5,
+						3.5
+					],
+					"texture": "#se_copper",
+					"rotation": 270
+				}
+			}
+		}
+	]
+}

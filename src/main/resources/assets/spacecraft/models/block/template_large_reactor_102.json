@@ -1,0 +1,748 @@
+{
+	"__comment": "Gabarit de la case 102 de large_reactor, découpé par tools/multicell_models.py split depuis tools/maquettes/large_reactor.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#cradle"
+	},
+	"elements": [
+		{
+			"name": "pan -56.25/146.25 [102]",
+			"from": [
+				11.136,
+				3.4508,
+				0.3733
+			],
+			"to": [
+				17.056,
+				11.7062,
+				1.8733
+			],
+			"rotation": {
+				"origin": [
+					14.096,
+					7.5785,
+					1.1233
+				],
+				"x": -56.25,
+				"y": -146.25,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.54,
+						8.3777,
+						14.46,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						1.29,
+						16,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						1.29,
+						14.5,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -56.25/168.75 [102]",
+			"from": [
+				7.1806,
+				3.4508,
+				2.0117
+			],
+			"to": [
+				13.1006,
+				11.7062,
+				3.5117
+			],
+			"rotation": {
+				"origin": [
+					10.1406,
+					7.5785,
+					2.7617
+				],
+				"x": -56.25,
+				"y": -168.75,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.54,
+						8.3777,
+						14.46,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						1.29,
+						16,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						1.29,
+						14.5,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -56.25/191.25 [102]",
+			"from": [
+				2.8994,
+				3.4508,
+				2.0117
+			],
+			"to": [
+				8.8194,
+				11.7062,
+				3.5117
+			],
+			"rotation": {
+				"origin": [
+					5.8594,
+					7.5785,
+					2.7617
+				],
+				"x": -56.25,
+				"y": 168.75,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.54,
+						8.3777,
+						14.46,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						1.29,
+						16,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						1.29,
+						14.5,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -56.25/213.75 [102]",
+			"from": [
+				-1.056,
+				3.4508,
+				0.3733
+			],
+			"to": [
+				4.864,
+				11.7062,
+				1.8733
+			],
+			"rotation": {
+				"origin": [
+					1.904,
+					7.5785,
+					1.1233
+				],
+				"x": -56.25,
+				"y": 146.25,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.54,
+						8.3777,
+						14.46,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						1.29,
+						16,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						1.29,
+						14.5,
+						7.21
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -33.75/168.75 [102]",
+			"from": [
+				7.3387,
+				8.8998,
+				7.356
+			],
+			"to": [
+				15.0687,
+				17.1552,
+				8.856
+			],
+			"rotation": {
+				"origin": [
+					11.2037,
+					13.0275,
+					8.106
+				],
+				"x": -33.75,
+				"y": -168.75,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.135,
+						8.3777,
+						15.865,
+						0.1223
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.385,
+						16,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.385,
+						14.5,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "pan -33.75/191.25 [102]",
+			"from": [
+				0.9313,
+				8.8998,
+				7.356
+			],
+			"to": [
+				8.6613,
+				17.1552,
+				8.856
+			],
+			"rotation": {
+				"origin": [
+					4.7963,
+					13.0275,
+					8.106
+				],
+				"x": -33.75,
+				"y": 168.75,
+				"z": 0
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8.135,
+						8.3777,
+						15.865,
+						0.1223
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						0.1223,
+						16,
+						8.3777
+					],
+					"texture": "#sphere",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						14.5,
+						8.3777,
+						16,
+						0.1223
+					],
+					"texture": "#sphere"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0.385,
+						16,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						16,
+						0.385,
+						14.5,
+						8.115
+					],
+					"texture": "#sphere",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "platine 102 [102]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				1,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "longeron sud 102 [102]",
+			"from": [
+				0,
+				1,
+				13
+			],
+			"to": [
+				16,
+				5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						4
+					],
+					"texture": "#cradle"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						4
+					],
+					"texture": "#cradle",
+					"cullface": "south"
+				},
+				"up": {
+					"uv": [
+						0,
+						7,
+						16,
+						4
+					],
+					"texture": "#cradle"
+				}
+			}
+		},
+		{
+			"name": "selle sud [102]",
+			"from": [
+				6,
+				1,
+				0.5
+			],
+			"to": [
+				10,
+				15.5,
+				9
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0.5,
+						10,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						6,
+						0.5,
+						10,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						7,
+						0.5,
+						15.5,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0.5,
+						0.5,
+						9,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "port du dos (1,0,2) sud [102]",
+			"from": [
+				5,
+				5,
+				13
+			],
+			"to": [
+				11,
+				11,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						9,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"west": {
+					"uv": [
+						9,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						6,
+						9
+					],
+					"texture": "#se_port",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "manchon du dos (1,0,2) sud [102]",
+			"from": [
+				4,
+				1,
+				8
+			],
+			"to": [
+				12,
+				12,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						4,
+						12,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						4,
+						4,
+						12,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3,
+						4,
+						8,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						8,
+						4,
+						13,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						4,
+						8,
+						12,
+						13
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "conduit du dos (1,0,2) sud 102 [102]",
+			"from": [
+				7,
+				12,
+				10.5
+			],
+			"to": [
+				9,
+				16,
+				12.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7,
+						0,
+						9,
+						4
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						7,
+						0,
+						9,
+						4
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						3.5,
+						0,
+						5.5,
+						4
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						10.5,
+						0,
+						12.5,
+						4
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		}
+	]
+}

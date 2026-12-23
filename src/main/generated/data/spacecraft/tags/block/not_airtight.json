@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:leaves",
+      "required": false
+    },
+    {
+      "id": "#minecraft:wool_carpets",
+      "required": false
+    },
+    "minecraft:moss_carpet",
+    "minecraft:pale_moss_carpet",
+    "minecraft:ladder",
+    "minecraft:scaffolding"
+  ]
+}

@@ -1,0 +1,1191 @@
+{
+	"__comment": "Gabarit de la case 010 de advanced_battery, état charge=2, découpé par tools/multicell_models.py split depuis tools/maquettes/advanced_battery.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#flank"
+	},
+	"elements": [
+		{
+			"name": "coin haut avant ouest [010]",
+			"from": [
+				0,
+				12,
+				0
+			],
+			"to": [
+				5,
+				16,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						13,
+						4
+					],
+					"texture": "#casing",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						8,
+						4,
+						13,
+						8
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						8,
+						4,
+						13,
+						8
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						13,
+						4
+					],
+					"texture": "#casing",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						5,
+						5
+					],
+					"texture": "#casing",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						8,
+						5,
+						13
+					],
+					"texture": "#casing"
+				}
+			}
+		},
+		{
+			"name": "montant avant ouest haut [010]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				3,
+				12,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5,
+						0,
+						8,
+						12
+					],
+					"texture": "#casing",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						13,
+						0,
+						16,
+						12
+					],
+					"texture": "#casing"
+				},
+				"east": {
+					"uv": [
+						13,
+						0,
+						16,
+						12
+					],
+					"texture": "#casing"
+				},
+				"west": {
+					"uv": [
+						5,
+						0,
+						8,
+						12
+					],
+					"texture": "#casing",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "lisse haute nord g [010]",
+			"from": [
+				5,
+				13,
+				0
+			],
+			"to": [
+				16,
+				16,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5,
+						13,
+						16,
+						16
+					],
+					"texture": "#casing",
+					"cullface": "north"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						16,
+						11
+					],
+					"texture": "#lid",
+					"rotation": 90,
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						16,
+						11
+					],
+					"texture": "#lid",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "lisse haute ouest d [010]",
+			"from": [
+				0,
+				13,
+				5
+			],
+			"to": [
+				3,
+				16,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						5,
+						13,
+						16,
+						16
+					],
+					"texture": "#casing",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						16,
+						11
+					],
+					"texture": "#lid",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						16,
+						11
+					],
+					"texture": "#lid"
+				}
+			}
+		},
+		{
+			"name": "noyau haut avant ouest [010]",
+			"from": [
+				3,
+				0,
+				3
+			],
+			"to": [
+				16,
+				14,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2,
+						13,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						3,
+						2,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "panneau nord, bandeau haut g [010]",
+			"from": [
+				3.5,
+				8,
+				2
+			],
+			"to": [
+				16,
+				12.5,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.5,
+						0,
+						0,
+						4.5
+					],
+					"texture": "#flank"
+				},
+				"west": {
+					"uv": [
+						0,
+						15,
+						4.5,
+						16
+					],
+					"texture": "#flank",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						0,
+						15,
+						12.5,
+						16
+					],
+					"texture": "#flank"
+				}
+			}
+		},
+		{
+			"name": "panneau nord, bande centre droite haut [010]",
+			"from": [
+				11,
+				0,
+				2
+			],
+			"to": [
+				14,
+				8,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						8,
+						13,
+						16
+					],
+					"texture": "#flank"
+				}
+			}
+		},
+		{
+			"name": "panneau nord, bande droite haut [010]",
+			"from": [
+				3.5,
+				0,
+				2
+			],
+			"to": [
+				5,
+				8,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14.5,
+						0,
+						13,
+						8
+					],
+					"texture": "#flank"
+				},
+				"west": {
+					"uv": [
+						0,
+						15,
+						8,
+						16
+					],
+					"texture": "#flank",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "jauge nord droite, vitre haut [010]",
+			"from": [
+				5,
+				0,
+				2.5
+			],
+			"to": [
+				11,
+				8,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						8
+					],
+					"texture": "#gauge"
+				}
+			}
+		},
+		{
+			"name": "jauge nord droite, sertissage gauche haut [010]",
+			"from": [
+				10.5,
+				0,
+				1.5
+			],
+			"to": [
+				11,
+				8,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6.5,
+						0,
+						7,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"east": {
+					"uv": [
+						7,
+						0,
+						8,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"west": {
+					"uv": [
+						8.5,
+						0,
+						9.5,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"up": {
+					"uv": [
+						10.5,
+						0,
+						11,
+						1
+					],
+					"texture": "#gauge"
+				}
+			}
+		},
+		{
+			"name": "jauge nord droite, sertissage droite haut [010]",
+			"from": [
+				5,
+				0,
+				1.5
+			],
+			"to": [
+				5.5,
+				8,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6.5,
+						0,
+						7,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"east": {
+					"uv": [
+						8.5,
+						0,
+						9.5,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"west": {
+					"uv": [
+						7,
+						0,
+						8,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"up": {
+					"uv": [
+						10.5,
+						0,
+						11,
+						1
+					],
+					"texture": "#gauge"
+				}
+			}
+		},
+		{
+			"name": "jauge nord droite, sertissage haut [010]",
+			"from": [
+				5.5,
+				7.5,
+				1.5
+			],
+			"to": [
+				10.5,
+				8,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10.5,
+						1.5,
+						15.5,
+						2
+					],
+					"texture": "#gauge"
+				},
+				"up": {
+					"uv": [
+						10.5,
+						2.5,
+						15.5,
+						3.5
+					],
+					"texture": "#gauge"
+				},
+				"down": {
+					"uv": [
+						10.5,
+						4,
+						15.5,
+						5
+					],
+					"texture": "#gauge"
+				}
+			}
+		},
+		{
+			"name": "jauge nord droite, segment 2 allumé haut [010]",
+			"from": [
+				6,
+				0,
+				1.5
+			],
+			"to": [
+				10,
+				1.5,
+				2.5
+			],
+			"light_emission": 10,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8.5,
+						4,
+						10
+					],
+					"texture": "#gauge"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						8.5,
+						5.5,
+						10
+					],
+					"texture": "#gauge"
+				},
+				"west": {
+					"uv": [
+						4.5,
+						8.5,
+						5.5,
+						10
+					],
+					"texture": "#gauge"
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						4,
+						13
+					],
+					"texture": "#gauge"
+				}
+			}
+		},
+		{
+			"name": "colonne nord g haut [010]",
+			"from": [
+				14,
+				0,
+				1
+			],
+			"to": [
+				16,
+				8,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						0,
+						4,
+						8
+					],
+					"texture": "#spine"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						10,
+						8
+					],
+					"texture": "#spine"
+				},
+				"up": {
+					"uv": [
+						2,
+						8.5,
+						4,
+						10.5
+					],
+					"texture": "#spine"
+				}
+			}
+		},
+		{
+			"name": "panneau ouest, bandeau haut d [010]",
+			"from": [
+				2,
+				8,
+				3.5
+			],
+			"to": [
+				3,
+				12.5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						15,
+						4.5,
+						16
+					],
+					"texture": "#flank",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						12.5,
+						4.5
+					],
+					"texture": "#flank"
+				},
+				"up": {
+					"uv": [
+						0,
+						15,
+						12.5,
+						16
+					],
+					"texture": "#flank",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "panneau ouest, bande gauche haut [010]",
+			"from": [
+				2,
+				0,
+				3.5
+			],
+			"to": [
+				3,
+				8,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						15,
+						8,
+						16
+					],
+					"texture": "#flank",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						8
+					],
+					"texture": "#flank"
+				}
+			}
+		},
+		{
+			"name": "panneau ouest, bande centre gauche haut [010]",
+			"from": [
+				2,
+				0,
+				11
+			],
+			"to": [
+				3,
+				8,
+				14
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						13,
+						8,
+						16,
+						16
+					],
+					"texture": "#flank"
+				}
+			}
+		},
+		{
+			"name": "jauge ouest gauche, vitre haut [010]",
+			"from": [
+				2.5,
+				0,
+				5
+			],
+			"to": [
+				3,
+				8,
+				11
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						6,
+						8
+					],
+					"texture": "#gauge"
+				}
+			}
+		},
+		{
+			"name": "jauge ouest gauche, sertissage gauche haut [010]",
+			"from": [
+				1.5,
+				0,
+				5
+			],
+			"to": [
+				2.5,
+				8,
+				5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7,
+						0,
+						8,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"south": {
+					"uv": [
+						8.5,
+						0,
+						9.5,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"west": {
+					"uv": [
+						6.5,
+						0,
+						7,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"up": {
+					"uv": [
+						10.5,
+						0,
+						11.5,
+						0.5
+					],
+					"texture": "#gauge"
+				}
+			}
+		},
+		{
+			"name": "jauge ouest gauche, sertissage droite haut [010]",
+			"from": [
+				1.5,
+				0,
+				10.5
+			],
+			"to": [
+				2.5,
+				8,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						0,
+						9.5,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"south": {
+					"uv": [
+						7,
+						0,
+						8,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"west": {
+					"uv": [
+						6.5,
+						0,
+						7,
+						8
+					],
+					"texture": "#gauge"
+				},
+				"up": {
+					"uv": [
+						10.5,
+						0,
+						11.5,
+						0.5
+					],
+					"texture": "#gauge"
+				}
+			}
+		},
+		{
+			"name": "jauge ouest gauche, sertissage haut [010]",
+			"from": [
+				1.5,
+				7.5,
+				5.5
+			],
+			"to": [
+				2.5,
+				8,
+				10.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						10.5,
+						1.5,
+						15.5,
+						2
+					],
+					"texture": "#gauge"
+				},
+				"up": {
+					"uv": [
+						10.5,
+						2.5,
+						15.5,
+						3.5
+					],
+					"texture": "#gauge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						10.5,
+						4,
+						15.5,
+						5
+					],
+					"texture": "#gauge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "jauge ouest gauche, segment 2 allumé haut [010]",
+			"from": [
+				1.5,
+				0,
+				6
+			],
+			"to": [
+				2.5,
+				1.5,
+				10
+			],
+			"light_emission": 10,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						4.5,
+						8.5,
+						5.5,
+						10
+					],
+					"texture": "#gauge"
+				},
+				"south": {
+					"uv": [
+						4.5,
+						8.5,
+						5.5,
+						10
+					],
+					"texture": "#gauge"
+				},
+				"west": {
+					"uv": [
+						0,
+						8.5,
+						4,
+						10
+					],
+					"texture": "#gauge"
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						4,
+						13
+					],
+					"texture": "#gauge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "colonne ouest d haut [010]",
+			"from": [
+				1,
+				0,
+				14
+			],
+			"to": [
+				3,
+				8,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						10,
+						8
+					],
+					"texture": "#spine"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						8
+					],
+					"texture": "#spine"
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						2,
+						10.5
+					],
+					"texture": "#spine"
+				}
+			}
+		},
+		{
+			"name": "couvercle nord-ouest, A [010]",
+			"from": [
+				5,
+				14,
+				3
+			],
+			"to": [
+				16,
+				16,
+				5
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						2,
+						0,
+						13,
+						2
+					],
+					"texture": "#lid",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "couvercle nord-ouest, B [010]",
+			"from": [
+				3,
+				14,
+				5
+			],
+			"to": [
+				16,
+				16,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						13.5,
+						13,
+						15.5
+					],
+					"texture": "#lid"
+				},
+				"up": {
+					"uv": [
+						0,
+						2,
+						13,
+						9
+					],
+					"texture": "#lid",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "couvercle nord-ouest, C [010]",
+			"from": [
+				3,
+				14,
+				12
+			],
+			"to": [
+				6,
+				16,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						4,
+						15.5
+					],
+					"texture": "#lid"
+				},
+				"up": {
+					"uv": [
+						0,
+						9,
+						3,
+						13
+					],
+					"texture": "#lid",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "couvercle nord-ouest, D [010]",
+			"from": [
+				14,
+				14,
+				12
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						4,
+						15.5
+					],
+					"texture": "#lid"
+				},
+				"up": {
+					"uv": [
+						10,
+						0,
+						12,
+						4
+					],
+					"texture": "#spine",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "borne +, bague nord [010]",
+			"from": [
+				6,
+				14,
+				12
+			],
+			"to": [
+				14,
+				15,
+				16
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						8,
+						8,
+						16,
+						12
+					],
+					"texture": "#gauge"
+				}
+			}
+		},
+		{
+			"name": "borne +, plot cuivre nord [010]",
+			"from": [
+				8,
+				15,
+				14
+			],
+			"to": [
+				12,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						13.5,
+						8,
+						14.5
+					],
+					"texture": "#gauge"
+				},
+				"east": {
+					"uv": [
+						4,
+						13.5,
+						6,
+						14.5
+					],
+					"texture": "#gauge"
+				},
+				"west": {
+					"uv": [
+						4,
+						13.5,
+						6,
+						14.5
+					],
+					"texture": "#gauge"
+				},
+				"up": {
+					"uv": [
+						0,
+						13.5,
+						4,
+						15.5
+					],
+					"texture": "#gauge",
+					"cullface": "up"
+				}
+			}
+		}
+	]
+}

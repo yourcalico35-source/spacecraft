@@ -1,0 +1,27 @@
+{
+  "parent": "spacecraft:block/template_large_ion_thruster_211",
+  "textures": {
+    "chrome": "spacecraft:block/large_ion_thruster_chrome",
+    "chrome_in": "spacecraft:block/large_ion_thruster_chrome_in",
+    "common": "spacecraft:block/machine_parts",
+    "dark": "spacecraft:block/large_ion_thruster_dark",
+    "detail": "spacecraft:block/large_ion_thruster_detail",
+    "frame": "spacecraft:block/machine_frame",
+    "glow_00": "spacecraft:block/large_ion_thruster_glow_00",
+    "glow_01": "spacecraft:block/large_ion_thruster_glow_01",
+    "glow_10": "spacecraft:block/large_ion_thruster_glow_10",
+    "glow_11": "spacecraft:block/large_ion_thruster_glow_11",
+    "glow_20": "spacecraft:block/large_ion_thruster_glow_20",
+    "glow_21": "spacecraft:block/large_ion_thruster_glow_21",
+    "light": "spacecraft:block/large_ion_thruster_light",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/large_ion_thruster_shell",
+    "pipe": "spacecraft:block/large_ion_thruster_pipe",
+    "plate": "spacecraft:block/large_ion_thruster_plate",
+    "plate_dark": "spacecraft:block/large_ion_thruster_plate_dark",
+    "plate_side": "spacecraft:block/large_ion_thruster_plate_side",
+    "shell": "spacecraft:block/large_ion_thruster_shell",
+    "trim": "spacecraft:block/large_ion_thruster_trim"
+  }
+}
