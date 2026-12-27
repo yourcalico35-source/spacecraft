@@ -238,7 +238,7 @@ Les outils ne ralentissent pas : on peut marcher et sprinter en soudant. Soudeus
 - **Formes** : l'armure légère, l'armure lourde et la fenêtre blindée existent chacune en 12 formes (pente, coin, coin inversé, demi-bloc, pente et coins 2×1, coin incliné, noue). Dans la palette, un clic sur le cube déplie ses formes dessous.
 - **Surfaces d'un seul tenant** : l'armure légère, l'armure lourde et la fenêtre blindée se raccordent entre blocs du même matériau, cubes et formes compris ; la bordure ne se dessine que sur les bords de la surface. Un bloc encore en construction ne se raccorde pas. Un pack de ressources qui redessine ces blocs doit fournir les 47 tuiles de `textures/block/connected`, sinon le bloc posé garde l'aspect du mod.
 - **Accroupi + clic** sur un bloc construit : pipette, le bloc visé devient la sélection.
-- **R** fait défiler l'orientation imposée de la face avant (auto, nord, est, sud, ouest, haut, bas) pour les blocs orientables.
+- **Tourner le bloc** avant de le poser : six touches, un quart de tour par appui, par rapport à votre vue. **Suppr** et **Page ↓** le tournent à gauche et à droite, **Début** et **Fin** le basculent vers le haut et vers le bas, **Inser** et **Page ↑** le penchent à gauche et à droite. **Retour arrière** revient à l'orientation automatique.
 - Chaque outil garde sa sélection : plusieurs outils de construction dans la barre rapide font office de favoris.
 
 ### Peindre les blocs
@@ -543,6 +543,10 @@ Toutes les touches se reconfigurent dans Options > Commandes > Touches, catégor
 | Caméras : verrouiller la cible (dans une vue de caméra) | R | R |
 | Zoom d'une vue de caméra | Molette | Molette |
 | Inventaire (ouvre et ferme ; utile quand E sert au roulis) | I | I |
+| Outil de construction tenu : tourner le bloc à gauche / à droite | Suppr / Page ↓ | Suppr / Page ↓ |
+| Outil de construction tenu : basculer le bloc vers le haut / vers le bas | Début / Fin | Début / Fin |
+| Outil de construction tenu : pencher le bloc à gauche / à droite | Inser / Page ↑ | Inser / Page ↑ |
+| Outil de construction tenu : orientation automatique | Retour arrière | Retour arrière |
 | Projection, soudeuse à main tenue : couche du dessus / du dessous ([couche par couche](#plans-et-projecteur-p9)) | Page ↑ / Page ↓ | Page ↑ / Page ↓ |
 | Projection, soudeuse à main tenue : tout, une couche, jusqu'à une couche | Début | Début |
 | Écran des points GPS / Écran du groupe (onglets de l'inventaire) | non assignées | non assignées |
@@ -1354,7 +1358,7 @@ Le désassemblage reconvertit le vaisseau en blocs du monde, à sa position actu
   continuent d'agir en son nom ;
 - l'opération est atomique : soit elle réussit entièrement, soit rien n'est modifié.
 
-**Méthode prévue** : clic droit **accroupi** avec le convertisseur de grille, en visant un bloc du vaisseau à portée. **Problème connu** : d'après le code actuel, ce clic n'atteint pas le convertisseur. Utilisez à la place `/spacecraft ship disassemble nearest` (opérateur). Voir [Limites connues](#limites-connues).
+Pour désassembler : clic droit **accroupi** avec le convertisseur de grille, en visant un bloc du vaisseau à portée. Un opérateur peut aussi utiliser `/spacecraft ship disassemble nearest`.
 
 Le désassemblage est refusé dans les cas suivants :
 
