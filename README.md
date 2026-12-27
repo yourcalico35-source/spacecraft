@@ -11,9 +11,9 @@ Mod Fabric pour **Minecraft 26.2** qui reprend les mécaniques de *Space Enginee
 - **Bouclier et champs de force** : d'après l'addon « Bouclier et champ de force » de **Maxou**, sous licence MIT. Les modèles, les textures, le rendu et l'écran viennent de cet addon ; le texte de sa licence est dans `LICENSE_SHIELDFIELD`, livré dans le jar.
 - Licence : tous droits réservés (`fabric.mod.json`), sauf les éléments repris de SC Painter, de SpaceCraft Suit et de « Bouclier et champ de force », qui restent sous licence MIT.
 
-![Planche des textures](docs/textures_preview.png)
+[![Les blocs de SpaceCraft 0.4.0](docs/blocs_preview.jpg)](docs/blocs_preview.jpg)
 
-*Planche de contrôle des textures (`docs/textures_preview.png`), avec les paliers de construction dérivés (`_partial`, `_damaged`).*
+*Les blocs de la 0.4.0 : cliquez sur l'image pour l'agrandir. En bas à gauche de chaque fiche, le même bloc en 0.3.0, s'il existait déjà et a changé.*
 
 ---
 
@@ -2727,5 +2727,6 @@ public static boolean disengage(ShipEntity ship);      // coupe le pilote automa
 | `src/test/java` | Tests JUnit. |
 | `src/gametest/java` | GameTests serveur et client. |
 | `docs/CONTENT.md` | Identifiants canoniques des blocs, objets et textures. C'est la source de vérité pour tout nouvel identifiant. |
-| `docs/textures_preview.png` | Planche de contrôle des textures. |
+| `docs/blocs_preview.jpg` | Les blocs de la 0.4.0, une fiche par bloc (image du haut de cette page). |
+| `docs/textures_preview.png` | Planche de contrôle des textures 16 × 16 de `tools/gen_textures.py`. |
 | `docs/screenshots/` | Captures des tests client, ignorées par git. |
