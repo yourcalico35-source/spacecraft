@@ -1,14 +1,14 @@
 package com.spacecraft.ship.dock;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.spacecraft.core.definition.BlockDefinitions;
 import org.junit.jupiter.api.Test;
 
 /**
  * Réserve de débit du connecteur en mode Éjecter ({@link EjectBudget}) : pleine au départ, remplie au débit jusqu'à la réserve,
- * jamais négative, sûre si l'heure de jeu recule ; protection des objets fraîchement éjectés ({@link ConnectorEject#freshlyEjected}).
+ * jamais négative, sûre si l'heure de jeu recule ; débit et réserve par défaut.
  */
 class EjectBudgetTest {
 	@Test
@@ -56,11 +56,15 @@ class EjectBudgetTest {
 		assertEquals(32, budget.available(Long.MAX_VALUE), "saut énorme : réserve pleine, sans débordement");
 	}
 
+	/** Une pile par tick ; la réserve couvre exactement un cycle de trieur (10 ticks), qui atteint donc le débit entier. */
 	@Test
-	void freshlyEjectedOnlyWhileYoung() {
-		assertTrue(ConnectorEject.freshlyEjected(true, 0), "à l'éjection");
-		assertTrue(ConnectorEject.freshlyEjected(true, ConnectorEject.PROTECTION_TICKS - 1), "juste avant la fin");
-		assertFalse(ConnectorEject.freshlyEjected(true, ConnectorEject.PROTECTION_TICKS), "protection écoulée");
-		assertFalse(ConnectorEject.freshlyEjected(false, 0), "objet qui n'a pas été éjecté");
+	void defaultRateIsOneStackPerTick() {
+		assertEquals(ConnectorEject.BURST, ConnectorEject.burstFor((int) ConnectorEject.ITEMS_PER_SECOND));
+		assertEquals(64.0 * BlockDefinitions.CONVEYOR_INTERVAL, ConnectorEject.BURST);
+		EjectBudget budget = new EjectBudget(ConnectorEject.ITEMS_PER_SECOND, ConnectorEject.BURST);
+		for (long tick = 0; tick < 1_000; tick += BlockDefinitions.CONVEYOR_INTERVAL) {
+			assertEquals(640, budget.available(tick), "cycle du tick " + tick);
+			budget.consume(640, tick);
+		}
 	}
 }

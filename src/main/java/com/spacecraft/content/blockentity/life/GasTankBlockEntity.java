@@ -1,5 +1,6 @@
 package com.spacecraft.content.blockentity.life;
 
+import com.spacecraft.content.block.life.GasTank;
 import com.spacecraft.content.block.life.GasTankBlock;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.grid.gas.GasNode;
@@ -29,11 +30,11 @@ public class GasTankBlockEntity extends SEBlockEntity implements GasNode {
 
 	/** Gaz du réservoir (oxygène si l'état n'est pas un réservoir, par prudence). */
 	public GasType gas() {
-		return getBlockState().getBlock() instanceof GasTankBlock tank ? tank.gas() : GasType.OXYGEN;
+		return getBlockState().getBlock() instanceof GasTank tank ? tank.gas() : GasType.OXYGEN;
 	}
 
 	public double capacity() {
-		return getBlockState().getBlock() instanceof GasTankBlock tank ? tank.definition().capacityLitres() : 0.0;
+		return getBlockState().getBlock() instanceof GasTank tank ? tank.definition().capacityLitres() : 0.0;
 	}
 
 	public double litres() {

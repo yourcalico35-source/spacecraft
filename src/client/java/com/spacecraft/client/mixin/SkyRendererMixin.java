@@ -24,8 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * <ul>
  *   <li>M13b : {@code renderSun} et {@code renderMoon} (privées), HEAD annulables : ni le disque du soleil vanilla ni la
  *       lune (nouvelle lune, contour visible) ne sont dessinés dans l'espace ;</li>
- *   <li>M13c : {@code renderSunMoonAndStars} (publique), TAIL : la Voie lactée (fond et étoiles), le Soleil cube puis la
- *       Terre ;</li>
+ *   <li>M13c : {@code renderSunMoonAndStars} (publique), TAIL : la Voie lactée (fond et étoiles), le Soleil puis la Terre ;</li>
  *   <li>M13d (Voie lactée, 2026-10-15) : {@code renderStars} (privée), HEAD annulable : les étoiles vanilla ne sont plus
  *       dessinées dans l'espace dès que celles de la Voie lactée sont prêtes (avant, elles restent : jamais de ciel vide).</li>
  * </ul>

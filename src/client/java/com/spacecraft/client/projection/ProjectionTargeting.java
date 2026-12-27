@@ -22,7 +22,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Visée des cases projetées par la soudeuse à main (P9_DESIGN §9.4) : le rayon du regard est lancé, dans le repère de chaque
  * projection (le monde, ou le vaisseau porteur par sa pose courante, comme {@code ShipTargeting}), contre les cases où une
- * soudeuse peut poser un squelette. Si une telle case est plus proche que la cible ordinaire (bloc du monde ou de vaisseau),
+ * soudeuse peut poser un squelette, ou demander à sa base la tête d'une articulation (§9.12). Si une telle case est plus proche que la cible ordinaire (bloc du monde ou de vaisseau),
  * {@code ConstructionClient} l'annonce comme cible de l'outil ({@link ToolTarget.World} ou {@link ToolTarget.Ship}, sans
  * nouveau type de cible) ; le serveur revalide tout (portée, droits, constructibilité). Fil du client.
  */

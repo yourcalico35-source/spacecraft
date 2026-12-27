@@ -1,0 +1,160 @@
+{
+	"__comment": "Gabarit de la case 201 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "cadre bas [201]",
+			"from": [
+				0,
+				1,
+				0
+			],
+			"to": [
+				15,
+				7,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						9,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						15,
+						16
+					],
+					"texture": "#skin"
+				}
+			}
+		},
+		{
+			"name": "coffre [201]",
+			"from": [
+				0,
+				7,
+				0
+			],
+			"to": [
+				12,
+				16,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						9
+					],
+					"texture": "#wall"
+				}
+			}
+		},
+		{
+			"name": "arceau 1, flanc 2 [201]",
+			"from": [
+				12,
+				1.25,
+				0
+			],
+			"to": [
+				16,
+				16,
+				1
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						0,
+						16,
+						14.75
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						15,
+						0,
+						16,
+						14.75
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"down": {
+					"uv": [
+						12,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "arceau 2, flanc 2 [201]",
+			"from": [
+				12,
+				1.25,
+				15
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						14.75
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						1,
+						14.75
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"down": {
+					"uv": [
+						12,
+						0,
+						16,
+						1
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

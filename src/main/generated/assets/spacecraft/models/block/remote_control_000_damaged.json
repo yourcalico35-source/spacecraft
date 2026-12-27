@@ -1,14 +1,15 @@
 {
   "parent": "spacecraft:block/template_remote_control_000",
   "textures": {
-    "casing": "spacecraft:block/remote_control_casing_damaged",
     "common": "spacecraft:block/machine_parts_damaged",
-    "console": "spacecraft:block/remote_control_console_damaged",
-    "dish": "spacecraft:block/remote_control_dish_damaged",
     "frame": "spacecraft:block/machine_frame_damaged",
+    "liaison": "spacecraft:block/remote_control_liaison_damaged",
     "panel": "spacecraft:block/machine_panel_damaged",
     "panel_port": "spacecraft:block/machine_panel_port_damaged",
-    "particle": "spacecraft:block/remote_control_casing_damaged",
-    "se_plate": "spacecraft:block/se_plate_damaged"
+    "particle": "spacecraft:block/se_plate_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_vent": "spacecraft:block/se_vent_damaged"
   }
 }

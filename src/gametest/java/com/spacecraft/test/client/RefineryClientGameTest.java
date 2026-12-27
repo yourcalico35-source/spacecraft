@@ -19,6 +19,7 @@ import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipSettings;
 import java.util.List;
+import java.util.Map;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
@@ -97,27 +98,19 @@ public class RefineryClientGameTest implements FabricClientGameTest {
 
 	/**
 	 * État visible {@code active} sur les modèles cuits (les 16 cases, debout et basculées ; paliers complet et endommagé) : au repos,
-	 * aucun quad émissif ; en marche, {@link #MOUTH_GLOW_QUADS} sur la case (0,0,0) (voyant vert du pupitre, sur {@code refinery_console}),
-	 * {@link #FURNACE_LOW_GLOW_QUADS} sur (0,1,0) et {@link #FURNACE_HIGH_GLOW_QUADS} sur (1,1,0) (fonte en fusion du four et fentes de
-	 * lueur du flanc est, sur {@code refinery_hearth}), rien ailleurs ; au palier partiel, le modèle du repos quelle que soit la marche.
+	 * aucun quad émissif ; en marche, le métal en fusion ({@code refinery_melt}) de sept cases ({@link #GLOW}), rien ailleurs ; au palier
+	 * partiel, le modèle du repos quelle que soit la marche.
 	 */
 	static void modelsFollowTheFurnace(Minecraft minecraft) {
-		int mouth = FOOTPRINT.part(0, 0, 0);
-		int furnaceLow = FOOTPRINT.part(0, 1, 0);
-		int furnaceHigh = FOOTPRINT.part(1, 1, 0);
 		int checked = VisibleStateModels.check(minecraft, ModBlocks.REFINERY, RefineryBlock.ACTIVE, List.of(false, true),
-			List.of("block/refinery_console", "block/refinery_hearth"), (spec, part, rank) -> rank == 0 ? 0
-				: part == mouth ? MOUTH_GLOW_QUADS : part == furnaceLow ? FURNACE_LOW_GLOW_QUADS : part == furnaceHigh ? FURNACE_HIGH_GLOW_QUADS : 0);
-		SpaceCraft.LOGGER.info("[Raffinerie] modèles cuits : bouche et four allumés en marche seulement ({} quads émissifs vérifiés), repos au"
+			List.of("block/refinery_melt"), (spec, part, rank) -> rank == 0 ? 0 : GLOW.getOrDefault(part, 0));
+		SpaceCraft.LOGGER.info("[Raffinerie] modèles cuits : métal en fusion allumé en marche seulement ({} quads émissifs vérifiés), repos au"
 			+ " palier partiel", checked);
 	}
 
-	/** Quads émissifs de la bouche (0,0,0) en marche : les cinq faces visibles du voyant vert du pupitre. */
-	private static final int MOUTH_GLOW_QUADS = 5;
-	/** Quads émissifs de la case (0,1,0) en marche : sa part de la fonte en fusion du four (face nord). */
-	private static final int FURNACE_LOW_GLOW_QUADS = 1;
-	/** Quads émissifs de la case (1,1,0) en marche : sa part de la fonte en fusion et les fentes de lueur du flanc est. */
-	private static final int FURNACE_HIGH_GLOW_QUADS = 2;
+	/** Quads émissifs en marche, par case : la fonte de la façade, les vitres des flancs, puis le feu de la cheminée. */
+	private static final Map<Integer, Integer> GLOW = Map.of(FOOTPRINT.part(0, 0, 0), 1, FOOTPRINT.part(1, 0, 0), 1, FOOTPRINT.part(0, 1, 0), 2,
+		FOOTPRINT.part(1, 1, 0), 2, FOOTPRINT.part(0, 1, 1), 1, FOOTPRINT.part(1, 1, 1), 1, FOOTPRINT.part(1, 3, 0), 4);
 
 	static String refinery(ShapeOrientation orientation, String stage) {
 		return "spacecraft:refinery[part=" + FOOTPRINT.mainPart() + ",orientation=" + orientation.getSerializedName() + ",build_stage=" + stage + "]";

@@ -4,9 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentInitializers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.registries.VanillaRegistries;
@@ -16,12 +18,16 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
  * Puits du réseau de convoyeurs (chantier « sorter », connecteur en mode Éjecter) : les cargos d'abord, le puits ensuite ;
- * simulation identique à la poussée réelle, puits compris, et sans effet de bord ; place nulle ; réseaux combinés.
+ * simulation identique à la poussée réelle, puits compris, et sans effet de bord ; place nulle ; réseaux combinés, amarrage compris ;
+ * inventaire indisponible.
  */
 class ConveyorNetworkSinkTest {
 	@BeforeAll
@@ -192,16 +198,106 @@ class ConveyorNetworkSinkTest {
 		assertEquals(7, network.simulatePush(List.of(new ItemStack(Items.COBBLESTONE, 7)), null).getFirst().getCount(), "simulation : refus");
 	}
 
+	/** Deux réseaux d'une même construction (articulation) : cargos et puits en commun. */
 	@Test
-	void combineKeepsSinks() {
+	void combineKeepsSinksOfOneConstruction() {
 		Sink a = new Sink(5);
 		Sink b = new Sink(5);
 		ConveyorNetwork first = new ConveyorNetwork(List.of(new Cargo(1)), List.of(), List.of(a));
 		ConveyorNetwork second = new ConveyorNetwork(List.of(new Cargo(1)), List.of(), List.of(b));
-		ConveyorNetwork combined = ConveyorNetwork.combine(List.of(first, second));
-		assertEquals(List.of(a, b), combined.sinks(), "puits des deux réseaux, dans l'ordre");
-		assertEquals(2, combined.endpoints().size(), "cargos des deux réseaux");
+		List<ConveyorNetwork> combined = ConveyorNetwork.combine(List.of(List.of(first, second)));
+		assertEquals(1, combined.size(), "une construction, une vue");
+		assertEquals(List.of(a, b), combined.getFirst().sinks(), "puits des deux réseaux, dans l'ordre");
+		assertEquals(2, combined.getFirst().endpoints().size(), "cargos des deux réseaux");
 		assertTrue(new ConveyorNetwork(List.of()).sinks().isEmpty(), "ancien constructeur : aucun puits");
+	}
+
+	/** Deux constructions amarrées : cargos en commun, mais chacune n'a que ses propres puits, dans les deux sens. */
+	@Test
+	void combineKeepsSinksOnTheirSideOfADocking() {
+		Cargo cargoA = cargoWith(List.of(new ItemStack(Items.DIRT, 64)));
+		Cargo cargoB = cargoWith(List.of(new ItemStack(Items.DIRT, 44)));
+		Sink a = new Sink(100);
+		Sink b = new Sink(100);
+		List<ConveyorNetwork> views = ConveyorNetwork.combine(List.of(List.of(new ConveyorNetwork(List.of(cargoA), List.of(), List.of(a))),
+			List.of(new ConveyorNetwork(List.of(cargoB), List.of(), List.of(b)))));
+		ConveyorNetwork fromA = views.get(0);
+		ConveyorNetwork fromB = views.get(1);
+		assertTrue(fromA.sameAs(fromB) && fromB.sameAs(fromA), "un même réseau, deux vues");
+		assertEquals(List.of(cargoA, cargoB), fromA.endpoints(), "cargos partagés");
+		assertEquals(fromA.endpoints(), fromB.endpoints(), "cargos partagés, vus de l'autre côté");
+		assertEquals(List.of(a), fromA.sinks(), "puits de A seulement");
+		assertEquals(List.of(b), fromB.sinks(), "puits de B seulement");
+		assertEquals(0, fromB.push(new ItemStack(Items.DIRT, 25), null).getCount(), "B : au cargo, puis à son puits");
+		assertEquals(64, count(cargoB.inventory, Items.DIRT), "cargo complété");
+		assertEquals(5, b.count(Items.DIRT), "trop-plein de B au puits de B");
+		assertEquals(0, a.calls, "jamais au puits de A");
+		assertEquals(0, fromA.push(new ItemStack(Items.DIRT, 7), null).getCount(), "A : son puits");
+		assertEquals(7, a.count(Items.DIRT), "trop-plein de A au puits de A");
+		assertEquals(5, b.count(Items.DIRT), "rien de plus au puits de B");
+	}
+
+	/** Cargo d'un bloc retiré ou déchargé : le réseau ne sait plus s'il a de la place. */
+	static final class LostCargo extends BlockEntity implements ConveyorEndpoint {
+		final SimpleContainer inventory = new SimpleContainer(1);
+		boolean deposits = true;
+
+		LostCargo() {
+			super(BlockEntityTypes.BARREL, BlockPos.ZERO, Blocks.BARREL.defaultBlockState());
+			setRemoved();
+		}
+
+		@Override
+		public Container conveyorInventory() {
+			return inventory;
+		}
+
+		@Override
+		public boolean canConveyorExtract(int slot) {
+			return true;
+		}
+
+		@Override
+		public boolean canConveyorInsert(int slot, ItemStack stack) {
+			return deposits;
+		}
+
+		@Override
+		public boolean takesDeposits() {
+			return deposits;
+		}
+	}
+
+	/**
+	 * Un inventaire indisponible n'est pas un inventaire plein : rien ne va aux puits tant qu'il manque, par aucun chemin (poussée seule,
+	 * longue liste, simulation, trieur). Une machine, qui ne prend jamais de dépôt, ne retient rien.
+	 */
+	@Test
+	void unavailableStorageKeepsItemsFromTheSinks() {
+		Cargo full = cargoWith(List.of(new ItemStack(Items.DIRT, 64)));
+		LostCargo lost = new LostCargo();
+		Sink sink = new Sink(100_000);
+		ConveyorNetwork network = new ConveyorNetwork(List.of(full, lost), List.of(), List.of(sink));
+		assertEquals(lost, network.unavailableStorage(null), "inventaire manquant");
+		assertEquals(0, network.sinkRoom(null), "aucune place");
+		assertEquals(20, network.push(new ItemStack(Items.COBBLESTONE, 20), null).getCount(), "poussée : tout est rendu");
+		List<ItemStack> many = Collections.nCopies(200, new ItemStack(Items.COBBLESTONE, 64));
+		assertEquals(200 * 64, total(network.pushAll(many, null, null)), "longue liste : tout est rendu");
+		assertEquals(200 * 64, total(network.simulatePush(many, null)), "longue liste simulée");
+		assertEquals(20, network.simulatePush(List.of(new ItemStack(Items.COBBLESTONE, 20)), null).getFirst().getCount(), "simulation");
+		Cargo back = cargoWith(List.of(new ItemStack(Items.COBBLESTONE, 64)));
+		ConveyorNetwork.MoveResult moved = new ConveyorNetwork(List.of(back)).moveTo(network, stack -> true, 32, 640, 4, null, 0);
+		assertEquals(0, moved.moved(), "trieur : rien ne passe");
+		assertEquals(ConveyorNetwork.Blockage.FULL, moved.blockage(), "trieur : l'avant ne prend pas");
+		assertEquals(64, count(back.inventory, Items.COBBLESTONE), "source intacte");
+		assertEquals(0, sink.calls, "puits jamais sollicité");
+		lost.deposits = false;
+		assertEquals(0, network.push(new ItemStack(Items.COBBLESTONE, 20), null).getCount(), "machine indisponible : le puits prend");
+		assertEquals(20, sink.count(Items.COBBLESTONE), "au puits");
+	}
+
+	private static int total(List<ItemStack> stacks) {
+		return stacks.stream().mapToInt(ItemStack::getCount).sum();
 	}
 
 	private static Cargo cargoWith(List<ItemStack> initial) {

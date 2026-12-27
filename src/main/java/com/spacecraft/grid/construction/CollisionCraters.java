@@ -1,6 +1,7 @@
 package com.spacecraft.grid.construction;
 
 import com.spacecraft.SpaceCraft;
+import com.spacecraft.combat.ModExplosions;
 import com.spacecraft.combat.Shooter;
 import com.spacecraft.combat.TerrainClaims;
 import com.spacecraft.combat.WeaponRules;
@@ -209,7 +210,7 @@ public final class CollisionCraters {
 			used += cost(crater.power());
 			executedThisTick++;
 			ShipEntity ship = crater.responsible();
-			Shooter shooter = Shooter.ofShip(ship, GridDamage.responsiblePlayer(level, ship));
+			Shooter shooter = GridDamage.shooterOf(level, ship);
 			explode(level, crater.center(), crater.power(), crater.blame() == null ? shooter : shooter.restrictedBy(crater.blame()));
 		}
 		return used;
@@ -233,7 +234,7 @@ public final class CollisionCraters {
 		IN_PROGRESS.set(true);
 		try {
 			Calculator calculator = new Calculator(level, shooter, TerrainClaims.claimsProtect(level));
-			level.explode(null, null, calculator, center.x, center.y, center.z, power, false, Level.ExplosionInteraction.TNT);
+			ModExplosions.explode(level, null, null, calculator, center, power, Level.ExplosionInteraction.TNT);
 		} finally {
 			IN_PROGRESS.set(false);
 		}

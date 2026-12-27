@@ -743,11 +743,17 @@ public final class SliceGhostService {
 		sendLook(observer, track);
 	}
 
-	/** Tenue du joueur fantôme si elle ou son état visible a changé depuis le dernier envoi à cet observateur (une comparaison, sinon). */
+	/**
+	 * Tenue du joueur fantôme si elle ou son état visible a changé depuis le dernier envoi à cet observateur (une comparaison, sinon). Un
+	 * joueur qui n'a jamais composé de tenue n'envoie rien avant son premier vol au jetpack, qui part avec la tenue par défaut, invisible.
+	 */
 	private static void sendLook(Observer observer, PlayerTrack track) {
 		SuitLook look = track.player.getAttached(ModAttachments.SUIT_LOOK);
 		Byte current = track.player.getAttached(ModAttachments.SUIT_STATUS);
 		byte status = current == null ? SuitStatus.CALM : current;
+		if (look == null && (track.look != null || SuitStatus.flying(status))) {
+			look = SuitLook.DEFAULT;
+		}
 		if (look == null || look == track.look && status == track.suitStatus) {
 			return;
 		}
@@ -828,7 +834,7 @@ public final class SliceGhostService {
 		ShipAttachment attachment = ShipAttachable.of(player);
 		if (attachment != null && player.level().getEntity(attachment.shipId) instanceof ShipEntity ship && !ship.isRemoved()) {
 			frame = ship;
-			local = attachment.feet;
+			local = attachment.actualFeet();
 			localYaw = attachment.yaw;
 			localPitch = attachment.pitch;
 		} else if (player.getVehicle() instanceof ShipEntity ship && !ship.isRemoved()) {
@@ -914,6 +920,13 @@ public final class SliceGhostService {
 		Observer o = OBSERVERS.get(observer.getUUID());
 		PlayerTrack track = o == null ? null : o.players.get(subject);
 		return track == null ? null : track.last;
+	}
+
+	/** Dernier état visible ({@code SuitStatus}) envoyé de ce joueur à cet observateur, ou null si rien n'est parti (tests). */
+	public static @Nullable Byte lastSentStatus(ServerPlayer observer, UUID subject) {
+		Observer o = OBSERVERS.get(observer.getUUID());
+		PlayerTrack track = o == null ? null : o.players.get(subject);
+		return track == null || track.look == null ? null : track.suitStatus;
 	}
 
 	/** Nombre d'observateurs servis. */

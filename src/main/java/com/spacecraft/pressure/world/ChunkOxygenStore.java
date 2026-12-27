@@ -21,14 +21,14 @@ public final class ChunkOxygenStore implements OxygenStore {
 	}
 
 	@Override
-	public void write(long seed, double litres) {
+	public void write(long seed, double litres, boolean old) {
 		LevelChunk chunk = chunkOf(seed);
 		if (chunk == null) {
 			// Invariant : le chunk de la graine d'une pièce vivante est chargé ; on ne fait que le signaler.
 			SpaceCraft.LOGGER.warn("O2 de pièce non enregistré en {} : chunk de la graine inaccessible", BlockPos.of(seed).toShortString());
 			return;
 		}
-		write(chunk, seed, litres);
+		write(chunk, seed, litres, old);
 	}
 
 	@Override
@@ -39,13 +39,13 @@ public final class ChunkOxygenStore implements OxygenStore {
 		}
 	}
 
-	public static void write(LevelChunk chunk, long seed, double litres) {
+	public static void write(LevelChunk chunk, long seed, double litres, boolean old) {
 		ChunkRoomOxygen records = chunk.getAttached(ModAttachments.CHUNK_ROOM_OXYGEN);
 		if (records == null) {
 			records = new ChunkRoomOxygen();
 			chunk.setAttached(ModAttachments.CHUNK_ROOM_OXYGEN, records);
 		}
-		if (records.put(seed, litres)) {
+		if (records.put(seed, litres, old)) {
 			chunk.markUnsaved();
 		}
 	}

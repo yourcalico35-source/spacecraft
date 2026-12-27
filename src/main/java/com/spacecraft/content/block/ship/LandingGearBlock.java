@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
  * <p>À la pose, le patin regarde à l'opposé de la face sur laquelle on le colle : posé sous une coque, il
  * regarde le sol.
  */
-public class LandingGearBlock extends SEBlock implements FacingRollBlock {
+public class LandingGearBlock extends SEBlock implements FacingRollBlock, LandingPad {
 	public static final MapCodec<LandingGearBlock> CODEC = simpleCodec(LandingGearBlock::new);
 
 	public LandingGearBlock(Properties properties) {

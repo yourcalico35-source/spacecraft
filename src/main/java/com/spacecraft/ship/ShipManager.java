@@ -132,6 +132,8 @@ public final class ShipManager {
 	private record FieldShip(ShipEntity ship, AABB bounds) {
 	}
 
+	/** Marge (blocs) autour du champ d'un vaisseau qui a tourné ou changé de vitesse dans la fenêtre de {@link #fieldPassed}. */
+	private static final double FIELD_PASS_MARGIN = 8.0;
 	/** Tampons de {@link #fieldsAt} (sans allocation) : candidats, point local, champ d'un vaisseau, réponse. */
 	private final IntArrayList fieldScratch = new IntArrayList();
 	private final Vector3d fieldPoint = new Vector3d();
@@ -772,6 +774,42 @@ public final class ShipManager {
 			}
 		}
 		return fieldSum.strongest() == null ? null : fieldSum;
+	}
+
+	/**
+	 * Ce point a-t-il été dans le champ de gravité d'un vaisseau à l'une de ses poses des {@code lag} derniers ticks (celle que voyait un
+	 * client en retard), sans tenir compte de la gravité naturelle ? Rare : posée seulement quand rien d'autre n'explique un déplacement.
+	 */
+	public boolean fieldPassed(double x, double y, double z, double lag) {
+		if (fieldByRank.isEmpty()) {
+			return false;
+		}
+		int ticks = (int) Math.ceil(lag);
+		for (FieldShip entry : fieldByRank.values()) {
+			ShipEntity ship = entry.ship();
+			if (ship.isRemoved() || ship.isUnreadable()) {
+				continue;
+			}
+			long now = ship.level().getGameTime();
+			// Chemin du vaisseau dans la fenêtre : la boîte de son champ, ramenée d'autant, ne l'atteint pas : aucune pose à essayer.
+			ShipTransform oldest = ship.poseHistory().at(now - ticks);
+			double reach = oldest == null ? 0.0 : ship.getTransform().position().distance(oldest.position()) * 1.5 + FIELD_PASS_MARGIN;
+			if (!entry.bounds().inflate(reach).contains(x, y, z)) {
+				continue;
+			}
+			for (int i = 0; i <= ticks; i++) {
+				ShipTransform pose = i == 0 ? ship.getTransform() : ship.poseHistory().at(now - i);
+				if (pose == null) {
+					break;
+				}
+				pose.worldToLocal(x, y, z, fieldPoint);
+				fieldVector.zero();
+				if (ship.gravityFields().addSum(fieldPoint.x, fieldPoint.y, fieldPoint.z, fieldVector) && fieldVector.lengthSquared() > 0.0) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	/** Vaisseaux de l'index des champs (tests). */

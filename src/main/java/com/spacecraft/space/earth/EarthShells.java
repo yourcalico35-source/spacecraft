@@ -7,7 +7,8 @@ import net.minecraft.world.phys.Vec3;
  * Coques du ciel de l'espace autour de l'imposteur de la Terre (P6C_DESIGN §H, « Dessins du ciel regroupés (2026-12-04) ») :
  * les nuages et les trois couches d'atmosphère, cubes de même centre que l'imposteur, agrandis, dessinés chacun en entier
  * (coins {@link EarthFace#corner}) et dont le pipeline élimine les faces arrière. Partagé par le rendu ({@code SpaceSkyRenderer} :
- * sommets, matrices, faces comptées) et les tests ({@code ImposterCullingTest}), sans dépendance au client.
+ * sommets, matrices, faces comptées) et les tests ({@code ImposterCullingTest}), sans dépendance au client. Lumière de
+ * leurs sommets : {@link EarthLight}.
  *
  * <ul>
  *   <li><b>Nuages</b> : sommets à l'échelle 1, agrandissement de {@value #CLOUD_GROW} dans la matrice

@@ -1,683 +1,212 @@
 {
 	"__comment": "Gabarit de la case 223 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#steel"
+		"particle": "#corps"
 	},
 	"elements": [
 		{
-			"name": "platine [223]",
+			"name": "cloche, épaule 15 [223]",
 			"from": [
-				0,
-				0,
-				14
+				3.7303,
+				2.2267,
+				-3.2227
 			],
 			"to": [
-				16,
-				12,
-				15
+				9.9365,
+				2.2272,
+				4.8222
 			],
+			"rotation": {
+				"origin": [
+					6.8334,
+					2.227,
+					0.7998
+				],
+				"x": 55.1247,
+				"y": 0,
+				"z": 326.25
+			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						4,
-						16,
-						16
-					],
-					"texture": "#steel"
-				},
-				"south": {
-					"uv": [
-						0,
-						4,
-						16,
-						16
-					],
-					"texture": "#steel"
-				},
 				"up": {
 					"uv": [
-						0,
-						14,
-						16,
-						15
+						8.6469,
+						7.5,
+						14.8531,
+						15.5449
 					],
-					"texture": "#hazard"
+					"texture": "#cloche_col"
 				}
 			}
 		},
 		{
-			"name": "cadre, haut [223]",
+			"name": "cloche, épaule 16 [223]",
 			"from": [
-				0,
-				13,
-				11
+				-0.7035,
+				4.0633,
+				-3.2227
 			],
 			"to": [
-				16,
-				16,
-				16
+				5.5027,
+				4.0638,
+				4.8222
+			],
+			"rotation": {
+				"origin": [
+					2.3996,
+					4.0635,
+					0.7998
+				],
+				"x": 55.1247,
+				"y": 0,
+				"z": 348.75
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						8.6469,
+						7.5,
+						14.8531,
+						15.5449
+					],
+					"texture": "#cloche_col"
+				}
+			}
+		},
+		{
+			"name": "échine [32, 48] [223]",
+			"from": [
+				0,
+				11.4,
+				0
+			],
+			"to": [
+				5,
+				14.6,
+				3
 			],
 			"faces": {
-				"north": {
+				"east": {
 					"uv": [
-						0,
-						0,
+						13,
+						1.4,
 						16,
-						3
+						4.6
 					],
-					"texture": "#steel"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						16,
-						3
-					],
-					"texture": "#steel",
-					"cullface": "south"
+					"texture": "#se_dark"
 				},
 				"up": {
 					"uv": [
 						0,
-						11,
-						16,
-						16
+						0,
+						5,
+						3
 					],
-					"texture": "#steel",
-					"cullface": "up"
+					"texture": "#se_dark"
 				},
 				"down": {
 					"uv": [
 						0,
-						0,
-						16,
-						5
+						13,
+						5,
+						16
 					],
-					"texture": "#steel"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "refoulement est, descente [223]",
+			"name": "bloc, avant [32, 32] [223]",
 			"from": [
-				9.5,
 				0,
-				9.5
-			],
-			"to": [
-				11.5,
-				11.25,
-				11.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						4.5,
-						4.75,
-						6.5,
-						16
-					],
-					"texture": "#copper"
-				},
-				"south": {
-					"uv": [
-						9.5,
-						4.75,
-						11.5,
-						16
-					],
-					"texture": "#copper"
-				},
-				"east": {
-					"uv": [
-						4.5,
-						4.75,
-						6.5,
-						16
-					],
-					"texture": "#copper"
-				},
-				"west": {
-					"uv": [
-						9.5,
-						4.75,
-						11.5,
-						16
-					],
-					"texture": "#copper"
-				},
-				"up": {
-					"uv": [
-						9.5,
-						9.5,
-						11.5,
-						11.5
-					],
-					"texture": "#copper"
-				}
-			}
-		},
-		{
-			"name": "refoulement est, traversée [223]",
-			"from": [
-				9.5,
-				9,
-				9.75
+				0,
+				3
 			],
 			"to": [
 				16,
-				11,
-				11.25
+				15,
+				3.0005
 			],
 			"faces": {
 				"north": {
 					"uv": [
 						0,
-						5,
-						6.5,
-						7
-					],
-					"texture": "#copper"
-				},
-				"south": {
-					"uv": [
-						9.5,
-						5,
+						1,
 						16,
-						7
+						16
 					],
-					"texture": "#copper"
-				},
-				"up": {
-					"uv": [
-						9.5,
-						9.75,
-						16,
-						11.25
-					],
-					"texture": "#copper"
-				},
-				"down": {
-					"uv": [
-						9.5,
-						4.75,
-						16,
-						6.25
-					],
-					"texture": "#copper"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "cloche, épaule 28 [223]",
-			"from": [
-				-1.71,
-				3.999,
-				-14.773
-			],
-			"to": [
-				1.71,
-				4.999,
-				-3.264
-			],
-			"rotation": {
-				"origin": [
-					0,
-					-8,
-					-3.264
-				],
-				"x": 42.394,
-				"y": 0,
-				"z": 309.375
-			},
-			"faces": {
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						11.509
-					],
-					"texture": "#nozzle_col",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						11.509
-					],
-					"texture": "#nozzle_col",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.42,
-						11.509
-					],
-					"texture": "#nozzle_col"
-				}
-			}
-		},
-		{
-			"name": "cloche, épaule 29 [223]",
-			"from": [
-				-1.71,
-				3.999,
-				-14.773
-			],
-			"to": [
-				1.71,
-				4.999,
-				-3.264
-			],
-			"rotation": {
-				"origin": [
-					0,
-					-8,
-					-3.264
-				],
-				"x": 42.394,
-				"y": 0,
-				"z": 320.625
-			},
-			"faces": {
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						11.509
-					],
-					"texture": "#nozzle_col",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						11.509
-					],
-					"texture": "#nozzle_col",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.42,
-						11.509
-					],
-					"texture": "#nozzle_col"
-				}
-			}
-		},
-		{
-			"name": "cloche, épaule 30 [223]",
-			"from": [
-				-1.71,
-				3.999,
-				-14.773
-			],
-			"to": [
-				1.71,
-				4.999,
-				-3.264
-			],
-			"rotation": {
-				"origin": [
-					0,
-					-8,
-					-3.264
-				],
-				"x": 42.394,
-				"y": 0,
-				"z": 331.875
-			},
-			"faces": {
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						11.509
-					],
-					"texture": "#nozzle_col",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						11.509
-					],
-					"texture": "#nozzle_col",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.42,
-						11.509
-					],
-					"texture": "#nozzle_col"
-				}
-			}
-		},
-		{
-			"name": "cloche, épaule 31 [223]",
-			"from": [
-				-1.71,
-				3.999,
-				-14.773
-			],
-			"to": [
-				1.71,
-				4.999,
-				-3.264
-			],
-			"rotation": {
-				"origin": [
-					0,
-					-8,
-					-3.264
-				],
-				"x": 42.394,
-				"y": 0,
-				"z": 343.125
-			},
-			"faces": {
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						11.509
-					],
-					"texture": "#nozzle_col",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						11.509
-					],
-					"texture": "#nozzle_col",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.42,
-						11.509
-					],
-					"texture": "#nozzle_col"
-				}
-			}
-		},
-		{
-			"name": "cloche, épaule 32 [223]",
-			"from": [
-				-1.71,
-				3.999,
-				-14.773
-			],
-			"to": [
-				1.71,
-				4.999,
-				-3.264
-			],
-			"rotation": {
-				"origin": [
-					0,
-					-8,
-					-3.264
-				],
-				"x": 42.394,
-				"y": 0,
-				"z": 354.375
-			},
-			"faces": {
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						11.509
-					],
-					"texture": "#nozzle_col",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						11.509
-					],
-					"texture": "#nozzle_col",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.42,
-						11.509
-					],
-					"texture": "#nozzle_col"
-				}
-			}
-		},
-		{
-			"name": "col 1 [223]",
+			"name": "bloc, dessus [32] [223]",
 			"from": [
 				0,
-				0,
-				5.5
+				14.9995,
+				3
 			],
 			"to": [
-				2.626,
-				1.8,
-				7.5
+				16,
+				15,
+				13.5
 			],
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						10.626,
-						9.8
-					],
-					"texture": "#nozzle_col"
-				},
 				"up": {
 					"uv": [
-						10.626,
 						0,
-						13.252,
+						0,
+						16,
+						10.5
+					],
+					"texture": "#corps"
+				}
+			}
+		},
+		{
+			"name": "bloc, chant, dessus [32] [223]",
+			"from": [
+				0,
+				14.9995,
+				13.5
+			],
+			"to": [
+				16,
+				15,
+				15.5
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
 						2
 					],
-					"texture": "#nozzle_col"
+					"texture": "#se_hazard"
 				}
 			}
 		},
 		{
-			"name": "chambre 1 [223]",
+			"name": "bloc, dos [32, 32] [223]",
 			"from": [
 				0,
 				0,
-				7.5
+				15.4995
 			],
 			"to": [
-				2.387,
-				4,
-				11.5
+				16,
+				15,
+				15.5
 			],
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						10.387,
-						12
-					],
-					"texture": "#engine"
-				},
-				"up": {
-					"uv": [
-						2.387,
-						0,
-						4.774,
-						4
-					],
-					"texture": "#engine"
-				}
-			}
-		},
-		{
-			"name": "chambre 16 [223]",
-			"from": [
-				-2.387,
-				0,
-				7.5
-			],
-			"to": [
-				2.387,
-				4,
-				11.5
-			],
-			"rotation": {
-				"origin": [
-					0,
-					-8,
-					7.5
-				],
-				"axis": "z",
-				"angle": 337.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						12.774,
-						12
-					],
-					"texture": "#engine"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						4.774,
-						4
-					],
-					"texture": "#engine"
-				}
-			}
-		},
-		{
-			"name": "injecteur 1 [223]",
-			"from": [
-				0,
-				0,
-				11.5
-			],
-			"to": [
-				2.785,
-				6,
-				13
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						10.785,
-						14
-					],
-					"texture": "#engine"
-				},
 				"south": {
 					"uv": [
-						10.785,
-						8,
-						13.57,
-						14
-					],
-					"texture": "#engine"
-				},
-				"up": {
-					"uv": [
-						2.785,
 						0,
-						5.57,
-						1.5
-					],
-					"texture": "#engine"
-				}
-			}
-		},
-		{
-			"name": "injecteur 16 [223]",
-			"from": [
-				-2.785,
-				-2,
-				11.5
-			],
-			"to": [
-				2.785,
-				6,
-				13
-			],
-			"rotation": {
-				"origin": [
-					0,
-					-8,
-					11.5
-				],
-				"axis": "z",
-				"angle": 337.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						13.57,
+						1,
+						16,
 						16
 					],
-					"texture": "#engine"
-				},
-				"south": {
-					"uv": [
-						8,
-						8,
-						13.57,
-						16
-					],
-					"texture": "#engine"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						5.57,
-						1.5
-					],
-					"texture": "#engine"
+					"texture": "#se_dark"
 				}
 			}
 		}

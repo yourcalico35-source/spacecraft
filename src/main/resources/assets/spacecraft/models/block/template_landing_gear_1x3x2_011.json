@@ -1,0 +1,573 @@
+{
+	"__comment": "Gabarit de la case 011 de landing_gear_1x3x2, découpé par tools/multicell_models.py split depuis tools/maquettes/landing_gear_1x3x2.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "cuisse ouest [011]",
+			"from": [
+				2.5,
+				-3.75,
+				2.5
+			],
+			"to": [
+				5,
+				0.75,
+				15.6012
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-1.5,
+					1
+				],
+				"axis": "x",
+				"angle": -64.2307
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						7.5,
+						0,
+						12,
+						13.1012
+					],
+					"texture": "#strut",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						7.5,
+						0,
+						12,
+						13.1012
+					],
+					"texture": "#strut",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						12.5,
+						0,
+						15,
+						13.1012
+					],
+					"texture": "#strut"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						0,
+						15,
+						13.1012
+					],
+					"texture": "#strut"
+				}
+			}
+		},
+		{
+			"name": "cuisse est [011]",
+			"from": [
+				11,
+				-3.75,
+				2.5
+			],
+			"to": [
+				13.5,
+				0.75,
+				15.6012
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-1.5,
+					1
+				],
+				"axis": "x",
+				"angle": -64.2307
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						7.5,
+						0,
+						12,
+						13.1012
+					],
+					"texture": "#strut",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						7.5,
+						0,
+						12,
+						13.1012
+					],
+					"texture": "#strut",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						12.5,
+						0,
+						15,
+						13.1012
+					],
+					"texture": "#strut"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						0,
+						15,
+						13.1012
+					],
+					"texture": "#strut"
+				}
+			}
+		},
+		{
+			"name": "hanche 1 [011]",
+			"from": [
+				1.5,
+				11.6745,
+				4.8
+			],
+			"to": [
+				14.5,
+				14.3255,
+				11.2
+			],
+			"rotation": {
+				"origin": [
+					1.5,
+					13,
+					8
+				],
+				"axis": "x",
+				"angle": 10
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8.5,
+						13,
+						11.151
+					],
+					"texture": "#leg"
+				},
+				"south": {
+					"uv": [
+						0,
+						8.5,
+						13,
+						11.151
+					],
+					"texture": "#leg"
+				},
+				"east": {
+					"uv": [
+						0.8,
+						2.6745,
+						7.2,
+						5.3255
+					],
+					"texture": "#leg"
+				},
+				"west": {
+					"uv": [
+						0.8,
+						2.6745,
+						7.2,
+						5.3255
+					],
+					"texture": "#leg"
+				}
+			}
+		},
+		{
+			"name": "hanche 2 [011]",
+			"from": [
+				1.49,
+				11.6745,
+				4.8
+			],
+			"to": [
+				14.51,
+				14.3255,
+				11.2
+			],
+			"rotation": {
+				"origin": [
+					1.5,
+					13,
+					8
+				],
+				"axis": "x",
+				"angle": 55
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8.5,
+						13.02,
+						11.151
+					],
+					"texture": "#leg"
+				},
+				"south": {
+					"uv": [
+						0,
+						8.5,
+						13.02,
+						11.151
+					],
+					"texture": "#leg"
+				},
+				"east": {
+					"uv": [
+						0.8,
+						2.6745,
+						7.2,
+						5.3255
+					],
+					"texture": "#leg"
+				},
+				"west": {
+					"uv": [
+						0.8,
+						2.6745,
+						7.2,
+						5.3255
+					],
+					"texture": "#leg"
+				},
+				"up": {
+					"uv": [
+						1.49,
+						4.8,
+						14.51,
+						11.2
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						1.49,
+						4.8,
+						14.51,
+						11.2
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "hanche 3 [011]",
+			"from": [
+				1.48,
+				11.6745,
+				4.8
+			],
+			"to": [
+				14.52,
+				14.3255,
+				11.2
+			],
+			"rotation": {
+				"origin": [
+					1.5,
+					13,
+					8
+				],
+				"axis": "x",
+				"angle": 100
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8.5,
+						13.04,
+						11.151
+					],
+					"texture": "#leg"
+				},
+				"south": {
+					"uv": [
+						0,
+						8.5,
+						13.04,
+						11.151
+					],
+					"texture": "#leg"
+				},
+				"east": {
+					"uv": [
+						0.8,
+						2.6745,
+						7.2,
+						5.3255
+					],
+					"texture": "#leg"
+				},
+				"west": {
+					"uv": [
+						0.8,
+						2.6745,
+						7.2,
+						5.3255
+					],
+					"texture": "#leg"
+				},
+				"up": {
+					"uv": [
+						1.48,
+						4.8,
+						14.52,
+						11.2
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						1.48,
+						4.8,
+						14.52,
+						11.2
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "hanche 4 [011]",
+			"from": [
+				1.47,
+				11.6745,
+				4.8
+			],
+			"to": [
+				14.53,
+				14.3255,
+				11.2
+			],
+			"rotation": {
+				"origin": [
+					1.5,
+					13,
+					8
+				],
+				"axis": "x",
+				"angle": 145
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8.5,
+						13.06,
+						11.151
+					],
+					"texture": "#leg"
+				},
+				"south": {
+					"uv": [
+						0,
+						8.5,
+						13.06,
+						11.151
+					],
+					"texture": "#leg"
+				},
+				"east": {
+					"uv": [
+						0.8,
+						2.6745,
+						7.2,
+						5.3255
+					],
+					"texture": "#leg"
+				},
+				"west": {
+					"uv": [
+						0.8,
+						2.6745,
+						7.2,
+						5.3255
+					],
+					"texture": "#leg"
+				},
+				"up": {
+					"uv": [
+						1.47,
+						4.8,
+						14.53,
+						11.2
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						1.47,
+						4.8,
+						14.53,
+						11.2
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "carter d'embase [011]",
+			"from": [
+				2.5,
+				7.5,
+				8.5
+			],
+			"to": [
+				13.5,
+				16,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2.5,
+						0,
+						13.5,
+						8.5
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						0,
+						7.5,
+						8.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						8.5,
+						0,
+						11.5,
+						8.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						2.5,
+						4.5,
+						13.5,
+						7.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "ceinture d'embase [011]",
+			"from": [
+				1,
+				0,
+				11
+			],
+			"to": [
+				15,
+				16,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0,
+						15,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						2.5,
+						0,
+						5,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						11,
+						0,
+						13.5,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "platine [011]",
+			"from": [
+				0,
+				0,
+				13
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						3,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						13,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				}
+			}
+		}
+	]
+}

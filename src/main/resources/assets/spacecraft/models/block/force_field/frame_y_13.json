@@ -1,0 +1,26 @@
+{
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "spacecraft:block/force_field_frame",
+		"down": "spacecraft:block/force_field/f14",
+		"up": "spacecraft:block/force_field/f11"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 16, 16],
+			"faces": {
+				"down": {
+					"uv": [0, 0, 16, 16],
+					"texture": "#down",
+					"cullface": "down"
+				},
+				"up": {
+					"uv": [0, 0, 16, 16],
+					"texture": "#up",
+					"cullface": "up"
+				}
+			}
+		}
+	]
+}

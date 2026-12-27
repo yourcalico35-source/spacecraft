@@ -306,6 +306,9 @@ public final class ActionListEditor {
 			graphics.text(font, LogicUi.trim(font, TerminalText.action(value, current).getString(), half), x + 14 + half, rowY + 2, LogicUi.CYAN, false);
 			boolean clearHovered = LogicUi.inside(x + width - 11, rowY, 11, ROW, mouseX, mouseY);
 			graphics.text(font, "×", x + width - 8, rowY + 2, clearHovered ? LogicUi.AMBER : LogicUi.BAD, false);
+			if (hovered) {
+				LogicUi.explain(graphics, font, TerminalText.labelKey(value, current), half, mouseX, mouseY);
+			}
 		}
 	}
 
@@ -335,6 +338,9 @@ public final class ActionListEditor {
 				TextColor color = choice.detail().getStyle().getColor();
 				graphics.text(font, shown, x + width - 7 - font.width(shown), rowY + 2, color != null ? 0xFF000000 | color.getValue() : LogicUi.TEXT_DIM,
 					false);
+			}
+			if (hovered && choice.action() != null) {
+				LogicUi.explain(graphics, font, choice.action().labelKey(), width - 14 - detailWidth, mouseX, mouseY);
 			}
 		}
 		LogicUi.scrollbar(graphics, x + width - 3, top, rows * ROW, scroll, rows, choices.size());

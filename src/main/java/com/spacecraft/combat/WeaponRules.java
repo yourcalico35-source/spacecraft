@@ -2,6 +2,8 @@ package com.spacecraft.combat;
 
 import com.spacecraft.access.AccessRules;
 import com.spacecraft.grid.BlockGrid;
+import com.spacecraft.grid.staticgrid.StaticGridBases;
+import com.spacecraft.logic.Crew;
 import com.spacecraft.logic.GridAgent;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipOwnership;
@@ -39,6 +41,10 @@ import org.jspecify.annotations.Nullable;
  *       {@link WeaponSettings#damagePassiveEntities}, et partout si les protections du monde à leur position le permettent
  *       (revue finale, I5). Jamais les passagers des vaisseaux du tireur.</li>
  *   <li><b>Tireur sans propriétaire</b> ni joueur à la gâchette, sur un serveur multijoueur : rien ({@link #accountable}).</li>
+ *   <li><b>Armes coupées sur un serveur multijoueur</b> ({@link #sparesOthers}, audit de la 0.3.0, fiche 53) : ce qui n'est pas une arme
+ *       mais passe par ces règles (chocs, éperonnages, flammes, blocs volatils) n'abîme plus le vaisseau ni la base d'un joueur qui
+ *       n'est pas un allié du responsable ({@link #sparesProperty}, {@link #mayDamageStation}), sauf si c'est un opérateur, et ne blesse
+ *       ni ne repousse plus un joueur hors de son équipage ({@link #sparesPlayer}), même PvP permis.</li>
  * </ul>
  * Les blocs vanilla (monde et vaisseaux) encaissent les balles et les missiles selon leur dureté ({@link VanillaBlockDamage}) ;
  * {@link WeaponSettings#damageTerrain} ajoute l'explosion vanilla d'un missile (interaction {@code TNT}) à ces dégâts.
@@ -58,9 +64,83 @@ public final class WeaponRules {
 		return shooter.natural() || shooter.owner() != null || shooter.player() != null || !GridAgent.ownerRequired(level.getServer());
 	}
 
+	/**
+	 * Les autres joueurs et leurs biens sont-ils épargnés parce que les armes sont coupées ({@link WeaponSettings#active}) ? Multijoueur
+	 * seulement ({@link GridAgent#ownerRequired}) : en solo, rien ne change.
+	 */
+	public static boolean sparesOthers(ServerLevel level) {
+		return GridAgent.ownerRequired(level.getServer()) && !WeaponSettings.active(level.getServer());
+	}
+
+	/**
+	 * Armes coupées ({@link #sparesOthers}) : le joueur {@code player} est-il épargné, dégâts et recul, par ce dont {@code shooter} répond ?
+	 * Oui s'il n'est pas de l'équipage du responsable et de chacun de ses éperonneurs ({@link Shooter#isCrew}, {@link Shooter#guards} : un
+	 * ricochet ou un remorquage ne contourne pas la règle), même PvP permis, même face à un opérateur. Un responsable sans propriétaire ni
+	 * joueur ({@link #answersForEntities}) garde la règle vanilla. Ne dit rien de ce que le joueur se fait lui-même : sa vitesse propre
+	 * reste jugée par l'appelant ({@code PlayerImpacts}, {@code CrashInjuries}).
+	 */
+	public static boolean sparesPlayer(ServerLevel level, Shooter shooter, Player player) {
+		return sparesOthers(level) && answersForEntities(shooter) && !shooter.isCrew(player);
+	}
+
+	/**
+	 * Armes coupées ({@link #sparesOthers}) : le bien de {@code owner} (vaisseau, base) est-il épargné par les dégâts dont
+	 * {@code shooter} répond ? Oui s'il a un propriétaire dont le responsable, ou l'un de ses éperonneurs ({@link Shooter#guards}),
+	 * n'est ni un allié ni un opérateur. Le responsable est le joueur aux commandes, sinon le propriétaire du vaisseau ; un
+	 * responsable naturel sans propriétaire n'est l'allié de personne.
+	 */
+	public static boolean sparesProperty(ServerLevel level, Shooter shooter, @Nullable UUID owner, @Nullable String ownerName) {
+		if (owner == null || !sparesOthers(level)) {
+			return false;
+		}
+		if (!answersTo(level, shooter, owner, ownerName)) {
+			return true;
+		}
+		for (Shooter guard : shooter.guards()) {
+			if (!answersTo(level, guard, owner, ownerName)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean answersTo(ServerLevel level, Shooter shooter, UUID owner, @Nullable String ownerName) {
+		boolean allied = shooter.player() == null ? shooter.alliedWith(level, owner, ownerName)
+			: Crew.sameCrew(level, shooter.player(), shooter.player().equals(shooter.owner()) ? shooter.ownerName() : null, owner, ownerName);
+		return allied || ShipOwnership.isOperator(shooter.agent(level));
+	}
+
+	/**
+	 * Bloc constructible du monde {@code pos} : armes coupées, la base d'un autre joueur est épargnée ({@link #sparesProperty}). À qui
+	 * est le bloc : à son poseur s'il en garde un (bloc fonctionnel), sinon (armure, fenêtre, convoyeur) à chacun de ceux qui ont posé un
+	 * bloc fonctionnel de sa grille ({@link StaticGridBases#buildersOf}) : un seul à protéger suffit. Une construction sans aucun bloc
+	 * fonctionnel n'est à personne : elle garde les dégâts habituels, comme le terrain. Ne dit rien des autres règles (responsable,
+	 * protections du monde).
+	 */
+	public static boolean mayDamageStation(ServerLevel level, Shooter shooter, BlockPos pos) {
+		if (!sparesOthers(level)) {
+			return true;
+		}
+		for (StaticGridBases.Builder builder : StaticGridBases.buildersOf(level, pos)) {
+			if (sparesProperty(level, shooter, builder.id(), builder.name())) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	/** Règles propres au vaisseau visé (sans les protections du monde, propres à chaque bloc). */
 	public static boolean mayDamageShip(ServerLevel level, Shooter shooter, ShipEntity ship) {
-		return !shooter.excludes(ship) && mayDamageShipOfAnyConstruct(level, shooter, ship);
+		return mayDamageShip(level, shooter, shooter, ship);
+	}
+
+	/**
+	 * Comme {@link #mayDamageShip(ServerLevel, Shooter, ShipEntity)} ; {@code liable} : responsable au sens de {@link #sparesProperty},
+	 * quand ce n'est pas le tireur (explosion sans auteur d'un bloc volatil : le propriétaire de ce bloc ; suites lointaines d'un
+	 * éperonnage : celui qui conduit le vaisseau éperonné, {@code GridDamage}).
+	 */
+	public static boolean mayDamageShip(ServerLevel level, Shooter shooter, Shooter liable, ShipEntity ship) {
+		return !shooter.excludes(ship) && mayDamageShipOfAnyConstruct(level, shooter, liable, ship);
 	}
 
 	/**
@@ -70,12 +150,19 @@ public final class WeaponRules {
 	 * autres règles (responsabilité, alliance et tir ami, propriété des autres) : l'amarrage n'ouvre aucun droit.
 	 */
 	public static boolean mayDamageShipOfAnyConstruct(ServerLevel level, Shooter shooter, ShipEntity ship) {
+		return mayDamageShipOfAnyConstruct(level, shooter, shooter, ship);
+	}
+
+	private static boolean mayDamageShipOfAnyConstruct(ServerLevel level, Shooter shooter, Shooter liable, ShipEntity ship) {
 		if (!WeaponSettings.damageShips || ship.isRemoved() || !accountable(level, shooter)) {
 			return false;
 		}
 		UUID owner = ship.owner();
 		if (owner == null) {
 			return true;
+		}
+		if (sparesProperty(level, liable, owner, ship.ownerName())) {
+			return false;
 		}
 		// Un allié (même joueur, même équipe) n'est abîmé qu'avec le tir ami ; tout autre vaisseau l'est, protégé ou non
 		// (docs/OWNERSHIP.md : la propriété garde l'accès au contenu, pas la coque).
@@ -112,7 +199,7 @@ public final class WeaponRules {
 		if (!WeaponSettings.damageShips || !accountable(level, shooter)) {
 			return false;
 		}
-		return shooter.mayBreakAt(level, pos);
+		return mayDamageStation(level, shooter, pos) && shooter.mayBreakAt(level, pos);
 	}
 
 	/**
@@ -145,7 +232,8 @@ public final class WeaponRules {
 	 * <ul>
 	 *   <li><b>Joueurs</b> : l'équipage du responsable (lui-même, le propriétaire, ses coéquipiers) l'est toujours, sans tir ami ni
 	 *       règle {@code pvp} : c'est un accident (le solo ne change pas) ; un autre joueur seulement avec
-	 *       {@link WeaponSettings#damagePlayers} et la règle {@code pvp}. Les passagers de sa construction ne sont pas épargnés.</li>
+	 *       {@link WeaponSettings#damagePlayers} et la règle {@code pvp}, et jamais quand les armes sont coupées ({@link #sparesPlayer}).
+	 *       Les passagers de sa construction ne sont pas épargnés.</li>
 	 *   <li><b>Monstres</b> : toujours.</li>
 	 *   <li><b>Autres entités vivantes</b> : règle {@link WeaponSettings#damagePassiveEntities} sur un serveur multijoueur, puis
 	 *       protections du monde à leur position ; <b>entités non vivantes</b> (cadres, wagonnets, bateaux…) : protections du monde
@@ -159,7 +247,7 @@ public final class WeaponRules {
 			return true;
 		}
 		if (entity instanceof Player player) {
-			return shooter.isCrew(player) || WeaponSettings.damagePlayers && level.isPvpAllowed();
+			return shooter.isCrew(player) || !sparesOthers(level) && WeaponSettings.damagePlayers && level.isPvpAllowed();
 		}
 		if (entity instanceof Enemy) {
 			return true;
@@ -170,14 +258,14 @@ public final class WeaponRules {
 		return shooter.mayBreakAt(level, entity.blockPosition());
 	}
 
-	/** L'entité {@code entity} peut-elle être blessée par ce tireur ? */
+	/** L'entité {@code entity} peut-elle être blessée par ce tireur (arme, flamme, éperonnage) ? */
 	public static boolean mayHurt(ServerLevel level, Shooter shooter, Entity entity) {
 		if (!(entity instanceof LivingEntity living) || !living.isAlive() || living.isSpectator() || shooter.carries(entity)
 			|| !accountable(level, shooter)) {
 			return false;
 		}
 		if (entity instanceof Player player) {
-			if (!WeaponSettings.damagePlayers || !level.isPvpAllowed()) {
+			if (!WeaponSettings.damagePlayers || !level.isPvpAllowed() || sparesPlayer(level, shooter, player)) {
 				return false;
 			}
 			return WeaponSettings.friendlyFire || !shooter.isCrew(player);

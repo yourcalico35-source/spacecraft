@@ -110,6 +110,8 @@ public final class CollisionBody {
 	double worldImpulse;
 	/** Même cumul par autre vaisseau heurté (UUID), posé par le solveur d'îlot. */
 	final Map<UUID, double[]> shipImpulses = new HashMap<>();
+	/** Impulsion (N·s) reçue pendant le tick de chaque autre vaisseau touché, appuis et frottement compris ({@link ShipPushes}). */
+	final Map<UUID, Vector3d> pushes = new HashMap<>();
 
 	// --- Roues (WHEELS_DESIGN, lot R0) ------------------------------------------------------------
 	/** Roues du corps, ou null : un corps sans roue suit exactement le chemin d'avant (parités bit à bit). */
@@ -434,8 +436,16 @@ public final class CollisionBody {
 		}
 	}
 
+	/** Cumul de tout ce qu'un autre vaisseau donne à ce corps pendant le tick (solveur d'îlot, {@link ShipPushes}). */
+	void addPush(UUID other, double x, double y, double z) {
+		pushes.computeIfAbsent(other, key -> new Vector3d()).add(x, y, z);
+	}
+
 	private void resetTickImpulses() {
 		worldImpulse = 0.0;
+		if (!pushes.isEmpty()) {
+			pushes.clear();
+		}
 		if (!shipImpulses.isEmpty()) {
 			shipImpulses.clear();
 		}

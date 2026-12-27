@@ -8,8 +8,8 @@ import com.spacecraft.logic.config.CommonConfig;
 import com.spacecraft.logic.config.ConfigField;
 import com.spacecraft.logic.config.ConfigType;
 import com.spacecraft.logic.config.ConfigValue;
-import com.spacecraft.logic.config.SettingsCopyService;
 import com.spacecraft.network.payload.BlockSettingsPayload;
+import com.spacecraft.registry.SESound;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -19,7 +19,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
@@ -27,10 +26,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import org.jspecify.annotations.Nullable;
 
@@ -43,13 +38,10 @@ import org.jspecify.annotations.Nullable;
  * {@code BlockConfigPayload} et l'écran suit l'état renvoyé par le serveur ({@code BlockScreenStatePayload}) : rien n'est
  * appliqué localement.
  *
- * <p>Report des réglages sur d'autres blocs du même type (P9_DESIGN §4.4), si le bloc en déclare ({@code Configurable#copyable}) :
- * « Copier » et « Coller » (copie conforme, d'un écran à l'autre ; « Coller » grisé tant que les réglages copiés ne viennent pas
- * d'un bloc de ce type), « Appliquer à tous » (réglages communs, sur toute la grille). Seule l'opération part
- * ({@link BlockSettingsPayload}), le serveur lit les réglages chez lui : un nombre en cours de saisie est donc appliqué d'abord.
- * Le résultat s'affiche {@value #NOTICE_TICKS} ticks dans un bandeau, à la place de l'état et du propriétaire.
+ * <p>Report des réglages sur d'autres blocs du même type ({@link SettingsCopyBar}) : « Copier », « Coller » et « Appliquer à tous ». Un
+ * nombre en cours de saisie est appliqué d'abord ; le bandeau du résultat prend la place de l'état et du propriétaire.
  */
-public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements ClientBlockScreens.StateListener {
+public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements SettingsCopyBar.Host {
 	private static final int WIDTH = 236;
 	private static final int HEIGHT = 232;
 	private static final int PAD = 8;
@@ -73,30 +65,6 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 	private static final int VALUE_WIDTH = WIDTH - PAD - VALUE_X;
 	/** Caractères au plus dans la case d'un nombre. */
 	private static final int NUMBER_MAX_LENGTH = 12;
-	/** Bandeau du résultat d'un report de réglages : entre le titre et la case du nom. */
-	private static final int NOTICE_X = 4;
-	private static final int NOTICE_Y = 17;
-	private static final int NOTICE_WIDTH = WIDTH - 2 * NOTICE_X;
-	private static final int NOTICE_HEIGHT = 21;
-	private static final int NOTICE_TEXT_WIDTH = WIDTH - 2 * PAD;
-	private static final int NOTICE_LINES = 2;
-	private static final int NOTICE_LINE_HEIGHT = 10;
-	private static final int NOTICE_TICKS = 100;
-	private static final int TOOLTIP_WIDTH = 190;
-	private static final int SETTINGS_BUTTON_HEIGHT = 11;
-
-	/** Bouton du report des réglages, coordonnées relatives au panneau. */
-	private record SettingsButton(BlockSettingsPayload.Op op, String key, int x, int y, int width) {
-	}
-
-	private static final List<SettingsButton> SETTINGS_BUTTONS = List.of(
-		new SettingsButton(BlockSettingsPayload.Op.COPY, "gui.spacecraft.config.copy", 57, FIELDS_LABEL_Y - 2, 42),
-		new SettingsButton(BlockSettingsPayload.Op.PASTE, "gui.spacecraft.config.paste", 102, FIELDS_LABEL_Y - 2, 42),
-		new SettingsButton(BlockSettingsPayload.Op.APPLY_ALL, "gui.spacecraft.config.apply_all", PAD, HEIGHT - 14, 92));
-
-	/** Résultat affiché dans le bandeau. */
-	private record Notice(Component text, int color) {
-	}
 
 	/** Pastille cliquable (groupe à retirer, groupe proposé), coordonnées relatives au panneau. */
 	private record Chip(String name, int x, int y, int width) {
@@ -118,15 +86,14 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 	private final Map<Integer, ConfigValue> values = new HashMap<>();
 	/** Champs nombre dont le joueur a changé le texte depuis que leur case a la main. */
 	private final Set<Integer> typedNumbers = new HashSet<>();
-	/** Champs que le bloc sait reporter : réglages communs, et rôle propre à sa place (« Coller » seulement). */
-	private int[] sharedFields = new int[0];
-	private int[] ownFields = new int[0];
-	private @Nullable Notice notice;
-	private int noticeTicks;
+	private final SettingsCopyBar settings;
 	private @Nullable Object structure;
 
 	public BlockConfigScreen(BlockConfigMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, WIDTH, HEIGHT);
+		// Bandeau entre le titre et la case du nom.
+		settings = new SettingsCopyBar(menu.containerId, 57, FIELDS_LABEL_Y - 2, new SettingsCopyBar.NoticeArea(4, 17, WIDTH - 8, 2))
+			.withApplyAll(PAD, HEIGHT - 14);
 		CompoundTag known = ClientBlockScreens.state(menu.containerId);
 		if (known != null) {
 			read(known);
@@ -139,7 +106,13 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 	}
 
 	@Override
+	public SettingsCopyBar settingsCopy() {
+		return settings;
+	}
+
+	@Override
 	public void onState(CompoundTag newState) {
+		settings.read(newState);
 		Object before = structure;
 		read(newState);
 		if (!Objects.equals(before, structure)) {
@@ -163,8 +136,6 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 		for (BlockConfigService.FieldValue value : BlockConfigService.values(newState)) {
 			values.put(value.id(), value.value());
 		}
-		sharedFields = newState.getIntArray(BlockConfigService.SHARED_FIELDS).orElse(new int[0]);
-		ownFields = newState.getIntArray(BlockConfigService.OWN_FIELDS).orElse(new int[0]);
 		List<String> groups = BlockConfigService.strings(newState, BlockConfigService.GROUPS);
 		List<String> known = BlockConfigService.strings(newState, BlockConfigService.KNOWN_GROUPS);
 		structure = List.of(newState.getBooleanOr(BlockConfigService.ON_OFF, true), groups, known,
@@ -262,13 +233,10 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 		}
 	}
 
-	/** Cases de nombre sans la main : elles reviennent à la valeur du serveur (saisie abandonnée sans Entrée). Bandeau : sa durée. */
+	/** Cases de nombre sans la main : elles reviennent à la valeur du serveur (saisie abandonnée sans Entrée). */
 	@Override
 	protected void containerTick() {
 		super.containerTick();
-		if (notice != null && --noticeTicks <= 0) {
-			notice = null;
-		}
 		for (Map.Entry<Integer, EditBox> entry : numberFields.entrySet()) {
 			if (entry.getValue().isFocused()) {
 				continue;
@@ -395,191 +363,20 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 		return state.getBooleanOr(BlockConfigService.ENABLED, true);
 	}
 
-	// --- Report des réglages sur d'autres blocs du même type -----------------------------------------------
-
-	/** Le bouton de cette opération est-il affiché (le bloc a-t-il des réglages à reporter ainsi) ? */
-	private boolean offers(BlockSettingsPayload.Op op) {
-		return sharedFields.length > 0 || op != BlockSettingsPayload.Op.APPLY_ALL && ownFields.length > 0;
-	}
-
-	/** Le bouton affiché répond-il au clic ? Seul « Coller » peut être grisé. */
-	private boolean active(BlockSettingsPayload.Op op) {
-		return op != BlockSettingsPayload.Op.PASTE || canPaste();
-	}
-
-	/** Les réglages copiés viennent-ils d'un bloc du même type que celui de l'écran ? */
-	public boolean canPaste() {
-		String copied = ClientBlockScreens.copiedBlock();
-		return offers(BlockSettingsPayload.Op.PASTE) && !copied.isEmpty() && copied.equals(state.getStringOr(BlockConfigService.BLOCK, ""));
-	}
-
-	/** Demande l'opération au serveur ; il lit les réglages chez lui, le nombre en cours de saisie doit donc lui parvenir avant. */
-	private void requestSettings(BlockSettingsPayload.Op op) {
-		if (op != BlockSettingsPayload.Op.PASTE && !applyTypedNumber()) {
-			showNotice(new Notice(Component.translatable("gui.spacecraft.config.bad_number"), BAD));
-			return;
-		}
-		ClientBlockScreens.sendSettings(menu.containerId, op);
-	}
-
-	@Override
-	public void onSettingsResult(SettingsCopyService.Result result) {
-		Component text = noticeText(result);
-		if (text != null) {
-			showNotice(new Notice(text, noticeColor(result)));
-		}
-	}
-
-	private void showNotice(Notice shown) {
-		notice = shown;
-		noticeTicks = NOTICE_TICKS;
-	}
-
-	private static @Nullable Component noticeText(SettingsCopyService.Result result) {
-		return switch (result.outcome()) {
-			case DONE -> switch (result.op()) {
-				case COPY -> Component.translatable("gui.spacecraft.config.copied");
-				case PASTE -> Component.translatable(result.refused() > 0 ? "gui.spacecraft.config.paste_refused"
-					: result.changed() > 0 ? "gui.spacecraft.config.pasted" : "gui.spacecraft.config.paste_same");
-				case APPLY_ALL -> appliedText(result);
-			};
-			case NO_TARGET -> Component.translatable("gui.spacecraft.config.apply_none");
-			case NOTHING_COPIED -> Component.translatable("gui.spacecraft.config.nothing_copied");
-			case OTHER_TYPE -> Component.translatable("gui.spacecraft.config.paste_other_type");
-			case DENIED -> Component.translatable("gui.spacecraft.config.settings_denied");
-			case RATE_LIMITED -> Component.translatable("gui.spacecraft.config.too_fast");
-			// Jamais envoyés au client.
-			case NO_MENU, NOT_COPYABLE -> null;
-		};
-	}
-
-	/** « Réglages appliqués à 5 blocs, 2 déjà réglés, 1 sans droit d'accès » : les comptes nuls sont tus. */
-	private static Component appliedText(SettingsCopyService.Result result) {
-		MutableComponent text = result.changed() > 0 ? counted("gui.spacecraft.config.applied", result.changed())
-			: Component.translatable("gui.spacecraft.config.applied_none");
-		if (result.unchanged() > 0) {
-			text.append(", ").append(counted("gui.spacecraft.config.already", result.unchanged()));
-		}
-		if (result.denied() > 0) {
-			text.append(", ").append(counted("gui.spacecraft.config.denied", result.denied()));
-		}
-		if (result.refused() > 0) {
-			text.append(", ").append(counted("gui.spacecraft.config.refused", result.refused()));
-		}
-		if (result.skipped() > 0) {
-			text.append(", ").append(Component.translatable("gui.spacecraft.config.limit"));
-		}
-		return text;
-	}
-
-	/** Texte au singulier ({@code clé_one}) ou au pluriel ({@code clé_many}). */
-	private static MutableComponent counted(String key, int count) {
-		return Component.translatable(key + (count == 1 ? "_one" : "_many"), count);
-	}
-
-	private static int noticeColor(SettingsCopyService.Result result) {
-		if (result.outcome() != SettingsCopyService.Outcome.DONE) {
-			return result.outcome() == SettingsCopyService.Outcome.DENIED ? BAD : AMBER;
-		}
-		if (result.denied() + result.refused() + result.skipped() > 0) {
-			return AMBER;
-		}
-		return result.op() == BlockSettingsPayload.Op.COPY || result.changed() > 0 ? GOOD : TEXT;
-	}
-
-	/** Lignes du bandeau, {@value #NOTICE_LINES} au plus : la dernière est coupée si le texte est plus long (entier en infobulle). */
-	private List<String> noticeLines(Component text) {
-		List<FormattedText> lines = font.splitIgnoringLanguage(text, NOTICE_TEXT_WIDTH);
-		List<String> shown = new ArrayList<>();
-		for (int i = 0; i < Math.min(NOTICE_LINES, lines.size()); i++) {
-			String line = lines.get(i).getString();
-			boolean cut = i == NOTICE_LINES - 1 && lines.size() > NOTICE_LINES;
-			shown.add(cut ? LogicUi.trim(font, line + "…", NOTICE_TEXT_WIDTH) : line);
-		}
-		return shown;
-	}
-
-	/** Infobulle sous la souris (boutons du report, bandeau coupé), vide s'il n'y en a pas. */
-	private List<Component> settingsTooltip(int mouseX, int mouseY) {
-		for (SettingsButton settings : SETTINGS_BUTTONS) {
-			if (offers(settings.op()) && inArea(settings.x(), settings.y(), settings.width(), SETTINGS_BUTTON_HEIGHT, mouseX, mouseY)) {
-				return switch (settings.op()) {
-					case COPY -> List.of(Component.translatable("gui.spacecraft.config.copy_tip"));
-					case PASTE -> pasteTooltip();
-					case APPLY_ALL -> List.of(Component.translatable("gui.spacecraft.config.apply_all_tip", String.join(", ", fieldNames(sharedFields))),
-						keptText(fieldNames(ownFields)));
-				};
-			}
-		}
-		if (notice != null && inArea(NOTICE_X, NOTICE_Y, NOTICE_WIDTH, NOTICE_HEIGHT, mouseX, mouseY)
-			&& font.splitIgnoringLanguage(notice.text(), NOTICE_TEXT_WIDTH).size() > NOTICE_LINES) {
-			return List.of(notice.text());
-		}
-		return List.of();
-	}
-
-	/** « Coller » : ce qu'il reporte, rôle propre compris ; ou pourquoi il est grisé. */
-	private List<Component> pasteTooltip() {
-		if (!canPaste()) {
-			return List.of(Component.translatable(ClientBlockScreens.copiedBlock().isEmpty() ? "gui.spacecraft.config.nothing_copied"
-				: "gui.spacecraft.config.paste_other_type"));
-		}
-		List<Component> lines = new ArrayList<>();
-		lines.add(Component.translatable("gui.spacecraft.config.paste_tip"));
-		if (ownFields.length > 0) {
-			lines.add(Component.translatable("gui.spacecraft.config.paste_own", String.join(", ", fieldNames(ownFields))));
-		}
-		lines.add(keptText(List.of()));
-		return lines;
-	}
-
-	/** Ce que chaque bloc garde pour lui : nom, groupes, marche/arrêt s'il en a une, et ces champs. */
-	private Component keptText(List<String> fieldNames) {
-		List<String> kept = new ArrayList<>();
-		kept.add(inSentence("gui.spacecraft.config.name"));
-		kept.add(inSentence("gui.spacecraft.config.groups"));
-		if (onOff()) {
-			kept.add(inSentence("gui.spacecraft.config.enabled"));
-		}
-		kept.addAll(fieldNames);
-		return Component.translatable("gui.spacecraft.config.kept", String.join(", ", kept)).withStyle(ChatFormatting.GRAY);
-	}
-
-	/** Noms de ces champs, dans l'ordre de l'écran. */
-	private List<String> fieldNames(int[] ids) {
-		return allFields.stream().filter(field -> Arrays.stream(ids).anyMatch(id -> id == field.id())).map(field -> inSentence(field.key())).toList();
-	}
-
-	/** Libellé à glisser dans une phrase : sans son unité entre parenthèses, initiale en minuscule. */
-	private static String inSentence(String key) {
-		String label = Component.translatable(key).getString().replaceFirst("\\s*\\([^)]*\\)$", "");
-		return label.isEmpty() ? label : label.substring(0, 1).toLowerCase(Locale.ROOT) + label.substring(1);
-	}
-
-	/** Texte entier du bandeau affiché, ou null (tests). */
-	public @Nullable Component settingsNotice() {
-		return notice == null ? null : notice.text();
-	}
-
-	/** Centre du bouton de cette opération, coordonnées absolues d'interface ; null s'il n'est pas affiché (tests). */
-	public int @Nullable [] settingsButtonCenter(BlockSettingsPayload.Op op) {
-		for (SettingsButton settings : SETTINGS_BUTTONS) {
-			if (settings.op() == op && offers(op)) {
-				return new int[] {leftPos + settings.x() + settings.width() / 2, topPos + settings.y() + SETTINGS_BUTTON_HEIGHT / 2};
-			}
-		}
-		return null;
-	}
-
-	/** Largeur du bouton de cette opération (tests). */
-	public static int settingsButtonWidth(BlockSettingsPayload.Op op) {
-		return SETTINGS_BUTTONS.stream().filter(settings -> settings.op() == op).mapToInt(SettingsButton::width).findFirst().orElseThrow();
-	}
-
 	/** Centre de la case d'un nombre, coordonnées absolues d'interface ; null s'il n'est pas sur la page affichée (tests). */
 	public int @Nullable [] numberFieldCenter(int fieldId) {
 		EditBox box = numberFields.get(fieldId);
 		return box == null ? null : new int[] {box.getX() + box.getWidth() / 2, box.getY() + box.getHeight() / 2};
+	}
+
+	/** Centre du bouton d'un champ à choix, coordonnées absolues d'interface ; null s'il n'est pas sur la page affichée (tests). */
+	public int @Nullable [] choiceFieldCenter(int fieldId) {
+		for (int i = 0; i < fields.size(); i++) {
+			if (fields.get(i).id() == fieldId && fields.get(i).type() == ConfigType.CHOICE) {
+				return new int[] {leftPos + VALUE_X + VALUE_WIDTH / 2, topPos + FIELDS_Y + i * FIELD_ROW + BUTTON_HEIGHT / 2};
+			}
+		}
+		return null;
 	}
 
 	// --- Dessin -----------------------------------------------------------------------------------------
@@ -587,12 +384,6 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 	@Override
 	protected void extractPanelContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		int applyX = WIDTH - PAD - BUTTON_WIDTH;
-		if (notice != null) {
-			int x = leftPos + NOTICE_X;
-			int y = topPos + NOTICE_Y;
-			graphics.fill(x, y, x + NOTICE_WIDTH, y + NOTICE_HEIGHT, PANEL_INSET);
-			graphics.fill(x, y, x + 2, y + NOTICE_HEIGHT, notice.color());
-		}
 		button(graphics, applyX, NAME_Y, BUTTON_WIDTH, BUTTON_HEIGHT, mouseX, mouseY, false);
 		if (onOff()) {
 			button(graphics, PAD, TOGGLE_Y, BUTTON_WIDTH * 2, BUTTON_HEIGHT, mouseX, mouseY, enabled());
@@ -609,19 +400,20 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 			button(graphics, WIDTH - PAD - 2 * STEP - 2, FIELDS_LABEL_Y - 2, STEP, 11, mouseX, mouseY, false);
 			button(graphics, WIDTH - PAD - STEP, FIELDS_LABEL_Y - 2, STEP, 11, mouseX, mouseY, false);
 		}
-		for (SettingsButton settings : SETTINGS_BUTTONS) {
-			if (offers(settings.op())) {
-				// Grisé : une souris hors de l'écran, pour ne jamais l'éclairer au survol.
-				button(graphics, settings.x(), settings.y(), settings.width(), SETTINGS_BUTTON_HEIGHT, active(settings.op()) ? mouseX : Integer.MIN_VALUE,
-					mouseY, false);
-			}
-		}
+		settings.extract(graphics, font, leftPos, topPos, mouseX, mouseY);
 		for (int i = 0; i < fields.size(); i++) {
 			ConfigField field = fields.get(i);
 			int y = FIELDS_Y + i * FIELD_ROW;
 			switch (field.type()) {
-				case BOOL, CHOICE -> button(graphics, VALUE_X, y, VALUE_WIDTH, BUTTON_HEIGHT, mouseX, mouseY,
-					field.type() == ConfigType.BOOL && values.get(field.id()) instanceof ConfigValue.Bool bool && bool.value());
+				case BOOL, CHOICE -> {
+					button(graphics, VALUE_X, y, VALUE_WIDTH, BUTTON_HEIGHT, mouseX, mouseY,
+						field.type() == ConfigType.BOOL && values.get(field.id()) instanceof ConfigValue.Bool bool && bool.value());
+					if (inArea(VALUE_X, y, VALUE_WIDTH, BUTTON_HEIGHT, mouseX, mouseY)) {
+						// Toutes les valeurs du choix, pas seulement la choisie : un clic de trop ne surprend pas.
+						SettingsCopyBar.tooltip(graphics, font, field.options().stream().map(option -> LogicUi.extra(option, "tip")).filter(Objects::nonNull)
+							.toList(), mouseX, mouseY);
+					}
+				}
 				case NUMBER -> {
 					button(graphics, VALUE_X, y, STEP, BUTTON_HEIGHT, mouseX, mouseY, false);
 					button(graphics, WIDTH - PAD - STEP, y, STEP, BUTTON_HEIGHT, mouseX, mouseY, false);
@@ -637,28 +429,6 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 		graphics.fill(leftPos + chip.x() - 1, topPos + chip.y() - 1, leftPos + chip.x() + chip.width() + 1, topPos + chip.y() + CHIP_HEIGHT + 1,
 			hovered ? AMBER : edge);
 		graphics.fill(leftPos + chip.x(), topPos + chip.y(), leftPos + chip.x() + chip.width(), topPos + chip.y() + CHIP_HEIGHT, PANEL_INSET);
-	}
-
-	@Override
-	protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-		super.extractTooltip(graphics, mouseX, mouseY);
-		List<FormattedCharSequence> lines = new ArrayList<>();
-		for (Component text : settingsTooltip(mouseX, mouseY)) {
-			lines.addAll(font.split(text, TOOLTIP_WIDTH));
-		}
-		if (!lines.isEmpty()) {
-			graphics.setTooltipForNextFrame(font, lines, mouseX, mouseY);
-		}
-	}
-
-	/** Texte du bandeau, centré en hauteur. */
-	private void noticeLabel(GuiGraphicsExtractor graphics, Notice shown) {
-		List<String> lines = noticeLines(shown.text());
-		int y = NOTICE_Y + (NOTICE_HEIGHT - lines.size() * NOTICE_LINE_HEIGHT + 2) / 2;
-		for (String line : lines) {
-			graphics.text(font, line, PAD, y, shown.color(), false);
-			y += NOTICE_LINE_HEIGHT;
-		}
 	}
 
 	/** État, propriétaire et libellé du nom : la zone que prend le bandeau d'un résultat. */
@@ -698,9 +468,7 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 			graphics.text(font, Component.translatable("gui.spacecraft.config.loading"), PAD, 19, TEXT_DIM, false);
 			return;
 		}
-		if (notice != null) {
-			noticeLabel(graphics, notice);
-		} else {
+		if (!settings.showsNotice()) {
 			statusLabels(graphics);
 		}
 		int applyX = WIDTH - PAD - BUTTON_WIDTH;
@@ -737,13 +505,14 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 			buttonLabel(graphics, Component.literal("<"), WIDTH - PAD - 2 * STEP - 2, FIELDS_LABEL_Y - 2, STEP, 11, TEXT);
 			buttonLabel(graphics, Component.literal(">"), WIDTH - PAD - STEP, FIELDS_LABEL_Y - 2, STEP, 11, TEXT);
 		}
-		for (SettingsButton settings : SETTINGS_BUTTONS) {
-			if (offers(settings.op())) {
-				buttonLabel(graphics, Component.translatable(settings.key()), settings.x(), settings.y(), settings.width(), SETTINGS_BUTTON_HEIGHT,
-					active(settings.op()) ? TEXT : TEXT_DIM);
+		List<InfoLine> info = new ArrayList<>();
+		for (ConfigField field : fields) {
+			Component note = field.type() == ConfigType.CHOICE ? LogicUi.extra(chosen(field), "note") : null;
+			if (note != null) {
+				info.add(new InfoLine(note, AMBER));
 			}
 		}
-		List<InfoLine> info = infoLines(state.getCompoundOrEmpty(BlockConfigService.CUSTOM));
+		info.addAll(infoLines(state.getCompoundOrEmpty(BlockConfigService.CUSTOM)));
 		if (fields.isEmpty() && info.isEmpty()) {
 			graphics.text(font, Component.translatable("gui.spacecraft.config.no_settings"), PAD, FIELDS_Y + 3, TEXT_DIM, false);
 		}
@@ -763,11 +532,7 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 			switch (field.type()) {
 				case BOOL -> buttonLabel(graphics, Component.translatable(value instanceof ConfigValue.Bool bool && bool.value()
 					? "gui.spacecraft.config.yes" : "gui.spacecraft.config.no"), VALUE_X, y, VALUE_WIDTH, BUTTON_HEIGHT, TEXT);
-				case CHOICE -> {
-					int index = value instanceof ConfigValue.Num num ? (int) num.value() : 0;
-					String key = index >= 0 && index < field.options().size() ? field.options().get(index) : "?";
-					buttonLabel(graphics, Component.translatable(key), VALUE_X, y, VALUE_WIDTH, BUTTON_HEIGHT, AMBER);
-				}
+				case CHOICE -> buttonLabel(graphics, Component.translatable(chosen(field)), VALUE_X, y, VALUE_WIDTH, BUTTON_HEIGHT, AMBER);
 				case NUMBER -> {
 					// La valeur est dans la case de saisie du champ (numberFields), entre les deux boutons.
 					buttonLabel(graphics, Component.literal("−"), VALUE_X, y, STEP, BUTTON_HEIGHT, TEXT);
@@ -788,6 +553,12 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 		}
 	}
 
+	/** Clé de la valeur choisie d'un champ à choix. */
+	private String chosen(ConfigField field) {
+		int index = values.get(field.id()) instanceof ConfigValue.Num num ? (int) num.value() : 0;
+		return index >= 0 && index < field.options().size() ? field.options().get(index) : "?";
+	}
+
 	private static String format(double value) {
 		return value == Math.rint(value) && Math.abs(value) < 1.0e9 ? Long.toString((long) value) : String.format(Locale.ROOT, "%.2f", value);
 	}
@@ -796,15 +567,23 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() == 0 && hasState && handleClick(event)) {
+		boolean copied = settings.mouseClicked(event, this::beforeCopy);
+		if (copied || event.button() == 0 && hasState && handleClick(event)) {
 			// Un bouton de l'écran rend la main à la case d'un nombre en cours de saisie (elle suit de nouveau le serveur).
 			if (getFocused() instanceof EditBox box && numberFields.containsValue(box)) {
 				setFocused(null);
 			}
-			click();
+			if (!copied) {
+				click();
+			}
 			return true;
 		}
 		return super.mouseClicked(event, doubleClick);
+	}
+
+	/** Le serveur lit les réglages chez lui : le nombre en cours de saisie doit lui parvenir avant « Copier » et « Appliquer à tous ». */
+	private @Nullable Component beforeCopy(BlockSettingsPayload.Op op) {
+		return op == BlockSettingsPayload.Op.PASTE || applyTypedNumber() ? null : Component.translatable("gui.spacecraft.config.bad_number");
 	}
 
 	private boolean handleClick(MouseButtonEvent event) {
@@ -818,13 +597,6 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 		if (pages() > 1 && inArea(WIDTH - PAD - STEP, FIELDS_LABEL_Y - 2, STEP, 11, mx, my)) {
 			turnPage(1);
 			return true;
-		}
-		for (SettingsButton settings : SETTINGS_BUTTONS) {
-			if (offers(settings.op()) && active(settings.op())
-				&& inArea(settings.x(), settings.y(), settings.width(), SETTINGS_BUTTON_HEIGHT, mx, my)) {
-				requestSettings(settings.op());
-				return true;
-			}
 		}
 		if (inArea(applyX, NAME_Y, BUTTON_WIDTH, BUTTON_HEIGHT, mx, my) && name != null) {
 			send(CommonConfig.NAME, new ConfigValue.Text(name.getValue()));
@@ -936,7 +708,7 @@ public class BlockConfigScreen extends SEScreen<BlockConfigMenu> implements Clie
 
 	private void click() {
 		if (minecraft != null) {
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SESound.UI_CLICK.event(), 1.0F));
 		}
 	}
 

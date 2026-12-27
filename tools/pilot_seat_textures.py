@@ -4,6 +4,10 @@
 Textures des sièges ouverts du mod « SpaceCraft » (modid spacecraft) : siège de pilotage (pilot_seat) et siège passager
 (passenger_seat : même socle, même structure et même dossier ; cuir bleu et accoudoirs nus à lui).
 
+ANCIENS SIÈGES : redessinés le 2026-12-24 (tools/maquettes/<siège>.json, peintres pilot_seat et passenger_seat de tools/art_pilotage.py),
+ils n'utilisent plus ces textures, gardées dans le mod ; leurs gabarits écrits à la main sont conservés dans tools/maquettes/anciens_sieges,
+pour ce script et ses tests.
+
 Ce script ne redéfinit ni la palette ni les primitives : il importe tools/gen_textures.py par son chemin
 (variable d'environnement SPACECRAFT_TOOLS, sinon le dossier de ce script) et en réutilise les couleurs (INK, STEEL_*,
 AMBER_*, COPPER_*, LED_*), les fonctions (panel, bevel, bolt, rivet, hazard, vent, wear, rng_for...) et la fabrique des
@@ -43,8 +47,9 @@ ROOT = os.path.dirname(HERE)
 TOOLS_DIR = os.environ.get("SPACECRAFT_TOOLS", HERE)
 ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "spacecraft")
 DEFAULT_OUT = os.path.join(ASSETS, "textures", "block")
-DEFAULT_MODEL = os.path.join(ASSETS, "models", "block", "template_pilot_seat.json")
-PASSENGER_MODEL = os.path.join(ASSETS, "models", "block", "template_passenger_seat.json")
+ANCIENS = os.path.join(ROOT, "tools", "maquettes", "anciens_sieges")
+DEFAULT_MODEL = os.path.join(ANCIENS, "template_pilot_seat.json")
+PASSENGER_MODEL = os.path.join(ANCIENS, "template_passenger_seat.json")
 DEFAULT_PREVIEW_DIR = os.path.join(ROOT, "docs")
 if not os.path.isfile(os.path.join(TOOLS_DIR, "gen_textures.py")):
     raise SystemExit("gen_textures.py introuvable dans " + TOOLS_DIR + " (definir la variable SPACECRAFT_TOOLS)")

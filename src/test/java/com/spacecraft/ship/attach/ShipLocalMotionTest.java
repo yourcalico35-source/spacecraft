@@ -8,6 +8,7 @@ import com.spacecraft.ship.storage.ShipBlockStorage;
 import com.spacecraft.survival.jetpack.JetpackMotion;
 import com.spacecraft.survival.orientation.BodyOrientation;
 import java.util.Locale;
+import java.util.Random;
 import java.util.UUID;
 import net.minecraft.SharedConstants;
 import net.minecraft.server.Bootstrap;
@@ -177,6 +178,132 @@ class ShipLocalMotionTest {
 			ShipLocalMotion.step(storage, steep, params45, ShipLocalMotion.Input.NONE);
 		}
 		assertTrue(steep.feet.z > 1.0, "glisse sur 45° : " + steep.feet.z);
+	}
+
+	/** Dans le champ d'un vaisseau : debout et marche ordinaire jusqu'à 45°, au pas près de celle à plat ; glissade au-delà. */
+	@Test
+	void fieldGripHoldsUpTo45Degrees() {
+		ShipBlockStorage storage = floor(Blocks.STONE.defaultBlockState());
+		for (int degrees : new int[] {30, 45}) {
+			ShipAttachment still = standing(0.5, 0.5);
+			ShipAttachment walking = standing(0.5, 0.5);
+			ShipAttachment flat = standing(0.5, 0.5);
+			ShipLocalMotion.Params tilted = params(0.1F, tilted(degrees), false, false, false).withField(1.0);
+			ShipLocalMotion.Params straight = params(0.1F, GRAVITY, false, false, false);
+			ShipLocalMotion.Input uphill = new ShipLocalMotion.Input(0.0F, -0.98F, false, 0);
+			for (int tick = 0; tick < 40; tick++) {
+				ShipLocalMotion.step(storage, still, tilted, ShipLocalMotion.Input.NONE);
+				ShipLocalMotion.step(storage, walking, tilted, uphill);
+				ShipLocalMotion.step(storage, flat, straight, uphill);
+			}
+			assertEquals(0.5, still.feet.z, 1.0e-12, "immobile sur " + degrees + "°");
+			assertTrue(still.onGround && walking.onGround);
+			assertEquals(flat.feet.z, walking.feet.z, 1.0e-9, "marche sur " + degrees + "° comme à plat");
+		}
+		ShipAttachment steep = standing(0.5, 0.5);
+		for (int tick = 0; tick < 40; tick++) {
+			ShipLocalMotion.step(storage, steep, params(0.1F, tilted(60), false, false, false).withField(1.0), ShipLocalMotion.Input.NONE);
+		}
+		assertTrue(steep.feet.z > 1.0, "glisse sur 60° : " + steep.feet.z);
+	}
+
+	/** Vitesse et place d'un joueur en l'air, sans aucun bloc autour, après {@code ticks} ticks. */
+	private static ShipAttachment fallen(ShipLocalMotion.Params params, Vec3 velocity, int ticks) {
+		ShipAttachment state = new ShipAttachment(1, UUID.randomUUID(), Vec3.ZERO, 0.0F, 0.0F);
+		state.velocity = velocity;
+		for (int tick = 0; tick < ticks; tick++) {
+			ShipLocalMotion.step(new ShipBlockStorage(), state, params, ShipLocalMotion.Input.NONE);
+		}
+		return state;
+	}
+
+	/** Dans le champ d'un vaisseau, on tombe tout droit dans le sens de la gravité, aussi loin et aussi vite que vers le bas. */
+	@Test
+	void aFallInAFieldFollowsGravity() {
+		for (int degrees : new int[] {5, 30, 45, 60, 90, 135, 180, -45}) {
+			Vec3 way = tilted(degrees).scale(1.0 / 0.08);
+			for (int ticks : new int[] {10, 20, 40}) {
+				ShipAttachment state = fallen(params(0.1F, tilted(degrees), false, false, false).withField(1.0), Vec3.ZERO, ticks);
+				ShipAttachment straight = fallen(params(0.1F, GRAVITY, false, false, false), Vec3.ZERO, ticks);
+				assertEquals(0.0, state.feet.distanceTo(way.scale(-straight.feet.y)), 1.0e-9, degrees + "°, " + ticks + " ticks : " + state.feet);
+				assertEquals(0.0, state.velocity.distanceTo(way.scale(-straight.velocity.y)), 1.0e-9, "vitesse à " + degrees + "°");
+			}
+		}
+	}
+
+	/** Gravité droite, vers le bas comme vers le haut : le champ ne change pas un bit, ni en l'air, ni au sol, ni au saut. */
+	@Test
+	void aStraightFieldChangesNothing() {
+		ShipBlockStorage storage = floor(Blocks.STONE.defaultBlockState());
+		Random random = new Random(26);
+		for (int round = 0; round < 200; round++) {
+			Vec3 gravity = round % 2 == 0 ? GRAVITY : GRAVITY.scale(-1.0);
+			double field = round % 3 == 0 ? 1.0 : random.nextDouble();
+			ShipAttachment without = standing(0.5, 0.5);
+			ShipAttachment with = new ShipAttachment(1, without.shipUuid, without.feet, 0.0F, 0.0F);
+			with.onGround = true;
+			with.velocity = without.velocity;
+			for (int tick = 0; tick < 40; tick++) {
+				ShipLocalMotion.Input input = new ShipLocalMotion.Input(random.nextFloat() - 0.5F, random.nextFloat() - 0.5F, false, 0);
+				boolean jump = without.onGround && random.nextInt(4) == 0;
+				without.jumpRequested = jump;
+				with.jumpRequested = jump;
+				ShipLocalMotion.step(storage, without, params(0.1F, gravity, false, false, false), input);
+				ShipLocalMotion.step(storage, with, params(0.1F, gravity, false, false, false).withField(field), input);
+				assertEquals(without.feet, with.feet, "tirage " + round + ", tick " + tick);
+				assertEquals(without.velocity, with.velocity, "tirage " + round + ", tick " + tick);
+			}
+		}
+	}
+
+	/** De 0° à 5° : la chute change peu à peu, sans saut, même avec de l'élan. */
+	@Test
+	void theFallChangesSmoothlyFromStraightToTilted() {
+		Vec3 thrown = new Vec3(0.2, 0.3, -0.15);
+		Vec3 straight = fallen(params(0.1F, GRAVITY, false, false, false).withField(1.0), thrown, 40).feet;
+		double before = 0.0;
+		for (double degrees : new double[] {1.0e-6, 0.001, 0.1, 1.0, 2.0, 5.0}) {
+			double gap = fallen(params(0.1F, tilted(degrees), false, false, false).withField(1.0), thrown, 40).feet.distanceTo(straight);
+			assertTrue(gap > before && gap < 60.0 * Math.toRadians(degrees), "écart à " + degrees + "° : " + gap);
+			before = gap;
+		}
+	}
+
+	/** Sans champ de vaisseau, en vol créatif ou en lévitation : la traînée de vanilla, même de biais. L'échelle : {@code GravityAngleGameTests}. */
+	@Test
+	void onlyAFreeFallInAFieldChangesItsDrag() {
+		Vec3 thrown = new Vec3(0.1, -0.2, 0.3);
+		Vec3 pull = tilted(45);
+		ShipAttachment free = fallen(params(0.1F, pull, false, false, false), thrown, 1);
+		assertEquals(new Vec3((thrown.x + pull.x) * 0.91F, (thrown.y + pull.y) * 0.98F, (thrown.z + pull.z) * 0.91F), free.velocity, "sans champ");
+		ShipLocalMotion.Params flying = params(0.1F, pull, false, false, true);
+		assertEquals(fallen(flying, thrown, 10).feet, fallen(flying.withField(1.0), thrown, 10).feet, "vol créatif");
+		ShipLocalMotion.Params levitating = new ShipLocalMotion.Params(0.6F, 1.8F, 0.6F, pull, 0.1F, 0.02F, 0.05F, 0.42F, 0.0F, false, false, false, 0.0F, 0,
+			false, null);
+		assertEquals(fallen(levitating, thrown, 10).feet, fallen(levitating.withField(1.0), thrown, 10).feet, "lévitation");
+		// Champs qui s'annulent aux arrondis près : aucune direction, aucune vitesse aberrante.
+		Vec3 rest = fallen(params(0.1F, new Vec3(1.0e-17, 0.0, -1.0e-17), false, false, false).withField(1.0), thrown, 10).velocity;
+		assertTrue(Double.isFinite(rest.x) && Double.isFinite(rest.y) && Double.isFinite(rest.z), "gravité presque nulle : " + rest);
+	}
+
+	/** Saut sur un pont penché de 30° dans un champ : la hauteur habituelle, à un dixième de bloc près, et on retombe sur le pont, en aval. */
+	@Test
+	void aJumpOnATiltedDeckLandsBackOnIt() {
+		ShipBlockStorage storage = floor(Blocks.STONE.defaultBlockState());
+		ShipAttachment state = standing(0.5, 0.5);
+		ShipLocalMotion.Params params = params(0.1F, tilted(30), false, false, false).withField(1.0);
+		state.jumpRequested = true;
+		double apex = 0.0;
+		int landed = -1;
+		for (int tick = 1; tick <= 40; tick++) {
+			ShipLocalMotion.step(storage, state, params, ShipLocalMotion.Input.NONE);
+			apex = Math.max(apex, state.feet.y - FLOOR_TOP);
+			landed = landed < 0 && state.onGround ? tick : landed;
+		}
+		assertEquals(1.2522, apex, 0.1, "sommet");
+		assertTrue(landed >= 11 && landed <= 14, "retombé au tick " + landed);
+		assertTrue(state.onGround && state.feet.z > 2.0 && state.feet.z < 3.5, "sur le pont, en aval : " + state.feet);
+		assertEquals(FLOOR_TOP, state.feet.y, 1.0e-9);
 	}
 
 	@Test

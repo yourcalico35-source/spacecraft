@@ -1,0 +1,1178 @@
+{
+	"__comment": "Gabarit de la case 130 de refinery, état active=true, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "tête avant 2 [130]",
+			"from": [
+				10,
+				0,
+				0
+			],
+			"to": [
+				16,
+				9,
+				6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						7,
+						6,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						10,
+						7,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						10,
+						7,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						7,
+						6,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						10,
+						0,
+						16,
+						6
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "lisse 1 [130]",
+			"from": [
+				0,
+				3,
+				0.5
+			],
+			"to": [
+				10,
+				7,
+				4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						9,
+						16,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						9,
+						10,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0.5,
+						10,
+						4
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						12,
+						10,
+						15.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "lisse de flanc 2 [130]",
+			"from": [
+				12,
+				3,
+				6
+			],
+			"to": [
+				15.5,
+				7,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						9,
+						10,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						6,
+						9,
+						16,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						12,
+						6,
+						15.5,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						12,
+						0,
+						15.5,
+						10
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "plateforme [130]",
+			"from": [
+				0,
+				4,
+				4
+			],
+			"to": [
+				12,
+				5,
+				16
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						4,
+						12,
+						16
+					],
+					"texture": "#se_grate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						12,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "gorge, pan 4 5 [48] [130]",
+			"from": [
+				-2.3446,
+				0,
+				23.75
+			],
+			"to": [
+				2.3446,
+				4,
+				24.75
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-2,
+					16
+				],
+				"axis": "y",
+				"angle": 120
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						12,
+						4.6892,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "gorge, pan 5 6 [48] [130]",
+			"from": [
+				-2.3446,
+				0,
+				23.75
+			],
+			"to": [
+				2.3446,
+				4,
+				24.75
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-2,
+					16
+				],
+				"axis": "y",
+				"angle": 150
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						12,
+						4.6892,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "gorge, pan 6 7 [48] [130]",
+			"from": [
+				-2.3446,
+				0,
+				23.75
+			],
+			"to": [
+				2.3446,
+				4,
+				24.75
+			],
+			"rotation": {
+				"origin": [
+					0,
+					-2,
+					16
+				],
+				"axis": "y",
+				"angle": 180
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						12,
+						4.6892,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "feu de cheminée lit 1 [130]",
+			"from": [
+				6.0058,
+				12,
+				7.6
+			],
+			"to": [
+				7.9942,
+				14.75,
+				12.4
+			],
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						14,
+						0,
+						15.9884,
+						4.8
+					],
+					"texture": "#melt"
+				}
+			}
+		},
+		{
+			"name": "feu de cheminée lit 2 [130]",
+			"from": [
+				6.0058,
+				12,
+				7.6
+			],
+			"to": [
+				7.9942,
+				14.75,
+				12.4
+			],
+			"rotation": {
+				"origin": [
+					7,
+					12,
+					10
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						14,
+						0,
+						15.9884,
+						4.8
+					],
+					"texture": "#melt"
+				}
+			}
+		},
+		{
+			"name": "feu de cheminée lit 3 [130]",
+			"from": [
+				6.0058,
+				12,
+				7.6
+			],
+			"to": [
+				7.9942,
+				14.75,
+				12.4
+			],
+			"rotation": {
+				"origin": [
+					7,
+					12,
+					10
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						14,
+						0,
+						15.9884,
+						4.8
+					],
+					"texture": "#melt"
+				}
+			}
+		},
+		{
+			"name": "feu de cheminée lit 4 [130]",
+			"from": [
+				6.0058,
+				12,
+				7.6
+			],
+			"to": [
+				7.9942,
+				14.75,
+				12.4
+			],
+			"rotation": {
+				"origin": [
+					7,
+					12,
+					10
+				],
+				"axis": "y",
+				"angle": 135
+			},
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						14,
+						0,
+						15.9884,
+						4.8
+					],
+					"texture": "#melt"
+				}
+			}
+		},
+		{
+			"name": "cheminée, pan 0 1 [130]",
+			"from": [
+				5.7573,
+				5,
+				12
+			],
+			"to": [
+				8.2427,
+				13,
+				13
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						5.7573,
+						3,
+						8.2427,
+						11
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "cheminée, pan 1 2 [130]",
+			"from": [
+				5.7573,
+				5,
+				12
+			],
+			"to": [
+				8.2427,
+				13,
+				13
+			],
+			"rotation": {
+				"origin": [
+					7,
+					5,
+					10
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						5.7573,
+						3,
+						8.2427,
+						11
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "cheminée, pan 2 3 [130]",
+			"from": [
+				5.7573,
+				5,
+				12
+			],
+			"to": [
+				8.2427,
+				13,
+				13
+			],
+			"rotation": {
+				"origin": [
+					7,
+					5,
+					10
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						5.7573,
+						3,
+						8.2427,
+						11
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "cheminée, pan 3 4 [130]",
+			"from": [
+				5.7573,
+				5,
+				12
+			],
+			"to": [
+				8.2427,
+				13,
+				13
+			],
+			"rotation": {
+				"origin": [
+					7,
+					5,
+					10
+				],
+				"axis": "y",
+				"angle": 135
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						5.7573,
+						3,
+						8.2427,
+						11
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "cheminée, pan 4 5 [130]",
+			"from": [
+				5.7573,
+				5,
+				12
+			],
+			"to": [
+				8.2427,
+				13,
+				13
+			],
+			"rotation": {
+				"origin": [
+					7,
+					5,
+					10
+				],
+				"axis": "y",
+				"angle": 180
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						5.7573,
+						3,
+						8.2427,
+						11
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "cheminée, pan 5 6 [130]",
+			"from": [
+				5.7573,
+				5,
+				12
+			],
+			"to": [
+				8.2427,
+				13,
+				13
+			],
+			"rotation": {
+				"origin": [
+					7,
+					5,
+					10
+				],
+				"axis": "y",
+				"angle": 225
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						5.7573,
+						3,
+						8.2427,
+						11
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "cheminée, pan 6 7 [130]",
+			"from": [
+				5.7573,
+				5,
+				12
+			],
+			"to": [
+				8.2427,
+				13,
+				13
+			],
+			"rotation": {
+				"origin": [
+					7,
+					5,
+					10
+				],
+				"axis": "y",
+				"angle": 270
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						5.7573,
+						3,
+						8.2427,
+						11
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "cheminée, pan 7 8 [130]",
+			"from": [
+				5.7573,
+				5,
+				12
+			],
+			"to": [
+				8.2427,
+				13,
+				13
+			],
+			"rotation": {
+				"origin": [
+					7,
+					5,
+					10
+				],
+				"axis": "y",
+				"angle": 315
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						5.7573,
+						3,
+						8.2427,
+						11
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "chapeau de cheminée 1 [130]",
+			"from": [
+				5.2395,
+				12,
+				12.4
+			],
+			"to": [
+				8.7605,
+				15.5,
+				14.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7.2395,
+						0.5,
+						10.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						5.2395,
+						0.5,
+						8.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "chapeau de cheminée 2 [130]",
+			"from": [
+				5.2395,
+				12,
+				12.4
+			],
+			"to": [
+				8.7605,
+				15.5,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					7,
+					12,
+					10
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.2395,
+						0.5,
+						10.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						5.2395,
+						0.5,
+						8.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "chapeau de cheminée 3 [130]",
+			"from": [
+				5.2395,
+				12,
+				12.4
+			],
+			"to": [
+				8.7605,
+				15.5,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					7,
+					12,
+					10
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.2395,
+						0.5,
+						10.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						5.2395,
+						0.5,
+						8.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "chapeau de cheminée 4 [130]",
+			"from": [
+				5.2395,
+				12,
+				12.4
+			],
+			"to": [
+				8.7605,
+				15.5,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					7,
+					12,
+					10
+				],
+				"axis": "y",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.2395,
+						0.5,
+						10.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						5.2395,
+						0.5,
+						8.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "chapeau de cheminée 5 [130]",
+			"from": [
+				5.2395,
+				12,
+				12.4
+			],
+			"to": [
+				8.7605,
+				15.5,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					7,
+					12,
+					10
+				],
+				"axis": "y",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.2395,
+						0.5,
+						10.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						5.2395,
+						0.5,
+						8.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "chapeau de cheminée 6 [130]",
+			"from": [
+				5.2395,
+				12,
+				12.4
+			],
+			"to": [
+				8.7605,
+				15.5,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					7,
+					12,
+					10
+				],
+				"axis": "y",
+				"angle": 225
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.2395,
+						0.5,
+						10.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						5.2395,
+						0.5,
+						8.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "chapeau de cheminée 7 [130]",
+			"from": [
+				5.2395,
+				12,
+				12.4
+			],
+			"to": [
+				8.7605,
+				15.5,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					7,
+					12,
+					10
+				],
+				"axis": "y",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.2395,
+						0.5,
+						10.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						5.2395,
+						0.5,
+						8.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "chapeau de cheminée 8 [130]",
+			"from": [
+				5.2395,
+				12,
+				12.4
+			],
+			"to": [
+				8.7605,
+				15.5,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					7,
+					12,
+					10
+				],
+				"axis": "y",
+				"angle": 315
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.2395,
+						0.5,
+						10.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						5.2395,
+						0.5,
+						8.7605,
+						4
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						8,
+						14.85,
+						11.521
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

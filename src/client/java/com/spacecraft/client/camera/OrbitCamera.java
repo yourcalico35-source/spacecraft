@@ -48,6 +48,10 @@ public final class OrbitCamera {
 	private static final double VEHICLE_ROTATION_OMEGA = 12.0;
 	private static final double ORBIT_OMEGA = 18.0;
 	private static final double DISTANCE_OMEGA = 12.0;
+	/** Œil et pivot plus éloignés que 2·rayon + ceci (blocs) ne sont pas liés (vue déportée qui s'installe). */
+	private static final double ANCHOR_REACH = 32.0;
+	/** Retrait du départ du recul (blocs) en dessous duquel il est nul. */
+	private static final double ANCHOR_EPSILON = 1.0e-3;
 	/** À l'entrée en troisième personne, le recul part de cette fraction de la distance voulue. */
 	private static final double ENTRY_DISTANCE = 0.35;
 	/** Écart du pivot (blocs) au-delà duquel il est recalé : à pied, et au volant au moins (sinon 2·d). */
@@ -83,6 +87,12 @@ public final class OrbitCamera {
 	private static final CriticalSpring theta = new CriticalSpring();
 	private static final CriticalSpring mirror = new CriticalSpring();
 	private static final CriticalSpring distance = new CriticalSpring();
+	/** Retrait du départ du recul, du pivot vers l'œil (blocs) : 0 tant que le pivot est relié à l'œil ou à l'air libre. */
+	private static final CriticalSpring anchorGap = new CriticalSpring();
+	/** Au volant, le terrain a ramené la caméra sous d_min : elle en revient en glissant, sans plancher, jusqu'à d_min. */
+	private static boolean confined;
+	/** Vaisseau visé à l'image précédente (−1 : aucun). */
+	private static int targetShip = -1;
 	private static final RotationSpring rotation = new RotationSpring();
 	private static final FollowSpring3 pivot = new FollowSpring3();
 	private static final OrbitMath.VehicleOrbit vehicleOrbit = new OrbitMath.VehicleOrbit();
@@ -151,6 +161,7 @@ public final class OrbitCamera {
 	 * relâchement, et le jeu n'est pas mis en pause si {@code pauseOnLostFocus} est coupé), bascule caméra du mod / vanilla.
 	 */
 	private static void tick(Minecraft minecraft) {
+		DrawnTerrain.refresh();
 		if (!minecraft.isWindowActive() && ModKeyMappings.CAMERA_ORBIT.isDown()) {
 			ModKeyMappings.CAMERA_ORBIT.setDown(false);
 		}
@@ -210,6 +221,7 @@ public final class OrbitCamera {
 			lastClock = Double.NaN;
 		}
 		boolean entering = !engaged;
+		boolean switched = entering;
 		double dt = entering || Double.isNaN(lastClock) ? 0.0 : Math.clamp((clock - lastClock) * TICK_SECONDS, 0.0, CriticalSpring.MAX_DT);
 		lastClock = clock;
 		engaged = true;
@@ -239,6 +251,7 @@ public final class OrbitCamera {
 			// Changement de catégorie : les ressorts gardent leur état et prennent les paramètres et cibles de la nouvelle ; le ψ de la
 			// nouvelle est pris à son équivalent le plus proche (à 360° près) du ψ courant : glissement par le court chemin.
 			category = target.category();
+			switched = true;
 			vehicleOrbit.reset();
 			if (engaged && !entering) {
 				if (category == OrbitTargets.Category.VEHICLE) {
@@ -247,6 +260,10 @@ public final class OrbitCamera {
 					footPsi = nearestEquivalent(footPsi, psi.value());
 				}
 			}
+		}
+		if (target.shipId != targetShip) {
+			targetShip = target.shipId;
+			switched = true;
 		}
 		boolean vehicle = category == OrbitTargets.Category.VEHICLE;
 		double smoothing = settleFrames > 0 ? 0.0 : CameraSettings.smoothing();
@@ -265,6 +282,7 @@ public final class OrbitCamera {
 			theta.reset(thetaGoal);
 			mirror.reset(mirrorGoal);
 			distance.reset(Math.max(ENTRY_DISTANCE * wantedDistance, vehicleMin));
+			anchorGap.reset(0.0);
 		}
 		double orbitOmega = CriticalSpring.omega(ORBIT_OMEGA, smoothing);
 		psi.step(psiGoal, orbitOmega, dt);
@@ -299,6 +317,11 @@ public final class OrbitCamera {
 		double resetDistance = vehicle ? Math.max(VEHICLE_RESET, 2.0 * wantedDistance) : FOOT_RESET;
 		Vector3dc p = pivot.step(target.x, target.y, target.z, CriticalSpring.omega(vehicle ? VEHICLE_PIVOT_OMEGA : FOOT_PIVOT_OMEGA, smoothing),
 			vehicle ? VEHICLE_PIVOT_LAMBDA : FOOT_PIVOT_LAMBDA, dt, resetDistance);
+		CameraCollision.begin(level, target, eyePosition, partialTicks);
+		double anchorReach = 2.0 * target.radius + ANCHOR_REACH;
+		if (CameraCollision.adrift(level, eyePosition, p.x(), p.y(), p.z(), anchorReach)) {
+			pivot.snap(target.x, target.y, target.z);
+		}
 
 		// Avant de la caméra (−Z tourné), puis collisions et position.
 		double qx = q.x();
@@ -308,32 +331,55 @@ public final class OrbitCamera {
 		forwardX = -2.0 * (qx * qz + qw * qy);
 		forwardY = -2.0 * (qy * qz - qw * qx);
 		forwardZ = -(1.0 - 2.0 * (qx * qx + qy * qy));
-		// Collisions jugées au point voulu ; le ressort vise la distance permise (voulue, ou recul vanilla), s'en rapproche tout de
-		// suite si un obstacle la raccourcit (jamais pour un simple zoom avant, qui glisse comme le zoom arrière), saute la plage
-		// obstruée (jamais dans la roche ni dans une cavité qu'elle cache), et ne descend pas sous d_min au volant (sauf si le
-		// terrain l'impose).
-		CameraCollision.evaluate(level, target, p.x(), p.y(), p.z(), forwardX, forwardY, forwardZ, wantedDistance, partialTicks);
+		// Départ du recul : le pivot, ou le dernier point libre entre l'œil et lui s'il est dans la roche ou coupé de l'œil par elle.
+		// Ramené tout de suite, rendu en glissant.
+		double startX = p.x();
+		double startY = p.y();
+		double startZ = p.z();
+		double gap = CameraCollision.anchorGap(level, eyePosition, startX, startY, startZ, anchorReach);
+		anchorGap.step(gap, CriticalSpring.omega(DISTANCE_OMEGA, smoothing), dt);
+		if (anchorGap.value() < gap) {
+			anchorGap.set(gap, 0.0);
+		} else if (gap == 0.0 && anchorGap.value() < ANCHOR_EPSILON) {
+			anchorGap.reset(0.0);
+		}
+		if (anchorGap.value() > 0.0) {
+			double toEye = Math.sqrt(p.distanceSquared(eyePosition.x, eyePosition.y, eyePosition.z));
+			double part = toEye < 1.0e-6 ? 0.0 : Math.min(1.0, anchorGap.value() / toEye);
+			startX += (eyePosition.x - startX) * part;
+			startY += (eyePosition.y - startY) * part;
+			startZ += (eyePosition.z - startZ) * part;
+		}
+		// Collisions jugées au point voulu ; le ressort vise la distance permise (voulue, bord de la zone dessinée ou recul vanilla),
+		// s'en rapproche tout de suite si un obstacle la raccourcit (un zoom avant et le bord de la zone dessinée glissent, sauf si du
+		// terrain passe entre les deux), saute la plage obstruée (jamais dans la roche ni dans une cavité qu'elle cache), et ne descend
+		// pas sous d_min au volant (sauf si le terrain l'impose ; elle en revient alors en glissant).
+		CameraCollision.evaluate(level, startX, startY, startZ, forwardX, forwardY, forwardZ, wantedDistance, distance.value());
 		double allowed = CameraCollision.allowed(wantedDistance);
 		double before = distance.value();
 		distance.step(allowed, CriticalSpring.omega(DISTANCE_OMEGA, smoothing), dt);
-		if (allowed < wantedDistance) {
+		if (distance.value() > allowed
+			&& !CameraCollision.beyondClear(level, startX, startY, startZ, forwardX, forwardY, forwardZ, distance.value())) {
 			distance.limit(allowed);
 		}
 		// Plancher compté depuis le centre visé : pendant le glissement du pivot (on vient de s'asseoir), la caméra reste hors de la
-		// sphère englobante du vaisseau.
-		double lag = vehicle ? Math.sqrt(p.distanceSquared(target.x, target.y, target.z)) : 0.0;
-		double floor = vehicle ? Math.min(vehicleMin + lag, allowed) : 0.0;
-		if (distance.value() < floor) {
-			distance.set(floor, Math.max(0.0, distance.velocity()));
+		// sphère englobante du vaisseau. Pas de plancher tant qu'elle revient d'un rapprochement imposé par le terrain : elle y était déjà.
+		double floor = vehicle ? vehicleMin + length(startX - target.x, startY - target.y, startZ - target.z) : 0.0;
+		if (switched || !confined) {
+			double least = Math.min(floor, allowed);
+			if (distance.value() < least) {
+				distance.set(least, Math.max(0.0, distance.velocity()));
+			}
 		}
+		confined = allowed < floor || confined && !switched && distance.value() < floor;
 		double skipped = CameraCollision.skipObstructed(distance.value(), before);
 		if (skipped != distance.value()) {
 			distance.set(skipped, distance.velocity());
 		}
-		appliedDistance = distance.value();
-		cameraX = p.x() - forwardX * appliedDistance;
-		cameraY = p.y() - forwardY * appliedDistance;
-		cameraZ = p.z() - forwardZ * appliedDistance;
+		appliedDistance = CameraCollision.clear(level, startX, startY, startZ, forwardX, forwardY, forwardZ, distance.value());
+		cameraX = startX - forwardX * appliedDistance;
+		cameraY = startY - forwardY * appliedDistance;
+		cameraZ = startZ - forwardZ * appliedDistance;
 		outRotation.set((float) qx, (float) qy, (float) qz, (float) qw);
 		outYaw = (float) OrbitMath.unwrap(cameraYaw, OrbitMath.yawOf(forwardX, forwardZ));
 		outPitch = (float) OrbitMath.pitchOf(forwardX, forwardY, forwardZ);
@@ -360,6 +406,10 @@ public final class OrbitCamera {
 		}
 		record(System.nanoTime() - start, probeAllocations && threads != null ? threads.getCurrentThreadAllocatedBytes() - allocatedBefore : 0L);
 		return true;
+	}
+
+	private static double length(double dx, double dy, double dz) {
+		return Math.sqrt(dx * dx + dy * dy + dz * dz);
 	}
 
 	private static Quaterniondc resetRotation(Quaterniondc goal) {

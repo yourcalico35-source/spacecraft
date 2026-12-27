@@ -190,7 +190,7 @@ public class SpaceCraftClientGameTest implements FabricClientGameTest {
 				throw new AssertionError("Infobulle de la batterie chargée : " + batteryText);
 			}
 			String panelText = tooltip(tooltipContext, new ItemStack(ModBlocks.ADVANCED_SOLAR_PANEL), minecraft.player);
-			if (!panelText.contains("100 kW")) {
+			if (!panelText.contains("40.0 kW")) {
 				throw new AssertionError("Infobulle du panneau solaire avancé : " + panelText);
 			}
 		});

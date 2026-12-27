@@ -5,8 +5,12 @@ The rest of SpaceCraft is not covered by this license.
 
 - the suit models and materials (com.spacecraft.client.suit.look.model)
 - how suits are drawn on players (com.spacecraft.client.suit.look)
+- the jetpack flight pose (com.spacecraft.client.suit.FlightMotion and JetpackPose)
+- how the player model is dressed and posed (parts of com.spacecraft.client.mixin.AvatarRendererMixin and HumanoidModelMixin)
 - the design of the customization screen (com.spacecraft.client.suit.look.gui)
-- what a suit is made of (com.spacecraft.survival.look)
+- most of its texts and model names (com.spacecraft.client.datagen.SuitLookTexts and the generated language files)
+- the visor and folding helmet sound settings (parts of com.spacecraft.client.datagen.ModSoundsProvider and the generated sounds.json)
+- what a suit is made of (com.spacecraft.survival.look) and how it is sent (com.spacecraft.network.payload.SetSuitLookPayload)
 
 MIT License
 

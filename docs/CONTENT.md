@@ -4,7 +4,8 @@ Source de vérité partagée entre le code (registres), les assets (modèles, te
 et le générateur de textures. Toute modification d'un identifiant se fait ICI d'abord.
 
 Conventions de texture : `assets/spacecraft/textures/block/<nom>.png` et `textures/item/<nom>.png`, 16x16.
-Blocs orientables (propriété `facing`, 6 directions) : textures `<nom>_front`, `<nom>_side`, `<nom>_top`
+Blocs refaits en relief : 32x32 par rôle (`<bloc>_<rôle>`), sections « Blocs d'une case en relief » et « Blocs à empreinte ».
+Autres blocs orientables (propriété `facing`, 6 directions) : textures `<nom>_front`, `<nom>_side`, `<nom>_top`
 (+ `<nom>_back` si indiqué). Blocs simples : `<nom>.png` (toutes faces).
 
 Face et roulis (2026-12-04, FACING_ROLL_DESIGN) : les 34 blocs à `facing` seul portent aussi `roll` (0 à 3, quarts de tour autour
@@ -35,8 +36,9 @@ Le fer et l'or utilisent les minerais/lingots vanilla (`minecraft:iron_ingot`, `
 `minecraft:raw_iron_block`.
 - Blocs simples (`Block`), dureté 5, résistance 6, son de pierre, outil exigé ; pioche du minerai (pierre : nickel, silicium ; fer :
   les autres) ; se rendent eux-mêmes, sans expérience. Masse à bord : 2 t, celle du bloc de fer brut (`BlockMass`).
-- Établi : 9 `raw_<métal>` → 1 bloc (`spacecraft:raw_<métal>_block`), 1 bloc → 9 (`spacecraft:raw_<métal>`). Aucune recette de
-  raffinage : on décompose d'abord.
+- Établi : 9 `raw_<métal>` → 1 bloc (`spacecraft:raw_<métal>_block`), 1 bloc → 9 (`spacecraft:raw_<métal>`).
+- Raffinage (2026-12-24) : le produit de 9 minerais bruts en 9 fois plus de temps (`refining/raw_<métal>_block`), de même pour les blocs de
+  fer, d'or et de cuivre bruts de Minecraft. Même débit que des minerais séparés : ni gain ni perte à empaqueter.
 - Tags `c:storage_blocks` et `c:storage_blocks/raw_<métal>` (blocs et objets). Ni `c:ores`, ni génération, ni gisement d'astéroïde.
 - Ni membres de grille, ni posables à bord, comme les blocs bruts de vanilla ; pas constructibles (hors palette, sans palier).
 - Texture `raw_<métal>_block` : `tools/gen_textures.py`, `raw_block`, couleurs de l'objet `raw_<métal>` (`METALS`).
@@ -125,8 +127,8 @@ Palette : groupes de variantes (les formes se déplient sous leur cube). Tags : 
 (lourde) ; `spacecraft:grid_member`.
 
 ### Formes en vitre
-Ids `window_` + colonne « id » ci-dessous, p. ex. `window_slope_1x1` (classe `WindowShapeBlock`, mêmes propriétés, mêmes 12 formes, mêmes
-faces pleines étanches que l'armure). Dureté 3 et résistance 300, sons et outils de `window_block` ; ni occlusion ni ombre : la lumière et
+Ids `window_` + colonne « id » ci-dessous, p. ex. `window_slope_1x1` (classe `WindowShapeBlock`, mêmes propriétés, mêmes 12 formes, même
+étanchéité que l'armure). Dureté 3 et résistance 300, sons et outils de `window_block` ; ni occlusion ni ombre : la lumière et
 le soleil des panneaux solaires passent. Textures de `window_block` et de ses paliers, translucides ; squelette commun aux trois matériaux.
 Masse = 400 kg × part, arrondie à 10 kg ; composants : `girder ×1`, `bulletproof_glass × max(1, round(2·part))` ; temps = 3 s ×
 max(0,5 ; part), arrondi à 0,5 s. Variantes de `window_block` dans la palette.
@@ -158,16 +160,25 @@ max(0,5 ; part), arrondi à 0,5 s. Variantes de `window_block` dans la palette.
   produit selon l'incidence du soleil sur sa face active (FACING_ROLL_DESIGN, annexe « Panneaux solaires »)
 - `advanced_solar_panel` — `advanced_solar_panel_top`, `advanced_solar_panel_side`, dessous = `solar_panel_bottom` (réutilisé) ;
   orientable comme `solar_panel` (le roulis se voit à ses collecteurs dorés). Panneau solaire avancé (cellules solaires).
-- `small_cargo_container` — front/side/top
+- `small_cargo_container` — en relief (section « Blocs d'une case en relief »)
 - `large_cargo_container` — front/side/top
-- `conveyor_tube` — texture `conveyor_tube` (tube central + connexions, modèle multipart). Modèles écrits à la
+- `conveyor_tube` — texture `conveyor_tube` (32 × 32, `tools/art_portes.py` ; tube central + connexions, modèle multipart). Modèles écrits à la
   main : `conveyor_tube_core` (noyau 6×6×6, UV centre 5–11), `conveyor_tube_arm` (bras vers le nord, UV bords),
   `conveyor_tube_inventory` (tube droit pour l'objet). Masse 200 kg
-- `conveyor_junction` — simple (texture `conveyor_junction`). Masse 450 kg (tube et jonction : 1 t jusqu'au 2026-12-22 ; environ
+- `conveyor_junction` — en relief (section « Blocs d'une case en relief »). Masse 450 kg (tube et jonction : 1 t jusqu'au 2026-12-22 ; environ
   60 kg par composant monté, la proportion du trieur, 800 kg)
 - `conveyor_sorter` — bloc à empreinte d'une case (`MultiCellSpecs.CONVEYOR_SORTER`, 24 orientations), modèle Blockbench
-  `template_conveyor_sorter_000` (rôles `casing` (particule), `bay`, `ports`), voir `docs/models/FICHE_10_TRIEUR.md`. Ports
+  `template_conveyor_sorter_000` (redessiné le 2026-12-24 ; rôles `sas`, `manchon`, particule `se_plate`), voir
+  `docs/models/FICHE_10_TRIEUR.md`. Ports
   avant (nord du modèle) et arrière (sud) ; frontière entre deux réseaux de convoyeurs (`ConveyorConnectable#isConveyorBoundary`)
+
+**Conteneurs reliés** (2026-12-24) : l'écran d'un conteneur cargo montre à sa gauche ceux de son réseau de convoyeurs (contact, tubes,
+connecteurs verrouillés, articulations, et trieurs sans regard au filtre), 128 au plus (les autres comptés sur une dernière ligne), triés
+par nom naturel puis position ; un clic ouvre l'un d'eux à la place. Service `content.menu.linked.LinkedContainers` (session par joueur,
+ouverte par `CargoContainerBlockEntity#createMenu`), réglages en constantes : `REFRESH_TICKS` 20, `RECHECK_TICKS` 5,
+`SWITCHES_PER_SECOND` 8.
+Traductions `gui.spacecraft.linked_containers.*` et `message.spacecraft.linked_containers.gone`. Un autre conteneur cargo, avec un menu
+et un écran à lui, en profite s'il passe son menu à `LinkedContainers#opened` : le panneau s'accroche à tout écran de conteneur.
 
 Tags : `spacecraft:grid_member` (membres de grille, aussi utilisé par l'assemblage des vaisseaux ; source :
 `ModBlockTagProvider#addGridMembers`) = tous les blocs ci-dessus, les armures, la fenêtre et les blocs de vaisseau, plus :
@@ -178,8 +189,58 @@ Tags : `spacecraft:grid_member` (membres de grille, aussi utilisé par l'assembl
   bloc de quartz, quartz lisse, pilier de quartz, `c:concretes` (béton), `c:glazed_terracottas` (terre cuite émaillée) ;
 - bois et tissus : `minecraft:planks`, `minecraft:wool`, `minecraft:wool_carpets`, `minecraft:trapdoors` (toutes les trappes) ;
 - `minecraft:slabs` et `minecraft:stairs` : **toutes** les dalles et tous les escaliers (bois, pierre, cuivre…) ;
-- éclairage et rangement : lampe à redstone, lanterne aquatique, lanternes (normale et des âmes), tonneau.
+- éclairage et rangement : lampe à redstone, lanterne aquatique, lanternes (normale et des âmes), tonneau ;
+- travail : établi, four, haut fourneau, fumoir (2026-12-26 ; aussi dans `spacecraft:ship_placeable`, ils servent à bord,
+  ARCHITECTURE §2.1).
 Exclus : terrain naturel, minerais, coffres, portes (porte en fer comprise), lits et autres blocs en deux parties.
+
+## Blocs d'une case en relief (2026-12-23)
+24 blocs refaits en relief **sans changer d'identifiant, de propriétés ni de comportement** : ils gardent `facing` et `roll` (suspensions :
+face de montage ; jonction, gyroscope, lampe : aucune orientation), leur collision (cube plein, sauf la plaque magnétique), leur
+étanchéité et leurs raccords de convoyeur, même par les faces sans port dessiné.
+- Chaîne : `tools/maquettes/blockbench/<bloc>.bbmodel` → `tools/maquettes/<bloc>.json` → gabarit `template_<bloc>_000` (avant du modèle au
+  nord ; `_unlit` : palier partiel sans lueur ; `_<propriété>_<valeur>` : état visible) et icône `template_<bloc>_item` (les têtes
+  d'articulation n'ont pas d'objet) → datagen `ModModelProvider#relief` et `MultiCellModels` (levier L2). Paliers partiel et endommagé :
+  textures `_partial`/`_damaged` ; squelette : `construction_frame`.
+- Modèle sans occlusion (`noOcclusion`) : les faces des voisins restent dessinées ; la caméra orbitale les traite toujours comme des
+  cubes pleins. Comme sur les blocs à empreinte, le feu d'une explosion ne prend plus dessus et un champignon n'y pousse plus (vanilla
+  demande pour cela un bloc opaque).
+- Lumière (`ConstructibleBehaviour#lightDampening`) : atténuée de 1 à tous les paliers pour tout cube en relief (`isReliefCube` : sans
+  occlusion, collision en cube plein), comme une case `lightPassing` ; sinon les faces en retrait ou inclinées, éclairées par la case du bloc
+  lui-même, sortent noires, éclairage lissé coupé. La lumière entre donc par ces blocs dans une pièce fermée ; l'étanchéité ne change pas.
+  Blocs posés avant de l'être : `ReliefLight` soumet leurs cases sombres au moteur de lumière au chargement du chunk et retient l'envoi du
+  chunk jusqu'à ce qu'elles soient éclairées.
+- Pose : les cinq blocs à socle (`programmable_block`, `timer_block`, `event_controller`, `button_panel`, `projector`) se posent debout, avant
+  vers le joueur, même contre le sol ou le plafond (`LogicBlock#standsUpright`) ; le capteur s'applique sur la face visée. Rotation à
+  l'outil : 24 orientations.
+- Textures 32 × 32 `<bloc>_<rôle>` et leurs paliers (`tools/art_<famille>.py`), matières communes `se_*`, particule `se_plate`.
+
+| Bloc | Rôles propres | État visible |
+|---|---|---|
+| `small_cargo_container` | `door`, `hull` | — |
+| `conveyor_junction` | `node` | — |
+| `connector` | `ring` | `link` : `_link_ready` (dents ambre), `_link_locked` (anneau vert) |
+| `merge_block` | `back`, `claw` | `merge` : `_merge_aligning` |
+| `air_vent` | `flanc`, `souffle` | — (`depressurize` ignorée) |
+| `gyroscope` | `boule`, `monture` | — |
+| `gravity_generator` | `noyau`, `plateau` | — (couronne à l'avant : vers le ciel quand `facing` = `up`) |
+| `interior_light` | `lentille`, `lueur` | `lit` : `_lit_true` |
+| `gatling_gun` | `ammo`, `barrel` | — |
+| `magnetic_plate` | `coil`, `rim` | — (collision réduite ; squelette `_000_frame` : semelle et fût) |
+| `rotor` | `crown` | — |
+| `rotor_head` | `plate` | — |
+| `hinge` | `yoke` | — |
+| `hinge_head` | `knuckle`, `ring`, `tongue` | — |
+| `piston_head` | `pad` | — |
+| `wheel_suspension_1x1` | `coil`, `deck`, `hub` | — |
+| `wheel_suspension_2x2` | `coil`, `deck`, `hub` | — |
+| `wheel_suspension_3x3` | `coil`, `deck`, `hub` | — |
+| `programmable_block` | `code`, `rack` | `running` : `_running_true` |
+| `timer_block` | `bezel`, `dial` | `running` : `_running_true` |
+| `sensor` | `disc`, `eye` | `active` : `_active_true` |
+| `event_controller` | `quadrant`, `signal` | `active` : `_active_true` |
+| `button_panel` | `glow`, `keys` | `pressed` et `button` : `_lit_0` à `_lit_3` (touche enfoncée et allumée) |
+| `projector` | `optic` | `active` : `_active_true` |
 
 ## Blocs à empreinte (MULTICELL_DESIGN, 2026-11-04)
 Blocs fonctionnels à leur taille SE en cases, modèles en relief (direction artistique : `docs/models/GUIDE_STYLE.md`).
@@ -191,10 +252,9 @@ Blocs fonctionnels à leur taille SE en cases, modèles en relief (direction art
   est et ouest et dessous de la tête, dos de la cellule. Les deux cases laissent passer la lumière (pupitre tourné, cellule
   ouverte). 192 états, masse totale 2 t, même liste de construction, même block entity `spacecraft:assembler`. Gabarits
   `template_assembler_000`, `_000_unlit` (palier partiel : écran et voyant éteints), `_001`, icône `template_assembler_item`
-  (`tools/multicell_models.py item`). Textures communes `machine_panel` (raccordable), `machine_panel_port`, `machine_frame`,
-  `machine_parts` et propres `assembler_head`, `assembler_cell`, avec leurs `_partial`/`_damaged` (`python tools/relief_textures.py`,
-  PNG versionnés ; planches dans `docs/models/`). Les anciennes textures `assembler_front/_side/_top` sont retirées (forme
-  validée par le joueur).
+  (`tools/multicell_models.py item`). Modèle Blockbench du 2026-12-23 (`tools/maquettes/blockbench/assembler.bbmodel`) : rôles
+  `assembler_arm`, `_bench`, `_console`, `_rack` et leurs `_partial`/`_damaged`, matières `se_*`. Les textures `assembler_head` et
+  `assembler_cell` du modèle d'avant ne servent plus.
 - **Refonte Blockbench (REFONTE_BLOCS_PLAN, installée le 2026-11-12 ; cockpit le 2026-11-13)** : kit de survie, batterie, batterie
   avancée, petit et gros réacteur, raffinerie, cockpit. Chaque bloc est une maquette `tools/maquettes/<bloc>.json`, tirée de `tools/maquettes/blockbench/<bloc>.bbmodel`.
   `tools/multicell_models.py split <bloc>` la découpe en gabarits `template_<bloc>_<ijk>` (plus `_<propriété>_<valeur>` pour l'état
@@ -215,12 +275,12 @@ Blocs fonctionnels à leur taille SE en cases, modèles en relief (direction art
   - recopié par la block entity sur les 16 cases (`VisualStateSync`), seulement quand il change, avec un battement de 10 ticks ;
   - pas sauvegardé à part : relu allumé, il tient le temps de reprendre, puis il est recalculé ;
   - neutre au désassemblage.
-  En marche : voyant vert du pupitre (case (0,0,0), émission 15), fonte en fusion du four ((0,1,0) et (1,1,0), émission 13), fentes
-  de lueur du flanc est ((1,1,0)). Au repos : bouche froide et bain figé.
+  En marche : voyant du pupitre et fonte en fusion, dans sept cases, sans ombrage. Au repos : bouche froide et bain figé.
   3 072 états (16 × 24 × 4 × 2), masse totale 16 t, même liste de construction, même block entity `spacecraft:refinery`. Gabarits
-  `template_refinery_<ijk>` (16 cases) et `_000_active_true`, `_010_active_true`, `_110_active_true` ; icône au 1/2
-  `template_refinery_item` (en marche). Rôles `vessel`, `casing`, `hearth`, `console` (particule `vessel`). 2 253 quads d'identité
-  (plafond 2 817).
+  `template_refinery_<ijk>` (16 cases) et `_<ijk>_active_true` (7 cases) ; icône au 1/2
+  `template_refinery_item` (en marche). Haut-fourneau rond entre quatre conduites de cuivre (redessinée le 2026-12-24), sans paroi ouest
+  plate :
+  rôles `forge`, `melt`, `desk` (particule `se_plate`). 2 112 quads d'identité (plafond 2 640).
 - `cockpit` (« Cockpit ») : **1×2×3** debout (COCKPIT_L_DESIGN, refonte M8), boîte pleine de 6 cases, avant au nord (z = 0).
   `MultiCellSpec.box(1,2,3).uprightForward().main(0,0,1)` : (0,0,0) nez chanfreiné à ouïes, place des jambes et pédalier ; (0,1,0)
   pare-brise à 45° ; **(0,0,1) siège, case principale** (`part=2`) ; (0,1,1) verrière au-dessus de la tête ; (0,0,2) et (0,1,2) masse
@@ -228,92 +288,162 @@ Blocs fonctionnels à leur taille SE en cases, modèles en relief (direction art
   24 orientations. **Ports** : dessous du siège (0,0,1) et dos de (0,0,2) (D2). Les 6 cases laissent passer la lumière ; aucune
   n'arrête la caméra ni le halo, à bord (`CameraOccluders`) comme au sol (forme visuelle vide, comme le verre : assis, la caméra
   part du centre du poste ou de l'œil, dans ses cases). Pas d'état visible.
-  **Vitrage teinté translucide** `CANOPY_*` (GUIDE_STYLE §6.5 : alpha 118, reflets 172), rôle `canopy` à faces extérieures
-  seulement ; la couche translucide est déduite de la texture. **Lueurs** : écran du pupitre (case (0,1,0), émission 10) et deux feux
-  ambre aux flancs du nez (case (0,0,0), émission 8), sans ombrage, éteints au palier partiel (`_010_unlit`, `_000_unlit`).
+  **Vitrage teinté translucide** `CANOPY_*` (GUIDE_STYLE §6.5 : alpha 118, reflets 172), rôle `verriere` à faces extérieures
+  seulement ; la couche translucide est déduite de la texture. **Lueurs** : écran du pupitre (case (0,1,0)) et feux du nez (case
+  (0,0,0)), sans ombrage, éteints au palier partiel (`_010_unlit`, `_000_unlit`).
   576 états (6 × 24 × 4), masse totale 1 200 kg (200 kg par case, D1), même liste de construction, même block entity
-  `spacecraft:cockpit` sur la case principale. Gabarits `template_cockpit_<ijk>` (6 cases, 540 quads, 208 éléments), icône composite
-  `template_cockpit_item`. Rôles `canopy`, `mass`, `console`, `seat` (particule `mass`), matières `se_plate`, `se_dark`,
-  `se_chrome`, `se_hazard`, `se_vent`, `se_port`. 1 620 quads d'identité (plafond 2 025). Les anciennes textures 16 × 16
-  `cockpit_front`, `_side`, `_top`, `_back` et leurs paliers sont supprimées.
-- `survival_kit` (« Kit de survie ») : **une case** (refonte M1), mode dégénéré du cadre (pas de propriété `part`). Deux dévidoirs
-  d'axe est-ouest à l'air libre, entre une colonne centrale (chapeau, bouteilles chromées, grille, plaque à croix rouge seule,
-  écran, clavier, tiroir) et quatre contreforts d'angle ; tuyaux chromés en U, embase en gradin ; livrée B gris SE. Pose debout,
+  `spacecraft:cockpit` sur la case principale. Gabarits `template_cockpit_<ijk>` (6 cases, 401 quads), icône composite
+  `template_cockpit_item`. Redessiné le 2026-12-24 autour des mêmes plans (pare-brise, pupitre, siège, pédalier). Rôles `verriere`,
+  `coque`, `livree`, `siege` et matières communes `se_*` (particule `se_plate`). 1 203 quads d'identité (plafond 1 504).
+- `survival_kit` (« Kit de survie ») : **une case** (refonte M1), mode dégénéré du cadre (pas de propriété `part`). Deux grands dévidoirs
+  de tuyau autour d'une colonne à croix rouge, écran et clavier (redessiné le 2026-12-24). Pose debout,
   façade vers le joueur, 24 orientations. **Ports** : flancs est et ouest, aux moyeux des dévidoirs (D5). Case `lightPassing`. Pas
   d'état visible ; écran émissif, éteint au palier partiel (gabarit `_000_unlit`). 96 états, masse par défaut (1 t), même liste de
   construction et même block entity. Gabarits `template_survival_kit_000` et `_000_unlit`, icône composite
-  `template_survival_kit_item`. Rôles `paint`, `drum`, `screen`, `sign`. 1 257 quads d'identité (plafond 1 572).
+  `template_survival_kit_item`. Rôles `reel`, `desk`. 522 quads d'identité (plafond 653).
 - `battery` (« Batterie ») : **une case** (refonte M2) à **état visible** `charge` (0 vide à 3 pleine, recopié par la block entity).
-  Cube gris clair à cadre fin et coins renforcés, quatre flancs identiques. Chaque flanc a un panneau en retrait et une fenêtre de
-  jauge à trois segments (émission 10) ; voyants de mode peints (D7). Dessus plat (mur jointif) à bornes. Pose debout,
+  Quatre grosses cellules à capot de cuivre entre deux plateaux gris clair (redessinée le 2026-12-24), quatre flancs identiques, chacun
+  avec sa
+  jauge à trois niveaux, éclairée dès le premier. Dessus plat (mur jointif). Pose debout,
   24 orientations ; **aucun port** (réseau électrique seul) ; case `lightPassing`. 384 états (24 × 4 paliers × 4 niveaux), masse par
   défaut, même liste de construction et même block entity. Gabarits `template_battery_000` (charge 0) et `_000_charge_1` à
-  `_charge_3`, icône `template_battery_item` (charge 3). Rôles `casing`, `flank`, `gauge`, `lid` (particule `flank`). 2 400 quads
-  d'identité (plafond 3 000).
-- `advanced_battery` (« Batterie avancée ») : **2×2×2** (refonte M3 ; D2 : huit batteries) à état visible `charge`. Grande sœur de la
-  batterie : cadre lourd au périmètre, quatre flancs identiques à panneau continu. **Deux jauges par flanc**, une par colonne de
-  cases, à cheval sur le joint ; une échine centrale entre elles. Case principale (0,0,0) ; pose debout, 24 orientations ; **aucun
-  port** ; les 8 cases laissent passer la lumière et sont visuelles. Niveau 1 : seules les cases du bas sont allumées ; niveaux 2 et
-  3 : les huit. 3 072 états (8 × 24 × 4 × 4), masse 8 t. Gabarits `template_advanced_battery_<ijk>` et leurs `_charge_<n>`
-  (`_charge_1` sur les quatre cases du bas seulement). Rôles `casing`, `flank`, `gauge`, `lid`, `spine` (particule `flank`).
-  4 860 quads d'identité (plafond 6 075).
+  `_charge_3`, icône `template_battery_item` (charge 3). Rôles `cell`, `meter` (particule `se_plate`). 894 quads d'identité (plafond 1 118).
+- `advanced_battery` (« Batterie avancée ») : **2×2×2** (refonte M3 ; D2 : huit batteries) à état visible `charge`.
+  Râtelier de huit grandes cellules rondes, plantées dans une embase haute à jauge couchée sur chaque flanc (redessinée le 2026-12-24).
+  Case principale (0,0,0) ; pose debout, 24 orientations ; **aucun
+  port** ; les 8 cases laissent passer la lumière et sont visuelles, mais seules les quatre du bas portent la jauge. 3 072 états (8 × 24
+  × 4 × 4), masse 8 t. Gabarits `template_advanced_battery_<ijk>` et, sur les quatre
+  cases du bas, `_charge_<n>`. Rôles `cell`, `top`, `meter` (particule `se_plate`). 2 076 quads d'identité (plafond 2 595).
 - `small_reactor` (« Petit réacteur ») : **2×2×2** (refonte M4, D3) à **état visible** `active` : en service et alimenté, recopié par
-  la block entity (`ReactorBlock#ACTIVE`). Cuve d'uranium à 16 pans tenue dans une cage de quatre piliers d'angle, sur un socle
-  technique ; couronne de poutres ; une fente de lueur verticale par face (vitre `uranium`, émission 15 en marche, sombre au repos).
+  la block entity (`ReactorBlock#ACTIVE`). Cœur de crayons lumineux à l'air libre entre deux couronnes sombres, dans une cage de
+  quatre piliers (redessiné le 2026-12-24) ; éteint au repos.
   Case principale (0,0,0) ; pose debout, 24 orientations. **Ports** : dos de (0,0,1) sud et flanc est de (1,0,0) ; jamais par la
-  façade. Les 8 cases laissent passer la lumière et sont visuelles (2 quads émissifs par case en marche). 1 536 états
+  façade. Les 8 cases laissent passer la lumière et sont visuelles (3 quads émissifs par case en marche, 4 dans les cases x = 1, z = 1).
+  1 536 états
   (8 × 24 × 4 × 2), masse 2,5 t, même block entity `spacecraft:reactor`. Gabarits `template_small_reactor_<ijk>` et
-  `_<ijk>_active_true`, icône `template_small_reactor_item` (en marche). Rôles `casing`, `vessel`, `uranium`, `console` (particule
-  `casing`). 2 845 quads d'identité (plafond 3 557).
-- `large_reactor` (« Gros réacteur ») : **3×3×3** (refonte M5, D4) à **état visible** `active`. Bonbonne sphérique en 96 pans d'acier
-  brossé sur un berceau bas (passerelle, bras, limons, poteaux) : calottes plates, trou d'homme au sommet, plaque au trèfle, frette
-  équatoriale à anneau de lueur, pupitre à voyants. Case principale (1,0,1), au centre du bas (`part=10`) ; pose debout,
-  24 orientations. **Ports** : dos de (1,0,2) sud et flanc est de (2,0,1), sur le berceau. Toutes les cases laissent passer la
+  `_<ijk>_active_true`, icône `template_small_reactor_item` (en marche). Rôles `core`, `gear`, `desk` (particule
+  `se_plate`). 1 655 quads d'identité (plafond 2 069).
+- `large_reactor` (« Gros réacteur ») : **3×3×3** (refonte M5, D4) à **état visible** `active`. Sphère gris clair
+  serrée dans une ceinture lumineuse, portée par quatre piliers d'angle, pupitre devant (redessiné le 2026-12-24, sans escalier ni
+  garde-corps). Case principale (1,0,1), au centre du bas (`part=10`) ; pose debout,
+  24 orientations. **Ports** : dos de (1,0,2) sud et flanc est de (2,0,1). Toutes les cases laissent passer la
   lumière ; la case centrale (1,1,1) est intérieure (modèle vide) ; collision en cubes pleins. Cases visuelles : la ceinture de la
-  couche du milieu (8 cases). En marche : 2 quads émissifs de l'anneau par case de la ceinture, plus 5 pour le voyant vert de
-  (1,1,0). 5 184 états (27 × 24 × 4 × 2), masse 9 t, même block entity `spacecraft:reactor`. Gabarits `template_large_reactor_<ijk>`
-  (26 cases) et `_<ijk>_active_true` (ceinture) ; icône au 1/2 `template_large_reactor_item` (en marche). Rôles `cradle`, `sphere`,
-  `uranium`, `console` (particule `cradle`). L'ancien modèle orientable (`facing`, `_idle`) est retiré. 3 701 quads d'identité
-  (plafond 4 627). Défaut connu : en rendu vanilla, l'occlusion ambiante assombrit presque au noir la sphère et l'anneau de lueur
-  (Sodium non). Le remède du GUIDE_STYLE §11.2 (`"ambientocclusion": false` dans la maquette) attend l'accord du joueur, car le
-  bloc est gelé.
-- `atmospheric_thruster` (« Propulseur atmosphérique ») : **1×1×2** couché (fiche 07, turbosoufflante du 2026-11-09, modèle
-  Blockbench) : nacelle ronde d'aluminium brossé, lèvre d'entrée polie, ventilateur de 16 pales en titane autour d'un cône graphite
-  dans la case avant (`part=0`, sortie du flux = tuyère) ; grilles d'inverseur, capot mobile, carénage et dos rond (cône de queue,
-  bride boulonnée) dans la case arrière, **case principale** (`part=1`, le dos, block entity `spacecraft:thruster`). Pose `FACE_OUT` :
+  couche du milieu (8 cases). En marche : 2 quads émissifs par case de la ceinture ; le voyant du pupitre ne
+  change plus d'état. 5 184 états (27 × 24 × 4 × 2), masse 9 t, même block entity `spacecraft:reactor`. Gabarits
+  `template_large_reactor_<ijk>`
+  (26 cases) et `_<ijk>_active_true` (ceinture) ; icône au 1/2 `template_large_reactor_item` (en marche). Rôles `shell`,
+  `belt`, `desk` (particule `se_plate`), sans occlusion ambiante. L'ancien modèle orientable (`facing`, `_idle`) est retiré.
+  2 532 quads d'identité (plafond 3 165).
+- `atmospheric_thruster` (« Propulseur atmosphérique ») : **1×1×2** couché (fiche 07, redessiné le 2026-12-24) :
+  turbosoufflante à capot gris clair et bande rouge ; tuyère de cœur chromée au milieu d'un conduit annulaire ouvert dans la case
+  avant (`part=0`, sortie du flux), sous quatre longerons les grilles d'inverseur ; lèvre d'entrée polie et ventilateur de 8 pales dans
+  la case arrière, **case principale** (`part=1`, le dos, block entity `spacecraft:thruster`). Pose `FACE_OUT` :
   on vise la coque, le dos se pose contre la face visée (face pleine, quel que soit le regard ; sinon repli sur le regard), le corps
   sort de la face, ventilateur en bout ; 24 orientations ; **aucun port** (jamais relié aux convoyeurs) ; les deux cases
   `lightPassing`. Poussée au centre de masse, efficacité atmosphérique inchangée ; masse 2 t répartie sur les deux cases. 192 états
   (24 × 2 × 4), même liste de construction. Pales et moyeu marqués `tintindex` 9, tournés à bord par `AtmosphericRotorRenderer` ;
   rien d'émissif. Gabarits `template_atmospheric_thruster_000` et `_001` découpés depuis `tools/maquettes/atmospheric_thruster.json`
-  (tirée du `.bbmodel`), icône composite `template_atmospheric_thruster_item` ; textures `atmospheric_thruster_lip`, `_cowl`, `_dark`,
-  `_fan` (32 × 32, `tools/thruster_art.py`) et leurs paliers. La première version (1×1×3, hélice ambre, platine) est décrite en
+  (tirée du `.bbmodel`), icône composite `template_atmospheric_thruster_item` ; textures `atmospheric_thruster_nacelle`,
+  `_tuyere` (32 × 32, `tools/art_propulsion.py`) et leurs paliers. La première version (1×1×3, hélice ambre, platine) est décrite en
   annexe de la fiche ; ses textures sont supprimées.
-- `large_atmospheric_thruster` (« Grand propulseur atmosphérique ») : **2×2×4** (fiche 07b) : le petit agrandi deux fois, exactement
-  (même projet Blockbench à l'échelle 2, aucune pièce en plus) ; case principale (0, 0, 3), au dos, en bas ; pose `FACE_OUT`,
+- `large_atmospheric_thruster` (« Grand propulseur atmosphérique ») : **2×2×4** (fiche 07b, redessiné le 2026-12-24) : la
+  turbosoufflante du petit dessinée à sa taille, 16 pans, 12 pales, huit longerons et des vérins d'inverseur ; case principale (0, 0, 3),
+  au dos, en bas ; pose `FACE_OUT`,
   24 orientations ; **aucun port** ; les 16 cases `lightPassing`. 9,2 MN au niveau de la mer (10 × le petit), 1,96 MW, 16,5 t répartie
   sur les 16 cases. 1 536 états (24 × 16 × 4). 16 gabarits `template_large_atmospheric_thruster_<ijk>` (aucun `_unlit`), icône au
-  1/2 ; textures `large_atmospheric_thruster_lip`, `_cowl`, `_dark`, `_fan` (64 × 64) et leurs paliers.
-- `ion_thruster` (« Propulseur ionique ») : **1×1×2** couché (fiche 08, modèle Blockbench) : le gros ionique en petit, nacelle claire
-  et galbée en facettes sur trois tronçons ; tuyère ronde chromée dans la case avant (`part=0`), au fond une grille d'émission bleue
-  (émission 9, avec le moyeu ; voyants 7 ; éteints au palier partiel, gabarit `_unlit`) ; milieu, arrière et bride dans la case
+  1/2 ; textures `large_atmospheric_thruster_capot`, `_nacelle`, `_soufflante`, `_tuyere` (32 × 32) et leurs paliers.
+- `ion_thruster` (« Propulseur ionique ») : **1×1×2** couché (fiche 08, redessiné le 2026-12-24) : nacelle claire à huit pans ;
+  tuyère ronde chromée à grille bleue dans la case avant (`part=0` ; grille émission 14, moyeu 15, fentes 12 ; éteints au palier
+  partiel, gabarits `_unlit`) ; milieu, arrière et bride dans la case
   principale (`part=1`, le dos, block entity `spacecraft:thruster`). Pose `FACE_OUT` comme l'atmosphérique ; 24 orientations ;
   **aucun port** (réseau électrique seul) ; les deux cases `lightPassing`. Poussée au centre de masse, efficacité ionique inchangée ;
   masse 1,5 t répartie sur les deux cases. 192 états (24 × 2 × 4), même liste de construction. Gabarits `template_ion_thruster_000`
-  (+ `_unlit`) et `_001` découpés depuis `tools/maquettes/ion_thruster.json`, icône composite ; textures `ion_thruster_shell`,
-  `_trim`, `_plate`, `_plate_dark`, `_chrome`, `_chrome_in`, `_glow`, `_light`, `_pipe`, `_detail`, `_dark` (32 × 32) et leurs paliers.
-- `large_ion_thruster` (« Gros propulseur ionique ») : **3×2×4** (fiche 08b, modèle Blockbench) : même nacelle galbée, grande tuyère
-  ronde chromée de 31,6 px de diamètre et grille d'émission radiale ; case principale (1, 0, 3), en bas, au fond, au milieu ; pose
+  et `_001` (+ `_unlit`) découpés depuis `tools/maquettes/ion_thruster.json`, icône composite ; textures `ion_thruster_buse`,
+  `_coque`, `_queue` (32 × 32) et leurs paliers.
+- `large_ion_thruster` (« Gros propulseur ionique ») : **3×2×4** (fiche 08b, redessiné le 2026-12-24) : nacelle claire à
+  douze facettes, grande tuyère ronde chromée à grille bleue ; case principale (1, 0, 3), en bas, au fond, au milieu ; pose
   `FACE_OUT`, 24 orientations ; **aucun port** ; les 24 cases `lightPassing`. 6 MN dans le vide (10 × le petit), 4,5 MW, 14,8 t
-  répartie sur les 24 cases. 2 304 états (24 × 24 × 4). 24 gabarits `template_large_ion_thruster_<ijk>` et 8 `_unlit`, icône au 1/2 ;
-  textures `large_ion_thruster_*` (32 × 32, la grille d'émission en six tuiles `_glow_<ij>`) et leurs paliers.
+  répartie sur les 24 cases. 2 304 états (24 × 24 × 4). 24 gabarits `template_large_ion_thruster_<ijk>` et 15 `_unlit`, icône au 1/2 ;
+  textures `large_ion_thruster_buse`, `_coque`, `_dessus`, `_emission`, `_queue` (32 × 32) et leurs paliers.
 - `test_footprint` (« Bloc de test multi-cases ») : 2×3×4 asymétrique, gabarits de débogage numérotés (`multicell_models.py debug`,
   texture `multicell_debug`), conteneur de 9 emplacements ; hors onglet, hors palette, sans recette (tests seulement).
 - Modèles partagés générés : `block/multicell_empty` (case intérieure), `block/construction_frame_cage_<1..63>` (squelette : cage
   qui ne garde que les faces de la case sur l'enveloppe).
 
+## Blocs agrandis (BLOCS_GRANDE_TAILLE_DESIGN, 2026-12-23)
+
+18 blocs d'une case ont un successeur à la taille de Space Engineers. L'ancien garde identifiant, états, contenu, aspect et statistiques ;
+le successeur est un bloc à empreinte d'identifiant `<ancien id>_<L>x<H>x<P>`. **Un seul objet par couple**, sous l'ancien identifiant
+(`SuccessorBlockItem`) : les deux blocs le rendent (copie du bloc). Table des couples : `BlockSuccessors`.
+
+Un couple est **activé** par son nom dans `BlockSuccessors.ACTIVE` : les 18 le sont depuis le 2026-12-24. L'objet pose le successeur, la palette ne montre que lui, la
+pipette, les sélections et les raccourcis de l'outil faits avec l'ancien identifiant donnent le successeur en pose automatique, et l'ancien
+s'appelle « … (ancien modèle) » ; il ne se construit plus que par un plan qui le contient. Un couple non activé ne changerait rien pour le
+joueur, et son successeur serait un bloc de test.
+
+| Successeur | Liste, temps, masse |
+|---|---|
+| `oxygen_tank_1x2x1`, `hydrogen_tank_1x2x1` | ancien × 2, contenance comprise |
+| `solar_panel_4x2x1`, `advanced_solar_panel_4x2x1`, `hydrogen_engine_1x1x2`, `oxygen_hydrogen_generator_1x2x1` | ceux de l'ancien ; électricité inchangée |
+| `ship_welder_1x1x2`, `ship_grinder_1x1x2`, `piston_1x1x2` | ceux de l'ancien |
+| `medical_room_2x1x2`, `beacon_1x2x1`, `antenna_1x6x2`, `large_cargo_container_3x3x3`, `ship_drill_1x1x3`, `missile_launcher_1x1x2`, `landing_gear_1x3x2`, `gatling_turret_3x3x3`, `missile_turret_3x3x3` | propres (`LargeBlockDefinitions`, plan §5) |
+
+- **Case fonctionnelle** : seule la case principale porte la block entity et compte pour un bloc fonctionnel (`SEEntityBlock#isFunctional`,
+  limites de bases et de vaisseaux). Clic, menu et réglages : depuis n'importe quelle case.
+- **Collision** : cube plein, sauf les panneaux (dalle avant et longerons), le mât et la parabole de l'antenne, la fosse de la salle médicale
+  (plancher et dossier) et les tourelles (dalle, couronnes et contreforts du socle, boîte centrale de 28 px de côté pour la tête). `registerSized` met `forceSolidOn` : l'eau n'emporte jamais une case à petite collision. L'antenne n'est étanche que
+  par-dessous (son pied laisse aussi passer l'air sur les côtés), une tourelle aussi (sa dalle) ; la fosse ne l'est pas.
+- **Panneaux** : dos au support, donc face au ciel quand on vise le sol. Production = celle de l'ancien × moyenne de l'exposition des
+  8 cases de la face avant (`SolarPanel#cellBlocks`, `SolarPanelBlockEntity#meanExposure`) ; un rayon par case dans l'espace (deux à bord),
+  dans le plafond commun (`SolarBudget`) ; au-delà, les panneaux jamais calculés passent d'abord, puis le calcul le plus ancien (`RayQueue`).
+  Ils font de l'ombre comme un bloc plein. Au sol, un panneau collé sous un bloc en relief ou un bloc agrandi ne produit rien, comme sous le
+  cube plein d'avant, bien que la lumière du ciel y entre (`SolarExposure#closesFace`) ; feuilles, eau et blocs déjà ouverts à la lumière en
+  laissent toujours 40 %, le verre tout.
+- **Salle médicale** : soin à 3 blocs de la case la plus proche ; réapparition devant la face avant de la case principale, sinon au-dessus ou
+  à côté, jamais dans l'empreinte (`SuitStation#stationCells`, `RespawnService`).
+- **Grand conteneur** : 729 emplacements (`LargeBlockDefinitions#LARGE_CARGO_ROWS`), un port au centre de chaque face sauf l'avant. Menu
+  `spacecraft:large_cargo` à vrais emplacements ; la fenêtre en montre 6 rangées et défile côté client seulement (molette, barre, flèches, page,
+  début, fin), jamais pendant un glisser ; Maj + double-clic : une seule demande au serveur, qui déplace toutes les piles de la même sorte
+  (`LargeCargoMenu#clickMenuButton`), une fois par tick au plus. Dans un programme, `count` et `get(b, "fill")` y coûtent 14 fois leur prix (une fois par tranche de 54
+  emplacements entamée). Sauvegarde : format vanilla
+  jusqu'à 256 emplacements, numéro entier au-delà (`SlotStorage`). Détruit, il lâche des piles entières, les identiques regroupées
+  (`BulkDrops`), au plus une fois. Un entonnoir y range et y puise comme dans tout conteneur.
+- **Outils et lance-missiles** : la case principale est celle de devant : zone de travail, bouche, effets et sons sont ceux de l'ancien bloc posé
+  à sa place. Dos contre la face cliquée ; ports sur les cinq faces libres de la case du fond, aucun ailleurs. Rien ne tourne : ni l'ancien
+  modèle ni le nouveau n'ont d'état « en marche ».
+- **Train d'atterrissage** : case principale au milieu des trois patins (face avant) ; un seul lien par train, quel que soit le patin qui
+  touche (`GearLinks#scan`), et la même force de rupture. À cheval sur deux vaisseaux, il se verrouille au premier qui l'accepte ;
+  avec P, d'abord à ce que le joueur peut modifier, ensuite seulement en saisie d'un vaisseau étranger. Plaque magnétique inchangée.
+- **Piston** : case principale à l'avant, d'où sort la tige ; port de convoyeur à l'arrière. Vitesse, force, course et tête de l'ancien.
+- **Tourelles** : socle contre la face cliquée (`AutoOrientation#MOUNT_OUT`), canon au repos dans le sens du regard au sol et au plafond, vers le
+  haut sur un mur ; ports au bas du socle (dessous, flancs, dos), aucun ailleurs. Arme, portée, consommation, règles de cible et réglages de
+  l'ancienne. Pivot à 22 px au-dessus de la case principale, bouches à 1,47 et 1,19 bloc (`TurretGeometry`). Un tir part du bord de l'empreinte
+  et la ligne de vue y commence aussi : la tourelle ne se touche jamais, et un bloc collé à elle masque toujours, même celui que le canon
+  traverse. Les six tubes, à 1,25 bloc de l'axe, convergent vers le point visé ; un tube bouché cède son tour aux autres, et une cible que l'axe
+  voit mais qu'aucun tube ne voit est laissée pour une autre.
+  - **Butée basse** : celles de Space Engineers, −43° (gatling) et −58° (missiles), au lieu de −10° pour les anciennes, dont le pivot est
+    plus bas ; canons et paniers gardent plus de 3 px du socle sur tout le tour. Tout monstre collé à l'empreinte est tiré, au sol, au
+    plafond et contre un mur, jusqu'au poisson d'argent (0,4 × 0,3 bloc) : quand le centre d'une cible est trop bas, la tourelle vise le
+    haut de sa boîte (`TurretTargeting#aimPoint`), et le tir finit la descente sous le canon arrêté en butée, de 2° au plus pour la gatling
+    et de 0,5° pour les missiles, la tolérance de tir (`TurretBlockEntity#lowestPitch`). Une cible que ce tir manque n'est pas
+    visée. En mouvement, c'est l'endroit où le tir la rejoindra qui compte : trop bas, elle passe après toute autre cible, et une cible
+    dont seul le haut dépasse après celles qui se visent au centre ; seule, la tête la suit et tire dès qu'elle remonte. La même règle vaut pour les anciennes
+    tourelles, avec leur butée de −10°.
+  - **Cible montée sur la tourelle** ou au ras d'elle : la gatling la tire au ras de sa tête (`TurretGeometry#closeStart`), si rien ne
+    l'en sépare ; le lance-missiles la laisse, le missile naîtrait derrière elle (revérifié au moment du tir, avant de prendre la munition).
+- **Réglages copiés** (« Copier », « Coller », « Appliquer à tous ») : un ancien bloc et son successeur sont du même type
+  (`BlockSuccessors#sameType`).
+- **Parties lumineuses** : aucun de ces dix-huit blocs n'a d'état « en marche » visible ; hublot, écrans, lanterne et feu de tête luisent aux
+  paliers complet et endommagé, pas au palier partiel (gabarits `_unlit`).
+- **Objet copié d'un ancien bloc** (`block_state`) : les propriétés que l'ancien et le successeur nomment pareil sans les définir pareil
+  (`orientation` d'un panneau) sont ignorées à la pose (`SuccessorBlockItem#stateProperties`).
+
+Démonter un bloc rend sa propre liste. Textures d'un successeur : `<ancien id>_<rôle>`, comme les images livrées (`MultiCellModels`).
+Compatibilité couverte par `SizedBlockGameTests` : les échantillons `/legacy/anciens_blocs_*` (structure, plan, vaisseau) ont été écrits
+avant les successeurs et ne se régénèrent pas.
+
 ## Recettes (P1b)
-- `spacecraft:refining` : `raw_<métal>` (et les blocs de minerai) → produit raffiné, rendement 1 ; fer, or et cuivre
+- `spacecraft:refining` : `raw_<métal>` (et les blocs de minerai) → produit raffiné, rendement 1 ; `raw_<métal>_block` → 9, en 9 fois plus de temps ; fer, or et cuivre
   vanilla idem (cuivre : 40 ticks, lingot de cuivre) ; pierre/cobblestone/deepslate/cobbled deepslate → `refined_gravel`, rendement 0,5. Le four ne cuit plus
   les minerais du mod.
 - `spacecraft:assembling` : les 20 composants ; `basic: true` (kit de survie) pour plaques, composant de
@@ -379,8 +509,8 @@ ne travaillent qu'en marche, fonctionnels et alimentés.
   8 cibles au plus, `active`, `on_met`, `on_cleared`) ; `spacecraft:button_panel` (`labels` : 4 libellés de 16 caractères, `anyone`,
   `button_0` à `button_3`) ; `spacecraft:interior_light` (champs communs seuls). Listes : codec `ActionList` (`{slots: [{index,
   slot: {target: {type: block|group|grid, …}, action, arg?}}]}`).
-- Poste de pilotage : block entity `spacecraft:cockpit` (NBT `toolbar`, même codec ; sans marche/arrêt), créée vierge pour un
-  vaisseau d'avant P9. Même type pour le siège de pilotage (`pilot_seat`, 2026-10-30) : barre d'outils commune aux sièges de
+- Poste de pilotage : block entity `spacecraft:cockpit` (NBT `toolbar`, même codec, puis `toolbar2` à `toolbar6` depuis la 0.4.0,
+  barres vides non écrites ; sans marche/arrêt), créée vierge pour un vaisseau d'avant P9. Même type pour le siège de pilotage (`pilot_seat`, 2026-10-30) : barre d'outils commune aux sièges de
   commande.
 - Menus `spacecraft:timer`, `spacecraft:sensor`, `spacecraft:event_controller`, `spacecraft:button_panel` (écrans propres ; réglages par
   `spacecraft:block_config`) et `spacecraft:grid_terminal` (terminal de grille).
@@ -389,12 +519,9 @@ ne travaillent qu'en marche, fonctionnels et alimentés.
   puissance des propulseurs choisis, client vers serveur), `spacecraft:grid_terminal` (grand),
   `spacecraft:action_list_edit`, `spacecraft:toolbar_trigger`, `spacecraft:seat_toolbar` (champ `vehicleId` : le vaisseau, ou la
   monture d'un siège du monde), `spacecraft:seat_fire` (2026-10-30 : gâchette d'un siège de la grille du monde, client vers serveur).
-- Touche `key.spacecraft.terminal` (K) ; assis à un poste dont la barre n'est pas vide, les chiffres 1 à 9 déclenchent la barre du
-  poste (F3 + chiffre reste à vanilla).
-- Textures : `timer_block_front` et `_front_on`, `sensor_front` et `_front_active`, `event_controller_front` et `_front_active`,
-  `button_panel_front` et `_front_lit_0` à `_front_lit_3` (un bouton allumé chacune), `<bloc>_side` et `<bloc>_top` des
-  quatre, `interior_light` et `interior_light_on`. Les variantes `_on` et `_lit` (`_lit_N` compris) n'ont pas de paliers
-  propres.
+- Touche `key.spacecraft.terminal` (K) ; assis à un poste dont l'une des six barres est réglée, les chiffres 1 à 9 déclenchent la
+  barre affichée (F3 + chiffre reste à vanilla) ; Ctrl + 1 à 6 choisit la barre affichée (0.4.0).
+- Modèles et textures : section « Blocs d'une case en relief ».
 - Traductions : blocs, `action.spacecraft.*` (open, close, toggle, depressurize_toggle, lock, unlock, auto_lock_toggle,
   transfer_normal, transfer_drain, transfer_receive, start, stop, trigger_now, equip, thrust_limit_inc, thrust_limit_dec, set_thrust_limit), `property.spacecraft.*`, `gui.spacecraft.terminal.*`, `.toolbar.*`, `.actions.*`, `.timer.*`, `.sensor.*`,
   `.event.*`, `.button.*`, `.logic.*`, `gui.spacecraft.palette.category.logic`, `message.spacecraft.terminal.*`, `.toolbar.*`,
@@ -420,14 +547,39 @@ face avant vers le joueur. Consommateur « utilitaires » ; ne lance de programm
   L'arbre syntaxique n'est jamais sauvegardé (recompilé au chargement).
 - Actions `run` (argument texte ≤ 64, différée), `run_default` (sans argument, différée), communes `onoff`/`on`/`off` ;
   propriétés `running` (prêt) et `error`.
+- Éditeur à la souris : molette, trois lignes par cran ; Maj + molette, sur les côtés (2026-12-24, `CodeEditor`).
 - Menu `spacecraft:programmable_block` (`ProgramMenu`, éditeur `ProgramEditorScreen`) ; réglages par `spacecraft:block_config` :
   champs 16 fréquence, 17 exécuter (argument), 18 arrêter, 19 réinitialiser ; payload `spacecraft:program_source` (source, dans les
   deux sens).
-- Textures : `programmable_block_front` (écran de code éteint) et `_front_on` (lignes colorées, curseur, voyant vert),
-  `programmable_block_side` et `_top` (plaque violette) ; `_front_on` sans paliers propres.
+- Modèle et textures : section « Blocs d'une case en relief ».
 - Traductions : bloc, `action.spacecraft.run`, `.run_default`, `property.spacecraft.error`, `gui.spacecraft.program.*` (éditeur,
-  états, fréquences, panneau latéral), `script.spacecraft.error.*` (42 erreurs du langage, liste `ScriptError#ALL_KEYS`).
+  états, fréquences, panneau latéral), `script.spacecraft.error.*` (47 erreurs du langage, liste `ScriptError#ALL_KEYS`).
 - `spacecraft:paint_gun` (0.3.0) : `{color, finish, secondary, eraser}`, réglage d'un pistolet à peinture ; absent = réglage neuf (rouge).
+
+
+## Écrans des programmes (SCREENS_DESIGN) — faits
+Blocs à empreinte (`multicell`), membres de grille, minables à la pioche, constructibles (catégorie `logic`), 24 orientations, posés dos
+contre la face visée. Consommateurs « utilitaires ». Ils affichent la page d'un bloc programmable (`write`, `bar`, `color`, `size`, `clear`).
+
+| Bloc | Cases (l × h × p) | Rangées, dalle en points de police | Liste de construction (* critique) | Intégrité | Seuil | Temps | Masse | Énergie |
+|---|---|---|---|---|---|---|---|---|
+| `screen_1x1` | 1 × 1 × 1 | 8, 84 × 84 | interior_plate ×2, construction_component, bulletproof_glass, computer, display ×2*, interior_plate | 146 | 131 | 3 s | 100 kg | 0,1 kW |
+| `screen_2x1` | 2 × 1 × 1 | 8, 180 × 84 | interior_plate ×2, construction_component ×2, bulletproof_glass ×2, computer, display ×4*, interior_plate | 246 | 231 | 5 s | 200 kg | 0,2 kW |
+| `screen_3x2` | 3 × 2 × 1 | 18, 276 × 180 | interior_plate ×4, construction_component ×5, bulletproof_glass ×6, computer ×2, display ×12*, interior_plate ×2 | 662 | 632 | 10 s | 600 kg | 0,6 kW |
+
+- Classe `content.block.logic.TextScreenBlock` ; case principale : la première, ou la case du bas au milieu pour `screen_3x2`. Collision :
+  un panneau de 4 px (z 12 à 16). Aucun port de convoyeur, aucune lumière émise.
+- État `lit` (faux par défaut), écrit sur toutes les cases : en marche, fonctionnel et alimenté. Un plan et un désassemblage l'ignorent.
+- Block entity commune `spacecraft:screen` (`logic.screen.TextScreenBlockEntity`) : `blocks("screen")` trouve les trois. Propriété `lit`.
+- NBT : `page` (liste de lignes `{text ou bar (millièmes), size, color}`), `page_writer` (identifiant du bloc programmable), `page_writer_name`,
+  `page_notice` (1 arrêté, 2 en erreur ; absent sinon). Relecture bornée : une page invalide est oubliée. Rien de tout cela dans un plan ni
+  dans une copie créative.
+- Payload `spacecraft:screen_pages` (serveur vers client) ; aucun paquet du client.
+- Étanchéité : la règle générale des formes s'applique. Le dos plein d'un écran ferme donc une paroi, à la différence de Space Engineers
+  (`IsAirTight` à faux) ; ses autres côtés laissent passer l'air. Un cadre de porte ou un trou d'un bloc peut ainsi être bouché par un écran.
+- Modèles `template_screen_<taille>` : rôles propres `cadre`, `dalle`, `eteinte` (dalle éteinte), communs aux trois tailles. Le texte est
+  dessiné par le client devant la dalle, il n'est pas dans le modèle.
+- Traductions : blocs, `gui.spacecraft.screen.status.*` (ligne d'état du terminal), `gui.spacecraft.screen.notice.*` (bandeau).
 
 ## Attachements (API Fabric)
 - `spacecraft:paint` (0.3.0, chunk, persistant, **synchronisé**) : peinture des armures et des vitres du chunk, liste
@@ -435,8 +587,9 @@ face avant vers le joueur. Consommateur « utilitaires » ; ne lance de programm
   facultatif `paint`.
 - `spacecraft:construction` (P4, chunk, persistant, **non synchronisé**) : entrées `{p, m, i}` des blocs incomplets ou
   endommagés (position, unités montées, intégrité). À bord, même table dans le NBT du vaisseau (clé `construction`).
-- `spacecraft:room_oxygen` (P7, chunk, persistant, **non synchronisé**) : `{p, o}`, O2 (litres) des pièces dont la graine (plus
-  petite case) est dans ce chunk. À bord : clé `room_oxygen` du NBT du vaisseau, liste `{seed, litres}` (graine locale).
+- `spacecraft:room_oxygen` (P7, chunk, persistant, **non synchronisé**) : `{p, o, r}`, O2 (litres) des pièces dont la graine (plus
+  petite case) est dans ce chunk. À bord : clé `room_oxygen` du NBT du vaisseau, liste `{seed, litres, rule}` (graine locale). `r` / `rule` : règle
+  d'étanchéité à l'écriture (1 ; absente avant la 0.4.0, voir P7_DESIGN §6.4).
 - `spacecraft:room_air` (P7, joueur, synchronisé à lui seul, **non persistant**) : `{kind, percent, flags}`, état de la pièce
   où il respire (HUD).
 
@@ -454,7 +607,7 @@ face avant vers le joueur. Consommateur « utilitaires » ; ne lance de programm
 - `large_hydrogen_thruster` — **gros propulseur à hydrogène, 4×3×4** (fiche 09b, modèle Blockbench) : moteur-fusée à cloche de 3 cases de
   diamètre et deux turbopompes ; case principale (1, 0, 3),
   cinq ports sur la tranche du fond ; poussée 7,36 MN, 9,8 t, 66,7 L d'H2 par tick (valeurs proposées)
-- `gyroscope` — side, top
+- `gyroscope` — en relief (section « Blocs d'une case en relief »)
 - `landing_gear` — front (patin), side
 - `connector`, `merge_block`, `magnetic_plate` — P8 (section « Interactions entre grilles »)
 - `ship_drill`, `ship_welder`, `ship_grinder` — P9, lot 3 (section « Outils de vaisseau »)
@@ -487,13 +640,10 @@ les cockpit, garde les quand même ».
 - Occupant : HUD du vaisseau en lecture (« passager »), barre d'objets vanilla, regard libre (`PassengerLook`) ; pas de caméras du
   vaisseau (`]`, `[`). Étranger à l'équipage : ni énergie, ni réservoirs, ni outils, ni armes au HUD. Touche K : à bord, la liste des
   commandes à distance (on ne vise aucun bloc depuis un siège) ; au sol, comme à pied. Au sol : panneau « Siège » à deux lignes.
-- Modèle du siège : gabarit `template_passenger_seat.json`, celui du siège de pilotage sans consoles ni manches (16 boîtes ; la
-  collision suit, `PilotSeatBlock#SEAT_BOXES`). Socle, structure et dossier du siège de pilotage ; atlas propres
-  `passenger_seat_{cushion,arms}` et paliers (6 PNG de `python tools/pilot_seat_textures.py`), cuir bleu et accoudoirs nus. Planches
-  `docs/passenger_seat_{textures,model}_preview.png`.
-- Modèle de la cabine : gabarits du poste (`templatesOf(COCKPIT)`), vitrage et tôle partagés (`sharedRoles("canopy", "mass")`).
-  Textures propres `passenger_cabin_{seat,console}` et paliers (6 PNG de `python tools/block_art.py textures passenger_cabin`) :
-  capitonnage bleu, liseré bleu, écran sans instruments, pictogramme de passager.
+- Modèle du siège : gabarit `template_passenger_seat_000` (redessiné le 2026-12-24), celui du siège de pilotage sans consoles ni manches (la
+  collision suit, `PilotSeatBlock#SEAT_BOXES`) ; rôle `cuir`, bleu, et matières communes `se_*`.
+- Modèle de la cabine : gabarits du poste (`templatesOf(COCKPIT)`), vitrage et tôle partagés avec lui.
+  Textures propres `passenger_cabin_siege`, `_livree` et paliers (`tools/art_pilotage.py`) : capitonnage et livrée bleus.
 - Tests : JUnit `ShipSeatsTest` ; GameTests `PassengerSeatGameTests` (à bord, un passager sur chaque bloc) ; test client
   `SharedSeatsClientGameTest` (captures `passager_*`) ; `tools/test_pilot_seat_textures.py`, `tools/test_block_art.py`.
 
@@ -505,15 +655,12 @@ cockpit, aussi utilisable sur les grilles qui n'ont pas été converties en vais
   (`BlockDefinitions.PILOT_SEAT_MASS_KG` : le tiers du poste, sans verrière ni cabine). Composants : plaque intérieure,
   composant de construction ×2, écran, ordinateur, plaque d'acier (intégrité 181 ; seuil = dernière unité, comme le poste : la
   plaque d'acier encaisse 100 points de choc avant que le siège ne serve plus). Pas de recette d'établi.
-- Modèle : gabarit écrit à la main `models/block/template_pilot_seat.json` (22 boîtes, avant au nord : plateau, fût, assise
-  capitonnée dessus à 7 px, accoudoirs à consoles inclinées de 25° et manches, dossier incliné de 12° vers l'arrière,
-  appui-tête), emplacements `#base`, `#frame`, `#back`, `#seat`, `#controls` ; `ModModelProvider#createOpenSeats` en dérive
-  les paliers (textures suffixées, squelette = même forme en treillis). Non occultant ; collision et contour = boîtes
-  englobantes des pièces (`PilotSeatBlock#SEAT_BOXES`, `#CONTROL_BOXES`), tournées avec le siège.
-- Textures : cinq atlas 16×16 `pilot_seat_{base,frame,back,cushion,controls}` et leurs `_partial`/`_damaged` (15 PNG de
-  `python tools/pilot_seat_textures.py`, versionnés) ; planches `docs/pilot_seat_textures_preview.png` et
-  `docs/pilot_seat_model_preview.png`. Direction : baquet de cuir sombre à reflet chaud sur plateau d'acier clair, ambre sur
-  les commandes, hachures de danger discrètes.
+- Modèle (redessiné le 2026-12-24) : gabarit `template_pilot_seat_000`, tiré de `tools/maquettes/blockbench/pilot_seat.bbmodel` comme les
+  autres blocs en relief ; écrans éteints au palier partiel (`_000_unlit`). Non occultant ; collision et contour = boîtes
+  englobantes des pièces (`PilotSeatBlock#SEAT_BOXES`, `#CONTROL_BOXES`), tournées avec le siège. La hauteur de l'assise et la face
+  du dossier n'ont pas bougé : l'occupant est assis au même endroit.
+- Textures : rôles `cuir`, `commandes` et matières communes `se_*`, peintes par `tools/art_pilotage.py`. Les anciens atlas
+  `pilot_seat_{base,frame,back,cushion,controls}` ne sont plus utilisés.
 - Occupant : assis sur l'assise, œil à 1,03 bloc au-dessus d'elle (corps du joueur assis), soit 1,47 au-dessus du bas du bloc :
   il faut deux blocs de hauteur libre (un bloc à collision pleine dans la case de l'œil refuse l'assise, message
   `message.spacecraft.seat.no_headroom`). Ni air ni recharge de combinaison (pas de convoyeur, pas de statut `IN_COCKPIT`) : il
@@ -606,7 +753,7 @@ cockpit, aussi utilisable sur les grilles qui n'ont pas été converties en vais
 - Modèles par palier (datagen) : complet = modèle du bloc ; `partial`/`damaged` = même gabarit avec les textures
   `<texture>_partial` / `<texture>_damaged` ; `frame` = `construction_frame` (`cube_all`), sauf pente (escaliers en
   treillis) et tube (enfants de `conveyor_tube_core`/`_arm`). `ModModelProvider#createOrientable`, `#createShipPart` et
-  `#createStagedCube` le font d'office.
+  `#createRelief` le font d'office.
 - Textures : `construction_frame` (treillis ajouré, cutout) ; pour **chaque** texture de bloc générée (overlays de minerai et
   blocs de minerai brut exceptés, blocs futurs compris), `<nom>_partial` (deux quadrants posés, treillis visible dans les deux autres) et
   `<nom>_damaged` (brûlures, bosse, fissures, opaque), dérivées par `tools/gen_textures.py`.
@@ -682,9 +829,7 @@ Membres de grille (`spacecraft:grid_member`), minables à la pioche, immobiles f
 (listes ci-dessus), catégorie « vaisseau » de la palette ; posés, leur face avant regarde à l'opposé de la face cliquée.
 - `connector` (1 500 kg) — états `facing`, `link` ∈ {`unlinked`, `ready`, `locked`}, `build_stage` ; block entity
   `spacecraft:connector` (NBT `auto_lock`, `transfer_mode` ∈ {`drain`, `receive`} absent en mode normal ; pour un connecteur du
-  monde, `link: {ship, pos}`) ; textures `connector_front` (port annulaire), `connector_front_ready` (anneau ambre),
-  `connector_front_locked` (anneau vert), `connector_side` (bride de convoyeur) et ses voyants `connector_side_ready` /
-  `connector_side_locked`, `connector_top` ; relié aux convoyeurs par toutes ses faces sauf le port. Clic droit : verrouiller /
+  monde, `link: {ship, pos}`) ; modèle : section « Blocs d'une case en relief » ; relié aux convoyeurs par toutes ses faces sauf le port. Clic droit : verrouiller /
   déverrouiller ; accroupi : écran générique (`Configurable` : champ booléen `FIELD_AUTO_LOCK` « Verrouillage automatique »,
   choix `FIELD_TRANSFER_MODE` « Transfert » normal / vider / recevoir), sans marche/arrêt. Transfert Vider/Recevoir (2026-10-14, `ship/dock/ConnectorTransfer`) : un connecteur « vider » verrouillé à un
   connecteur « recevoir » déplace jusqu'à `ShipSettings.connectorTransferPerTick` (64 ; ≤ 0 : désactivé) objets par tick des
@@ -695,11 +840,11 @@ Membres de grille (`spacecraft:grid_member`), minables à la pioche, immobiles f
   `lock`, `unlock`, `lock_toggle`, `auto_lock_toggle`, `transfer_normal`, `transfer_drain`, `transfer_receive` ; propriétés
   `state` (0 libre, 1 prêt, 2 verrouillé), `auto_lock`, `transfer_mode` (0 normal, 1 vider, 2 recevoir).
 - `merge_block` (1 200 kg) — états `facing`, `merge` ∈ {`idle`, `aligning`}, `build_stage` ; block entity `spacecraft:merge_block`
-  (décompte transitoire, non sauvegardé ; logique de fusion au lot C) ; textures `merge_block_front` (chevron),
-  `merge_block_front_active`, `merge_block_side`, `merge_block_top`.
+  (décompte transitoire, non sauvegardé ; logique de fusion au lot C) ; modèle :
+  section « Blocs d'une case en relief ».
 - `magnetic_plate` (500 kg) — sous-classe du train d'atterrissage (patin à la face avant) ; forme : semelle de 4/16 à la face
-  avant et fût central de 6/16 ; gabarit écrit à la main `template_magnetic_plate` ; textures `magnetic_plate_front`,
-  `magnetic_plate_side`.
+  avant et fût central de 6/16 ; modèle : section « Blocs d'une case en relief »,
+  squelette écrit à la main `template_magnetic_plate_000_frame`.
 - Les variantes d'état (`_ready`, `_locked`, `_active`, comme `_idle` des réacteurs) n'ont pas de dérivées `_partial` /
   `_damaged` : les paliers non complets sont communs aux états.
 - NBT du vaisseau : clé `dock` = `{links: [{kind, self, other: {ship} | {dimension, pos}, other_pos, rotation, translation,
@@ -733,11 +878,12 @@ Classe `tools.ShipToolBlock(kind)`, block entity commune `spacecraft:ship_tool` 
   suit la règle des conteneurs.
 - Configuration (écran générique) : champ 16 `gui.spacecraft.ship_tool.continuous` (booléen) ; état détaillé de l'écran
   `gui.spacecraft.ship_tool.status.*` (`off`, `idle`, `no_power`, `no_target`, `working`, `cargo_full`, `missing` avec l'objet,
-  `no_owner`, `ship_limit`, `ship_size`),
+  `no_owner`, `ship_limit`, `ship_size`, `obstructed`, `head_refused`),
   clés génériques `status`, `status_arg`, `status_bad` de l'état propre (`BlockConfigService`).
 - Actions `use_toggle`, `use_on`, `use_off` (plus les communes `onoff`, `on`, `off`) ; propriétés `active` (en service),
-  `blocked` (en service mais empêché) et `status` (rang de `ShipToolStatus`, dans l'ordre ci-dessus de 0 à 9 : 7 sans
-  propriétaire, 8 limite de vaisseaux et de bases du propriétaire, 9 vaisseau à sa taille maximale ; ajoutée à la fusion
+  `blocked` (en service mais empêché) et `status` (rang de `ShipToolStatus`, dans l'ordre ci-dessus de 0 à 11 : 7 sans
+  propriétaire, 8 limite de vaisseaux et de bases du propriétaire, 9 vaisseau à sa taille maximale, 10 place prise sur un bras
+  d'articulation projeté, 11 tête d'articulation refusée par sa base, le 2026-12-26 ; ajoutée à la fusion
   du lot 6 pour les programmes, libellé commun `property.spacecraft.status` « État »). Équipables (`Equippable`) : l'action `equip` de la barre d'outils d'un poste leur donne
   la gâchette du pilote (`setTriggerHeld`, réaffirmée à chaque tick, retombée 2 ticks après). État détaillé (`StatusDetail`)
   aussi au terminal de grille.
@@ -749,12 +895,12 @@ Classe `tools.ShipToolBlock(kind)`, block entity commune `spacecraft:ship_tool` 
 ## Projecteur de plans (P9, lot 5) — fait
 Bloc `projector` : membre de grille, minable à la pioche, immobile face aux pistons, sans table de butin, constructible (catégorie
 « utilitaires » de la palette), posable à bord ; face avant vers le joueur qui le pose. Classe `blueprint.ProjectorBlock`
-(`LogicBlock`), block entity `spacecraft:projector` (`ProjectorBlockEntity`) ; états `facing`, `build_stage`, `active` (face avant
-`projector_front_active` pendant la projection) ; modèles `createOrientableStates`.
+(`LogicBlock`), block entity `spacecraft:projector` (`ProjectorBlockEntity`) ; états `facing`, `build_stage`, `active` (optique
+allumée pendant la projection) ; modèle : section « Blocs d'une case en relief ».
 
 | Bloc | Liste (critique *) | Intégrité / seuil / temps | Masse | Énergie | Textures |
 |---|---|---|---|---|---|
-| `projector` | acier ×3, construction ×2, gros tube ×1, moteur ×1, ordinateur ×2*, acier ×1 | 562 / 462 / 8 s | 1 200 kg | 10 kW (plan chargé, en marche) | `projector_front` (lentille, cube filaire), `_front_active`, `_side`, `_top` |
+| `projector` | acier ×3, construction ×2, gros tube ×1, moteur ×1, ordinateur ×2*, acier ×1 | 562 / 462 / 8 s | 1 200 kg | 10 kW (plan chargé, en marche) | `projector_optic`, matières `se_*` |
 
 Objet `blueprint` (plan) : pile de 16, texture `item/blueprint`, lueur quand il est écrit ; recette d'établi sans forme : papier ×3
 et ordinateur ×1. Vierge : clic droit en visant un vaisseau qu'on peut modifier → capture (le nom donné à l'enclume devient celui
@@ -792,15 +938,22 @@ droit sur un projecteur → copie du plan dans le projecteur (droit de configure
   20 « Retirer le plan » ; état propre `plan_name`, `plan_author`, `plan_blocks`, `plan_id`, `projecting`, `powered`, `report`
   (`total`, `built`, `weld`, `missing`, `floating`, `indicative`, `conflicts`, `unknown`, `extras`, `extras_counted`), `grid_ship` et
   `grid_pos` (vaisseau porteur ou −1, case de grille : la projection que règle la rangée des couches), et `status`.
-- Couches (`P9_DESIGN.md` §9.11), réglage du client seulement : `blueprint.ProjectionLayers` ; touches
+- Couches (`P9_DESIGN.md` §9.11), réglage du projecteur commun à tous (NBT `layers` : `mode`, `layer`) :
+  `blueprint.ProjectionLayers`, demandes `blueprint.ProjectionLayersService` ; touches
   `key.spacecraft.projection_layer_up` (Page ↑), `projection_layer_down` (Page ↓) et `projection_layer_mode` (Début), soudeuse à main
   tenue ; textes `gui.spacecraft.projector.layer*`, `hud.spacecraft.projection.layer|layers`,
-  `message.spacecraft.projection.layers_all|layer_single|layer_up_to`.
+  `message.spacecraft.projection.layers_all|layer_single|layer_up_to|by_crew|layers_refused`.
 - Logique : marche/arrêt communs ; propriétés `remaining` (blocs restants), `conflicts` (mauvais blocs), `complete` ; état
   détaillé `gui.spacecraft.projector.status.{no_plan,no_power,complete,remaining}` (terminal, écran générique).
-- Réseau : `spacecraft:projection_v3` (`ProjectionPayload` ; v2 le 2026-12-05, ancre en entiers variables ; v3 à l'audit de
-  sécurité du 2026-12-05, lot D : tick du serveur, délai de grâce des plans, `P9_DESIGN.md` §9.8),
-  `spacecraft:blueprint_contents_v2` (`BlueprintContentsPayload`, grand, 1 Mio ; renommé le 2026-12-05, ancre en entiers variables) et
+- Parties mobiles (`P9_DESIGN.md` §9.12) : textes `gui.spacecraft.projector.waiting_one|waiting|waiting_tooltip`,
+  `gui.spacecraft.blueprint_preview.moving_parts|moving_parts_one|components|component_count`,
+  `message.spacecraft.blueprint.projection_obstructed`, `message.spacecraft.joint.head_base_damaged|head_foreign|head_failed`,
+  `command.spacecraft.blueprint.print.done_part|done_parts|too_large_part|too_many_joints|too_spread_parts|not_connected_part|overlapping_parts|part_failed`.
+- Réseau : `spacecraft:projection_v5` (`ProjectionPayload` ; v2 le 2026-12-05, ancre en entiers variables ; v3 à l'audit de
+  sécurité du 2026-12-05, lot D : tick du serveur, délai de grâce des plans, `P9_DESIGN.md` §9.8 ; v4 et v5 le 2026-12-26 : couches
+  montrées, puis grille du plan, vaisseau de cette grille et bases qui ont déjà une tête), `spacecraft:projection_layers_request` et `spacecraft:projection_layers_answer` (couches demandées, réponse),
+  `spacecraft:blueprint_contents_v3` (`BlueprintContentsPayload`, grand, 1 Mio ; v2 le 2026-12-05, ancre en entiers variables ; v3 le
+  2026-12-26, parties mobiles) et
   `spacecraft:blueprint_folder` (`BlueprintFolderPayload`, vide : ouvrir le dossier des plans chez l'hôte d'une partie solo).
 - Commandes **`/blueprint`** (tous les joueurs ; alias `/spacecraft blueprint`, même code). Un plan se désigne par son nom de
   fichier sans `.nbt` (unique, proposé par l'autocomplétion, entre guillemets s'il contient des espaces ou des accents), son nom
@@ -824,12 +977,13 @@ l'opposé de la face cliquée ; reliées aux convoyeurs par toutes leurs faces s
 - `rotor` (1 800 kg), `hinge` (1 500 kg), `piston` (2 000 kg) — `JointBaseBlock`, états `facing`, `build_stage` ; block entity
   commune `spacecraft:joint_base` (`JointBaseBlockEntity`, consommateur `UTILITY` : 0,5 kW au repos + 10 kW à la vitesse maximale,
   réglable par l'écran générique : état, valeur, mode, vitesse, cible, limites, effort, verrou, tête automatique, tête attachée,
-  sur 4 pages). Textures `<nom>_front`, `_side`, `_back` (modèle `createShipPart`, dessus et dessous = `_side`).
+  sur 4 pages). Rotor et charnière en relief (section « Blocs d'une case en relief ») ; piston : textures
+  `piston_front`, `_side`, `_back` (modèle `createShipPart`, dessus et dessous = `_side`).
 - `rotor_head`, `hinge_head`, `piston_head` (600 kg) — `JointHeadBlock`, **sans objet**, cachées (ni palette, ni outil de
   construction : `ConstructionDefinitions.Builder#hidden`), créées en squelette par la base (unité 0 payée) dans un vaisseau
-  à part ; textures `<nom>_head_front`, `_head_side`, `_head_back` ; nœud de convoyeur sauf par l'arrière.
+  à part ; en relief (section « Blocs d'une case en relief ») ; nœud de convoyeur sauf par l'arrière.
 - `piston_tube_part` — bloc interne de rendu (sans objet, jamais posé) ; gabarit écrit à la main `template_piston_tube`
-  (colonne de 6/16), texture `piston_tube` (sans paliers : ensemble `NO_STAGE` du script de textures).
+  (colonne de 6/16), texture `piston_tube` (32 × 32, sans paliers, `tools/art_portes.py`).
 - Valeurs (`BlockDefinitions.ROTOR`, `HINGE`, `PISTON`, `JointDefinition`) : vitesse maximale π rad/s (30 tr/min) ou 5 m/s ;
   effort 10 MN·m ou 10 MN ; limites par défaut : rotor sans limite (±361° à l'écran), charnière ±90°, piston 0 à 10 blocs.
 - NBT de la base : `joint: {value, rate, mode, velocity, target, lower?, upper?, effort, locked, auto_head, link?}` (unités
@@ -895,15 +1049,16 @@ recette d'établi, catégorie `MECHANICAL` de la palette et de l'onglet créatif
   la physique du lot R2). Enregistrées par `ship/wheel/WheelActions`.
 - Rendu : `WheelSuspensionRenderer` (`BlockEntityRenderer` du monde statique) dessine la jambe télescopique et la roue à pleine
   détente, à l'arrêt ; l'état de rendu porte déjà `compression`, `roll` et `steer` (lots R2 et R3).
-- Textures (`python tools/wheel_textures.py`, générateur séparé de `gen_textures.py`, 14 PNG versionnés) : carter commun aux trois
-  tailles `wheel_suspension_mount` (face de montage), `wheel_suspension_side`, `wheel_suspension_top` et leurs paliers
-  `_partial`/`_damaged` ; pièces de rendu sans paliers `wheel_tread`, `wheel_side_1x1` (16 px), `wheel_side_2x2` (32 px),
+- Carters en relief, un par taille (section « Blocs d'une case en relief », moyeu à la face de montage) ; les textures
+  `wheel_suspension_mount`, `_side` et `_top` ne servent plus.
+- Textures des pièces (`python tools/wheel_textures.py`, générateur séparé de `gen_textures.py`, PNG versionnés) : pièces de rendu sans paliers `wheel_tread`, `wheel_side_1x1` (16 px), `wheel_side_2x2` (32 px),
   `wheel_side_3x3` (48 px), `wheel_strut` (atlas de la jambe).
 - Traductions : blocs (dont les pièces internes), `gui.spacecraft.wheel.*`, `action.spacecraft.*` et `property.spacecraft.*` ci-dessus.
 
 ## Armes (P9, lot 4) — fait
 Membres de grille, minables à la pioche, immobiles face aux pistons, sans table de butin, constructibles (catégorie « Armes » de la
 palette), posables à bord ; posées, leur face avant (bouche, ou monture d'une tourelle) regarde à l'opposé de la face cliquée.
+Ce qui suit décrit les blocs d'une case ; lance-missiles et tourelles à leur vraie taille : section « Blocs agrandis ».
 Reliées aux convoyeurs par toutes leurs faces sauf l'avant ; modèles `createShipPart` (`<nom>_front`, `<nom>_back`, `<nom>_side`).
 Gatling et lance-missiles : classe `combat.WeaponBlock(kind)`, block entity `spacecraft:weapon` (`WeaponBlockEntity`) ; tourelles
 (gatling, et lance-missiles depuis le 2026-10-22) : classe `combat.TurretBlock(kind)` (monture vers le haut par défaut), block
@@ -912,7 +1067,7 @@ entity commune `spacecraft:turret` (`TurretBlockEntity`, réglages propres par `
 
 | Bloc | Liste (critique *) | Intégrité / seuil / temps | Masse | Énergie | Textures |
 |---|---|---|---|---|---|
-| `gatling_gun` | acier ×3, construction ×2, petit tube ×2, moteur ×1, ordinateur ×1*, acier ×1 | 531 / 431 / 8 s | 1 000 kg | — | `gatling_gun_front` (six canons), `_side`, `_back` |
+| `gatling_gun` | acier ×3, construction ×2, petit tube ×2, moteur ×1, ordinateur ×1*, acier ×1 | 531 / 431 / 8 s | 1 000 kg | — | `gatling_gun_ammo`, `_barrel`, matières `se_*` |
 | `missile_launcher` | acier ×3, construction ×2, gros tube ×2, moteur ×1, ordinateur ×1*, acier ×1 | 621 / 521 / 10 s | 1 500 kg | — | `missile_launcher_front` (quatre tubes), `_side`, `_back` |
 | `gatling_turret` | acier ×3, construction ×2, petit tube ×2, moteur ×2, détecteur ×1, ordinateur ×1*, acier ×1 | 601 / 501 / 12 s | 2 000 kg | 2 kW | `gatling_turret_front` (monture), `_side`, `_back` ; tête `gatling_turret_head_front`, `_side`, `_back` |
 | `missile_turret` | acier ×3, construction ×3, grille ×1, gros tube ×2, moteur ×3, ordinateur ×2*, acier ×1 (proportions de SE : acier 20, construction 30, grille 5, gros tube 6, moteur 16, ordinateur 12) | 762 / 662 / 15 s | 3 000 kg | 5 kW | `missile_turret_front` (monture à six boulons), `_side`, `_back` ; tête `missile_turret_head_front` (six tubes), `_side`, `_back` |
@@ -920,8 +1075,10 @@ entity commune `spacecraft:turret` (`TurretBlockEntity`, réglages propres par `
 Blocs internes de rendu, sans objet ni palette, jamais posés : `turret_head_part` (modèle écrit à la main `template_turret_head` :
 corps, viseur, masque, deux canons vers −Z ; pivot (8, 5, 8)), `missile_turret_head_part` (`template_missile_turret_head` :
 caisson de 12 × 9 × 12, six tubes jointifs de 4 × 4 en deux rangées de trois dépassant de 1,5 vers −Z, autodirecteur au-dessus,
-tourillons sur l'axe du tangage ; même pivot ; bouches des tubes à 0,6 bloc du pivot, `TurretBlockEntity.MISSILE_TUBES`) et
-`missile_part` (`template_missile`, le long de +Y : corps, ogive, ailerons ; texture `missile_body`).
+tourillons sur l'axe du tangage ; même pivot ; bouches des tubes à 0,6 bloc du pivot, `TurretGeometry`), les têtes en deux pièces des
+tourelles de 3 × 3 × 3 cases (`gatling_turret_yaw_part`, `missile_turret_yaw_part` : fourche, lacet seul ; `gatling_turret_pitch_part`,
+`missile_turret_pitch_part` : canons ou paniers, lacet et tangage ; gabarits `template_<tourelle>_head_yaw` et `_pitch`, tirés des maquettes par
+`blockbench_maquette.py pieces`) et `missile_part` (`template_missile`, le long de +Y : corps, ogive, ailerons ; texture `missile_body`).
 
 | Objet | Pile | Rôle | Texture |
 |---|---|---|---|
@@ -942,11 +1099,11 @@ tourillons sur l'axe du tangage ; même pivot ; bouches des tubes à 0,6 bloc du
   dans `data/spacecraft/weapon_rules.dat`, `SavedData` `spacecraft:weapon_rules`) ; `maxBullets` 2 048, `maxMissiles` 128,
   `ammoPullInterval` 10, `turretSearchInterval` 10, `fireBroadcastRange` 128, `fireBroadcastMax` 64, `turretBroadcastRange` 96.
 - NBT : `Items` (emplacement de munitions, absent s'il est vide ; au plus 2 objets, inaccessible aux entonnoirs), `rounds` (coups
-  de la charge entamée) ; armes fixes `continuous` ; tourelles `range` (absente à la portée par défaut : 96 ou 800), `target_players`,
-  `target_ships`, `yaw`, `pitch` ; plus les
+  de la charge entamée) ; armes fixes `continuous` ; tourelles `range` (absente à la portée par défaut : 96 ou 800), `target_mobs`
+  (seulement fausse ; absente : vraie), `target_players`, `target_ships`, `yaw`, `pitch` ; plus les
   champs communs du lot S. Démontée, l'arme rend ses objets de munitions entiers ; la charge entamée est perdue.
 - Configuration (écran générique) : armes fixes, champ 16 `gui.spacecraft.weapon.continuous` ; tourelles, champs 16 portée
-  (gatling 16..1 000, lance-missiles 16..2 000, au mètre, boutons par 10), 17 `target_players`, 18 `target_ships` ; état `gui.spacecraft.weapon.status.*` (`off`, `ready`, `firing`,
+  (gatling 16..1 000, lance-missiles 16..2 000, au mètre, boutons par 10), 19 `target_mobs` (2026-12-26), 17 `target_players`, 18 `target_ships`, dans l'ordre de l'écran ; état `gui.spacecraft.weapon.status.*` (`off`, `ready`, `firing`,
   `no_ammo`, `disabled`, `no_power`, `searching`, `tracking`, `blocked`).
 - Actions `shoot_toggle`, `shoot_on`, `shoot_off`, `shoot_once` (plus les communes) ; propriétés `ammo`, `firing`, `has_target`,
   et `status` (rang de `WeaponStatus` : 0 `off`, 1 `ready`, 2 `firing`, 3 `no_ammo`, 4 `disabled`, 5 `no_power`, 6 `searching`,
@@ -981,10 +1138,13 @@ reliés aux convoyeurs par toutes leurs faces (gaz et glace du réseau) :
   ou d'un connecteur verrouillé) ; posée face au joueur, à l'horizontale. BE `spacecraft:medical_room`, menu `spacecraft:medical_room`.
 - `oxygen_hydrogen_generator` — générateur O2/H2 : électrolyse de la glace (un emplacement). BE et menu
   `spacecraft:oxygen_hydrogen_generator`.
-- `oxygen_tank` (20 000 L), `hydrogen_tank` (50 000 L) — réservoirs ; BE commune `spacecraft:gas_tank` (gaz et capacité
+- `oxygen_tank` (20 000 L), `hydrogen_tank` (50 000 L) — réservoirs, remplacés à la pose par `oxygen_tank_1x2x1` (40 000 L) et
+  `hydrogen_tank_1x2x1` (100 000 L), section « Blocs agrandis » ; BE commune `spacecraft:gas_tank` (gaz et capacité
   déduits du bloc). Le réservoir d'hydrogène rempli à au moins 5 % explose quand il est détruit (`COLLISION_DAMAGE.md` §2.7) :
   rayon `1,5 + 4,5 × remplissage` (6 plein depuis le 2026-11-11), terrain creusé ; le meuler ne le fait pas exploser.
-- `hydrogen_engine` — moteur à hydrogène (source à carburant, 1 MW). BE `spacecraft:hydrogen_engine`.
+- `hydrogen_engine` — moteur à hydrogène (source à carburant, 500 kW). BE `spacecraft:hydrogen_engine`.
+- Salle médicale, générateur et moteur sont eux aussi remplacés à la pose par leur successeur (section « Blocs agrandis »), relié aux
+  convoyeurs par ses seuls ports.
 - `hydrogen_thruster` — propulseur à hydrogène (voir Vaisseaux) ; BE commune `spacecraft:thruster`.
 - `cockpit` devient lui aussi relié aux convoyeurs (oxygène et recharge du joueur assis).
 
@@ -1019,8 +1179,8 @@ Blocs orientables (`facing`, textures `<nom>_front`, `_side`, `_top` et leurs d�
 immobiles face aux pistons, sans table de butin, construits au squelette et à la soudeuse (palette : énergie pour les
 réacteurs, **utilitaires** — nouvelle catégorie `Category.UTILITY`, clé `gui.spacecraft.palette.category.utility` — pour les
 trois autres). Valeurs : `BlockDefinitions` (section « Espace II »).
-- `small_reactor` (1,5 MW, 3 emplacements, 2,5 t), `large_reactor` (12 MW, 9 emplacements, 9 t) — réacteurs à uranium
-  (`uranium_ingot`, 0,5 MWh par lingot) ; ils tirent l'uranium des convoyeurs, le réseau n'en reprend rien. Tous deux sont des
+- `small_reactor` (1 MW, 3 emplacements, 2,5 t), `large_reactor` (5 MW, 9 emplacements, 9 t) — réacteurs à uranium
+  (`uranium_ingot`, 1/12 MWh par lingot) ; ils tirent l'uranium des convoyeurs, le réseau n'en reprend rien. Tous deux sont des
   **blocs à empreinte refaits dans Blockbench** (refonte M4 et M5), voir « Blocs à empreinte » :
   - petit réacteur 2×2×2, ports au dos de (0,0,1) et au flanc est de (1,0,0) ;
   - gros réacteur 3×3×3, ports au dos de (1,0,2) et au flanc est de (2,0,1).
@@ -1079,9 +1239,10 @@ Plan et bilans : `docs/P6C_DESIGN.md`.
   (grand, contenu ≤ 128 Kio), `spacecraft:ghost_ship_delta`, `spacecraft:ghost_ship_pose`, `spacecraft:ghost_player`,
   `spacecraft:ghost_remove` ; `spacecraft:pilot_status` gagne un octet `transitKind` (0 : aucun passage ; genre du passage :
   orbite ou tranche).
-- **Textures** (`tools/gen_textures.py`) : `textures/environment/sun_face.png` (64²), `sun_halo.png` (128²),
-  `earth_atmosphere.png` (128²), `earth_clouds.png` (256², répétable), `earth_fallback.png` (atlas 3×2 de 256², faces
-  dessus, est, ouest / sud, nord, dessous). Texture dynamique `spacecraft:dynamic/earth_map` (atlas 3×2 de 512², client).
+- **Textures** (`tools/gen_textures.py`) : `textures/environment/earth_atmosphere.png` (128²), `earth_clouds.png` (256², répétable), `earth_fallback.png` (atlas 3×2 de 256², faces
+  dessus, est, ouest / sud, nord, dessous). Texture dynamique `spacecraft:dynamic/earth_map` (atlas 3×2 de 512², client) ; Soleil
+  `spacecraft:dynamic/sun` (512², trois niveaux, dessiné par `LavaSun`) ; `spacecraft:dynamic/plain` (un texel blanc, cube uni affiché en
+  attendant).
 - **Commandes** (opérateurs) : `/spacecraft space slice <n> [joueurs]` ; `/spacecraft earth info | regenerate [recenter] | goto
   <x> <z> | audit` ; `/spacecraft ghosts`, `/spacecraft ghosts radius <128..512>` (aussi `-Dspacecraft.ghostRadius`).
 - **Langues** : `message.spacecraft.earth.*` (rentrée, montée, hors de la carte, audit, sortie de la Terre),
@@ -1091,8 +1252,7 @@ Plan et bilans : `docs/P6C_DESIGN.md`.
   « Orbite » ou « Tranche » du HUD du pilote).
 
 ## Pressurisation (P7)
-- `air_vent` — bouche d'aération, orientable (`facing`) : textures `air_vent_front` (grille, sortie d'air), `air_vent_side`,
-  `air_vent_top` (et leurs dérivées de palier). Propriété `depressurize` (mode, ignorée par le modèle). La face avant est la
+- `air_vent` — bouche d'aération, orientable (`facing`) : modèle : section « Blocs d'une case en relief ». Propriété `depressurize` (mode, ignorée par le modèle). La face avant est la
   sortie d'air ; les cinq autres sont des accès convoyeur. Membre de grille, immobile face aux pistons, 1 000 kg. Clic droit :
   état ; accroupi + clic : bascule pressuriser / dépressuriser. 20 L/tick, 25 kW pendant le pompage (priorité survie).
   Réserve : l'oxygène du réseau de convoyeurs de la bouche (réservoirs d'O2, tampons des générateurs O2/H2,
@@ -1108,7 +1268,7 @@ Plan et bilans : `docs/P6C_DESIGN.md`.
   écran de configuration générique, action de terminal `redstone_toggle`, propriété `redstone`). Modèles écrits à la main `template_sliding_door_lower_phase0..3` et
   `template_sliding_door_upper_phase0..3` (et, pour l'ancienne porte, `template_sliding_door_phase0..3`) : battants de 8, 5, 2 puis
   0 seizièmes, montants de 1/16 à la phase 3 ; textures `sliding_door_front_lower/_upper`, `sliding_door_side_lower/_upper`
-  (dessinées d'un seul tenant sur deux blocs), `sliding_door_top` (et dérivées), et pour l'ancienne porte
+  (32 × 32, `tools/art_portes.py`, dessinées d'un seul tenant sur deux blocs), `sliding_door_top` (et dérivées), et pour l'ancienne porte
   `sliding_door_front/_side`. Objet : icône plate `item/sliding_door`. Étanche fermée seulement (et complète ou endommagée), sur
   ses deux cases. Membre de grille, sans occlusion, 800 kg la porte (400 kg par moitié ; ancienne porte : 800 kg par case).
   Rotation : lacet seulement pour une moitié (vaisseau couché ou plan basculé : refus).
@@ -1129,7 +1289,7 @@ Plan et bilans : `docs/P6C_DESIGN.md`.
   Logique : actions `open`, `close`, `toggle`, `set_length`, `redstone_toggle` ; propriétés `open`, `closed` (tous les membres
   arrivés), `length`, `redstone`. Gabarit écrit à la main `template_hangar_shutter` (cube : `front` sur les faces de la normale,
   `side` sur celles de la largeur, `slot` sur la face de sortie, `top` côté support), textures
-  `hangar_shutter_front/_side/_top/_slot` (et dérivées) ; objet : icône plate `item/hangar_shutter`. 2 000 kg (le rideau n'a pas de
+  `hangar_shutter_front/_side/_top/_slot` (et dérivées ; 32 × 32, `tools/art_portes.py`) ; objet : icône plate `item/hangar_shutter`. 2 000 kg (le rideau n'a pas de
   masse). Membre de grille, pioche.
 - `hangar_shutter_curtain` — case du rideau (sans objet, sans table de butin, cachée) : propriétés `orientation`, `index` (1 à 12,
   distance au caisson), `extent` (1 à 4 quarts déroulés depuis le côté du caisson), `build_stage` (recopié du caisson). Case
@@ -1160,8 +1320,9 @@ Plan et bilans : `docs/P6C_DESIGN.md`.
   (`#minecraft:leaves`, `#minecraft:wool_carpets`, `moss_carpet`, `pale_moss_carpet`, `ladder`, `scaffolding`). Surchargeables
   par datapack.
 - Étanchéité (sinon) : palier non opérationnel (squelette, partiel) = trou ; fluide sans collision = paroi ; faces pleines de la
-  forme de collision étanches ; deux demi-faces partielles voisines qui couvrent ensemble la face ferment le passage.
-- Commandes (opérateurs) : `/spacecraft pressure info [<pos>]`, `pressure set <pourcent> [<pos>]` (alias
+  forme de collision étanches ; deux demi-faces voisines dont les parties pleines couvrent ensemble la face ferment le passage
+  (`AirtightFace`, polygones exacts), formes d'armure et de vitre comprises.
+- Commandes (opérateurs) : `/spacecraft pressure info [<pos>]` (et la brèche d'une pièce qui fuit), `pressure set <pourcent> [<pos>]` (alias
   `/spacecraft room fill <pourcent> [<pos>]`), `pressure debug on|off`, `pressure recompute`, `pressure stats`.
 - Langues : `block.spacecraft.air_vent`, `block.spacecraft.sliding_door`, `block.spacecraft.hangar_door`, `block.spacecraft.hangar_shutter`,
   `block.spacecraft.hangar_shutter_curtain`, `message.spacecraft.hangar_shutter.blocked` / `.length_blocked`,
@@ -1203,5 +1364,5 @@ bloc, produites par la même exécution (section « Paliers de construction » d
 (`STATE_VARIANTS`) et textures de blocs internes de rendu (`NO_STAGE_PREFIXES` : `gatling_turret_head_`, `missile_turret_head_`,
 `missile_body`).
 Roues (lot R1) : 14 PNG de `python tools/wheel_textures.py` (flancs de 32 et 48 px : `gen_textures.py` ne sait faire que du 16×16), versionnés ; `gen_textures.py` ne les touche pas. Planche de contrôle : `docs/wheel_textures_preview.png`.
-Siège de pilotage (2026-10-30) : 15 PNG de `python tools/pilot_seat_textures.py` (atlas d'un modèle de boîtes, paliers dérivés par les fonctions de `gen_textures.py`), versionnés ; `gen_textures.py` ne les touche pas. Le script contrôle aussi le gabarit (zones UV, densité 1:1, emprise) ; planches `docs/pilot_seat_textures_preview.png` et `docs/pilot_seat_model_preview.png`.
+Anciens atlas des sièges (2026-10-30) : 21 PNG de `python tools/pilot_seat_textures.py`, versionnés, sans usage depuis le 2026-12-24.
 Overlays de minerai : `block/<metal>_ore_overlay` (superposés à la pierre/deepslate vanilla).

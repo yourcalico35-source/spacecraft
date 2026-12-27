@@ -4,6 +4,7 @@ import com.spacecraft.content.block.armor.ArmorMaterial;
 import com.spacecraft.content.block.armor.shape.ArmorShape;
 import com.spacecraft.content.item.ConstructionShortcutItem;
 import com.spacecraft.core.OreType;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.network.VersionCheck;
 import com.spacecraft.paint.PaintFinish;
 import com.spacecraft.registry.ModBlocks;
@@ -15,6 +16,7 @@ import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -23,6 +25,10 @@ import net.minecraft.world.level.block.Block;
  * oublier une entrée dans l'une d'elles ; chaque instance ne garde que la sienne.
  */
 public class ModLanguageProvider extends FabricLanguageProvider {
+	/** Mode Éjecter d'un connecteur, dit au survol du réglage comme de l'action. */
+	private static final String EJECT_TIP_EN = "Throw out destroys the items: nothing can be recovered. What comes out of the port is only an animation.";
+	private static final String EJECT_TIP_FR = "Éjecter détruit les ressources : rien n'est récupérable. Ce qui sort du port n'est qu'une animation.";
+
 	public enum Language {
 		ENGLISH("en_us"),
 		FRENCH("fr_fr");
@@ -133,6 +139,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		constructionTexts(builder);
 		paintTexts(builder);
 		pressureTexts(builder);
+		shieldTexts(builder);
 		spaceTwoTexts(builder);
 		dockingTexts(builder);
 		logicTexts(builder);
@@ -426,14 +433,17 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		message(builder, "dock.locked", "Locked", "Verrouillé");
 		message(builder, "dock.unlocked", "Unlocked", "Déverrouillé");
 		message(builder, "dock.obstructed", "Connector obstructed", "Connecteur obstrué");
+		message(builder, "dock.obstructed_at", "Connector obstructed by a block at %s", "Connecteur obstrué par un bloc en %s");
+		message(builder, "dock.lock_pending", "Lock pending…", "Verrouillage en attente…");
+		message(builder, "dock.lock_cancelled", "Lock cancelled", "Verrouillage annulé");
 		message(builder, "dock.not_ready", "No connector in front", "Aucun connecteur en face");
 		message(builder, "dock.nothing", "Nothing to lock or unlock", "Rien à verrouiller ni à déverrouiller");
 		message(builder, "dock.controlled_by_other", "Control: another ship of the group", "Contrôle : autre vaisseau du groupe");
 		message(builder, "dock.denied", "You may not lock or unlock this ship (owner: %s)",
-			"Vous ne pouvez pas verrouiller ni déverrouiller ce vaisseau (propriétaire : %s)");
+			"Action refusée sur ce vaisseau (propriétaire : %s)");
 		message(builder, "dock.broken", "Docking link lost", "Lien d'amarrage perdu");
-		message(builder, "dock.command_denied", "This docked group includes a ship of %s and their team: you do not have the controls",
-			"Ce groupe amarré comprend un vaisseau de %s et de son groupe : vous n'avez pas les commandes");
+		message(builder, "dock.command_denied", "No controls: a ship of %s is part of this docked group",
+			"Pas de commandes : un vaisseau de %s fait partie du groupe amarré");
 		message(builder, "dock.gear_locked", "Landing gear locked", "Train verrouillé");
 		message(builder, "dock.gear_unlocked", "Landing gear unlocked", "Train déverrouillé");
 		// Remorquage (P8_DESIGN §5.6) : saisie par patin avec P, arrachement par la poussée du vaisseau saisi.
@@ -445,12 +455,12 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		message(builder, "dock.grab_protected", "Cannot grab here: protected area", "Saisie impossible ici : zone protégée");
 		message(builder, "dock.grab_too_soon", "It just broke free: wait a moment before grabbing it again",
 			"Il vient de s'arracher : attendez un peu avant de le saisir à nouveau");
-		message(builder, "dock.grab_held", "Grabbed: only the towing ship can release you; push hard on your thrusters to break free",
-			"Saisi : seul le remorqueur peut vous libérer ; poussez fort sur vos propulseurs pour vous arracher");
+		message(builder, "dock.grab_held", "Grabbed: only the towing ship can release you; push hard to break free",
+			"Saisi : seul le remorqueur peut vous libérer ; poussez fort pour vous arracher");
 		message(builder, "dock.grab_held_unbreakable", "Grabbed: only the towing ship can release you",
 			"Saisi : seul le remorqueur peut vous libérer");
-		message(builder, "dock.grab_joint", "Cannot grab: that ship is mounted on a rotor, hinge or piston (of another ship or of the world)",
-			"Saisie impossible : ce vaisseau est monté sur un rotor, une charnière ou un piston (d'un autre vaisseau ou du monde)");
+		message(builder, "dock.grab_joint", "Cannot grab: that ship is mounted on a rotor, hinge or piston",
+			"Saisie impossible : ce vaisseau est monté sur un rotor, une charnière ou un piston");
 		message(builder, "dock.grab_captive", "Cannot grab: your own ship is held by another ship",
 			"Saisie impossible : votre vaisseau est lui-même saisi");
 		message(builder, "dock.grab_no_dock", "Cannot dock: one of these ships is held by another ship's grab",
@@ -559,7 +569,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "gui.spacecraft.gravity.status.unpowered", "NOT POWERED", "NON ALIMENTÉ");
 		text(builder, "gui.spacecraft.gravity.status.attenuated", "Weakened by natural gravity", "Atténué par la gravité naturelle");
 		text(builder, "gui.spacecraft.gravity.status.cancelled", "NO EFFECT: natural gravity", "SANS EFFET : gravité naturelle");
-		text(builder, "gui.spacecraft.gravity.status.no_effect_outside_ship", "NO EFFECT: front not facing up", "SANS EFFET : face pas en haut");
+		text(builder, "gui.spacecraft.gravity.status.no_effect_outside_ship", "NO EFFECT: not pulling down", "SANS EFFET : pas vers le bas");
+		text(builder, "gui.spacecraft.gravity.status.partial_outside_ship", "Only acts downward", "Agit vers le bas seulement");
+		text(builder, "gui.spacecraft.gravity.status.partial_attenuated", "Weakened, acts downward", "Atténué, agit vers le bas");
 		text(builder, "gui.spacecraft.gravity.status.not_functional", "Not functional", "Non fonctionnel");
 		text(builder, "gui.spacecraft.gravity.status.too_many_fields", "INACTIVE: 64 fields on board", "INACTIF : 64 champs à bord");
 		text(builder, "gui.spacecraft.gravity.power", "Power when on: %s", "Puissance en marche : %s");
@@ -567,6 +579,30 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "gui.spacecraft.gravity.size_y", "Height (Y)", "Hauteur (Y)");
 		text(builder, "gui.spacecraft.gravity.size_z", "Depth (Z)", "Profondeur (Z)");
 		text(builder, "gui.spacecraft.gravity.strength", "Strength", "Intensité");
+		text(builder, "gui.spacecraft.gravity.tilt_forward", "Back / forward", "Arrière / avant");
+		text(builder, "gui.spacecraft.gravity.tilt_side", "Left / right", "Gauche / droite");
+		text(builder, "gui.spacecraft.gravity.tilt_steps", "%s° per click, %s° with Shift", "%s° par clic, %s° avec Maj");
+		text(builder, "gui.spacecraft.gravity.straighten", "Straighten", "Redresser");
+		text(builder, "gui.spacecraft.gravity.pull.none", "No pull: strength at 0", "Ne tire pas : intensité à 0");
+		text(builder, "gui.spacecraft.gravity.pull.straight", "Pulls %s", "Tire %s");
+		text(builder, "gui.spacecraft.gravity.pull.tilted", "Pulls %s, %s° %s", "Tire %s, %s° %s");
+		text(builder, "gui.spacecraft.gravity.pull.tilted_twice", "Pulls %s, %s° %s and %s° %s", "Tire %s, %s° %s et %s° %s");
+		text(builder, "gui.spacecraft.gravity.pull.between", "Pulls %s, %s° %s and %s", "Tire %s, %s° %s et %s");
+		text(builder, "gui.spacecraft.gravity.pull.to.down", "down", "vers le bas");
+		text(builder, "gui.spacecraft.gravity.pull.to.up", "up", "vers le haut");
+		text(builder, "gui.spacecraft.gravity.pull.to.forward", "forward", "vers l'avant");
+		text(builder, "gui.spacecraft.gravity.pull.to.backward", "backward", "vers l'arrière");
+		text(builder, "gui.spacecraft.gravity.pull.to.right", "to the right", "vers la droite");
+		text(builder, "gui.spacecraft.gravity.pull.to.left", "to the left", "vers la gauche");
+		text(builder, "gui.spacecraft.gravity.pull.to.back_face", "toward the block's back", "vers le dos du bloc");
+		text(builder, "gui.spacecraft.gravity.pull.to.front_face", "toward the block's front", "vers la face du bloc");
+		// Les mêmes réglages dans l'écran générique et dans l'infobulle de « Coller ».
+		text(builder, "gui.spacecraft.gravity.half_x", "Half-width X (m)", "Demi-largeur X (m)");
+		text(builder, "gui.spacecraft.gravity.half_y", "Half-height Y (m)", "Demi-hauteur Y (m)");
+		text(builder, "gui.spacecraft.gravity.half_z", "Half-depth Z (m)", "Demi-profondeur Z (m)");
+		text(builder, "gui.spacecraft.gravity.strength_g", "Strength (g)", "Intensité (g)");
+		text(builder, "gui.spacecraft.gravity.tilt_forward_deg", "Tilt forward (°)", "Inclinaison avant (°)");
+		text(builder, "gui.spacecraft.gravity.tilt_side_deg", "Tilt right (°)", "Inclinaison à droite (°)");
 		text(builder, "gui.spacecraft.gravity.turn_on", "Switch on", "Mettre en marche");
 		text(builder, "gui.spacecraft.gravity.turn_off", "Switch off", "Arrêter");
 
@@ -577,6 +613,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "gui.spacecraft.transmitter.name", "Name", "Nom");
 		text(builder, "gui.spacecraft.transmitter.ship_name", "Ship name", "Nom du vaisseau");
 		text(builder, "gui.spacecraft.transmitter.range", "Range", "Portée");
+		text(builder, "gui.spacecraft.gps.range_m", "Range (m)", "Portée (m)");
 		text(builder, "gui.spacecraft.transmitter.power", "Power: %s", "Puissance : %s");
 		text(builder, "gui.spacecraft.transmitter.turn_on", "Switch on", "Mettre en marche");
 		text(builder, "gui.spacecraft.transmitter.turn_off", "Switch off", "Arrêter");
@@ -593,6 +630,63 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		message(builder, "gps.total", "%s GPS transmitter(s)", "%s émetteur(s) GPS");
 		message(builder, "ship.named", "Ship %s renamed to %s", "Vaisseau %s renommé en %s");
 		message(builder, "ship.name_cleared", "Ship %s: name removed", "Vaisseau %s : nom retiré");
+	}
+
+	/** Bouclier et champs de force (SHIELD_FIELD_DESIGN) : blocs, écran du générateur, HUD, messages du cadre et réglages. */
+	private void shieldTexts(TranslationBuilder builder) {
+		block(builder, ModBlocks.SHIELD_GENERATOR, "Shield Generator", "Générateur de bouclier");
+		block(builder, ModBlocks.FORCE_FIELD_FRAME, "Force Field Frame", "Cadre de champ de force");
+		block(builder, ModBlocks.FORCE_FIELD, "Force Field", "Champ de force");
+
+		text(builder, "gui.spacecraft.shield.status.ground", "Must be placed on a ship", "À poser sur un vaisseau");
+		text(builder, "gui.spacecraft.shield.status.other", "This ship already has a shield", "Ce vaisseau a déjà un bouclier");
+		text(builder, "gui.spacecraft.shield.status.broken", "Shield broken", "Bouclier rompu");
+		text(builder, "gui.spacecraft.shield.status.power", "Not enough power", "Pas assez d'électricité");
+		text(builder, "gui.spacecraft.shield.status.up", "Shield ready", "Bouclier prêt");
+		text(builder, "gui.spacecraft.shield.status.charging", "First charge", "Première charge");
+		text(builder, "gui.spacecraft.shield.status.recharging", "Recharging", "Se recharge");
+		text(builder, "gui.spacecraft.shield.off", "Shield off", "Bouclier coupé");
+		text(builder, "gui.spacecraft.shield.unbuilt", "Block unfinished or damaged", "Bloc pas fini ou abîmé");
+		text(builder, "gui.spacecraft.shield.integrity", "Integrity", "Intégrité");
+		text(builder, "gui.spacecraft.shield.points", "Reserve", "Réserve");
+		text(builder, "gui.spacecraft.shield.power", "Power use", "Consommation");
+		text(builder, "gui.spacecraft.shield.half", "Above this mark, it stops every hit", "Au-dessus de ce repère, il arrête tous les coups");
+		text(builder, "gui.spacecraft.shield.blocks", "%s blocks", "%s blocs");
+		text(builder, "gui.spacecraft.shield.share", "Damage stopped", "Coups arrêtés");
+		text(builder, "gui.spacecraft.shield.full", "Full in %s s", "Plein dans %s s");
+		text(builder, "gui.spacecraft.shield.restart", "Back in %s s", "Repart dans %s s");
+		text(builder, "gui.spacecraft.shield.switch.on", "On", "Allumé");
+		text(builder, "gui.spacecraft.shield.switch.off", "Off", "Éteint");
+		text(builder, "gui.spacecraft.shield.hud", "SHIELD", "BOUCLIER");
+		text(builder, "gui.spacecraft.shield.hud.off", "Off", "Éteint");
+		text(builder, "gui.spacecraft.shield.hud.up", "Ready", "Prêt");
+		text(builder, "gui.spacecraft.shield.hud.charging", "Charging", "Se charge");
+		text(builder, "gui.spacecraft.shield.hud.broken", "Broken: %s s", "Rompu : %s s");
+		text(builder, "gui.spacecraft.shield.hud.power", "Not enough power", "Pas assez d'électricité");
+
+		message(builder, "force_field.on", "Force field on (%s kW)", "Champ de force allumé (%s kW)");
+		message(builder, "force_field.off", "Force field off: air can escape", "Champ de force coupé : l'air peut sortir");
+		message(builder, "force_field.no_power", "Not enough power: this field needs %s kW", "Pas assez d'électricité : ce champ demande %s kW");
+		message(builder, "force_field.open", "Incomplete frame: go all the way around the opening with this block",
+			"Cadre incomplet : faites tout le tour du passage avec ce bloc");
+		message(builder, "force_field.blocked", "A block is in the way at %s %s %s: only frame blocks may go around the opening",
+			"Un bloc gêne en %s %s %s : le tour doit être fait seulement de blocs de cadre");
+
+		text(builder, "config.spacecraft.shield.points", "Shield: reserve of any ship (weapon points)", "Bouclier : réserve de tout vaisseau (points d'arme)");
+		text(builder, "config.spacecraft.shield.points_per_block", "Shield: reserve added per block", "Bouclier : réserve ajoutée par bloc");
+		text(builder, "config.spacecraft.shield.idle_kw", "Shield: power to keep it up (kW)", "Bouclier : puissance pour le garder levé (kW)");
+		text(builder, "config.spacecraft.shield.idle_watts_per_block", "Shield: power added per block to keep it up (W)",
+			"Bouclier : puissance ajoutée par bloc pour le garder levé (W)");
+		text(builder, "config.spacecraft.shield.charge_kw", "Shield: charging power (kW)", "Bouclier : puissance de charge (kW)");
+		text(builder, "config.spacecraft.shield.charge_watts_per_block", "Shield: charging power added per block (W)",
+			"Bouclier : puissance de charge ajoutée par bloc (W)");
+		text(builder, "config.spacecraft.shield.charge_seconds", "Shield: full charge time (seconds)", "Bouclier : durée d'une charge complète (secondes)");
+		text(builder, "config.spacecraft.force_field.watts_per_block", "Force field: power per veil block (W)",
+			"Champ de force : puissance par case de voile (W)");
+		text(builder, "config.spacecraft.force_field.max_side", "Force field: longest side of an opening (blocks)",
+			"Champ de force : plus grand côté d'un passage (blocs)");
+		text(builder, "config.spacecraft.force_field.reserve_seconds", "Force field: time it holds without power (seconds)",
+			"Champ de force : durée de tenue sans courant (secondes)");
 	}
 
 	/** Pressurisation (P7) : blocs, bouche d'aération, porte, HUD, états de pièce et commandes. */
@@ -647,6 +741,12 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "command.spacecraft.pressure.info", "Room #%s (%s): %s, %s m³, %s / %s L (%s), seed %s",
 			"Pièce n°%s (%s) : %s, %s m³, %s / %s L (%s), graine %s");
 		text(builder, "command.spacecraft.pressure.status_reason", "%s, %s", "%s, %s");
+		text(builder, "command.spacecraft.pressure.breach", "Breach: air escapes from %s to %s", "Brèche : l'air sort de %s vers %s");
+		text(builder, "command.spacecraft.pressure.breach_open", "No breach: this spot is in the open air",
+			"Aucune brèche : cet endroit est à l'air libre");
+		text(builder, "command.spacecraft.pressure.breach_too_large", "No breach found: the volume exceeds %s m³",
+			"Aucune brèche trouvée : le volume dépasse %s m³");
+		text(builder, "pressure.spacecraft.breach", "Breach: %s → %s", "Brèche : %s → %s");
 		text(builder, "command.spacecraft.pressure.world", "world", "monde");
 		text(builder, "command.spacecraft.pressure.ship", "ship %s", "vaisseau %s");
 		text(builder, "command.spacecraft.pressure.none", "No room at %s %s %s (wall, or waiting for a chunk)",
@@ -846,9 +946,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
 		text(builder, "command.spacecraft.armor.legacy.report",
 			"%s (straight %s, outer corners %s, inner corners %s; waterlogged, water lost: %s; construction entries kept: %s; airtight full faces "
-				+ "changed: %s; half-faces no longer seal against a neighbouring half-face)",
+				+ "changed: %s; stepped sides become slanted: check the rooms next to them)",
 			"%s (droites %s, angles extérieurs %s, angles intérieurs %s ; immergées, eau perdue : %s ; entrées de construction gardées : %s ; "
-				+ "faces étanches pleines changées : %s ; les demi-faces ne ferment plus contre une demi-face voisine)");
+				+ "faces étanches pleines changées : %s ; les flancs en marches deviennent inclinés : vérifiez les pièces voisines)");
 		text(builder, "command.spacecraft.armor.legacy.count", "Legacy slopes within %s blocks of %s (loaded chunks): %s",
 			"Anciennes pentes à moins de %s blocs de %s (chunks chargés) : %s");
 		text(builder, "command.spacecraft.armor.legacy.ship_count", "Ship %s: %s", "Vaisseau %s : %s");
@@ -944,6 +1044,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		message(builder, "seat.no_headroom", "Not enough headroom to sit: clear the block above the seat",
 			"Pas la place de s'asseoir : libérez la case au-dessus du siège");
 		message(builder, "seat.cannot_sit", "You can't sit down right now", "Impossible de s'asseoir pour l'instant");
+		message(builder, "furnace.unreadable", "This furnace's data can't be read: it won't open", "Données de ce four illisibles : il ne s'ouvre pas");
 		// Maj sans place de sortie libre (monde, autre vaisseau, poste encastré) : le joueur reste assis (SeatExits).
 		message(builder, "seat.no_exit", "No free place to stand up: clear the space around the seat or turn the ship upright",
 			"Aucune place libre pour descendre : dégagez les abords du poste ou redressez le vaisseau");
@@ -1040,6 +1141,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "gui.spacecraft.respawn.set", "Set as respawn point", "Définir comme point de réapparition");
 		text(builder, "gui.spacecraft.respawn.short", "Respawn", "Réapparition");
 
+		text(builder, "command.spacecraft.gas.fill", "%s: %s tank(s) full within %s blocks (%s added)",
+			"%s : %s réservoir(s) plein(s) à %s blocs ou moins (%s ajoutés)");
+		text(builder, "command.spacecraft.gas.fill_none", "%s: no finished tank within %s blocks",
+			"%s : aucun réservoir terminé à %s blocs ou moins");
 		text(builder, "command.spacecraft.gas.none", "No gas tank at %s, %s, %s", "Aucun réservoir de gaz en %s, %s, %s");
 		text(builder, "command.spacecraft.gas.set", "Gas at %s, %s, %s set to %s L", "Gaz en %s, %s, %s fixé à %s L");
 
@@ -1143,6 +1248,11 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		// Taille maximale d'un vaisseau (réglage ships.max_blocks) : pose, outil de construction, soudure d'une projection.
 		message(builder, "ship.too_large_to_grow", "Ship at its maximum size (%s blocks)", "Vaisseau à sa taille maximale (%s blocs)");
 		text(builder, "gui.spacecraft.ship_tool.status.ship_size", "Ship at its maximum size", "Vaisseau à sa taille maximale");
+		// Case projetée d'un bras d'articulation, dans un mur ou dans un autre vaisseau (P9_DESIGN §9.12).
+		text(builder, "gui.spacecraft.ship_tool.status.obstructed", "No room: move the joint", "Place prise : bougez l'articulation");
+		text(builder, "gui.spacecraft.ship_tool.status.head_refused", "Head refused: see the joint's screen", "Tête refusée : voir l'écran de l'articulation");
+		message(builder, "blueprint.projection_obstructed", "No room here: this block would enter another block. Move the joint",
+			"Place prise : ce bloc entrerait dans un autre. Bougez l'articulation");
 		message(builder, "ship.assemble.unsupported", "This block cannot be part of a ship: %s at %s", "Ce bloc ne peut pas faire partie d'un vaisseau : %s en %s");
 		message(builder, "ship.assemble.failed", "The ship could not be created: the blocks were put back",
 			"Le vaisseau n'a pas pu être créé : les blocs ont été remis en place");
@@ -1228,7 +1338,36 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "gui.spacecraft.config.copied", "Settings copied", "Réglages copiés");
 		text(builder, "gui.spacecraft.config.pasted", "Settings pasted", "Réglages collés");
 		text(builder, "gui.spacecraft.config.paste_same", "This block already has these settings", "Ce bloc a déjà ces réglages");
-		text(builder, "gui.spacecraft.config.paste_refused", "Some settings could not be pasted", "Certains réglages n'ont pas pu être collés");
+		text(builder, "gui.spacecraft.config.paste_refused", "Some settings could not be pasted", "Des réglages n'ont pas pu être collés");
+		text(builder, "gui.spacecraft.config.copy.actions", "Action lists", "Listes d'actions");
+		text(builder, "gui.spacecraft.config.copy.source", "Program text", "Texte du programme");
+		text(builder, "gui.spacecraft.config.copy.filter", "Item list", "Liste d'objets");
+		text(builder, "gui.spacecraft.config.paste_connector", "The Eject mode is not pasted: it destroys items.",
+			"Le mode « Éjecter » ne se colle pas : il détruit les ressources.");
+		text(builder, "gui.spacecraft.config.paste_connector.done", "Settings pasted", "Réglages collés");
+		text(builder, "gui.spacecraft.config.paste_connector.partial", "Eject mode is not pasted: choose it by hand", "« Éjecter » ne se colle pas : choisissez-le à la main");
+		text(builder, "gui.spacecraft.config.paste_sorter", "A sorter that was letting nothing through will be switched off.",
+			"Un trieur qui ne laissait rien passer sera éteint.");
+		text(builder, "gui.spacecraft.config.paste_sorter.done", "Settings pasted", "Réglages collés");
+		text(builder, "gui.spacecraft.config.paste_sorter.partial", "Partly pasted", "Collé en partie");
+		text(builder, "gui.spacecraft.config.paste_joint", "The joint will be locked, so that it does not move on its own.",
+			"L'articulation sera verrouillée, pour ne pas bouger toute seule.");
+		text(builder, "gui.spacecraft.config.paste_joint.done", "Settings pasted, joint locked: unlock it to move it",
+			"Réglages collés, articulation verrouillée : déverrouillez-la pour qu'elle bouge");
+		text(builder, "gui.spacecraft.config.paste_joint.partial", "Partly pasted, joint locked: unlock it to move it",
+			"Collé en partie, articulation verrouillée : déverrouillez-la pour qu'elle bouge");
+		text(builder, "gui.spacecraft.config.paste_program", "The program will be stopped until you press Run.",
+			"Le programme sera arrêté jusqu'à « Exécuter ».");
+		text(builder, "gui.spacecraft.config.paste_program.done", "Pasted and stopped: press Run", "Collé et arrêté : cliquez sur « Exécuter »");
+		text(builder, "gui.spacecraft.config.paste_program.partial", "Partly pasted and stopped: press Run",
+			"Collé en partie et arrêté : cliquez sur « Exécuter »");
+		text(builder, "gui.spacecraft.config.paste_timer", "The timer will be stopped until you press Start.",
+			"La minuterie sera arrêtée jusqu'à « Démarrer ».");
+		text(builder, "gui.spacecraft.config.paste_timer.done", "Settings pasted, timer stopped", "Réglages collés, minuterie arrêtée");
+		text(builder, "gui.spacecraft.config.paste_timer.partial", "Partly pasted, timer stopped", "Collé en partie, minuterie arrêtée");
+		text(builder, "gui.spacecraft.config.paste_empty", "The copied program is empty: nothing pasted", "Programme copié vide : rien n'est collé");
+		text(builder, "gui.spacecraft.config.no_plan", "Load a blueprint first", "Chargez d'abord un plan");
+		text(builder, "gui.spacecraft.config.unsaved_program", "Save the program first", "Enregistrez d'abord le programme");
 		text(builder, "gui.spacecraft.config.paste_other_type", "The copied settings come from another block type",
 			"Les réglages copiés viennent d'un autre type de bloc");
 		text(builder, "gui.spacecraft.config.nothing_copied", "No settings copied yet", "Aucun réglage copié");
@@ -1257,12 +1396,15 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		// Connecteur (P8) : verrouillage automatique et transfert Vider/Recevoir (2026-10-14).
 		text(builder, "gui.spacecraft.config.connector.auto_lock", "Automatic lock", "Verrouillage automatique");
 		text(builder, "gui.spacecraft.config.door.redstone", "Reacts to redstone", "Réagit à la redstone");
-		text(builder, "gui.spacecraft.config.sorter.requests", "Let assembler requests through", "Laisser passer les demandes des assembleurs");
+		text(builder, "gui.spacecraft.config.sorter.requests", "Assembler requests", "Demandes assembleurs");
+		text(builder, "gui.spacecraft.config.sorter.list", "Listed items", "Objets de la liste");
 		text(builder, "gui.spacecraft.config.connector.transfer", "Transfer", "Transfert");
 		text(builder, "gui.spacecraft.config.connector.transfer.normal", "Normal", "Normal");
 		text(builder, "gui.spacecraft.config.connector.transfer.drain", "Drain", "Vider");
 		text(builder, "gui.spacecraft.config.connector.transfer.receive", "Receive", "Recevoir");
 		text(builder, "gui.spacecraft.config.connector.transfer.eject", "Throw out", "Éjecter");
+		text(builder, "gui.spacecraft.config.connector.transfer.eject.note", "Throw out: items are destroyed", "Éjecter détruit les ressources");
+		text(builder, "gui.spacecraft.config.connector.transfer.eject.tip", EJECT_TIP_EN, EJECT_TIP_FR);
 		text(builder, "gui.spacecraft.connector.status.transferring", "Transfer in progress", "Transfert en cours");
 		text(builder, "gui.spacecraft.connector.status.idle", "Linked: nothing to transfer", "Connecté : rien à transférer");
 		text(builder, "gui.spacecraft.connector.status.full", "Receiving cargo containers full", "Cargos de réception pleins");
@@ -1278,22 +1420,30 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "gui.spacecraft.connector.status.ejecting", "Throwing out", "Éjection en cours");
 		text(builder, "gui.spacecraft.connector.status.eject_idle", "Nothing to throw out", "Rien à éjecter");
 		text(builder, "gui.spacecraft.connector.status.eject_blocked", "Port obstructed", "Port obstrué");
-		text(builder, "gui.spacecraft.connector.status.eject_crowded", "Too many items in front of the port", "Trop d'objets devant le port");
 		text(builder, "gui.spacecraft.connector.status.eject_locked", "Locked: throwing out paused", "Verrouillé : éjection suspendue");
 		text(builder, "gui.spacecraft.connector.status.eject_docking", "Connector ready in front: throwing out paused",
 			"Connecteur prêt en face : éjection suspendue");
 		text(builder, "gui.spacecraft.connector.status.eject_off", "Out of service: throws nothing out", "Hors service : n'éjecte rien");
 		text(builder, "gui.spacecraft.connector.status.eject_disabled", "Throwing out disabled on this server",
 			"Éjection désactivée sur ce serveur");
-		// Trieur de convoyeurs : écran (liste blanche de fantômes) et états, aussi ceux du terminal.
-		text(builder, "gui.spacecraft.sorter.whitelist", "Only these items pass (back to front)", "Seuls ces objets passent (arrière vers avant)");
+		text(builder, "gui.spacecraft.connector.status.eject_unloaded", "Part not loaded: throwing out on hold",
+			"Partie non chargée : éjection en attente");
+		text(builder, "gui.spacecraft.connector.status.eject_storage", "Weld before throwing out: %s", "À souder avant d'éjecter : %s");
+		text(builder, "gui.spacecraft.connector.status.eject_arming", "Throwing out in a few seconds", "Éjection dans quelques secondes");
+		// Trieur de convoyeurs : écran (liste de fantômes, blanche ou noire) et états, aussi ceux du terminal.
+		text(builder, "gui.spacecraft.sorter.allow", "Let through", "Laisser passer");
+		text(builder, "gui.spacecraft.sorter.block", "Block", "Bloquer");
+		text(builder, "gui.spacecraft.sorter.whitelist", "Whitelist: only these items pass, from back to front. Empty list: nothing passes.",
+			"Liste blanche : seuls ces objets passent, de l'arrière vers l'avant. Liste vide : rien ne passe.");
+		text(builder, "gui.spacecraft.sorter.blacklist", "Blacklist: everything passes except these items, from back to front. Empty list: everything passes.",
+			"Liste noire : tout passe sauf ces objets, de l'arrière vers l'avant. Liste vide : tout passe.");
 		text(builder, "gui.spacecraft.sorter.hint", "Click with an item to add it, empty hand to remove", "Cliquer avec un objet pour l'ajouter, main vide pour le retirer");
 		text(builder, "gui.spacecraft.sorter.clear", "Clear filter", "Vider le filtre");
 		text(builder, "gui.spacecraft.sorter.requests_on", "Assembler requests: allowed", "Demandes assembleurs : oui");
 		text(builder, "gui.spacecraft.sorter.requests_off", "Assembler requests: blocked", "Demandes assembleurs : non");
 		text(builder, "gui.spacecraft.sorter.requests_hint",
-			"Allowed: an assembler that is missing one of these items takes it from the sorted containers through this sorter, in both directions",
-			"Oui : un assembleur à qui il manque un de ces objets va le prendre dans les conteneurs triés à travers ce trieur, dans les deux sens");
+			"Allowed: an assembler that is missing an item this sorter lets through takes it from the sorted containers, in both directions",
+			"Oui : un assembleur à qui il manque un objet que ce trieur laisse passer va le prendre dans les conteneurs triés, dans les deux sens");
 		text(builder, "gui.spacecraft.sorter.turn_on", "Turn on", "Allumer");
 		text(builder, "gui.spacecraft.sorter.turn_off", "Turn off", "Éteindre");
 		text(builder, "gui.spacecraft.sorter.status.sorting", "Sorting", "Tri en cours");
@@ -1404,9 +1554,14 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		error(builder, "player_only_action", "Action '%s' is reserved for players (terminal, seat toolbar, button panel)",
 			"Action « %s » réservée aux joueurs (terminal, barre d'outils, panneau de boutons)");
 		error(builder, "persist_type", "Persistent variable %s cannot hold a %s", "La variable persistante %s ne peut pas garder : %s");
+		error(builder, "screen_missing", "%s: screen not found (nil). Check the name given to block(\"…\")",
+			"%s : écran introuvable (nil). Vérifiez le nom donné à block(\"…\")");
+		error(builder, "not_a_screen", "%s is not a screen", "%s n'est pas un écran");
+		error(builder, "unknown_color", "Unknown color '%s' (use %s)", "Couleur « %s » inconnue (au choix : %s)");
 		error(builder, "too_many_steps", "Too many instructions (%s per run): program stopped",
 			"Trop d'instructions (%s par lancement) : programme arrêté");
 		error(builder, "too_many_actions", "Too many actions (%s per run)", "Trop d'actions (%s par lancement)");
+		error(builder, "too_many_screens", "Too many screens (%s per run)", "Trop d'écrans (%s par lancement)");
 		error(builder, "out_of_memory", "Too much memory used (%s cells per run)", "Trop de mémoire utilisée (%s cellules par lancement)");
 		error(builder, "internal", "Internal error (%s): reported in the server log", "Erreur interne (%s) : signalée dans le journal du serveur");
 	}
@@ -1423,6 +1578,16 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		block(builder, ModBlocks.EVENT_CONTROLLER, "Event Controller", "Contrôleur d'événements");
 		block(builder, ModBlocks.BUTTON_PANEL, "Button Panel", "Panneau de boutons");
 		block(builder, ModBlocks.INTERIOR_LIGHT, "Interior Light", "Lampe intérieure");
+		// Écrans des programmes (SCREENS_DESIGN) : blocs, état au terminal, bandeau dessiné sur la page.
+		block(builder, ModBlocks.SCREEN_1X1, "1×1 Screen", "Écran 1×1");
+		block(builder, ModBlocks.SCREEN_2X1, "2×1 Screen", "Écran 2×1");
+		block(builder, ModBlocks.SCREEN_3X2, "3×2 Screen", "Écran 3×2");
+		text(builder, "gui.spacecraft.screen.status.empty", "No page: use write(…) in a programmable block",
+			"Aucune page : utilisez write(…) dans un bloc programmable");
+		text(builder, "gui.spacecraft.screen.status.page", "Page from: %s", "Page de : %s");
+		text(builder, "gui.spacecraft.screen.status.no_power", "No power", "Sans énergie");
+		text(builder, "gui.spacecraft.screen.notice.stopped", "Program stopped", "Programme arrêté");
+		text(builder, "gui.spacecraft.screen.notice.error", "Program error", "Programme en erreur");
 		text(builder, "gui.spacecraft.palette.category.logic", "Logic", "Logique");
 		text(builder, "key.spacecraft.terminal", "Grid terminal", "Terminal de grille");
 
@@ -1440,12 +1605,16 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "action.spacecraft.transfer_drain", "Transfer: drain", "Transfert : vider");
 		text(builder, "action.spacecraft.transfer_receive", "Transfer: receive", "Transfert : recevoir");
 		text(builder, "action.spacecraft.transfer_eject", "Transfer: throw out", "Transfert : éjecter");
+		text(builder, "action.spacecraft.transfer_eject.tip", EJECT_TIP_EN, EJECT_TIP_FR);
 		text(builder, "action.spacecraft.filter_clear", "Clear filter", "Vider le filtre");
 		text(builder, "action.spacecraft.filter_add", "Add to filter (item)", "Ajouter au filtre (objet)");
 		text(builder, "action.spacecraft.filter_remove", "Remove from filter (item)", "Retirer du filtre (objet)");
 		text(builder, "action.spacecraft.requests_on", "Assembler requests: allow", "Demandes assembleurs : oui");
 		text(builder, "action.spacecraft.requests_off", "Assembler requests: block", "Demandes assembleurs : non");
 		text(builder, "action.spacecraft.requests_toggle", "Assembler requests on/off", "Demandes assembleurs oui/non");
+		text(builder, "action.spacecraft.blacklist_on", "Listed items: block", "Objets de la liste : bloquer");
+		text(builder, "action.spacecraft.blacklist_off", "Listed items: let through", "Objets de la liste : laisser passer");
+		text(builder, "action.spacecraft.blacklist_toggle", "List: block/let through", "Liste : bloquer/laisser passer");
 		text(builder, "action.spacecraft.craft", "Craft (item count)", "Fabriquer (objet quantité)");
 		text(builder, "action.spacecraft.queue_clear", "Clear production queue", "Vider la file de fabrication");
 		text(builder, "action.spacecraft.start", "Start", "Démarrer");
@@ -1479,6 +1648,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "property.spacecraft.active", "Active", "Actif");
 		text(builder, "property.spacecraft.filter_count", "Filter items", "Objets du filtre");
 		text(builder, "property.spacecraft.requests", "Assembler requests", "Demandes des assembleurs");
+		text(builder, "property.spacecraft.blacklist", "Blacklist", "Liste noire");
 		text(builder, "property.spacecraft.queue", "Left to craft", "Reste à fabriquer");
 		text(builder, "property.spacecraft.progress", "Progress", "Avancement");
 		text(builder, "property.spacecraft.lit", "Lit", "Allumée");
@@ -1549,13 +1719,32 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		// Sélection multiple et groupes en un clic (2026-12-21).
 		text(builder, "gui.spacecraft.terminal.group_hint", "Group name", "Nom du groupe");
 		text(builder, "gui.spacecraft.terminal.selection", "%s blocks selected", "%s blocs choisis");
-		text(builder, "gui.spacecraft.terminal.selection.hint", "Rename, actions: one block only", "Renommer, actions : un seul bloc");
+		text(builder, "gui.spacecraft.terminal.selection.hint", "Rename, configure: one block only", "Renommer, régler : un seul bloc");
 		text(builder, "gui.spacecraft.terminal.select.ctrl", "Ctrl+click: select several", "Ctrl+clic : en choisir plusieurs");
 		text(builder, "gui.spacecraft.terminal.select.shift", "Shift+click: select a range", "Maj+clic : toute une plage");
+		text(builder, "gui.spacecraft.terminal.select.group", "Or choose a whole group:", "Ou choisissez un groupe entier :");
+		text(builder, "gui.spacecraft.terminal.group.select", "Click: select all its blocks", "Clic : choisir tous ses blocs");
+		text(builder, "gui.spacecraft.terminal.group.select.shift", "Shift+click: select all its blocks", "Maj+clic : choisir tous ses blocs");
 		text(builder, "gui.spacecraft.terminal.group.add", "Click: add to this group", "Clic : ajouter à ce groupe");
 		text(builder, "gui.spacecraft.terminal.group.remove", "Click: remove from this group", "Clic : retirer de ce groupe");
 		text(builder, "gui.spacecraft.terminal.group.members", "%s of %s selected blocks are in it", "%s des %s blocs choisis y sont");
 		text(builder, "gui.spacecraft.terminal.group.more", "%s more: type in the field to filter", "%s de plus : tapez dans le champ pour filtrer");
+		// Marche/arrêt et actions de plusieurs blocs choisis (2026-12-25).
+		text(builder, "gui.spacecraft.terminal.selection.all_on", "All on", "Tous allumés");
+		text(builder, "gui.spacecraft.terminal.selection.all_off", "All off", "Tous éteints");
+		text(builder, "gui.spacecraft.terminal.selection.some_on", "%s of %s on", "%s sur %s allumés");
+		text(builder, "gui.spacecraft.terminal.selection.turn_on", "Switch all on", "Tout allumer");
+		text(builder, "gui.spacecraft.terminal.selection.turn_off", "Switch all off", "Tout éteindre");
+		text(builder, "gui.spacecraft.terminal.actions.common", "Actions, for all", "Actions, pour tous");
+		text(builder, "gui.spacecraft.terminal.cut", "List cut short: group incomplete?", "Liste coupée : groupe incomplet ?");
+		text(builder, "gui.spacecraft.terminal.cut.list", "The list stops at %s blocks.", "La liste s'arrête à %s blocs.");
+		text(builder, "gui.spacecraft.terminal.cut.group", "A group may have others: this panel does not reach them.",
+			"Un groupe peut en avoir d'autres : ce panneau ne les commande pas.");
+		text(builder, "message.spacecraft.terminal.batch.again", "%s of %s blocks not reached: too many at once. Click again to finish.",
+			"Blocs non traités : %s sur %s, trop à la fois. Cliquez encore pour finir.");
+		text(builder, "message.spacecraft.terminal.batch.rest", "%s of %s blocks not reached: too many at once. Select the rest separately.",
+			"Blocs non traités : %s sur %s, trop à la fois. Choisissez le reste à part.");
+		text(builder, "message.spacecraft.terminal.batch.refused", "%s of %s blocks refused the action.", "Blocs qui ont refusé l'action : %s sur %s.");
 		// Limite de puissance des propulseurs choisis (2026-12-22).
 		text(builder, "gui.spacecraft.terminal.power", "Power", "Puissance");
 		text(builder, "gui.spacecraft.terminal.power.set", "Click: set to %s", "Clic : régler à %s");
@@ -1585,8 +1774,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "gui.spacecraft.terminal.energy.device.tooltip", "Click: open this block", "Clic : ouvrir ce bloc");
 
 		// Barre d'outils des postes (§6.9).
-		text(builder, "gui.spacecraft.toolbar.title", "Seat toolbar (keys 1 to 9)", "Barre du poste (touches 1 à 9)");
-		text(builder, "gui.spacecraft.toolbar.equipped", "Equipped: slot %s", "Équipé : emplacement %s");
+		text(builder, "gui.spacecraft.toolbar.title", "Toolbar %1$s (Ctrl + %1$s, then keys 1 to 9)", "Barre %1$s (Ctrl + %1$s, puis touches 1 à 9)");
+		text(builder, "gui.spacecraft.toolbar.equipped", "Equipped: toolbar %s, slot %s", "Équipé : barre %s, emplacement %s");
+		text(builder, "gui.spacecraft.toolbar.bar", "Toolbar %s", "Barre %s");
+		text(builder, "gui.spacecraft.toolbar.bar.empty", "Toolbar %s · empty", "Barre %s · vide");
 
 		// Écrans des blocs logiques.
 		text(builder, "gui.spacecraft.logic.unpowered", "No power", "Pas d'énergie");
@@ -1668,6 +1859,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		block(builder, ModBlocks.MISSILE_PART, "Missile Body", "Corps de missile");
 		block(builder, ModBlocks.MISSILE_TURRET, "Missile Turret", "Tourelle lance-missiles");
 		block(builder, ModBlocks.MISSILE_TURRET_HEAD_PART, "Missile Turret Head", "Tête de tourelle lance-missiles");
+		block(builder, ModBlocks.GATLING_TURRET_YAW_PART, "Gatling Turret Yoke", "Fourche de tourelle gatling");
+		block(builder, ModBlocks.GATLING_TURRET_PITCH_PART, "Gatling Turret Barrels", "Canons de tourelle gatling");
+		block(builder, ModBlocks.MISSILE_TURRET_YAW_PART, "Missile Turret Yoke", "Fourche de tourelle lance-missiles");
+		block(builder, ModBlocks.MISSILE_TURRET_PITCH_PART, "Missile Turret Baskets", "Paniers de tourelle lance-missiles");
 		item(builder, ModItems.GATLING_AMMO, "Gatling Ammo Box", "Caisse de munitions de gatling");
 		item(builder, ModItems.MISSILE, "Missile", "Missile");
 		builder.add(ModEntities.MISSILE, pick("Missile", "Missile"));
@@ -1684,6 +1879,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "gui.spacecraft.weapon.status.tracking", "Target acquired: %s rounds", "Sur une cible : %s coups");
 		text(builder, "gui.spacecraft.weapon.status.blocked", "Line of fire blocked", "Tir masqué");
 		text(builder, "gui.spacecraft.turret.range", "Range (m)", "Portée (m)");
+		text(builder, "gui.spacecraft.turret.target_mobs", "Target mobs", "Viser les mobs");
 		text(builder, "gui.spacecraft.turret.target_players", "Target players", "Viser les joueurs");
 		text(builder, "gui.spacecraft.turret.target_ships", "Target ships", "Viser les vaisseaux");
 
@@ -1717,6 +1913,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 			"Les explosions de réacteurs et de réservoirs d'hydrogène creusent le terrain");
 		text(builder, "gamerule.spacecraft.claims_protect_terrain", "Claims protect terrain from explosions, flames and craters",
 			"Les zones protégées gardent leur terrain des explosions, des flammes et des cratères");
+		text(builder, "gamerule.spacecraft.zero_gravity_movement_check", "Check player movement in zero gravity",
+			"Contrôler le déplacement des joueurs en apesanteur");
 		text(builder, "death.attack.spacecraft.ship_crash.player", "%1$s died in a ship crash caused by %2$s",
 			"%1$s est mort dans un crash causé par %2$s");
 		text(builder, "death.attack.spacecraft.impact", "%1$s slammed into a wall", "%1$s s'est écrasé contre un mur");
@@ -1734,10 +1932,72 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "subtitles.spacecraft.thruster.atmospheric", "Atmospheric thruster whines", "Le propulseur atmosphérique vrombit");
 		text(builder, "subtitles.spacecraft.thruster.ion", "Ion thruster hums", "Le propulseur ionique bourdonne");
 		text(builder, "subtitles.spacecraft.thruster.ion.stop", "Ion thruster powers down", "Le propulseur ionique s'éteint");
+		// Sous-titres des sons des blocs, des outils, des armes et des écrans (docs/BLOCK_SOUNDS_DESIGN.md §7), un par événement de SESound.
+		text(builder, "subtitles.spacecraft.block.metal.place", "Metal block placed", "Bloc de métal posé");
+		text(builder, "subtitles.spacecraft.block.metal.break", "Metal block dismantled", "Bloc de métal démonté");
+		text(builder, "subtitles.spacecraft.block.metal.step", "Footsteps on metal", "Pas sur le métal");
+		text(builder, "subtitles.spacecraft.block.metal.hit", "Metal struck", "Coup sur le métal");
+		text(builder, "subtitles.spacecraft.block.metal.fall", "Fall on metal", "Chute sur le métal");
+		text(builder, "subtitles.spacecraft.block.heavy_armor.place", "Heavy armor placed", "Armure lourde posée");
+		text(builder, "subtitles.spacecraft.block.heavy_armor.break", "Heavy armor dismantled", "Armure lourde démontée");
+		text(builder, "subtitles.spacecraft.block.heavy_armor.step", "Footsteps on heavy armor", "Pas sur l'armure lourde");
+		text(builder, "subtitles.spacecraft.block.heavy_armor.hit", "Heavy armor struck", "Coup sur l'armure lourde");
+		text(builder, "subtitles.spacecraft.block.heavy_armor.fall", "Fall on heavy armor", "Chute sur l'armure lourde");
+		text(builder, "subtitles.spacecraft.block.armored_glass.place", "Armored glass placed", "Vitre blindée posée");
+		text(builder, "subtitles.spacecraft.block.armored_glass.break", "Armored glass dismantled", "Vitre blindée démontée");
+		text(builder, "subtitles.spacecraft.block.armored_glass.step", "Footsteps on armored glass", "Pas sur une vitre blindée");
+		text(builder, "subtitles.spacecraft.block.armored_glass.hit", "Armored glass struck", "Coup sur une vitre blindée");
+		text(builder, "subtitles.spacecraft.block.armored_glass.fall", "Fall on armored glass", "Chute sur une vitre blindée");
+		text(builder, "subtitles.spacecraft.door.sliding.open", "Sliding door opens", "La porte coulissante s'ouvre");
+		text(builder, "subtitles.spacecraft.door.sliding.close", "Sliding door closes", "La porte coulissante se ferme");
+		text(builder, "subtitles.spacecraft.door.hangar.open", "Hangar door opens", "La porte de hangar s'ouvre");
+		text(builder, "subtitles.spacecraft.door.hangar.close", "Hangar door closes", "La porte de hangar se ferme");
+		text(builder, "subtitles.spacecraft.door.shutter.start", "Hangar shutter starts", "Le rideau du hangar démarre");
+		text(builder, "subtitles.spacecraft.door.shutter.loop", "Hangar shutter rolls", "Le rideau du hangar défile");
+		text(builder, "subtitles.spacecraft.door.shutter.end", "Hangar shutter stops", "Le rideau du hangar bute");
+		text(builder, "subtitles.spacecraft.button.accept", "Button responds", "Un bouton répond");
+		text(builder, "subtitles.spacecraft.button.deny", "Button refuses", "Un bouton refuse");
+		text(builder, "subtitles.spacecraft.air_vent.toggle", "Air vent switches", "La bouche d'aération bascule");
+		text(builder, "subtitles.spacecraft.tool.hand_welder", "Welder crackles", "La soudeuse crépite");
+		text(builder, "subtitles.spacecraft.tool.ship_welder", "Welder crackles", "La soudeuse crépite");
+		text(builder, "subtitles.spacecraft.tool.hand_grinder", "Grinder grinds", "La meuleuse racle");
+		text(builder, "subtitles.spacecraft.tool.ship_grinder", "Grinder grinds", "La meuleuse racle");
+		text(builder, "subtitles.spacecraft.tool.hand_drill", "Drill bites", "La foreuse mord");
+		text(builder, "subtitles.spacecraft.tool.ship_drill", "Drill bites", "La foreuse mord");
+		text(builder, "subtitles.spacecraft.tool.weld_complete", "Block fully welded", "Bloc soudé");
+		text(builder, "subtitles.spacecraft.tool.paint", "Paint sprayed", "Peinture projetée");
+		text(builder, "subtitles.spacecraft.weapon.gatling", "Gatling fires", "La gatling tire");
+		text(builder, "subtitles.spacecraft.weapon.gatling_far", "Gatling fires far away", "Une gatling tire au loin");
+		text(builder, "subtitles.spacecraft.weapon.missile_launch", "Missile launches", "Un missile part");
+		text(builder, "subtitles.spacecraft.weapon.bullet_impact", "Bullet hits", "Une balle frappe");
+		text(builder, "subtitles.spacecraft.explosion.blast", "Explosion", "Explosion");
+		text(builder, "subtitles.spacecraft.explosion.reactor", "Reactor explodes", "Un réacteur explose");
+		text(builder, "subtitles.spacecraft.explosion.reactor_fizzle", "Reactor fizzles out", "Un réacteur s'étouffe");
+		text(builder, "subtitles.spacecraft.explosion.collision", "Ship crashes", "Un vaisseau percute un obstacle");
+		text(builder, "subtitles.spacecraft.connector.eject", "Connector ejects", "Le connecteur éjecte");
+		text(builder, "subtitles.spacecraft.landing_gear.break", "Landing gear tears loose", "Un train d'atterrissage est arraché");
+		text(builder, "subtitles.spacecraft.pressure.blowout", "Room decompresses", "Une pièce se vide de son air");
+		text(builder, "subtitles.spacecraft.gas_bottle.fill", "Gas bottle filled", "Bouteille de gaz remplie");
+		text(builder, "subtitles.spacecraft.gas_bottle.empty", "Gas bottle emptied", "Bouteille de gaz vidée");
+		text(builder, "subtitles.spacecraft.shield.raise", "Shield rises", "Un bouclier se lève");
+		text(builder, "subtitles.spacecraft.shield.full", "Shield fully charged", "Un bouclier est plein");
+		text(builder, "subtitles.spacecraft.shield.hit", "Shield takes a hit", "Un bouclier encaisse");
+		text(builder, "subtitles.spacecraft.shield.break", "Shield breaks", "Un bouclier cède");
+		text(builder, "subtitles.spacecraft.shield.down", "Shield generator shuts down", "Un générateur de bouclier disjoncte");
+		text(builder, "subtitles.spacecraft.shield.hum", "Shield generator hums", "Un générateur de bouclier ronronne");
+		text(builder, "subtitles.spacecraft.force_field.on", "Force field turns on", "Un champ de force s'allume");
+		text(builder, "subtitles.spacecraft.force_field.off", "Force field turns off", "Un champ de force s'éteint");
+		text(builder, "subtitles.spacecraft.force_field.touch", "Force field touched", "Un champ de force est touché");
+		text(builder, "subtitles.spacecraft.force_field.pass", "Force field crossed", "Un champ de force est traversé");
+		text(builder, "subtitles.spacecraft.force_field.ship", "Ship enters a force field", "Un vaisseau entre dans un champ de force");
 
 		text(builder, "command.spacecraft.weapons.mode", "Weapons: mode %s, %s", "Armes : mode %s, %s");
 		text(builder, "command.spacecraft.weapons.active", "active on this server", "actives sur ce serveur");
 		text(builder, "command.spacecraft.weapons.inactive", "inactive on this server", "inactives sur ce serveur");
+		// Ce que l'interrupteur couvre en plus des armes (WeaponRules#sparesOthers, AutopilotController).
+		text(builder, "command.spacecraft.weapons.covers",
+			"While they are inactive in multiplayer, crashes, thruster flames and reactor or tank explosions also spare non-allied players, their ships and their bases, and “Attack” is refused",
+			"Tant qu'elles sont inactives en multijoueur, les chocs, les flammes et les explosions de réacteurs ou de réservoirs épargnent aussi les joueurs non alliés, leurs vaisseaux et leurs bases, et « Attaquer » est refusé");
 		text(builder, "command.spacecraft.weapons.rule", "  %s: %s", "  %s : %s");
 		text(builder, "command.spacecraft.weapons.unknown_mode", "Unknown mode « %s » (auto, on, off)", "Mode inconnu « %s » (auto, on, off)");
 		text(builder, "command.spacecraft.weapons.unknown_rule", "Unknown rule « %s »", "Règle inconnue « %s »");
@@ -1780,8 +2040,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 			"Grip of each landing gear or magnetic plate on a grabbed ship (kN; 0: unbreakable)",
 			"Tenue de chaque train ou plaque magnétique sur un vaisseau saisi (kN ; 0 : incassable)");
 		text(builder, "config.spacecraft.connectors.eject_items_per_second",
-			"Items per second a connector in Eject mode throws out (0: Eject mode disabled)",
-			"Objets par seconde qu'un connecteur en mode Éjecter jette (0 : mode Éjecter désactivé)");
+			"Items per second a connector in Throw out mode destroys (0: Throw out mode disabled)",
+			"Objets par seconde qu'un connecteur en mode Éjecter détruit (0 : mode Éjecter désactivé)");
 		text(builder, "config.spacecraft.remote.enabled",
 			"Remote control of drones allowed (1) or disabled (0) on this server",
 			"Commande à distance des drones permise (1) ou désactivée (0) sur ce serveur");
@@ -1798,6 +2058,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "config.spacecraft.cameras.linked_view_radius",
 			"Radius (chunks) loaded without ticking around a camera watched through an antenna link (capped by the view distance); 0 disables linked views",
 			"Rayon (chunks) chargé sans simulation autour d'une caméra regardée par liaison d'antenne (borné par la distance de vue) ; 0 coupe les vues liées");
+		text(builder, "config.spacecraft.terminal.max_blocks", "Most blocks listed in the K menu (more: heavier for the server while the menu is open)",
+			"Nombre maximal de blocs listés dans le menu K (plus haut : plus lourd pour le serveur quand le menu est ouvert)");
 
 		// Commande à distance (REMOTE_CONTROL_DESIGN, lot 2 ; RemoteSessions) : début, refus et fins de session, commandes de test.
 		// Argument %s : nom du drone.
@@ -1984,6 +2246,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 			"Rien à verrouiller : zone non chargée à %s m");
 		text(builder, "message.spacecraft.camera.lock.unlockable", "%s at %s m cannot be locked", "%s à %s m, non verrouillable");
 		text(builder, "message.spacecraft.camera.lock.creature", "A creature", "Une créature");
+		// Joueur d'un autre équipage : son nom n'est pas montré, comme celui d'un vaisseau.
+		text(builder, "message.spacecraft.camera.lock.player", "A player", "Un joueur");
 		text(builder, "message.spacecraft.camera.lock.point", "fixed point", "point fixe");
 		// Vaisseau d'un autre équipage : son nom n'est pas montré (décision de la revue du lot 6).
 		text(builder, "message.spacecraft.camera.lock.ship", "ship", "vaisseau");
@@ -2055,14 +2319,14 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 			"Ajouter");
 		text(builder, "gui.spacecraft.autopilot.gps", "GPS",
 			"GPS");
-		text(builder, "gui.spacecraft.autopilot.gps_none", "No GPS point in this dimension",
-			"Aucun point GPS dans cette dimension");
+		text(builder, "gui.spacecraft.autopilot.gps_none", "No GPS point here",
+			"Aucun point GPS ici");
 		text(builder, "gui.spacecraft.autopilot.typed_hint", "x y z, x,y,z or GPS:name:x:y:z:",
 			"x y z, x,y,z ou GPS:nom:x:y:z:");
 		text(builder, "gui.spacecraft.autopilot.unnamed", "Coordinates",
 			"Coordonnées");
 		text(builder, "gui.spacecraft.autopilot.not_on_ship", "The autopilot only works on a ship",
-			"Le pilote automatique ne marche qu'à bord d'un vaisseau");
+			"Réservé aux vaisseaux");
 		text(builder, "gui.spacecraft.autopilot.status.engaged", "Engaged: point %s of %s, %s m",
 			"Engagé : point %s sur %s, %s m");
 		text(builder, "gui.spacecraft.autopilot.status.engaged_back", "Engaged: point %s of %s (return), %s m",
@@ -2213,6 +2477,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 			"cible alliée, tir ami désactivé");
 		text(builder, "gui.spacecraft.autopilot.stop.target_self", "target in the drone's own construction",
 			"cible dans la construction du drone");
+		text(builder, "gui.spacecraft.autopilot.stop.weapons_off", "weapons disabled on this server",
+			"armes désactivées sur ce serveur");
 		text(builder, "message.spacecraft.autopilot.stop.no_target", "Autopilot of %s disengaged: no locked target",
 			"Pilote automatique de %s coupé : aucune cible verrouillée");
 		text(builder, "message.spacecraft.autopilot.stop.target_expired", "Autopilot of %s disengaged: target lost (lock expired)",
@@ -2228,6 +2494,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 			"Pilote automatique de %s coupé : la nouvelle cible appartient à votre équipage et le tir ami est désactivé sur ce serveur");
 		text(builder, "message.spacecraft.autopilot.stop.target_self", "Autopilot of %s disengaged: the target is part of the drone's construction",
 			"Pilote automatique de %s coupé : la cible fait partie de la construction du drone");
+		text(builder, "message.spacecraft.autopilot.stop.weapons_off", "Autopilot of %s disengaged: weapons are disabled on this server",
+			"Pilote automatique de %s coupé : armes désactivées sur ce serveur");
 		text(builder, "message.spacecraft.autopilot.refused.no_target", "No locked target: lock one with a camera first",
 			"Aucune cible verrouillée : verrouillez-en d'abord une avec une caméra");
 		text(builder, "message.spacecraft.autopilot.refused.target_expired", "The target lock has expired: lock it again with a camera",
@@ -2245,6 +2513,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 			"Attaque refusée : la cible appartient à votre équipage et le tir ami est désactivé sur ce serveur");
 		text(builder, "message.spacecraft.autopilot.refused.target_self", "Attack refused: the target is part of the drone's construction",
 			"Attaque refusée : la cible fait partie de la construction du drone");
+		text(builder, "message.spacecraft.autopilot.refused.weapons_off", "Attack refused: weapons are disabled on this server",
+			"Attaque refusée : armes désactivées sur ce serveur");
 
 		// GS de la commande à distance et de la caméra (REMOTE_CONTROL_DESIGN, lot 8) : actions et propriétés, jamais un nom de cible.
 		text(builder, "action.spacecraft.autopilot_on", "Autopilot on", "Pilote automatique en marche");
@@ -2333,11 +2603,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 			"(grade illisible : dernière limite connue appliquée)");
 		text(builder, "message.spacecraft.ship.limit.bypass_cached", "(exemption unavailable: last known one used)",
 			"(exemption illisible : dernière connue appliquée)");
-		text(builder, "message.spacecraft.ship.limit.list_entry", "- ship %1$s (%2$s %3$s %4$s): %5$s",
-			"- vaisseau %1$s (%2$s %3$s %4$s) : %5$s");
-		text(builder, "message.spacecraft.ship.limit.list_base", "- base %1$s (%2$s %3$s %4$s): %5$s functional blocks",
-			"- base %1$s (%2$s %3$s %4$s) : %5$s blocs fonctionnels");
-		text(builder, "message.spacecraft.ship.limit.list_base_id", "- base %1$s (%2$s %3$s %4$s): %5$s functional blocks, no. %6$s",
+		text(builder, "message.spacecraft.ship.limit.list_entry", "- ship %1$s (%2$s %3$s %4$s): %5$s, no. %6$s",
+			"- vaisseau %1$s (%2$s %3$s %4$s) : %5$s, n° %6$s");
+		text(builder, "message.spacecraft.ship.limit.list_base", "- base %1$s (%2$s %3$s %4$s): %5$s functional blocks, no. %6$s",
 			"- base %1$s (%2$s %3$s %4$s) : %5$s blocs fonctionnels, n° %6$s");
 		text(builder, "message.spacecraft.ship.limit.forget_base.done",
 			"Base no. %1$s forgotten (%2$s, %3$s %4$s %5$s). If it is still loaded, it comes back at once under a new number and the "
@@ -2349,6 +2617,100 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "message.spacecraft.ship.limit.list_unloaded", "unloaded", "déchargé");
 		text(builder, "message.spacecraft.ship.limit.list_external", "- %s: %s", "- %s : %s");
 		text(builder, "message.spacecraft.ship.limit.list_more", "… and %s more", "… et %s autres");
+		// Suppression d'une de ses grilles (GridDeletion : /spacecraft ship limit delete).
+		text(builder, "message.spacecraft.ship.limit.delete.hover",
+			"Click to prepare its deletion (nothing is deleted right away)",
+			"Cliquer pour préparer sa suppression (rien n'est supprimé tout de suite)");
+		text(builder, "message.spacecraft.ship.limit.delete.title_ship",
+			"Delete ship no. %1$s, %2$s (%3$s %4$s %5$s)?",
+			"Supprimer le vaisseau n° %1$s, %2$s (%3$s %4$s %5$s) ?");
+		text(builder, "message.spacecraft.ship.limit.delete.title_base",
+			"Delete base no. %1$s, %2$s (%3$s %4$s %5$s)?",
+			"Supprimer la base n° %1$s, %2$s (%3$s %4$s %5$s) ?");
+		text(builder, "message.spacecraft.ship.limit.delete.changed",
+			"This grid has changed since: nothing was deleted, check again what would go.",
+			"Cette grille a changé depuis : rien n'est supprimé, relisez ce qui partirait.");
+		text(builder, "message.spacecraft.ship.limit.delete.blocks", "Blocks removed: %s", "Blocs retirés : %s");
+		text(builder, "message.spacecraft.ship.limit.delete.heads", " (with %s joint head(s))", " (avec %s tête(s) d'articulation)");
+		text(builder, "message.spacecraft.ship.limit.delete.items", "Contents lost: %s items", "Contenu perdu : %s objets");
+		text(builder, "message.spacecraft.ship.limit.delete.kept",
+			"The Minecraft blocks touching it stay in place",
+			"Les blocs de Minecraft qui la touchent restent en place");
+		text(builder, "message.spacecraft.ship.limit.delete.warning",
+			"It disappears forever, with everything inside: nothing is given back.",
+			"Elle disparaît pour toujours, avec tout son contenu : rien n'est rendu.");
+		text(builder, "message.spacecraft.ship.limit.delete.button", "[Delete forever]", "[Supprimer définitivement]");
+		text(builder, "message.spacecraft.ship.limit.delete.expires", "(within %s seconds)", "(dans les %s secondes)");
+		text(builder, "message.spacecraft.ship.limit.delete.confirm_first",
+			"Ask for the deletion of this grid first: %s",
+			"Demandez d'abord la suppression de cette grille : %s");
+		text(builder, "message.spacecraft.ship.limit.delete.searching",
+			"Finding and checking the grid… (%s seconds at most)",
+			"Recherche et vérification de la grille… (%s secondes au plus)");
+		text(builder, "message.spacecraft.ship.limit.delete.removing",
+			"Deleting grid no. %1$s (%2$s blocks)…",
+			"Suppression de la grille n° %1$s en cours (%2$s blocs)…");
+		text(builder, "message.spacecraft.ship.limit.delete.done",
+			"Grid no. %1$s deleted. You have %2$s ships and bases left.",
+			"Grille n° %1$s supprimée. Il vous reste %2$s vaisseaux et bases.");
+		text(builder, "message.spacecraft.ship.limit.delete.unknown",
+			"None of your counted grids is no. %s (list: /spacecraft ship limit)",
+			"Aucune de vos grilles comptées ne porte le n° %s (liste : /spacecraft ship limit)");
+		text(builder, "message.spacecraft.ship.limit.delete.ambiguous",
+			"Several of your ships start with %s: use the number shown by /spacecraft ship limit",
+			"Plusieurs de vos vaisseaux commencent par %s : reprenez l'identifiant de /spacecraft ship limit");
+		text(builder, "message.spacecraft.ship.limit.delete.not_yours",
+			"This grid no longer counts for you: nothing was deleted",
+			"Cette grille n'est plus dans votre compte : rien n'est supprimé");
+		text(builder, "message.spacecraft.ship.limit.delete.not_found",
+			"Grid no. %s was not found in the world: nothing was deleted. Tell an administrator if it still counts",
+			"La grille n° %s n'a pas été retrouvée dans le monde : rien n'est supprimé. Prévenez un administrateur si elle compte toujours");
+		text(builder, "message.spacecraft.ship.limit.delete.too_spread",
+			"This base spreads too far to be loaded at once: move closer, then try again",
+			"Cette base s'étend trop loin pour être chargée d'un coup : approchez-vous, puis recommencez");
+		text(builder, "message.spacecraft.ship.limit.delete.busy",
+			"One of your grids is already being searched for or deleted",
+			"Une de vos grilles est déjà en cours de recherche ou de suppression");
+		text(builder, "message.spacecraft.ship.limit.delete.crowded",
+			"The server is already searching for other grids: try again in a few seconds",
+			"Le serveur cherche déjà d'autres grilles : réessayez dans quelques secondes");
+		text(builder, "message.spacecraft.ship.limit.delete.wait",
+			"Wait a few seconds before searching for an unloaded grid again",
+			"Attendez quelques secondes avant de chercher de nouveau une grille déchargée");
+		text(builder, "message.spacecraft.ship.limit.delete.too_fast",
+			"Too many requests at once: try again in a few seconds",
+			"Trop de demandes à la fois : réessayez dans quelques secondes");
+		text(builder, "message.spacecraft.ship.limit.delete.players_only",
+			"Only a player can delete one of their grids",
+			"Seul un joueur peut supprimer une de ses grilles");
+		text(builder, "message.spacecraft.ship.limit.delete.refused.mode",
+			"Your game mode does not let you break blocks: nothing was deleted",
+			"Votre mode de jeu ne permet pas de casser des blocs : rien n'est supprimé");
+		text(builder, "message.spacecraft.ship.limit.delete.refused.too_big",
+			"This base is too large to be deleted at once: split it in two first",
+			"Cette base est trop grande pour être supprimée d'un coup : séparez-la d'abord en deux");
+		text(builder, "message.spacecraft.ship.limit.delete.refused.unreadable",
+			"The contents of this grid cannot be read (missing mod or newer version): nothing was deleted",
+			"Le contenu de cette grille est illisible (mod manquant ou version plus récente) : rien n'est supprimé");
+		text(builder, "message.spacecraft.ship.limit.delete.refused.transit",
+			"This grid has just changed dimension: try again in a few minutes",
+			"Cette grille vient de changer de dimension : réessayez dans quelques minutes");
+		text(builder, "message.spacecraft.ship.limit.delete.refused.head",
+			"A joint head of this grid belongs to %s: detach it first",
+			"Une tête d'articulation de cette grille appartient à %s : détachez-la d'abord");
+		text(builder, "message.spacecraft.ship.limit.delete.refused.aboard",
+			"%s is aboard or right next to this grid: everyone must move away first",
+			"%s est à bord ou tout près de cette grille : il faut s'en éloigner d'abord");
+		text(builder, "message.spacecraft.ship.limit.delete.refused.someone", "A player", "Un joueur");
+		text(builder, "message.spacecraft.ship.limit.delete.refused.blocks",
+			"This grid contains a block of %1$s, who is not in your crew: %2$s (%3$s %4$s %5$s)",
+			"Cette grille contient un bloc de %1$s, qui n'est pas de votre équipage : %2$s (%3$s %4$s %5$s)");
+		text(builder, "message.spacecraft.ship.limit.delete.refused.contents",
+			"Nobody knows who owns the contents of this block: %1$s (%2$s %3$s %4$s). Empty it first",
+			"On ne sait pas à qui est le contenu de ce bloc : %1$s (%2$s %3$s %4$s). Videz-le d'abord");
+		text(builder, "message.spacecraft.ship.limit.delete.refused.protected",
+			"A block of this base is in a protected area (%1$s %2$s %3$s): nothing was deleted",
+			"Un bloc de cette base est dans une zone protégée (%1$s %2$s %3$s) : rien n'est supprimé");
 	}
 
 	/** Projecteur de plans (P9, lot 5) : bloc, objet, écran, HUD, messages, commandes, propriétés. */
@@ -2372,7 +2734,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "gui.spacecraft.projector.status.no_plan", "No blueprint loaded", "Aucun plan chargé");
 		text(builder, "gui.spacecraft.projector.status.no_power", "No power", "Sans énergie");
 		text(builder, "gui.spacecraft.projector.status.complete", "Projection complete", "Projection achevée");
-		text(builder, "gui.spacecraft.projector.status.remaining", "Projecting: %s blocks remaining", "Projection : %s blocs restants");
+		text(builder, "gui.spacecraft.projector.status.remaining", "Projecting: %s left", "Projection : %s restants");
 		text(builder, "gui.spacecraft.projector.none", "Right-click this projector with a written blueprint to load a copy of it.",
 			"Clic droit sur ce projecteur avec un plan écrit pour en charger une copie.");
 		text(builder, "gui.spacecraft.projector.plan", "Blueprint: %s", "Plan : %s");
@@ -2386,7 +2748,13 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "gui.spacecraft.projector.extras", "Extra blocks: %s", "Blocs en trop : %s");
 		text(builder, "gui.spacecraft.projector.extras_unknown", "Extra blocks: not counted", "Blocs en trop : non comptés");
 		text(builder, "gui.spacecraft.projector.indicative", "Vanilla (by hand): %s", "Vanilla (à la main) : %s");
-		text(builder, "gui.spacecraft.projector.unknown", "Unloaded cells: %s", "Cases non chargées : %s");
+		text(builder, "gui.spacecraft.projector.unknown", "Unloaded cells: %s", "Non chargées : %s");
+		text(builder, "gui.spacecraft.projector.waiting_one", "%s part is waiting for its head", "%s partie attend sa tête");
+		text(builder, "gui.spacecraft.projector.waiting", "%s parts are waiting for their heads", "%s parties attendent leur tête");
+		text(builder, "gui.spacecraft.projector.waiting_tooltip", "What a rotor, hinge or piston carries is shown in grey until its head is there. Weld the "
+			+ "base, then the head in front of it, in blue. The head also comes by itself if conveyors bring steel plates to the base.",
+			"Ce que porte un rotor, une charnière ou un piston se montre en gris tant que sa tête manque. Soudez la base, puis la tête devant elle, "
+			+ "en bleu. La tête vient aussi d'elle-même si des plaques d'acier arrivent à la base par convoyeur.");
 		text(builder, "gui.spacecraft.projector.offset", "Offset (Shift: ±5)", "Décalage (Maj : ±5)");
 		text(builder, "gui.spacecraft.projector.rotate_x", "Turn X", "Pivoter X");
 		text(builder, "gui.spacecraft.projector.rotate_y", "Turn Y", "Pivoter Y");
@@ -2395,14 +2763,14 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		// Couches de l'hologramme (P9_DESIGN §9.11) ; libellé court : nom des touches et reste tiennent sur la même ligne.
 		text(builder, "gui.spacecraft.projector.layers", "Layers (%s / %s)", "Couches (%s / %s)");
 		text(builder, "gui.spacecraft.projector.layers_tooltip", "With a hand welder: %s / %s to change layer, %s to change what is shown. "
-			+ "Only you see this setting.", "Soudeuse à main tenue : %s / %s pour changer de couche, %s pour changer l'affichage. Vous seul voyez "
-			+ "ce réglage.");
+			+ "Shared with everyone: welders only start the layers shown.", "Soudeuse à main tenue : %s / %s pour changer de couche, %s pour "
+			+ "changer l'affichage. Réglage commun à tous : les soudeuses ne commencent que les couches montrées.");
 		text(builder, "gui.spacecraft.projector.layers_all", "All", "Tout");
 		text(builder, "gui.spacecraft.projector.layers_single", "One layer", "Une couche");
 		text(builder, "gui.spacecraft.projector.layers_up_to", "Up to", "Jusqu'à");
 		text(builder, "gui.spacecraft.projector.layer_remaining", "left: %s", "reste : %s");
-		text(builder, "gui.spacecraft.projector.on", "Projector: on", "Projecteur : en marche");
-		text(builder, "gui.spacecraft.projector.off", "Projector: off", "Projecteur : à l'arrêt");
+		text(builder, "gui.spacecraft.projector.on", "Projector: on", "Projecteur : marche");
+		text(builder, "gui.spacecraft.projector.off", "Projector: off", "Projecteur : arrêt");
 		text(builder, "gui.spacecraft.projector.on_short", "Running", "En marche");
 		text(builder, "gui.spacecraft.projector.off_short", "Stopped", "À l'arrêt");
 		text(builder, "gui.spacecraft.projector.hint", "Welders build the hologram from inventory or cargo",
@@ -2442,6 +2810,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "message.spacecraft.projection.layers_all", "Projection: all layers", "Projection : toutes les couches");
 		text(builder, "message.spacecraft.projection.layer_single", "Projection: layer %s of %s only", "Projection : couche %s sur %s seule");
 		text(builder, "message.spacecraft.projection.layer_up_to", "Projection: layers 1 to %s of %s", "Projection : couches 1 à %s sur %s");
+		text(builder, "message.spacecraft.projection.by_crew", "%s (crew)", "%s (équipe)");
+		text(builder, "message.spacecraft.projection.layers_refused", "Projection: the layer was not changed", "Projection : la couche n'a pas été changée");
 		text(builder, "hud.spacecraft.projection.detail", "weld %s · build %s · wrong %s", "souder %s · poser %s · erreurs %s");
 		text(builder, "hud.spacecraft.projection.target", "Projected: %s", "Projeté : %s");
 		text(builder, "hud.spacecraft.projection.first_unit", "Frame: 1 × %s (%s)", "Squelette : 1 × %s (%s)");
@@ -2466,14 +2836,33 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		message(builder, "blueprint.not_found", "Blueprint not found in the server library", "Plan introuvable dans la bibliothèque du serveur");
 		// Bibliothèque côté client (2026-12-05) : capture envoyée sur le PC, plans envoyés depuis le PC, dépôt du monde.
 		message(builder, "blueprint.captured_remote", "Blueprint « %s » captured (%s blocks): sent to your PC", "Plan « %s » capturé (%s blocs) : envoyé sur votre PC");
+		message(builder, "blueprint.parts.copied_one", "%s moving part copied", "%s partie mobile copiée");
+		message(builder, "blueprint.parts.copied", "%s moving parts copied", "%s parties mobiles copiées");
+		message(builder, "blueprint.parts.left", "Moving parts left out, with everything they carry: %s",
+			"Parties mobiles laissées de côté, avec tout ce qu'elles portent : %s");
+		message(builder, "blueprint.parts.left.foreign", "%s belonging to another player", "%s à un autre joueur");
+		message(builder, "blueprint.parts.left.unloaded", "%s outside the loaded area", "%s hors de la zone chargée");
+		message(builder, "blueprint.parts.left.unreadable", "%s that cannot be read", "%s sans données lisibles");
+		message(builder, "blueprint.parts.left.unturnable", "%s with a block that cannot be turned", "%s avec un bloc qui ne peut pas être tourné");
+		message(builder, "blueprint.parts.left.too_many", "%s beyond the limit of %s parts", "%s au-delà de la limite de %s parties");
+		message(builder, "blueprint.parts.left.too_large", "%s that would exceed the size of a blueprint (%s blocks, %s sections of 16³)",
+			"%s de trop pour la taille d'un plan (%s blocs, %s sections de 16³)");
+		message(builder, "blueprint.parts.tilted", "Hinge or piston heads attached askew, straightened in the blueprint: %s",
+			"Têtes de charnière ou de piston montées de travers, redressées dans le plan : %s");
+		message(builder, "blueprint.parts.overlap", "With every joint at rest (angle zero, piston retracted), parts of this blueprint overlap",
+			"Articulations au repos (angle nul, piston rentré), des parties de ce plan se chevauchent");
 		message(builder, "blueprint.no_client_mod", "Your game cannot receive blueprints: update SpaceCraft",
 			"Votre jeu ne peut pas recevoir de plans : mettez SpaceCraft à jour");
 		message(builder, "blueprint.uploaded", "Blueprint « %s » sent to the server (%s blocks)", "Plan « %s » envoyé au serveur (%s blocs)");
-		message(builder, "blueprint.upload.repaired", "Unknown blocks of this blueprint were replaced by air",
-			"Des blocs inconnus de ce plan ont été remplacés par de l'air");
+		message(builder, "blueprint.upload.repaired", "Part of this blueprint could not be read: unknown blocks were replaced by air, and moving parts "
+			+ "may be missing", "Une partie de ce plan n'a pas pu être lue : les blocs inconnus sont remplacés par de l'air, et des parties mobiles "
+			+ "peuvent manquer");
 		message(builder, "blueprint.upload.purged", "Blueprint « %s » removed from the server (your least recently used; at most %s per player): "
 			+ "items carrying it no longer load it, it stays on your PC", "Plan « %s » retiré du serveur (le moins récemment utilisé des vôtres ; "
 			+ "au plus %s par joueur) : les objets qui le portent ne le chargent plus, il reste sur votre PC");
+		message(builder, "blueprint.upload.purged_idle", "Blueprint « %s » removed from the server (its storage is full, and this blueprint has not "
+			+ "been used for %s days): items carrying it no longer load it, it stays on your PC", "Plan « %s » retiré du serveur (son dépôt est "
+			+ "plein, et ce plan n'a pas servi depuis %s jours) : les objets qui le portent ne le chargent plus, il reste sur votre PC");
 		message(builder, "blueprint.upload.no_blank", "Hold a blank blueprint", "Tenez un plan vierge");
 		message(builder, "blueprint.upload.no_projector", "The projector screen is closed", "L'écran du projecteur est fermé");
 		message(builder, "blueprint.upload.denied", "You may not configure this projector", "Vous ne pouvez pas régler ce projecteur");
@@ -2504,8 +2893,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		message(builder, "blueprint.received.io_error", "The blueprint could not be saved on your PC", "Le plan n'a pas pu être enregistré sur votre PC");
 		message(builder, "blueprint.send.no_server_mod", "This server cannot receive blueprints", "Ce serveur ne peut pas recevoir de plans");
 		message(builder, "blueprint.send.unreadable", "Blueprint not sent: %s", "Plan non envoyé : %s");
-		message(builder, "blueprint.send.repaired", "Blocks unknown to your game were replaced by air in the blueprint sent",
-			"Des blocs inconnus de votre jeu ont été remplacés par de l'air dans le plan envoyé");
+		message(builder, "blueprint.send.repaired", "Your game could not read part of the blueprint sent: unknown blocks were replaced by air, and moving "
+			+ "parts may be missing", "Votre jeu n'a pas pu lire une partie du plan envoyé : les blocs inconnus sont remplacés par de l'air, et des "
+			+ "parties mobiles peuvent manquer");
 		message(builder, "blueprint.not_found_remote", "Blueprint « %s » is no longer on the server: send it again from your PC (blank blueprint, "
 			+ "right-click in the air)", "Le plan « %s » n'est plus sur le serveur : renvoyez-le depuis votre PC (plan vierge, clic droit dans le vide)");
 		message(builder, "blueprint.protected_creative", "A protected auction house copy cannot be projected in creative mode",
@@ -2699,8 +3089,35 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "command.spacecraft.blueprint.print.failed", "The ship could not be created", "Le vaisseau n'a pas pu être créé");
 		text(builder, "command.spacecraft.blueprint.print.done", "Blueprint « %s » printed: %s blocks (ship %s)",
 			"Plan « %s » imprimé : %s blocs (vaisseau %s)");
+		text(builder, "command.spacecraft.blueprint.print.done_part", "Blueprint « %s » printed: %s blocks with one moving part (ship %s)",
+			"Plan « %s » imprimé : %s blocs avec une partie mobile (vaisseau %s)");
+		text(builder, "command.spacecraft.blueprint.print.done_parts", "Blueprint « %s » printed: %s blocks with %s moving parts (ship %s)",
+			"Plan « %s » imprimé : %s blocs avec %s parties mobiles (vaisseau %s)");
+		text(builder, "command.spacecraft.blueprint.print.too_large_part", "Moving part too large: %s blocks (at most %s per ship)",
+			"Partie mobile trop grande : %s blocs (%s au plus par vaisseau)");
+		text(builder, "command.spacecraft.blueprint.print.too_many_joints", "Too many moving parts: %s (a ship has at most %s joints)",
+			"Trop de parties mobiles : %s (un vaisseau a au plus %s articulations)");
+		text(builder, "command.spacecraft.blueprint.print.too_spread_parts",
+			"Blueprint too spread out: its box and those of its moving parts hold %s cells (at most %s)",
+			"Plan trop étendu : sa boîte et celles de ses parties mobiles comptent %s cases (au plus %s)");
+		text(builder, "command.spacecraft.blueprint.print.not_connected_part",
+			"A moving part of the blueprint is in several pieces (%s blocks apart from the rest): it must be in one piece",
+			"Une partie mobile du plan est en plusieurs morceaux (%s blocs à l'écart du reste) : elle doit être d'un seul tenant");
+		text(builder, "command.spacecraft.blueprint.print.overlapping_parts",
+			"Cannot print: with its joints at rest, a moving part of the blueprint goes into another part or into the ship",
+			"Impression impossible : articulations au repos, une partie mobile du plan entre dans une autre ou dans le vaisseau");
+		text(builder, "command.spacecraft.blueprint.print.part_failed", "A moving part could not be created: nothing was printed",
+			"Une partie mobile n'a pas pu être créée : rien n'a été imprimé");
 		text(builder, "command.spacecraft.blueprint.print.heads_missing", "%s joint head(s) could not be created (cell taken or joint limit)",
 			"%s tête(s) d'articulation non créée(s) (case prise ou limite d'articulations)");
+		text(builder, "gui.spacecraft.linked_containers.title", "Linked containers", "Conteneurs reliés");
+		text(builder, "gui.spacecraft.linked_containers.slots", "%s of %s slots used", "%s cases occupées sur %s");
+		text(builder, "gui.spacecraft.linked_containers.mostly", "Mostly: %s", "Surtout : %s");
+		text(builder, "gui.spacecraft.linked_containers.position", "Position: %s, %s, %s", "Position : %s, %s, %s");
+		text(builder, "gui.spacecraft.linked_containers.position_aboard", "Position on board: %s, %s, %s", "Position à bord : %s, %s, %s");
+		text(builder, "gui.spacecraft.linked_containers.more_one", "and 1 more", "et 1 autre");
+		text(builder, "gui.spacecraft.linked_containers.more", "and %s more", "et %s autres");
+		text(builder, "message.spacecraft.linked_containers.gone", "This container is no longer linked", "Ce conteneur n'est plus relié");
 		text(builder, "gui.spacecraft.blueprint_preview.blocks", "%s blocks", "%s blocs");
 		text(builder, "gui.spacecraft.blueprint_preview.dimensions", "%s × %s × %s", "%s × %s × %s");
 		text(builder, "gui.spacecraft.blueprint_preview.hint", "Drag: rotate · Wheel: zoom", "Glisser : tourner · Molette : zoom");
@@ -2715,6 +3132,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		text(builder, "gui.spacecraft.blueprint_preview.too_detailed", "Too detailed to preview", "Trop détaillé pour l'aperçu");
 		// Composition du plan (P9_DESIGN §9.9, composition) : bande des rôles, bouton bascule, grille des blocs.
 		text(builder, "gui.spacecraft.blueprint_preview.blocks_one", "1 block", "1 bloc");
+		text(builder, "gui.spacecraft.blueprint_preview.moving_parts", "including %s moving parts", "dont %s parties mobiles");
+		text(builder, "gui.spacecraft.blueprint_preview.moving_parts_one", "including 1 moving part", "dont 1 partie mobile");
+		text(builder, "gui.spacecraft.blueprint_preview.components", "Components to weld it all", "Composants pour tout souder");
+		text(builder, "gui.spacecraft.blueprint_preview.component_count", "%s × %s", "%s × %s");
 		text(builder, "gui.spacecraft.blueprint_preview.composition", "Composition", "Composition");
 		text(builder, "gui.spacecraft.blueprint_preview.composition_hint", "Blocks of the blueprint, by role", "Blocs du plan, par rôle");
 		text(builder, "gui.spacecraft.blueprint_preview.view_3d", "3D view", "Vue 3D");
@@ -2804,6 +3225,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		message(builder, "joint.attached", "Head attached", "Tête attachée");
 		message(builder, "joint.head_missing", "Head: %s missing", "Tête : il manque %s");
 		message(builder, "joint.head_obstructed", "Head: the space is taken", "Tête : la place est occupée");
+		message(builder, "joint.head_base_damaged", "Head: weld its base first", "Tête : soudez d'abord sa base");
+		message(builder, "joint.head_foreign", "Head: the one in front belongs to another player, or its base is under tow",
+			"Tête : celle qui est en face est à un autre joueur, ou sa base est remorquée");
+		message(builder, "joint.head_failed", "Head: it could not be created, try again", "Tête : elle n'a pas pu être créée, réessayez");
 		message(builder, "joint.blocked", "Joint blocked", "Articulation bloquée");
 		message(builder, "joint.overloaded", "Joint overloaded", "Articulation surchargée");
 		message(builder, "joint.conflict", "Joint in conflict (loop)", "Articulation en conflit (boucle)");
@@ -2979,8 +3404,15 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 		}
 	}
 
+	/** Nom d'un bloc ; ancien bloc d'une case qui a un successeur : ce nom va au successeur, le sien dit que c'est l'ancien modèle. */
 	private void block(TranslationBuilder builder, Block block, String en, String fr) {
-		builder.add(block, pick(en, fr));
+		if (BlockSuccessors.successor(block) == null) {
+			builder.add(block, pick(en, fr));
+			return;
+		}
+		String key = BuiltInRegistries.BLOCK.getKey(block).toLanguageKey("block");
+		builder.add(key, pick(en, fr));
+		builder.add(key + ModBlocks.LEGACY_SUFFIX, pick(en + " (old model)", fr + " (ancien modèle)"));
 	}
 
 	private String pick(String en, String fr) {

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.spacecraft.client.render.LevelEntityExtraction;
 import com.spacecraft.client.ship.AttachedRendering;
 import com.spacecraft.client.suit.BodyRendering;
+import com.spacecraft.client.suit.JetpackPose;
 import com.spacecraft.client.suit.SeatedRendering;
 import com.spacecraft.client.suit.look.SuitRender;
 import com.spacecraft.network.payload.GhostPlayerPayload;
@@ -113,7 +114,9 @@ final class GhostPlayerRenderer {
 			living.pose = Pose.CROUCHING;
 			living.isDiscrete = true;
 		}
+		ghost.flight = null;
 		if (pose.has(GhostPlayerPayload.SEATED)) {
+			JetpackPose.forget(ghost.id);
 			living.walkAnimationSpeed = 0.0F;
 			// Le fantôme n'a pas de monture : son siège n'est connu que par sa pose, la tenue l'apprend ici (ni sac ni accessoires).
 			SuitRender.State suit = state.getData(SuitRender.KEY);
@@ -150,6 +153,10 @@ final class GhostPlayerRenderer {
 			// Orientation dans le repère où K7 l'applique : celui du vaisseau porteur s'il est dessiné, sinon le monde.
 			BodyRendering.applyResolved(living, pose.body(), Mth.clamp(pose.headPitch(), -90.0F, 90.0F), entity.getEyeHeight());
 			freeOrientationApplied++;
+		}
+		if (state instanceof HumanoidRenderState humanoid && !pose.has(GhostPlayerPayload.SEATED)) {
+			JetpackPose.applyGhost(ghost.id, humanoid, ghost.flying(), ghost.moved(framed), framed ? pose.frame().hashCode() : -1);
+			ghost.flight = state.getData(JetpackPose.KEY);
 		}
 	}
 

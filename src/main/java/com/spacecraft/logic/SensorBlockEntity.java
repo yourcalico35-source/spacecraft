@@ -9,6 +9,7 @@ import com.spacecraft.grid.GridContext;
 import com.spacecraft.logic.config.ConfigField;
 import com.spacecraft.logic.config.ConfigSchema;
 import com.spacecraft.logic.config.ConfigValue;
+import com.spacecraft.logic.config.CopyableSettings;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.registry.ModMenus;
 import com.spacecraft.ship.ShipEntity;
@@ -17,6 +18,7 @@ import com.spacecraft.ship.ShipOwnership;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.IntStream;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -78,6 +80,9 @@ public class SensorBlockEntity extends LogicBlockEntity {
 	/** Étendues 16 à 21 (devant, derrière, gauche, droite, haut, bas), puis filtres 22 à 28 (booléens). */
 	public static final int FIELD_EXTENT = 16;
 	public static final int FIELD_FILTER = 22;
+	/** Tous ses champs : étendues et filtres. */
+	private static final CopyableSettings COPYABLE = CopyableSettings.own(
+		IntStream.range(FIELD_EXTENT, FIELD_FILTER + FILTER_COUNT).boxed().toList(), "gui.spacecraft.config.copy.actions");
 
 	private final int[] extents = new int[SensorBox.COUNT];
 	private int filters = DEFAULT_FILTERS;
@@ -262,6 +267,22 @@ public class SensorBlockEntity extends LogicBlockEntity {
 			return new ConfigValue.Bool((filters & (1 << (fieldId - FIELD_FILTER))) != 0);
 		}
 		return null;
+	}
+
+	@Override
+	public CopyableSettings copyable() {
+		return COPYABLE;
+	}
+
+	/** Réglé par un collage : il part de ce que voit sa nouvelle boîte, sans jouer de liste ; la suivante partira au prochain front. */
+	@Override
+	public void settingsPasted() {
+		GridContext context = gridContext();
+		if (context != null) {
+			active = isPowered() && scan(context) > 0;
+			setChanged();
+			showState(context, SensorBlock.ACTIVE, active);
+		}
 	}
 
 	@Override

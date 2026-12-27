@@ -12,7 +12,8 @@ import com.spacecraft.survival.look.SuitSlot;
 
 /**
  * Tous les modèles de tenue, de l'addon SpaceCraft Suit de Maxou (licence MIT, {@code LICENSE_SPACECRAFT_SUIT}). Bras, jambes et bottes
- * sont décrits pour le côté droit ; le gauche est son miroir. La suite des modèles est dans {@link SuitSeries}.
+ * sont décrits pour le côté droit ; le gauche est son miroir. La suite des modèles est dans {@link SuitSeries} et
+ * {@link FoldingHelmet}.
  *
  * <p>Des nombres seulement, ni texture ni OpenGL : les tests unitaires construisent les mêmes modèles pour en compter les faces
  * ({@code SuitQuadBudgetTest}, quota de docs/models/GUIDE_STYLE.md §8.1). Pour ajouter un modèle : un {@code case} de plus ici ou dans
@@ -36,6 +37,8 @@ public final class SuitModels {
 	private static final float[] BACK_TOP = {
 		2.0F, 5.5F, 4.1F, 2.2F, 2.6F,
 		1.3F, 2.2F, 8.0F, 4.3F, 5.2F, 5.0F, 5.4F, 4.0F};
+	/** Casque qui se replie au lieu de relever une visière ({@link HelmetFold}) ; même numéro que dans l'addon SpaceCraft Suit. */
+	private static final int FOLDING_HELMET = 14;
 	/** La cape bouge : son marquage doit bouger avec elle. */
 	public static final int CAPE_CHOICE = 12;
 
@@ -103,6 +106,11 @@ public final class SuitModels {
 		return CHEST_TOP[torso];
 	}
 
+	/** Le casque de cette tenue se replie plaque par plaque : plus lent qu'une visière, avec ses propres sons. */
+	public static boolean foldsHelmet(SuitLook look) {
+		return !get(SuitSlot.HELMET, look.piece(SuitSlot.HELMET).choice()).folding().isEmpty();
+	}
+
 	public static boolean wearsBandolier(SuitLook look) {
 		return look.wears(BANDOLIER);
 	}
@@ -123,6 +131,7 @@ public final class SuitModels {
 	// Tête : x -4..4, y -8..0, z -4..4 (4,5 avec la surcouche du skin).
 	private static void helmet(PieceBuilder b, int model) {
 		switch (model) {
+			case FOLDING_HELMET -> FoldingHelmet.build(b);
 			case 0 -> { // Pionnier : coque ronde, visière panoramique
 				b.box(MAIN, -4.9F, -9.3F, -4.8F, 9.8F, 0.8F, 9.8F)
 					.box(MAIN, -3.7F, -9.8F, -3.6F, 7.4F, 0.6F, 7.4F)

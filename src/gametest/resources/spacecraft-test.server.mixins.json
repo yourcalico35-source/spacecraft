@@ -6,6 +6,7 @@
 		"EntityManagerStorageAccessor",
 		"EntityStorageAccessor",
 		"PlayerPoseInvoker",
+		"RecipeManagerInvoker",
 		"VehicleListenerAccessor"
 	],
 	"injectors": {

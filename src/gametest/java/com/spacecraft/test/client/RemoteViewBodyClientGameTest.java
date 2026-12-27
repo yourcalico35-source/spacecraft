@@ -3,12 +3,17 @@ package com.spacecraft.test.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.input.ModKeyMappings;
+import com.spacecraft.client.logic.ClientToolbar;
 import com.spacecraft.client.remote.ClientCameraView;
 import com.spacecraft.client.remote.ClientRemoteView;
 import com.spacecraft.client.remote.RemoteHud;
 import com.spacecraft.client.ship.ClientShipState;
 import com.spacecraft.content.block.SEBlock;
+import com.spacecraft.content.blockentity.ship.CockpitBlockEntity;
 import com.spacecraft.grid.staticgrid.StaticGridManager;
+import com.spacecraft.logic.ActionList;
+import com.spacecraft.logic.ActionSlot;
+import com.spacecraft.logic.ActionTarget;
 import com.spacecraft.logic.RateLimits;
 import com.spacecraft.network.RemoteServerHandlers;
 import com.spacecraft.network.payload.RemoteRequestPayload;
@@ -23,6 +28,7 @@ import com.spacecraft.seat.WorldSeats;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import java.util.Locale;
+import java.util.Optional;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
@@ -150,6 +156,7 @@ public class RemoteViewBodyClientGameTest implements FabricClientGameTest {
 			expect(context.computeOnClient(minecraft -> ClientRemoteView.hasSession() && ClientRemoteView.lastEnd() == null),
 				"la session ne doit pas finir (BODY_MOVED : " + context.computeOnClient(minecraft -> ClientRemoteView.lastEnd()) + ")");
 			readings(context, server, droneId);
+			toolbars(context, server, droneId);
 			// Revue du lot 5 (reste du lot 4) : E n'ouvre pas l'inventaire en session.
 			context.getInput().pressKey(options -> options.keyInventory);
 			context.waitTicks(3);
@@ -284,6 +291,39 @@ public class RemoteViewBodyClientGameTest implements FabricClientGameTest {
 		server.runCommand("bossbar remove spacecraft:remote_test");
 		log("panneau du drone : haut à " + top + " px sans barre de boss, à " + below + " px avec (bas de la barre : " + bossBottom + " px)");
 		expect(bossBottom > 0 && below > bossBottom && top < below, "panneau sous la barre de boss : " + top + " → " + below + ", barre " + bossBottom);
+	}
+
+	/**
+	 * Six barres de la commande à distance (0.4.0) : Ctrl + 2 en session, barres vides, montre la barre 2 du drone ; réglée, le chiffre 1
+	 * la déclenche. L'emplacement de Minecraft du corps ne change pas.
+	 */
+	private static void toolbars(ClientGameTestContext context, TestServerContext server, int droneId) {
+		int slot = context.computeOnClient(minecraft -> minecraft.player.getInventory().getSelectedSlot());
+		int triggers = context.computeOnClient(minecraft -> ClientToolbar.triggers);
+		context.getInput().holdControl();
+		context.getInput().pressKey(options -> options.keyHotbarSlots[1]);
+		context.getInput().releaseControl();
+		context.waitTicks(2);
+		expect(context.computeOnClient(minecraft -> ClientToolbar.bar()) == 1, "Ctrl + 2 en session : barre 2 du drone");
+		Shots.take(context, "remote_barre_2_vide");
+		server.runOnServer(minecraftServer -> {
+			ShipEntity ship = drone(minecraftServer, droneId);
+			CockpitBlockEntity remote = (CockpitBlockEntity) ship.blockEntityHost().get(ship.seats().firstRemoteControl());
+			remote.setActionList(1, ActionList.EMPTY.with(0, Optional.of(new ActionSlot(ActionTarget.GridRef.INSTANCE, "dampeners_toggle"))));
+		});
+		context.waitFor(minecraft -> ClientToolbar.active(), 40);
+		expect(context.computeOnClient(minecraft -> ClientToolbar.bar()) == 1, "régler la barre ne change pas celle qui est affichée");
+		boolean dampeners = server.computeOnServer(minecraftServer -> drone(minecraftServer, droneId).control().dampeners());
+		context.getInput().pressKey(options -> options.keyHotbarSlots[0]);
+		context.waitTicks(5);
+		expect(context.computeOnClient(minecraft -> ClientToolbar.triggers) == triggers + 1
+			&& server.computeOnServer(minecraftServer -> drone(minecraftServer, droneId).control().dampeners()) != dampeners,
+			"1 en session : amortisseurs du drone basculés par sa barre 2");
+		expect(context.computeOnClient(minecraft -> minecraft.player.getInventory().getSelectedSlot()) == slot, "emplacement du corps inchangé");
+		Shots.take(context, "remote_barre_2");
+		// Amortisseurs remis comme avant.
+		context.getInput().pressKey(options -> options.keyHotbarSlots[0]);
+		context.waitTicks(5);
 	}
 
 	/**

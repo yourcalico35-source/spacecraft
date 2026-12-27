@@ -1,0 +1,4 @@
+{
+	"__comment": "Squelette du siège de pilotage : la même forme en treillis, comme sa collision (écrit à la main).",
+	"parent": "spacecraft:block/template_pilot_seat_000_unlit"
+}

@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
  * cadence de {@link GridTerminalPayload} et seulement si une valeur a changé. À part de lui : les écrans des blocs logiques, qui
  * reçoivent la même liste de blocs, n'ont pas besoin de l'énergie. Bilans et types entiers à chaque envoi ; blocs en différentiel
  * ({@code full} : remplace tout ; sinon blocs nouveaux ou changés, et identifiants qui n'ont plus de consommation).
- * Enregistré « grand » ({@value #MAX_SIZE} octets ; environ 200 Kio au pire des bornes, 25 Kio pour 1 024 blocs).
+ * Enregistré « grand » ({@value #MAX_SIZE} octets ; environ 200 Kio au pire des bornes, 100 Kio pour 4 000 blocs).
  */
 public record TerminalUsagePayload(int containerId, boolean full, boolean partial, List<TerminalUsage.MemberPower> members,
 		List<TerminalUsage.TypeUsage> types, List<TerminalUsage.BlockUsage> upserts, List<Long> removed) implements CustomPacketPayload {

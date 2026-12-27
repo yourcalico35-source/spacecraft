@@ -150,7 +150,8 @@ public final class RoomTransfer {
 			}
 		}
 		for (Long2DoubleMap.Entry deposit : rooms.deposits().long2DoubleEntrySet()) {
-			entries.add(new RoomOxygenList.Entry(toWorld.apply(BlockPos.of(deposit.getLongKey())).asLong(), deposit.getDoubleValue()));
+			entries.add(new RoomOxygenList.Entry(toWorld.apply(BlockPos.of(deposit.getLongKey())).asLong(), deposit.getDoubleValue(),
+				rooms.isOldDeposit(deposit.getLongKey())));
 		}
 		return entries.isEmpty() ? RoomOxygenList.EMPTY : new RoomOxygenList(List.copyOf(entries));
 	}
@@ -178,7 +179,7 @@ public final class RoomTransfer {
 		}
 		WorldRoomManager world = PressureService.world(level);
 		for (RoomOxygenList.Entry entry : oxygen.entries()) {
-			world.putDeposit(entry.seed(), world.deposits().getOrDefault(entry.seed(), 0.0) + entry.litres());
+			world.addDeposit(entry.seed(), entry.litres(), entry.old());
 		}
 	}
 }

@@ -9,6 +9,7 @@ import com.spacecraft.grid.construction.ConstructionRules;
 import com.spacecraft.grid.construction.ConstructionSettings;
 import com.spacecraft.network.payload.ShipBreakProgressPayload;
 import com.spacecraft.ship.ShipEntity;
+import com.spacecraft.ship.grid.ShipFurnace;
 import com.spacecraft.ship.interact.HeldContents;
 import com.spacecraft.ship.interact.ShipBlockGetter;
 import com.spacecraft.ship.interact.ShipProtection;
@@ -558,6 +559,9 @@ public final class VanillaBlockDamage {
 			// Livre d'un pupitre, aliments d'un feu de camp (audit du 2026-12-05, 3.B1) : lâchés comme un contenu, et non plus perdus.
 			for (ItemStack stack : HeldContents.take(blockEntity)) {
 				context.dropOrGive(local, stack, null);
+			}
+			if (blockEntity instanceof ShipFurnace furnace) {
+				furnace.releaseExperience(level, null);
 			}
 		}
 		if (loot && (!shulker || keepShulker)) {

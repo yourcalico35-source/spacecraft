@@ -257,7 +257,7 @@ public class RemoteControlGameTests {
 		Footprints.place(helper, ModBlocks.CAMERA, cameraPos, ShapeOrientation.WEST_UP);
 		RemoteControlBlockEntity remote = helper.getBlockEntity(remotePos, RemoteControlBlockEntity.class);
 		CameraBlockEntity camera = helper.getBlockEntity(cameraPos, CameraBlockEntity.class);
-		helper.assertTrue(remote instanceof CockpitBlockEntity && remote.allowsEquip() && remote.actionListCount() == 1, "commande : barre d'un poste");
+		helper.assertTrue(remote instanceof CockpitBlockEntity && remote.allowsEquip() && remote.actionListCount() == CockpitBlockEntity.BARS, "commande : barres d'un poste");
 		helper.assertTrue(!(ModBlocks.REMOTE_CONTROL instanceof ControlSeat), "commande : pas un siège");
 		helper.assertTrue(remote.hasOnOff() && camera.hasOnOff(), "marche/arrêt communs gardés");
 		helper.assertValueEqual(remote.priority(), PowerPriority.UTILITY, "priorité de la commande");
@@ -306,8 +306,9 @@ public class RemoteControlGameTests {
 		helper.assertTrue(!remote.spec().reducedCollision(0), "commande : collision pleine");
 		helper.assertTrue(camera.spec().reducedCollision(0), "caméra : collision réduite");
 		net.minecraft.world.phys.AABB box = camera.spec().shape(ShapeOrientation.NORTH_UP, 0).bounds();
-		helper.assertTrue(Math.abs(box.minZ - 1.0 / 16.0) < 1.0e-6 && Math.abs(box.maxZ - 1.0) < 1.0e-6 && Math.abs(box.minY - 2.0 / 16.0) < 1.0e-6,
-			"enveloppe de la caméra (nord) : " + box);
+		net.minecraft.world.phys.AABB model = new net.minecraft.world.phys.AABB(2.0 / 16.0, 2.0 / 16.0, 0.5 / 16.0, 14.0 / 16.0, 14.0 / 16.0, 1.0);
+		helper.assertTrue(box.getMinPosition().distanceTo(model.getMinPosition()) < 1.0e-6
+			&& box.getMaxPosition().distanceTo(model.getMaxPosition()) < 1.0e-6, "enveloppe de la caméra (nord) : " + box + ", modèle " + model);
 		BlockState remoteState = ModBlocks.REMOTE_CONTROL.defaultBlockState();
 		BlockState cameraState = ModBlocks.CAMERA.defaultBlockState();
 		for (BlockState state : List.of(remoteState, cameraState)) {

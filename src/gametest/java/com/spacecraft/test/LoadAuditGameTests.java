@@ -1239,30 +1239,62 @@ public class LoadAuditGameTests {
 	/** Longueur de la tige des tests de la garde : son bout est à plus de 13 chunks du centre de masse du vaisseau. */
 	private static final int GUARD_ROD = 240;
 
+	/** Côté de la zone où aucun chunk n'est chargé là où arrive le bout de la tige, ni juste autour ; l'est si tous le sont. */
+	private static Direction emptySide(GameTestHelper helper) {
+		for (Direction side : Direction.Plane.HORIZONTAL) {
+			BlockPos tip = helper.absolutePos(new BlockPos(2, 10, 2)).relative(side, GUARD_ROD + (side.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 9 : 0));
+			boolean empty = true;
+			for (int dx = -2; dx <= 2; dx++) {
+				for (int dz = -2; dz <= 2; dz++) {
+					empty &= helper.getLevel().getChunkSource().getChunkNow((tip.getX() >> 4) + dx, (tip.getZ() >> 4) + dz) == null;
+				}
+			}
+			if (empty) {
+				return side;
+			}
+		}
+		return Direction.EAST;
+	}
+
 	/**
 	 * Contre-revue du lot D, BL2 (lot {@code load_split_retry}) : vaisseau ancré, cube de 10 × 10 × 10 et tige de {@value #GUARD_ROD}
 	 * blocs dont le bout est dans un chunk non simulé. On coupe le bout : la garde reporte le morceau, qui sort de la file (pas de
 	 * file, pas de scission en cours pour une fusion, aucun chunk retenu), ses retraits restent notés. Une fois son chunk simulé, il
 	 * est détaché au nouvel essai, au rythme de {@link ShipSplitter#RETRY_TICKS} ticks ; les blocs sont conservés. Le chunk du bout est
-	 * généré d'abord (forcé puis rendu) : le serveur de test enchaîne ses ticks plus vite qu'une génération à froid.
+	 * généré d'abord (forcé puis rendu) : le serveur de test enchaîne ses ticks plus vite qu'une génération à froid. La tige part du côté où
+	 * rien n'est chargé ({@link #emptySide}) : une zone de test ou un joueur voisins garderaient sinon ce chunk simulé.
 	 */
 	@GameTest(environment = SPLIT_RETRY, maxTicks = 1_000)
 	public void guardDeferredPieceRetriesWithoutHoldingChunks(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		LongSet forced = TopologyTests.forceChunks(level, helper.absolutePos(new BlockPos(-8, 0, -8)), helper.absolutePos(new BlockPos(40, 0, 40)));
+		Direction side = emptySide(helper);
+		// Première case de la tige, hors du cube de 10 de côté.
+		BlockPos root = side.getAxisDirection() == Direction.AxisDirection.POSITIVE ? BlockPos.ZERO.relative(side, 10) : BlockPos.ZERO.relative(side);
 		ShipBlockStorage storage = new ShipBlockStorage();
 		TopologyTests.box(storage, BlockPos.ZERO, new BlockPos(9, 9, 9), armor());
-		for (int x = 10; x < 10 + GUARD_ROD; x++) {
-			storage.setBlockState(new BlockPos(x, 0, 0), armor());
+		for (int i = 0; i < GUARD_ROD; i++) {
+			storage.setBlockState(root.relative(side, i), armor());
 		}
 		int total = storage.blockCount();
 		ShipEntity ship = TopologyTests.spawn(helper, storage, new BlockPos(2, 10, 2));
 		ship.setAnchored(true);
-		BlockPos cut = new BlockPos(10 + GUARD_ROD - 3, 0, 0);
-		BlockPos tip = BlockPos.containing(ship.getTransform().toWorld(new Vec3(10 + GUARD_ROD - 1.0, 0.5, 0.5)));
+		BlockPos cut = root.relative(side, GUARD_ROD - 3);
+		BlockPos tip = BlockPos.containing(ship.getTransform().toWorld(Vec3.atCenterOf(root.relative(side, GUARD_ROD - 1))));
 		long[] cutAt = new long[1];
 		int[] deferrals = new int[1];
 		LongSet[] tipChunk = {TopologyTests.forceChunks(level, tip, tip)};
+		// Même raté, le test ne laisse ni vaisseau, ni chunk forcé aux suivants.
+		TestCleanups.always(helper, () -> {
+			if (!ship.isRemoved()) {
+				TopologyTests.children(helper, ship).forEach(ShipEntity::discard);
+				ship.discard();
+			}
+			TopologyTests.releaseChunks(level, forced);
+			if (tipChunk[0] != null) {
+				TopologyTests.releaseChunks(level, tipChunk[0]);
+			}
+		});
 		helper.startSequence()
 			.thenWaitUntil(() -> helper.assertTrue(blockTicking(level, tip), "chunk du bout pas encore généré"))
 			.thenExecute(() -> {
@@ -1290,25 +1322,16 @@ public class LoadAuditGameTests {
 			})
 			.thenWaitUntil(() -> helper.assertValueEqual(TopologyTests.children(helper, ship).size(), 1, "morceau du bout pas encore détaché"))
 			.thenExecute(() -> {
-				try {
-					long elapsed = level.getGameTime() - cutAt[0];
-					helper.assertTrue(elapsed >= ShipSplitter.RETRY_TICKS, "nouvel essai pas avant " + ShipSplitter.RETRY_TICKS + " ticks : " + elapsed);
-					// Reports : le premier, puis un par nouvel essai refusé (chunk pas encore chargé), un essai toutes les RETRY_TICKS ticks.
-					int deferred = ShipSplitter.deferrals - deferrals[0];
-					helper.assertTrue(deferred <= elapsed / ShipSplitter.RETRY_TICKS, "au plus un essai toutes les " + ShipSplitter.RETRY_TICKS
-						+ " ticks : " + deferred + " report(s) en " + elapsed + " ticks");
-					List<ShipEntity> children = TopologyTests.children(helper, ship);
-					helper.assertValueEqual(children.getFirst().getStorage().blockCount(), 2, "bout de deux blocs détaché");
-					helper.assertValueEqual(blocks(ship, children), total - 1, "blocs conservés (moins le bloc coupé)");
-					helper.assertFalse(ShipSplitter.hasPending(ship), "plus rien en attente");
-					children.forEach(ShipEntity::discard);
-				} finally {
-					ship.discard();
-					TopologyTests.releaseChunks(level, forced);
-					if (tipChunk[0] != null) {
-						TopologyTests.releaseChunks(level, tipChunk[0]);
-					}
-				}
+				long elapsed = level.getGameTime() - cutAt[0];
+				helper.assertTrue(elapsed >= ShipSplitter.RETRY_TICKS, "nouvel essai pas avant " + ShipSplitter.RETRY_TICKS + " ticks : " + elapsed);
+				// Reports : le premier, puis un par nouvel essai refusé (chunk pas encore chargé), un essai toutes les RETRY_TICKS ticks.
+				int deferred = ShipSplitter.deferrals - deferrals[0];
+				helper.assertTrue(deferred <= elapsed / ShipSplitter.RETRY_TICKS, "au plus un essai toutes les " + ShipSplitter.RETRY_TICKS
+					+ " ticks : " + deferred + " report(s) en " + elapsed + " ticks");
+				List<ShipEntity> children = TopologyTests.children(helper, ship);
+				helper.assertValueEqual(children.getFirst().getStorage().blockCount(), 2, "bout de deux blocs détaché");
+				helper.assertValueEqual(blocks(ship, children), total - 1, "blocs conservés (moins le bloc coupé)");
+				helper.assertFalse(ShipSplitter.hasPending(ship), "plus rien en attente");
 			})
 			.thenSucceed();
 	}

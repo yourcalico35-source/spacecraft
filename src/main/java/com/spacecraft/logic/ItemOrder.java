@@ -1,9 +1,12 @@
 package com.spacecraft.logic;
 
 import com.spacecraft.SpaceCraft;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -39,6 +42,26 @@ public record ItemOrder(Item item, int count) {
 		}
 		Item own = find(Identifier.tryBuild(SpaceCraft.MOD_ID, wanted));
 		return own != null ? own : find(Identifier.tryBuild(Identifier.DEFAULT_NAMESPACE, wanted));
+	}
+
+	/**
+	 * Objets que ce nom désigne pour un comptage (casse indifférente) : un seul avec son espace de noms ; sans lui, tous ceux de ce nom,
+	 * quel que soit leur mod. Vide s'il n'y en a pas.
+	 */
+	public static List<Item> named(String name) {
+		String wanted = name.toLowerCase(Locale.ROOT);
+		if (wanted.indexOf(':') < 0) {
+			return ByPath.ITEMS.getOrDefault(wanted, List.of());
+		}
+		Identifier id = Identifier.tryParse(wanted);
+		Item item = id != null && id.toString().equals(wanted) ? find(id) : null;
+		return item == null ? List.of() : List.of(item);
+	}
+
+	/** Objets par nom sans espace de noms ; fait au premier comptage, quand le registre est figé. */
+	private static final class ByPath {
+		static final Map<String, List<Item>> ITEMS = BuiltInRegistries.ITEM.stream().filter(item -> item != Items.AIR)
+			.collect(Collectors.groupingBy(item -> BuiltInRegistries.ITEM.getKey(item).getPath(), Collectors.toUnmodifiableList()));
 	}
 
 	private static @Nullable Item find(@Nullable Identifier id) {

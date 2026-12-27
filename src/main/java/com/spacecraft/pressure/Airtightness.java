@@ -9,7 +9,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
@@ -19,7 +18,7 @@ import org.jspecify.annotations.Nullable;
  *   <li>air : profil vide ;</li>
  *   <li>palier P4 non opérationnel (squelette, partiel) : profil vide, un bloc en construction est un trou ;</li>
  *   <li>tag {@code spacecraft:not_airtight} : vide ; tag {@code spacecraft:airtight} : paroi ;</li>
- *   <li>{@link AirtightBlock} : masque déclaré par le bloc ;</li>
+ *   <li>{@link AirtightBlock} : masque déclaré par le bloc, et ses demi-faces (formes d'armure et de vitre) ;</li>
  *   <li>fluide sans collision (eau, lave, colonne de bulles, algues) : paroi, une base sous l'eau garde sa poche d'air ;</li>
  *   <li>forme de <b>collision</b> : pleine, paroi ; sinon une face pleine est étanche et une face partielle est gardée pour
  *       le test d'union. La forme d'occlusion ne convient pas : elle est vide pour les portes vanilla ({@code noOcclusion})
@@ -28,8 +27,9 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>Profils en cache par état ({@code Block.BLOCK_STATE_REGISTRY}), remplis à la demande et vidés quand les tags sont
  * rechargés ({@link #invalidate()}). Le passage entre deux cases est fermé si l'une des deux faces est étanche, ou si
- * l'union des deux demi-faces partielles couvre la face ({@code Shapes#faceShapeOccludes}, le test de la lumière) : une
- * dalle basse contre une dalle haute ferme, deux dalles basses laissent passer.
+ * les parties pleines des deux faces, réunies, couvrent toute la face ({@link AirtightFace#closesWith}) : une dalle basse
+ * contre une dalle haute ferme, deux dalles basses laissent passer. La règle est la même pour les dalles et escaliers
+ * vanilla et pour nos formes, seules ou mêlées.
  *
  * <p>Utilisé sur les threads serveur (intégré ou dédié de test, dans la même JVM) : les écritures du cache sont des
  * écritures de références, au pire refaites ; l'internement passe par une table concurrente, donc un même profil n'a
@@ -37,7 +37,7 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Airtightness {
 	private static final Direction[] DIRECTIONS = Direction.values();
-	/** Taille au-delà de laquelle le cache du test d'union est vidé (il ne contient que des paires de formes partielles). */
+	/** Taille au-delà de laquelle le cache du test d'union est vidé (il ne contient que des paires de demi-faces). */
 	private static final int UNION_CACHE_LIMIT = 4096;
 
 	/**
@@ -73,9 +73,9 @@ public final class Airtightness {
 
 	private static volatile AirtightProfile[] cache = new AirtightProfile[0];
 	private static final Map<AirtightProfile.Key, AirtightProfile> INTERNED = new ConcurrentHashMap<>();
-	private static final Map<ShapePair, Boolean> UNION = new ConcurrentHashMap<>();
+	private static final Map<FacePair, Boolean> UNION = new ConcurrentHashMap<>();
 
-	private record ShapePair(VoxelShape first, VoxelShape second) {
+	private record FacePair(AirtightFace first, AirtightFace second) {
 	}
 
 	private Airtightness() {
@@ -102,6 +102,15 @@ public final class Airtightness {
 		return profile;
 	}
 
+	/**
+	 * Profil de l'état avec la règle d'avant la 0.4.0, où une forme d'armure ou de vitre ne fermait que par ses faces pleines.
+	 * Sert seulement à retrouver le volume d'une pièce dont l'O2 a été écrit avec cette règle ({@link RoomManager#putDeposit(long, double, boolean)}).
+	 */
+	public static AirtightProfile oldProfile(BlockState state) {
+		AirtightProfile profile = profile(state);
+		return state.getBlock() instanceof AirtightBlock && !profile.wall() ? intern(profile.sealedMask(), null) : profile;
+	}
+
 	/** Profil canonique calculé avec les prédicats donnés (sans cache par état). */
 	public static AirtightProfile profile(BlockState state, Overrides overrides) {
 		if (state.isAir() || overrides.openStage(state) || overrides.notAirtightTag(state)) {
@@ -111,7 +120,14 @@ public final class Airtightness {
 			return AirtightProfile.WALL;
 		}
 		if (state.getBlock() instanceof AirtightBlock block) {
-			return intern(block.airtightFaces(state) & AirtightProfile.ALL_FACES, null);
+			int declared = block.airtightFaces(state) & AirtightProfile.ALL_FACES;
+			AirtightFace[] partial = null;
+			for (Direction direction : DIRECTIONS) {
+				if ((declared & AirtightBlock.bit(direction)) == 0) {
+					partial = with(partial, direction, block.partialFace(state, direction));
+				}
+			}
+			return intern(declared, partial);
 		}
 		VoxelShape collision;
 		try {
@@ -133,25 +149,29 @@ public final class Airtightness {
 			return AirtightProfile.EMPTY;
 		}
 		int mask = 0;
-		VoxelShape[] faces = null;
+		AirtightFace[] faces = null;
 		for (Direction direction : DIRECTIONS) {
 			if (Block.isFaceFull(collision, direction)) {
 				mask |= 1 << direction.get3DDataValue();
 				continue;
 			}
-			VoxelShape face = collision.getFaceShape(direction);
-			if (!face.isEmpty()) {
-				if (faces == null) {
-					faces = new VoxelShape[DIRECTIONS.length];
-				}
-				faces[direction.get3DDataValue()] = face;
-			}
+			faces = with(faces, direction, AirtightFace.of(collision.getFaceShape(direction), direction.getAxis()));
 		}
 		return intern(mask, faces);
 	}
 
-	/** Instance unique du profil (masque, formes de face partielles). */
-	static AirtightProfile intern(int mask, VoxelShape @Nullable [] faces) {
+	/** Table des demi-faces complétée (créée à la première). */
+	private static AirtightFace @Nullable [] with(AirtightFace @Nullable [] faces, Direction direction, @Nullable AirtightFace face) {
+		if (face == null) {
+			return faces;
+		}
+		AirtightFace[] table = faces == null ? new AirtightFace[DIRECTIONS.length] : faces;
+		table[direction.get3DDataValue()] = face;
+		return table;
+	}
+
+	/** Instance unique du profil (masque, demi-faces). */
+	static AirtightProfile intern(int mask, AirtightFace @Nullable [] faces) {
 		if (mask == AirtightProfile.ALL_FACES) {
 			return AirtightProfile.WALL;
 		}
@@ -169,22 +189,22 @@ public final class Airtightness {
 		if (from.sealed(direction) || to.sealed(direction.getOpposite())) {
 			return true;
 		}
-		VoxelShape first = from.partialFace(direction);
+		AirtightFace first = from.partialFace(direction);
 		if (first == null) {
 			return false;
 		}
-		VoxelShape second = to.partialFace(direction.getOpposite());
-		return second != null && unionCovers(first, second);
+		AirtightFace second = to.partialFace(direction.getOpposite());
+		return second != null && first.mayCloseWith(second) && unionCovers(first, second);
 	}
 
-	/** Les deux demi-faces partielles couvrent-elles ensemble toute la face ? (en cache par paire de formes) */
-	private static boolean unionCovers(VoxelShape first, VoxelShape second) {
-		ShapePair key = new ShapePair(first, second);
+	/** Les deux demi-faces couvrent-elles ensemble toute la face ? (en cache par paire) */
+	private static boolean unionCovers(AirtightFace first, AirtightFace second) {
+		FacePair key = new FacePair(first, second);
 		Boolean cached = UNION.get(key);
 		if (cached != null) {
 			return cached;
 		}
-		boolean covers = Shapes.faceShapeOccludes(first, second);
+		boolean covers = first.closesWith(second);
 		if (UNION.size() >= UNION_CACHE_LIMIT) {
 			UNION.clear();
 		}

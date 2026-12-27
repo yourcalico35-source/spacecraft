@@ -1,12 +1,22 @@
 {
   "parent": "spacecraft:block/template_assembler_001",
   "textures": {
-    "cell": "spacecraft:block/assembler_cell_damaged",
+    "arm": "spacecraft:block/assembler_arm_damaged",
+    "bench": "spacecraft:block/assembler_bench_damaged",
     "common": "spacecraft:block/machine_parts_damaged",
+    "console": "spacecraft:block/assembler_console_damaged",
     "frame": "spacecraft:block/machine_frame_damaged",
-    "head": "spacecraft:block/assembler_head_damaged",
     "panel": "spacecraft:block/machine_panel_damaged",
     "panel_port": "spacecraft:block/machine_panel_port_damaged",
-    "particle": "spacecraft:block/machine_panel_damaged"
+    "particle": "spacecraft:block/se_plate_damaged",
+    "rack": "spacecraft:block/assembler_rack_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_copper": "spacecraft:block/se_copper_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_grate": "spacecraft:block/se_grate_damaged",
+    "se_hazard": "spacecraft:block/se_hazard_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_port": "spacecraft:block/se_port_damaged",
+    "se_vent": "spacecraft:block/se_vent_damaged"
   }
 }

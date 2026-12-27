@@ -30,6 +30,7 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import org.joml.Matrix3d;
 import org.joml.Vector3d;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Commandes de vol d'un vaisseau (serveur) : propulseurs regroupés en 6 directions locales, amortisseurs inertiels
@@ -180,7 +181,7 @@ public final class ShipController implements ShipForceProvider {
 		PowerReport report = host.grid().power().lastReport();
 		double power = powerFactor(report);
 		control.powerFactor = power;
-		Map<GasPool, Double> hydrogen = burnHydrogen(host, control, gameTime);
+		Map<GasPool, Double> hydrogen = burnHydrogen(ship, host, control);
 		control.maxTorque = capacities(ship, host, control, power, hydrogen, gameTime, control.maxThrust);
 		// Masse et inertie du corps commandé (celles du groupe amarré au lot B, dans les axes de ce vaisseau).
 		control.mass = ship.physicsMass();
@@ -225,6 +226,9 @@ public final class ShipController implements ShipForceProvider {
 		Arrays.fill(maxThrust, 0.0);
 		double fuelServed = 0.0;
 		int fuelled = 0;
+		FuelLines lines = new FuelLines(ship, host);
+		GasPool fuelPool = null;
+		double fuel = 0.0;
 		for (ThrusterBlockEntity thruster : control.thrusters) {
 			double limit = thruster.powerLimit();
 			if (!thruster.isWorking() || limit <= 0.0) {
@@ -233,8 +237,11 @@ public final class ShipController implements ShipForceProvider {
 			double limitedThrust = thruster.definition().maxThrustN() * limit;
 			int push = thruster.nozzle().getOpposite().ordinal();
 			if (thruster.thrusterType().usesHydrogen()) {
-				ConveyorNetwork network = host.grid().conveyorNetwork(thruster.gridPos());
-				double fuel = network == null ? 0.0 : hydrogen.getOrDefault(network.gas(), 0.0);
+				GasPool pool = lines.poolOf(thruster);
+				if (pool != fuelPool) {
+					fuelPool = pool;
+					fuel = pool == null ? 0.0 : hydrogen.getOrDefault(pool, 0.0);
+				}
 				if (gameTime != Long.MIN_VALUE) {
 					thruster.setFuelSatisfaction(fuel, gameTime);
 				}
@@ -289,7 +296,7 @@ public final class ShipController implements ShipForceProvider {
 			if (active && host != null) {
 				refreshParts(host, control);
 				double power = powerFactor(host.grid().power().lastReport());
-				maxTorque = capacities(ship, host, control, power, availableHydrogen(host, control), Long.MIN_VALUE, maxThrust);
+				maxTorque = capacities(ship, host, control, power, availableHydrogen(ship, host, control), Long.MIN_VALUE, maxThrust);
 			} else {
 				maxTorque = 0.0;
 			}
@@ -349,20 +356,54 @@ public final class ShipController implements ShipForceProvider {
 		refreshParts(host, control);
 		double[] maxThrust = new double[6];
 		double power = powerFactor(host.grid().power().lastReport());
-		capacities(ship, host, control, power, availableHydrogen(host, control), Long.MIN_VALUE, maxThrust);
+		capacities(ship, host, control, power, availableHydrogen(ship, host, control), Long.MIN_VALUE, maxThrust);
 		Vector3d command = SeatFrame.moveToLocal(input, controlOrientation(ship), new Vector3d());
 		Vector3d local = ThrustAllocator.allocate(command, maxThrust, false, 0.0, new Vector3d(), new Vector3d(), new double[6], new Vector3d());
 		return ship.getTransform().rotation().transform(local, destWorld);
 	}
 
+	/**
+	 * Réserve d'hydrogène des propulseurs d'un vaisseau, le temps d'un parcours. Un vaisseau amarré partage le réseau de tout ce qui lui
+	 * est relié : ses propulseurs n'y prennent que le gaz public ou d'alliés de son propriétaire ({@code ConveyorNetwork#gasFor},
+	 * docs/OWNERSHIP.md). Un seul propriétaire à bord, donc une seule réserve par réseau : demandée une fois par suite de
+	 * propulseurs du même réseau.
+	 */
+	private static final class FuelLines {
+		private final ShipEntity ship;
+		private final ShipBlockEntityHost host;
+		private @Nullable ConveyorNetwork network;
+		private @Nullable GasPool pool;
+
+		FuelLines(ShipEntity ship, ShipBlockEntityHost host) {
+			this.ship = ship;
+			this.host = host;
+		}
+
+		/** Réserve de ce propulseur, ou null s'il n'est relié à aucun réseau. */
+		@Nullable GasPool poolOf(ThrusterBlockEntity thruster) {
+			ConveyorNetwork reached = host.grid().conveyorNetwork(thruster.gridPos());
+			if (reached == null) {
+				return null;
+			}
+			if (reached != network) {
+				network = reached;
+				pool = reached.gasFor(ship.level(), ship.owner(), ship.ownerName());
+			}
+			return pool;
+		}
+	}
+
 	/** Fraction d'hydrogène disponible par réserve, sans rien extraire : 1 s'il en reste, 0 sinon (commande nulle). */
-	private static Map<GasPool, Double> availableHydrogen(ShipBlockEntityHost host, ShipControlState control) {
+	private static Map<GasPool, Double> availableHydrogen(ShipEntity ship, ShipBlockEntityHost host, ShipControlState control) {
 		Map<GasPool, Double> served = new IdentityHashMap<>();
+		FuelLines lines = new FuelLines(ship, host);
+		GasPool known = null;
 		for (ThrusterBlockEntity thruster : control.thrusters) {
 			if (thruster.thrusterType().usesHydrogen() && thruster.isWorking()) {
-				ConveyorNetwork network = host.grid().conveyorNetwork(thruster.gridPos());
-				if (network != null) {
-					served.computeIfAbsent(network.gas(), pool -> pool.available(GasType.HYDROGEN) > 1.0e-6 ? 1.0 : 0.0);
+				GasPool reached = lines.poolOf(thruster);
+				if (reached != null && reached != known) {
+					known = reached;
+					served.computeIfAbsent(reached, pool -> pool.available(GasType.HYDROGEN) > 1.0e-6 ? 1.0 : 0.0);
 				}
 			}
 		}
@@ -371,18 +412,19 @@ public final class ShipController implements ShipForceProvider {
 
 	/**
 	 * Carburant des propulseurs à hydrogène : la commande du tick précédent ({@code command × débit}, débit à plein régime
-	 * proportionnel à la poussée du bloc, {@link BlockDefinitions#hydrogenFlow}) est regroupée par réserve de gaz et extraite en
-	 * une fois. Renvoie, par réserve, la fraction servie : reçu / demandé, ou, sans demande (vaisseau au repos), 1 s'il reste de
-	 * l'hydrogène et 0 sinon.
+	 * proportionnel à la poussée du bloc, {@link BlockDefinitions#hydrogenFlow}) est regroupée par réserve de gaz ({@link FuelLines})
+	 * et extraite en une fois. Renvoie, par réserve, la fraction servie : reçu / demandé, ou, sans demande (vaisseau au repos), 1 s'il
+	 * reste de l'hydrogène et 0 sinon.
 	 */
-	private static Map<GasPool, Double> burnHydrogen(ShipBlockEntityHost host, ShipControlState control, long gameTime) {
+	private static Map<GasPool, Double> burnHydrogen(ShipEntity ship, ShipBlockEntityHost host, ShipControlState control) {
 		Map<GasPool, Double> wanted = new IdentityHashMap<>();
+		FuelLines lines = new FuelLines(ship, host);
 		for (ThrusterBlockEntity thruster : control.thrusters) {
 			// Sous son seuil critique (P4), un propulseur ne brûle rien (il ne pousse pas non plus, voir prepare).
 			if (thruster.thrusterType().usesHydrogen() && thruster.isWorking()) {
-				ConveyorNetwork network = host.grid().conveyorNetwork(thruster.gridPos());
-				if (network != null) {
-					wanted.merge(network.gas(), thruster.command() * BlockDefinitions.hydrogenFlow(thruster.definition()), Double::sum);
+				GasPool reached = lines.poolOf(thruster);
+				if (reached != null) {
+					wanted.merge(reached, thruster.command() * BlockDefinitions.hydrogenFlow(thruster.definition()), Double::sum);
 				}
 			}
 		}

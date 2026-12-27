@@ -47,6 +47,8 @@ import org.lwjgl.glfw.GLFW;
  *       de la direction de la cible) et tire ; capture au départ d'un missile ({@code tourelle_missiles_02_tir}) ;</li>
  *   <li>écran de la tourelle : « 2000 » tapé dans la case de la portée puis Entrée (2 000 m retenus par le serveur,
  *       {@code tourelle_missiles_03_portee}), puis « − » (1 990 m) ;</li>
+ *   <li>même écran, en français : « Viser les mobs » actif sur une tourelle neuve ({@code tourelle_missiles_05_mobs_oui}), coupé d'un clic
+ *       ({@code tourelle_missiles_06_mobs_non}) ; « Viser les vaisseaux » sur la seconde page ({@code tourelle_missiles_07_page_2}) ;</li>
  *   <li>à bord : une tourelle lance-missiles sur un petit vaisseau assemblé (gravité des vaisseaux coupée) vise la même cible ;
  *       tête dessinée par le rendu des pièces de vaisseau, orientée à moins de 2° de la cible côté client
  *       ({@code tourelle_missiles_04_a_bord}).</li>
@@ -73,6 +75,10 @@ public class MissileTurretClientGameTest implements FabricClientGameTest {
 			context.runOnClient(minecraft -> HudVisibility.hide(minecraft, true));
 			Vec3 husk = turret(context, world, server);
 			rangeScreen(context, server);
+			String language = context.computeOnClient(minecraft -> minecraft.getLanguageManager().getSelected());
+			language(context, "fr_fr");
+			mobsScreen(context, server);
+			language(context, language);
 			server.runCommand("gamemode spectator @a");
 			shipTurret(context, world, server, husk);
 		} finally {
@@ -270,19 +276,7 @@ public class MissileTurretClientGameTest implements FabricClientGameTest {
 	 * puis un clic sur « − » (pas des boutons : 10 m). Même mise en page que la tourelle gatling.
 	 */
 	private static void rangeScreen(ClientGameTestContext context, TestServerContext server) {
-		context.runOnClient(minecraft -> HudVisibility.hide(minecraft, false));
-		server.runCommand("gamemode creative @a");
-		boolean opened = server.computeOnServer(s -> BlockConfigService.open(s.getPlayerList().getPlayers().getFirst(),
-			StaticGridManager.get(s.overworld()).contextAt(TURRET), TURRET));
-		if (!opened) {
-			throw new AssertionError("Écran de configuration de la tourelle lance-missiles non ouvert");
-		}
-		context.waitForScreen(BlockConfigScreen.class);
-		int containerId = context.computeOnClient(minecraft -> minecraft.player.containerMenu.containerId);
-		context.waitFor(minecraft -> ClientBlockScreens.state(containerId) != null, 100);
-		context.waitTicks(3);
-		int[] origin = context.computeOnClient(minecraft -> new int[] {
-			(minecraft.getWindow().getGuiScaledWidth() - 236) / 2, (minecraft.getWindow().getGuiScaledHeight() - 232) / 2});
+		int[] origin = openScreen(context, server);
 		click(context, origin[0] + 178, origin[1] + 175);
 		context.getInput().pressKey(GLFW.GLFW_KEY_END);
 		for (int i = 0; i < 6; i++) {
@@ -296,6 +290,63 @@ public class MissileTurretClientGameTest implements FabricClientGameTest {
 		click(context, origin[0] + 135, origin[1] + 175);
 		waitForRange(context, server, 1990.0);
 		SpaceCraft.LOGGER.info("[MissileTurretTest] portée réglée à l'écran : 2 000 m au clavier, 1 990 m après « − »");
+		closeScreen(context);
+	}
+
+	/** « Viser les mobs », deuxième champ de la première page : coupé d'un clic, retenu par le serveur ; page suivante, « Viser les vaisseaux ». */
+	private static void mobsScreen(ClientGameTestContext context, TestServerContext server) {
+		int[] origin = openScreen(context, server);
+		Shots.take(context, "tourelle_missiles_05_mobs_oui");
+		click(context, origin[0] + 178, origin[1] + 191);
+		context.waitTicks(5);
+		if (server.computeOnServer(s -> turretAt(s).targetsMobs() || turretAt(s).targetsPlayers() || turretAt(s).targetsShips())) {
+			throw new AssertionError("« Viser les mobs » pas coupé d'un clic, ou un autre réglage changé");
+		}
+		// Souris hors du bouton : il se montre comme au repos.
+		context.getInput().setCursorPos(2.0, 2.0);
+		context.waitTicks(2);
+		Shots.take(context, "tourelle_missiles_06_mobs_non");
+		click(context, origin[0] + 221, origin[1] + 160);
+		context.getInput().setCursorPos(2.0, 2.0);
+		context.waitTicks(2);
+		Shots.take(context, "tourelle_missiles_07_page_2");
+		click(context, origin[0] + 178, origin[1] + 175);
+		context.waitTicks(5);
+		if (server.computeOnServer(s -> !turretAt(s).targetsShips() || turretAt(s).targetsMobs() || turretAt(s).targetsPlayers())) {
+			throw new AssertionError("« Viser les vaisseaux » absent de la seconde page");
+		}
+		server.runOnServer(s -> {
+			turretAt(s).setTargetShips(false);
+			turretAt(s).setTargetMobs(true);
+		});
+		closeScreen(context);
+	}
+
+	/** Change de langue et attend la fin de l'écran de chargement, qui cacherait l'interface. */
+	private static void language(ClientGameTestContext context, String code) {
+		BuildRotationClientGameTest.setLanguage(context, code);
+		context.waitFor(minecraft -> minecraft.gui.overlay() == null, 1200);
+		context.waitTicks(3);
+	}
+
+	/** Ouvre l'écran de configuration de la tourelle du monde ; rend le coin haut gauche du panneau (coordonnées d'interface). */
+	private static int[] openScreen(ClientGameTestContext context, TestServerContext server) {
+		context.runOnClient(minecraft -> HudVisibility.hide(minecraft, false));
+		server.runCommand("gamemode creative @a");
+		boolean opened = server.computeOnServer(s -> BlockConfigService.open(s.getPlayerList().getPlayers().getFirst(),
+			StaticGridManager.get(s.overworld()).contextAt(TURRET), TURRET));
+		if (!opened) {
+			throw new AssertionError("Écran de configuration de la tourelle lance-missiles non ouvert");
+		}
+		context.waitForScreen(BlockConfigScreen.class);
+		int containerId = context.computeOnClient(minecraft -> minecraft.player.containerMenu.containerId);
+		context.waitFor(minecraft -> ClientBlockScreens.state(containerId) != null, 100);
+		context.waitTicks(3);
+		return context.computeOnClient(minecraft -> new int[] {
+			(minecraft.getWindow().getGuiScaledWidth() - 236) / 2, (minecraft.getWindow().getGuiScaledHeight() - 232) / 2});
+	}
+
+	private static void closeScreen(ClientGameTestContext context) {
 		context.runOnClient(minecraft -> {
 			minecraft.player.closeContainer();
 			HudVisibility.hide(minecraft, true);

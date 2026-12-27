@@ -41,27 +41,37 @@ class FieldFallMotionTest {
 		assertEquals(0.0, after.distanceTo(new Vec3(steered.x * 0.91F, (steered.y - 0.08) * 0.98F, steered.z * 0.91F)), 1.0e-15);
 	}
 
-	/** Même trajectoire que la physique à bord, dans le repère d'un vaisseau penché qui file à 20 m/s : rien ne change à l'attache. */
+	/**
+	 * Même trajectoire que la physique à bord, dans le repère d'un vaisseau penché qui file à 20 m/s : rien ne change à l'attache. Générateur
+	 * droit, penché de 45°, couché et retourné.
+	 */
 	@Test
 	void tiltedMovingShipGivesTheStepAboard() {
+		double half = 0.08 * Math.sqrt(0.5);
+		for (Vec3 local : new Vec3[] {DOWN, new Vec3(0.0, -half, half), new Vec3(0.08, 0.0, 0.0), DOWN.scale(-1.0)}) {
+			sameStepAboard(local);
+		}
+	}
+
+	private static void sameStepAboard(Vec3 local) {
 		Quaterniond ship = new Quaterniond().rotationXYZ(1.1, -0.6, 2.7);
 		Vec3 frame = new Vec3(0.3, -0.2, 0.93);
 		ShipAttachment aboard = new ShipAttachment(1, UUID.randomUUID(), new Vec3(0.5, 40.0, 0.5), 0.0F, 0.0F);
 		aboard.velocity = new Vec3(0.3, 0.3, -0.35);
-		ShipLocalMotion.Params params = new ShipLocalMotion.Params(0.6F, 1.8F, 0.6F, DOWN, 0.1F, 0.02F, 0.05F, 0.42F, 0.0F, false, false, false, 0.0F, -1,
-			false, null);
+		ShipLocalMotion.Params params = new ShipLocalMotion.Params(0.6F, 1.8F, 0.6F, local, 0.1F, 0.02F, 0.05F, 0.42F, 0.0F, false, false, false, 0.0F, -1,
+			false, null).withField(1.0);
 		Vec3 start = aboard.feet;
 		Vec3 position = Vec3.ZERO;
 		Vec3 velocity = frame.add(rotate(ship, aboard.velocity));
-		Vec3 gravity = rotate(ship, DOWN);
+		Vec3 gravity = rotate(ship, local);
 		for (int tick = 1; tick <= 30; tick++) {
 			ShipLocalMotion.step(new ShipBlockStorage(), aboard, params, ShipLocalMotion.Input.NONE);
 			position = position.add(velocity);
 			velocity = FieldFallMotion.fall(velocity, gravity, frame);
 			Vec3 expected = frame.scale(tick).add(rotate(ship, aboard.feet.subtract(start)));
-			assertEquals(0.0, position.distanceTo(expected), 1.0e-9, "position au tick " + tick);
+			assertEquals(0.0, position.distanceTo(expected), 1.0e-9, "gravité locale " + local + ", position au tick " + tick);
 		}
-		assertTrue(aboard.feet.y < start.y - 10.0, "chute trop courte pour juger : " + aboard.feet);
+		assertTrue(aboard.feet.subtract(start).dot(local) > 10.0 * local.length(), "chute trop courte pour juger : " + aboard.feet);
 	}
 
 	/**

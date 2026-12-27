@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/landing_gear"
+    "model": "spacecraft:block/landing_gear_1x3x2_item"
   }
 }

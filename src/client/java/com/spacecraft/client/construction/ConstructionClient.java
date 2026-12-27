@@ -10,6 +10,7 @@ import com.spacecraft.content.item.ConstructionSelection;
 import com.spacecraft.content.item.ConstructionToolItem;
 import com.spacecraft.content.item.HandToolItem;
 import com.spacecraft.content.item.ToolTarget;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.core.definition.ConstructionDefinitions;
 import com.spacecraft.network.payload.ConstructionInfoPayload;
 import com.spacecraft.network.payload.ConstructionSelectPayload;
@@ -185,6 +186,11 @@ public final class ConstructionClient {
 		Block block = state.getBlock();
 		Minecraft minecraft = Minecraft.getInstance();
 		if (minecraft.player == null || !ConstructionDefinitions.isDeclared(block) || ConstructionDefinitions.isHidden(block)) {
+			return;
+		}
+		if (BlockSuccessors.current(block) != block) {
+			// Ancien bloc remplacé : son successeur, en pose automatique (même règle au serveur).
+			select(InteractionHand.MAIN_HAND, BlockSuccessors.current(block), Optional.empty());
 			return;
 		}
 		if (block instanceof OrientedBlock oriented) {

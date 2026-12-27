@@ -18,8 +18,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * d'outils. Il ne fournit ni air ni recharge de combinaison (pas de convoyeur, pas de statut {@code IN_COCKPIT}) : la cabine
  * construite autour (pièce pressurisée, casque) fait foi.
  *
- * <p>Forme (modèle {@code template_pilot_seat} orienté vers le nord, {@link #FACING} = regard de l'occupant) : plateau, fût,
- * assise, accoudoirs avec leurs consoles et leurs manches, dossier incliné et appui-tête ; la collision et le contour suivent
+ * <p>Forme (gabarit {@code template_pilot_seat_000} orienté vers le nord, {@link #FACING} = regard de l'occupant) : socle, pied,
+ * assise en coque, accoudoirs sur leurs bras, dossier incliné et appui-tête, consoles et manches devant les accoudoirs ; la collision et le contour suivent
  * ces pièces (boîtes englobantes des éléments inclinés). L'occupant est assis sur l'assise : son œil est à
  * {@value #SEATED_EYE} bloc au-dessus du dessus de l'assise (corps du joueur assis : œil à 1,62 au-dessus des pieds, hanches à
  * 0,70, cuisses de 0,12 d'épaisseur sous la hanche), donc dans la case du dessus — il faut deux blocs de hauteur libre, comme
@@ -31,7 +31,7 @@ public class PilotSeatBlock extends ControlSeatBlock {
 	public static final double SEAT_TOP_PX = 7.0;
 	/**
 	 * Face avant du coussin de dossier à hauteur des hanches (pixels depuis la face avant du bloc) : le coussin, incliné de 12°
-	 * autour de (y 5,5 ; z 11), va de z 10 en bas à z 11,3 en haut.
+	 * autour de (y 5,5 ; z 11), va de z 10 en bas à z 11,5 en haut.
 	 */
 	public static final double BACKREST_FRONT_PX = 10.75;
 	/** Œil d'un joueur assis au-dessus de l'assise (blocs). */
@@ -79,26 +79,28 @@ public class PilotSeatBlock extends ControlSeatBlock {
 
 	/**
 	 * Pièces du siège tourné vers le nord (pixels), d'après les éléments du modèle (boîtes englobantes des pièces inclinées,
-	 * arrondies au demi-pixel) : plateau, fût et bac, assise, accoudoirs et leurs montants, dossier, appui-tête. Communes au siège
-	 * passager ({@link PassengerSeatBlock}).
+	 * arrondies au demi-pixel) : socle, pied, coque et coussin d'assise, bras, accoudoirs, dossier, capot de son dos, appui-tête.
+	 * Communes au siège passager ({@link PassengerSeatBlock}).
 	 */
 	protected static final double[][] SEAT_BOXES = {
 		{1, 0, 1, 15, 2, 15},
-		{5, 2, 3, 11, 5, 12},
-		{4, 5, 2, 12, SEAT_TOP_PX, 12},
-		{1, 7, 3, 4, 10, 14},
-		{12, 7, 3, 15, 10, 14},
-		{1, 2, 7, 4, 7, 11},
-		{12, 2, 7, 15, 7, 11},
-		{3, 4, 10, 13, 12.5, 15.5},
-		{5, 12.5, 11.5, 11, 15.5, 14},
+		{5.5, 2, 5.5, 10.5, 5, 10.5},
+		{3, 5, 1.5, 13, 6, 12.5},
+		{4, 6, 1.5, 12, SEAT_TOP_PX, 11},
+		{1, 5, 7.5, 3, 8, 10.5},
+		{13, 5, 7.5, 15, 8, 10.5},
+		{0.5, 8, 4, 3.5, 10, 13},
+		{12.5, 8, 4, 15.5, 10, 13},
+		{3, 4, 10, 13, 13, 15},
+		{5, 5, 15, 11, 11, 15.5},
+		{5, 13, 11.5, 11, 16, 14.5},
 	};
-	/** Commandes posées sur les accoudoirs : consoles, manches. */
+	/** Commandes devant les accoudoirs : consoles, manches. */
 	private static final double[][] CONTROL_BOXES = {
-		{1, 10, 3, 5, 12, 7.5},
-		{11, 10, 3, 15, 12, 7.5},
-		{1.5, 10, 8, 3.5, 14, 10.5},
-		{12.5, 10, 8, 14.5, 14, 10.5},
+		{0, 9.5, 1.5, 4, 12.5, 7.5},
+		{12, 9.5, 1.5, 16, 12.5, 7.5},
+		{1, 12.5, 1.5, 3, 15.5, 4},
+		{13, 12.5, 1.5, 15, 15.5, 4},
 	};
 	/** Formes par orientation (après les boîtes : ordre d'initialisation des champs statiques). */
 	private static final Map<Direction, VoxelShape> SHAPES = shapes(SEAT_BOXES, CONTROL_BOXES);

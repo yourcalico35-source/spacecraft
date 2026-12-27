@@ -106,7 +106,7 @@
 	},
 	"elements": [
 		{
-			"name": "plaque d'embase [000]",
+			"name": "embase [000]",
 			"from": [
 				0,
 				0,
@@ -114,45 +114,45 @@
 			],
 			"to": [
 				16,
-				0.75,
+				2,
 				16
 			],
 			"faces": {
 				"north": {
 					"uv": [
 						0,
-						15.25,
+						14,
 						16,
 						16
 					],
-					"texture": "#paint"
+					"texture": "#se_plate"
 				},
 				"south": {
 					"uv": [
 						0,
-						15.25,
+						14,
 						16,
 						16
 					],
-					"texture": "#paint"
+					"texture": "#se_plate"
 				},
 				"east": {
 					"uv": [
 						0,
-						15.25,
+						14,
 						16,
 						16
 					],
-					"texture": "#paint"
+					"texture": "#se_plate"
 				},
 				"west": {
 					"uv": [
 						0,
-						15.25,
+						14,
 						16,
 						16
 					],
-					"texture": "#paint"
+					"texture": "#se_plate"
 				},
 				"up": {
 					"uv": [
@@ -161,7 +161,7 @@
 						16,
 						16
 					],
-					"texture": "#paint"
+					"texture": "#se_plate"
 				},
 				"down": {
 					"uv": [
@@ -170,532 +170,1582 @@
 						16,
 						16
 					],
-					"texture": "#paint"
+					"texture": "#se_plate"
 				}
 			}
 		},
 		{
-			"name": "socle [000]",
+			"name": "contrefort avant 1 [000]",
 			"from": [
 				0.25,
-				0.75,
-				0.25
+				2,
+				0.5
+			],
+			"to": [
+				2,
+				8.5,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						7.5,
+						15.75,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0.25,
+						7.5,
+						2,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						13,
+						7.5,
+						15.5,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0.5,
+						7.5,
+						3,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0.25,
+						0.5,
+						2,
+						3
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "contrefort avant 2 [000]",
+			"from": [
+				14,
+				2,
+				0.5
 			],
 			"to": [
 				15.75,
-				1.5,
-				15.75
+				8.5,
+				3
 			],
 			"faces": {
 				"north": {
 					"uv": [
 						0.25,
-						14.5,
-						15.75,
-						15.25
-					],
-					"texture": "#paint"
-				},
-				"south": {
-					"uv": [
-						0.25,
-						14.5,
-						15.75,
-						15.25
-					],
-					"texture": "#paint"
-				},
-				"east": {
-					"uv": [
-						0.25,
-						14.5,
-						15.75,
-						15.25
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						0.25,
-						14.5,
-						15.75,
-						15.25
-					],
-					"texture": "#paint"
-				},
-				"up": {
-					"uv": [
-						0.25,
-						0.25,
-						15.75,
-						15.75
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "contrefort avant ouest [000]",
-			"from": [
-				1,
-				1.5,
-				1
-			],
-			"to": [
-				2.5,
-				13.5,
-				3.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						13.5,
-						2.5,
-						15,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"south": {
-					"uv": [
-						1,
-						2.5,
-						2.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"east": {
-					"uv": [
-						12.5,
-						2.5,
-						15,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						1,
-						2.5,
-						3.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"up": {
-					"uv": [
-						1,
-						1,
-						2.5,
-						3.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "contrefort avant est [000]",
-			"from": [
-				13.5,
-				1.5,
-				1
-			],
-			"to": [
-				15,
-				13.5,
-				3.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						2.5,
-						2.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"south": {
-					"uv": [
-						13.5,
-						2.5,
-						15,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"east": {
-					"uv": [
-						12.5,
-						2.5,
-						15,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						1,
-						2.5,
-						3.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"up": {
-					"uv": [
-						13.5,
-						1,
-						15,
-						3.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "contrefort arrière ouest [000]",
-			"from": [
-				1,
-				1.5,
-				12.5
-			],
-			"to": [
-				2.5,
-				13.5,
-				15
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						13.5,
-						2.5,
-						15,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"south": {
-					"uv": [
-						1,
-						2.5,
-						2.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"east": {
-					"uv": [
-						1,
-						2.5,
-						3.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						12.5,
-						2.5,
-						15,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"up": {
-					"uv": [
-						1,
-						12.5,
-						2.5,
-						15
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "contrefort arrière est [000]",
-			"from": [
-				13.5,
-				1.5,
-				12.5
-			],
-			"to": [
-				15,
-				13.5,
-				15
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						2.5,
-						2.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"south": {
-					"uv": [
-						13.5,
-						2.5,
-						15,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"east": {
-					"uv": [
-						1,
-						2.5,
-						3.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						12.5,
-						2.5,
-						15,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"up": {
-					"uv": [
-						13.5,
-						12.5,
-						15,
-						15
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "boulon avant ouest [000]",
-			"from": [
-				1.25,
-				1.5,
-				0.35
-			],
-			"to": [
-				2,
-				2,
-				1
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						14,
-						14,
-						14.75,
-						14.5
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						15,
-						14,
-						15.65,
-						14.5
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						0.35,
-						14,
-						1,
-						14.5
-					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						1.25,
-						0.35,
+						7.5,
 						2,
-						1
+						14
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						14,
+						7.5,
+						15.75,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						13,
+						7.5,
+						15.5,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0.5,
+						7.5,
+						3,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						14,
+						0.5,
+						15.75,
+						3
+					],
+					"texture": "#se_plate"
 				}
 			}
 		},
 		{
-			"name": "boulon avant est [000]",
+			"name": "contrefort arrière 1 [000]",
+			"from": [
+				0.25,
+				2,
+				13
+			],
+			"to": [
+				2,
+				8.5,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						7.5,
+						15.75,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0.25,
+						7.5,
+						2,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						0.5,
+						7.5,
+						3,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						13,
+						7.5,
+						15.5,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0.25,
+						13,
+						2,
+						15.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "contrefort arrière 2 [000]",
 			"from": [
 				14,
-				1.5,
-				0.35
+				2,
+				13
 			],
 			"to": [
-				14.75,
-				2,
-				1
+				15.75,
+				8.5,
+				15.5
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						1.25,
-						14,
+						0.25,
+						7.5,
 						2,
-						14.5
+						14
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
 				},
-				"east": {
-					"uv": [
-						15,
-						14,
-						15.65,
-						14.5
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						0.35,
-						14,
-						1,
-						14.5
-					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						14,
-						0.35,
-						14.75,
-						1
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "boulon arrière ouest [000]",
-			"from": [
-				1.25,
-				1.5,
-				15
-			],
-			"to": [
-				2,
-				2,
-				15.65
-			],
-			"faces": {
 				"south": {
 					"uv": [
-						1.25,
 						14,
-						2,
-						14.5
+						7.5,
+						15.75,
+						14
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
 				},
 				"east": {
 					"uv": [
-						0.35,
-						14,
-						1,
-						14.5
+						0.5,
+						7.5,
+						3,
+						14
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
 				},
 				"west": {
 					"uv": [
-						15,
-						14,
-						15.65,
-						14.5
+						13,
+						7.5,
+						15.5,
+						14
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
 				},
 				"up": {
 					"uv": [
-						1.25,
-						15,
-						2,
-						15.65
+						14,
+						13,
+						15.75,
+						15.5
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
 				}
 			}
 		},
 		{
-			"name": "boulon arrière est [000]",
+			"name": "joue ouest 1 [000]",
 			"from": [
+				2,
+				6.5753,
+				1.75
+			],
+			"to": [
+				3.25,
+				9.9247,
+				14.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"east": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "joue ouest 2 [000]",
+			"from": [
+				2,
+				6.5753,
+				1.75
+			],
+			"to": [
+				3.25,
+				9.9247,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					2,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 30
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"east": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "joue ouest 3 [000]",
+			"from": [
+				2,
+				6.5753,
+				1.75
+			],
+			"to": [
+				3.25,
+				9.9247,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					2,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 60
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"east": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "joue ouest 4 [000]",
+			"from": [
+				2,
+				6.5753,
+				1.75
+			],
+			"to": [
+				3.25,
+				9.9247,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					2,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"east": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "joue ouest 5 [000]",
+			"from": [
+				2,
+				6.5753,
+				1.75
+			],
+			"to": [
+				3.25,
+				9.9247,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					2,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"east": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "joue ouest 6 [000]",
+			"from": [
+				2,
+				6.5753,
+				1.75
+			],
+			"to": [
+				3.25,
+				9.9247,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					2,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"east": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "tuyau ouest 1 [000]",
+			"from": [
+				3.25,
+				6.8834,
+				2.9
+			],
+			"to": [
+				5.5,
+				9.6166,
+				13.1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "tuyau ouest 2 [000]",
+			"from": [
+				3.25,
+				6.8834,
+				2.9
+			],
+			"to": [
+				5.5,
+				9.6166,
+				13.1
+			],
+			"rotation": {
+				"origin": [
+					3.25,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 30
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "tuyau ouest 3 [000]",
+			"from": [
+				3.25,
+				6.8834,
+				2.9
+			],
+			"to": [
+				5.5,
+				9.6166,
+				13.1
+			],
+			"rotation": {
+				"origin": [
+					3.25,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 60
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "tuyau ouest 4 [000]",
+			"from": [
+				3.25,
+				6.8834,
+				2.9
+			],
+			"to": [
+				5.5,
+				9.6166,
+				13.1
+			],
+			"rotation": {
+				"origin": [
+					3.25,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "tuyau ouest 5 [000]",
+			"from": [
+				3.25,
+				6.8834,
+				2.9
+			],
+			"to": [
+				5.5,
+				9.6166,
+				13.1
+			],
+			"rotation": {
+				"origin": [
+					3.25,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "tuyau ouest 6 [000]",
+			"from": [
+				3.25,
+				6.8834,
+				2.9
+			],
+			"to": [
+				5.5,
+				9.6166,
+				13.1
+			],
+			"rotation": {
+				"origin": [
+					3.25,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "joue est 1 [000]",
+			"from": [
+				12.75,
+				6.5753,
+				1.75
+			],
+			"to": [
 				14,
-				1.5,
-				15
-			],
-			"to": [
-				14.75,
-				2,
-				15.65
+				9.9247,
+				14.25
 			],
 			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
 				"south": {
 					"uv": [
-						14,
-						14,
-						14.75,
-						14.5
+						4,
+						0,
+						5.25,
+						3.3494
 					],
-					"texture": "#se_chrome"
+					"texture": "#reel"
 				},
 				"east": {
 					"uv": [
-						0.35,
-						14,
-						1,
-						14.5
+						0.0753,
+						0,
+						3.4247,
+						12.5
 					],
-					"texture": "#se_chrome"
+					"texture": "#reel",
+					"rotation": 90
 				},
 				"west": {
 					"uv": [
-						15,
-						14,
-						15.65,
-						14.5
+						0.0753,
+						0,
+						3.4247,
+						12.5
 					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						14,
-						15,
-						14.75,
-						15.65
-					],
-					"texture": "#se_chrome"
+					"texture": "#reel",
+					"rotation": 90
 				}
 			}
 		},
 		{
-			"name": "manchon ouest [000]",
+			"name": "joue est 2 [000]",
+			"from": [
+				12.75,
+				6.5753,
+				1.75
+			],
+			"to": [
+				14,
+				9.9247,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					12.75,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 30
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"east": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "joue est 3 [000]",
+			"from": [
+				12.75,
+				6.5753,
+				1.75
+			],
+			"to": [
+				14,
+				9.9247,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					12.75,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 60
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"east": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "joue est 4 [000]",
+			"from": [
+				12.75,
+				6.5753,
+				1.75
+			],
+			"to": [
+				14,
+				9.9247,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					12.75,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"east": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "joue est 5 [000]",
+			"from": [
+				12.75,
+				6.5753,
+				1.75
+			],
+			"to": [
+				14,
+				9.9247,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					12.75,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"east": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "joue est 6 [000]",
+			"from": [
+				12.75,
+				6.5753,
+				1.75
+			],
+			"to": [
+				14,
+				9.9247,
+				14.25
+			],
+			"rotation": {
+				"origin": [
+					12.75,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						5.25,
+						3.3494
+					],
+					"texture": "#reel"
+				},
+				"east": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0.0753,
+						0,
+						3.4247,
+						12.5
+					],
+					"texture": "#reel",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "tuyau est 1 [000]",
+			"from": [
+				10.5,
+				6.8834,
+				2.9
+			],
+			"to": [
+				12.75,
+				9.6166,
+				13.1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "tuyau est 2 [000]",
+			"from": [
+				10.5,
+				6.8834,
+				2.9
+			],
+			"to": [
+				12.75,
+				9.6166,
+				13.1
+			],
+			"rotation": {
+				"origin": [
+					10.5,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 30
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "tuyau est 3 [000]",
+			"from": [
+				10.5,
+				6.8834,
+				2.9
+			],
+			"to": [
+				12.75,
+				9.6166,
+				13.1
+			],
+			"rotation": {
+				"origin": [
+					10.5,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 60
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "tuyau est 4 [000]",
+			"from": [
+				10.5,
+				6.8834,
+				2.9
+			],
+			"to": [
+				12.75,
+				9.6166,
+				13.1
+			],
+			"rotation": {
+				"origin": [
+					10.5,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "tuyau est 5 [000]",
+			"from": [
+				10.5,
+				6.8834,
+				2.9
+			],
+			"to": [
+				12.75,
+				9.6166,
+				13.1
+			],
+			"rotation": {
+				"origin": [
+					10.5,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "tuyau est 6 [000]",
+			"from": [
+				10.5,
+				6.8834,
+				2.9
+			],
+			"to": [
+				12.75,
+				9.6166,
+				13.1
+			],
+			"rotation": {
+				"origin": [
+					10.5,
+					8.25,
+					8
+				],
+				"axis": "x",
+				"angle": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						8.25,
+						2.7332
+					],
+					"texture": "#reel"
+				}
+			}
+		},
+		{
+			"name": "berceau 1 [000]",
+			"from": [
+				2.75,
+				2,
+				4.5
+			],
+			"to": [
+				5.5,
+				4,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10.5,
+						12,
+						13.25,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						2.75,
+						12,
+						5.5,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						4.5,
+						12,
+						11.5,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						2.75,
+						4.5,
+						5.5,
+						11.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "berceau 2 [000]",
+			"from": [
+				10.5,
+				2,
+				4.5
+			],
+			"to": [
+				13.25,
+				4,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2.75,
+						12,
+						5.5,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						10.5,
+						12,
+						13.25,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						12,
+						11.5,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						10.5,
+						4.5,
+						13.25,
+						11.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "port ouest [000]",
 			"from": [
 				0,
 				5,
 				5
 			],
 			"to": [
-				2.5,
+				2,
 				11,
 				11
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						8.5,
-						0,
 						6,
+						0,
+						8,
 						6
 					],
 					"texture": "#se_port"
@@ -704,7 +1754,7 @@
 					"uv": [
 						6,
 						0,
-						8.5,
+						8,
 						6
 					],
 					"texture": "#se_port"
@@ -722,7 +1772,7 @@
 					"uv": [
 						6,
 						0,
-						8.5,
+						8,
 						6
 					],
 					"texture": "#se_port"
@@ -731,7 +1781,7 @@
 					"uv": [
 						6,
 						0,
-						8.5,
+						8,
 						6
 					],
 					"texture": "#se_port"
@@ -739,9 +1789,9 @@
 			}
 		},
 		{
-			"name": "manchon est [000]",
+			"name": "port est [000]",
 			"from": [
-				13.5,
+				14,
 				5,
 				5
 			],
@@ -755,16 +1805,16 @@
 					"uv": [
 						6,
 						0,
-						8.5,
+						8,
 						6
 					],
 					"texture": "#se_port"
 				},
 				"south": {
 					"uv": [
-						8.5,
-						0,
 						6,
+						0,
+						8,
 						6
 					],
 					"texture": "#se_port"
@@ -780,813 +1830,21 @@
 				},
 				"up": {
 					"uv": [
-						8.5,
-						0,
 						6,
+						0,
+						8,
 						6
 					],
 					"texture": "#se_port"
 				},
 				"down": {
 					"uv": [
-						8.5,
-						0,
 						6,
+						0,
+						8,
 						6
 					],
 					"texture": "#se_port"
-				}
-			}
-		},
-		{
-			"name": "berceau ouest [000]",
-			"from": [
-				2.75,
-				1.5,
-				2.5
-			],
-			"to": [
-				5.5,
-				4.5,
-				13
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						10.5,
-						11.5,
-						13.25,
-						14.5
-					],
-					"texture": "#se_dark"
-				},
-				"south": {
-					"uv": [
-						2.75,
-						11.5,
-						5.5,
-						14.5
-					],
-					"texture": "#se_dark"
-				},
-				"west": {
-					"uv": [
-						2.5,
-						11.5,
-						13,
-						14.5
-					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						2.75,
-						2.5,
-						5.5,
-						13
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "berceau est [000]",
-			"from": [
-				10.5,
-				1.5,
-				2.5
-			],
-			"to": [
-				13.25,
-				4.5,
-				13
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						2.75,
-						11.5,
-						5.5,
-						14.5
-					],
-					"texture": "#se_dark"
-				},
-				"south": {
-					"uv": [
-						10.5,
-						11.5,
-						13.25,
-						14.5
-					],
-					"texture": "#se_dark"
-				},
-				"east": {
-					"uv": [
-						3,
-						11.5,
-						13.5,
-						14.5
-					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						10.5,
-						2.5,
-						13.25,
-						13
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "bouche des tuyaux ouest [000]",
-			"from": [
-				2.75,
-				4,
-				1.25
-			],
-			"to": [
-				5.25,
-				4.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						10.75,
-						11.5,
-						13.25,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						11.5,
-						14.75,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"west": {
-					"uv": [
-						1.25,
-						11.5,
-						2.5,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						2.75,
-						1.25,
-						5.25,
-						2.5
-					],
-					"texture": "#se_dark"
-				},
-				"down": {
-					"uv": [
-						2.75,
-						13.5,
-						5.25,
-						14.75
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "bouche des tuyaux est [000]",
-			"from": [
-				10.75,
-				4,
-				1.25
-			],
-			"to": [
-				13.25,
-				4.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						2.75,
-						11.5,
-						5.25,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						11.5,
-						14.75,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"west": {
-					"uv": [
-						1.25,
-						11.5,
-						2.5,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						10.75,
-						1.25,
-						13.25,
-						2.5
-					],
-					"texture": "#se_dark"
-				},
-				"down": {
-					"uv": [
-						10.75,
-						13.5,
-						13.25,
-						14.75
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "tuyau extérieur, jambe ouest [000]",
-			"from": [
-				3,
-				2.875,
-				1.75
-			],
-			"to": [
-				3.75,
-				4,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						12.25,
-						12,
-						13,
-						13.125
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						12,
-						14.25,
-						13.125
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						1.75,
-						12,
-						2.5,
-						13.125
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "tuyau extérieur, jambe est [000]",
-			"from": [
-				12.25,
-				2.875,
-				1.75
-			],
-			"to": [
-				13,
-				4,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						3,
-						12,
-						3.75,
-						13.125
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						12,
-						14.25,
-						13.125
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						1.75,
-						12,
-						2.5,
-						13.125
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "tuyau extérieur, coude ouest [000]",
-			"from": [
-				2.8679,
-				2,
-				1.75
-			],
-			"to": [
-				4.8821,
-				2.75,
-				2.5
-			],
-			"rotation": {
-				"origin": [
-					3.875,
-					2.375,
-					2.125
-				],
-				"axis": "z",
-				"angle": -45
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						11.1179,
-						13.25,
-						13.1321,
-						14
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						13.25,
-						14.25,
-						14
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						1.75,
-						13.25,
-						2.5,
-						14
-					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						2.8679,
-						1.75,
-						4.8821,
-						2.5
-					],
-					"texture": "#se_chrome"
-				},
-				"down": {
-					"uv": [
-						2.8679,
-						13.5,
-						4.8821,
-						14.25
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "tuyau extérieur, coude est [000]",
-			"from": [
-				11.1179,
-				2,
-				1.75
-			],
-			"to": [
-				13.1321,
-				2.75,
-				2.5
-			],
-			"rotation": {
-				"origin": [
-					12.125,
-					2.375,
-					2.125
-				],
-				"axis": "z",
-				"angle": 45
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						2.8679,
-						13.25,
-						4.8821,
-						14
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						13.25,
-						14.25,
-						14
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						1.75,
-						13.25,
-						2.5,
-						14
-					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						11.1179,
-						1.75,
-						13.1321,
-						2.5
-					],
-					"texture": "#se_chrome"
-				},
-				"down": {
-					"uv": [
-						11.1179,
-						13.5,
-						13.1321,
-						14.25
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "tuyau extérieur, traverse [000]",
-			"from": [
-				4.375,
-				1.5,
-				1.75
-			],
-			"to": [
-				11.625,
-				2.25,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						4.375,
-						13.75,
-						11.625,
-						14.5
-					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						4.375,
-						1.75,
-						11.625,
-						2.5
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "tuyau intérieur, jambe ouest [000]",
-			"from": [
-				4.25,
-				3.375,
-				1.75
-			],
-			"to": [
-				5,
-				4,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						11,
-						12,
-						11.75,
-						12.625
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						12,
-						14.25,
-						12.625
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						1.75,
-						12,
-						2.5,
-						12.625
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "tuyau intérieur, jambe est [000]",
-			"from": [
-				11,
-				3.375,
-				1.75
-			],
-			"to": [
-				11.75,
-				4,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						4.25,
-						12,
-						5,
-						12.625
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						12,
-						14.25,
-						12.625
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						1.75,
-						12,
-						2.5,
-						12.625
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "tuyau intérieur, coude ouest [000]",
-			"from": [
-				4.2214,
-				2.75,
-				1.75
-			],
-			"to": [
-				5.5286,
-				3.5,
-				2.5
-			],
-			"rotation": {
-				"origin": [
-					4.875,
-					3.125,
-					2.125
-				],
-				"axis": "z",
-				"angle": -45
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						10.4714,
-						12.5,
-						11.7786,
-						13.25
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						12.5,
-						14.25,
-						13.25
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						1.75,
-						12.5,
-						2.5,
-						13.25
-					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						4.2214,
-						1.75,
-						5.5286,
-						2.5
-					],
-					"texture": "#se_chrome"
-				},
-				"down": {
-					"uv": [
-						4.2214,
-						13.5,
-						5.5286,
-						14.25
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "tuyau intérieur, coude est [000]",
-			"from": [
-				10.4714,
-				2.75,
-				1.75
-			],
-			"to": [
-				11.7786,
-				3.5,
-				2.5
-			],
-			"rotation": {
-				"origin": [
-					11.125,
-					3.125,
-					2.125
-				],
-				"axis": "z",
-				"angle": 45
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						4.2214,
-						12.5,
-						5.5286,
-						13.25
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						12.5,
-						14.25,
-						13.25
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						1.75,
-						12.5,
-						2.5,
-						13.25
-					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						10.4714,
-						1.75,
-						11.7786,
-						2.5
-					],
-					"texture": "#se_chrome"
-				},
-				"down": {
-					"uv": [
-						10.4714,
-						13.5,
-						11.7786,
-						14.25
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "tuyau intérieur, traverse [000]",
-			"from": [
-				5.125,
-				2.5,
-				1.75
-			],
-			"to": [
-				10.875,
-				3.25,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						5.125,
-						12.75,
-						10.875,
-						13.5
-					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						5.125,
-						1.75,
-						10.875,
-						2.5
-					],
-					"texture": "#se_chrome"
-				},
-				"down": {
-					"uv": [
-						5.125,
-						13.5,
-						10.875,
-						14.25
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "socle de colonne [000]",
-			"from": [
-				5.5,
-				1.5,
-				2.5
-			],
-			"to": [
-				10.5,
-				3.5,
-				14.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						5.5,
-						12.5,
-						10.5,
-						14.5
-					],
-					"texture": "#se_dark"
-				},
-				"south": {
-					"uv": [
-						5.5,
-						12.5,
-						10.5,
-						14.5
-					],
-					"texture": "#se_vent"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						12.5,
-						13.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						2.5,
-						12.5,
-						14.5,
-						14.5
-					],
-					"texture": "#paint"
 				}
 			}
 		},
@@ -1594,929 +1852,219 @@
 			"name": "colonne [000]",
 			"from": [
 				5.5,
-				3.5,
+				2,
 				1.5
 			],
 			"to": [
 				10.5,
-				13,
+				14,
 				14.5
 			],
 			"faces": {
 				"north": {
 					"uv": [
 						5.5,
-						3,
+						2,
 						10.5,
-						12.5
+						14
 					],
-					"texture": "#paint"
+					"texture": "#se_dark"
 				},
 				"south": {
 					"uv": [
-						5.5,
-						3,
-						10.5,
-						12.5
-					],
-					"texture": "#se_vent"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						3,
-						14.5,
-						12.5
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						1.5,
-						3,
-						14.5,
-						12.5
-					],
-					"texture": "#paint"
-				},
-				"down": {
-					"uv": [
-						5.5,
-						1.5,
-						10.5,
-						14.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "carter de couronne [000]",
-			"from": [
-				5.5,
-				13,
-				1.5
-			],
-			"to": [
-				10.5,
-				15,
-				14.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						5.5,
-						1,
-						10.5,
-						3
-					],
-					"texture": "#se_grate"
-				},
-				"south": {
-					"uv": [
-						5.5,
-						1,
-						10.5,
-						3
-					],
-					"texture": "#se_vent"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						1,
-						14.5,
-						3
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						1.5,
-						1,
-						14.5,
-						3
-					],
-					"texture": "#paint"
-				},
-				"up": {
-					"uv": [
-						5.5,
-						1.5,
-						10.5,
-						14.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "chapeau de couronne [000]",
-			"from": [
-				5.25,
-				15,
-				0.5
-			],
-			"to": [
-				10.75,
-				16,
-				4.25
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						5.25,
+						11,
 						0,
-						10.75,
-						1
+						16,
+						12
 					],
-					"texture": "#paint"
-				},
-				"south": {
-					"uv": [
-						5.25,
-						0,
-						10.75,
-						1
-					],
-					"texture": "#paint"
+					"texture": "#desk"
 				},
 				"east": {
 					"uv": [
-						11.75,
-						0,
-						15.5,
-						1
+						1.5,
+						2,
+						14.5,
+						14
 					],
-					"texture": "#paint"
+					"texture": "#se_dark"
 				},
 				"west": {
 					"uv": [
-						0.5,
-						0,
-						4.25,
-						1
+						1.5,
+						2,
+						14.5,
+						14
 					],
-					"texture": "#paint"
-				},
-				"up": {
-					"uv": [
-						5.25,
-						0.5,
-						10.75,
-						4.25
-					],
-					"texture": "#paint"
-				},
-				"down": {
-					"uv": [
-						5.25,
-						11.75,
-						10.75,
-						15.5
-					],
-					"texture": "#paint"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "lisse arrière du dessus [000]",
+			"name": "chapeau [000]",
 			"from": [
-				5.5,
-				14.5,
-				14.5
-			],
-			"to": [
-				10.5,
-				15.5,
-				15
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						5.5,
-						0.5,
-						10.5,
-						1.5
-					],
-					"texture": "#paint"
-				},
-				"south": {
-					"uv": [
-						5.5,
-						0.5,
-						10.5,
-						1.5
-					],
-					"texture": "#paint"
-				},
-				"east": {
-					"uv": [
-						1,
-						0.5,
-						1.5,
-						1.5
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						14.5,
-						0.5,
-						15,
-						1.5
-					],
-					"texture": "#paint"
-				},
-				"up": {
-					"uv": [
-						5.5,
-						14.5,
-						10.5,
-						15
-					],
-					"texture": "#paint"
-				},
-				"down": {
-					"uv": [
-						5.5,
-						1,
-						10.5,
-						1.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "lisse du dessus ouest [000]",
-			"from": [
-				5.5,
-				15,
-				4.25
-			],
-			"to": [
-				6.25,
-				15.5,
-				14.5
-			],
-			"faces": {
-				"east": {
-					"uv": [
-						1.5,
-						0.5,
-						11.75,
-						1
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						4.25,
-						0.5,
-						14.5,
-						1
-					],
-					"texture": "#paint"
-				},
-				"up": {
-					"uv": [
-						5.5,
-						4.25,
-						6.25,
-						14.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "lisse du dessus est [000]",
-			"from": [
-				9.75,
-				15,
-				4.25
-			],
-			"to": [
-				10.5,
-				15.5,
-				14.5
-			],
-			"faces": {
-				"east": {
-					"uv": [
-						1.5,
-						0.5,
-						11.75,
-						1
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						4.25,
-						0.5,
-						14.5,
-						1
-					],
-					"texture": "#paint"
-				},
-				"up": {
-					"uv": [
-						9.75,
-						4.25,
-						10.5,
-						14.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "cadre de dos ouest [000]",
-			"from": [
-				5.5,
-				1.5,
-				14.5
-			],
-			"to": [
-				6,
-				14.5,
-				15
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						5.5,
-						1.5,
-						6,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"east": {
-					"uv": [
-						1,
-						1.5,
-						1.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						14.5,
-						1.5,
-						15,
-						14.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "cadre de dos est [000]",
-			"from": [
-				10,
-				1.5,
-				14.5
-			],
-			"to": [
-				10.5,
-				14.5,
-				15
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						10,
-						1.5,
-						10.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"east": {
-					"uv": [
-						1,
-						1.5,
-						1.5,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						14.5,
-						1.5,
-						15,
-						14.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "poignée de dos [000]",
-			"from": [
-				7.5,
-				4.5,
-				15
-			],
-			"to": [
-				8.5,
-				10.5,
-				15.5
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						7.5,
-						5.5,
-						8.5,
-						11.5
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						0.5,
-						5.5,
-						1,
-						11.5
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						15,
-						5.5,
-						15.5,
-						11.5
-					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						7.5,
-						15,
-						8.5,
-						15.5
-					],
-					"texture": "#se_chrome"
-				},
-				"down": {
-					"uv": [
-						7.5,
-						0.5,
-						8.5,
-						1
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "tiroir [000]",
-			"from": [
-				6,
-				3.5,
-				0.5
-			],
-			"to": [
-				10,
-				6.5,
-				1.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						6,
-						9.5,
-						10,
-						12.5
-					],
-					"texture": "#paint"
-				},
-				"east": {
-					"uv": [
-						14.5,
-						9.5,
-						15.5,
-						12.5
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						0.5,
-						9.5,
-						1.5,
-						12.5
-					],
-					"texture": "#paint"
-				},
-				"down": {
-					"uv": [
-						6,
-						14.5,
-						10,
-						15.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "poignée du tiroir [000]",
-			"from": [
-				7,
-				4.5,
-				0
-			],
-			"to": [
-				9,
 				5,
+				14,
 				0.5
 			],
+			"to": [
+				11,
+				15.5,
+				15.25
+			],
 			"faces": {
 				"north": {
 					"uv": [
-						7,
+						5,
+						0.5,
 						11,
-						9,
-						11.5
+						2
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						5,
+						0.5,
+						11,
+						2
+					],
+					"texture": "#se_plate"
 				},
 				"east": {
 					"uv": [
+						0.75,
+						0.5,
 						15.5,
-						11,
-						16,
-						11.5
+						2
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
 				},
 				"west": {
 					"uv": [
-						0,
-						11,
 						0.5,
-						11.5
+						0.5,
+						15.25,
+						2
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
 				},
 				"up": {
 					"uv": [
-						7,
-						0,
-						9,
-						0.5
+						5,
+						0.5,
+						11,
+						15.25
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
 				},
 				"down": {
 					"uv": [
-						7,
-						15.5,
-						9,
-						16
+						5,
+						0.75,
+						11,
+						15.5
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
 				}
 			}
 		},
 		{
-			"name": "tablette [000]",
+			"name": "plaque à croix [000]",
 			"from": [
-				6,
-				6.5,
-				0
+				5.5,
+				10,
+				0.75
 			],
 			"to": [
-				10,
-				7,
+				10.5,
+				14,
 				1.5
 			],
-			"rotation": {
-				"origin": [
-					8,
-					7,
-					1.5
-				],
-				"axis": "x",
-				"angle": -22.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						6,
-						9,
-						10,
-						9.5
-					],
-					"texture": "#se_dark"
-				},
-				"east": {
-					"uv": [
-						14.5,
-						9,
-						16,
-						9.5
-					],
-					"texture": "#se_dark"
-				},
-				"west": {
-					"uv": [
-						0,
-						9,
-						1.5,
-						9.5
-					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						6,
-						0,
-						10,
-						1.5
-					],
-					"texture": "#se_dark"
-				},
-				"down": {
-					"uv": [
-						6,
-						14.5,
-						10,
-						16
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "clavier [000]",
-			"from": [
-				6.5,
-				7,
-				0.25
-			],
-			"to": [
-				9.5,
-				7.25,
-				1.25
-			],
-			"rotation": {
-				"origin": [
-					8,
-					7,
-					1.5
-				],
-				"axis": "x",
-				"angle": -22.5
-			},
-			"light_emission": 8,
-			"shade": false,
 			"faces": {
 				"north": {
 					"uv": [
 						0,
-						4.5,
-						3,
-						4.75
-					],
-					"texture": "#screen"
-				},
-				"east": {
-					"uv": [
-						3,
-						4.5,
-						4,
-						4.75
-					],
-					"texture": "#screen"
-				},
-				"west": {
-					"uv": [
-						3,
-						4.5,
-						4,
-						4.75
-					],
-					"texture": "#screen"
-				},
-				"up": {
-					"uv": [
 						0,
-						3,
-						3,
+						5,
 						4
 					],
-					"texture": "#screen"
-				}
-			}
-		},
-		{
-			"name": "lunette haute [000]",
-			"from": [
-				5.5,
-				10.25,
-				0.5
-			],
-			"to": [
-				10.5,
-				10.75,
-				1.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						5.5,
-						5.25,
-						10.5,
-						5.75
-					],
-					"texture": "#se_dark"
+					"texture": "#desk"
 				},
 				"east": {
 					"uv": [
 						14.5,
-						5.25,
-						15.5,
-						5.75
+						2,
+						15.25,
+						6
 					],
-					"texture": "#se_dark"
+					"texture": "#se_plate"
 				},
 				"west": {
 					"uv": [
-						0.5,
-						5.25,
+						0.75,
+						2,
 						1.5,
-						5.75
+						6
 					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						5.5,
-						0.5,
-						10.5,
-						1.5
-					],
-					"texture": "#se_dark"
-				},
-				"down": {
-					"uv": [
-						5.5,
-						14.5,
-						10.5,
-						15.5
-					],
-					"texture": "#se_dark"
+					"texture": "#se_plate"
 				}
 			}
 		},
 		{
-			"name": "lunette basse [000]",
+			"name": "lunette [000]",
 			"from": [
 				5.5,
-				7.25,
-				0.5
-			],
-			"to": [
-				10.5,
-				7.75,
-				1.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						5.5,
-						8.25,
-						10.5,
-						8.75
-					],
-					"texture": "#se_dark"
-				},
-				"east": {
-					"uv": [
-						14.5,
-						8.25,
-						15.5,
-						8.75
-					],
-					"texture": "#se_dark"
-				},
-				"west": {
-					"uv": [
-						0.5,
-						8.25,
-						1.5,
-						8.75
-					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						5.5,
-						0.5,
-						10.5,
-						1.5
-					],
-					"texture": "#se_dark"
-				},
-				"down": {
-					"uv": [
-						5.5,
-						14.5,
-						10.5,
-						15.5
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "lunette ouest [000]",
-			"from": [
-				5.5,
-				7.75,
-				0.5
-			],
-			"to": [
 				6,
-				10.25,
-				1.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						10,
-						5.75,
-						10.5,
-						8.25
-					],
-					"texture": "#se_dark"
-				},
-				"east": {
-					"uv": [
-						14.5,
-						5.75,
-						15.5,
-						8.25
-					],
-					"texture": "#se_dark"
-				},
-				"west": {
-					"uv": [
-						0.5,
-						5.75,
-						1.5,
-						8.25
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "lunette est [000]",
-			"from": [
-				10,
-				7.75,
 				0.5
 			],
 			"to": [
 				10.5,
-				10.25,
+				10,
 				1.5
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						5.5,
-						5.75,
-						6,
-						8.25
+						0,
+						4.5,
+						5,
+						8.5
 					],
-					"texture": "#se_dark"
+					"texture": "#desk"
 				},
 				"east": {
 					"uv": [
 						14.5,
-						5.75,
+						6,
 						15.5,
-						8.25
+						10
 					],
 					"texture": "#se_dark"
 				},
 				"west": {
 					"uv": [
 						0.5,
-						5.75,
+						6,
 						1.5,
-						8.25
+						10
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						0.5,
+						10.5,
+						1.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						5.5,
+						14.5,
+						10.5,
+						15.5
 					],
 					"texture": "#se_dark"
 				}
@@ -2526,3873 +2074,517 @@
 			"name": "écran [000]",
 			"from": [
 				6,
-				7.75,
-				1.25
+				6.5,
+				0.25
 			],
 			"to": [
 				10,
-				10.25,
-				1.5
+				9.5,
+				0.5
 			],
-			"light_emission": 10,
+			"light_emission": 11,
 			"shade": false,
 			"faces": {
 				"north": {
 					"uv": [
+						6,
 						0,
-						0,
-						4,
-						2.5
+						10,
+						3
 					],
-					"texture": "#screen"
-				}
-			}
-		},
-		{
-			"name": "plaque [000]",
-			"from": [
-				5.5,
-				11,
-				0.5
-			],
-			"to": [
-				10.5,
-				13,
-				1.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						5,
-						2
-					],
-					"texture": "#sign"
+					"texture": "#desk"
 				},
 				"east": {
 					"uv": [
-						14.5,
-						3,
-						15.5,
-						5
+						6,
+						0,
+						6.25,
+						3
 					],
-					"texture": "#paint"
+					"texture": "#desk"
 				},
 				"west": {
 					"uv": [
-						0.5,
-						3,
-						1.5,
-						5
+						6,
+						0,
+						6.25,
+						3
 					],
-					"texture": "#paint"
+					"texture": "#desk"
 				},
 				"up": {
 					"uv": [
-						5.5,
-						0.5,
-						10.5,
-						1.5
+						6,
+						0,
+						10,
+						0.25
 					],
-					"texture": "#paint"
+					"texture": "#desk"
 				},
 				"down": {
 					"uv": [
-						5.5,
-						14.5,
-						10.5,
-						15.5
+						6,
+						0,
+						10,
+						0.25
 					],
-					"texture": "#paint"
+					"texture": "#desk"
 				}
 			}
 		},
 		{
-			"name": "bouteille 1 [000]",
+			"name": "clavier [000]",
 			"from": [
 				5.75,
-				13,
-				0.75
-			],
-			"to": [
-				6.5,
-				15,
-				1.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						9.5,
-						1,
-						10.25,
-						3
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						14.5,
-						1,
-						15.25,
-						3
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						0.75,
-						1,
-						1.5,
-						3
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "bouteille 2 [000]",
-			"from": [
-				6.75,
-				13,
-				0.75
-			],
-			"to": [
-				7.5,
-				15,
-				1.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						8.5,
-						1,
-						9.25,
-						3
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						14.5,
-						1,
-						15.25,
-						3
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						0.75,
-						1,
-						1.5,
-						3
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "bouteille 3 [000]",
-			"from": [
-				8.5,
-				13,
-				0.75
-			],
-			"to": [
-				9.25,
-				15,
-				1.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						1,
-						7.5,
-						3
-					],
-					"texture": "#se_chrome"
-				},
-				"east": {
-					"uv": [
-						14.5,
-						1,
-						15.25,
-						3
-					],
-					"texture": "#se_chrome"
-				},
-				"west": {
-					"uv": [
-						0.75,
-						1,
-						1.5,
-						3
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "bouteille 4 [000]",
-			"from": [
-				9.5,
-				13,
-				0.75
+				5,
+				0.25
 			],
 			"to": [
 				10.25,
-				15,
-				1.5
+				5.5,
+				2.25
 			],
+			"rotation": {
+				"origin": [
+					8,
+					5.25,
+					1.5
+				],
+				"axis": "x",
+				"angle": -22.5
+			},
 			"faces": {
 				"north": {
 					"uv": [
 						5.75,
-						1,
-						6.5,
-						3
+						10.5,
+						10.25,
+						11
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						13.75,
+						10.5,
+						15.75,
+						11
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0.25,
+						10.5,
+						2.25,
+						11
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						6,
+						3.5,
+						10.5,
+						5.5
+					],
+					"texture": "#desk"
+				},
+				"down": {
+					"uv": [
+						5.75,
+						13.75,
+						10.25,
+						15.75
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "tiroir [000]",
+			"from": [
+				5.5,
+				2,
+				1
+			],
+			"to": [
+				10.5,
+				5,
+				1.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5.5,
+						6,
+						10.5,
+						9
+					],
+					"texture": "#desk"
 				},
 				"east": {
 					"uv": [
 						14.5,
-						1,
-						15.25,
-						3
+						11,
+						15,
+						14
 					],
-					"texture": "#se_chrome"
+					"texture": "#se_plate"
 				},
 				"west": {
 					"uv": [
-						0.75,
 						1,
+						11,
 						1.5,
-						3
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						1,
+						10.5,
+						1.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "grille du chapeau [000]",
+			"from": [
+				6.5,
+				15.5,
+				5
+			],
+			"to": [
+				9.5,
+				16,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6.5,
+						0,
+						9.5,
+						0.5
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						6.5,
+						0,
+						9.5,
+						0.5
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						3,
+						0,
+						11,
+						0.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						5,
+						0,
+						13,
+						0.5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						11,
+						0,
+						14,
+						8
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "tuyau en U, traverse [000]",
+			"from": [
+				4.75,
+				2,
+				0.5
+			],
+			"to": [
+				11.25,
+				3.5,
+				1.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5,
+						6.5,
+						6.5
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						0,
+						5,
+						6.5,
+						6.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						5,
+						6.5,
+						6
 					],
 					"texture": "#se_chrome"
 				}
 			}
 		},
 		{
-			"name": "pied avant ouest [000]",
+			"name": "tuyau en U, montant 1 [000]",
 			"from": [
-				0.25,
-				1.5,
-				1.1
+				3.75,
+				2,
+				0.5
 			],
 			"to": [
-				1.25,
-				3.4598,
-				3.4
+				4.75,
+				5.5,
+				1.5
 			],
-			"rotation": {
-				"origin": [
-					0.25,
-					1.5,
-					2.25
-				],
-				"axis": "z",
-				"angle": -22.5
-			},
 			"faces": {
 				"north": {
 					"uv": [
-						14.75,
-						12.5402,
-						15.75,
-						14.5
+						0,
+						5,
+						3.5,
+						6
 					],
-					"texture": "#paint"
+					"texture": "#se_chrome",
+					"rotation": 90
 				},
 				"south": {
 					"uv": [
-						0.25,
-						12.5402,
-						1.25,
-						14.5
+						0,
+						5,
+						3.5,
+						6
 					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						1.1,
-						12.5402,
-						3.4,
-						14.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "pied avant est [000]",
-			"from": [
-				14.75,
-				1.5,
-				1.1
-			],
-			"to": [
-				15.75,
-				3.4598,
-				3.4
-			],
-			"rotation": {
-				"origin": [
-					15.75,
-					1.5,
-					2.25
-				],
-				"axis": "z",
-				"angle": 22.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0.25,
-						12.5402,
-						1.25,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"south": {
-					"uv": [
-						14.75,
-						12.5402,
-						15.75,
-						14.5
-					],
-					"texture": "#paint"
+					"texture": "#se_chrome",
+					"rotation": 90
 				},
 				"east": {
 					"uv": [
-						12.6,
-						12.5402,
-						14.9,
-						14.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "pied arrière ouest [000]",
-			"from": [
-				0.25,
-				1.5,
-				12.6
-			],
-			"to": [
-				1.25,
-				3.4598,
-				14.9
-			],
-			"rotation": {
-				"origin": [
-					0.25,
-					1.5,
-					13.75
-				],
-				"axis": "z",
-				"angle": -22.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						14.75,
-						12.5402,
-						15.75,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"south": {
-					"uv": [
-						0.25,
-						12.5402,
-						1.25,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"west": {
-					"uv": [
-						12.6,
-						12.5402,
-						14.9,
-						14.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "pied arrière est [000]",
-			"from": [
-				14.75,
-				1.5,
-				12.6
-			],
-			"to": [
-				15.75,
-				3.4598,
-				14.9
-			],
-			"rotation": {
-				"origin": [
-					15.75,
-					1.5,
-					13.75
-				],
-				"axis": "z",
-				"angle": 22.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0.25,
-						12.5402,
-						1.25,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"south": {
-					"uv": [
-						14.75,
-						12.5402,
-						15.75,
-						14.5
-					],
-					"texture": "#paint"
-				},
-				"east": {
-					"uv": [
-						1.1,
-						12.5402,
-						3.4,
-						14.5
-					],
-					"texture": "#paint"
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante extérieure 1 [000]",
-			"from": [
-				2.49,
-				6.75,
-				1.7159
-			],
-			"to": [
-				3.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					3,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -78.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
 						0,
-						0,
-						1.01,
-						2.5
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
+					"texture": "#se_chrome",
 					"rotation": 90
 				},
 				"west": {
 					"uv": [
-						13.5,
 						0,
-						16,
-						12.5682
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum",
+					"texture": "#se_chrome",
 					"rotation": 90
 				},
 				"up": {
 					"uv": [
-						13.5,
 						0,
-						14.51,
-						12.5682
+						5,
+						1,
+						6
 					],
-					"texture": "#drum"
-				},
-				"down": {
-					"uv": [
-						13.5,
-						0,
-						14.51,
-						12.5682
-					],
-					"texture": "#drum"
+					"texture": "#se_chrome"
 				}
 			}
 		},
 		{
-			"name": "tambour ouest, jante extérieure 2 [000]",
+			"name": "tuyau en U, montant 2 [000]",
 			"from": [
-				2.5,
-				6.75,
-				1.7159
+				11.25,
+				2,
+				0.5
 			],
 			"to": [
-				3.5,
-				9.25,
-				14.2841
+				12.25,
+				5.5,
+				1.5
 			],
-			"rotation": {
-				"origin": [
-					3,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -56.25
-			},
 			"faces": {
 				"north": {
 					"uv": [
 						0,
-						0,
-						1,
-						2.5
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum"
+					"texture": "#se_chrome",
+					"rotation": 90
 				},
 				"south": {
 					"uv": [
 						0,
-						0,
-						1,
-						2.5
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum"
+					"texture": "#se_chrome",
+					"rotation": 90
 				},
 				"east": {
 					"uv": [
-						11,
 						0,
-						13.5,
-						12.5682
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum",
+					"texture": "#se_chrome",
 					"rotation": 90
 				},
 				"west": {
 					"uv": [
-						13.5,
 						0,
-						16,
-						12.5682
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante extérieure 3 [000]",
-			"from": [
-				2.49,
-				6.75,
-				1.7159
-			],
-			"to": [
-				3.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					3,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
+					"texture": "#se_chrome",
 					"rotation": 90
 				},
 				"up": {
 					"uv": [
-						13.5,
 						0,
-						14.51,
-						12.5682
+						5,
+						1,
+						6
 					],
-					"texture": "#drum"
-				},
-				"down": {
-					"uv": [
-						13.5,
-						0,
-						14.51,
-						12.5682
-					],
-					"texture": "#drum"
+					"texture": "#se_chrome"
 				}
 			}
 		},
 		{
-			"name": "tambour ouest, jante extérieure 4 [000]",
+			"name": "tuyau en U, retour 1 [000]",
 			"from": [
-				2.5,
-				6.75,
-				1.7159
+				3.75,
+				4.5,
+				1.5
 			],
 			"to": [
-				3.5,
-				9.25,
-				14.2841
+				4.75,
+				5.5,
+				5
 			],
-			"rotation": {
-				"origin": [
-					3,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -11.25
-			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
 				"east": {
 					"uv": [
-						11,
 						0,
-						13.5,
-						12.5682
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum",
-					"rotation": 90
+					"texture": "#se_chrome"
 				},
 				"west": {
 					"uv": [
-						13.5,
 						0,
-						16,
-						12.5682
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante extérieure 5 [000]",
-			"from": [
-				2.49,
-				6.75,
-				1.7159
-			],
-			"to": [
-				3.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					3,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
+					"texture": "#se_chrome"
 				},
 				"up": {
 					"uv": [
-						13.5,
 						0,
-						14.51,
-						12.5682
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum"
+					"texture": "#se_chrome",
+					"rotation": 90
 				},
 				"down": {
 					"uv": [
-						13.5,
 						0,
-						14.51,
-						12.5682
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante extérieure 6 [000]",
-			"from": [
-				2.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				3.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					3,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
+					"texture": "#se_chrome",
 					"rotation": 90
 				}
 			}
 		},
 		{
-			"name": "tambour ouest, jante extérieure 7 [000]",
+			"name": "tuyau en U, retour 2 [000]",
 			"from": [
-				2.49,
-				6.75,
-				1.7159
+				11.25,
+				4.5,
+				1.5
 			],
 			"to": [
-				3.5,
-				9.25,
-				14.2841
+				12.25,
+				5.5,
+				5
 			],
-			"rotation": {
-				"origin": [
-					3,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 56.25
-			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
 				"east": {
 					"uv": [
-						11,
 						0,
-						13.5,
-						12.5682
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum",
-					"rotation": 90
+					"texture": "#se_chrome"
 				},
 				"west": {
 					"uv": [
-						13.5,
 						0,
-						16,
-						12.5682
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum",
-					"rotation": 90
+					"texture": "#se_chrome"
 				},
 				"up": {
 					"uv": [
-						13.5,
 						0,
-						14.51,
-						12.5682
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum"
+					"texture": "#se_chrome",
+					"rotation": 90
 				},
 				"down": {
 					"uv": [
-						13.5,
 						0,
-						14.51,
-						12.5682
+						5,
+						3.5,
+						6
 					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante extérieure 8 [000]",
-			"from": [
-				2.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				3.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					3,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 78.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante médiane 1 [000]",
-			"from": [
-				4,
-				6.75,
-				1.7159
-			],
-			"to": [
-				4.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					4.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -78.75
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante médiane 2 [000]",
-			"from": [
-				4,
-				6.75,
-				1.7159
-			],
-			"to": [
-				4.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					4.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -56.25
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante médiane 3 [000]",
-			"from": [
-				4,
-				6.75,
-				1.7159
-			],
-			"to": [
-				4.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					4.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante médiane 4 [000]",
-			"from": [
-				4,
-				6.75,
-				1.7159
-			],
-			"to": [
-				4.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					4.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante médiane 5 [000]",
-			"from": [
-				4,
-				6.75,
-				1.7159
-			],
-			"to": [
-				4.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					4.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante médiane 6 [000]",
-			"from": [
-				4,
-				6.75,
-				1.7159
-			],
-			"to": [
-				4.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					4.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante médiane 7 [000]",
-			"from": [
-				4,
-				6.75,
-				1.7159
-			],
-			"to": [
-				4.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					4.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 56.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante médiane 8 [000]",
-			"from": [
-				4,
-				6.75,
-				1.7159
-			],
-			"to": [
-				4.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					4.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 78.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante intérieure 1 [000]",
-			"from": [
-				5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				5.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					5.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -78.75
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante intérieure 2 [000]",
-			"from": [
-				5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				5.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					5.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -56.25
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante intérieure 3 [000]",
-			"from": [
-				5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				5.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					5.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante intérieure 4 [000]",
-			"from": [
-				5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				5.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					5.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante intérieure 5 [000]",
-			"from": [
-				5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				5.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					5.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante intérieure 6 [000]",
-			"from": [
-				5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				5.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					5.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante intérieure 7 [000]",
-			"from": [
-				5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				5.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					5.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 56.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, jante intérieure 8 [000]",
-			"from": [
-				5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				5.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					5.25,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 78.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, fût 1 [000]",
-			"from": [
-				2.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				5.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					4,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -78.75
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, fût 2 [000]",
-			"from": [
-				2.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				5.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					4,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -56.25
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, fût 3 [000]",
-			"from": [
-				2.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				5.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					4,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, fût 4 [000]",
-			"from": [
-				2.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				5.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					4,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, fût 5 [000]",
-			"from": [
-				2.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				5.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					4,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, fût 6 [000]",
-			"from": [
-				2.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				5.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					4,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, fût 7 [000]",
-			"from": [
-				2.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				5.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					4,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 56.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour ouest, fût 8 [000]",
-			"from": [
-				2.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				5.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					4,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 78.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante extérieure 1 [000]",
-			"from": [
-				12.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				13.51,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					13,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -78.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"up": {
-					"uv": [
-						13.5,
-						0,
-						14.51,
-						12.5682
-					],
-					"texture": "#drum"
-				},
-				"down": {
-					"uv": [
-						13.5,
-						0,
-						14.51,
-						12.5682
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante extérieure 2 [000]",
-			"from": [
-				12.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				13.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					13,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -56.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante extérieure 3 [000]",
-			"from": [
-				12.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				13.51,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					13,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"up": {
-					"uv": [
-						13.5,
-						0,
-						14.51,
-						12.5682
-					],
-					"texture": "#drum"
-				},
-				"down": {
-					"uv": [
-						13.5,
-						0,
-						14.51,
-						12.5682
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante extérieure 4 [000]",
-			"from": [
-				12.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				13.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					13,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante extérieure 5 [000]",
-			"from": [
-				12.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				13.51,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					13,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"up": {
-					"uv": [
-						13.5,
-						0,
-						14.51,
-						12.5682
-					],
-					"texture": "#drum"
-				},
-				"down": {
-					"uv": [
-						13.5,
-						0,
-						14.51,
-						12.5682
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante extérieure 6 [000]",
-			"from": [
-				12.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				13.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					13,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante extérieure 7 [000]",
-			"from": [
-				12.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				13.51,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					13,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 56.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1.01,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"up": {
-					"uv": [
-						13.5,
-						0,
-						14.51,
-						12.5682
-					],
-					"texture": "#drum"
-				},
-				"down": {
-					"uv": [
-						13.5,
-						0,
-						14.51,
-						12.5682
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante extérieure 8 [000]",
-			"from": [
-				12.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				13.5,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					13,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 78.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						1,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						13.5,
-						0,
-						16,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante médiane 1 [000]",
-			"from": [
-				11.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				12,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					11.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -78.75
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante médiane 2 [000]",
-			"from": [
-				11.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				12,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					11.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -56.25
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante médiane 3 [000]",
-			"from": [
-				11.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				12,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					11.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante médiane 4 [000]",
-			"from": [
-				11.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				12,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					11.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante médiane 5 [000]",
-			"from": [
-				11.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				12,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					11.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante médiane 6 [000]",
-			"from": [
-				11.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				12,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					11.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante médiane 7 [000]",
-			"from": [
-				11.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				12,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					11.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 56.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante médiane 8 [000]",
-			"from": [
-				11.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				12,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					11.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 78.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante intérieure 1 [000]",
-			"from": [
-				10.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				11,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					10.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -78.75
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante intérieure 2 [000]",
-			"from": [
-				10.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				11,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					10.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -56.25
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante intérieure 3 [000]",
-			"from": [
-				10.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				11,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					10.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante intérieure 4 [000]",
-			"from": [
-				10.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				11,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					10.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante intérieure 5 [000]",
-			"from": [
-				10.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				11,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					10.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante intérieure 6 [000]",
-			"from": [
-				10.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				11,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					10.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante intérieure 7 [000]",
-			"from": [
-				10.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				11,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					10.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 56.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, jante intérieure 8 [000]",
-			"from": [
-				10.5,
-				6.75,
-				1.7159
-			],
-			"to": [
-				11,
-				9.25,
-				14.2841
-			],
-			"rotation": {
-				"origin": [
-					10.75,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 78.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						0.5,
-						2.5
-					],
-					"texture": "#drum"
-				},
-				"east": {
-					"uv": [
-						11,
-						0,
-						13.5,
-						12.5682
-					],
-					"texture": "#drum",
+					"texture": "#se_chrome",
 					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "tambour est, fût 1 [000]",
-			"from": [
-				10.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				13.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					12,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -78.75
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, fût 2 [000]",
-			"from": [
-				10.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				13.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					12,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -56.25
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, fût 3 [000]",
-			"from": [
-				10.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				13.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					12,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, fût 4 [000]",
-			"from": [
-				10.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				13.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					12,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": -11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, fût 5 [000]",
-			"from": [
-				10.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				13.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					12,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 11.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, fût 6 [000]",
-			"from": [
-				10.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				13.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					12,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				},
-				"south": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, fût 7 [000]",
-			"from": [
-				10.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				13.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					12,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 56.25
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
-				}
-			}
-		},
-		{
-			"name": "tambour est, fût 8 [000]",
-			"from": [
-				10.5,
-				6.875,
-				2.3443
-			],
-			"to": [
-				13.5,
-				9.125,
-				13.6557
-			],
-			"rotation": {
-				"origin": [
-					12,
-					8,
-					8
-				],
-				"axis": "x",
-				"angle": 78.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						3,
-						4,
-						5.25
-					],
-					"texture": "#drum"
 				}
 			}
 		}

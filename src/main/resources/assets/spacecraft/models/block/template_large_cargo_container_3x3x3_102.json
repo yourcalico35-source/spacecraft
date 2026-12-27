@@ -1,0 +1,140 @@
+{
+	"__comment": "Gabarit de la case 102 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "cadre bas [102]",
+			"from": [
+				0,
+				1,
+				0
+			],
+			"to": [
+				16,
+				7,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						9,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						16,
+						16
+					],
+					"texture": "#skin"
+				}
+			}
+		},
+		{
+			"name": "coffre [102]",
+			"from": [
+				0,
+				7,
+				0
+			],
+			"to": [
+				16,
+				16,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						9
+					],
+					"texture": "#wall"
+				}
+			}
+		},
+		{
+			"name": "nervure du dos 1 [102]",
+			"from": [
+				0,
+				7,
+				12
+			],
+			"to": [
+				1,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						1,
+						9
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						4,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "nervure du dos 2 [102]",
+			"from": [
+				15,
+				7,
+				12
+			],
+			"to": [
+				16,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						15,
+						0,
+						16,
+						9
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						15,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

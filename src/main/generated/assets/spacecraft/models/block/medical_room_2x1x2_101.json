@@ -1,0 +1,18 @@
+{
+  "parent": "spacecraft:block/template_medical_room_2x1x2_101",
+  "textures": {
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "poste": "spacecraft:block/medical_room_poste",
+    "scan": "spacecraft:block/medical_room_scan",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_grate": "spacecraft:block/se_grate",
+    "se_hazard": "spacecraft:block/se_hazard",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_port": "spacecraft:block/se_port"
+  }
+}

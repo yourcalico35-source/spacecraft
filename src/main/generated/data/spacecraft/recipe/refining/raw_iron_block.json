@@ -1,0 +1,9 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": "minecraft:raw_iron_block",
+  "result": {
+    "id": "minecraft:iron_ingot"
+  },
+  "time": 360,
+  "yield": 9.0
+}

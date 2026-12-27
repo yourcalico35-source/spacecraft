@@ -1,6 +1,7 @@
 package com.spacecraft.content.recipe;
 
 import com.spacecraft.registry.ModRecipes;
+import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -8,6 +9,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.function.Predicate;
 import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -43,7 +45,17 @@ public final class MachineRecipes {
 	}
 
 	public static boolean isRefinable(Level level, ItemStack stack) {
-		return !stack.isEmpty() && index(level).refinable().contains(stack.getItem()) && refining(level, stack).isPresent();
+		return refinable(level).test(stack);
+	}
+
+	/**
+	 * {@link #isRefinable} pour un parcours de beaucoup de piles (réseau de convoyeurs) : l'index est cherché ici, une fois, et la plupart
+	 * des piles sont écartées sur leur seul objet. À refaire à chaque parcours, jamais à garder : un rechargement des datapacks change les
+	 * recettes.
+	 */
+	public static Predicate<ItemStack> refinable(Level level) {
+		Set<Item> items = index(level).refinable();
+		return stack -> items.contains(stack.getItem()) && refining(level, stack).isPresent();
 	}
 
 	/** Vrai si l'objet est un ingrédient d'une recette d'assemblage (de base seulement si {@code basicOnly}). */
@@ -93,7 +105,8 @@ public final class MachineRecipes {
 					}
 				}
 			}
-			return new ItemIndex(Set.copyOf(refinable), Set.copyOf(ingredients), Set.copyOf(basicIngredients));
+			// Par identité (un objet du registre est unique) : lu pour chaque emplacement d'un réseau de convoyeurs.
+			return new ItemIndex(new ReferenceOpenHashSet<>(refinable), new ReferenceOpenHashSet<>(ingredients), new ReferenceOpenHashSet<>(basicIngredients));
 		}
 	}
 

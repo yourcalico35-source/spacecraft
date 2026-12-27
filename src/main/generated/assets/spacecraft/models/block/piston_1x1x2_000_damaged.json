@@ -1,0 +1,17 @@
+{
+  "parent": "spacecraft:block/template_piston_1x1x2_000",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "gland": "spacecraft:block/piston_gland_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_copper": "spacecraft:block/se_copper_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_port": "spacecraft:block/se_port_damaged",
+    "sleeve": "spacecraft:block/piston_sleeve_damaged"
+  }
+}

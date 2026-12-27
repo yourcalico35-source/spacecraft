@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "spacecraft:block/gravity_generator_front",
-    "side": "spacecraft:block/gravity_generator_side",
-    "top": "spacecraft:block/gravity_generator_top"
-  }
-}

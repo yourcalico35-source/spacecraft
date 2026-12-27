@@ -74,16 +74,42 @@ class ModelQuadBudgetTest {
 	private static final String CONNECTED_TYPE = "spacecraft:connected";
 	/**
 	 * Plafonds par bloc en quads d'identité (B4) : 1,25 × l'estimation de REFONTE_BLOCS_PLAN.md tant que le bloc n'est pas refait,
-	 * puis 1,25 × la mesure à l'installation de son modèle Blockbench validé (arrondi au quad supérieur) : kit de survie 1 257,
-	 * batterie 2 400, batterie avancée 4 860, petit réacteur 2 845, gros réacteur 3 701, raffinerie 2 253, poste de pilotage 1 620
-	 * (COCKPIT_L_DESIGN §6 : 6 cases, 540 quads cuits par palier détaillé ; plafond estimé d'avant, 2 700), trieur de convoyeurs 429
-	 * (fiche 10 : 143 quads par palier détaillé, trois paliers), commande à distance 282 (fiche 11 : 94 quads par palier détaillé) et
-	 * caméra 222 (fiche 12 : 74 quads par palier détaillé).
+	 * puis 1,25 × la mesure à l'installation de son modèle Blockbench validé (arrondi au quad supérieur). Les 18 anciens blocs redessinés
+	 * le 2026-12-24 : kit de survie 522, batterie 894, batterie avancée 2 076, petit réacteur 1 655, gros réacteur 2 532, raffinerie 2 112,
+	 * cockpit et cabine passager 1 203 chacun, siège de pilotage 368, siège passager 320, trieur de convoyeurs 297, petit atmosphérique 666,
+	 * grand 1 212, petit ionique 609, gros 1 263, petit hydrogène 723, gros 1 401 ; commande à distance 285 et caméra 267, qui gardent leur
+	 * plafond d'avant, plus bas que 1,25 × la mesure. L'assembleur, refait le 2026-12-23, mesure 1 422 : il garde son plafond
+	 * d'estimation, plus bas que 1,25 × la mesure. Les 24 blocs d'une case en relief du même jour : mesures dans GUIDE_STYLE §8.
+	 * Blocs agrandis (BLOCS_GRANDE_TAILLE_DESIGN) : réservoir d'oxygène 654, réservoir d'hydrogène 636,
+	 * générateur O2/H2 870, moteur à hydrogène 834, balise 465, antenne 948, salle médicale 948, panneau solaire 447, panneau solaire
+	 * avancé 444, grand conteneur 1 230, foreuse 807, soudeuse 753, meuleuse 711,
+	 * lance-missiles 651, train d'atterrissage 597, piston 378.
 	 */
-	private static final Map<String, Integer> BLOCK_CAPS = Map.ofEntries(Map.entry("survival_kit", 1_572), Map.entry("battery", 3_000),
-		Map.entry("advanced_battery", 6_075), Map.entry("small_reactor", 3_557), Map.entry("large_reactor", 4_627),
-		Map.entry("assembler", 1_688), Map.entry("refinery", 2_817), Map.entry("cockpit", 2_025), Map.entry("conveyor_sorter", 537),
-		Map.entry("remote_control", 353), Map.entry("camera", 278));
+	private static final Map<String, Integer> BLOCK_CAPS = Map.ofEntries(Map.entry("survival_kit", 653), Map.entry("battery", 1_118),
+		Map.entry("advanced_battery", 2_595), Map.entry("small_reactor", 2_069), Map.entry("large_reactor", 3_165),
+		Map.entry("assembler", 1_688), Map.entry("refinery", 2_640), Map.entry("cockpit", 1_504), Map.entry("conveyor_sorter", 372),
+		Map.entry("remote_control", 353), Map.entry("camera", 278),
+		Map.entry("passenger_cabin", 1_504), Map.entry("pilot_seat", 460), Map.entry("passenger_seat", 400),
+		Map.entry("atmospheric_thruster", 833), Map.entry("large_atmospheric_thruster", 1_515), Map.entry("ion_thruster", 762),
+		Map.entry("large_ion_thruster", 1_579), Map.entry("hydrogen_thruster", 904), Map.entry("large_hydrogen_thruster", 1_752),
+		// Blocs d'une case en relief (2026-12-23) : 1,25 × la mesure.
+		Map.entry("small_cargo_container", 462), Map.entry("conveyor_junction", 315), Map.entry("connector", 1_534),
+		Map.entry("merge_block", 688), Map.entry("air_vent", 458), Map.entry("gyroscope", 728), Map.entry("gravity_generator", 893),
+		Map.entry("interior_light", 288), Map.entry("gatling_gun", 593), Map.entry("magnetic_plate", 269), Map.entry("rotor", 323),
+		Map.entry("rotor_head", 334), Map.entry("hinge", 240), Map.entry("hinge_head", 304), Map.entry("piston_head", 192),
+		Map.entry("wheel_suspension_1x1", 319), Map.entry("wheel_suspension_2x2", 319), Map.entry("wheel_suspension_3x3", 319),
+		Map.entry("programmable_block", 613), Map.entry("timer_block", 550), Map.entry("sensor", 482), Map.entry("event_controller", 519),
+		Map.entry("button_panel", 1_224), Map.entry("projector", 738),
+		// Écrans des programmes : 225, 300 et 445 mesurés à l'installation de leurs modèles validés (2026-12-25).
+		Map.entry("screen_1x1", 282), Map.entry("screen_2x1", 375), Map.entry("screen_3x2", 557),
+		// Successeurs des anciens blocs d'une case (2026-12-23) : 1,25 × la mesure, bloc par bloc à leur activation.
+		Map.entry("oxygen_tank_1x2x1", 818), Map.entry("hydrogen_tank_1x2x1", 795),
+		Map.entry("oxygen_hydrogen_generator_1x2x1", 1_088), Map.entry("hydrogen_engine_1x1x2", 1_043), Map.entry("beacon_1x2x1", 582),
+		Map.entry("antenna_1x6x2", 1_185), Map.entry("medical_room_2x1x2", 1_185), Map.entry("solar_panel_4x2x1", 559),
+		Map.entry("advanced_solar_panel_4x2x1", 555), Map.entry("large_cargo_container_3x3x3", 1_538),
+		Map.entry("ship_drill_1x1x3", 1_009), Map.entry("ship_welder_1x1x2", 942), Map.entry("ship_grinder_1x1x2", 889),
+		Map.entry("missile_launcher_1x1x2", 814), Map.entry("landing_gear_1x3x2", 747), Map.entry("piston_1x1x2", 473),
+		Map.entry("gatling_turret_3x3x3", 649), Map.entry("missile_turret_3x3x3", 649));
 	/**
 	 * Quads distincts des états qui ne sont pas du mod, mesurés par {@code MultiCellBudget} en vanilla (clé
 	 * {@code outside_mod.vanilla}) ; le test client échoue si sa mesure s'en écarte, ce fichier se remesure alors.

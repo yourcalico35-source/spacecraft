@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_screen_2x1_000",
+  "textures": {
+    "cadre": "spacecraft:block/screen_2x1_cadre_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "dalle": "spacecraft:block/screen_2x1_dalle_partial",
+    "eteinte": "spacecraft:block/screen_2x1_eteinte_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/se_plate_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_plate": "spacecraft:block/se_plate_partial"
+  }
+}

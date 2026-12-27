@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/gravity_generator"
+    "model": "spacecraft:block/gravity_generator_item"
   }
 }

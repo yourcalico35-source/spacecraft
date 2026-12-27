@@ -11,6 +11,7 @@ import com.spacecraft.grid.staticgrid.StaticGridManager;
 import com.spacecraft.logic.LogicPermissions;
 import com.spacecraft.pressure.AirtightBlock;
 import com.spacecraft.pressure.PressureSettings;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.ship.interact.ShipPlaceContext;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -167,9 +168,9 @@ public class SlidingDoorBlock extends SEEntityBlock implements AirtightBlock, Mu
 		return PressureSettings.doorPhaseTicks;
 	}
 
-	/** Hauteur du son d'ouverture et de fermeture. */
-	public float soundPitch() {
-		return 1.1F;
+	/** Son de la porte qui s'ouvre ({@code open}) ou se ferme : il dure la course du panneau et se lance dès l'ordre. */
+	public SESound moveSound(boolean open) {
+		return open ? SESound.SLIDING_DOOR_OPEN : SESound.SLIDING_DOOR_CLOSE;
 	}
 
 	/** Deux blocs sont-ils de la même porte (même bloc, même axe de panneau) ? Voir {@link DoorGroups}. */
@@ -388,6 +389,11 @@ public class SlidingDoorBlock extends SEEntityBlock implements AirtightBlock, Mu
 	}
 
 	/** Moitié haute d'une porte de 2 blocs : aucune block entity (la porte n'en a qu'une, celle de sa moitié basse). */
+	@Override
+	protected boolean hasBlockEntity(BlockState state) {
+		return half(state) != DoorHalf.UPPER;
+	}
+
 	@Override
 	public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
 		return half(state) == DoorHalf.UPPER ? null : new SlidingDoorBlockEntity(pos, state);

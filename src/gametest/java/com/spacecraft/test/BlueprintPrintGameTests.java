@@ -2,6 +2,7 @@ package com.spacecraft.test;
 
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.api.BlueprintMarketApi;
 import com.spacecraft.blueprint.BlueprintData;
@@ -117,10 +118,10 @@ public class BlueprintPrintGameTests {
 	private static final String NO_GRAVITY = TopologyTests.NO_GRAVITY;
 	private static final String CLEARANCE = "spacecraft-test:earth_clearance";
 	private static final String SHIP_PERF = TopologyTests.SHIP_PERF;
-	private static final String PRINT = "command.spacecraft.blueprint.print.";
+	static final String PRINT = "command.spacecraft.blueprint.print.";
 	private static final String NOT_FOUND = "command.spacecraft.blueprint.not_found";
 	private static final String LIMIT_REACHED = "message.spacecraft.ship.limit.reached";
-	private static final String COMMAND = "spacecraft blueprint print";
+	static final String COMMAND = "spacecraft blueprint print";
 
 	// --- Aides -----------------------------------------------------------------------------------------------
 
@@ -159,7 +160,7 @@ public class BlueprintPrintGameTests {
 	}
 
 	/** Plan rangé au dépôt des envois au nom de {@code owner}, sous son identifiant dérivé, comme un envoi d'un joueur distant. */
-	private static BlueprintData uploaded(GameTestHelper helper, Scene scene, UUID owner, BlueprintData source) {
+	static BlueprintData uploaded(GameTestHelper helper, Scene scene, UUID owner, BlueprintData source) {
 		BlueprintData data = source.withId(BlueprintIds.uploadId(owner, bytes(source)));
 		UploadedBlueprints.StoreResult result = UploadedBlueprints.get(server(helper)).store(owner, data, bytes(data));
 		helper.assertTrue(result instanceof UploadedBlueprints.StoreResult.Stored, "plan envoyé rangé : " + result);
@@ -176,18 +177,18 @@ public class BlueprintPrintGameTests {
 		return data;
 	}
 
-	private static ItemStack written(BlueprintData data) {
+	static ItemStack written(BlueprintData data) {
 		ItemStack stack = new ItemStack(ModItems.BLUEPRINT);
 		stack.set(ModDataComponents.BLUEPRINT, new BlueprintRef(data.id(), data.name(), data.blockCount()));
 		return stack;
 	}
 
-	private static void hold(ServerPlayer player, ItemStack stack) {
+	static void hold(ServerPlayer player, ItemStack stack) {
 		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
 	}
 
 	/** Commande tapée sur cette source : résultat du répartiteur, −1 pour une erreur de syntaxe. */
-	private static int run(CommandSourceStack source, String command) {
+	static int run(CommandSourceStack source, String command) {
 		try {
 			return source.getServer().getCommands().getDispatcher().execute(command, source);
 		} catch (CommandSyntaxException e) {
@@ -200,16 +201,16 @@ public class BlueprintPrintGameTests {
 		source.getServer().getCommands().performPrefixedCommand(source, command);
 	}
 
-	private static String at(BlockPos pos) {
+	static String at(BlockPos pos) {
 		return pos.getX() + " " + pos.getY() + " " + pos.getZ();
 	}
 
-	private static Set<UUID> ships(ServerLevel level) {
+	static Set<UUID> ships(ServerLevel level) {
 		return ShipManager.get(level).ships().stream().map(ShipEntity::getUUID).collect(Collectors.toSet());
 	}
 
 	/** Vaisseaux chargés du niveau absents de {@code before}. */
-	private static List<ShipEntity> created(ServerLevel level, Set<UUID> before) {
+	static List<ShipEntity> created(ServerLevel level, Set<UUID> before) {
 		return ShipManager.get(level).ships().stream().filter(ship -> !before.contains(ship.getUUID()) && !ship.isRemoved()).toList();
 	}
 
@@ -219,18 +220,18 @@ public class BlueprintPrintGameTests {
 		return scene.keep(fresh.getFirst());
 	}
 
-	private static void assertNoneCreated(GameTestHelper helper, ServerLevel level, Set<UUID> before, String what) {
+	static void assertNoneCreated(GameTestHelper helper, ServerLevel level, Set<UUID> before, String what) {
 		List<ShipEntity> fresh = created(level, before);
 		fresh.forEach(ShipEntity::discard);
 		helper.assertTrue(fresh.isEmpty(), what + " : vaisseau créé malgré le refus (" + fresh.size() + ")");
 	}
 
 	/** Le joueur a reçu un message de clé {@code key} (à n'importe quelle profondeur : {@code sendFailure} emballe le message). */
-	private static void assertTold(GameTestHelper helper, Probe player, String key, String what) {
+	static void assertTold(GameTestHelper helper, Probe player, String key, String what) {
 		helper.assertTrue(player.told(key), what + " : message « " + key + " » attendu, reçus : " + describe(player.messages));
 	}
 
-	private static String describe(List<Component> messages) {
+	static String describe(List<Component> messages) {
 		return messages.stream().map(BlueprintPrintGameTests::flatten).collect(Collectors.joining(" | "));
 	}
 
@@ -261,7 +262,7 @@ public class BlueprintPrintGameTests {
 	}
 
 	/** Premier élément de clé {@code key} dans les messages reçus (arguments et suites compris), ou null. */
-	private static @Nullable TranslatableContents find(List<Component> messages, String key) {
+	static @Nullable TranslatableContents find(List<Component> messages, String key) {
 		for (Component message : messages) {
 			TranslatableContents found = ShipLimitGameTests.find(message, key);
 			if (found != null) {
@@ -1141,11 +1142,11 @@ public class BlueprintPrintGameTests {
 
 	// --- 8. Têtes d'articulation ---------------------------------------------------------------------------------------------
 
-	/** Plan d'un rotor sur un pont : pont 3 × 1 × 3, base en (1, 1, 1) tournée vers {@code facing}, batterie et cargo à côté. */
-	private static ShipBlockStorage rotorDeck(Direction facing) {
+	/** Plan d'une articulation sur un pont : pont 3 × 1 × 3, base en (1, 1, 1) tournée vers {@code facing}, batterie et cargo à côté. */
+	private static ShipBlockStorage jointDeck(Block block, Direction facing) {
 		ShipBlockStorage storage = new ShipBlockStorage();
 		TopologyTests.box(storage, BlockPos.ZERO, new BlockPos(2, 0, 2), TopologyTests.armor());
-		storage.setBlockState(JointTests.SHIP_BASE, JointTests.base(ModBlocks.ROTOR, facing));
+		JointTests.putBase(storage, JointTests.SHIP_BASE, block, facing);
 		storage.setBlockState(new BlockPos(0, 1, 1), ModBlocks.BATTERY.defaultBlockState());
 		storage.setBlockState(new BlockPos(2, 1, 1), ModBlocks.SMALL_CARGO_CONTAINER.defaultBlockState());
 		return storage;
@@ -1158,12 +1159,22 @@ public class BlueprintPrintGameTests {
 	 */
 	@GameTest(environment = NO_GRAVITY, structure = TopologyTests.WIDE, maxTicks = 20)
 	public void jointHeadsRecreated(GameTestHelper helper) {
+		jointHeadsRecreated(helper, ModBlocks.ROTOR, "joint");
+	}
+
+	/** Même chose avec un piston à sa vraie taille : une seule tête, devant sa case avant ; sa case arrière n'en réserve pas. */
+	@GameTest(environment = NO_GRAVITY, structure = TopologyTests.WIDE, maxTicks = 20)
+	public void sizedPistonHeadsRecreated(GameTestHelper helper) {
+		jointHeadsRecreated(helper, ModBlocks.PISTON_1X1X2, "sizedjoint");
+	}
+
+	private static void jointHeadsRecreated(GameTestHelper helper, Block block, String name) {
 		Scene scene = new Scene(helper);
 		ServerLevel level = helper.getLevel();
 		MinecraftServer server = server(helper);
-		Probe player = scene.player("joint", GameType.CREATIVE, new BlockPos(1, 1, 1), true);
-		BlueprintData up = uploaded(helper, scene, player.getUUID(), plan(planName("Rotor"), player.getUUID(), rotorDeck(Direction.UP)));
-		BlueprintData north = uploaded(helper, scene, player.getUUID(), plan(planName("RotorN"), player.getUUID(), rotorDeck(Direction.NORTH)));
+		Probe player = scene.player(name, GameType.CREATIVE, new BlockPos(1, 1, 1), true);
+		BlueprintData up = uploaded(helper, scene, player.getUUID(), plan(planName("Rotor"), player.getUUID(), jointDeck(block, Direction.UP)));
+		BlueprintData north = uploaded(helper, scene, player.getUUID(), plan(planName("RotorN"), player.getUUID(), jointDeck(block, Direction.NORTH)));
 		BlockPos blockedSupport = helper.absolutePos(new BlockPos(4, 3, 10));
 		// Tête de la base tournée vers le haut : case (1, 2, 1) du plan, au-dessus de la boîte.
 		BlockPos headWorld = blockedSupport.offset(0, 3, 0);
@@ -1198,7 +1209,8 @@ public class BlueprintPrintGameTests {
 			ShipEntity turnedShip = turned.stream().filter(s -> s.getStorage().blockCount() == north.blockCount()).findFirst().orElseThrow();
 			BlockPos baseLocal = null;
 			for (BlockPos pos : BlockPos.betweenClosed(BlockPos.ZERO, new BlockPos(2, 1, 2))) {
-				if (turnedShip.getStorage().getBlockState(pos).is(ModBlocks.ROTOR)) {
+				BlockState state = turnedShip.getStorage().getBlockState(pos);
+				if (state.is(block) && !MultiCellBlock.isSecondary(state)) {
 					baseLocal = pos.immutable();
 				}
 			}
@@ -1383,7 +1395,7 @@ public class BlueprintPrintGameTests {
 		scene.once(() -> {
 			ServerLevel level = helper.getLevel();
 			Probe op = scene.player("tetezone", GameType.CREATIVE, new BlockPos(1, 1, 1), true);
-			ShipBlockStorage storage = rotorDeck(Direction.UP);
+			ShipBlockStorage storage = jointDeck(ModBlocks.ROTOR, Direction.UP);
 			storage.setBlockState(new BlockPos(0, 1, 0), TopologyTests.armor());
 			storage.setBlockState(new BlockPos(0, 2, 0), TopologyTests.armor());
 			BlueprintData data = uploaded(helper, scene, op.getUUID(), plan(planName("TeteZone"), op.getUUID(), storage));
@@ -1710,7 +1722,7 @@ public class BlueprintPrintGameTests {
 	/** Joueurs dont un mod de protection refuse la casse (écouteur de test). */
 	private static final Set<UUID> DENY_BREAK = ConcurrentHashMap.newKeySet();
 	/** Case (monde) où un mod de protection refuse la casse à un joueur suivi, et elle seule (écouteur de test). */
-	private static final Map<UUID, BlockPos> DENY_BREAK_AT = new ConcurrentHashMap<>();
+	static final Map<UUID, BlockPos> DENY_BREAK_AT = new ConcurrentHashMap<>();
 	/** Pour chaque casse demandée à un joueur suivi : était-elle marquée comme simulée ({@code ShipProtection.simulating}) ? */
 	private static final Map<UUID, List<Boolean>> BREAKS_SEEN = new ConcurrentHashMap<>();
 	/** Objets en main vus par un mod de protection au clic simulé, par joueur suivi (écouteur de test). */
@@ -1718,7 +1730,7 @@ public class BlueprintPrintGameTests {
 	private static boolean protectionListeners;
 
 	/** Écouteurs de protection de test (une fois par serveur de test ; sans effet hors des joueurs suivis). */
-	private static synchronized void listenProtection() {
+	static synchronized void listenProtection() {
 		if (protectionListeners) {
 			return;
 		}
@@ -1826,9 +1838,9 @@ public class BlueprintPrintGameTests {
 	// --- 13. Coût ------------------------------------------------------------------------------------------------------------
 
 	/** Borne d'une impression au premier tour (à froid, ms), contrôles, création, block entities et contenu compris. */
-	private static final long PRINT_COLD_BUDGET_MS = 250;
+	static final long PRINT_COLD_BUDGET_MS = 250;
 	/** Borne d'une impression au second tour (à chaud, ms), même mesure. */
-	private static final long PRINT_WARM_BUDGET_MS = 150;
+	static final long PRINT_WARM_BUDGET_MS = 150;
 	/** Côté du cadre d'arêtes du banc de la boîte large (64³ = 262 144 cases, le volume borné des impressions). */
 	private static final int FRAME_SIDE = 64;
 	/** Ticks de repos entre l'eau posée (lumière recalculée) et la mesure. */

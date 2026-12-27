@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
+import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -30,7 +31,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -57,6 +60,25 @@ public final class ConstructibleBehaviour {
 	public static VoxelShape occlusionShape(BlockState state, Supplier<VoxelShape> normal) {
 		BuildStage stage = BuildStage.of(state);
 		return stage == BuildStage.FRAME || stage == BuildStage.PARTIAL ? Shapes.empty() : normal.get();
+	}
+
+	/**
+	 * Cube en relief : modèle sans occlusion ({@code noOcclusion} : les faces des voisins restent dessinées), mais collision en cube
+	 * plein. La caméra le traite comme le cube plein qu'il était ; la lumière y entre ({@link #lightDampening}).
+	 */
+	public static boolean isReliefCube(BlockState state) {
+		return !state.canOcclude() && Block.isShapeFullBlock(state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
+	}
+
+	/**
+	 * Atténuation de la lumière : 1 pour tout cube en relief ({@link #isReliefCube}), à tous les paliers, comme une case
+	 * {@code lightPassing} d'un bloc à empreinte ; règle vanilla ({@code normal}) sinon. Éclairage lissé coupé, vanilla et Sodium éclairent
+	 * une face en retrait ou inclinée par la lumière de la case du bloc lui-même : fermée à la lumière, cette case les rendrait noires en
+	 * plein jour, comme le dessus du bloc voisin que l'on voit sous le relief. Sans effet sur la collision, l'étanchéité, l'étouffement
+	 * ni les faces porteuses.
+	 */
+	public static int lightDampening(BlockState state, IntSupplier normal) {
+		return isReliefCube(state) ? 1 : normal.getAsInt();
 	}
 
 	/**

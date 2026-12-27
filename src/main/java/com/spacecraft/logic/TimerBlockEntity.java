@@ -7,11 +7,14 @@ import com.spacecraft.grid.GridContext;
 import com.spacecraft.logic.config.ConfigField;
 import com.spacecraft.logic.config.ConfigSchema;
 import com.spacecraft.logic.config.ConfigValue;
+import com.spacecraft.logic.config.CopyableSettings;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.registry.ModMenus;
+import java.util.List;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -47,6 +50,9 @@ public class TimerBlockEntity extends LogicBlockEntity {
 	public static final int FIELD_START = 17;
 	public static final int FIELD_STOP = 18;
 	public static final int FIELD_TRIGGER = 19;
+	/** Jamais les trois boutons ; la minuterie est arrêtée par le collage ({@link #settingsPasted}). */
+	private static final CopyableSettings COPYABLE = new CopyableSettings(List.of(), List.of(FIELD_DELAY),
+		List.of("gui.spacecraft.config.copy.actions"), "gui.spacecraft.config.paste_timer");
 
 	private final TimerState timer = new TimerState(LogicSettings.timerMinTicks * 5);
 	/** Déclenchements depuis le chargement (tests, débogage). */
@@ -161,7 +167,7 @@ public class TimerBlockEntity extends LogicBlockEntity {
 	 */
 	public boolean triggerNow(Agent agent) {
 		GridContext context = gridContext();
-		if (context == null || !isPowered() || !(level instanceof net.minecraft.server.level.ServerLevel serverLevel)
+		if (context == null || !isPowered() || !(level instanceof ServerLevel serverLevel)
 			|| failed && !byRealPlayer(agent)) {
 			return false;
 		}
@@ -254,6 +260,26 @@ public class TimerBlockEntity extends LogicBlockEntity {
 	@Override
 	public @Nullable ConfigValue configValue(int fieldId) {
 		return fieldId == FIELD_DELAY ? new ConfigValue.Num(timer.delay() / 20.0) : null;
+	}
+
+	@Override
+	public CopyableSettings copyable() {
+		return COPYABLE;
+	}
+
+	/**
+	 * Réglée par un collage : arrêtée, déclenchement armé et actions en attente oubliés (une boucle se relance par une action différée).
+	 * La liste collée ne part que si on le demande après.
+	 */
+	@Override
+	public void settingsPasted() {
+		if (level instanceof ServerLevel serverLevel) {
+			ActionService.cancelDeferred(serverLevel, this);
+		}
+		triggerAt = NOT_ARMED;
+		if (!stop()) {
+			setChanged();
+		}
 	}
 
 	@Override

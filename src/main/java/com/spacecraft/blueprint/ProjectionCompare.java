@@ -25,18 +25,22 @@ import org.jspecify.annotations.Nullable;
  *   <li>{@link Status#INDICATIVE} : case libre, bloc vanilla : affiché à titre indicatif, jamais posé par une soudeuse ;</li>
  *   <li>{@link Status#CONFLICT} : un autre bloc (ou le même mal orienté) occupe la case ;</li>
  *   <li>{@link Status#UNROTATABLE} : l'état du plan ne se tourne pas par la rotation choisie ;</li>
- *   <li>{@link Status#UNKNOWN} : case non chargée (rien n'est compté).</li>
+ *   <li>{@link Status#UNKNOWN} : case non chargée (rien n'est compté) ;</li>
+ *   <li>{@link Status#WAITING} : case d'une partie mobile dont la tête n'est pas encore là ({@link #waiting}).</li>
  * </ul>
+ * La tête d'une partie mobile ({@link ProjectedPlan.Cell#head}) est toujours construite ou à souder, jamais en conflit : c'est elle qui
+ * désigne la partie, et une tête rattachée avec un quart de tour garde son propre roulis.
+ *
  * Blocs « en trop » : blocs de la grille dans la boîte de la projection, hors des cases du plan, qui passent
  * {@link Rules#extra} (à bord : tout bloc ; dans le monde : nos blocs constructibles, pas le terrain).
  */
 public final class ProjectionCompare {
 	public enum Status {
-		BUILT, WELD, MISSING, FLOATING, INDICATIVE, CONFLICT, UNROTATABLE, UNKNOWN;
+		BUILT, WELD, MISSING, FLOATING, INDICATIVE, CONFLICT, UNROTATABLE, UNKNOWN, WAITING;
 
 		/** Case à construire ou à souder (comptée dans « restants »). */
 		public boolean remaining() {
-			return this == WELD || this == MISSING || this == FLOATING || this == CONFLICT || this == UNROTATABLE;
+			return this == WELD || this == MISSING || this == FLOATING || this == CONFLICT || this == UNROTATABLE || this == WAITING;
 		}
 
 		/** Case montrée par l'hologramme (rien de construit, ou un conflit). */
@@ -90,14 +94,29 @@ public final class ProjectionCompare {
 
 	/**
 	 * Bilan : cases du plan par état, blocs en trop ({@code extrasCounted} faux si la boîte dépassait le volume de recherche).
+	 *
+	 * @param waiting      cases des parties mobiles qui attendent leur tête
+	 * @param waitingParts nombre de ces parties
 	 */
 	public record Report(int total, int built, int weld, int missing, int floating, int indicative, int conflicts, int unrotatable, int unknown,
-		int extras, boolean extrasCounted) {
-		public static final Report EMPTY = new Report(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, true);
+		int extras, boolean extrasCounted, int waiting, int waitingParts) {
+		public static final Report EMPTY = new Report(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, true, 0, 0);
 
-		/** Cases restant à construire ou à souder (conflits compris : il faut d'abord retirer le bloc gênant). */
+		/** Bilan d'une grille de {@code blocks} blocs dont rien n'a encore été lu. */
+		public static Report unread(int blocks) {
+			return new Report(blocks, 0, 0, 0, 0, 0, 0, 0, blocks, 0, true, 0, 0);
+		}
+
+		/** Bilan des deux ensemble : les grilles d'un même plan. */
+		public Report plus(Report other) {
+			return new Report(total + other.total, built + other.built, weld + other.weld, missing + other.missing, floating + other.floating,
+				indicative + other.indicative, conflicts + other.conflicts, unrotatable + other.unrotatable, unknown + other.unknown,
+				extras + other.extras, extrasCounted && other.extrasCounted, waiting + other.waiting, waitingParts + other.waitingParts);
+		}
+
+		/** Cases restant à construire ou à souder (conflits compris : il faut d'abord retirer le bloc gênant ; parties en attente comprises). */
 		public int remaining() {
-			return weld + missing + floating + conflicts + unrotatable;
+			return weld + missing + floating + conflicts + unrotatable + waiting;
 		}
 
 		/** Toutes les cases constructibles du plan sont construites et complètes (les cases vanilla indicatives exclues). */
@@ -123,6 +142,9 @@ public final class ProjectionCompare {
 		BlockState real = reader.get(gridPos);
 		if (real == null) {
 			return Status.UNKNOWN;
+		}
+		if (cell.head()) {
+			return !rules.free().test(real) && BuildStage.isComplete(real) ? Status.BUILT : Status.WELD;
 		}
 		BlockState projected = cell.projected();
 		if (rules.free().test(real)) {
@@ -221,8 +243,29 @@ public final class ProjectionCompare {
 				}
 			});
 		}
-		return new Report(projection.plan().blockCount(), counts[Status.BUILT.ordinal()], counts[Status.WELD.ordinal()],
+		return new Report(projection.grid().blockCount(), counts[Status.BUILT.ordinal()], counts[Status.WELD.ordinal()],
 			counts[Status.MISSING.ordinal()], counts[Status.FLOATING.ordinal()], counts[Status.INDICATIVE.ordinal()],
-			counts[Status.CONFLICT.ordinal()], counts[Status.UNROTATABLE.ordinal()], counts[Status.UNKNOWN.ordinal()], extras[0], counted);
+			counts[Status.CONFLICT.ordinal()], counts[Status.UNROTATABLE.ordinal()], counts[Status.UNKNOWN.ordinal()], extras[0], counted, 0, 0);
+	}
+
+	/**
+	 * Bilan d'une partie mobile qui attend sa tête : il n'y a pas encore de grille à lire. Sa tête et ses cases constructibles restent à faire
+	 * ({@link Status#WAITING}), ses cases vanilla sont indicatives, comme partout.
+	 *
+	 * @param projection partie placée au repos ({@link BlueprintData#atRest})
+	 */
+	public static Report waiting(ProjectedPlan projection, Predicate<BlockState> constructible, @Nullable Visitor visitor) {
+		int[] waiting = new int[1];
+		projection.forEachCell((gridPos, cell) -> {
+			boolean toBuild = cell.head() || constructible.test(cell.planState());
+			if (toBuild) {
+				waiting[0]++;
+			}
+			if (visitor != null) {
+				visitor.cell(gridPos, cell, toBuild ? Status.WAITING : Status.INDICATIVE);
+			}
+		});
+		int total = projection.grid().blockCount();
+		return new Report(total, 0, 0, 0, 0, total - waiting[0], 0, 0, 0, 0, true, waiting[0], 1);
 	}
 }

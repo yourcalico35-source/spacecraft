@@ -23,6 +23,7 @@ public class PlayerImpactDedicatedClientGameTest implements FabricClientGameTest
 			PlayerImpactScenario.run(context, server, () -> connection.waitForChunksRender(), "choc_dedie");
 			context.waitTicks(10);
 			PlayerImpactScenario.expect(ZeroGravityDriftScenario.connected(context), "le client a été déconnecté du serveur dédié");
+			DriftWitness.assertHonest(server, "chocs du personnage");
 			SpaceCraft.LOGGER.info("[ImpactTest] serveur dédié : scénario complet, toujours connecté");
 		}
 	}

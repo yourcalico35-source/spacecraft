@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/gatling_turret"
+    "model": "spacecraft:block/gatling_turret_3x3x3_item"
   }
 }

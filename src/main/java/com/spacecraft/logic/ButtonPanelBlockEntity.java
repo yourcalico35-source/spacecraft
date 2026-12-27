@@ -10,16 +10,18 @@ import com.spacecraft.grid.GridContext;
 import com.spacecraft.logic.config.ConfigField;
 import com.spacecraft.logic.config.ConfigSchema;
 import com.spacecraft.logic.config.ConfigValue;
+import com.spacecraft.logic.config.CopyableSettings;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.registry.ModMenus;
+import com.spacecraft.registry.SESound;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,6 +50,9 @@ public class ButtonPanelBlockEntity extends LogicBlockEntity {
 	/** Libellés 16 à 19, puis « utilisable par tous ». */
 	public static final int FIELD_LABEL = 16;
 	public static final int FIELD_ANYONE = 20;
+	/** Tous ses champs : libellés et « utilisable par tous ». */
+	private static final CopyableSettings COPYABLE = CopyableSettings.own(IntStream.rangeClosed(FIELD_LABEL, FIELD_ANYONE).boxed().toList(),
+		"gui.spacecraft.config.copy.actions");
 
 	/** Résultat d'un appui (tests). */
 	public enum Press {
@@ -157,19 +162,19 @@ public class ButtonPanelBlockEntity extends LogicBlockEntity {
 		boolean own = agent instanceof Agent.PlayerAgent;
 		if (!own && !anyone || !LogicPermissions.mayUse(player, context, gridPos(), anyone)) {
 			player.sendOverlayMessage(Component.translatable("message.spacecraft.button.denied"));
-			context.playSound(gridPos(), SoundEvents.STONE_BUTTON_CLICK_OFF, 0.3F, 0.5F);
+			SESound.BUTTON_DENY.play(context, gridPos());
 			return Press.DENIED;
 		}
 		if (!isPowered()) {
 			player.sendOverlayMessage(Component.translatable("message.spacecraft.logic.unpowered"));
-			context.playSound(gridPos(), SoundEvents.STONE_BUTTON_CLICK_OFF, 0.3F, 0.5F);
+			SESound.BUTTON_DENY.play(context, gridPos());
 			return Press.UNPOWERED;
 		}
 		presses++;
 		lastButton = button;
 		pressedTicks = PRESSED_TICKS;
 		showPressed(context, button);
-		context.playSound(gridPos(), SoundEvents.STONE_BUTTON_CLICK_ON, 0.4F, 1.3F);
+		SESound.BUTTON_ACCEPT.play(context, gridPos());
 		int accepted;
 		try {
 			accepted = ActionService.performAll(context, agent, actionList(button));
@@ -227,6 +232,11 @@ public class ButtonPanelBlockEntity extends LogicBlockEntity {
 			return new ConfigValue.Text(labels[fieldId - FIELD_LABEL]);
 		}
 		return fieldId == FIELD_ANYONE ? new ConfigValue.Bool(anyone) : null;
+	}
+
+	@Override
+	public CopyableSettings copyable() {
+		return COPYABLE;
 	}
 
 	@Override

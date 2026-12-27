@@ -1,10 +1,12 @@
 package com.spacecraft.content.item;
 
 import com.spacecraft.core.RateLimiter;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.core.definition.ConstructionDefinitions;
 import com.spacecraft.network.payload.ConstructionShortcutPayload;
 import com.spacecraft.registry.ModDataComponents;
 import com.spacecraft.registry.ModItems;
+import com.spacecraft.registry.SESound;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -155,9 +157,9 @@ public final class ConstructionShortcuts {
 
 	/** Son d'interface pour ce seul joueur : clic (accepté) ou note grave (refusé). */
 	private static void feedback(ServerPlayer player, boolean accepted) {
-		Holder<SoundEvent> sound = accepted ? SoundEvents.UI_BUTTON_CLICK : SoundEvents.NOTE_BLOCK_BASS;
+		Holder<SoundEvent> sound = accepted ? SESound.UI_CLICK.holder() : SoundEvents.NOTE_BLOCK_BASS;
 		player.connection.send(new ClientboundSoundPacket(sound, SoundSource.UI, player.getX(), player.getEyeY(), player.getZ(),
-			accepted ? 0.3F : 0.6F, accepted ? 1.0F : 0.6F, player.getRandom().nextLong()));
+			accepted ? SESound.UI_CLICK.volume() : 0.6F, accepted ? SESound.UI_CLICK.pitch() : 0.6F, player.getRandom().nextLong()));
 	}
 
 	/** Joueur vivant, hors spectateur, sans menu de conteneur ouvert (la palette est un écran client, sans menu). */
@@ -171,7 +173,7 @@ public final class ConstructionShortcuts {
 	 * principal (refus si plein).
 	 */
 	public static Outcome create(ServerPlayer player, int slot, Identifier blockId) {
-		Block block = BuiltInRegistries.BLOCK.getOptional(blockId).orElse(null);
+		Block block = BuiltInRegistries.BLOCK.getOptional(blockId).map(BlockSuccessors::current).orElse(null);
 		if (!Inventory.isHotbarSlot(slot) || block == null || !ConstructionDefinitions.isInPalette(block)) {
 			return Outcome.INVALID;
 		}

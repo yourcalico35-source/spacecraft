@@ -23,6 +23,8 @@ public class ButtonPanelScreen extends LogicBlockScreen {
 	private static final int BOX_W = 120;
 
 	private final List<EditBox> labels = new ArrayList<>();
+	/** Libellés écrits dans les cases par l'écran : tout autre texte vient du joueur. */
+	private final String[] shownLabels = new String[ButtonPanelBlockEntity.BUTTONS];
 
 	public ButtonPanelScreen(LogicBlockMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);
@@ -78,9 +80,9 @@ public class ButtonPanelScreen extends LogicBlockScreen {
 			EditBox box = new EditBox(font, leftPos + boxX(i), topPos + boxY(i), BOX_W, 12, Component.translatable("gui.spacecraft.button.label." + i));
 			box.setMaxLength(ButtonPanelBlockEntity.LABEL_MAX);
 			box.setHint(Component.translatable("gui.spacecraft.button.label_hint", i + 1));
-			box.setValue(label(i));
 			addRenderableWidget(box);
 			labels.add(box);
+			showLabel(i);
 		}
 	}
 
@@ -88,9 +90,14 @@ public class ButtonPanelScreen extends LogicBlockScreen {
 	protected void onStateRead() {
 		for (int i = 0; i < labels.size(); i++) {
 			if (!labels.get(i).isFocused()) {
-				labels.get(i).setValue(label(i));
+				showLabel(i);
 			}
 		}
+	}
+
+	private void showLabel(int index) {
+		labels.get(index).setValue(label(index));
+		shownLabels[index] = labels.get(index).getValue();
 	}
 
 	@Override
@@ -112,14 +119,22 @@ public class ButtonPanelScreen extends LogicBlockScreen {
 			return true;
 		}
 		if (inArea(WIDTH - PAD - 110, ROW3, 110, 12, event.x(), event.y())) {
-			for (int i = 0; i < labels.size(); i++) {
-				if (!labels.get(i).getValue().equals(label(i))) {
-					send(ButtonPanelBlockEntity.FIELD_LABEL + i, new ConfigValue.Text(labels.get(i).getValue()));
-				}
-			}
+			sendTyped();
+			click();
 			return true;
 		}
 		return false;
+	}
+
+	/** Envoie les libellés tapés ; une case que le joueur n'a pas touchée peut montrer un libellé changé depuis par un autre. */
+	@Override
+	protected boolean sendTyped() {
+		for (int i = 0; i < labels.size(); i++) {
+			if (!labels.get(i).getValue().equals(shownLabels[i])) {
+				ClientBlockScreens.send(menu.containerId, ButtonPanelBlockEntity.FIELD_LABEL + i, new ConfigValue.Text(labels.get(i).getValue()));
+			}
+		}
+		return true;
 	}
 
 	@Override

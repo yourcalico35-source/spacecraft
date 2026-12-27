@@ -11,6 +11,7 @@ import com.spacecraft.ship.attach.AttachFrames;
 import com.spacecraft.ship.attach.AttachSettings;
 import com.spacecraft.ship.attach.HullGuard;
 import com.spacecraft.ship.attach.HullPath;
+import com.spacecraft.ship.attach.SafeArrival;
 import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.attach.ShipAttachable;
 import com.spacecraft.ship.attach.ShipAttachment;
@@ -2374,6 +2375,53 @@ public class HullGuardGameTests {
 		});
 	}
 
+	/**
+	 * Coincé un seul tick (il monte à pied par le bas d'un vaisseau penché) : compté, sans dégâts. Coincé un tick sur deux, il n'est pas à
+	 * l'abri pour autant : il suffoque. Le bloc de la plaque au-dessus du trou disparaît et revient.
+	 */
+	@GameTest(environment = NO_GRAVITY, structure = WIDE, skyAccess = true, maxTicks = 140)
+	public void aSingleCrushTickIsSparedButNotEverySecondOne(GameTestHelper helper) {
+		Crush crush = crush(helper, ShipAttachGameTests.survivalPlayer(helper));
+		ServerPlayer player = crush.player();
+		ServerShipAttachments.Session session = ServerShipAttachments.session(player);
+		BlockPos over = new BlockPos(2, 0, 2);
+		int[] crushed = {0};
+		helper.onEachTick(() -> {
+			landPlate(crush);
+			acceptTeleport(player);
+			long tick = helper.getTick();
+			if (tick == 40) {
+				helper.assertTrue(crush.plate().isParked(), "montage : la plaque ne s'est pas posée");
+				crush.plate().setAnchored(true);
+				crush.plate().setBlockState(over, Blocks.AIR.defaultBlockState());
+			} else if (tick == 60 || tick > 80 && tick <= 120) {
+				crush.plate().setBlockState(over, tick % 2 == 0 ? TopologyTests.armor() : Blocks.AIR.defaultBlockState());
+			} else if (tick == 61 || tick == 121) {
+				crush.plate().setBlockState(over, Blocks.AIR.defaultBlockState());
+			}
+			if (tick == 58 || tick == 78) {
+				player.setHealth(player.getMaxHealth());
+				player.invulnerableTime = 0;
+				crushed[0] = tick == 58 ? session.hullCrushTicks : crushed[0];
+			}
+		});
+		helper.runAfterDelay(76, () -> {
+			helper.assertValueEqual(session.hullCrushTicks - crushed[0], 1, "montage : ticks écrasé");
+			helper.assertTrue(player.getHealth() >= player.getMaxHealth(), "blessé par un seul tick : " + player.getHealth());
+		});
+		helper.runAfterDelay(124, () -> {
+			try {
+				int ticks = session.hullCrushTicks - crushed[0] - 1;
+				helper.assertTrue(ticks >= 15 && ticks <= 25, "montage : écrasé " + ticks + " ticks sur 40");
+				helper.assertTrue(player.getHealth() < player.getMaxHealth(), "écrasé un tick sur deux (" + ticks + " ticks), jamais blessé");
+			} finally {
+				remove(helper, player);
+				crush.plate().discard();
+			}
+			helper.succeed();
+		});
+	}
+
 	/** Créatif : la même plaque se pose sur lui ; ni dégâts, ni écrasement compté. */
 	@GameTest(environment = NO_GRAVITY, structure = WIDE, skyAccess = true, maxTicks = 80)
 	public void creativePlayerIsNeverCrushed(GameTestHelper helper) {
@@ -4162,7 +4210,8 @@ public class HullGuardGameTests {
 	 * le monde serait déjà hors du bloc). Détachés, placés à la pose courante : la boîte suivait le porteur, jamais libre de lui (il ne
 	 * bougeait pas par rapport à elle) ; arrivée inconnue, coincés. Le premier reste dans le bloc (la preuve ne lève que la trappe),
 	 * suffoque, et n'en sort ni de côté ni par le haut ; les deux autres ne sont jamais poussés devant le bloc qui s'éloigne, ni au
-	 * détachement ni après.
+	 * détachement ni après. Le garde est jugé seul : depuis la 0.4.0, le serveur rend une place à un joueur détaché dans un bloc
+	 * ({@link SafeArrival}, {@code SuffocationGameTests}) ; l'arrivée est oubliée ici.
 	 */
 	@GameTest(environment = NO_GRAVITY, structure = WIDE, skyAccess = true, maxTicks = 120)
 	public void detachedInsideTheCarrierStaysPinned(GameTestHelper helper) {
@@ -4208,6 +4257,7 @@ public class HullGuardGameTests {
 				helper.assertTrue(ShipAttachable.isAttached(players[i]), "détaché avant le détachement imposé (" + i + ")");
 				pushes[i] = ServerShipAttachments.session(players[i]).hullPushes;
 				ServerShipAttachments.forceDetach(players[i], ServerShipAttachments.Reason.INVALID, true);
+				SafeArrival.forget(players[i]);
 				helper.assertTrue(!ShipAttachable.isAttached(players[i]), "toujours attaché (" + i + ")");
 				helper.assertTrue(HullPath.overlaps(decks[i].getStorage(), decks[i].getTransform(), players[i].getBoundingBox(), 0.0),
 					"montage : hors du bloc au détachement (" + i + ")");

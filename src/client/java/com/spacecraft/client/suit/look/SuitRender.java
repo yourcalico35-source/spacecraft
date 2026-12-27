@@ -4,6 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.spacecraft.client.suit.look.model.CockpitFit;
+import com.spacecraft.client.suit.look.model.FoldPlate;
+import com.spacecraft.client.suit.look.model.HelmetFold;
 import com.spacecraft.client.suit.look.model.Material;
 import com.spacecraft.client.suit.look.model.PieceModel;
 import com.spacecraft.client.suit.look.model.Quad;
@@ -69,7 +71,7 @@ public final class SuitRender {
 	/**
 	 * Tenue d'un joueur pour une image, photographiée à l'extraction.
 	 *
-	 * @param visorOpen 0 fermée, 1 relevée
+	 * @param visorOpen 0 fermée, 1 relevée (casque repliable : 0 formé, 1 replié)
 	 * @param glass     couleur de la vitre (ARGB), buée comprise
 	 * @param lights    couleur des voyants (0xRRGGBB), alarme d'oxygène comprise
 	 * @param thrust    force des flammes, de 0 à 1
@@ -115,6 +117,10 @@ public final class SuitRender {
 	private static final int CRITICAL_LIGHTS = 0xFF2A20;
 	private static final int CRITICAL_LIGHTS_DIM = 0x5A0A08;
 	private static final long BLINK_MILLIS = 350L;
+	/** Yeux du casque repliable derrière une visière transparente, qui n'a pas de couleur à leur donner. */
+	private static final int RED_EYES = 0xFF2418;
+	/** Une plaque qui se replie éclaire d'elle-même à partir de cette part de couleur chaude. */
+	private static final float GLOWING_HEAT = 0.15F;
 	private static final float HINGE_Y = -4.6F / 16.0F;
 	private static final float HINGE_Z = -0.5F / 16.0F;
 	private static final float OPEN_ANGLE = (float) Math.toRadians(-94.0);
@@ -150,6 +156,7 @@ public final class SuitRender {
 			case DETAIL -> ARGB.opaque(piece.detail());
 			case GLASS -> state.glass;
 			case GLOW, FLAME -> ARGB.opaque(state.lights);
+			case EYES -> ARGB.opaque(state.look.visor().type() == VisorLook.Type.CLEAR ? RED_EYES : state.look.visor().color());
 			case FABRIC, METAL -> ARGB.opaque(material.fixedColor());
 		};
 	}
@@ -201,6 +208,9 @@ public final class SuitRender {
 			}
 			submitPart(model.moving(), piece, fit, state, poseStack, collector, light, overlay);
 			poseStack.popPose();
+		}
+		if (!model.folding().isEmpty()) {
+			submitFold(model.folding(), piece, fit, state, poseStack, collector, light, overlay);
 		}
 		if (!model.flames().isEmpty() && state.thrust > 0.01F && state.detail == Detail.FULL) {
 			submitFlames(model.flames(), piece, state, poseStack, collector);
@@ -267,7 +277,7 @@ public final class SuitRender {
 		for (int q = 0; q < count; q++) {
 			Quad quad = quads.get(q);
 			int color = flat != 0 ? flat : color(quad.material(), piece, state);
-			int lit = quad.material() == Material.GLOW ? LightCoordsUtil.FULL_BRIGHT : light;
+			int lit = quad.material().shines() ? LightCoordsUtil.FULL_BRIGHT : light;
 			pose.transformNormal(quad.normalX(), quad.normalY(), quad.normalZ(), normal);
 			for (int i = 0; i < 4; i++) {
 				if (fit == null) {
@@ -276,6 +286,60 @@ public final class SuitRender {
 					matrix.transformPosition(fit.x(quad.x(i)), fit.y(quad.y(i)), fit.z(quad.z(i)), at);
 				}
 				buffer.addVertex(at.x, at.y, at.z, color, quad.u(i), quad.v(i), overlay, lit, normal.x, normal.y, normal.z);
+			}
+		}
+	}
+
+	/** Casque repliable : d'un bloc tant qu'il est formé, plaque par plaque pendant qu'il se replie, rien une fois replié. */
+	private static void submitFold(PieceModel.Fold fold, PieceLook piece, @Nullable CockpitFit fit, State state, PoseStack poseStack,
+		SubmitNodeCollector collector, int light, int overlay) {
+		if (state.visorOpen <= 0.0F) {
+			submitPart(fold.formed(), piece, fit, state, poseStack, collector, light, overlay);
+			return;
+		}
+		if (state.visorOpen >= 1.0F) {
+			return;
+		}
+		List<FoldPlate> plates = state.detail == Detail.FAR ? fold.farPlates() : fold.plates();
+		// Dessinées des deux côtés : entre les plaques écartées, on voit l'intérieur de celles d'en face.
+		RenderType type = RenderTypes.entityCutout(SuitTextures.texture(piece.finish()));
+		collector.submitCustomGeometry(poseStack, type, (pose, buffer) -> emitFold(plates, piece, fit, state, 0, pose, buffer, light, overlay));
+		if (state.outline != 0) {
+			type.outline().ifPresent(outline -> collector.submitCustomGeometry(poseStack, outline,
+				(pose, buffer) -> emitFold(plates, piece, fit, state, state.outline, pose, buffer, light, overlay)));
+		}
+	}
+
+	/** Écrit les plaques encore visibles, sans rien allouer par plaque ; {@code flat} comme pour {@link #emit}. */
+	private static void emitFold(List<FoldPlate> plates, PieceLook piece, @Nullable CockpitFit fit, State state, int flat, PoseStack.Pose pose,
+		VertexConsumer buffer, int light, int overlay) {
+		Matrix4f matrix = pose.pose();
+		Vector3f normal = new Vector3f();
+		Vector3f at = new Vector3f();
+		int hot = ARGB.srgbLerp(0.35F, ARGB.opaque(state.lights), 0xFFFFFFFF);
+		for (int p = 0; p < plates.size(); p++) {
+			FoldPlate plate = plates.get(p);
+			float formed = plate.formed(state.visorOpen);
+			if (formed <= HelmetFold.GONE) {
+				continue;
+			}
+			Quad face = plate.face();
+			float heat = HelmetFold.heat(formed);
+			int color = flat != 0 ? flat : ARGB.srgbLerp(heat, color(face.material(), piece, state), hot);
+			int lit = heat > GLOWING_HEAT || face.material().shines() ? LightCoordsUtil.FULL_BRIGHT : light;
+			// Au poste fermé, les plaques glissent sans se soulever : la coque est au plus près du casque.
+			float lift = fit == null ? HelmetFold.lift(formed) : 0.0F;
+			pose.transformNormal(face.normalX(), face.normalY(), face.normalZ(), normal);
+			for (int i = 0; i < 4; i++) {
+				float x = plate.x(i, formed, lift);
+				float y = plate.y(i, formed, lift);
+				float z = plate.z(i, formed, lift);
+				if (fit == null) {
+					matrix.transformPosition(x, y, z, at);
+				} else {
+					matrix.transformPosition(fit.x(x), fit.y(y), fit.z(z), at);
+				}
+				buffer.addVertex(at.x, at.y, at.z, color, plate.u(i, formed), plate.v(i, formed), overlay, lit, normal.x, normal.y, normal.z);
 			}
 		}
 	}

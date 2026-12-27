@@ -3,6 +3,8 @@ package com.spacecraft.ship.joint;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.spacecraft.content.block.FacingRoll;
+import com.spacecraft.content.block.armor.shape.ShapeOrientation;
 import com.spacecraft.ship.dock.LocalTransform;
 import com.spacecraft.ship.math.AxisRotation;
 import java.util.Random;
@@ -62,6 +64,30 @@ class JointKinematicsTest {
 		assertEquals(Direction.EAST, JointAxis.hingeAxis(Direction.DOWN));
 		assertEquals(Direction.SOUTH, JointAxis.hingeAxis(Direction.EAST));
 		assertEquals(Direction.SOUTH, JointAxis.hingeAxis(Direction.WEST));
+	}
+
+	/** Les 24 orientations par les 24 rotations de grille, dans les deux sens : l'axe noté reste l'axe d'avant, tourné avec la grille. */
+	@Test
+	void hingeKeepsItsAxisWhenTheGridTurns() {
+		int flipped = 0;
+		for (Direction facing : Direction.values()) {
+			for (int roll = 0; roll < FacingRoll.ROLLS; roll++) {
+				for (AxisRotation rotation : AxisRotation.ALL) {
+					ShapeOrientation turned = FacingRoll.orientation(facing, roll).then(rotation);
+					for (boolean reversed : new boolean[] {false, true}) {
+						boolean after = JointAxis.hingeReversedAfter(facing, roll, reversed, rotation);
+						assertEquals(rotation.apply(side(JointAxis.hingeAxis(facing, roll), reversed)),
+							side(JointAxis.hingeAxis(turned.north(), FacingRoll.roll(turned)), after), facing + ", roulis " + roll + ", " + rotation);
+						flipped += after != reversed ? 1 : 0;
+					}
+				}
+			}
+		}
+		assertTrue(flipped > 0, "certaines rotations inversent le sens par défaut");
+	}
+
+	private static Direction side(Direction axis, boolean reversed) {
+		return reversed ? axis.getOpposite() : axis;
 	}
 
 	/**

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/oxygen_tank"
+    "model": "spacecraft:block/oxygen_tank_1x2x1_item"
   }
 }

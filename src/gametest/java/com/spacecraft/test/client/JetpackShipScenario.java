@@ -3,6 +3,8 @@ package com.spacecraft.test.client;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.ship.ClientShipState;
 import com.spacecraft.client.suit.ClientSuit;
+import com.spacecraft.client.suit.FlightMotion;
+import com.spacecraft.client.suit.JetpackPose;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipSettings;
@@ -83,25 +85,38 @@ final class JetpackShipScenario {
 		}
 	}
 
-	/** Le vaisseau avance et tourne ; le joueur en vol stationnaire ne bouge pas dans le repère du hangar. */
+	/**
+	 * Le vaisseau avance et tourne ; le joueur en vol stationnaire ne bouge pas dans le repère du hangar. Son corps reste droit : la pose de
+	 * vol suit la vitesse par rapport au vaisseau (SUIT_LOOK_DESIGN §5).
+	 */
 	private static void hoverAboardMovingShip(ClientGameTestContext context, TestServerContext server, String shotPrefix) {
 		server.runCommand("spacecraft ship velocity nearest 10 0 0");
 		server.runCommand("spacecraft ship spin nearest 0 0.3 0");
 		context.waitTicks(20);
 		Vec3 start = localFeet(context);
 		double drift = 0.0;
+		double lean = 0.0;
 		for (int tick = 0; tick < 200; tick++) {
 			context.waitTick();
 			if (!context.computeOnClient(minecraft -> ShipAttachable.isAttached(minecraft.player))) {
 				throw new AssertionError("Détaché pendant le vol stationnaire au tick " + tick);
 			}
 			drift = Math.max(drift, localFeet(context).distanceTo(start));
+			FlightMotion.Pose pose = context.computeOnClient(minecraft -> LevelRenderStates.create(minecraft, minecraft.player, 1.0F).getData(JetpackPose.KEY));
+			if (pose == null) {
+				throw new AssertionError("Pas de pose de vol à bord au tick " + tick);
+			}
+			lean = Math.max(lean, Math.max(Math.abs(pose.lean()), Math.abs(pose.bank())));
 			if (tick == 100) {
 				Shots.take(context, shotPrefix + "_11_hangar_en_vol");
 			}
 		}
 		double throttle = context.computeOnClient(minecraft -> (double) ClientSuit.throttle());
-		SpaceCraft.LOGGER.info(String.format(Locale.ROOT, "[JetpackTest] vol stationnaire à bord : dérive locale max %.4f, poussée %.3f", drift, throttle));
+		SpaceCraft.LOGGER.info(String.format(Locale.ROOT, "[JetpackTest] vol stationnaire à bord : dérive locale max %.4f, poussée %.3f, inclinaison max %.3f°", drift,
+			throttle, lean));
+		if (lean > 1.0) {
+			throw new AssertionError(String.format(Locale.ROOT, "Le corps penche de %.2f° avec le vaisseau", lean));
+		}
 		if (drift > 0.05) {
 			throw new AssertionError(String.format(Locale.ROOT, "Vol stationnaire à bord instable : dérive locale %.4f", drift));
 		}

@@ -1,5 +1,6 @@
 package com.spacecraft.tools;
 
+import com.spacecraft.blueprint.ProjectedPlan;
 import com.spacecraft.blueprint.ProjectionService;
 import com.spacecraft.blueprint.ProjectorIndex;
 import com.spacecraft.core.definition.BlockDefinitions;
@@ -45,9 +46,17 @@ final class ToolTargetScan {
 	 * @param ownGrid     bloc de la grille même de l'outil (son vaisseau, ou sa grille statique)
 	 * @param key         clé des accords des protections
 	 * @param projected   case libre d'une projection (P9, lot 5) : squelette à poser, pas un bloc à souder
+	 * @param part        case projetée d'une partie mobile (§9.12), sa tête comprise : refusée si la place est prise
+	 * @param head        case projetée où une partie mobile attend sa tête, à demander à sa base ({@code context} est la grille de celle-ci) ;
+	 *                    null : un bloc comme un autre
 	 */
 	record Target(GridContext context, BlockPos gridPos, @Nullable ShipEntity ship, BlockPos worldPos, Vec3 worldCenter, double distanceSqr,
-		boolean ownGrid, ShipToolBlockEntity.TargetKey key, boolean projected) {
+		boolean ownGrid, ShipToolBlockEntity.TargetKey key, boolean projected, boolean part, ProjectorIndex.@Nullable Head head) {
+		Target(GridContext context, BlockPos gridPos, @Nullable ShipEntity ship, BlockPos worldPos, Vec3 worldCenter, double distanceSqr, boolean ownGrid,
+			ShipToolBlockEntity.TargetKey key, boolean projected, boolean part) {
+			this(context, gridPos, ship, worldPos, worldCenter, distanceSqr, ownGrid, key, projected, part, null);
+		}
+
 		BlockGrid grid() {
 			return context.grid();
 		}
@@ -63,7 +72,7 @@ final class ToolTargetScan {
 			Vec3 center = context.toWorld(Vec3.atCenterOf(cell));
 			BlockPos world = ship == null ? cell.immutable() : BlockPos.containing(center);
 			return new Target(context, cell.immutable(), ship, world, center, distanceSqr, ownGrid, new ShipToolBlockEntity.TargetKey(key.ship(),
-				cell.asLong()), projected);
+				cell.asLong()), projected, part, head);
 		}
 
 		/** Impact monde « vu de l'outil » pour {@code UseBlockCallback} : centre du bloc, face tournée vers l'outil. */
@@ -114,7 +123,7 @@ final class ToolTargetScan {
 			Vec3 worldCenter = Vec3.atCenterOf(cell);
 			boolean own = !context.isShip() && worldContext.grid() == context.grid();
 			targets.add(new Target(worldContext, cell, null, cell, worldCenter, worldCenter.distanceToSqr(front), own,
-				new ShipToolBlockEntity.TargetKey(null, cell.asLong()), false));
+				new ShipToolBlockEntity.TargetKey(null, cell.asLong()), false, false));
 		}
 
 		for (ShipEntity ship : ShipManager.get(level).intersecting(AABB.ofSize(center, 2.0 * radius, 2.0 * radius, 2.0 * radius))) {
@@ -133,7 +142,7 @@ final class ToolTargetScan {
 				}
 				Vec3 worldCenter = pose.toWorld(Vec3.atCenterOf(cell));
 				targets.add(new Target(shipContext, cell, ship, BlockPos.containing(worldCenter), worldCenter, worldCenter.distanceToSqr(front),
-					ship == ownShip, new ShipToolBlockEntity.TargetKey(ship.getUUID(), cell.asLong()), false));
+					ship == ownShip, new ShipToolBlockEntity.TargetKey(ship.getUUID(), cell.asLong()), false, false));
 			}
 		}
 		targets.sort(ORDER);
@@ -146,9 +155,28 @@ final class ToolTargetScan {
 		.thenComparingLong(target -> target.gridPos().asLong());
 
 	/**
+	 * Reprend le balayage des cases de parties mobiles à {@code resume}, la première que le tick précédent n'a pas pu examiner : celles qui la
+	 * précèdent passent en fin de liste, toutes les autres cibles gardent leur rang. {@code resume} absente : ordre inchangé.
+	 */
+	static List<Target> resumeAt(List<Target> targets, ShipToolBlockEntity.TargetKey resume) {
+		List<Target> seen = new ArrayList<>();
+		List<Target> ordered = new ArrayList<>(targets.size());
+		boolean found = false;
+		for (Target target : targets) {
+			found |= target.part() && target.key().equals(resume);
+			(target.part() && !found ? seen : ordered).add(target);
+		}
+		if (!found) {
+			return targets;
+		}
+		ordered.addAll(seen);
+		return ordered;
+	}
+
+	/**
 	 * Cases projetées constructibles de la sphère (P9, lot 5, §9.4) : pour chaque projection active du niveau dont la boîte
 	 * touche la sphère (dans le repère de sa grille : le monde, ou le vaisseau qui porte le projecteur), les cases de la sphère
-	 * où {@link ProjectionService#buildableAt} accepte un squelette. Lecture non chargeante.
+	 * où {@link ProjectionService#buildableAt} accepte un squelette, couches masquées exclues. Lecture non chargeante.
 	 */
 	static List<Target> projected(ShipToolBlockEntity tool, GridContext context) {
 		List<ProjectorIndex.Entry> entries = ProjectorIndex.entries(context.level());
@@ -189,7 +217,8 @@ final class ToolTargetScan {
 			// hors de la sphère : chaque bloc n'est proposé qu'une fois, à la distance de sa case la plus proche dans la sphère.
 			LongOpenHashSet seen = null;
 			for (BlockPos cell : ToolVolume.cells(localCenter, radius)) {
-				if (entry.projection().cellAt(cell) == null) {
+				ProjectedPlan.Cell planned = entry.projection().cellAt(cell);
+				if (planned == null || !entry.shows(cell, planned)) {
 					continue;
 				}
 				GridContext cellContext = gridContext != null ? gridContext : grids.contextAt(cell);
@@ -203,10 +232,31 @@ final class ToolTargetScan {
 				Vec3 worldCenter = ship == null ? Vec3.atCenterOf(cell) : ship.getTransform().toWorld(Vec3.atCenterOf(cell));
 				boolean own = ship != null ? ship == ownShip : !context.isShip() && cellContext.grid() == context.grid();
 				Target target = new Target(cellContext, cell, ship, BlockPos.containing(worldCenter), worldCenter, worldCenter.distanceToSqr(front), own,
-					new ShipToolBlockEntity.TargetKey(ship == null ? null : ship.getUUID(), cell.asLong()), true);
+					new ShipToolBlockEntity.TargetKey(ship == null ? null : ship.getUUID(), cell.asLong()), true, entry.projection().index() != 0);
 				targets.add(target.at(placed));
 			}
 		}
+		addHeads(level, context, center, front, radius, targets);
 		return targets;
+	}
+
+	/** Têtes qu'attendent des parties mobiles (P9_DESIGN §9.12), dans la sphère : base là, en état et sans tête. */
+	private static void addHeads(ServerLevel level, GridContext context, Vec3 center, Vec3 front, double radius, List<Target> targets) {
+		for (ProjectorIndex.Head head : ProjectorIndex.heads(level)) {
+			ShipEntity ship = head.holder().ship();
+			Vec3 cell = Vec3.atCenterOf(head.cell());
+			Vec3 worldCenter = ship == null ? cell : ship.getTransform().toWorld(cell);
+			if (worldCenter.distanceToSqr(center) >= radius * radius || ship != null && ship.isUnreadable()) {
+				continue;
+			}
+			ProjectionService.HeadSlot slot = ProjectionService.headSlot(head);
+			GridContext grid = slot == null || !slot.base().isFunctional() ? null : slot.base().gridContext();
+			if (grid == null) {
+				continue;
+			}
+			boolean own = ship != null ? context.ship().orElse(null) == ship : !context.isShip() && grid.grid() == context.grid();
+			targets.add(new Target(grid, head.cell(), ship, BlockPos.containing(worldCenter), worldCenter, worldCenter.distanceToSqr(front), own,
+				new ShipToolBlockEntity.TargetKey(ship == null ? null : ship.getUUID(), head.cell().asLong()), true, true, head));
+		}
 	}
 }

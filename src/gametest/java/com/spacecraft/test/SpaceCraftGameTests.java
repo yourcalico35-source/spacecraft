@@ -10,10 +10,12 @@ import com.spacecraft.content.menu.MachineLayout;
 import com.spacecraft.content.recipe.AssemblingRecipe;
 import com.spacecraft.content.recipe.IngredientAllocation;
 import com.spacecraft.content.recipe.MachineRecipes;
+import com.spacecraft.content.recipe.RefiningRecipe;
 import com.spacecraft.core.OreType;
 import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.grid.BlockGrid;
 import com.spacecraft.grid.GridContext;
+import com.spacecraft.grid.conveyor.ConveyorEndpoint;
 import com.spacecraft.grid.conveyor.ConveyorNetwork;
 import com.spacecraft.grid.power.PowerNetwork;
 import com.spacecraft.grid.staticgrid.StaticGrid;
@@ -21,9 +23,13 @@ import com.spacecraft.grid.staticgrid.StaticGridManager;
 import com.spacecraft.grid.staticgrid.WorldGridContext;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.registry.ModItems;
+import com.spacecraft.test.mixin.RecipeManagerInvoker;
+import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
@@ -37,13 +43,18 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.profiling.InactiveProfiler;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeMap;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -332,7 +343,7 @@ public class SpaceCraftGameTests {
 		MachineBlockEntity machine = new MachineBlockEntity(MachineKind.REFINERY, helper.absolutePos(new BlockPos(1, 1, 1)),
 			ModBlocks.REFINERY.defaultBlockState());
 		machine.setLevel(level);
-		GridContext context = new WorldGridContext(level, new UnresolvedGrid());
+		GridContext context = new WorldGridContext(level, new UnresolvedGrid(null));
 		machine.attachToHost(context);
 		machine.setItem(0, new ItemStack(raw, 4));
 		machine.serverTick(context);
@@ -386,6 +397,207 @@ public class SpaceCraftGameTests {
 			helper.assertTrue(helper.getBlockEntity(battery, BatteryBlockEntity.class).stored() < BlockDefinitions.BATTERY.capacityMWh(),
 				"la batterie a fourni l'énergie");
 		});
+	}
+
+	/**
+	 * Entrée pleine puis libérée : une raffinerie sans énergie remplit son entrée et laisse le reste au cargo ; quand on lui reprend du
+	 * minerai, elle se complète de nouveau, et quand on vide son entrée, elle reprend ce qui reste.
+	 */
+	@GameTest(maxTicks = 120)
+	public void refineryRefillsWhenItsInputIsFreed(GameTestHelper helper) {
+		BlockPos cargoPos = new BlockPos(3, 1, 0);
+		BlockPos refineryPos = new BlockPos(2, 2, 2);
+		helper.setBlock(cargoPos, ModBlocks.SMALL_CARGO_CONTAINER);
+		helper.setBlock(new BlockPos(3, 1, 1), ModBlocks.CONVEYOR_TUBE);
+		helper.setBlock(refineryPos, ModBlocks.REFINERY);
+		Item raw = ModItems.raw(OreType.NICKEL);
+		CargoContainerBlockEntity cargo = helper.getBlockEntity(cargoPos, CargoContainerBlockEntity.class);
+		cargo.setItem(0, new ItemStack(raw, 64));
+		cargo.setItem(1, new ItemStack(raw, 36));
+		MachineBlockEntity machine = helper.getBlockEntity(refineryPos, MachineBlockEntity.class);
+		int input = MachineLayout.REFINERY.refineInput();
+
+		helper.startSequence()
+			.thenWaitUntil(() -> helper.assertValueEqual(machine.getItem(input).getCount(), 64, "entrée remplie"))
+			.thenIdle(2 * BlockDefinitions.CONVEYOR_INTERVAL)
+			.thenExecute(() -> {
+				helper.assertValueEqual(count(cargo, raw), 36, "entrée pleine : le reste ne bouge pas");
+				machine.setItem(input, new ItemStack(raw, 44));
+			})
+			.thenIdle(BlockDefinitions.CONVEYOR_INTERVAL + 1)
+			.thenExecute(() -> {
+				helper.assertValueEqual(machine.getItem(input).getCount(), 64, "place libérée : complétée au tour suivant");
+				helper.assertValueEqual(count(cargo, raw), 16, "reste dans le cargo");
+				machine.setItem(input, ItemStack.EMPTY);
+			})
+			.thenIdle(BlockDefinitions.CONVEYOR_INTERVAL + 1)
+			.thenExecute(() -> {
+				helper.assertValueEqual(machine.getItem(input).getCount(), 16, "entrée vidée : servie au tour suivant");
+				helper.assertValueEqual(count(cargo, raw), 0, "cargo vidé");
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Recettes changées par un rechargement des datapacks : une raffinerie qui laissait la terre d'un cargo la prend dès qu'une recette la
+	 * raffine, et la laisse de nouveau quand cette recette disparaît. Tout se joue dans un seul tick : les autres tests ne voient pas la
+	 * recette ajoutée.
+	 */
+	@GameTest(maxTicks = 60)
+	public void refineryFollowsReloadedRecipes(GameTestHelper helper) {
+		BlockPos cargoPos = new BlockPos(3, 1, 0);
+		BlockPos refineryPos = new BlockPos(2, 2, 2);
+		helper.setBlock(cargoPos, ModBlocks.SMALL_CARGO_CONTAINER);
+		helper.setBlock(new BlockPos(3, 1, 1), ModBlocks.CONVEYOR_TUBE);
+		helper.setBlock(refineryPos, ModBlocks.REFINERY);
+		CargoContainerBlockEntity cargo = helper.getBlockEntity(cargoPos, CargoContainerBlockEntity.class);
+		cargo.setItem(0, new ItemStack(Items.DIRT, 10));
+		MachineBlockEntity machine = helper.getBlockEntity(refineryPos, MachineBlockEntity.class);
+		int input = MachineLayout.REFINERY.refineInput();
+
+		helper.runAfterDelay(3 * BlockDefinitions.CONVEYOR_INTERVAL, () -> {
+			ServerLevel level = helper.getLevel();
+			GridContext context = machine.gridContext();
+			helper.assertTrue(context != null && context.grid().conveyorNetwork(machine.gridPos()) != null, "raffinerie hors d'un réseau de convoyeurs");
+			helper.assertTrue(machine.getItem(input).isEmpty() && !MachineRecipes.isRefinable(level, new ItemStack(Items.DIRT)), "la terre ne se raffine pas");
+
+			RecipeManager manager = level.getServer().getRecipeManager();
+			RecipeMap original = RecipeMap.create(manager.getRecipes());
+			List<RecipeHolder<?>> extended = new ArrayList<>(manager.getRecipes());
+			extended.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, SpaceCraft.id("test_refining_dirt")),
+				new RefiningRecipe(Ingredient.of(Items.DIRT), new ItemStackTemplate(Items.CLAY_BALL), 1.0F, 40)));
+			try {
+				install(level, RecipeMap.create(extended));
+				helper.assertTrue(MachineRecipes.isRefinable(level, new ItemStack(Items.DIRT)), "recette ajoutée : la terre se raffine");
+				conveyorTurn(machine, context);
+				helper.assertValueEqual(machine.getItem(input).getCount(), 10, "recette ajoutée : terre prise au cargo");
+			} finally {
+				install(level, original);
+			}
+			machine.setItem(input, ItemStack.EMPTY);
+			cargo.setItem(0, new ItemStack(Items.DIRT, 10));
+			helper.assertTrue(!MachineRecipes.isRefinable(level, new ItemStack(Items.DIRT)), "recette retirée : la terre ne se raffine plus");
+			conveyorTurn(machine, context);
+			helper.assertTrue(machine.getItem(input).isEmpty(), "recette retirée : terre laissée au cargo");
+			helper.succeed();
+		});
+	}
+
+	private static void install(ServerLevel level, RecipeMap recipes) {
+		((RecipeManagerInvoker) level.getServer().getRecipeManager()).spacecrafttest$apply(recipes, level.getServer().getResourceManager(),
+			InactiveProfiler.INSTANCE);
+	}
+
+	/**
+	 * Cadence des demandes de minerai d'une raffinerie et d'un kit de survie, pour chaque décalage de départ possible : à chaque tour de
+	 * convoyeur quand la machine raffine, un tour sur deux quand elle n'a rien à raffiner et que le réseau n'a rien pour elle ; le minerai
+	 * qui arrive alors, à n'importe quel moment, est pris en deux tours (une seconde) au plus.
+	 */
+	@GameTest
+	public void oreRequestsKeepTheirPace(GameTestHelper helper) {
+		int interval = BlockDefinitions.CONVEYOR_INTERVAL;
+		for (MachineKind kind : List.of(MachineKind.REFINERY, MachineKind.SURVIVAL_KIT)) {
+			Set<Integer> starts = new HashSet<>();
+			// Le décalage vient de la position : des positions voisines les donnent tous.
+			for (int offset = 0; offset < interval; offset++) {
+				String name = kind + ", décalage " + offset;
+				BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1)).east(offset);
+				List<Integer> idle = new OreRequests(helper.getLevel(), kind, pos).run(6 * interval);
+				starts.add(idle.getFirst());
+				helper.assertValueEqual(gaps(idle), List.of(2 * interval, 2 * interval), name + ", rien à raffiner : ticks entre deux demandes");
+
+				OreRequests refining = new OreRequests(helper.getLevel(), kind, pos);
+				refining.machine.setItem(refining.input, new ItemStack(Items.RAW_IRON, 20));
+				refining.run(3 * interval);
+				helper.assertTrue(refining.machine.refiningActive(), name + " : raffinage en cours");
+				helper.assertValueEqual(gaps(refining.run(4 * interval)), List.of(interval, interval, interval),
+					name + ", raffinage en cours : ticks entre deux demandes");
+
+				for (int arrival = 0; arrival < 2 * interval; arrival++) {
+					OreRequests waiting = new OreRequests(helper.getLevel(), kind, pos);
+					waiting.run(3 * interval + arrival);
+					waiting.cargo.setItem(0, new ItemStack(Items.RAW_IRON, 20));
+					waiting.run(2 * interval);
+					helper.assertTrue(waiting.cargo.isEmpty(), name + " : minerai arrivé au tick " + (3 * interval + arrival) + ", pas pris en deux tours");
+				}
+			}
+			helper.assertValueEqual(starts.size(), interval, kind + " : décalages essayés");
+		}
+		helper.succeed();
+	}
+
+	private static List<Integer> gaps(List<Integer> ticks) {
+		List<Integer> gaps = new ArrayList<>();
+		for (int i = 1; i < ticks.size(); i++) {
+			gaps.add(ticks.get(i) - ticks.get(i - 1));
+		}
+		return gaps;
+	}
+
+	/**
+	 * Machine alimentée jouée à la main, hors du monde, sur un réseau d'un seul cargo qui note les demandes. Tout se joue dans un seul tick
+	 * de jeu : un raffinage commencé reste « en cours » ({@link MachineBlockEntity#refiningActive}).
+	 */
+	private static final class OreRequests implements ConveyorEndpoint {
+		private final SimpleContainer cargo = new SimpleContainer(1);
+		private final MachineBlockEntity machine;
+		private final int input;
+		private final GridContext context;
+		private boolean asked;
+
+		OreRequests(ServerLevel level, MachineKind kind, BlockPos pos) {
+			machine = new MachineBlockEntity(kind, pos, (kind == MachineKind.REFINERY ? ModBlocks.REFINERY : ModBlocks.SURVIVAL_KIT).defaultBlockState());
+			machine.setLevel(level);
+			input = kind.layout().refineInput();
+			GridContext world = new WorldGridContext(level, new UnresolvedGrid(new ConveyorNetwork(List.of(this))));
+			// La raffinerie recopie son four allumé sur ses blocs : ici, elle n'en a pas.
+			context = (GridContext) Proxy.newProxyInstance(GridContext.class.getClassLoader(), new Class<?>[]{GridContext.class},
+				(proxy, method, arguments) -> method.getName().equals("setBlockState") ? null : method.invoke(world, arguments));
+			machine.attachToHost(context);
+		}
+
+		/** Joue {@code ticks} ticks ; ceux (à partir de 0) où la machine a demandé du minerai. */
+		List<Integer> run(int ticks) {
+			List<Integer> requests = new ArrayList<>();
+			for (int tick = 0; tick < ticks; tick++) {
+				asked = false;
+				machine.onPowerSupplied(1.0);
+				machine.serverTick(context);
+				if (asked) {
+					requests.add(tick);
+				}
+				// Lingots retirés aussitôt : seule une demande de minerai fait lire le cargo.
+				for (int slot = 0; slot < machine.getContainerSize(); slot++) {
+					if (slot != input) {
+						machine.setItem(slot, ItemStack.EMPTY);
+					}
+				}
+			}
+			return requests;
+		}
+
+		@Override
+		public Container conveyorInventory() {
+			asked = true;
+			return cargo;
+		}
+
+		@Override
+		public boolean canConveyorExtract(int slot) {
+			return true;
+		}
+
+		@Override
+		public boolean canConveyorInsert(int slot, ItemStack stack) {
+			return false;
+		}
+	}
+
+	/** Fait jouer à la machine assez de ticks, sur place, pour qu'elle demande une fois du minerai à son réseau (un tour sur deux à l'arrêt). */
+	private static void conveyorTurn(MachineBlockEntity machine, GridContext context) {
+		for (int i = 0; i < 2 * BlockDefinitions.CONVEYOR_INTERVAL; i++) {
+			machine.serverTick(context);
+		}
 	}
 
 	/**
@@ -692,6 +904,11 @@ public class SpaceCraftGameTests {
 	/** Grille isolée que personne ne résout : simule une machine sortie de tout réseau électrique. */
 	private static final class UnresolvedGrid implements BlockGrid {
 		private final PowerNetwork power = new PowerNetwork();
+		private final @Nullable ConveyorNetwork conveyors;
+
+		UnresolvedGrid(@Nullable ConveyorNetwork conveyors) {
+			this.conveyors = conveyors;
+		}
 
 		@Override
 		public long id() {
@@ -720,7 +937,7 @@ public class SpaceCraftGameTests {
 
 		@Override
 		public @Nullable ConveyorNetwork conveyorNetwork(BlockPos gridPos) {
-			return null;
+			return conveyors;
 		}
 	}
 }

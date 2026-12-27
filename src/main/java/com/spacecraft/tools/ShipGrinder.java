@@ -18,6 +18,7 @@ import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.logic.Construct;
 import com.spacecraft.logic.ConstructResolver;
 import com.spacecraft.logic.GridOwners;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.ship.interact.HeldContents;
 import com.spacecraft.ship.interact.ShipProtection;
 import java.util.ArrayList;
@@ -33,7 +34,6 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -215,8 +215,7 @@ final class ShipGrinder {
 	private static void effects(ShipToolBlockEntity tool, ServerLevel level, Vec3 at) {
 		if (tool.effectTick()) {
 			level.sendParticles(ParticleTypes.CRIT, at.x, at.y, at.z, 5, 0.25, 0.25, 0.25, 0.25);
-			float pitch = 1.1F + level.getRandom().nextFloat() * 0.2F;
-			level.playSound(null, at.x, at.y, at.z, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.3F, pitch);
+			SESound.SHIP_GRINDER.play(level, null, at, SoundSource.BLOCKS);
 		}
 	}
 }

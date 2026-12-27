@@ -35,6 +35,7 @@ public class FreeOrientationDedicatedClientGameTest implements FabricClientGameT
 				int teleports = FreeOrientationScenario.teleports(server) - teleportsAfterSetUp;
 				SpaceCraft.LOGGER.info("[FreeOrientationTest] serveur dédié : {} téléportation(s) serveur après la mise en place", teleports);
 				FreeOrientationScenario.expect(teleports == 0, teleports + " téléportation(s) serveur (anticheat « moved wrongly ») pendant le vol libre");
+				DriftWitness.assertHonest(server, "vol libre");
 				Shots.take(context, "orientation_dedie_07_apres_vol");
 				FreeOrientationScenario.rollTo(context, 90.0);
 				look = context.computeOnClient(minecraft -> new float[] {minecraft.player.getYRot(), minecraft.player.getXRot()});

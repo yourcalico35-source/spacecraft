@@ -1,6 +1,7 @@
 package com.spacecraft.pressure;
 
 import com.spacecraft.content.block.ship.ControlSeat;
+import com.spacecraft.forcefield.ForceFieldBlock;
 import com.spacecraft.pressure.ship.ShipRoomManager;
 import com.spacecraft.pressure.world.ChunkOxygenStore;
 import com.spacecraft.pressure.world.WorldRoomManager;
@@ -12,6 +13,7 @@ import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.attach.ShipAttachable;
 import com.spacecraft.ship.attach.ShipAttachment;
 import com.spacecraft.ship.control.SeatFrame;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -24,6 +26,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.server.level.ServerLevel;
@@ -234,8 +237,9 @@ public final class PressureService {
 			ShipEntity ship = ServerShipAttachments.shipOf(player);
 			ShipRoomManager rooms = ship == null ? null : ship.existingRooms();
 			if (rooms != null) {
-				Vec3 eye = attachment.feet.add(0.0, player.getEyeHeight(), 0.0);
-				Located found = firstRoom(rooms, ship, null, BlockPos.containing(eye), BlockPos.containing(attachment.feet));
+				Vec3 feet = attachment.actualFeet();
+				BlockPos eye = BlockPos.containing(feet.add(0.0, player.getEyeHeight(), 0.0));
+				Located found = firstRoom(rooms, ship, null, throughVeil(ship.getBlockState(eye), eye, BlockPos.containing(feet)));
 				if (found != null && found.room().isSealed()) {
 					return found;
 				}
@@ -284,7 +288,24 @@ public final class PressureService {
 				return seatCells(eye, control.roomProbes(seat, state));
 			}
 		}
-		return new BlockPos[] {eye};
+		return throughVeil(level.getBlockState(eye), eye);
+	}
+
+	/**
+	 * Case de l'œil, puis {@code others}. Dans le voile d'un champ de force, qui n'appartient à aucune pièce : les deux cases qu'il sépare
+	 * d'abord, on y respire l'air du côté étanche.
+	 */
+	private static BlockPos[] throughVeil(BlockState atEye, BlockPos eye, BlockPos... others) {
+		List<BlockPos> cells = new ArrayList<>(others.length + 2);
+		if (ForceFieldBlock.is(atEye)) {
+			Direction.Axis axis = atEye.getValue(ForceFieldBlock.AXIS);
+			cells.add(eye.relative(axis, 1));
+			cells.add(eye.relative(axis, -1));
+		} else {
+			cells.add(eye);
+		}
+		cells.addAll(List.of(others));
+		return cells.toArray(BlockPos[]::new);
 	}
 
 	/** Case de l'œil {@code eye}, puis les sondes du poste dans l'ordre. */
@@ -347,7 +368,11 @@ public final class PressureService {
 		ShipAttachment attachment = ShipAttachable.of(player);
 		ShipEntity ship = attachment == null ? null : ServerShipAttachments.shipOf(player);
 		ShipRoomManager rooms = ship == null ? null : ship.existingRooms();
-		return rooms != null && rooms.hasPendingNear(attachment.feet.x, attachment.feet.y + player.getEyeHeight(), attachment.feet.z, radius);
+		if (rooms == null) {
+			return false;
+		}
+		Vec3 feet = attachment.actualFeet();
+		return rooms.hasPendingNear(feet.x, feet.y + player.getEyeHeight(), feet.z, radius);
 	}
 
 	/** État de pièce de chaque joueur du niveau ({@code ROOM_AIR}, diffusé par Fabric seulement s'il change). */

@@ -64,8 +64,8 @@ public class ButtonPanelClientGameTest implements FabricClientGameTest {
 	private static final BlockPos SHIP_PANEL = SHIP_BATTERY.above();
 	private static final List<BlockPos> SHIP_LAMPS = List.of(SHIP_BATTERY.west(), SHIP_BATTERY.east(), SHIP_BATTERY.north(),
 		SHIP_BATTERY.north().west());
-	/** Coin haut-gauche de chaque bouton dans la texture de la face avant (pixels), côté 4 ({@code gen_textures.py}). */
-	private static final int[][] BUTTON_CORNERS = {{3, 3}, {9, 3}, {3, 9}, {9, 9}};
+	/** Centre de l'image de chaque touche dans {@code button_panel_keys} et {@code button_panel_glow} (pixels de modèle). */
+	private static final double[][] KEY_IMAGES = {{2.25, 2.25}, {7.25, 2.25}, {2.25, 7.25}, {7.25, 7.25}};
 
 	/**
 	 * Panneau visé : du monde ({@code shipId} −1) ou d'un vaisseau (positions locales), avec la lampe de chaque bouton (repris par
@@ -246,16 +246,17 @@ public class ButtonPanelClientGameTest implements FabricClientGameTest {
 
 	/** Centre du bouton dessiné, en repère monde : point du modèle cuit, puis pose du vaisseau vue par le client. */
 	private static Vec3 buttonCenter(Minecraft minecraft, Target target, int button) {
-		Vec3 inBlock = bakedPoint(minecraft, clientState(minecraft, target), BUTTON_CORNERS[button][0] + 2.0, BUTTON_CORNERS[button][1] + 2.0);
+		Vec3 inBlock = bakedPoint(minecraft, clientState(minecraft, target), button);
 		Vec3 grid = Vec3.atLowerCornerOf(target.panel()).add(inBlock);
 		return target.shipId() < 0 ? grid : ((ShipEntity) minecraft.level.getEntity(target.shipId())).getTransform().toWorld(grid);
 	}
 
 	/**
-	 * Point (relatif au coin du bloc) sous le pixel {@code (px, py)} de la face avant, lu sur le modèle cuit que le jeu affiche :
-	 * quad dont la texture est {@code button_panel_front*}, UV de ses sommets interpolées (sans le code du mod).
+	 * Centre (relatif au coin du bloc) de la touche {@code button}, lu sur le modèle cuit que le jeu affiche : quad de texture
+	 * {@code button_panel_keys} (au repos) ou {@code button_panel_glow} (enfoncée) dont les UV contiennent le centre de l'image de la
+	 * touche, UV de ses sommets interpolées (sans le code du mod).
 	 */
-	private static Vec3 bakedPoint(Minecraft minecraft, BlockState state, double px, double py) {
+	private static Vec3 bakedPoint(Minecraft minecraft, BlockState state, int button) {
 		BlockStateModel model = minecraft.getModelManager().getBlockStateModelSet().get(state);
 		List<BlockStateModelPart> parts = new ArrayList<>();
 		model.collectParts(RandomSource.create(42L), parts);
@@ -265,17 +266,21 @@ public class ButtonPanelClientGameTest implements FabricClientGameTest {
 			for (Direction side : sides) {
 				for (BakedQuad quad : part.getQuads(side)) {
 					TextureAtlasSprite sprite = quad.materialInfo().sprite();
-					if (sprite.contents().name().getPath().startsWith("block/button_panel_front")) {
-						return onQuad(quad, sprite.getU((float) (px / 16.0)), sprite.getV((float) (py / 16.0)));
+					String name = sprite.contents().name().getPath();
+					if (name.startsWith("block/button_panel_keys") || name.startsWith("block/button_panel_glow")) {
+						Vec3 point = onQuad(quad, sprite.getU((float) (KEY_IMAGES[button][0] / 16.0)), sprite.getV((float) (KEY_IMAGES[button][1] / 16.0)));
+						if (point != null) {
+							return point;
+						}
 					}
 				}
 			}
 		}
-		throw new AssertionError("face avant introuvable dans le modèle de " + state);
+		throw new AssertionError("touche " + (button + 1) + " introuvable dans le modèle de " + state);
 	}
 
-	/** Point du quad (parallélogramme, UV affines) de coordonnées de texture {@code (u, v)}. */
-	private static Vec3 onQuad(BakedQuad quad, float u, float v) {
+	/** Point du quad (parallélogramme, UV affines) de coordonnées de texture {@code (u, v)}, null si elles sont hors du quad. */
+	private static @Nullable Vec3 onQuad(BakedQuad quad, float u, float v) {
 		Vector3fc p0 = quad.position(0);
 		Vector3fc p1 = quad.position(1);
 		Vector3fc p3 = quad.position(3);
@@ -291,7 +296,7 @@ public class ButtonPanelClientGameTest implements FabricClientGameTest {
 		double alpha = (tu * bv - bu * tv) / det;
 		double beta = (au * tv - tu * av) / det;
 		if (alpha < -1.0e-3 || alpha > 1.001 || beta < -1.0e-3 || beta > 1.001) {
-			throw new AssertionError("UV hors du quad : " + alpha + ", " + beta);
+			return null;
 		}
 		return new Vec3(p0.x() + alpha * (p1.x() - p0.x()) + beta * (p3.x() - p0.x()), p0.y() + alpha * (p1.y() - p0.y()) + beta * (p3.y() - p0.y()),
 			p0.z() + alpha * (p1.z() - p0.z()) + beta * (p3.z() - p0.z()));

@@ -51,6 +51,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.scores.PlayerTeam;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -148,8 +149,8 @@ public class CameraGameTests {
 	/**
 	 * Attend un tick où le serveur peut encore faire {@code scans} balayages. Le plafond ({@value CameraScan#MAX_PER_TICK} par tick) vaut
 	 * pour tout le serveur : les tests du lot, partis ensemble et alimentés au même tick, balaieraient tous à ce tick-là et les derniers
-	 * seraient refusés (« serveur occupé »). Placé dans l'attente qui précède le premier balayage d'un test : le balayage suit dans le même
-	 * tick.
+	 * seraient refusés (« serveur occupé »). Placé dans l'attente qui précède chaque balayage d'un test, pas seulement le premier : le
+	 * balayage suit dans le même tick.
 	 */
 	static void waitScanSlots(GameTestHelper helper, int scans) {
 		helper.assertTrue(CameraScan.serverSlotsLeft(helper.getLevel().getServer()) >= scans, "balayages du serveur déjà pris ce tick");
@@ -217,6 +218,11 @@ public class CameraGameTests {
 				CameraBlockEntity camera = rig.camera(helper);
 				before[0] = camera.scanCharge();
 				helper.assertTrue(before[0] > 200.0 && before[0] <= 300.0 + 1.0e-6, "recharge d'un tick : " + before[0]);
+			})
+			.thenWaitUntil(() -> waitScanSlots(helper, 1))
+			.thenExecute(() -> {
+				CameraBlockEntity camera = rig.camera(helper);
+				before[0] = camera.scanCharge();
 				ScanResult result = hit(helper, scan(camera, 1.0e9, null), "tout");
 				helper.assertTrue(Math.abs(result.range() - before[0]) < 1.0e-6, "bornée par la charge : " + result.range() + " / " + before[0]);
 				helper.assertTrue(camera.scanCharge() < 1.0e-6, "charge vidée : " + camera.scanCharge());
@@ -262,7 +268,9 @@ public class CameraGameTests {
 				helper.assertValueEqual(result.relation(), ScanResult.UNOWNED, "vaisseau sans propriétaire");
 				target[0].discard();
 			})
-			.thenExecuteAfter(1, () -> {
+			.thenIdle(1)
+			.thenWaitUntil(() -> waitScanSlots(helper, 1))
+			.thenExecute(() -> {
 				stranger[0] = TestPlayers.probe(helper, GameType.SURVIVAL, new BlockPos(5, 3, 2), TestPlayers.uniqueName("camStranger"), false);
 				ScanResult result = hit(helper, scan(rig.camera(helper), 50.0, owner), "joueur");
 				helper.assertValueEqual(result.kind(), ScanResult.Kind.PLAYER, "joueur touché : " + describe(result));
@@ -270,7 +278,9 @@ public class CameraGameTests {
 				helper.assertValueEqual(result.relation(), ScanResult.OTHER, "joueur d'un autre équipage");
 				ConstructionTests.remove(helper, stranger[0]);
 			})
-			.thenExecuteAfter(1, () -> {
+			.thenIdle(1)
+			.thenWaitUntil(() -> waitScanSlots(helper, 1))
+			.thenExecute(() -> {
 				try {
 					ScanResult result = hit(helper, scan(rig.camera(helper), 50.0, owner), "bloc");
 					helper.assertValueEqual(result.kind(), ScanResult.Kind.BLOCK, "mur touché : " + describe(result));
@@ -399,7 +409,9 @@ public class CameraGameTests {
 				helper.assertValueEqual(docking.lockForTests(rig.ship(), connector, other, BlockPos.ZERO), DockingService.LockResult.LOCKED,
 					"amarrage");
 			})
-			.thenExecuteAfter(2, () -> {
+			.thenIdle(2)
+			.thenWaitUntil(() -> waitScanSlots(helper, 1))
+			.thenExecute(() -> {
 				try {
 					ScanResult after = hit(helper, scan(rig.camera(helper), 50.0, null), "amarré");
 					helper.assertValueEqual(after.kind(), ScanResult.Kind.BLOCK, "construction traversée, mur touché : " + describe(after));
@@ -937,6 +949,13 @@ public class CameraGameTests {
 		Vec3 eye = new Vec3(origin.getX() + CAMERA_POS.getX() + 0.5 + 0.55, origin.getY() + CAMERA_POS.getY() + 0.5,
 			origin.getZ() + CAMERA_POS.getZ() + 0.5);
 		Entity[] pig = new Entity[1];
+		// Même en cas d'échec : un pilote resté assis fait tourner son vaisseau pendant le gel du serveur d'un autre test.
+		TestCleanups.always(helper, () -> {
+			if (pig[0] != null && !pig[0].isRemoved()) {
+				pig[0].discard();
+			}
+			cleanup(helper, List.of(owner), rig.ship());
+		});
 		helper.startSequence()
 			.thenWaitUntil(() -> {
 				waitPowered(helper, rig.camera(helper));
@@ -958,7 +977,9 @@ public class CameraGameTests {
 				spawned.setNoGravity(true);
 				pig[0] = spawned;
 			})
-			.thenExecuteAfter(1, () -> {
+			.thenIdle(1)
+			.thenWaitUntil(() -> waitScanSlots(helper, 1))
+			.thenExecute(() -> {
 				rig.camera(helper).setScanCharge(2000.0);
 				CameraViews.LockOutcome outcome = CameraViews.lock(owner);
 				helper.assertTrue(outcome.act() && outcome.lock() == null, "créature : pas de verrou : " + outcome);
@@ -969,23 +990,90 @@ public class CameraGameTests {
 				RemoteControlGameTests.assertTold(helper, owner, "message.spacecraft.camera.lock.unlockable", "créature annoncée");
 				pig[0].discard();
 			})
-			.thenExecuteAfter(1, () -> {
-				try {
-					rig.camera(helper).setScanCharge(4.0);
-					CameraViews.LockOutcome outcome = CameraViews.lock(owner);
-					helper.assertTrue(outcome.act() && outcome.lock() == null, "rien : pas de verrou : " + outcome);
-					Object[] args = RemoteControlGameTests.chatArgs(owner, "message.spacecraft.camera.lock.nothing");
-					helper.assertTrue(args != null && args.length == 1 && args[0] instanceof Number range && range.longValue() == 4L,
-						"rien sur 4 m : " + owner.messages);
-					RemoteControlGameTests.assertTold(helper, owner, "message.spacecraft.camera.lock.nothing", "rien annoncé");
-				} finally {
-					if (pig[0] != null && !pig[0].isRemoved()) {
-						pig[0].discard();
-					}
-					cleanup(helper, List.of(owner), rig.ship());
-				}
+			.thenIdle(1)
+			.thenWaitUntil(() -> waitScanSlots(helper, 1))
+			.thenExecute(() -> {
+				rig.camera(helper).setScanCharge(4.0);
+				CameraViews.LockOutcome outcome = CameraViews.lock(owner);
+				helper.assertTrue(outcome.act() && outcome.lock() == null, "rien : pas de verrou : " + outcome);
+				Object[] args = RemoteControlGameTests.chatArgs(owner, "message.spacecraft.camera.lock.nothing");
+				helper.assertTrue(args != null && args.length == 1 && args[0] instanceof Number range && range.longValue() == 4L,
+					"rien sur 4 m : " + owner.messages);
+				RemoteControlGameTests.assertTold(helper, owner, "message.spacecraft.camera.lock.nothing", "rien annoncé");
 			})
 			.thenSucceed();
+	}
+
+	/**
+	 * Audit de sécurité de la 0.3.0, fiche 85 : la caméra ne dit pas qui elle voit. Un joueur hors de l'équipage est « un joueur », sans son
+	 * nom ; invisible, le balayage le traverse : ni message, ni résultat pour un programme. Un équipier est nommé, invisible compris (il se
+	 * voit déjà en jeu), et une créature invisible n'est pas concernée.
+	 */
+	@GameTest(environment = CAMERA, maxTicks = 120)
+	public void strangersAreNeitherNamedNorSeenThroughInvisibility(GameTestHelper helper) {
+		Probe owner = player(helper, "camAnon");
+		Probe seen = player(helper, "camSeen");
+		// Plus haut que le banc de lockSaysWhyNothingWasLocked, dont le rayon de 2 km suit la même rangée de tests.
+		BlockPos origin = new BlockPos(1, 50, 1);
+		Rig rig = rig(helper, origin, owner, rigStorage());
+		Vec3 ahead = helper.absoluteVec(new Vec3(origin.getX() + CAMERA_POS.getX() + 4.05, origin.getY() + CAMERA_POS.getY() - 0.6,
+			origin.getZ() + CAMERA_POS.getZ() + 0.5));
+		PlayerTeam team = helper.getLevel().getScoreboard().addPlayerTeam(TestPlayers.uniqueName("cam"));
+		TestCleanups.always(helper, () -> {
+			helper.getLevel().getScoreboard().removePlayerTeam(team);
+			cleanup(helper, List.of(owner, seen), rig.ship());
+		});
+		String unlockable = "message.spacecraft.camera.lock.unlockable";
+		String name = seen.getScoreboardName();
+		seen.setNoGravity(true);
+		seen.snapTo(ahead.x, ahead.y, ahead.z, 0.0F, 0.0F);
+		helper.startSequence()
+			.thenWaitUntil(() -> {
+				waitPowered(helper, rig.camera(helper));
+				waitScanSlots(helper, 1);
+			})
+			.thenExecute(() -> {
+				helper.assertValueEqual(rig.ship().trySeat(owner, SEAT), InteractionResult.SUCCESS, "assis au poste");
+				helper.assertTrue(enter(owner, rig.ref()), "vue ouverte");
+				ScanResult result = lockAhead(helper, rig, owner);
+				helper.assertValueEqual(result.kind(), ScanResult.Kind.PLAYER, "joueur visible balayé");
+				Object[] args = RemoteControlGameTests.chatArgs(owner, unlockable);
+				helper.assertTrue(args != null && args[0] instanceof Component shown && shown.getContents() instanceof TranslatableContents contents
+					&& contents.getKey().equals("message.spacecraft.camera.lock.player"), "« un joueur » : " + owner.messages);
+				helper.assertFalse(owner.messages.toString().contains(name), "nom d'un joueur hors équipage montré : " + owner.messages);
+				seen.setInvisible(true);
+			})
+			.thenIdle(1)
+			.thenWaitUntil(() -> waitScanSlots(helper, 1))
+			.thenExecute(() -> {
+				ScanResult result = lockAhead(helper, rig, owner);
+				helper.assertTrue(result.kind() != ScanResult.Kind.PLAYER, "joueur invisible balayé : " + result);
+				helper.assertTrue(RemoteControlGameTests.chatArgs(owner, unlockable) == null, "joueur invisible annoncé : " + owner.messages);
+				helper.assertFalse(owner.messages.toString().contains(name), "nom d'un joueur invisible montré : " + owner.messages);
+				for (String member : List.of(owner.getScoreboardName(), name)) {
+					helper.getLevel().getScoreboard().addPlayerToTeam(member, team);
+				}
+			})
+			.thenIdle(1)
+			.thenWaitUntil(() -> waitScanSlots(helper, 1))
+			.thenExecute(() -> {
+				ScanResult result = lockAhead(helper, rig, owner);
+				helper.assertValueEqual(result.kind(), ScanResult.Kind.PLAYER, "équipier invisible balayé");
+				Object[] args = RemoteControlGameTests.chatArgs(owner, unlockable);
+				helper.assertTrue(args != null && args[0] instanceof Component shown && shown.getString().contains(name), "équipier nommé : " + owner.messages);
+			})
+			.thenSucceed();
+	}
+
+	/** Balayage de verrouillage sur 8 m, messages remis à zéro ; le résultat noté sur la caméra, que lisent aussi les programmes. */
+	private static ScanResult lockAhead(GameTestHelper helper, Rig rig, Probe owner) {
+		owner.clearMessages();
+		rig.camera(helper).setScanCharge(8.0);
+		CameraViews.LockOutcome outcome = CameraViews.lock(owner);
+		helper.assertTrue(outcome.act() && outcome.lock() == null, "balayage sans verrou : " + outcome);
+		ScanResult result = rig.camera(helper).lastScan();
+		helper.assertTrue(result != null, "résultat noté");
+		return result;
 	}
 
 	/**
@@ -1018,13 +1106,17 @@ public class CameraGameTests {
 			.thenWaitUntil(() -> waitPowered(helper, rig.camera(helper)))
 			.thenExecute(() -> helper.assertValueEqual(DockingTests.docking(helper).lockForTests(rig.ship(), connector, other, BlockPos.ZERO),
 				DockingService.LockResult.LOCKED, "amarrage"))
-			.thenExecuteAfter(2, () -> {
+			.thenIdle(2)
+			.thenWaitUntil(() -> waitScanSlots(helper, 1))
+			.thenExecute(() -> {
 				rig.camera(helper).setScanCharge(1000.0);
 				ScanResult hit = hit(helper, scan(rig.camera(helper), 50.0, null), "amarré, autre équipage");
 				helper.assertValueEqual(hit.kind(), ScanResult.Kind.SHIP, "vaisseau d'autrui touché, pas traversé : " + describe(hit));
 				helper.assertValueEqual(hit.target(), Optional.of(other.getUUID()), "le vaisseau amarré de l'étranger");
 			})
-			.thenExecuteAfter(1, () -> {
+			.thenIdle(1)
+			.thenWaitUntil(() -> waitScanSlots(helper, 1))
+			.thenExecute(() -> {
 				try {
 					helper.assertValueEqual(rig.ship().trySeat(owner, SEAT), InteractionResult.SUCCESS, "assis au poste");
 					helper.assertTrue(enter(owner, rig.ref()), "vue ouverte");

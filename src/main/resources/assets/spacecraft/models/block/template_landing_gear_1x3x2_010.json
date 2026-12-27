@@ -1,0 +1,224 @@
+{
+	"__comment": "Gabarit de la case 010 de landing_gear_1x3x2, découpé par tools/multicell_models.py split depuis tools/maquettes/landing_gear_1x3x2.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "aimant 2 [010]",
+			"from": [
+				2,
+				2.5,
+				0
+			],
+			"to": [
+				14,
+				13.5,
+				2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						12,
+						11
+					],
+					"texture": "#sole",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						14,
+						2.5,
+						16,
+						13.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						2.5,
+						2,
+						13.5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						2,
+						0,
+						14,
+						2
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						2,
+						14,
+						14,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "carène 2 [010]",
+			"from": [
+				0,
+				0,
+				1.5
+			],
+			"to": [
+				16,
+				16,
+				5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						12,
+						16
+					],
+					"texture": "#sole",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#sole",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "longeron du patin [010]",
+			"from": [
+				4,
+				0,
+				5.5
+			],
+			"to": [
+				12,
+				16,
+				7
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4,
+						0,
+						12,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						9,
+						0,
+						10.5,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						5.5,
+						0,
+						7,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "tibia [010]",
+			"from": [
+				4.5,
+				14,
+				12
+			],
+			"to": [
+				11.5,
+				19,
+				27.3132
+			],
+			"rotation": {
+				"origin": [
+					0,
+					16.5,
+					10
+				],
+				"axis": "x",
+				"angle": 68.7495
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						15.3132,
+						5
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0.6868,
+						0,
+						16,
+						5
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						7,
+						15.3132
+					],
+					"texture": "#strut"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						7,
+						15.3132
+					],
+					"texture": "#strut"
+				}
+			}
+		}
+	]
+}

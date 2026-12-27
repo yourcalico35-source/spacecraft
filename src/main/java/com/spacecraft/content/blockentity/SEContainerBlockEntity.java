@@ -1,6 +1,7 @@
 package com.spacecraft.content.blockentity;
 
 import com.spacecraft.content.item.ConstructionShortcuts;
+import com.spacecraft.ship.interact.HeldContents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -12,6 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Block entity à inventaire (conteneur vanilla à emplacements). Quand le bloc est cassé dans le
@@ -74,6 +76,20 @@ public abstract class SEContainerBlockEntity extends SEBlockEntity implements Co
 		items.clear();
 	}
 
+	/**
+	 * Bloc du monde cassé ou remplacé : le contenu d'un très grand conteneur tombe regroupé, par piles entières ({@link BulkDrops}) ;
+	 * vanilla répand ensuite un conteneur vide. Celui des autres est répandu par vanilla.
+	 */
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		if (!isHosted() && level != null && BulkDrops.applies(this)) {
+			for (ItemStack stack : HeldContents.takeContainer(this)) {
+				BulkDrops.drop(level, Vec3.atCenterOf(pos), stack);
+			}
+		}
+		super.preRemoveSideEffects(pos, state);
+	}
+
 	@Override
 	public Component getDisplayName() {
 		return Component.translatable(getBlockState().getBlock().getDescriptionId());
@@ -83,12 +99,12 @@ public abstract class SEContainerBlockEntity extends SEBlockEntity implements Co
 	protected void loadAdditional(ValueInput input) {
 		super.loadAdditional(input);
 		items = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
-		ContainerHelper.loadAllItems(input, items);
+		SlotStorage.load(input, items);
 	}
 
 	@Override
 	protected void saveAdditional(ValueOutput output) {
 		super.saveAdditional(output);
-		ContainerHelper.saveAllItems(output, items);
+		SlotStorage.save(output, items);
 	}
 }

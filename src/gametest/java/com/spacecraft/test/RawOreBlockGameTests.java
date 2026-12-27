@@ -1,13 +1,17 @@
 package com.spacecraft.test;
 
 import com.spacecraft.SpaceCraft;
+import com.spacecraft.content.blockentity.BatteryBlockEntity;
+import com.spacecraft.content.blockentity.MachineBlockEntity;
 import com.spacecraft.content.item.HandDrill;
+import com.spacecraft.content.recipe.MachineRecipes;
+import com.spacecraft.content.recipe.RefiningRecipe;
 import com.spacecraft.core.OreType;
+import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.grid.GridMembership;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.registry.ModCreativeTabs;
 import com.spacecraft.registry.ModItems;
-import com.spacecraft.registry.ModRecipes;
 import com.spacecraft.ship.interact.ShipInteractionRules;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -36,7 +40,6 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -86,7 +89,7 @@ public class RawOreBlockGameTests {
 
 	/**
 	 * 9 minerais bruts → 1 bloc, 1 bloc → 9 minerais bruts, pour les sept matériaux ; ni 8 minerais, ni un mélange de deux minerais ne
-	 * donnent de bloc. Le bloc ne se raffine pas (on le décompose d'abord), le minerai brut toujours.
+	 * donnent de bloc.
 	 */
 	@GameTest
 	public void recipesGoBothWays(GameTestHelper helper) {
@@ -110,13 +113,77 @@ public class RawOreBlockGameTests {
 
 			assertLikeVanilla(helper, ore.rawBlockId(), "raw_iron_block", "building_blocks");
 			assertLikeVanilla(helper, ore.rawId(), "raw_iron", "misc");
-
-			helper.assertTrue(level.recipeAccess().getRecipeFor(ModRecipes.REFINING, new SingleRecipeInput(new ItemStack(raw)), level).isPresent(),
-				"raffinage du minerai brut : " + raw);
-			helper.assertTrue(level.recipeAccess().getRecipeFor(ModRecipes.REFINING, new SingleRecipeInput(new ItemStack(block)), level).isEmpty(),
-				"le bloc se raffine : " + block);
 		}
 		helper.succeed();
+	}
+
+	private static RefiningRecipe refining(GameTestHelper helper, Item input) {
+		RecipeHolder<RefiningRecipe> holder = MachineRecipes.refining(helper.getLevel(), new ItemStack(input)).orElse(null);
+		helper.assertTrue(holder != null, "ne se raffine pas : " + input);
+		return holder.value();
+	}
+
+	/**
+	 * Demande du joueur du 2026-12-24 : la raffinerie prend tous les blocs de minerai brut, ceux de Minecraft compris, mais met plus de
+	 * temps que pour un minerai brut. Un bloc vaut exactement ses neuf minerais : neuf fois le produit, neuf fois la durée.
+	 */
+	@GameTest
+	public void everyRawBlockRefinesAsItsNineOres(GameTestHelper helper) {
+		Map<Item, Item> blocks = new LinkedHashMap<>();
+		blocks.put(Items.RAW_IRON_BLOCK, Items.RAW_IRON);
+		blocks.put(Items.RAW_GOLD_BLOCK, Items.RAW_GOLD);
+		blocks.put(Items.RAW_COPPER_BLOCK, Items.RAW_COPPER);
+		for (OreType ore : OreType.values()) {
+			blocks.put(ModBlocks.rawBlock(ore).asItem(), ModItems.raw(ore));
+		}
+		blocks.forEach((block, raw) -> {
+			RefiningRecipe fromBlock = refining(helper, block);
+			RefiningRecipe fromRaw = refining(helper, raw);
+			helper.assertTrue(MachineRecipes.isRefinable(helper.getLevel(), new ItemStack(block)), "refusé par l'entrée des machines : " + block);
+			helper.assertTrue(fromBlock.result().create().is(fromRaw.result().create().getItem()), "autre produit que le minerai brut : " + block);
+			helper.assertValueEqual(fromBlock.yieldPerItem(), 9 * fromRaw.yieldPerItem(), "produits d'un " + block);
+			helper.assertValueEqual(fromBlock.time(), 9 * fromRaw.time(), "durée d'un " + block);
+		});
+		helper.succeed();
+	}
+
+	/**
+	 * Vraies machines alimentées : le bloc de fer brut donne 9 lingots, bien après le minerai brut posé dans la raffinerie voisine ; au kit
+	 * de survie (rendement 70 %), 6 lingots et la fraction gardée pour la suite.
+	 */
+	@GameTest(maxTicks = 2400)
+	public void machinesRefineARawBlockSlowly(GameTestHelper helper) {
+		BlockPos oreRefinery = new BlockPos(1, 2, 1);
+		BlockPos blockRefinery = new BlockPos(1, 2, 5);
+		BlockPos kit = new BlockPos(6, 1, 5);
+		helper.setBlock(oreRefinery, ModBlocks.REFINERY);
+		helper.setBlock(blockRefinery, ModBlocks.REFINERY);
+		helper.setBlock(kit, ModBlocks.SURVIVAL_KIT);
+		for (BlockPos battery : List.of(new BlockPos(3, 1, 1), new BlockPos(3, 1, 5), new BlockPos(5, 1, 5))) {
+			helper.setBlock(battery, ModBlocks.BATTERY);
+			helper.getBlockEntity(battery, BatteryBlockEntity.class).setStored(BlockDefinitions.BATTERY.capacityMWh());
+		}
+		MachineBlockEntity ore = helper.getBlockEntity(oreRefinery, MachineBlockEntity.class);
+		MachineBlockEntity block = helper.getBlockEntity(blockRefinery, MachineBlockEntity.class);
+		MachineBlockEntity survivalKit = helper.getBlockEntity(kit, MachineBlockEntity.class);
+		ore.setItem(0, new ItemStack(Items.RAW_IRON));
+		block.setItem(0, new ItemStack(Items.RAW_IRON_BLOCK));
+		survivalKit.setItem(0, new ItemStack(Items.RAW_IRON_BLOCK));
+		helper.startSequence()
+			.thenWaitUntil(() -> helper.assertValueEqual(ingots(ore), 1, "lingot du minerai brut"))
+			.thenExecute(() -> helper.assertValueEqual(ingots(block), 0, "lingots du bloc, aussi vite que le minerai brut"))
+			.thenWaitUntil(() -> helper.assertTrue(ingots(block) > 0, "le bloc de fer brut n'est pas raffiné"))
+			.thenExecute(() -> {
+				helper.assertValueEqual(ingots(block), 9, "lingots d'un bloc de fer brut");
+				helper.assertTrue(block.getItem(0).isEmpty(), "bloc resté dans l'entrée");
+				helper.assertValueEqual(ingots(survivalKit), 0, "lingots du kit, aussi vite que la raffinerie");
+			})
+			.thenWaitUntil(() -> helper.assertValueEqual(ingots(survivalKit), 6, "lingots du kit de survie"))
+			.thenSucceed();
+	}
+
+	private static int ingots(MachineBlockEntity machine) {
+		return machine.countItem(Items.IRON_INGOT);
 	}
 
 	/**

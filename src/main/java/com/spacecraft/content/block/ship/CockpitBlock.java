@@ -86,7 +86,7 @@ public class CockpitBlock extends FootprintEntityBlock implements ControlSeat, C
 	@Override
 	protected InteractionResult useMain(GridContext context, BlockState mainState, BlockPos mainPos, BlockPos clickedPos, Player player,
 		BlockHitResult hitResult) {
-		return ControlSeat.use(context, mainState, mainPos, player);
+		return ControlSeat.use(context, mainState, mainPos, clickedPos, player, hitResult);
 	}
 
 	/** Repère du poste = orientation du bloc ({@link FootprintBlock#orientation}). */

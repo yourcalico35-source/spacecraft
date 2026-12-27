@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "build_stage=complete,lit=false": {
+      "model": "spacecraft:block/shield_generator_off"
+    },
+    "build_stage=complete,lit=true": {
+      "model": "spacecraft:block/shield_generator_on"
+    },
+    "build_stage=damaged,lit=false": {
+      "model": "spacecraft:block/shield_generator_damaged_off"
+    },
+    "build_stage=damaged,lit=true": {
+      "model": "spacecraft:block/shield_generator_damaged_on"
+    },
+    "build_stage=frame,lit=false": {
+      "model": "spacecraft:block/construction_frame"
+    },
+    "build_stage=frame,lit=true": {
+      "model": "spacecraft:block/construction_frame"
+    },
+    "build_stage=partial,lit=false": {
+      "model": "spacecraft:block/shield_generator_partial"
+    },
+    "build_stage=partial,lit=true": {
+      "model": "spacecraft:block/shield_generator_partial"
+    }
+  }
+}

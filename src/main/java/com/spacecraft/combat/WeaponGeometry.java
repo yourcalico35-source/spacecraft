@@ -3,6 +3,8 @@ package com.spacecraft.combat;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.attach.ShipPoseHistory;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 
@@ -34,8 +36,14 @@ public final class WeaponGeometry {
 		return new Vec3(v.x, v.y, v.z);
 	}
 
-	/** Vitesse (m/s) d'une entité, d'après son déplacement du dernier tick (exacte aussi pour un joueur, mû par son client). */
-	public static Vec3 entityVelocity(net.minecraft.world.entity.Entity entity) {
+	/**
+	 * Vitesse (m/s) d'une entité, d'après son déplacement du dernier tick. Un joueur à pied avance hors de son tick, quand arrivent les paquets
+	 * de son client ({@code getX() − xo} vaut alors 0) : son dernier pas accepté par le serveur, mouvement du vaisseau qui le porte compris.
+	 */
+	public static Vec3 entityVelocity(Entity entity) {
+		if (entity instanceof ServerPlayer player && !player.isPassenger()) {
+			return player.getKnownMovement().scale(20.0);
+		}
 		return new Vec3(entity.getX() - entity.xo, entity.getY() - entity.yo, entity.getZ() - entity.zo).scale(20.0);
 	}
 }

@@ -105,7 +105,7 @@ class SuitLookTest {
 		assertEquals(0xFFFFFF, new Marking("", true, true, -1).color());
 	}
 
-	/** Données de l'addon : la 0.1 (un seul accessoire, ni finition, ni voyants, ni marquage) et le casque que nous n'avons pas repris. */
+	/** Données de l'addon : la 0.1 (un seul accessoire, ni finition, ni voyants, ni marquage) et le casque repliable. */
 	@Test
 	void looksOfTheAddonAreRead() {
 		List<String> pieces = new ArrayList<>();
@@ -114,7 +114,7 @@ class SuitLookTest {
 		}
 		SuitLook look = parse("{\"enabled\":true,\"pieces\":[" + String.join(",", pieces) + "],\"visor\":{\"type\":1,\"color\":255,\"opacity\":55}}");
 		assertTrue(look.enabled());
-		assertEquals(0, look.piece(SuitSlot.HELMET).choice(), "casque non repris");
+		assertEquals(14, look.piece(SuitSlot.HELMET).choice(), "le casque repliable garde son numéro");
 		assertEquals(0x123456, look.piece(SuitSlot.HELMET).main(), "sa peinture reste");
 		assertEquals(2, look.piece(SuitSlot.LEFT_BOOT).choice());
 		assertEquals(1 << 2, look.accessories(), "troisième accessoire, choix 3 de la 0.1");
@@ -134,9 +134,15 @@ class SuitLookTest {
 					assertEquals(thrusting, SuitStatus.thrusting(status));
 					assertEquals(oxygen, SuitStatus.oxygen(status));
 					assertEquals(closed && oxygen == SuitStatus.Oxygen.CRITICAL, SuitStatus.fogged(status));
+					assertTrue(!SuitStatus.flying(status));
+					byte flying = SuitStatus.withFlight(status, true);
+					assertTrue(SuitStatus.flying(flying) && flying > 0, "le vol tient dans un bit de plus");
+					assertEquals(oxygen, SuitStatus.oxygen(flying), "et ne touche à rien d'autre");
+					assertEquals(status, SuitStatus.withFlight(flying, false));
 				}
 			}
 		}
+		assertTrue(SuitStatus.flying(SuitStatus.ONLY_FLYING) && !SuitStatus.helmetClosed(SuitStatus.ONLY_FLYING));
 		assertEquals(SuitStatus.Oxygen.GOOD, SuitStatus.oxygen(SuitStatus.pack(true, 1.0, false, false, false)));
 		assertEquals(SuitStatus.Oxygen.LOW, SuitStatus.oxygen(SuitStatus.pack(true, 0.2, false, false, false)));
 		assertEquals(SuitStatus.Oxygen.CRITICAL, SuitStatus.oxygen(SuitStatus.pack(true, 0.05, false, false, false)));

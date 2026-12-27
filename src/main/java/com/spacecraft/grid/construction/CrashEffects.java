@@ -1,8 +1,8 @@
 package com.spacecraft.grid.construction;
 
+import com.spacecraft.registry.SESound;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -51,7 +51,8 @@ public final class CrashEffects {
 			spread, 0.08);
 		level.sendParticles(ParticleTypes.LAVA, false, false, at.x, at.y + 0.3, at.z, (int) Math.ceil(4.0 * size), 0.5 * spread, 0.2, 0.5 * spread,
 			0.0);
-		float pitch = (float) Mth.clamp(1.1 - 0.1 * size, 0.5, 1.0) * (0.9F + 0.2F * level.getRandom().nextFloat());
-		level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, (float) (2.0 + size), pitch);
+		// Hauteur 1 pour un choc moyen (taille 2), plus grave s'il est plus gros.
+		float pitch = (float) Mth.clamp(1.1 - 0.05 * size, 0.8, 1.05) * (0.97F + 0.06F * level.getRandom().nextFloat());
+		SESound.COLLISION.play(level, null, at, SoundSource.BLOCKS, (float) (2.0 + size), pitch);
 	}
 }

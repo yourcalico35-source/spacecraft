@@ -17,6 +17,9 @@ import org.jspecify.annotations.Nullable;
  * octet et que la compression réduit à presque rien. Quinze Kio reçus à la place d'une liste suffisaient à saturer un tas de
  * 400 Mio ou à occuper le fil plus de 14 s (mesure du 2026-12-23). Les tailles sont donc lues par {@link CollectionTag#size}, quel que
  * soit le type du tableau : {@code getListOrEmpty} rendrait une liste vide.
+ *
+ * <p>Les bornes portent sur le plan entier : sections, palettes et sections peintes des parties mobiles s'ajoutent à celles de la grille
+ * principale. Sinon, 32 parties prendraient chacune la mémoire d'un plan. Une instance par plan.
  */
 final class BlueprintShape {
 	/** Cases d'une section de 16³ : au plus autant d'états dans sa palette et d'entiers longs dans ses données. */
@@ -32,37 +35,80 @@ final class BlueprintShape {
 	record Defect(Problem problem, String message) {
 	}
 
-	private BlueprintShape() {
+	private final Limits limits;
+	/** Comptes cumulés de toutes les grilles déjà vues. */
+	private int sections;
+	private int paintedSections;
+	private long states;
+
+	private BlueprintShape(Limits limits) {
+		this.limits = limits;
 	}
 
 	/** Premier défaut de forme ou de taille de {@code plan} dans les bornes {@code limits}, ou null. Ne dit pas si le plan est valide. */
 	static @Nullable Defect find(CompoundTag plan, Limits limits) {
+		return new BlueprintShape(limits).plan(plan);
+	}
+
+	private @Nullable Defect plan(CompoundTag plan) {
 		for (String key : new String[] {"id", "author", "anchor"}) {
 			if (size(plan.get(key)) > MAX_NUMBERS) {
 				return tooLong(key, plan.get(key), MAX_NUMBERS);
 			}
 		}
-		Defect blocks = plan.get("blocks") instanceof CompoundTag tag ? blocks(tag, limits) : null;
-		if (blocks != null) {
-			return blocks;
+		Defect main = grid(plan);
+		if (main != null) {
+			return main;
 		}
-		Defect paint = paint(plan.get("paint"), limits);
-		return paint != null ? paint : legacyPaint(plan);
+		Defect legacy = legacyPaint(plan);
+		return legacy != null ? legacy : parts(plan.get(BlueprintData.PARTS_KEY));
 	}
 
-	private static @Nullable Defect blocks(CompoundTag blocks, Limits limits) {
+	/** Blocs et peintures d'une grille : le plan lui-même pour la principale, ou une de ses parties mobiles. */
+	private @Nullable Defect grid(CompoundTag grid) {
+		Defect blocks = grid.get("blocks") instanceof CompoundTag tag ? blocks(tag) : null;
+		return blocks != null ? blocks : paint(grid.get("paint"));
+	}
+
+	private @Nullable Defect parts(@Nullable Tag parts) {
+		if (parts == null) {
+			return null;
+		}
+		if (size(parts) > BlueprintSettings.MAX_PARTS) {
+			return tooLong(BlueprintData.PARTS_KEY, parts, BlueprintSettings.MAX_PARTS);
+		}
+		if (!(parts instanceof CollectionTag list)) {
+			return new Defect(Problem.CORRUPT, "parties mobiles hors d'une liste");
+		}
+		for (Tag element : list) {
+			if (!(element instanceof CompoundTag part)) {
+				return new Defect(Problem.CORRUPT, "partie mobile illisible");
+			}
+			for (String key : new String[] {"base", "head"}) {
+				if (size(part.get(key)) > MAX_NUMBERS) {
+					return tooLong(key, part.get(key), MAX_NUMBERS);
+				}
+			}
+			Defect defect = grid(part);
+			if (defect != null) {
+				return defect;
+			}
+		}
+		return null;
+	}
+
+	private @Nullable Defect blocks(CompoundTag blocks) {
 		// Jamais écrites dans un plan ; le codec les décoderait en entier avant de les jeter.
 		if (blocks.contains("block_entities") || blocks.contains("construction")) {
 			return new Defect(Problem.CORRUPT, "entités de blocs ou construction dans un plan");
 		}
-		Tag sections = blocks.get("sections");
-		if (size(sections) > limits.maxSections()) {
-			return new Defect(Problem.TOO_SPREAD, size(sections) + " sections (au plus " + limits.maxSections() + ")");
+		sections += size(blocks.get("sections"));
+		if (sections > limits.maxSections()) {
+			return new Defect(Problem.TOO_SPREAD, sections + " sections (au plus " + limits.maxSections() + ")");
 		}
-		if (!(sections instanceof CollectionTag list)) {
+		if (!(blocks.get("sections") instanceof CollectionTag list)) {
 			return null;
 		}
-		long states = 0;
 		for (Tag element : list) {
 			if (!(element instanceof CompoundTag section)) {
 				continue;
@@ -103,9 +149,10 @@ final class BlueprintShape {
 	}
 
 	/** Une section peinte prend 16 Kio une fois décodée, quelle que soit sa taille ici. */
-	private static @Nullable Defect paint(@Nullable Tag paint, Limits limits) {
-		if (size(paint) > limits.maxSections()) {
-			return new Defect(Problem.TOO_SPREAD, size(paint) + " sections peintes (au plus " + limits.maxSections() + ")");
+	private @Nullable Defect paint(@Nullable Tag paint) {
+		paintedSections += size(paint);
+		if (paintedSections > limits.maxSections()) {
+			return new Defect(Problem.TOO_SPREAD, paintedSections + " sections peintes (au plus " + limits.maxSections() + ")");
 		}
 		if (paint instanceof CollectionTag list) {
 			for (Tag element : list) {

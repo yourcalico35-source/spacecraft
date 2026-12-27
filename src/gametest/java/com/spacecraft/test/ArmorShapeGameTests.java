@@ -1053,7 +1053,7 @@ public class ArmorShapeGameTests {
 		com.spacecraft.content.block.armor.LegacySlopeConversion.Report done = com.spacecraft.content.block.armor.LegacySlopeConversion.world(helper.getLevel(),
 			center, 4, true);
 		helper.assertValueEqual(done.total(), 40, "anciennes pentes converties : " + done);
-		// Point 11 : les correspondances gardent les faces étanches pleines (seule l'union de demi-faces d'escalier disparaît).
+		// Point 11 : les correspondances gardent les faces étanches pleines (seule la découpe des flancs change, de la marche au triangle).
 		helper.assertValueEqual(done.airtightChanged(), 0, "faces étanches pleines changées");
 		for (Map.Entry<BlockPos, BlockState> entry : placed.entrySet()) {
 			BlockState old = entry.getValue();

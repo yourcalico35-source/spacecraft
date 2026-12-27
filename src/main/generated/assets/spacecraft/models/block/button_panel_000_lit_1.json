@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_button_panel_000_lit_1",
+  "textures": {
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "glow": "spacecraft:block/button_panel_glow",
+    "keys": "spacecraft:block/button_panel_keys",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_copper": "spacecraft:block/se_copper",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_vent": "spacecraft:block/se_vent"
+  }
+}

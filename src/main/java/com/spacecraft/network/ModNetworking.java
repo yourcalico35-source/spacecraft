@@ -17,6 +17,7 @@ import com.spacecraft.network.payload.ButtonLabelsPayload;
 import com.spacecraft.network.payload.CameraListPayload;
 import com.spacecraft.network.payload.CameraViewPayload;
 import com.spacecraft.network.payload.CameraViewRequestPayload;
+import com.spacecraft.network.payload.ConnectorEjectPayload;
 import com.spacecraft.network.payload.ConstructionInfoPayload;
 import com.spacecraft.network.payload.ConstructionSelectPayload;
 import com.spacecraft.network.payload.ConstructionShortcutPayload;
@@ -39,16 +40,21 @@ import com.spacecraft.network.payload.GridInfoPayload;
 import com.spacecraft.network.payload.GridTerminalPayload;
 import com.spacecraft.network.payload.GroupActionPayload;
 import com.spacecraft.network.payload.GroupStatePayload;
+import com.spacecraft.network.payload.LinkedContainersPayload;
+import com.spacecraft.network.payload.OpenLinkedContainerPayload;
 import com.spacecraft.network.payload.PaintGunSelectPayload;
 import com.spacecraft.network.payload.PersonalGpsStatePayload;
 import com.spacecraft.network.payload.PilotInputPayload;
 import com.spacecraft.network.payload.PilotStatusPayload;
 import com.spacecraft.network.payload.ProgramSourcePayload;
+import com.spacecraft.network.payload.ProjectionLayersAnswerPayload;
+import com.spacecraft.network.payload.ProjectionLayersRequestPayload;
 import com.spacecraft.network.payload.ProjectionPayload;
 import com.spacecraft.network.payload.RemoteListPayload;
 import com.spacecraft.network.payload.RemoteRequestPayload;
 import com.spacecraft.network.payload.RemoteViewPayload;
 import com.spacecraft.network.payload.RoomDebugPayload;
+import com.spacecraft.network.payload.ScreenPagesPayload;
 import com.spacecraft.network.payload.SeatFirePayload;
 import com.spacecraft.network.payload.SeatToolbarPayload;
 import com.spacecraft.network.payload.SetSuitLookPayload;
@@ -70,9 +76,11 @@ import com.spacecraft.network.payload.ShipThrusterMutesPayload;
 import com.spacecraft.network.payload.ShipViewPayload;
 import com.spacecraft.network.payload.ShipWheelWarmStartPayload;
 import com.spacecraft.network.payload.ShipWheelsPayload;
+import com.spacecraft.network.payload.ShutterMovePayload;
 import com.spacecraft.network.payload.SocialNoticePayload;
 import com.spacecraft.network.payload.SuitControlPayload;
 import com.spacecraft.network.payload.SuitLookRefusedPayload;
+import com.spacecraft.network.payload.TerminalActionPayload;
 import com.spacecraft.network.payload.TerminalEditPayload;
 import com.spacecraft.network.payload.TerminalGroupsPayload;
 import com.spacecraft.network.payload.TerminalOpenPayload;
@@ -85,6 +93,7 @@ import com.spacecraft.network.payload.TurretStatePayload;
 import com.spacecraft.network.payload.VersionCheckPayload;
 import com.spacecraft.network.payload.WeaponFirePayload;
 import com.spacecraft.network.payload.WorldPaintDeltaPayload;
+import com.spacecraft.shield.ShieldPayloads;
 import com.spacecraft.ship.attach.ServerShipAttachments;
 
 /**
@@ -163,6 +172,7 @@ public final class ModNetworking {
 		PayloadManifest.SERVERBOUND_PLAY.register(TerminalEditPayload.TYPE, TerminalEditPayload.CODEC);
 		PayloadManifest.SERVERBOUND_PLAY.register(TerminalGroupsPayload.TYPE, TerminalGroupsPayload.CODEC);
 		PayloadManifest.SERVERBOUND_PLAY.register(TerminalPowerPayload.TYPE, TerminalPowerPayload.CODEC);
+		PayloadManifest.SERVERBOUND_PLAY.register(TerminalActionPayload.TYPE, TerminalActionPayload.CODEC);
 		PayloadManifest.CLIENTBOUND_PLAY.registerLarge(GridTerminalPayload.TYPE, GridTerminalPayload.CODEC, GridTerminalPayload.MAX_SIZE);
 		PayloadManifest.CLIENTBOUND_PLAY.registerLarge(TerminalUsagePayload.TYPE, TerminalUsagePayload.CODEC, TerminalUsagePayload.MAX_SIZE);
 		PayloadManifest.SERVERBOUND_PLAY.register(ActionListEditPayload.TYPE, ActionListEditPayload.CODEC);
@@ -177,6 +187,9 @@ public final class ModNetworking {
 		PayloadManifest.CLIENTBOUND_PLAY.register(ProjectionPayload.TYPE, ProjectionPayload.CODEC);
 		PayloadManifest.CLIENTBOUND_PLAY.registerLarge(BlueprintContentsPayload.TYPE, BlueprintContentsPayload.CODEC,
 			BlueprintContentsPayload.MAX_SIZE);
+		// Couches montrées d'une projection (P9_DESIGN §9.11) : demande d'un joueur, réponse ; le réglage revient dans ProjectionPayload.
+		PayloadManifest.SERVERBOUND_PLAY.register(ProjectionLayersRequestPayload.TYPE, ProjectionLayersRequestPayload.CODEC);
+		PayloadManifest.CLIENTBOUND_PLAY.register(ProjectionLayersAnswerPayload.TYPE, ProjectionLayersAnswerPayload.CODEC);
 		// Bibliothèque globale des plans (2026-10-29) : ouvrir le dossier des plans (hôte d'une partie solo seulement).
 		PayloadManifest.CLIENTBOUND_PLAY.register(BlueprintFolderPayload.TYPE, BlueprintFolderPayload.CODEC);
 		// Bibliothèque côté client (2026-12-05) : plan à enregistrer sur le PC (capture, download), plan envoyé depuis le PC (objet
@@ -194,9 +207,18 @@ public final class ModNetworking {
 		// Bloc programmable (P9, lot 6) : source enregistrée par l'éditeur, et renvoyée à l'éditeur ouvert.
 		PayloadManifest.SERVERBOUND_PLAY.register(ProgramSourcePayload.TYPE, ProgramSourcePayload.CODEC);
 		PayloadManifest.CLIENTBOUND_PLAY.register(ProgramSourcePayload.TYPE, ProgramSourcePayload.CODEC);
+		// Écrans (SCREENS_DESIGN) : pages des écrans proches, du serveur au client seulement ; un client n'écrit jamais sur un écran.
+		PayloadManifest.CLIENTBOUND_PLAY.register(ScreenPagesPayload.TYPE, ScreenPagesPayload.CODEC);
 		// Armes (P9, lot 4) : tirs du tick (traceurs), orientation des têtes de tourelle.
 		PayloadManifest.CLIENTBOUND_PLAY.register(WeaponFirePayload.TYPE, WeaponFirePayload.CODEC);
 		PayloadManifest.CLIENTBOUND_PLAY.register(TurretStatePayload.TYPE, TurretStatePayload.CODEC);
+		// Porte à caisson : départ d'une course, dont le client enchaîne les sons (docs/BLOCK_SOUNDS_DESIGN.md §7).
+		PayloadManifest.CLIENTBOUND_PLAY.register(ShutterMovePayload.TYPE, ShutterMovePayload.CODEC);
+		// Bouclier (docs/SHIELD_FIELD_DESIGN.md) : charge et phase, puis coups encaissés, aux joueurs qui suivent le vaisseau.
+		PayloadManifest.CLIENTBOUND_PLAY.register(ShieldPayloads.State.TYPE, ShieldPayloads.State.CODEC);
+		PayloadManifest.CLIENTBOUND_PLAY.register(ShieldPayloads.Hit.TYPE, ShieldPayloads.Hit.CODEC);
+		// Connecteur en mode Éjecter : quelques objets à montrer à la sortie du port (P8_DESIGN §5.7 bis).
+		PayloadManifest.CLIENTBOUND_PLAY.register(ConnectorEjectPayload.TYPE, ConnectorEjectPayload.CODEC);
 		// Terre (P6c, étape 7) : disposition (ancre comprise) et carte des biomes compressée (2 Mio au plus).
 		PayloadManifest.CLIENTBOUND_PLAY.register(EarthLayoutPayload.TYPE, EarthLayoutPayload.CODEC);
 		PayloadManifest.CLIENTBOUND_PLAY.registerLarge(EarthMapPayload.TYPE, EarthMapPayload.CODEC, EarthMapPayload.MAX_SIZE);
@@ -230,6 +252,9 @@ public final class ModNetworking {
 		PayloadManifest.CLIENTBOUND_PLAY.register(CameraViewPayload.TYPE, CameraViewPayload.CODEC);
 		// Lot 6B : liste des caméras visibles, locales et liées par antenne (réponse à LIST, et à JOIN d'une station hors zone).
 		PayloadManifest.CLIENTBOUND_PLAY.register(CameraListPayload.TYPE, CameraListPayload.CODEC);
+		// Conteneurs reliés (2026-12-24) : liste du réseau du conteneur ouvert, et passage à un autre conteneur de cette liste.
+		PayloadManifest.CLIENTBOUND_PLAY.register(LinkedContainersPayload.TYPE, LinkedContainersPayload.CODEC);
+		PayloadManifest.SERVERBOUND_PLAY.register(OpenLinkedContainerPayload.TYPE, OpenLinkedContainerPayload.CODEC);
 		ServerVersionCheck.register();
 		ShipServerHandlers.register();
 		RemoteServerHandlers.register();

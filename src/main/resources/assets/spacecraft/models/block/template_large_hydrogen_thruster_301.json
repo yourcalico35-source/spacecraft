@@ -1,132 +1,109 @@
 {
 	"__comment": "Gabarit de la case 301 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#steel"
+		"particle": "#corps"
 	},
 	"elements": [
 		{
-			"name": "cloche, milieu 21 [301]",
+			"name": "cloche, milieu 11 [301]",
 			"from": [
-				-1.7634,
-				9.7025,
-				-2.1463
+				-3.1034,
+				12.4718,
+				-0.2844
 			],
 			"to": [
-				2.7786,
-				11.2025,
-				13.7677
+				5.609,
+				12.4723,
+				15.4842
 			],
 			"rotation": {
 				"origin": [
-					0.5076,
-					10.4525,
-					5.8107
+					1.2528,
+					12.472,
+					7.5999
 				],
-				"x": 6.857,
+				"x": 8.387,
 				"y": 0,
-				"z": 230.625
+				"z": 236.25
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15.414,
-						4.542,
-						15.914
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						2,
-						0,
-						2.5,
-						15.914
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						2,
-						0,
-						2.5,
-						15.914
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1438,
 						0,
-						0,
-						4.542,
-						15.914
+						8.8562,
+						15.7686
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche_milieu"
 				}
 			}
 		},
 		{
-			"name": "cloche, milieu 22 [301]",
+			"name": "vérin est, chape [301]",
 			"from": [
-				0.5624,
-				13.1833,
-				-2.1463
+				0.4429,
+				9.6441,
+				11.5
 			],
 			"to": [
-				5.1044,
-				14.6833,
-				13.7677
+				3.6429,
+				14.2441,
+				15
 			],
 			"rotation": {
 				"origin": [
-					2.8334,
-					13.9333,
-					5.8107
+					2.0429,
+					11.9441,
+					13.25
 				],
-				"x": 6.857,
-				"y": 0,
-				"z": 241.875
+				"axis": "z",
+				"angle": 236.25
 			},
 			"faces": {
-				"south": {
+				"north": {
 					"uv": [
 						0,
-						15.414,
-						4.542,
-						15.914
+						0,
+						3.2,
+						4.6
 					],
-					"texture": "#nozzle"
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						12.8,
+						0,
+						16,
+						4.6
+					],
+					"texture": "#se_dark"
 				},
 				"east": {
 					"uv": [
-						2,
 						0,
-						2.5,
-						15.914
+						0,
+						3.5,
+						4.6
 					],
-					"texture": "#nozzle",
-					"rotation": 90
+					"texture": "#se_dark"
 				},
 				"west": {
 					"uv": [
-						2,
+						12.5,
 						0,
-						2.5,
-						15.914
+						16,
+						4.6
 					],
-					"texture": "#nozzle",
-					"rotation": 270
+					"texture": "#se_dark"
 				},
 				"up": {
 					"uv": [
-						0,
-						0,
-						4.542,
-						15.914
+						12.8,
+						12.5,
+						16,
+						16
 					],
-					"texture": "#nozzle"
+					"texture": "#se_dark"
 				}
 			}
 		}

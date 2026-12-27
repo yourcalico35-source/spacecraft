@@ -2,6 +2,7 @@ package com.spacecraft.ship.wheel;
 
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.blockentity.mech.WheelSuspensionBlockEntity;
+import com.spacecraft.forcefield.ForceFieldBlock;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
@@ -188,7 +189,10 @@ public final class ShipWheels {
 		obstructionModCount = storage.modificationCount();
 		obstructionRevision = revision;
 		Arrays.fill(obstructed, false);
-		WheelGeometry.Occupancy occupied = (x, y, z) -> !storage.getBlockState(x, y, z).isAir();
+		WheelGeometry.Occupancy occupied = (x, y, z) -> {
+			BlockState state = storage.getBlockState(x, y, z);
+			return !state.isAir() && !ForceFieldBlock.is(state);
+		};
 		for (int i = 0; i < blocks.size(); i++) {
 			if (physical[i]) {
 				obstructed[i] = WheelGeometry.obstructed(WheelService.localSpec(blocks.get(i)), occupied);

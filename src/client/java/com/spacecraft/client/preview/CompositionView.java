@@ -4,6 +4,10 @@ import com.spacecraft.blueprint.composition.BlockRole;
 import com.spacecraft.blueprint.composition.BlueprintComposition;
 import com.spacecraft.blueprint.preview.CompositionGrid;
 import com.spacecraft.blueprint.preview.PreviewLayout;
+import com.spacecraft.content.block.mech.JointBase;
+import com.spacecraft.content.block.mech.JointHeadBlock;
+import com.spacecraft.registry.ModBlocks;
+import com.spacecraft.registry.SESound;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -16,7 +20,6 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -137,7 +140,7 @@ public final class CompositionView {
 
 	/** Bruit de clic des boutons du jeu. */
 	static void click() {
-		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SESound.UI_CLICK.event(), 1.0F));
 	}
 
 	// --- Bande ---------------------------------------------------------------------------------------------
@@ -240,9 +243,11 @@ public final class CompositionView {
 		}
 		if (hovered >= 0) {
 			BlueprintComposition.Entry entry = entries.get(hovered);
-			tooltip(List.of(entry.block().getName(),
+			List<Component> lines = new ArrayList<>(List.of(entry.block().getName(),
 				Component.translatable(entry.role().translationKey()).withStyle(ChatFormatting.GRAY),
 				blocks(entry.count()).copy().withStyle(ChatFormatting.GRAY)));
+			addComponents(lines, BlueprintComposition.components(List.of(entry)));
+			tooltip(lines);
 		}
 		return clamped;
 	}
@@ -250,6 +255,24 @@ public final class CompositionView {
 	/** La grille du panneau {@code layout} défile (tout ne tient pas). */
 	static boolean scrollable(PreviewLayout layout, BlueprintComposition composition) {
 		return CompositionGrid.in(layout).maxScroll(composition.entries().size()) > 0;
+	}
+
+	/** Infobulle des composants à souder pour tout le plan ; rien si aucun de ses blocs ne se soude. */
+	static void components(BlueprintComposition composition) {
+		List<BlueprintComposition.ComponentTotal> components = composition.components();
+		if (!components.isEmpty()) {
+			List<Component> lines = new ArrayList<>();
+			lines.add(Component.translatable("gui.spacecraft.blueprint_preview.components"));
+			addComponents(lines, components);
+			tooltip(lines);
+		}
+	}
+
+	private static void addComponents(List<Component> lines, List<BlueprintComposition.ComponentTotal> components) {
+		for (BlueprintComposition.ComponentTotal component : components) {
+			lines.add(Component.translatable("gui.spacecraft.blueprint_preview.component_count", component.count(),
+				Component.translatable(component.item().getDescriptionId())).withStyle(ChatFormatting.GRAY));
+		}
 	}
 
 	/** « n blocs » (« 1 bloc »). */
@@ -296,9 +319,10 @@ public final class CompositionView {
 		}
 	}
 
-	/** Pile de l'objet du bloc ou de l'objet {@code like} ; vide pour un bloc sans objet. */
+	/** Pile de l'objet du bloc ou de l'objet {@code like} (tête d'articulation, sans objet : celui de sa base) ; vide pour un autre bloc sans objet. */
 	private static ItemStack icon(ItemLike like) {
-		return ICONS.computeIfAbsent(like, key -> new ItemStack(key.asItem()));
+		return ICONS.computeIfAbsent(like, key -> new ItemStack(key instanceof JointHeadBlock head ? ModBlocks.MECHANICAL.stream()
+			.filter(block -> block instanceof JointBase base && base.kind() == head.kind()).findFirst().orElse(head) : key));
 	}
 
 	/** Nombre sur une case : en entier jusqu'à 9 999 (demi-taille dès 100), puis abrégé : « 12k », « 3M ». */

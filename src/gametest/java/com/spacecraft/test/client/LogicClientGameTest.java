@@ -192,9 +192,9 @@ public class LogicClientGameTest implements FabricClientGameTest {
 		context.waitFor(minecraft -> ClientTerminal.view(containerId).received(), 100);
 		context.waitTicks(5);
 		Shots.take(context, "timer_01_ecran");
-		int[] origin = panel(context, 320, 226);
-		// Éditeur : sous l'en-tête et les réglages (30 + 34 + 2 + 2), titre puis lignes de 11 pixels.
-		int editorY = origin[1] + 68;
+		int[] origin = panel(context, 320, 229);
+		// Éditeur : sous l'en-tête et les réglages (33 + 34 + 2 + 2), titre puis lignes de 11 pixels.
+		int editorY = origin[1] + 71;
 		click(context, origin[0] + 60, editorY + 12 + 2 * 11 + 5);
 		context.waitTicks(3);
 		Shots.take(context, "timer_02_choix_cible");

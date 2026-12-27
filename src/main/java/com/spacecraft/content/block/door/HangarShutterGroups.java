@@ -71,9 +71,11 @@ public final class HangarShutterGroups {
 	/**
 	 * Fixe la cible (ouverte ou fermée) de tout le groupe ; chaque block entity fera avancer son rideau. {@code user} : joueur
 	 * prévenu si la fermeture est obstruée ; {@code byRedstone} : commande de la redstone ou inversion par une obstruction, qui
-	 * garde une fermeture demandée par la redstone (sinon elle est oubliée).
+	 * garde une fermeture demandée par la redstone (sinon elle est oubliée). Le caisson qui jouera les sons du groupe est élu ici
+	 * ({@link DoorVoice}).
 	 */
 	public static void setTarget(GridContext context, List<BlockPos> group, boolean open, @Nullable Player user, boolean byRedstone) {
+		List<HangarShutterBlockEntity> shutters = new ArrayList<>();
 		for (BlockPos pos : group) {
 			BlockState state = context.getBlockState(pos);
 			if (!(state.getBlock() instanceof HangarShutterBlock)) {
@@ -89,8 +91,21 @@ public final class HangarShutterGroups {
 				if (!byRedstone) {
 					shutter.setRedstoneClose(false);
 				}
+				shutters.add(shutter);
 			}
 		}
+		DoorVoice.elect(context, shutters);
+	}
+
+	/** Élit le caisson qui joue les sons de la porte en {@code start}, sans ordre : block entity neuve en pleine course ({@link DoorVoice}). */
+	public static void electVoice(GridContext context, BlockPos start) {
+		List<HangarShutterBlockEntity> shutters = new ArrayList<>();
+		for (BlockPos pos : collect(context, start)) {
+			if (context.getBlockEntity(pos) instanceof HangarShutterBlockEntity shutter) {
+				shutters.add(shutter);
+			}
+		}
+		DoorVoice.elect(context, shutters);
 	}
 
 	/**
@@ -186,11 +201,14 @@ public final class HangarShutterGroups {
 			}
 		}
 		boolean changed = false;
+		List<HangarShutterBlockEntity> shutters = new ArrayList<>();
 		for (BlockPos pos : group) {
 			if (context.getBlockEntity(pos) instanceof HangarShutterBlockEntity shutter) {
 				changed |= shutter.applyLength(length);
+				shutters.add(shutter);
 			}
 		}
+		DoorVoice.elect(context, shutters);
 		return changed;
 	}
 

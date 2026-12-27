@@ -3,13 +3,13 @@ package com.spacecraft.logic;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.math.Quadrant;
 import com.spacecraft.content.block.FacingRoll;
 import com.spacecraft.content.block.armor.shape.ShapeOrientation;
-import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -18,7 +18,6 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.imageio.ImageIO;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.Direction;
 import net.minecraft.server.Bootstrap;
@@ -31,8 +30,8 @@ import org.junit.jupiter.api.Test;
 /**
  * Disposition des boutons du panneau (retour de jeu du 2026-10-22) : le repère de la texture suit les rotations du blockstate
  * généré, telles que vanilla les applique au modèle ({@code Quadrant.fromXYZAngles}, matrice du modèle), pour les 24 orientations
- * (face et roulis, FACING_ROLL_DESIGN) ; les carrés des boutons sont ceux que la texture allume ({@code button_panel_front_lit_N}
- * ne diffère de {@code button_panel_front} que dans le bouton N) ; chaque bouton se retrouve sur chaque face et à chaque roulis,
+ * (face et roulis, FACING_ROLL_DESIGN) ; les carrés des boutons sont ceux que le modèle allume (le gabarit {@code _lit_N} ne diffère
+ * du repos que par la touche N) ; chaque bouton se retrouve sur chaque face et à chaque roulis,
  * rien hors des boutons ni sur les autres faces.
  */
 class ButtonPanelLayoutTest {
@@ -124,25 +123,52 @@ class ButtonPanelLayoutTest {
 		}
 	}
 
+	/**
+	 * Gabarits du panneau en relief : appuyé sur le bouton N, le modèle ne diffère du repos que d'un élément, la touche N ; vues de face
+	 * (u = 16 − x, v = 16 − y), la touche au repos et la touche enfoncée tiennent dans la zone du bouton N et en couvrent le carré ; la
+	 * touche enfoncée est lumineuse ({@code light_emission}), la touche au repos ne l'est pas.
+	 */
 	@Test
-	void buttonsAreWhereTheTextureLightsThem() throws IOException {
-		Path textures = ROOT.resolve("src/main/resources/assets/spacecraft/textures/block");
-		BufferedImage base = ImageIO.read(textures.resolve("button_panel_front.png").toFile());
+	void buttonsAreWhereTheModelLightsThem() throws IOException {
+		JsonArray rest = elements("template_button_panel_000");
 		for (int button = 0; button < ButtonPanelLayout.BUTTONS; button++) {
-			BufferedImage lit = ImageIO.read(textures.resolve("button_panel_front_lit_" + button + ".png").toFile());
+			JsonArray lit = elements("template_button_panel_000_lit_" + button);
+			assertEquals(rest.size(), lit.size(), "mêmes éléments, bouton " + (button + 1));
 			int changed = 0;
-			for (int v = 0; v < 16; v++) {
-				for (int u = 0; u < 16; u++) {
-					if (lit.getRGB(u, v) != base.getRGB(u, v)) {
-						changed++;
-						assertEquals(button, ButtonPanelLayout.buttonAtPixel(u + 0.5, v + 0.5),
-							"pixel (" + u + ", " + v + ") allumé par le bouton " + (button + 1));
+			for (int i = 0; i < rest.size(); i++) {
+				if (rest.get(i).equals(lit.get(i))) {
+					continue;
+				}
+				changed++;
+				assertEquals(0, emission(rest.get(i)), "touche " + (button + 1) + " éteinte au repos");
+				assertTrue(emission(lit.get(i)) > 0, "touche " + (button + 1) + " lumineuse une fois enfoncée");
+				for (JsonElement key : List.of(rest.get(i), lit.get(i))) {
+					JsonArray from = key.getAsJsonObject().getAsJsonArray("from");
+					JsonArray to = key.getAsJsonObject().getAsJsonArray("to");
+					double left = 16.0 - to.get(0).getAsDouble();
+					double right = 16.0 - from.get(0).getAsDouble();
+					double top = 16.0 - to.get(1).getAsDouble();
+					double bottom = 16.0 - from.get(1).getAsDouble();
+					for (double[] corner : new double[][] {{left, top}, {right, top}, {left, bottom}, {right, bottom}}) {
+						assertEquals(button, ButtonPanelLayout.buttonAtPixel(corner[0], corner[1]), "coin de la touche " + (button + 1));
 					}
+					double[] center = ButtonPanelLayout.centerPixel(button);
+					double half = ButtonPanelLayout.BUTTON_PX / 2.0;
+					assertTrue(left <= center[0] - half && right >= center[0] + half && top <= center[1] - half && bottom >= center[1] + half,
+						"la touche " + (button + 1) + " couvre son bouton");
 				}
 			}
-			assertTrue(changed >= ButtonPanelLayout.BUTTON_PX * ButtonPanelLayout.BUTTON_PX - 2,
-				"le bouton " + (button + 1) + " s'allume en entier : " + changed + " pixels");
+			assertEquals(1, changed, "seule la touche " + (button + 1) + " change");
 		}
+	}
+
+	private static int emission(JsonElement element) {
+		return element.getAsJsonObject().has("light_emission") ? element.getAsJsonObject().get("light_emission").getAsInt() : 0;
+	}
+
+	private static JsonArray elements(String template) throws IOException {
+		Path path = ROOT.resolve("src/main/resources/assets/spacecraft/models/block/" + template + ".json");
+		return JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonArray("elements");
 	}
 
 	@Test

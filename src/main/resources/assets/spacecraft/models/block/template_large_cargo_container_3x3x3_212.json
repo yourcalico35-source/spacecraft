@@ -1,0 +1,159 @@
+{
+	"__comment": "Gabarit de la case 212 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "montant arrière 2 [212]",
+			"from": [
+				9,
+				0,
+				9
+			],
+			"to": [
+				15,
+				16,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0,
+						7,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						9,
+						0,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						7,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						9,
+						0,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "coffre [212]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				12,
+				16,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						12,
+						16
+					],
+					"texture": "#wall"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						16,
+						16
+					],
+					"texture": "#wall"
+				}
+			}
+		},
+		{
+			"name": "arceau 2, flanc 2 [212]",
+			"from": [
+				12,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				4
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				}
+			}
+		},
+		{
+			"name": "nervure du dos 2 [212]",
+			"from": [
+				0,
+				0,
+				12
+			],
+			"to": [
+				4,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						4,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

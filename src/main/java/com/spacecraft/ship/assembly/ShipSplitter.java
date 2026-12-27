@@ -7,6 +7,7 @@ import com.spacecraft.content.menu.SEMenu;
 import com.spacecraft.core.TestHooks;
 import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
+import com.spacecraft.forcefield.ForceFieldBlock;
 import com.spacecraft.gps.GpsRegistry;
 import com.spacecraft.grid.construction.ConstructionAccess;
 import com.spacecraft.grid.construction.ConstructionService;
@@ -23,6 +24,7 @@ import com.spacecraft.ship.ShipSaves;
 import com.spacecraft.ship.ShipSettings;
 import com.spacecraft.ship.attach.AttachFrames;
 import com.spacecraft.ship.attach.CarriedEntities;
+import com.spacecraft.ship.attach.SafeArrival;
 import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.attach.ShipAttachable;
 import com.spacecraft.ship.attach.ShipAttachment;
@@ -32,8 +34,10 @@ import com.spacecraft.ship.dock.DockingService;
 import com.spacecraft.ship.dock.Endpoint;
 import com.spacecraft.ship.joint.JointBases;
 import com.spacecraft.ship.grid.ShipBlockEntityHost;
+import com.spacecraft.ship.grid.ShipFurnace;
 import com.spacecraft.ship.interact.HeldContents;
 import com.spacecraft.ship.interact.ShipBreakTracker;
+import com.spacecraft.ship.interact.ShipCraftingMenu;
 import com.spacecraft.ship.math.ShipTransform;
 import com.spacecraft.ship.physics.BlockMass;
 import com.spacecraft.ship.storage.ExtractedBlocks;
@@ -202,7 +206,7 @@ public final class ShipSplitter {
 		int used;
 	}
 
-	private record Attached(ServerPlayer player, Vec3 feet, float yaw, float pitch, Vec3 velocity, boolean onGround) {
+	private record Attached(ServerPlayer player, ShipAttachment attachment) {
 	}
 
 	private static final Map<ServerLevel, Map<ShipEntity, Pending>> LEVELS = new IdentityHashMap<>();
@@ -733,9 +737,12 @@ public final class ShipSplitter {
 		BlockPos pilotSeat = controller == -1 ? null : ship.seats().seatOf(controller);
 		long pilotKey = pilotSeat == null ? Long.MIN_VALUE : pilotSeat.asLong();
 		LongOpenHashSet best = null;
+		int heaviest = 0;
 		for (LongOpenHashSet candidate : components) {
-			if (best == null || compareForKeeping(candidate, best, anchor, pilotSeat != null, pilotKey) < 0) {
+			int weight = weight(ship, candidate); // compté une seule fois par morceau
+			if (best == null || compareForKeeping(candidate, weight, best, heaviest, anchor, pilotSeat != null, pilotKey) < 0) {
 				best = candidate;
+				heaviest = weight;
 			}
 		}
 		return best;
@@ -743,8 +750,25 @@ public final class ShipSplitter {
 
 	/** Négatif si {@code a} doit rester plutôt que {@code b}. */
 	static int compareForKeeping(LongOpenHashSet a, LongOpenHashSet b, long anchor, boolean hasPilot, long pilotKey) {
-		if (a.size() != b.size()) {
-			return a.size() > b.size() ? -1 : 1;
+		return compareForKeeping(a, a.size(), b, b.size(), anchor, hasPilot, pilotKey);
+	}
+
+	/** Taille d'un morceau pour choisir celui qui reste : sans le voile d'un champ de force, qui n'est pas un bloc construit. */
+	private static int weight(ShipEntity ship, LongOpenHashSet component) {
+		if (ship.getStorage().builtCount() == ship.getStorage().blockCount()) {
+			return component.size();
+		}
+		int count = 0;
+		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+		for (long key : component) {
+			count += ForceFieldBlock.is(ship.getBlockState(cursor.set(key))) ? 0 : 1;
+		}
+		return count;
+	}
+
+	private static int compareForKeeping(LongOpenHashSet a, int sizeA, LongOpenHashSet b, int sizeB, long anchor, boolean hasPilot, long pilotKey) {
+		if (sizeA != sizeB) {
+			return sizeA > sizeB ? -1 : 1;
 		}
 		if (anchor != NO_ANCHOR) {
 			boolean anchorA = a.contains(anchor);
@@ -834,8 +858,8 @@ public final class ShipSplitter {
 		List<Attached> attached = new ArrayList<>();
 		for (ServerPlayer player : ServerShipAttachments.attachedTo(old)) {
 			ShipAttachment attachment = ShipAttachable.of(player);
-			if (attachment != null && player.isAlive() && leaves(storage, piece, pieceBox, attachment.feet)) {
-				attached.add(new Attached(player, attachment.feet, attachment.yaw, attachment.pitch, attachment.velocity, attachment.onGround));
+			if (attachment != null && player.isAlive() && leaves(storage, piece, pieceBox, attachment.actualFeet())) {
+				attached.add(new Attached(player, attachment));
 			}
 		}
 		List<CarriedEntities.Traveller> carried = new ArrayList<>();
@@ -896,9 +920,9 @@ public final class ShipSplitter {
 			}
 		}
 		for (Attached entry : attached) {
-			if (!ServerShipAttachments.serverAttach(entry.player(), child, entry.feet(), entry.yaw(), entry.pitch(), entry.velocity(), entry.onGround())) {
+			if (!SafeArrival.carryOver(entry.player(), old, child, entry.attachment(), LocalMapping.IDENTITY)) {
 				SpaceCraft.LOGGER.warn("Scission du vaisseau {} : {} n'a pas pu être attaché au morceau {} en {}", old.getId(),
-					entry.player().getScoreboardName(), child.getId(), entry.feet());
+					entry.player().getScoreboardName(), child.getId(), entry.attachment().actualFeet());
 			}
 		}
 		for (CarriedEntities.Traveller traveller : carried) {
@@ -1060,7 +1084,8 @@ public final class ShipSplitter {
 
 	/**
 	 * Ferme les menus ouverts sur une block entity hébergée par {@code ship} à l'une des positions données : menus de nos
-	 * blocs ({@link SEMenu}) et menus vanilla dont un emplacement lit une de ces block entities (cargo : {@code ChestMenu}).
+	 * blocs ({@link SEMenu}) et menus vanilla dont un emplacement lit une de ces block entities (cargo : {@code ChestMenu} ; four), et
+	 * menu d'un établi de bord.
 	 */
 	static void closeMenus(ServerLevel level, ShipEntity ship, LongOpenHashSet positions) {
 		ShipBlockEntityHost host = ship.blockEntityHost();
@@ -1069,7 +1094,8 @@ public final class ShipSplitter {
 		}
 		for (ServerPlayer player : List.copyOf(level.players())) {
 			AbstractContainerMenu menu = player.containerMenu;
-			if (menu != player.inventoryMenu && opensOn(menu, host, positions)) {
+			if (menu != player.inventoryMenu && (opensOn(menu, host, positions)
+				|| menu instanceof ShipCraftingMenu crafting && crafting.isOpenOn(ship, positions))) {
 				player.closeContainer();
 			}
 		}
@@ -1081,6 +1107,10 @@ public final class ShipSplitter {
 		}
 		for (Slot slot : menu.slots) {
 			if (slot.container instanceof SEBlockEntity blockEntity && hostedAt(host, blockEntity, positions)) {
+				return true;
+			}
+			if (slot.container instanceof ShipFurnace furnace && positions.contains(furnace.getBlockPos().asLong())
+				&& host.furnace(furnace.getBlockPos()) == furnace) {
 				return true;
 			}
 		}

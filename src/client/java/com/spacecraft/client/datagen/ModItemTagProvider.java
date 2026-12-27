@@ -60,7 +60,8 @@ public class ModItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
 		add(builder(ShipInteractionRules.SHIP_PLACEABLE),
 			Items.STONE, Items.COBBLESTONE, Items.STONE_BRICKS, Items.SMOOTH_STONE, Items.DEEPSLATE_BRICKS, Items.GLASS, Items.IRON_BLOCK,
 				Items.CONCRETE.pick(DyeColor.WHITE), Items.CONCRETE.pick(DyeColor.LIGHT_GRAY), Items.CONCRETE.pick(DyeColor.GRAY),
-				Items.CONCRETE.pick(DyeColor.BLACK), Items.GLOWSTONE, Items.SEA_LANTERN)
+				Items.CONCRETE.pick(DyeColor.BLACK), Items.GLOWSTONE, Items.SEA_LANTERN,
+				Items.CRAFTING_TABLE, Items.FURNACE, Items.BLAST_FURNACE, Items.SMOKER)
 			.addOptionalTag(ItemTags.PLANKS)
 			.addOptionalTag(ItemTags.LOGS)
 			.addOptionalTag(ItemTags.WOOL);

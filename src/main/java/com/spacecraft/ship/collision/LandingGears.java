@@ -6,7 +6,7 @@ import net.minecraft.util.Mth;
 /**
  * Contact des trains d'atterrissage : le patin (face avant du bloc) touche un bloc du monde si l'un des points
  * sondés juste devant lui (centre et quatre points vers les bords) est dans une boîte de collision du monde. Les patins
- * de toutes les parties du corps comptent (groupe amarré, P8 lot A) ; tout bloc {@code LandingGearBlock} (train, plaque
+ * de toutes les parties du corps comptent (groupe amarré, P8 lot A) ; tout bloc {@code LandingPad} (train, plaque
  * magnétique du lot B) a son patin sur sa face avant.
  */
 public final class LandingGears {

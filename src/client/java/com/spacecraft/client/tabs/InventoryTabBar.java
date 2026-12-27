@@ -2,6 +2,7 @@ package com.spacecraft.client.tabs;
 
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import com.spacecraft.client.logic.LogicUi;
+import com.spacecraft.client.sound.UiSounds;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
@@ -13,6 +14,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -190,6 +192,11 @@ public final class InventoryTabBar extends AbstractWidget {
 	/** Glissement commencé sur la barre : pris (pas de répartition d'objets). */
 	public boolean swallowsDrag() {
 		return pressed;
+	}
+
+	@Override
+	public void playDownSound(SoundManager sounds) {
+		UiSounds.click(sounds);
 	}
 
 	@Override

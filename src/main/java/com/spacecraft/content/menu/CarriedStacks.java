@@ -1,5 +1,6 @@
 package com.spacecraft.content.menu;
 
+import com.spacecraft.ship.interact.ShipCraftingMenu;
 import java.util.List;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
@@ -20,11 +21,13 @@ import net.minecraft.world.level.gamerules.GameRules;
  *   <li><b>départ</b> : la pile tombait au sol après l'écriture de l'inventaire. Elle le rejoint juste avant, s'il
  *       reste de la place.</li>
  * </ul>
- * Thread serveur.
+ * Les ingrédients posés sur un établi de bord ({@link ShipCraftingMenu}) ont le même sort, la fermeture les rendant comme la pile au
+ * curseur ({@code AbstractContainerMenu#dropOrPlaceInInventory}) : perdus à la mort, jetés au sol au départ, rendus à l'inventaire au
+ * changement de niveau, sauf ce qui n'y tient pas, jeté dans l'ancien niveau. Ils sont repris et rendus avec elle. Thread serveur.
  */
 public final class CarriedStacks {
-	/** Pile mise de côté : son joueur, l'écran et le niveau où il la tenait. */
-	public record Held(ServerPlayer player, AbstractContainerMenu menu, ServerLevel level, ItemStack stack) {
+	/** Pile mise de côté : son joueur, l'écran et le niveau où il la tenait ; avec elle, les ingrédients de son établi de bord. */
+	public record Held(ServerPlayer player, AbstractContainerMenu menu, ServerLevel level, ItemStack stack, List<ItemStack> ingredients) {
 	}
 
 	private CarriedStacks() {
@@ -41,12 +44,23 @@ public final class CarriedStacks {
 			if (!carried.isEmpty()) {
 				player.getInventory().placeItemBackInInventory(carried);
 			}
+			if (player.isAlive()) {
+				takeIngredients(player).forEach(player.getInventory()::placeItemBackInInventory);
+			}
 		});
 	}
 
 	/** Inventaire gardé à la mort : la pile est laissée à vanilla, qui la rend à la fermeture de l'écran ou à la réapparition. */
 	private static void onDeath(ServerPlayer player) {
-		if (player.isSpectator() || player.level().getGameRules().get(GameRules.KEEP_INVENTORY)) {
+		boolean keepInventory = player.isSpectator() || player.level().getGameRules().get(GameRules.KEEP_INVENTORY);
+		for (ItemStack ingredient : takeIngredients(player)) {
+			if (keepInventory) {
+				player.getInventory().placeItemBackInInventory(ingredient);
+			} else if (!ingredient.isEmpty()) {
+				player.drop(ingredient, true, false);
+			}
+		}
+		if (keepInventory) {
 			return;
 		}
 		ItemStack carried = take(player);
@@ -59,14 +73,15 @@ public final class CarriedStacks {
 	public static void setAside(ServerPlayer player, List<Held> held) {
 		AbstractContainerMenu menu = player.containerMenu;
 		ItemStack carried = take(player);
-		if (!carried.isEmpty()) {
-			held.add(new Held(player, menu, player.level(), carried));
+		List<ItemStack> ingredients = takeIngredients(player);
+		if (!carried.isEmpty() || !ingredients.isEmpty()) {
+			held.add(new Held(player, menu, player.level(), carried, ingredients));
 		}
 	}
 
 	/**
 	 * Rend chaque pile : au curseur si le joueur n'a pas bougé (passage annulé, même écran), sinon dans son inventaire, ou à ses pieds
-	 * là où il est maintenant s'il est plein.
+	 * là où il est maintenant s'il est plein. De même des ingrédients : dans leurs cases, sinon dans l'inventaire.
 	 */
 	public static void giveBack(List<Held> held) {
 		for (Held entry : held) {
@@ -76,6 +91,11 @@ public final class CarriedStacks {
 			} else {
 				player.getInventory().placeItemBackInInventory(entry.stack());
 			}
+			if (player.level() == entry.level() && player.containerMenu == entry.menu() && entry.menu() instanceof ShipCraftingMenu crafting) {
+				crafting.putIngredients(entry.ingredients());
+			} else {
+				entry.ingredients().forEach(player.getInventory()::placeItemBackInInventory);
+			}
 		}
 		held.clear();
 	}
@@ -84,5 +104,10 @@ public final class CarriedStacks {
 		ItemStack carried = player.containerMenu.getCarried();
 		player.containerMenu.setCarried(ItemStack.EMPTY);
 		return carried;
+	}
+
+	/** Ingrédients posés sur l'établi de bord ouvert par ce joueur, case par case ; liste vide sans établi de bord ouvert. */
+	private static List<ItemStack> takeIngredients(ServerPlayer player) {
+		return player.containerMenu instanceof ShipCraftingMenu crafting ? crafting.takeIngredients() : List.of();
 	}
 }

@@ -1,0 +1,14 @@
+{
+  "parent": "spacecraft:block/template_interior_light_item",
+  "textures": {
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "lentille": "spacecraft:block/interior_light_lentille",
+    "lueur": "spacecraft:block/interior_light_lueur",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate"
+  }
+}

@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 
 /**
  * Générateur de gravité artificielle (P6B_DESIGN §6) : orientable, sa face avant regarde vers le « haut » du champ (posé
- * au sol face vers le haut, il tire vers le bas). Clic droit : son menu (dimensions, intensité, marche).
+ * au sol face vers le haut, il tire vers le bas). Clic droit : son menu (dimensions, intensité, inclinaison, marche).
  *
  * <p>Pose automatique : toujours face vers le haut, quel que soit le regard. La règle commune (face vers le joueur) le couchait dès
  * qu'on regardait devant soi : sans effet dans une station, traction de côté à bord. Une autre orientation se choisit à l'outil de
@@ -49,8 +49,13 @@ public class GravityGeneratorBlock extends SEEntityBlock implements FacingRollBl
 		return FacingRollBlock.placed(defaultBlockState(), Direction.UP, context);
 	}
 
-	/** Direction du champ (repère de la grille) : à l'opposé de la face avant. */
+	/** Direction du champ sans inclinaison (repère de la grille) : à l'opposé de la face avant. */
 	public static Direction down(BlockState state) {
 		return facing(state).getOpposite();
+	}
+
+	/** Avant du bloc, vers lequel le champ s'incline : le haut du modèle. Posé au sol, la direction où regardait le joueur. */
+	public static Direction forward(BlockState state) {
+		return FacingRollBlock.orientation(state).up();
 	}
 }

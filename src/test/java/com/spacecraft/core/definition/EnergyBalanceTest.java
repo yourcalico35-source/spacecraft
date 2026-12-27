@@ -71,28 +71,28 @@ class EnergyBalanceTest {
 		assertEquals(0.381, mean, 0.002, "éclairement moyen sur la journée");
 		assertEquals(11.3, daylightTicks() / 1200.0, 0.1, "minutes de soleil par jour");
 		double panelKWhPerDay = BlockDefinitions.SOLAR_PANEL.maxOutputMW() * mean * DAY_TICKS * PowerNetwork.TICK_HOURS * 1000;
-		assertEquals(5.09, panelKWhPerDay, 0.02, "production journalière d'un panneau (kWh)");
+		assertEquals(2.54, panelKWhPerDay, 0.01, "production journalière d'un panneau (kWh)");
 	}
 
-	/** Cible (a) : 4 panneaux et 1 batterie font tourner un kit de survie jour et nuit ; 3 panneaux ne suffisent pas. */
+	/** Cible (a) : 8 panneaux et 1 batterie font tourner un kit de survie dès la première nuit, 7 en régime établi ; 6 ne suffisent pas. */
 	@Test
-	void fourPanelsAndOneBatteryRunASurvivalKitAroundTheClock() {
+	void eightPanelsAndOneBatteryRunASurvivalKitAroundTheClock() {
 		double kit = BlockDefinitions.SURVIVAL_KIT.powerMW();
-		Grid four = new Grid(4, BlockDefinitions.SOLAR_PANEL, 1, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
-		assertEquals(1.0, four.run(sunrise(), 3), 1.0E-9, "4 panneaux + 1 batterie : kit rationné pendant le 3e jour");
+		Grid seven = new Grid(7, BlockDefinitions.SOLAR_PANEL, 1, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
+		assertEquals(1.0, seven.run(sunrise(), 3), 1.0E-9, "7 panneaux + 1 batterie : kit rationné pendant le 3e jour");
 		// Dès la première nuit, avec une batterie vide installée dans la matinée (2000 ticks avant midi).
-		Grid firstDay = new Grid(4, BlockDefinitions.SOLAR_PANEL, 1, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
+		Grid firstDay = new Grid(8, BlockDefinitions.SOLAR_PANEL, 1, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
 		assertEquals(1.0, firstDay.runFromStart(NOON - 2000, 1, true), 1.0E-9, "premier cycle depuis une batterie vide");
 
-		Grid three = new Grid(3, BlockDefinitions.SOLAR_PANEL, 1, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
-		assertTrue(three.run(sunrise(), 3) < 0.999, "3 panneaux ne doivent pas suffire au kit de survie");
-		Grid noBattery = new Grid(4, BlockDefinitions.SOLAR_PANEL, 0, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
+		Grid six = new Grid(6, BlockDefinitions.SOLAR_PANEL, 1, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
+		assertTrue(six.run(sunrise(), 3) < 0.999, "6 panneaux ne doivent pas suffire au kit de survie");
+		Grid noBattery = new Grid(7, BlockDefinitions.SOLAR_PANEL, 0, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
 		assertTrue(noBattery.run(sunrise(), 3) < 0.999, "sans batterie, le kit s'arrête la nuit");
 	}
 
-	/** Cible (b) : une raffinerie et un assembleur en continu demandent 10 à 15 panneaux (avec 1 batterie). */
+	/** Cible (b) : une raffinerie et un assembleur en continu demandent 25 à 30 panneaux (avec 1 batterie). */
 	@Test
-	void refineryAndAssemblerNeedTenToFifteenPanels() {
+	void refineryAndAssemblerNeedTwentyFiveToThirtyPanels() {
 		int needed = -1;
 		for (int panels = 1; panels <= 40 && needed < 0; panels++) {
 			Grid base = new Grid(panels, BlockDefinitions.SOLAR_PANEL, 1, BlockDefinitions.BATTERY, 0.0)
@@ -102,10 +102,10 @@ class EnergyBalanceTest {
 				needed = panels;
 			}
 		}
-		assertTrue(needed >= 10 && needed <= 15, "panneaux nécessaires à la raffinerie et à l'assembleur : " + needed);
-		assertEquals(14, needed, "valeur documentée (ARCHITECTURE §7, README)");
+		assertTrue(needed >= 25 && needed <= 30, "panneaux nécessaires à la raffinerie et à l'assembleur : " + needed);
+		assertEquals(27, needed, "valeur documentée (ARCHITECTURE §7, README)");
 
-		// Avec les panneaux avancés (2,5 fois plus), il en faut 6.
+		// Avec les panneaux avancés (deux fois plus), il en faut 14.
 		int advanced = -1;
 		for (int panels = 1; panels <= 20 && advanced < 0; panels++) {
 			Grid base = new Grid(panels, BlockDefinitions.ADVANCED_SOLAR_PANEL, 1, BlockDefinitions.BATTERY, 0.0)
@@ -115,7 +115,7 @@ class EnergyBalanceTest {
 				advanced = panels;
 			}
 		}
-		assertEquals(6, advanced, "panneaux avancés nécessaires à la raffinerie et à l'assembleur");
+		assertEquals(14, advanced, "panneaux avancés nécessaires à la raffinerie et à l'assembleur");
 	}
 
 	/**
@@ -136,35 +136,33 @@ class EnergyBalanceTest {
 		assertTrue(BlockDefinitions.BATTERY.maxOutputMW() >= 3 * BlockDefinitions.ATMOSPHERIC_THRUSTER.maxPowerMW());
 	}
 
-	/** Cible (d) : 8 panneaux remplissent une batterie vide en une journée (avant le coucher) ; 6 n'y arrivent pas. */
+	/** Cible (d) : 16 panneaux remplissent une batterie vide en une journée (avant le coucher) ; 12 n'y arrivent pas. */
 	@Test
-	void eightPanelsFillAnEmptyBatteryInOneDay() {
-		int eight = ticksToFill(8);
-		assertTrue(eight > 0 && eight <= daylightTicks(), "8 panneaux : batterie pleine après " + eight + " ticks");
-		assertTrue(eight >= 0.75 * daylightTicks(), "8 panneaux : pas beaucoup plus vite qu'une journée (" + eight + " ticks)");
-		int six = ticksToFill(6);
-		assertTrue(six < 0 || six > daylightTicks(), "6 panneaux ne doivent pas la remplir en une journée (" + six + " ticks)");
+	void sixteenPanelsFillAnEmptyBatteryInOneDay() {
+		int sixteen = ticksToFill(16);
+		assertTrue(sixteen > 0 && sixteen <= daylightTicks(), "16 panneaux : batterie pleine après " + sixteen + " ticks");
+		assertTrue(sixteen >= 0.75 * daylightTicks(), "16 panneaux : pas beaucoup plus vite qu'une journée (" + sixteen + " ticks)");
+		int twelve = ticksToFill(12);
+		assertTrue(twelve < 0 || twelve > daylightTicks(), "12 panneaux ne doivent pas la remplir en une journée (" + twelve + " ticks)");
 	}
 
 	/**
 	 * Cible (h), espace (P6b) : soleil fixe à 50° au-dessus de l'horizon, sans météo ni nuit ; un panneau posé à plat reçoit
-	 * 0,766 (30,6 kW en continu). Deux panneaux font tourner un kit de survie sans batterie ; un seul ne suffit pas.
+	 * 0,766 (15,3 kW en continu). Quatre panneaux font tourner un kit de survie sans batterie ; trois ne suffisent pas.
 	 */
 	@Test
-	void twoFlatPanelsRunASurvivalKitInSpace() {
+	void fourFlatPanelsRunASurvivalKitInSpace() {
 		double flat = com.spacecraft.space.solar.SunDirection.ofAngle(320.0F).y;
 		assertEquals(0.766, flat, 0.001, "éclairement d'un panneau à plat dans l'espace");
 		double kit = BlockDefinitions.SURVIVAL_KIT.powerMW();
-		Grid two = new Grid(2, BlockDefinitions.SOLAR_PANEL, 0, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
-		Grid one = new Grid(1, BlockDefinitions.SOLAR_PANEL, 0, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
-		for (Panel panel : two.panels) {
-			panel.exposure = flat;
-		}
-		one.panels.getFirst().exposure = flat;
-		assertEquals(1.0, two.resolveFixed(), 1.0E-9, "2 panneaux à plat : kit alimenté en continu");
-		assertTrue(one.resolveFixed() < 0.999, "1 panneau ne suffit pas");
+		Grid four = new Grid(4, BlockDefinitions.SOLAR_PANEL, 0, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
+		Grid three = new Grid(3, BlockDefinitions.SOLAR_PANEL, 0, BlockDefinitions.BATTERY, 0.0).load(PowerPriority.LIFE_SUPPORT, kit);
+		four.panels.forEach(panel -> panel.exposure = flat);
+		three.panels.forEach(panel -> panel.exposure = flat);
+		assertEquals(1.0, four.resolveFixed(), 1.0E-9, "4 panneaux à plat : kit alimenté en continu");
+		assertTrue(three.resolveFixed() < 0.999, "3 panneaux ne suffisent pas");
 		double kWhPerDay = BlockDefinitions.SOLAR_PANEL.maxOutputMW() * flat * DAY_TICKS * PowerNetwork.TICK_HOURS * 1000;
-		assertEquals(10.2, kWhPerDay, 0.05, "production d'une journée de 20 min (kWh), ≈ 2 fois l'overworld");
+		assertEquals(5.1, kWhPerDay, 0.03, "production d'une journée de 20 min (kWh), ≈ 2 fois l'overworld");
 	}
 
 	/**
@@ -174,7 +172,7 @@ class EnergyBalanceTest {
 	 */
 	@Test
 	void advancedVariantsOutclassTheBasicOnes() {
-		assertEquals(2.5, BlockDefinitions.ADVANCED_SOLAR_PANEL.maxOutputMW() / BlockDefinitions.SOLAR_PANEL.maxOutputMW(), 1.0E-9);
+		assertEquals(2.0, BlockDefinitions.ADVANCED_SOLAR_PANEL.maxOutputMW() / BlockDefinitions.SOLAR_PANEL.maxOutputMW(), 1.0E-9);
 		assertEquals(24.0, BlockDefinitions.ADVANCED_BATTERY.capacityMWh() / BlockDefinitions.BATTERY.capacityMWh(), 1.0E-9);
 		assertEquals(16.0, BlockDefinitions.ADVANCED_BATTERY.maxInputMW() / BlockDefinitions.BATTERY.maxInputMW(), 1.0E-9);
 		assertEquals(16.0, BlockDefinitions.ADVANCED_BATTERY.maxOutputMW() / BlockDefinitions.BATTERY.maxOutputMW(), 1.0E-9);

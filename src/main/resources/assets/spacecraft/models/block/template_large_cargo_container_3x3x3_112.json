@@ -1,0 +1,219 @@
+{
+	"__comment": "Gabarit de la case 112 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "coffre [112]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#wall"
+				}
+			}
+		},
+		{
+			"name": "nervure du dos 1 [112]",
+			"from": [
+				0,
+				0,
+				12
+			],
+			"to": [
+				1,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						1,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						4,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "nervure du dos 2 [112]",
+			"from": [
+				15,
+				0,
+				12
+			],
+			"to": [
+				16,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						15,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						15,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "platine du dos [112]",
+			"from": [
+				2,
+				2,
+				12
+			],
+			"to": [
+				14,
+				14,
+				13.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2,
+						2,
+						14,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						2.5,
+						2,
+						4,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						12,
+						2,
+						13.5,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						2,
+						12,
+						14,
+						13.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						2,
+						2.5,
+						14,
+						4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "port arrière [112]",
+			"from": [
+				5,
+				5,
+				12
+			],
+			"to": [
+				11,
+				11,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						10,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						10,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						6,
+						10
+					],
+					"texture": "#se_port"
+				},
+				"down": {
+					"uv": [
+						0,
+						6,
+						6,
+						10
+					],
+					"texture": "#se_port"
+				}
+			}
+		}
+	]
+}

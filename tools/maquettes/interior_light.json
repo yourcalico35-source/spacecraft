@@ -1,0 +1,283 @@
+{
+	"block": "interior_light",
+	"size": [1, 1, 1],
+	"particle": "se_plate",
+	"state": {
+		"property": "lit",
+		"values": [
+			false,
+			true
+		],
+		"item": true
+	},
+	"elements": [
+		{
+			"name": "platine basse",
+			"from": [0, 0.25, 0],
+			"to": [16, 3, 16],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"south": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "platine haute",
+			"from": [0, 13, 0],
+			"to": [16, 15.75, 16],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"south": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "montant avant 1",
+			"from": [0.5, 3, 0.5],
+			"to": [3, 13, 3],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "montant avant 2",
+			"from": [13, 3, 0.5],
+			"to": [15.5, 13, 3],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "montant arrière 1",
+			"from": [0.5, 3, 13],
+			"to": [3, 13, 15.5],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "montant arrière 2",
+			"from": [13, 3, 13],
+			"to": [15.5, 13, 15.5],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "diffuseur off 1",
+			"from": [5.4111, 3, 1.75],
+			"to": [10.5889, 13, 14.25],
+			"when": [
+				false
+			],
+			"faces": {
+				"north": {"texture": "#lueur", "uv": [0, 0, 5.1778, 10]},
+				"south": {"texture": "#lueur", "uv": [0, 0, 5.1778, 10]}
+			}
+		},
+		{
+			"name": "diffuseur off 2",
+			"from": [5.4111, 3, 1.75],
+			"to": [10.5889, 13, 14.25],
+			"rotation": {
+				"origin": [8, 8, 8],
+				"axis": "y",
+				"angle": 45
+			},
+			"when": [
+				false
+			],
+			"faces": {
+				"north": {"texture": "#lueur", "uv": [0, 0, 5.1778, 10]},
+				"south": {"texture": "#lueur", "uv": [0, 0, 5.1778, 10]}
+			}
+		},
+		{
+			"name": "diffuseur off 3",
+			"from": [5.4111, 3, 1.75],
+			"to": [10.5889, 13, 14.25],
+			"rotation": {
+				"origin": [8, 8, 8],
+				"axis": "y",
+				"angle": 90
+			},
+			"when": [
+				false
+			],
+			"faces": {
+				"north": {"texture": "#lueur", "uv": [0, 0, 5.1778, 10]},
+				"south": {"texture": "#lueur", "uv": [0, 0, 5.1778, 10]}
+			}
+		},
+		{
+			"name": "diffuseur off 4",
+			"from": [5.4111, 3, 1.75],
+			"to": [10.5889, 13, 14.25],
+			"rotation": {
+				"origin": [8, 8, 8],
+				"axis": "y",
+				"angle": 135
+			},
+			"when": [
+				false
+			],
+			"faces": {
+				"north": {"texture": "#lueur", "uv": [0, 0, 5.1778, 10]},
+				"south": {"texture": "#lueur", "uv": [0, 0, 5.1778, 10]}
+			}
+		},
+		{
+			"name": "lentille basse off",
+			"from": [4, 0, 4],
+			"to": [12, 0.25, 12],
+			"when": [
+				false
+			],
+			"faces": {
+				"north": {"texture": "#lentille", "uv": [0, 9, 8, 9.25]},
+				"south": {"texture": "#lentille", "uv": [0, 9, 8, 9.25]},
+				"east": {"texture": "#lentille", "uv": [0, 9, 8, 9.25]},
+				"west": {"texture": "#lentille", "uv": [0, 9, 8, 9.25]},
+				"down": {"texture": "#lentille", "uv": [0, 0, 8, 8]}
+			}
+		},
+		{
+			"name": "lentille haute off",
+			"from": [4, 15.75, 4],
+			"to": [12, 16, 12],
+			"when": [
+				false
+			],
+			"faces": {
+				"north": {"texture": "#lentille", "uv": [0, 9, 8, 9.25]},
+				"south": {"texture": "#lentille", "uv": [0, 9, 8, 9.25]},
+				"east": {"texture": "#lentille", "uv": [0, 9, 8, 9.25]},
+				"west": {"texture": "#lentille", "uv": [0, 9, 8, 9.25]},
+				"up": {"texture": "#lentille", "uv": [0, 0, 8, 8]}
+			}
+		},
+		{
+			"name": "diffuseur on 1",
+			"from": [5.4111, 3, 1.75],
+			"to": [10.5889, 13, 14.25],
+			"light_emission": 15,
+			"shade": false,
+			"when": [
+				true
+			],
+			"faces": {
+				"north": {"texture": "#lueur", "uv": [8, 0, 13.1778, 10]},
+				"south": {"texture": "#lueur", "uv": [8, 0, 13.1778, 10]}
+			}
+		},
+		{
+			"name": "diffuseur on 2",
+			"from": [5.4111, 3, 1.75],
+			"to": [10.5889, 13, 14.25],
+			"rotation": {
+				"origin": [8, 8, 8],
+				"axis": "y",
+				"angle": 45
+			},
+			"light_emission": 15,
+			"shade": false,
+			"when": [
+				true
+			],
+			"faces": {
+				"north": {"texture": "#lueur", "uv": [8, 0, 13.1778, 10]},
+				"south": {"texture": "#lueur", "uv": [8, 0, 13.1778, 10]}
+			}
+		},
+		{
+			"name": "diffuseur on 3",
+			"from": [5.4111, 3, 1.75],
+			"to": [10.5889, 13, 14.25],
+			"rotation": {
+				"origin": [8, 8, 8],
+				"axis": "y",
+				"angle": 90
+			},
+			"light_emission": 15,
+			"shade": false,
+			"when": [
+				true
+			],
+			"faces": {
+				"north": {"texture": "#lueur", "uv": [8, 0, 13.1778, 10]},
+				"south": {"texture": "#lueur", "uv": [8, 0, 13.1778, 10]}
+			}
+		},
+		{
+			"name": "diffuseur on 4",
+			"from": [5.4111, 3, 1.75],
+			"to": [10.5889, 13, 14.25],
+			"rotation": {
+				"origin": [8, 8, 8],
+				"axis": "y",
+				"angle": 135
+			},
+			"light_emission": 15,
+			"shade": false,
+			"when": [
+				true
+			],
+			"faces": {
+				"north": {"texture": "#lueur", "uv": [8, 0, 13.1778, 10]},
+				"south": {"texture": "#lueur", "uv": [8, 0, 13.1778, 10]}
+			}
+		},
+		{
+			"name": "lentille basse on",
+			"from": [4, 0, 4],
+			"to": [12, 0.25, 12],
+			"light_emission": 15,
+			"shade": false,
+			"when": [
+				true
+			],
+			"faces": {
+				"north": {"texture": "#lentille", "uv": [8, 9, 16, 9.25]},
+				"south": {"texture": "#lentille", "uv": [8, 9, 16, 9.25]},
+				"east": {"texture": "#lentille", "uv": [8, 9, 16, 9.25]},
+				"west": {"texture": "#lentille", "uv": [8, 9, 16, 9.25]},
+				"down": {"texture": "#lentille", "uv": [8, 0, 16, 8]}
+			}
+		},
+		{
+			"name": "lentille haute on",
+			"from": [4, 15.75, 4],
+			"to": [12, 16, 12],
+			"light_emission": 15,
+			"shade": false,
+			"when": [
+				true
+			],
+			"faces": {
+				"north": {"texture": "#lentille", "uv": [8, 9, 16, 9.25]},
+				"south": {"texture": "#lentille", "uv": [8, 9, 16, 9.25]},
+				"east": {"texture": "#lentille", "uv": [8, 9, 16, 9.25]},
+				"west": {"texture": "#lentille", "uv": [8, 9, 16, 9.25]},
+				"up": {"texture": "#lentille", "uv": [8, 0, 16, 8]}
+			}
+		}
+	]
+}

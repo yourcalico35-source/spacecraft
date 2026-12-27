@@ -22,6 +22,7 @@ import com.spacecraft.ship.grid.ShipBlockEntityHost;
 import com.spacecraft.ship.grid.ShipSuitSupport;
 import com.spacecraft.space.EntityGravity;
 import com.spacecraft.space.SpaceGravity;
+import com.spacecraft.survival.drift.DriftGuard;
 import java.util.List;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
@@ -135,6 +136,7 @@ public final class SuitTicker {
 		// 4. Jetpack, puis chutes dans l'espace selon la gravité effective (champs artificiels compris).
 		tickJetpack(player, runtime, now, creative);
 		forgetWeightlessFlight(player);
+		DriftGuard.tick(player);
 		SpaceGravity.tick(level, player);
 		if (runtime.jetpackStarved()) {
 			status |= SuitState.JET_STARVED;
@@ -161,6 +163,9 @@ public final class SuitTicker {
 	 *
 	 * <p>« En l'air » est établi par le serveur ({@link #supported}), jamais par le drapeau « au sol » du client (paquet de
 	 * position vanilla ou {@code ShipLocalMovePayload}) : un client qui s'annonce au sol en plein vol paie le plancher.
+	 *
+	 * <p>En apesanteur, le plancher est nul : la poussée que montrent les déplacements acceptés est payée quand elle dépasse nettement
+	 * l'annonce ({@link SuitRuntime#settleThrust}, {@link DriftGuard}).
 	 */
 	private static void tickJetpack(ServerPlayer player, SuitRuntime runtime, long now, boolean creative) {
 		if (!SuitService.jetpackUsable(player, runtime)) {
@@ -169,10 +174,17 @@ public final class SuitTicker {
 		ShipAttachment attachment = ShipAttachable.of(player);
 		ShipEntity ship = attachment != null ? ServerShipAttachments.shipOf(player) : null;
 		boolean airborne = !supported(player, attachment, ship);
-		double floor = airborne ? Math.min(1.0, gravity(player, attachment) / SuitSettings.jetpackAcceleration) : 0.0;
+		if (airborne) {
+			runtime.lastAirborneTick = now;
+		}
+		double gravity = gravity(player, attachment);
+		double floor = airborne ? Math.min(1.0, gravity / SuitSettings.jetpackAcceleration) : 0.0;
 		double throttle = Mth.clamp(Math.max(runtime.announcedThrottle(now), floor), 0.0, 3.0);
 		if (!creative) {
 			runtime.burnJetpack(throttle);
+			if (attachment == null && gravity <= SuitSettings.freeOrientationEnterGravity) {
+				runtime.settleThrust(throttle);
+			}
 		}
 		if (throttle > 0.0 || airborne) {
 			runtime.lastJetEngagedTick = now;
@@ -214,7 +226,7 @@ public final class SuitTicker {
 				// Vaisseau introuvable (attache en cours de rétablissement) : prudence, le joueur n'est pas porté.
 				return false;
 			}
-			AABB local = AttachFrames.localBox(player, attachment.feet);
+			AABB local = AttachFrames.localBox(player, attachment.actualFeet());
 			return ShipLocalCollider.supportDistance(ship.getStorage(), local, SUPPORT_GAP) < SUPPORT_GAP;
 		}
 		AABB box = player.getBoundingBox();
@@ -239,7 +251,7 @@ public final class SuitTicker {
 		if (attachment != null) {
 			ShipEntity ship = ServerShipAttachments.shipOf(player);
 			if (ship != null) {
-				return ShipLocalGravity.at(ship, ship.getTransform(), player, attachment.feet).length();
+				return ShipLocalGravity.at(ship, ship.getTransform(), player, attachment.actualFeet()).length();
 			}
 		}
 		return EntityGravity.feltStrength(player);
@@ -278,7 +290,8 @@ public final class SuitTicker {
 	/**
 	 * Poste de pilotage occupé : réserve de gaz du réseau du siège et nœud de recharge du vaisseau. Seulement pour qui a accès au
 	 * contenu du vaisseau (équipage, alliés, opérateurs ; docs/OWNERSHIP.md) : un non-allié assis au poste d'un autre ne respire
-	 * ni ne recharge sa combinaison sur ses réservoirs et ses batteries. Seul un siège fermé le fait
+	 * ni ne recharge sa combinaison sur ses réservoirs et ses batteries. Du réseau, le vaisseau ne prend que le gaz public ou d'alliés
+	 * de son propriétaire ({@code ConveyorNetwork#gasFor}), même amarré. Seul un siège fermé le fait
 	 * ({@link ControlSeat#suppliesLifeSupport} : le poste, pas le siège de pilotage ouvert), et seulement à bord (le nœud de
 	 * recharge est celui du vaisseau).
 	 */
@@ -295,7 +308,8 @@ public final class SuitTicker {
 				return null;
 			}
 			ConveyorNetwork network = host.grid().conveyorNetwork(seat);
-			return new Cockpit(network != null ? network.gas() : GasPool.empty(), ship.suitSupport());
+			GasPool pool = network != null ? network.gasFor(ship.level(), ship.owner(), ship.ownerName()) : GasPool.empty();
+			return new Cockpit(pool, ship.suitSupport());
 		}
 
 		/**

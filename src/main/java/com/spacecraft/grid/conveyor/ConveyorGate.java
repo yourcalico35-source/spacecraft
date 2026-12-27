@@ -14,4 +14,11 @@ public interface ConveyorGate {
 	 * l'autre ; null sinon (passage fermé, hors service, sans énergie, objet hors filtre, côté non relié, ou même réseau des deux côtés).
 	 */
 	@Nullable ConveyorNetwork across(ConveyorNetwork from, Item item);
+
+	/**
+	 * Réseau physiquement relié de l'autre côté, vu de {@code from}, sans regard au filtre, au réglage ni à l'énergie : ce qui est
+	 * branché, pas ce qui peut passer ({@link ConveyorNetwork#linkedNetworks}). Null : passage pas encore soudé ou trop abîmé (comme un
+	 * tube en squelette), côté non relié, ou même réseau des deux côtés.
+	 */
+	@Nullable ConveyorNetwork otherSide(ConveyorNetwork from);
 }

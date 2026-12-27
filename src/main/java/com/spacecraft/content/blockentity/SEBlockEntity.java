@@ -1,6 +1,7 @@
 package com.spacecraft.content.blockentity;
 
 import com.spacecraft.access.AccessRules;
+import com.spacecraft.content.menu.linked.LinkedContainers;
 import com.spacecraft.grid.BlockGrid;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.BuildStage;
@@ -441,7 +442,8 @@ public abstract class SEBlockEntity extends BlockEntity {
 	 * Validité d'un menu ouvert sur ce bloc (distance, bloc toujours présent, fonctionnel et enregistré avec son chunk
 	 * ({@link #isContentSaved}), accès au contenu). Un écran ouvert depuis le terminal de grille (P9, lot 2) reste valide hors de
 	 * portée tant que l'accès du terminal l'est ({@link RemoteAccess#allowsOwnMenu}), jamais depuis une session de commande à distance : pas d'inventaire à distance (revue
-	 * du lot 2, B-1). L'accès ({@link AccessRules#mayAccess}, docs/OWNERSHIP.md) est revu à chaque tick : quitter l'équipe du
+	 * du lot 2, B-1) ; un conteneur ouvert depuis un autre, relié à lui, tant que cet autre est accessible et le lien intact
+	 * ({@link LinkedContainers#allows}). L'accès ({@link AccessRules#mayAccess}, docs/OWNERSHIP.md) est revu à chaque tick : quitter l'équipe du
 	 * propriétaire ferme l'écran.
 	 *
 	 * <p>Vanilla appelle ce contrôle à chaque tick d'un écran ouvert et avant chaque clic, quel que soit le menu : à bord, un écran
@@ -453,7 +455,8 @@ public abstract class SEBlockEntity extends BlockEntity {
 		}
 		GridContext context = gridContext();
 		if (context != null) {
-			boolean valid = (context.canInteract(player, gridPos()) || RemoteAccess.allowsOwnMenu(player, this)) && AccessRules.mayAccess(player, context, this);
+			boolean valid = (context.canInteract(player, gridPos()) || RemoteAccess.allowsOwnMenu(player, this) || LinkedContainers.allows(player, this))
+				&& AccessRules.mayAccess(player, context, this);
 			if (valid && player instanceof ServerPlayer serverPlayer && context.ship().orElse(null) instanceof ShipEntity ship) {
 				ShipSaves.touchedBy(serverPlayer, ship);
 			}

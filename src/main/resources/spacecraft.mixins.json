@@ -4,9 +4,12 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"AbstractArrowAccessor",
+		"AbstractFurnaceBlockEntityAccessor",
+		"BeehiveOccupantMixin",
 		"BlockBehaviourAccessor",
 		"EntityGravityInvoker",
 		"EntityMixin",
+		"EntityTypeMixin",
 		"FenceGateBlockAccessor",
 		"LevelChunkMixin",
 		"LevelChunkSectionAccessor",
@@ -61,7 +64,8 @@
 		"ChunkMapTrackedEntityRemoteViewMixin",
 		"PlayerChunkSenderRemoteViewMixin",
 		"PlayerListRemoteViewMixin",
-		"ServerLevelRemoteViewMixin"
+		"ServerLevelRemoteViewMixin",
+		"ServerCommonPacketListenerImplMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

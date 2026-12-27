@@ -12,6 +12,7 @@ import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipRegistry;
 import com.spacecraft.ship.grid.ShipGrid;
 import com.spacecraft.ship.joint.WorldJointLink;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -24,6 +25,20 @@ import org.jspecify.annotations.Nullable;
  */
 public final class UnloadedParts {
 	private UnloadedParts() {
+	}
+
+	/**
+	 * Un inventaire du réseau de convoyeurs de {@code grid} peut-il manquer, faute d'être chargé : bout de la grille, ou partie reliée, elle
+	 * ou une de celles qui partagent ses convoyeurs (articulations, vaisseaux amarrés), de proche en proche ({@link #of}) ?
+	 */
+	public static boolean ofConveyors(ServerLevel level, BlockGrid grid) {
+		GridLinkTable table = GridLinkTable.of(level);
+		for (BlockGrid member : table == null ? List.of(grid) : PowerLinks.component(table.conveyorView(), grid)) {
+			if (of(level, member)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/** Une partie reliée directement à cette grille, ou un bout de la grille elle-même, attend-elle d'être chargée ? */
@@ -45,7 +60,7 @@ public final class UnloadedParts {
 		if (StaticGridManager.get(level).partlyLoaded(staticGrid)) {
 			return true;
 		}
-		for (SEBlockEntity blockEntity : grid.blockEntities()) {
+		for (SEBlockEntity blockEntity : staticGrid.linkHolders()) {
 			DockLink.Kind kind = blockEntity instanceof JointBaseBlockEntity ? DockLink.Kind.JOINT : DockLink.Kind.CONNECTOR;
 			UUID partner = worldPartner(blockEntity);
 			if (partner != null

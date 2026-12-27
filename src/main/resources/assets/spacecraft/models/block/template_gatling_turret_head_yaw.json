@@ -1,0 +1,1982 @@
+{
+	"__comment": "Pièce mobile « lacet » de gatling_turret_head, tirée de tools/maquettes/gatling_turret_head.json par tools/blockbench_maquette.py pieces (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "lacet, plateau 1",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						4.0879,
+						0.1,
+						11.9121,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau 2",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-2.5,
+					8
+				],
+				"axis": "y",
+				"angle": 30
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						4.0879,
+						0.1,
+						11.9121,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau 3",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-2.5,
+					8
+				],
+				"axis": "y",
+				"angle": 60
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						0,
+						0.1,
+						7.8242,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau 4",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-2.5,
+					8
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						0,
+						0.1,
+						7.8242,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau 5",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-2.5,
+					8
+				],
+				"axis": "y",
+				"angle": 120
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						0,
+						0.1,
+						7.8242,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau 6",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-2.5,
+					8
+				],
+				"axis": "y",
+				"angle": 150
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						4.0879,
+						0.1,
+						11.9121,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau 7",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-2.5,
+					8
+				],
+				"axis": "y",
+				"angle": 180
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						4.0879,
+						0.1,
+						11.9121,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau 8",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-2.5,
+					8
+				],
+				"axis": "y",
+				"angle": 210
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						4.0879,
+						0.1,
+						11.9121,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau 9",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-2.5,
+					8
+				],
+				"axis": "y",
+				"angle": 240
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						8.1758,
+						0.1,
+						16,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau 10",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-2.5,
+					8
+				],
+				"axis": "y",
+				"angle": 270
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						8.1758,
+						0.1,
+						16,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau 11",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-2.5,
+					8
+				],
+				"axis": "y",
+				"angle": 300
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						8.1758,
+						0.1,
+						16,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau 12",
+			"from": [
+				4.0879,
+				-2.5,
+				16
+			],
+			"to": [
+				11.9121,
+				-0.1,
+				22.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					-2.5,
+					8
+				],
+				"axis": "y",
+				"angle": 330
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_hazard",
+					"uv": [
+						4.0879,
+						0.1,
+						11.9121,
+						2.5
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						9.2,
+						7.8242,
+						15.8
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, plateau, fond",
+			"from": [
+				0.02,
+				-2.52,
+				0.02
+			],
+			"to": [
+				15.98,
+				-0.03,
+				15.98
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_dark",
+					"uv": [
+						0.02,
+						0.03,
+						15.98,
+						2.52
+					]
+				},
+				"south": {
+					"texture": "#se_dark",
+					"uv": [
+						0.02,
+						0.03,
+						15.98,
+						2.52
+					]
+				},
+				"east": {
+					"texture": "#se_dark",
+					"uv": [
+						0.02,
+						0.03,
+						15.98,
+						2.52
+					]
+				},
+				"west": {
+					"texture": "#se_dark",
+					"uv": [
+						0.02,
+						0.03,
+						15.98,
+						2.52
+					]
+				},
+				"up": {
+					"texture": "#se_dark",
+					"uv": [
+						0.02,
+						0.02,
+						15.98,
+						15.98
+					]
+				},
+				"down": {
+					"texture": "#se_dark",
+					"uv": [
+						0.02,
+						0.02,
+						15.98,
+						15.98
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, pied de bras 1",
+			"from": [
+				-7.2,
+				0.05,
+				0.1
+			],
+			"to": [
+				-0.03,
+				5,
+				15.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_dark",
+					"uv": [
+						0.03,
+						11,
+						7.2,
+						15.95
+					]
+				},
+				"south": {
+					"texture": "#se_dark",
+					"uv": [
+						8.8,
+						11,
+						15.97,
+						15.95
+					]
+				},
+				"east": {
+					"texture": "#se_dark",
+					"uv": [
+						0.1,
+						11,
+						15.9,
+						15.95
+					]
+				},
+				"west": {
+					"texture": "#se_dark",
+					"uv": [
+						0.1,
+						11,
+						15.9,
+						15.95
+					]
+				},
+				"up": {
+					"texture": "#se_dark",
+					"uv": [
+						8.8,
+						0.1,
+						15.97,
+						15.9
+					]
+				},
+				"down": {
+					"texture": "#se_dark",
+					"uv": [
+						8.8,
+						0.1,
+						15.97,
+						15.9
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, pied de bras 2",
+			"from": [
+				16.03,
+				0.05,
+				0.1
+			],
+			"to": [
+				23.2,
+				5,
+				15.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_dark",
+					"uv": [
+						8.8,
+						11,
+						15.97,
+						15.95
+					]
+				},
+				"south": {
+					"texture": "#se_dark",
+					"uv": [
+						0.03,
+						11,
+						7.2,
+						15.95
+					]
+				},
+				"east": {
+					"texture": "#se_dark",
+					"uv": [
+						0.1,
+						11,
+						15.9,
+						15.95
+					]
+				},
+				"west": {
+					"texture": "#se_dark",
+					"uv": [
+						0.1,
+						11,
+						15.9,
+						15.95
+					]
+				},
+				"up": {
+					"texture": "#se_dark",
+					"uv": [
+						0.03,
+						0.1,
+						7.2,
+						15.9
+					]
+				},
+				"down": {
+					"texture": "#se_dark",
+					"uv": [
+						0.03,
+						0.1,
+						7.2,
+						15.9
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, bras 1, morceau 011",
+			"from": [
+				-6.4,
+				5,
+				2.5
+			],
+			"to": [
+				-0.03,
+				16,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_plate",
+					"uv": [
+						0.03,
+						0,
+						6.4,
+						11
+					]
+				},
+				"south": {
+					"texture": "#se_plate",
+					"uv": [
+						9.6,
+						0,
+						15.97,
+						11
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						2.5,
+						0,
+						13.5,
+						11
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						2.5,
+						0,
+						13.5,
+						11
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, bras 1, morceau 021",
+			"from": [
+				-6.4,
+				16,
+				2.5
+			],
+			"to": [
+				-0.03,
+				27.6,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_plate",
+					"uv": [
+						0.03,
+						4.4,
+						6.4,
+						16
+					]
+				},
+				"south": {
+					"texture": "#se_plate",
+					"uv": [
+						9.6,
+						4.4,
+						15.97,
+						16
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						2.5,
+						4.4,
+						13.5,
+						16
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						2.5,
+						4.4,
+						13.5,
+						16
+					]
+				},
+				"up": {
+					"texture": "#se_plate",
+					"uv": [
+						9.6,
+						2.5,
+						15.97,
+						13.5
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, bras 2, morceau 211",
+			"from": [
+				16.03,
+				5,
+				2.5
+			],
+			"to": [
+				22.4,
+				16,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_plate",
+					"uv": [
+						9.6,
+						0,
+						15.97,
+						11
+					]
+				},
+				"south": {
+					"texture": "#se_plate",
+					"uv": [
+						0.03,
+						0,
+						6.4,
+						11
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						2.5,
+						0,
+						13.5,
+						11
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						2.5,
+						0,
+						13.5,
+						11
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, bras 2, morceau 221",
+			"from": [
+				16.03,
+				16,
+				2.5
+			],
+			"to": [
+				22.4,
+				27.6,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_plate",
+					"uv": [
+						9.6,
+						4.4,
+						15.97,
+						16
+					]
+				},
+				"south": {
+					"texture": "#se_plate",
+					"uv": [
+						0.03,
+						4.4,
+						6.4,
+						16
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						2.5,
+						4.4,
+						13.5,
+						16
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						2.5,
+						4.4,
+						13.5,
+						16
+					]
+				},
+				"up": {
+					"texture": "#se_plate",
+					"uv": [
+						0.03,
+						2.5,
+						6.4,
+						13.5
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, jambe avant 1",
+			"from": [
+				-5.9,
+				5,
+				0.4
+			],
+			"to": [
+				-0.53,
+				15.9,
+				3
+			],
+			"rotation": {
+				"origin": [
+					-6.4,
+					5,
+					0.4
+				],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"north": {
+					"texture": "#se_plate",
+					"uv": [
+						0.53,
+						0.1,
+						5.9,
+						11
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						13,
+						0.1,
+						15.6,
+						11
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						0.4,
+						0.1,
+						3,
+						11
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, jambe avant 2",
+			"from": [
+				16.53,
+				5,
+				0.4
+			],
+			"to": [
+				21.9,
+				15.9,
+				3
+			],
+			"rotation": {
+				"origin": [
+					22.4,
+					5,
+					0.4
+				],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"north": {
+					"texture": "#se_plate",
+					"uv": [
+						10.1,
+						0.1,
+						15.47,
+						11
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						13,
+						0.1,
+						15.6,
+						11
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						0.4,
+						0.1,
+						3,
+						11
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, jambe arrière 1",
+			"from": [
+				-5.9,
+				5,
+				13
+			],
+			"to": [
+				-0.53,
+				15.9,
+				15.6
+			],
+			"rotation": {
+				"origin": [
+					-6.4,
+					5,
+					15.6
+				],
+				"axis": "x",
+				"angle": -12
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_plate",
+					"uv": [
+						10.1,
+						0.1,
+						15.47,
+						11
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						0.4,
+						0.1,
+						3,
+						11
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						13,
+						0.1,
+						15.6,
+						11
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, jambe arrière 2",
+			"from": [
+				16.53,
+				5,
+				13
+			],
+			"to": [
+				21.9,
+				15.9,
+				15.6
+			],
+			"rotation": {
+				"origin": [
+					22.4,
+					5,
+					15.6
+				],
+				"axis": "x",
+				"angle": -12
+			},
+			"faces": {
+				"south": {
+					"texture": "#se_plate",
+					"uv": [
+						0.53,
+						0.1,
+						5.9,
+						11
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						0.4,
+						0.1,
+						3,
+						11
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						13,
+						0.1,
+						15.6,
+						11
+					]
+				}
+			}
+		},
+		{
+			"name": "lacet, chapeau d'axe est 1",
+			"from": [
+				21.6174,
+				18.3,
+				7.25
+			],
+			"to": [
+				24.6826,
+				25.7,
+				8.75
+			],
+			"rotation": {
+				"origin": [
+					23.15,
+					22,
+					8
+				],
+				"axis": "y",
+				"angle": -90
+			},
+			"faces": {
+				"north": {
+					"texture": "#yoke",
+					"uv": [
+						4.5,
+						0,
+						7.5652,
+						7.4
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, chapeau d'axe est 2",
+			"from": [
+				21.6174,
+				18.3,
+				7.25
+			],
+			"to": [
+				24.6826,
+				25.7,
+				8.75
+			],
+			"rotation": {
+				"origin": [
+					23.15,
+					22,
+					8
+				],
+				"x": -90,
+				"y": -45,
+				"z": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#yoke",
+					"uv": [
+						4.5,
+						0,
+						7.5652,
+						7.4
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, chapeau d'axe est 3",
+			"from": [
+				21.6174,
+				18.3,
+				7.25
+			],
+			"to": [
+				24.6826,
+				25.7,
+				8.75
+			],
+			"rotation": {
+				"origin": [
+					23.15,
+					22,
+					8
+				],
+				"x": -90,
+				"y": 0,
+				"z": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#yoke",
+					"uv": [
+						4.5,
+						0,
+						7.5652,
+						7.4
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, chapeau d'axe est 4",
+			"from": [
+				21.6174,
+				18.3,
+				7.25
+			],
+			"to": [
+				24.6826,
+				25.7,
+				8.75
+			],
+			"rotation": {
+				"origin": [
+					23.15,
+					22,
+					8
+				],
+				"x": -90,
+				"y": 45,
+				"z": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#yoke",
+					"uv": [
+						4.5,
+						0,
+						7.5652,
+						7.4
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, chapeau d'axe ouest 1",
+			"from": [
+				-8.6826,
+				18.3,
+				7.25
+			],
+			"to": [
+				-5.6174,
+				25.7,
+				8.75
+			],
+			"rotation": {
+				"origin": [
+					-7.15,
+					22,
+					8
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#yoke",
+					"uv": [
+						4.5,
+						0,
+						7.5652,
+						7.4
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, chapeau d'axe ouest 2",
+			"from": [
+				-8.6826,
+				18.3,
+				7.25
+			],
+			"to": [
+				-5.6174,
+				25.7,
+				8.75
+			],
+			"rotation": {
+				"origin": [
+					-7.15,
+					22,
+					8
+				],
+				"x": 90,
+				"y": 45,
+				"z": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#yoke",
+					"uv": [
+						4.5,
+						0,
+						7.5652,
+						7.4
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, chapeau d'axe ouest 3",
+			"from": [
+				-8.6826,
+				18.3,
+				7.25
+			],
+			"to": [
+				-5.6174,
+				25.7,
+				8.75
+			],
+			"rotation": {
+				"origin": [
+					-7.15,
+					22,
+					8
+				],
+				"x": 90,
+				"y": 0,
+				"z": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#yoke",
+					"uv": [
+						4.5,
+						0,
+						7.5652,
+						7.4
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, chapeau d'axe ouest 4",
+			"from": [
+				-8.6826,
+				18.3,
+				7.25
+			],
+			"to": [
+				-5.6174,
+				25.7,
+				8.75
+			],
+			"rotation": {
+				"origin": [
+					-7.15,
+					22,
+					8
+				],
+				"x": 90,
+				"y": -45,
+				"z": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#yoke",
+					"uv": [
+						4.5,
+						0,
+						7.5652,
+						7.4
+					]
+				},
+				"up": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					]
+				},
+				"down": {
+					"texture": "#yoke",
+					"uv": [
+						0,
+						0,
+						3.0652,
+						1.5
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, tambour 1",
+			"from": [
+				6.0946,
+				1.6,
+				14.8
+			],
+			"to": [
+				9.9054,
+				10.8,
+				28.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					6.2,
+					21.6
+				],
+				"axis": "y",
+				"angle": -90
+			},
+			"faces": {
+				"north": {
+					"texture": "#barrel",
+					"uv": [
+						8.5946,
+						5.9,
+						12.4054,
+						15.1
+					]
+				},
+				"south": {
+					"texture": "#barrel",
+					"uv": [
+						8.5946,
+						5.9,
+						12.4054,
+						15.1
+					]
+				},
+				"up": {
+					"texture": "#breech",
+					"uv": [
+						5.5,
+						0,
+						9.3108,
+						13.6
+					]
+				},
+				"down": {
+					"texture": "#breech",
+					"uv": [
+						5.5,
+						0,
+						9.3108,
+						13.6
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, tambour 2",
+			"from": [
+				6.0946,
+				1.6,
+				14.8
+			],
+			"to": [
+				9.9054,
+				10.8,
+				28.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					6.2,
+					21.6
+				],
+				"x": -90,
+				"y": -45,
+				"z": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#barrel",
+					"uv": [
+						8.5946,
+						5.9,
+						12.4054,
+						15.1
+					]
+				},
+				"south": {
+					"texture": "#barrel",
+					"uv": [
+						8.5946,
+						5.9,
+						12.4054,
+						15.1
+					]
+				},
+				"up": {
+					"texture": "#breech",
+					"uv": [
+						5.5,
+						0,
+						9.3108,
+						13.6
+					]
+				},
+				"down": {
+					"texture": "#breech",
+					"uv": [
+						5.5,
+						0,
+						9.3108,
+						13.6
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, tambour 3",
+			"from": [
+				6.0946,
+				1.6,
+				14.8
+			],
+			"to": [
+				9.9054,
+				10.8,
+				28.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					6.2,
+					21.6
+				],
+				"x": -90,
+				"y": 0,
+				"z": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#barrel",
+					"uv": [
+						8.5946,
+						5.9,
+						12.4054,
+						15.1
+					]
+				},
+				"south": {
+					"texture": "#barrel",
+					"uv": [
+						8.5946,
+						5.9,
+						12.4054,
+						15.1
+					]
+				},
+				"up": {
+					"texture": "#breech",
+					"uv": [
+						5.5,
+						0,
+						9.3108,
+						13.6
+					]
+				},
+				"down": {
+					"texture": "#breech",
+					"uv": [
+						5.5,
+						0,
+						9.3108,
+						13.6
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, tambour 4",
+			"from": [
+				6.0946,
+				1.6,
+				14.8
+			],
+			"to": [
+				9.9054,
+				10.8,
+				28.4
+			],
+			"rotation": {
+				"origin": [
+					8,
+					6.2,
+					21.6
+				],
+				"x": -90,
+				"y": 45,
+				"z": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#barrel",
+					"uv": [
+						8.5946,
+						5.9,
+						12.4054,
+						15.1
+					]
+				},
+				"south": {
+					"texture": "#barrel",
+					"uv": [
+						8.5946,
+						5.9,
+						12.4054,
+						15.1
+					]
+				},
+				"up": {
+					"texture": "#breech",
+					"uv": [
+						5.5,
+						0,
+						9.3108,
+						13.6
+					]
+				},
+				"down": {
+					"texture": "#breech",
+					"uv": [
+						5.5,
+						0,
+						9.3108,
+						13.6
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "lacet, support du tambour",
+			"from": [
+				3,
+				0.05,
+				16.1
+			],
+			"to": [
+				13,
+				2.6,
+				23
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_dark",
+					"uv": [
+						3,
+						13.4,
+						13,
+						15.95
+					]
+				},
+				"south": {
+					"texture": "#se_dark",
+					"uv": [
+						3,
+						13.4,
+						13,
+						15.95
+					]
+				},
+				"east": {
+					"texture": "#se_dark",
+					"uv": [
+						9,
+						13.4,
+						15.9,
+						15.95
+					]
+				},
+				"west": {
+					"texture": "#se_dark",
+					"uv": [
+						0.1,
+						13.4,
+						7,
+						15.95
+					]
+				},
+				"up": {
+					"texture": "#se_dark",
+					"uv": [
+						3,
+						0.1,
+						13,
+						7
+					]
+				},
+				"down": {
+					"texture": "#se_dark",
+					"uv": [
+						3,
+						9,
+						13,
+						15.9
+					]
+				}
+			}
+		}
+	]
+}

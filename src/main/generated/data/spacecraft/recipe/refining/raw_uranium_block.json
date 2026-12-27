@@ -1,0 +1,9 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": "spacecraft:raw_uranium_block",
+  "result": {
+    "id": "spacecraft:uranium_ingot"
+  },
+  "time": 540,
+  "yield": 9.0
+}

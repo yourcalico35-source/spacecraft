@@ -94,7 +94,7 @@ final class GravityFieldFallScenario {
 			double speed = 0.025;
 			placeAbove(top + 115 * speed);
 			// Assez lent pour que vanilla le compte en l'air (sous 0,03125 bloc par tick de descente).
-			context.runOnClient(minecraft -> minecraft.player.setDeltaMovement(0.0, -speed, 0.0));
+			DriftWitness.launch(context, server, new Vec3(0.0, -speed, 0.0));
 			int[] before = refusals();
 			int drift = 0;
 			while (drift < 200 && ZeroGravityDriftScenario.connected(context) && see().feet.y > entry) {
@@ -115,6 +115,157 @@ final class GravityFieldFallScenario {
 			expect(seen != null && seen.attached && seen.onGround, "pas posé sur le pont : " + seen);
 			expectNoRefusal(before, "longue dérive");
 		});
+	}
+
+	/**
+	 * À bord, générateur incliné (P6B_DESIGN §22), dans une salle vide de 5 × 18 × 18 : lâché en l'air à 45°, 90° et 180°, le joueur tombe
+	 * tout droit dans le sens de la flèche, s'arrête contre le sol, le mur ou le plafond et y reste ; à 30°, il saute et retombe sur le pont.
+	 * Le serveur accepte tout. Serveur dédié seulement : une partie solo ne juge pas les pas de son propriétaire.
+	 */
+	void fallsAboardUnderATiltedField() {
+		shipId = buildHall();
+		// Pieds par rapport au milieu du dessus du générateur, encastré au milieu du sol.
+		scene("à bord, champ penché de 45°", () -> fallAboard(45, new Vec3(0.0, 14.0, -8.0)));
+		scene("à bord, champ penché de 90°", () -> fallAboard(90, new Vec3(0.0, 8.0, -8.5)));
+		scene("à bord, champ retourné", () -> fallAboard(180, new Vec3(0.0, 0.5, 2.0)));
+		scene("à bord, saut sur le pont à 30°", this::jumpUnderATiltedField);
+	}
+
+	/** Sol, plafond et mur du fond (+Z), quatre poutres : limites de 7 × 20 × 20 blocs, l'avant du générateur vers le fond. */
+	private int buildHall() {
+		int x = SHIP_X + 80;
+		String fill = "execute in spacecraft:space run fill ";
+		String armor = " spacecraft:light_armor_block";
+		server.runCommand(String.format(Locale.ROOT, "execute in spacecraft:space run tp @a %d.5 %d.0 10.5 0 0", x, DECK_Y + 40));
+		context.waitTicks(20);
+		server.runCommand(fill + (x - 3) + " " + DECK_Y + " 0 " + (x + 3) + " " + DECK_Y + " 19" + armor);
+		server.runCommand(fill + (x - 3) + " " + (DECK_Y + 19) + " 0 " + (x + 3) + " " + (DECK_Y + 19) + " 19" + armor);
+		server.runCommand(fill + (x - 3) + " " + (DECK_Y + 1) + " 19 " + (x + 3) + " " + (DECK_Y + 18) + " 19" + armor);
+		for (int side : new int[] {-3, 3}) {
+			server.runCommand(fill + (x + side) + " " + (DECK_Y + 1) + " 0 " + (x + side) + " " + (DECK_Y + 18) + " 0" + armor);
+		}
+		BlockPos generator = new BlockPos(x, DECK_Y, 10);
+		server.runOnServer(s -> {
+			space(s).setBlockAndUpdate(generator, ModBlocks.GRAVITY_GENERATOR.defaultBlockState().setValue(SEBlock.FACING, Direction.UP));
+			space(s).setBlockAndUpdate(generator.below(), ModBlocks.BATTERY.defaultBlockState());
+			BatteryBlockEntity battery = TestBatteries.at(space(s), generator.below());
+			battery.setStored(battery.capacity());
+			((GravityGeneratorBlockEntity) space(s).getBlockEntity(generator)).configure(12, 20, 12, 1.0F, true);
+		});
+		context.waitTicks(3);
+		server.runCommand("execute in spacecraft:space run spacecraft ship assemble " + x + " " + DECK_Y + " 0");
+		context.waitTicks(20);
+		return server.computeOnServer(s -> {
+			ShipEntity ship = ShipManager.get(space(s)).nearest(new Vec3(x, DECK_Y + 9, 10.0), 24.0).orElseThrow();
+			ship.setAnchored(true);
+			expect(ship.gravityFields().specs().size() == 1, "salle : champs " + ship.gravityFields().specs());
+			return ship.getId();
+		});
+	}
+
+	/** Incline le champ de la salle, puis met le joueur à bord, immobile, les pieds à {@code place} du dessus du générateur. Renvoie ses pieds. */
+	private Vec3 boardHall(int degrees, Vec3 place, boolean onGround) {
+		server.runOnServer(s -> {
+			ShipEntity ship = ship(s);
+			((GravityGeneratorBlockEntity) ship.blockEntityHost().get(ship.gravityFields().specs().getFirst().center())).configureTilt(degrees, 0);
+		});
+		context.waitTicks(10);
+		return server.computeOnServer(s -> {
+			ShipEntity ship = ship(s);
+			var spec = ship.gravityFields().specs().getFirst();
+			expect(spec.active() && spec.pull().forwardTilt() == degrees, "champ de la salle : " + spec);
+			Vec3 feet = Vec3.atBottomCenterOf(spec.center()).add(0.0, 1.0, 0.0).add(place);
+			expect(ServerShipAttachments.serverAttach(player(s), ship, feet, 0.0F, 20.0F, Vec3.ZERO, onGround), "attache refusée en " + feet);
+			return feet;
+		});
+	}
+
+	/** Attend que le client se voie à sa nouvelle place : jusque-là, il est encore à celle de la scène précédente. */
+	private void waitAboard(Vec3 feet) {
+		context.waitFor(minecraft -> {
+			ShipAttachment attachment = ShipAttachable.of(minecraft.player);
+			return attachment != null && attachment.shipId == shipId && attachment.feet.distanceTo(feet) < 1.0;
+		}, 40);
+	}
+
+	private void fallAboard(int degrees, Vec3 place) {
+		String label = "à bord, champ penché de " + degrees + "°";
+		int[] before = refusals();
+		Vec3 from = boardHall(degrees, place, false);
+		Vec3 way = new Vec3(0.0, -Math.cos(Math.toRadians(degrees)), Math.sin(Math.toRadians(degrees)));
+		waitAboard(from);
+		double aside = 0.0;
+		double judged = 0.0;
+		double fastest = 0.0;
+		Seen seen = see();
+		long start = seen.tick;
+		Vec3 last = seen.feet;
+		int still = 0;
+		while (seen.tick - start < 80 && still < 5) {
+			expect(seen.attached, label + " : détaché en " + seen.feet);
+			Vec3 moved = seen.feet.subtract(from);
+			double along = moved.dot(way);
+			// Avant de toucher quoi que ce soit : les trois chutes ont plus de 14 blocs.
+			if (along < 14.0) {
+				judged = Math.max(judged, along);
+				aside = Math.max(aside, moved.subtract(way.scale(along)).length());
+			}
+			fastest = Math.max(fastest, seen.feet.distanceTo(last));
+			context.waitTick();
+			last = seen.feet;
+			seen = see();
+			still = seen.feet.distanceTo(last) < 1.0e-6 && along > 1.0 ? still + 1 : 0;
+		}
+		Vec3 stopped = seen.feet;
+		SpaceCraft.LOGGER.info(String.format(Locale.ROOT, "[FieldFallTest] %s : %.2f blocs jugés, écart à la flèche %.6f, %.2f blocs/tick au plus, arrêté en %s (parti de %s)",
+			label, judged, aside, fastest, stopped, from));
+		expect(judged > 9.0, label + " : chute de " + judged + " blocs seulement");
+		expect(aside < 1.0e-3, label + " : la chute s'écarte de la flèche de " + aside + " bloc(s)");
+		expect(still >= 5, label + " : pas arrêté, " + stopped);
+		// Plus longtemps que ce que le serveur permet sans appui (80 ticks).
+		context.waitTicks(120);
+		Seen end = see();
+		expect(end.attached && end.feet.distanceTo(stopped) < 1.0e-3, label + " : pas resté en place, " + stopped + " → " + end);
+		Vec3 onServer = server.computeOnServer(s -> {
+			ShipAttachment held = ShipAttachable.of(player(s));
+			return held == null ? null : held.feet;
+		});
+		expect(onServer != null && onServer.distanceTo(end.feet) < 1.0e-3, label + " : place du serveur " + onServer + ", du client " + end.feet);
+		expectNoRefusal(before, label);
+	}
+
+	private void jumpUnderATiltedField() {
+		String label = "à bord, saut sur le pont à 30°";
+		int[] before = refusals();
+		Vec3 from = boardHall(30, new Vec3(0.0, 0.0, -7.0), true);
+		waitAboard(from);
+		context.waitTicks(20);
+		Seen settled = see();
+		context.waitTicks(20);
+		Seen standing = see();
+		expect(standing.attached && standing.onGround && standing.feet.distanceTo(settled.feet) < 1.0e-6, label + " : ne tient pas debout, " + settled + " → " + standing);
+		context.getInput().holdKey(options -> options.keyJump);
+		context.waitTicks(2);
+		context.getInput().releaseKey(options -> options.keyJump);
+		double apex = 0.0;
+		boolean left = false;
+		Seen seen = see();
+		long start = seen.tick;
+		while (seen.tick - start < 40 && !(left && seen.onGround)) {
+			left |= !seen.onGround;
+			apex = Math.max(apex, seen.feet.y - standing.feet.y);
+			context.waitTick();
+			seen = see();
+		}
+		context.waitTicks(10);
+		Seen end = see();
+		double drift = end.feet.z - standing.feet.z;
+		SpaceCraft.LOGGER.info(String.format(Locale.ROOT, "[FieldFallTest] %s : sommet %.3f, retombé après %d ticks, %.2f blocs plus bas dans la pente", label, apex,
+			seen.tick - start, drift));
+		expect(apex > 1.2 && apex < 1.4, label + " : sommet " + apex);
+		expect(end.attached && end.onGround && Math.abs(end.feet.y - standing.feet.y) < 1.0e-3, label + " : pas retombé sur le pont, " + end);
+		expect(drift > 1.0 && drift < 4.0, label + " : déplacé de " + drift);
+		expectNoRefusal(before, label);
 	}
 
 	/** Échoue si une scène a échoué. */

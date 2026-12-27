@@ -15,6 +15,7 @@ import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
@@ -63,17 +64,26 @@ final class ConstructionTests {
 	 * {@code PacketProbe}).
 	 */
 	static ServerPlayer player(GameTestHelper helper, GameType mode, BlockPos feet, String name, UUID id, Connection connection) {
+		return player(helper, () -> mode, feet, name, id, connection);
+	}
+
+	/** Comme {@link #player(GameTestHelper, GameType, BlockPos, String)}, dont le mode change en cours de test. */
+	static ServerPlayer player(GameTestHelper helper, Supplier<GameType> mode, BlockPos feet, String name) {
+		return player(helper, mode, feet, name, UUID.randomUUID(), new Connection(PacketFlow.SERVERBOUND));
+	}
+
+	private static ServerPlayer player(GameTestHelper helper, Supplier<GameType> mode, BlockPos feet, String name, UUID id, Connection connection) {
 		CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(id, name), false);
 		ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), cookie.gameProfile(), cookie.clientInformation()) {
 			@Override
 			public GameType gameMode() {
-				return mode;
+				return mode.get();
 			}
 		};
 		new EmbeddedChannel(connection);
 		helper.getLevel().getServer().getPlayerList().placeNewPlayer(connection, player, cookie);
 		player.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
-		player.setGameMode(mode);
+		player.setGameMode(mode.get());
 		player.connection.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(ServerShipAttachments.session(player).teleports));
 		Vec3 at = Vec3.atBottomCenterOf(helper.absolutePos(feet));
 		player.snapTo(at.x, at.y, at.z, 0.0F, 0.0F);

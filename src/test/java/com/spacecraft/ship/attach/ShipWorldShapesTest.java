@@ -6,13 +6,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.spacecraft.ship.math.ShipTransform;
 import com.spacecraft.ship.storage.ShipBlockStorage;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
@@ -34,8 +34,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Blocs du monde dans le repère local d'un vaisseau ({@link ShipWorldShapes}) et leur effet sur la physique du joueur
- * attaché : conversion exacte pour un vaisseau à plat (grille tout juste assemblée, quart de tour compris), englobante
- * sous 45° ; saut contre un mur du monde contigu au pont, chute sous un pont surélevé jusqu'au sol du monde, rejeu serveur.
+ * attaché : contacts exacts à plat (grille tout juste assemblée, quart de tour compris) comme sous 45° ; saut contre un mur du monde contigu au pont, chute sous un pont surélevé jusqu'au sol du monde, rejeu serveur.
  */
 class ShipWorldShapesTest {
 	// Avant les constantes de blocs : Gradle lance d'abord les classes qui ont échoué, et un bloc lu avant l'amorçage empoisonne la JVM.
@@ -48,7 +47,7 @@ class ShipWorldShapesTest {
 	private static final Vec3 GRAVITY = new Vec3(0, -0.08, 0);
 
 	/** Monde minimal : quelques blocs posés, de l'air ailleurs. */
-	private static final class World implements CollisionGetter {
+	static final class World implements CollisionGetter {
 		private final Map<BlockPos, BlockState> blocks = new HashMap<>();
 		private final WorldBorder border = new WorldBorder();
 
@@ -108,34 +107,29 @@ class ShipWorldShapesTest {
 			centerOfMass.z));
 	}
 
-	private static List<AABB> collect(ShipWorldShapes shapes, AABB area) {
-		List<VoxelShape> out = new ArrayList<>();
-		shapes.collect(area, out);
-		List<AABB> boxes = new ArrayList<>();
-		for (VoxelShape shape : out) {
-			boxes.addAll(shape.toAabbs());
-		}
-		return boxes;
+	private static boolean touches(ShipWorldShapes shapes, AABB box) {
+		return shapes.around(box, box).touches(box);
 	}
 
-	private static void assertBox(AABB expected, AABB actual) {
-		assertEquals(expected.minX, actual.minX, 1.0e-9);
-		assertEquals(expected.minY, actual.minY, 1.0e-9);
-		assertEquals(expected.minZ, actual.minZ, 1.0e-9);
-		assertEquals(expected.maxX, actual.maxX, 1.0e-9);
-		assertEquals(expected.maxY, actual.maxY, 1.0e-9);
-		assertEquals(expected.maxZ, actual.maxZ, 1.0e-9);
+	/** {@code expected} (repère local) est exactement la place du bloc : au contact sur ses six faces, touché à 1e-6 près au-delà. */
+	private static void assertExactly(ShipWorldShapes shapes, AABB expected) {
+		Vec3 c = expected.getCenter();
+		AABB small = new AABB(c, c).inflate(0.2);
+		for (Direction side : Direction.values()) {
+			Vec3 out = Vec3.atLowerCornerOf(side.getUnitVec3i());
+			AABB beside = small.move(out.scale(0.7));
+			assertFalse(touches(shapes, beside), "contact de surface, côté " + side);
+			assertTrue(touches(shapes, beside.move(out.scale(-1.0e-6))), "recoupé, côté " + side);
+		}
 	}
 
 	@Test
 	void flatShipSeesWorldBlocksExactly() {
 		World world = new World().set(15, -60, 3, STONE);
 		ShipWorldShapes shapes = new ShipWorldShapes(world, pose(new Vec3(10, -60, 0), new Vec3(2.375, 0.5, 2.4375), 0.0));
-		List<AABB> boxes = collect(shapes, new AABB(4.0, -1.0, 2.0, 6.0, 2.0, 5.0));
-		assertEquals(1, boxes.size());
-		assertBox(new AABB(5, 0, 3, 6, 1, 4), boxes.getFirst());
+		assertExactly(shapes, new AABB(5, 0, 3, 6, 1, 4));
 		// Contact de surface : pas une collision.
-		assertTrue(collect(shapes, new AABB(4.0, 0.0, 3.0, 5.0, 1.0, 4.0)).isEmpty());
+		assertFalse(touches(shapes, new AABB(4.0, 0.0, 3.0, 5.0, 1.0, 4.0)));
 	}
 
 	@Test
@@ -144,32 +138,26 @@ class ShipWorldShapesTest {
 		ShipTransform pose = pose(new Vec3(10, -60, 0), new Vec3(0.0, 0.0, 0.0), 90.0);
 		ShipWorldShapes shapes = new ShipWorldShapes(world, pose);
 		AABB expected = pose.toLocalAabb(new AABB(10, -60, 5, 11, -59, 6));
-		List<AABB> boxes = collect(shapes, expected.inflate(0.5));
-		assertEquals(1, boxes.size());
-		assertBox(expected, boxes.getFirst());
+		assertExactly(shapes, expected);
 		assertEquals(1.0, expected.getXsize(), 1.0e-12);
 		assertEquals(1.0, expected.getZsize(), 1.0e-12);
 	}
 
 	@Test
-	void slantedShipGetsAnEnclosingBoxWithExactHeight() {
+	void slantedShipSeesTheRealBlockNotItsEnclosingBox() {
 		World world = new World().set(12, -60, 2, STONE);
 		ShipTransform pose = pose(new Vec3(10, -60, 0), new Vec3(1.0, 0.0, 1.0), 45.0);
 		ShipWorldShapes shapes = new ShipWorldShapes(world, pose);
 		Vec3 center = pose.toLocal(new Vec3(12.5, -59.5, 2.5));
-		List<AABB> boxes = collect(shapes, new AABB(center, center).inflate(2.0));
-		assertEquals(1, boxes.size());
-		AABB box = boxes.getFirst();
-		// Sous 45° de lacet, le cube devient un losange : sa boîte englobante fait √2 de côté, la hauteur ne change pas.
-		assertEquals(Math.sqrt(2.0), box.getXsize(), 1.0e-9);
-		assertEquals(Math.sqrt(2.0), box.getZsize(), 1.0e-9);
-		assertEquals(1.0, box.getYsize(), 1.0e-9);
-		for (double x : new double[] {12.0, 13.0}) {
-			for (double z : new double[] {2.0, 3.0}) {
-				Vec3 corner = pose.toLocal(new Vec3(x, -59.5, z));
-				assertTrue(box.inflate(1.0e-9).contains(corner), "coin " + corner + " hors de " + box);
-			}
-		}
+		// Sous 45° de lacet, le cube est un losange de demi-diagonale √2/2 : une petite boîte au coin de sa boîte englobante ne le touche pas.
+		double reach = Math.sqrt(0.5);
+		AABB small = new AABB(center, center).inflate(0.1);
+		assertFalse(touches(shapes, small.move(reach - 0.1, 0.0, reach - 0.1)), "coin de la boîte englobante");
+		assertTrue(touches(shapes, small.move(reach + 0.05, 0.0, 0.0)), "pointe du losange");
+		assertFalse(touches(shapes, small.move(reach + 0.11, 0.0, 0.0)), "au-delà de la pointe");
+		// La hauteur ne change pas.
+		assertFalse(touches(shapes, small.move(0.0, 0.6, 0.0)));
+		assertTrue(touches(shapes, small.move(0.0, 0.6 - 1.0e-6, 0.0)));
 	}
 
 	/** Pont 5×5 en y = 0 (local), grille assemblée au coin monde (10, −60, 0) : mur du monde contigu à l'est (x local 5). */

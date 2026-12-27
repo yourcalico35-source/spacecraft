@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_small_cargo_container_000",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_damaged",
+    "door": "spacecraft:block/small_cargo_container_door_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "hull": "spacecraft:block/small_cargo_container_hull_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_port": "spacecraft:block/se_port_damaged"
+  }
+}

@@ -71,7 +71,7 @@ public class GasGeneratorBlockEntity extends SEContainerBlockEntity implements P
 	private long lastWorkTick = Long.MIN_VALUE;
 	private int conveyorCooldown;
 	private Status status = Status.NO_ICE;
-	/** Réservoirs du réseau, relevés au dernier tick (affichage). */
+	/** Réservoirs du réseau permis au générateur, relevés au dernier tick (affichage). */
 	private double networkOxygen;
 	private double networkOxygenCapacity;
 	private double networkHydrogen;
@@ -107,7 +107,8 @@ public class GasGeneratorBlockEntity extends SEContainerBlockEntity implements P
 		}
 		long now = context.level().getGameTime();
 		ConveyorNetwork network = context.grid().conveyorNetwork(gridPos());
-		GasPool pool = network != null ? network.gas() : GasPool.empty();
+		// Réservoirs publics ou d'alliés seulement (docs/OWNERSHIP.md) : dépôt, bouteilles et quantités affichées.
+		GasPool pool = network != null ? network.gasFor(this) : GasPool.empty();
 		if (--conveyorCooldown <= 0) {
 			conveyorCooldown = BlockDefinitions.CONVEYOR_INTERVAL;
 			pullIce(network);
@@ -327,6 +328,11 @@ public class GasGeneratorBlockEntity extends SEContainerBlockEntity implements P
 
 	@Override
 	public boolean canConveyorInsert(int slot, ItemStack stack) {
+		return false;
+	}
+
+	@Override
+	public boolean takesDeposits() {
 		return false;
 	}
 

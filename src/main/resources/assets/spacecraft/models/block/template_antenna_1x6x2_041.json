@@ -1,0 +1,574 @@
+{
+	"__comment": "Gabarit de la case 041 de antenna_1x6x2, découpé par tools/multicell_models.py split depuis tools/maquettes/antenna_1x6x2.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "membrure 4 os [041]",
+			"from": [
+				5.325,
+				-2.98,
+				1.075
+			],
+			"to": [
+				6.925,
+				12.98,
+				2.675
+			],
+			"rotation": {
+				"origin": [
+					6.125,
+					5,
+					1.875
+				],
+				"x": -2.6838,
+				"y": 0,
+				"z": -2.6838
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9.075,
+						0.04,
+						10.675,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						5.325,
+						0.04,
+						6.925,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						13.325,
+						0.04,
+						14.925,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1.075,
+						0.04,
+						2.675,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "membrure 4 es [041]",
+			"from": [
+				9.075,
+				-2.98,
+				1.075
+			],
+			"to": [
+				10.675,
+				12.98,
+				2.675
+			],
+			"rotation": {
+				"origin": [
+					9.875,
+					5,
+					1.875
+				],
+				"x": -2.6838,
+				"y": 0,
+				"z": 2.6838
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						5.325,
+						0.04,
+						6.925,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						9.075,
+						0.04,
+						10.675,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						13.325,
+						0.04,
+						14.925,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1.075,
+						0.04,
+						2.675,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "diagonale 4 o [041]",
+			"from": [
+				5.575,
+				-2.995,
+				-0.55
+			],
+			"to": [
+				6.675,
+				12.995,
+				0.55
+			],
+			"rotation": {
+				"origin": [
+					6.125,
+					5,
+					0
+				],
+				"axis": "x",
+				"angle": -13.5634
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9.325,
+						0.01,
+						10.425,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						5.575,
+						0.01,
+						6.675,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						14.9,
+						0.01,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						0.01,
+						1.1,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "diagonale 4 s [041]",
+			"from": [
+				7.45,
+				-2.995,
+				1.325
+			],
+			"to": [
+				8.55,
+				12.995,
+				2.425
+			],
+			"rotation": {
+				"origin": [
+					8,
+					5,
+					1.875
+				],
+				"axis": "z",
+				"angle": 13.5634
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.45,
+						0.01,
+						8.55,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						7.45,
+						0.01,
+						8.55,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						13.575,
+						0.01,
+						14.675,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						1.325,
+						0.01,
+						2.425,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "diagonale 4 e [041]",
+			"from": [
+				9.325,
+				-2.995,
+				-0.55
+			],
+			"to": [
+				10.425,
+				12.995,
+				0.55
+			],
+			"rotation": {
+				"origin": [
+					9.875,
+					5,
+					0
+				],
+				"axis": "x",
+				"angle": 13.5634
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						5.575,
+						0.01,
+						6.675,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						9.325,
+						0.01,
+						10.425,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						14.9,
+						0.01,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						0.01,
+						1.1,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "palier 4 [041]",
+			"from": [
+				5,
+				12.4,
+				-3
+			],
+			"to": [
+				11,
+				13.6,
+				3
+			],
+			"rotation": {
+				"origin": [
+					8,
+					13,
+					0
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						5,
+						2.4,
+						11,
+						3.6
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						5,
+						2.4,
+						11,
+						3.6
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						10,
+						2.4,
+						16,
+						3.6
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						2.4,
+						6,
+						3.6
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						5,
+						0,
+						11,
+						6
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						5,
+						10,
+						11,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "dipôle 2 arrière [041]",
+			"from": [
+				7.25,
+				2,
+				0
+			],
+			"to": [
+				8.75,
+				3.5,
+				10
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					],
+					"texture": "#radio"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						10,
+						1.5
+					],
+					"texture": "#radio"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						10,
+						1.5
+					],
+					"texture": "#radio",
+					"rotation": 180
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						10,
+						1.5
+					],
+					"texture": "#radio",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						10,
+						1.5
+					],
+					"texture": "#radio",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "dipôle 3 arrière [041]",
+			"from": [
+				7.25,
+				8.5,
+				0
+			],
+			"to": [
+				8.75,
+				10,
+				7
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					],
+					"texture": "#radio"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						7,
+						1.5
+					],
+					"texture": "#radio"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						7,
+						1.5
+					],
+					"texture": "#radio",
+					"rotation": 180
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						7,
+						1.5
+					],
+					"texture": "#radio",
+					"rotation": 270
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						7,
+						1.5
+					],
+					"texture": "#radio",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "flèche [77.5] [041]",
+			"from": [
+				7.2,
+				13.5,
+				-0.8
+			],
+			"to": [
+				8.8,
+				16,
+				0.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					20,
+					0
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.2,
+						0,
+						8.8,
+						2.5
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						7.2,
+						0,
+						8.8,
+						2.5
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						14.4,
+						0,
+						16,
+						2.5
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1.6,
+						2.5
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		}
+	]
+}

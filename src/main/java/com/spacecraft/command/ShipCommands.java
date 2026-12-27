@@ -111,7 +111,7 @@ public final class ShipCommands {
 		String state = attachment == null
 			? (ServerShipAttachments.isRestorePending(player) ? "restauration en attente" : "non attaché")
 			: String.format(Locale.ROOT, "vaisseau %d, pieds %s, regard (%.1f, %.1f), au sol %s, monde %s", attachment.shipId,
-				format(attachment.feet), attachment.yaw, attachment.pitch, attachment.onGround, format(player.position()));
+				format(attachment.actualFeet()), attachment.yaw, attachment.pitch, attachment.onGround, format(player.position()));
 		Component line = Component.literal(player.getScoreboardName() + " : " + state);
 		Component counters = Component.literal(String.format(Locale.ROOT,
 			"séquences client %d / serveur %d ; corrections %d, refus %d, attaches %d, détachements imposés %d (%s), téléportations %d (%d attaché)",

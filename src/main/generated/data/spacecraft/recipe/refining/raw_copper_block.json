@@ -1,0 +1,9 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": "minecraft:raw_copper_block",
+  "result": {
+    "id": "minecraft:copper_ingot"
+  },
+  "time": 360,
+  "yield": 9.0
+}

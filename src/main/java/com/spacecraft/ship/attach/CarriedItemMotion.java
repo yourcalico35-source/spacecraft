@@ -16,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
  * {@code ItemEntity#tick} (l. 110-181) dans le repère du vaisseau, dans l'ordre vanilla :
  * <ol>
  *   <li>gravité locale ({@code Rᵀ·g} × gravité de l'objet, M3 et champs de bord compris), retenue au sol par
- *       l'adhérence statique ({@link AttachSettings#stiction}, ≈ 31°) comme pour les joueurs ;</li>
+ *       l'adhérence statique ({@link AttachSettings#stiction}, ≈ 31° ; ≈ 46° dans le champ d'un vaisseau) comme pour les joueurs ;</li>
  *   <li>{@code Entity#move} : collision {@link ShipLocalCollider} sans montée de marche, drapeaux, arrêt sur un mur,
  *       retombée sur un bloc ({@code updateEntityMovementAfterFallOn} : arrêt vertical, rebond du slime et du lit au
  *       facteur 0,8 des non-vivants), facteur de vitesse du bloc ;</li>
@@ -42,8 +42,14 @@ public final class CarriedItemMotion {
 	 * Dimensions de l'objet et gravité locale du tick (blocs/tick², vecteur).
 	 *
 	 * @param gravity {@code Rᵀ·(0, −G, 0)} plus les champs de bord ({@link ShipLocalGravity})
+	 * @param grip    adhérence statique au sol ({@link ShipLocalGravity.Felt#grip})
 	 */
-	public record Params(float width, float height, Vec3 gravity) {
+	public record Params(float width, float height, Vec3 gravity, double grip) {
+		/** Adhérence habituelle ({@link AttachSettings#stiction}). */
+		public Params(float width, float height, Vec3 gravity) {
+			this(width, height, gravity, AttachSettings.stiction);
+		}
+
 		public AABB box(Vec3 feet) {
 			return AttachFrames.box(width, height, feet);
 		}
@@ -59,7 +65,7 @@ public final class CarriedItemMotion {
 
 	/** Un pas (un tick) : met à jour pieds, vitesse et drapeaux de {@code state}. */
 	public static void step(ShipBlockStorage storage, ShipAttachment state, Params params) {
-		Vec3 v = state.velocity.add(effectiveGravity(state.onGround, params.gravity));
+		Vec3 v = state.velocity.add(effectiveGravity(state.onGround, params.gravity, params.grip));
 
 		// Entity#move.
 		AABB box = params.box(state.feet);
@@ -98,10 +104,10 @@ public final class CarriedItemMotion {
 	}
 
 	/** Gravité du tick, réduite à sa composante normale au sol tant que l'adhérence statique la retient. */
-	static Vec3 effectiveGravity(boolean onGround, Vec3 g) {
+	static Vec3 effectiveGravity(boolean onGround, Vec3 g, double grip) {
 		if (onGround && g.y < 0.0) {
 			double tangent = Math.sqrt(g.x * g.x + g.z * g.z);
-			if (tangent <= AttachSettings.stiction * -g.y) {
+			if (tangent <= grip * -g.y) {
 				return new Vec3(0.0, g.y, 0.0);
 			}
 		}

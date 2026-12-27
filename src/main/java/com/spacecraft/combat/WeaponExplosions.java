@@ -7,6 +7,7 @@ import com.spacecraft.grid.construction.ConstructionSettings;
 import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.grid.staticgrid.StaticGridManager;
 import com.spacecraft.registry.ModDamageTypes;
+import com.spacecraft.shield.ShieldGuard;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.interact.ShipBlockGetter;
@@ -22,6 +23,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
@@ -119,7 +121,7 @@ public final class WeaponExplosions {
 		boolean terrain = WeaponSettings.damageTerrain && WeaponRules.accountable(level, shooter);
 		IN_PROGRESS.set(true);
 		try {
-			level.explode(source, damage, new EffectCalculator(level, shooter, terrain), center.x, center.y, center.z, VISUAL_RADIUS, false,
+			ModExplosions.explode(level, source, damage, new EffectCalculator(level, shooter, terrain), center, VISUAL_RADIUS,
 				terrain ? Level.ExplosionInteraction.TNT : Level.ExplosionInteraction.NONE);
 		} finally {
 			IN_PROGRESS.set(false);
@@ -173,10 +175,19 @@ public final class WeaponExplosions {
 				continue;
 			}
 			BlockState state = storage.getBlockState(pos);
-			if (Constructible.is(state)) {
-				WeaponBlasts.damage(level, context, pos, amounts.get(i), ConstructionSettings.destroySalvageRatio, shooter, chain);
-			} else if (vanilla && !state.isAir()) {
-				VanillaBlockDamage.damageShip(level, ship, pos, state, amounts.get(i), shooter);
+			boolean grid = Constructible.is(state);
+			if (!grid && (!vanilla || state.isAir())) {
+				continue;
+			}
+			// Un bouclier encaisse d'abord (docs/SHIELD_FIELD_DESIGN.md).
+			float points = ShieldGuard.blast(ship, null, local, amounts.get(i));
+			if (points <= 0.0F) {
+				continue;
+			}
+			if (grid) {
+				WeaponBlasts.damage(level, context, pos, points, ConstructionSettings.destroySalvageRatio, shooter, chain);
+			} else {
+				VanillaBlockDamage.damageShip(level, ship, pos, state, points, shooter);
 			}
 		}
 	}
@@ -254,6 +265,12 @@ public final class WeaponExplosions {
 		@Override
 		public boolean shouldDamageEntity(Explosion explosion, Entity entity) {
 			return false;
+		}
+
+		/** Le souffle repousse sans blesser ; armes coupées pendant le vol du missile, pas un joueur hors de l'équipage du tireur. */
+		@Override
+		public float getKnockbackMultiplier(Entity entity) {
+			return entity instanceof Player player && WeaponRules.sparesPlayer(level, shooter, player) ? 0.0F : super.getKnockbackMultiplier(entity);
 		}
 
 		@Override

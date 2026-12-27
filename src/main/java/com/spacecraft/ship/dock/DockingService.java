@@ -1,5 +1,6 @@
 package com.spacecraft.ship.dock;
 
+import com.google.common.primitives.Booleans;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.access.AccessRules;
 import com.spacecraft.access.BlockOwner;
@@ -29,15 +30,20 @@ import com.spacecraft.ship.joint.JointKind;
 import com.spacecraft.ship.joint.JointService;
 import com.spacecraft.ship.joint.JointSettings;
 import com.spacecraft.ship.joint.WorldJointLink;
+import com.spacecraft.ship.math.BoxNeighbors;
 import com.spacecraft.ship.math.ShipTransform;
 import com.spacecraft.ship.physics.RigidBodyState;
 import com.spacecraft.ship.wheel.WheelService;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -64,9 +70,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import org.joml.Matrix3d;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
+import org.joml.Vector3dc;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -98,6 +106,19 @@ public final class DockingService {
 	static final double OBSTRUCTION_TOLERANCE = 0.1;
 	/** Après un verrouillage automatique refusé (obstrué), délai avant un nouvel essai pour cette paire (ticks). */
 	static final int REFUSAL_COOLDOWN_TICKS = 40;
+	/**
+	 * Points de coque ({@link DockObstruction#examined}) après lesquels une phase n'essaie plus d'autre paire en verrouillage automatique :
+	 * environ 2 ms. L'essai commencé va à son terme, plus long pour une grande coque près d'un terrain, même de biais : 5 à 9 ms mesurés pour
+	 * 10 808 blocs creux ou 16 384 ajourés, proportionnel à la taille au-delà. Modifiable par les tests.
+	 */
+	public static long autoLockPoints = 50_000L;
+	/**
+	 * Demandes explicites (touche P, clic, automate) : réserve de points examinés, environ 10 ms, regagnée à raison de
+	 * {@link #REQUEST_REFILL} par phase. Tant qu'il en reste, un essai est fait, jusqu'à son terme ; sinon le verrouillage attend la phase
+	 * suivante ({@link #processRequests}). Une demande isolée trouve la réserve pleine. Modifiable par les tests.
+	 */
+	public static long requestPoints = 250_000L;
+	static final long REQUEST_REFILL = 100_000L;
 	/** Rappel au pilote privé de commandes dans un groupe amarré (argument : propriétaire du vaisseau qu'il ne peut pas piloter). */
 	public static final String BARRED_MESSAGE = "message.spacecraft.dock.command_denied";
 	/** Intervalle du rappel (ticks) : le message de la barre d'action reste affiché sans être envoyé à chaque tick. */
@@ -128,13 +149,22 @@ public final class DockingService {
 	/** Arrachement des vaisseaux saisis par patin (remorquage, P8_DESIGN §5.6). */
 	private final GearBreakaway breakaway = new GearBreakaway();
 	private final LogThrottle breakawayLog = LogThrottle.flood();
+	/** Qui mène les vaisseaux saisis : il répond de leur lancée une fois qu'il les a lâchés. */
+	private final TowMemory tows = new TowMemory();
 	/** Transfert Vider/Recevoir des connecteurs verrouillés (état par paire : droits, attente, curseur). */
 	private final ConnectorTransfer transfer = new ConnectorTransfer();
 	private List<ShipCluster> clusters = new ArrayList<>();
 	/** Vaisseaux à liens pris en compte par la dernière composition (un nouveau venu la refait). */
 	private final Set<ShipEntity> known = Collections.newSetFromMap(new IdentityHashMap<>());
 	private boolean dirty;
-	private final List<Request> requests = new ArrayList<>();
+	/** Demandes en attente, une seule par identité ({@link RequestKey}), dans l'ordre d'arrivée. */
+	private final Map<RequestKey, Request> requests = new LinkedHashMap<>();
+	/** Réserve des demandes ({@link #requestPoints}) ; négative après un essai plus coûteux que ce qui restait. */
+	private long requestLeft = requestPoints;
+	/** Rang du dernier essai de chaque auteur, tant que des demandes attendent : le plus anciennement servi passe d'abord. */
+	private final Map<Author, Long> lastExam = new HashMap<>();
+	/** Case du monde du bloc qui a obstrué le dernier verrouillage refusé, ou null : pour le message. */
+	private @Nullable BlockPos obstructedAt;
 	/** Paires de connecteurs prêts du tick courant (dans les deux sens). */
 	private final Map<ConnectorEnd.Key, ConnectorEnd> readyPartner = new HashMap<>();
 	/**
@@ -142,6 +172,14 @@ public final class DockingService {
 	 * pendant cet appel seulement.
 	 */
 	private final MechanicalGroups mechanicalGroups = new MechanicalGroups();
+	private boolean groupsCollected;
+	/** Jusqu'à ce nombre de connecteurs dans le niveau, les comparer tous coûte moins cher que de les ranger ({@link #findReadyPairs}). */
+	private static final int FEW_CONNECTORS = 16;
+	private static final int[] NO_PARTNER = {};
+	/** Le monde, à la place d'un vaisseau ({@link #shipsOf}). */
+	private static final UUID WORLD = new UUID(0L, 0L);
+	/** Objet d'une demande de la touche P ({@link RequestKey}). */
+	private static final Object PILOT_KEY = new Object();
 	private final Set<UUID> shipsWithReadyConnector = new HashSet<>();
 	/**
 	 * Drapeaux du HUD venus de la construction articulée (2026-12-02, {@link #updateConstructionHud}) : pour chaque vaisseau
@@ -160,7 +198,9 @@ public final class DockingService {
 	 * et après {@link #lockForTests}.
 	 */
 	private final Set<ShipEntity> lockedThisPhase = Collections.newSetFromMap(new IdentityHashMap<>());
-	private final Map<Set<ConnectorEnd.Key>, Long> refusedUntil = new HashMap<>();
+	private final DockObstruction obstruction = new DockObstruction();
+	/** Tour des paires en verrouillage automatique et délai après un refus ({@link #autoLockConnectors}). */
+	private final AutoLockQueue<Set<ConnectorEnd.Key>, Set<UUID>> autoLocks = new AutoLockQueue<>();
 	/** Liens qui attendent un partenaire dont le chunk est chargé, depuis tel tick. */
 	private final Map<LinkKey, Long> waitingSince = new HashMap<>();
 	/**
@@ -186,8 +226,8 @@ public final class DockingService {
 	/** Vaisseau masqué depuis tel tick. */
 	private record Hidden(ShipEntity ship, long since) {
 	}
-	/** Liens actifs au tick précédent (l'écart de pose n'est contrôlé qu'à l'activation). */
-	private Set<LinkKey> activeLinks = new HashSet<>();
+	/** Liens retenus ou actifs de la dernière validation (l'écart de pose n'est contrôlé qu'à l'activation). */
+	private final LinkSignature links = new LinkSignature();
 	/** Dernière entrée non nulle de chaque vaisseau (membre de commande, D4). */
 	private final Map<ShipEntity, Long> lastInputTick = new WeakHashMap<>();
 
@@ -196,7 +236,6 @@ public final class DockingService {
 	private final Set<UUID> worldLinked = new HashSet<>();
 	private final Set<UUID> heldShips = new HashSet<>();
 	private final List<GridLinkTable.Pair> activeConnectorPairs = new ArrayList<>();
-	private Set<String> lastSignature = Set.of();
 	/** Articulations actives du tick (P9, lot 1) : données relevées sur le lien de la tête et la block entity de la base. */
 	private final Map<JointKey, JointInfo> jointInfos = new HashMap<>();
 	/** Têtes dont la base est dans le monde : clé de leur articulation. */
@@ -211,8 +250,16 @@ public final class DockingService {
 	public int formations;
 	public int dissolutions;
 	public int locks;
+	/** Paires essayées par le verrouillage automatique, refusées comprises. */
+	public int autoLockTries;
+	/** Examens de coque faits pour un recalage ({@link DockObstruction}), demandés ou automatiques. */
+	public int lockExams;
+	/** Points examinés par ces examens ({@link DockObstruction#examined}). */
+	public long lockPoints;
 	public int unlocks;
 	public int breaks;
+	/** Compositions des groupes refaites ({@link #rebuildClusters}), même quand elles gardent tous les groupes. */
+	public int recompositions;
 	/** Saisies par patin arrachées par le vaisseau saisi ({@link #breakGrab}). */
 	public int breakaways;
 	/** Saisies par patin relâchées parce qu'un étranger est monté à bord sans PvP ({@link #breakGrab}). */
@@ -224,21 +271,47 @@ public final class DockingService {
 	}
 
 	/** Identité d'un lien porté par un vaisseau. */
-	private record LinkKey(UUID ship, DockLink.Kind kind, BlockPos selfPos) {
+	record LinkKey(UUID ship, DockLink.Kind kind, BlockPos selfPos) {
+	}
+
+	/** Auteur d'une demande : un joueur, ou les automates qui agissent en son nom. */
+	private record Author(UUID id, boolean automated) {
+		static Author of(ServerPlayer player) {
+			return new Author(player.getUUID(), player instanceof FakePlayer);
+		}
+	}
+
+	/**
+	 * Identité d'une demande en attente : son auteur et son objet (connecteur, grille, ou touche du pilote). Par auteur : la demande d'un
+	 * inconnu, refusée, ne doit pas prendre la place de celle du propriétaire.
+	 */
+	private record RequestKey(Author author, Object target) {
 	}
 
 	/** Demande d'un joueur, traitée en phase d'amarrage. */
 	private sealed interface Request permits ToggleRequest, KeyRequest {
+		ServerPlayer player();
+
+		/** Verrouillage remis d'une phase précédente ({@link #processRequests}) : il ne déverrouille donc jamais. */
+		boolean resumed();
 	}
 
-	private record ToggleRequest(ServerPlayer player, ConnectorEnd.Key connector) implements Request {
+	/** Clic sur un connecteur. */
+	private record ToggleRequest(ServerPlayer player, ConnectorEnd.Key connector, boolean resumed) implements Request {
 	}
 
 	/**
 	 * Touche de verrouillage ({@link #processKey}) ; {@code construction} : portée de la demande, toute la construction articulée
-	 * du vaisseau (touche P du pilote), ou la seule grille (action de grille {@code lock_toggle} d'un bloc).
+	 * du vaisseau (touche P du pilote), ou la seule grille (action de grille {@code lock_toggle} d'un bloc). {@code left} : connecteurs
+	 * qui restent à essayer d'une touche commencée à une phase précédente, et {@code locked}, si elle a déjà verrouillé quelque chose ;
+	 * null : tous.
 	 */
-	private record KeyRequest(ServerPlayer player, ShipEntity ship, boolean handbrake, boolean construction) implements Request {
+	private record KeyRequest(ServerPlayer player, ShipEntity ship, boolean handbrake, boolean construction,
+			@Nullable Set<ConnectorEnd.Key> left, boolean locked) implements Request {
+		@Override
+		public boolean resumed() {
+			return left != null;
+		}
 	}
 
 	/**
@@ -362,6 +435,7 @@ public final class DockingService {
 			rebuildClusters(ships);
 		}
 		updateControl(now);
+		tows.tick(level, ships, this, now);
 		refreshLinkTable();
 		updateRejoining(ships, now);
 		updateConstructionHud(ships);
@@ -399,7 +473,7 @@ public final class DockingService {
 
 	private boolean allLinksActive(ShipEntity ship) {
 		for (DockLink link : ship.dock().links()) {
-			if (!activeLinks.contains(new LinkKey(ship.getUUID(), link.kind(), link.selfPos()))) {
+			if (!links.isActive(new LinkKey(ship.getUUID(), link.kind(), link.selfPos()))) {
 				return false;
 			}
 		}
@@ -458,8 +532,7 @@ public final class DockingService {
 		ship.dock().setCluster(null);
 		known.remove(ship);
 		// Rechargé plus tard (même UUID) : ses liens seront contrôlés de nouveau à leur réactivation (écart de pose).
-		UUID uuid = ship.getUUID();
-		activeLinks.removeIf(key -> key.ship().equals(uuid));
+		links.forget(ship.getUUID());
 	}
 
 	// --- Liens -------------------------------------------------------------------------------------
@@ -472,17 +545,16 @@ public final class DockingService {
 		activeConnectorPairs.clear();
 		jointInfos.clear();
 		worldJointHeads.clear();
-		Set<LinkKey> active = new HashSet<>();
-		Set<String> signature = new HashSet<>();
+		links.begin();
 		for (ShipEntity ship : ships) {
 			if (!ship.dock().hasLinks()) {
 				continue;
 			}
 			Endpoint self = new Endpoint.ShipEndpoint(ship.getUUID());
 			for (DockLink link : List.copyOf(ship.dock().links())) {
-				LinkKey key = new LinkKey(ship.getUUID(), link.kind(), link.selfPos());
+				LinkKey key = links.key(ship.getUUID(), link.kind(), link.selfPos());
 				if (link.kind() == DockLink.Kind.JOINT) {
-					validateJoint(ship, link, key, self, now, active, signature);
+					validateJoint(ship, link, key, self, now);
 					continue;
 				}
 				if (link.kind() == DockLink.Kind.CONNECTOR && !connectorFunctional(ship, link.selfPos())) {
@@ -499,11 +571,11 @@ public final class DockingService {
 						if (partner == null) {
 							if (partnerAbsent(ship, link, key, shipEndpoint.ship(), now)) {
 								heldShips.add(ship.getUUID());
-								signature.add(key + ":held");
+								links.add(key, LinkSignature.State.HELD, null);
 							}
 							continue;
 						}
-						DockLink reciprocal = reciprocalOf(partner, link, self);
+						DockLink reciprocal = partner.dock().reciprocalOf(link, self);
 						if (reciprocal == null) {
 							breakLink(ship, link, "le partenaire ne porte pas le lien réciproque");
 							continue;
@@ -512,7 +584,7 @@ public final class DockingService {
 							unlockLink(ship, link, "connecteur du partenaire cassé ou non fonctionnel", true);
 							continue;
 						}
-						if (!activeLinks.contains(key) && !sameCluster(ship, partner) && !rejoining(ship, partner)) {
+						if (!links.isActive(key) && !sameCluster(ship, partner) && !rejoining(ship, partner)) {
 							LocalTransform actual = LocalTransform.between(ship.getTransform().position(), ship.getTransform().rotation(),
 								ship.getCenterOfMass(), partner.getTransform().position(), partner.getTransform().rotation(), partner.getCenterOfMass());
 							if (!concordant(link, actual)) {
@@ -521,12 +593,11 @@ public final class DockingService {
 							}
 						}
 						waitingSince.remove(key);
-						active.add(key);
-						signature.add(key + ":" + partner.getUUID());
+						links.add(key, LinkSignature.State.SHIP, partner.getUUID());
 						activeEdges.add(new ClusterGraph.Edge<>(ship.getUUID(), partner.getUUID(), link.transform()));
 						if (link.kind() == DockLink.Kind.CONNECTOR && ship.getUUID().compareTo(partner.getUUID()) < 0) {
 							activeConnectorPairs.add(new GridLinkTable.Pair(new GridLinkTable.Side(ship, link.selfPos()),
-								new GridLinkTable.Side(partner, link.otherPos()), DockPermissions.sharesNetworks(ship, partner)));
+								new GridLinkTable.Side(partner, link.otherPos()), DockPermissions.sharesNetworks(ship, partner), false));
 						}
 					}
 					case Endpoint.WorldEndpoint worldEndpoint -> {
@@ -537,7 +608,7 @@ public final class DockingService {
 						BlockPos pos = worldEndpoint.pos();
 						if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) {
 							heldShips.add(ship.getUUID());
-							signature.add(key + ":held");
+							links.add(key, LinkSignature.State.HELD, null);
 							continue;
 						}
 						ConnectorBlockEntity connector = level.getBlockEntity(pos) instanceof ConnectorBlockEntity c ? c : null;
@@ -550,7 +621,7 @@ public final class DockingService {
 							unlockLink(ship, link, "connecteur du monde cassé ou non fonctionnel", true);
 							continue;
 						}
-						if (!activeLinks.contains(key) && !(ship.dock().cluster() != null && ship.dock().cluster().isWorldLinked())
+						if (!links.isActive(key) && !(ship.dock().cluster() != null && ship.dock().cluster().isWorldLinked())
 							&& !rejoining(ship, null)) {
 							LocalTransform actual = LocalTransform.between(ship.getTransform().position(), ship.getTransform().rotation(),
 								ship.getCenterOfMass(), new Vector3d(), new Quaterniond(), new Vector3d());
@@ -559,20 +630,17 @@ public final class DockingService {
 								continue;
 							}
 						}
-						active.add(key);
-						signature.add(key + ":world");
+						links.add(key, LinkSignature.State.WORLD, null);
 						worldLinked.add(ship.getUUID());
 						if (link.kind() == DockLink.Kind.CONNECTOR) {
 							activeConnectorPairs.add(new GridLinkTable.Pair(new GridLinkTable.Side(ship, link.selfPos()),
-								new GridLinkTable.Side(null, pos), DockPermissions.sharesNetworks(ship, connector)));
+								new GridLinkTable.Side(null, pos), DockPermissions.sharesNetworks(ship, connector), false));
 						}
 					}
 				}
 			}
 		}
-		activeLinks = active;
-		if (!signature.equals(lastSignature)) {
-			lastSignature = signature;
+		if (links.end()) {
 			dirty = true;
 		}
 	}
@@ -658,7 +726,7 @@ public final class DockingService {
 	 * Une articulation active donne une arête de groupe portant sa clé (ou, base du monde, une tête reliée au monde) et une
 	 * paire d'énergie partagée (convoyeurs selon {@link #jointSharesConveyors}).
 	 */
-	private void validateJoint(ShipEntity ship, DockLink link, LinkKey key, Endpoint self, long now, Set<LinkKey> active, Set<String> signature) {
+	private void validateJoint(ShipEntity ship, DockLink link, LinkKey key, Endpoint self, long now) {
 		JointEnd joint = link.joint();
 		if (joint == null) {
 			breakLink(ship, link, "lien d'articulation sans géométrie");
@@ -675,11 +743,11 @@ public final class DockingService {
 				if (partner == null) {
 					if (partnerAbsent(ship, link, key, shipEndpoint.ship(), now)) {
 						heldShips.add(ship.getUUID());
-						signature.add(key + ":held");
+						links.add(key, LinkSignature.State.HELD, null);
 					}
 					return;
 				}
-				if (reciprocalOf(partner, link, self) == null) {
+				if (partner.dock().reciprocalOf(link, self) == null) {
 					breakLink(ship, link, "le partenaire ne porte pas le lien réciproque");
 					return;
 				}
@@ -693,11 +761,11 @@ public final class DockingService {
 				if (base == null) {
 					// Block entities du vaisseau de la base pas encore instanciées (il n'a pas encore tické) : on attend.
 					heldShips.add(ship.getUUID());
-					signature.add(key + ":held");
+					links.add(key, LinkSignature.State.HELD, null);
 					return;
 				}
 				LocalTransform live = link.liveTransform(base.value());
-				if (!activeLinks.contains(key) && !sameCluster(ship, partner) && !rejoining(ship, partner)) {
+				if (!links.isActive(key) && !sameCluster(ship, partner) && !rejoining(ship, partner)) {
 					LocalTransform actual = LocalTransform.between(ship.getTransform().position(), ship.getTransform().rotation(),
 						ship.getCenterOfMass(), partner.getTransform().position(), partner.getTransform().rotation(), partner.getCenterOfMass());
 					if (!concordant(link.selfPos(), live, actual)) {
@@ -706,8 +774,7 @@ public final class DockingService {
 					}
 				}
 				waitingSince.remove(key);
-				active.add(key);
-				signature.add(key + ":" + partner.getUUID());
+				links.add(key, LinkSignature.State.SHIP, partner.getUUID());
 				JointKey jointKey = new JointKey(baseShip.getUUID(), basePos);
 				activeEdges.add(new ClusterGraph.Edge<>(ship.getUUID(), partner.getUUID(), live, jointKey));
 				if (!joint.base()) {
@@ -716,7 +783,7 @@ public final class DockingService {
 				} else {
 					activeConnectorPairs.add(new GridLinkTable.Pair(new GridLinkTable.Side(ship, link.selfPos()),
 						new GridLinkTable.Side(partner, link.otherPos()), jointSharesConveyors(base, partner.getBlockState(link.otherPos()))
-						&& DockPermissions.sharesNetworks(ship, partner)));
+						&& DockPermissions.sharesNetworks(ship, partner), true));
 				}
 			}
 			case Endpoint.WorldEndpoint worldEndpoint -> {
@@ -731,7 +798,7 @@ public final class DockingService {
 				BlockPos pos = worldEndpoint.pos();
 				if (level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null) {
 					heldShips.add(ship.getUUID());
-					signature.add(key + ":held");
+					links.add(key, LinkSignature.State.HELD, null);
 					return;
 				}
 				JointBaseBlockEntity base = level.getBlockEntity(pos) instanceof JointBaseBlockEntity b ? b : null;
@@ -741,7 +808,7 @@ public final class DockingService {
 					return;
 				}
 				LocalTransform live = link.liveTransform(base.value());
-				if (!activeLinks.contains(key) && !(ship.dock().cluster() != null && ship.dock().cluster().isWorldLinked())
+				if (!links.isActive(key) && !(ship.dock().cluster() != null && ship.dock().cluster().isWorldLinked())
 					&& !rejoining(ship, null)) {
 					LocalTransform actual = LocalTransform.between(ship.getTransform().position(), ship.getTransform().rotation(),
 						ship.getCenterOfMass(), new Vector3d(), new Quaterniond(), new Vector3d());
@@ -750,14 +817,13 @@ public final class DockingService {
 						return;
 					}
 				}
-				active.add(key);
-				signature.add(key + ":worldjoint");
+				links.add(key, LinkSignature.State.WORLD_JOINT, null);
 				worldLinked.add(ship.getUUID());
 				JointKey jointKey = new JointKey(null, pos);
 				jointInfos.put(jointKey, new JointInfo(jointKey, null, ship, link.selfPos(), joint.axis(), link.transform(), base.value(), base.rate()));
 				worldJointHeads.put(ship.getUUID(), jointKey);
 				activeConnectorPairs.add(new GridLinkTable.Pair(new GridLinkTable.Side(ship, link.selfPos()), new GridLinkTable.Side(null, pos),
-					jointSharesConveyors(base, ship.getBlockState(link.selfPos())) && DockPermissions.sharesNetworks(ship, base)));
+					jointSharesConveyors(base, ship.getBlockState(link.selfPos())) && DockPermissions.sharesNetworks(ship, base), true));
 			}
 		}
 	}
@@ -776,15 +842,6 @@ public final class DockingService {
 	/** Un des deux vaisseaux revient d'un masquage ({@link #rejoiningSince}) : pas de contrôle d'écart de pose. */
 	private boolean rejoining(ShipEntity ship, @Nullable ShipEntity partner) {
 		return rejoiningSince.containsKey(ship.getUUID()) || partner != null && rejoiningSince.containsKey(partner.getUUID());
-	}
-
-	private static @Nullable DockLink reciprocalOf(ShipEntity partner, DockLink link, Endpoint self) {
-		for (DockLink candidate : partner.dock().links()) {
-			if (link.isReciprocal(candidate, self)) {
-				return candidate;
-			}
-		}
-		return null;
 	}
 
 	private static boolean sameCluster(ShipEntity a, ShipEntity b) {
@@ -1013,7 +1070,11 @@ public final class DockingService {
 	 * A–connecteur–B, puis tête–connecteur–B) : l'articulation passe alors en conflit et reste immobile. Toutes les demandes
 	 * des joueurs (clic, touche P) et le verrouillage automatique passent par ces paires ; {@link #lockForTests} les contourne.
 	 *
-	 * <p>Groupes relevés au plus une fois par tick, à la première paire proche ({@link #near}) : pas du tout s'il y a moins
+	 * <p>Coût (audit de sécurité de la 0.3.0) : jusqu'à {@link #FEW_CONNECTORS} connecteurs dans le niveau, toutes les paires sont
+	 * comparées ; au-delà, les vaisseaux sans voisin sont écartés d'un coup et chaque connecteur n'est comparé qu'à ceux qui l'entourent.
+	 * Mêmes paires dans les deux cas.
+	 *
+	 * <p>Groupes relevés au plus une fois par tick, à la première paire proche : pas du tout s'il y a moins
 	 * de deux connecteurs ou aucune paire proche. Ils viennent des liens {@code JOINT} des vaisseaux chargés tels que la
 	 * validation les a laissés : une articulation active, retenue (partenaire ou block entity de la base pas encore là) ou en
 	 * conflit (boucle : celle qui la ferme ne figure même pas dans {@link ShipCluster#joints()}) unit ses deux grilles ; une
@@ -1022,15 +1083,30 @@ public final class DockingService {
 	private void findReadyPairs(List<ShipEntity> ships, List<ConnectorEnd> ends) {
 		readyPartner.clear();
 		shipsWithReadyConnector.clear();
+		groupsCollected = false;
+		int[] partner = ends.size() <= FEW_CONNECTORS ? partnersAmongFew(ships, ends) : partnersAmongMany(ships, ends);
+		for (int i = 0; i < partner.length; i++) {
+			int j = partner[i];
+			if (j >= 0 && partner[j] == i) {
+				ConnectorEnd a = ends.get(i);
+				readyPartner.put(a.key(), ends.get(j));
+				if (a.ship() != null) {
+					shipsWithReadyConnector.add(a.ship().getUUID());
+				}
+			}
+		}
+	}
+
+	/** Partenaire de chaque connecteur (rang, ou -1) : le plus proche, le premier de la liste à distance égale. Toutes les paires. */
+	private int[] partnersAmongFew(List<ShipEntity> ships, List<ConnectorEnd> ends) {
 		int n = ends.size();
 		if (n < 2) {
-			return;
+			return NO_PARTNER;
 		}
-		boolean groupsCollected = false;
 		double[] best = new double[n];
 		int[] partner = new int[n];
-		java.util.Arrays.fill(best, Double.MAX_VALUE);
-		java.util.Arrays.fill(partner, -1);
+		Arrays.fill(best, Double.MAX_VALUE);
+		Arrays.fill(partner, ConnectorPairs.NONE);
 		Vector3d centerA = new Vector3d();
 		Vector3d centerB = new Vector3d();
 		for (int i = 0; i < n; i++) {
@@ -1040,14 +1116,7 @@ public final class DockingService {
 			}
 			for (int j = i + 1; j < n; j++) {
 				ConnectorEnd b = ends.get(j);
-				if (a.sameGrid(b) || !b.functional() || b.isLocked() || !near(a, b)) {
-					continue;
-				}
-				if (!groupsCollected) {
-					collectMechanicalGroups(ships);
-					groupsCollected = true;
-				}
-				if (sameMechanicalGroup(a, b)) {
+				if (a.sameGrid(b) || !b.functional() || b.isLocked() || !near(a, b) || sameMechanicalGroup(ships, a, b)) {
 					continue;
 				}
 				a.faceCenterWorld(centerA);
@@ -1065,16 +1134,71 @@ public final class DockingService {
 				}
 			}
 		}
-		for (int i = 0; i < n; i++) {
-			int j = partner[i];
-			if (j >= 0 && partner[j] == i) {
-				ConnectorEnd a = ends.get(i);
-				readyPartner.put(a.key(), ends.get(j));
-				if (a.ship() != null) {
-					shipsWithReadyConnector.add(a.ship().getUUID());
-				}
+		return partner;
+	}
+
+	/** Mêmes partenaires que {@link #partnersAmongFew}, sans comparer toutes les paires ({@link ConnectorPairs}). */
+	private int[] partnersAmongMany(List<ShipEntity> ships, List<ConnectorEnd> ends) {
+		// Vaisseaux qui portent un connecteur (la liste les donne vaisseau par vaisseau, ConnectorIndex#ends) et connecteurs du monde.
+		List<ShipEntity> carriers = new ArrayList<>();
+		List<AABB> bounds = new ArrayList<>();
+		List<BlockPos> world = new ArrayList<>();
+		for (ConnectorEnd end : ends) {
+			if (end.isWorld()) {
+				world.add(end.pos());
+			} else if (carriers.isEmpty() || carriers.getLast() != end.ship()) {
+				carriers.add(end.ship());
+				bounds.add(end.ship().getWorldBounds());
 			}
 		}
+		boolean[] near = ConnectorPairs.nearShips(bounds, world);
+		if (!Booleans.contains(near, true)) {
+			return NO_PARTNER;
+		}
+		// Connecteurs fonctionnels et non verrouillés de ces vaisseaux et du monde, dans le même ordre.
+		int[] ranks = new int[ends.size()];
+		List<ConnectorPairs.Face> faces = new ArrayList<>();
+		int carrier = -1;
+		Set<BlockPos> locked = Set.of();
+		for (int i = 0; i < ends.size(); i++) {
+			ConnectorEnd end = ends.get(i);
+			if (!end.isWorld() && (carrier < 0 || carriers.get(carrier) != end.ship())) {
+				carrier++;
+				locked = near[carrier] ? lockedConnectors(end.ship()) : Set.of();
+			}
+			boolean taken = end.isWorld() ? end.isLocked() : locked.contains(end.pos());
+			if ((end.isWorld() || near[carrier]) && !taken && end.functional()) {
+				ranks[faces.size()] = i;
+				faces.add(new ConnectorPairs.Face(end.isWorld() ? ConnectorPairs.WORLD : carrier, end.pos(), end.faceCenterWorld(new Vector3d())));
+			}
+		}
+		int[] match = ConnectorPairs.match(bounds, faces, ShipSettings.connectorCaptureDistance, (i, j) -> {
+			ConnectorEnd a = ends.get(ranks[i]);
+			ConnectorEnd b = ends.get(ranks[j]);
+			return !sameMechanicalGroup(ships, a, b) && aligned(a, b) && slow(a, b, faces.get(i).center());
+		});
+		int[] partner = new int[ends.size()];
+		Arrays.fill(partner, ConnectorPairs.NONE);
+		for (int i = 0; i < match.length; i++) {
+			if (match[i] != ConnectorPairs.NONE) {
+				partner[ranks[i]] = ranks[match[i]];
+			}
+		}
+		return partner;
+	}
+
+	/** Connecteurs verrouillés du vaisseau ({@link ConnectorEnd#isLocked}), relevés une fois au lieu de relire ses liens pour chacun. */
+	private static Set<BlockPos> lockedConnectors(ShipEntity ship) {
+		if (!ship.dock().hasLinks()) {
+			return Set.of();
+		}
+		Set<BlockPos> locked = new HashSet<>();
+		for (DockLink link : ship.dock().links()) {
+			if (link.kind() == DockLink.Kind.CONNECTOR) {
+				locked.add(link.selfPos());
+			}
+		}
+		return locked;
 	}
 
 	/** Groupes mécaniques : chaque lien {@code JOINT} relie son vaisseau à l'autre extrémité (vaisseau, ou monde). */
@@ -1211,19 +1335,24 @@ public final class DockingService {
 		return flags;
 	}
 
-	/** Les deux connecteurs sont dans le même groupe mécanique (groupes relevés, voir {@link #findReadyPairs}). */
-	private boolean sameMechanicalGroup(ConnectorEnd a, ConnectorEnd b) {
+	/** Les deux connecteurs sont dans le même groupe mécanique ; groupes relevés au premier appel de {@link #findReadyPairs}. */
+	private boolean sameMechanicalGroup(List<ShipEntity> ships, ConnectorEnd a, ConnectorEnd b) {
+		if (!groupsCollected) {
+			collectMechanicalGroups(ships);
+			groupsCollected = true;
+		}
 		return !mechanicalGroups.isEmpty() && mechanicalGroups.same(a.ship() == null ? null : a.ship().getUUID(),
 			b.ship() == null ? null : b.ship().getUUID());
 	}
 
+	/** Grilles voisines, d'après la boîte des vaisseaux ; {@code a} est la première de la liste. */
 	private static boolean near(ConnectorEnd a, ConnectorEnd b) {
 		if (a.ship() != null && b.ship() != null) {
-			return a.ship().getWorldBounds().inflate(1.0).intersects(b.ship().getWorldBounds());
+			return BoxNeighbors.close(a.ship().getWorldBounds(), b.ship().getWorldBounds());
 		}
 		ConnectorEnd ship = a.ship() != null ? a : b;
 		ConnectorEnd world = a.ship() != null ? b : a;
-		return ship.ship().getWorldBounds().inflate(1.5).contains(world.pos().getX() + 0.5, world.pos().getY() + 0.5, world.pos().getZ() + 0.5);
+		return ConnectorPairs.nearWorld(ship.ship().getWorldBounds(), world.pos());
 	}
 
 	private static boolean aligned(ConnectorEnd a, ConnectorEnd b) {
@@ -1232,32 +1361,56 @@ public final class DockingService {
 		return na.dot(nb) <= -Math.cos(Math.toRadians(ShipSettings.connectorCaptureAngleDeg));
 	}
 
-	private static boolean slow(ConnectorEnd a, ConnectorEnd b, Vector3d point) {
+	private static boolean slow(ConnectorEnd a, ConnectorEnd b, Vector3dc point) {
 		Vector3d va = a.pointVelocity(point, new Vector3d());
 		Vector3d vb = b.pointVelocity(point, new Vector3d());
 		double angular = new Vector3d(a.angularVelocity()).sub(b.angularVelocity()).length();
 		return va.distance(vb) <= ShipSettings.dockMaxRelativeSpeed && angular <= ShipSettings.dockMaxRelativeAngular;
 	}
 
-	/** Verrouillage automatique des paires prêtes dont chaque vaisseau y consent ({@link DockPermissions}) ; un par tick. */
+	/** Paire prête dont chaque vaisseau consent au verrouillage automatique. */
+	private record AutoPair(ConnectorEnd a, ConnectorEnd b, Set<ConnectorEnd.Key> pair, Set<UUID> ships)
+			implements AutoLockQueue.Candidate<Set<ConnectorEnd.Key>, Set<UUID>> {
+		static AutoPair of(ConnectorEnd a, ConnectorEnd b) {
+			return new AutoPair(a, b, Set.of(a.key(), b.key()), shipsOf(a, b));
+		}
+	}
+
+	/** Couple de vaisseaux de deux connecteurs de grilles différentes ({@link #WORLD} : le monde). */
+	private static Set<UUID> shipsOf(ConnectorEnd a, ConnectorEnd b) {
+		return Set.of(a.ship() == null ? WORLD : a.ship().getUUID(), b.ship() == null ? WORLD : b.ship().getUUID());
+	}
+
+	/**
+	 * Verrouillage automatique des paires prêtes dont chaque vaisseau y consent ({@link DockPermissions}) ; un par tick. Un essai examine
+	 * la coque du côté recalé : essais et points examinés sont bornés par phase ({@link #autoLockPoints} ; un essai au moins), et chaque
+	 * paire a son tour ({@link AutoLockQueue}).
+	 */
 	private void autoLockConnectors(long now) {
-		refusedUntil.values().removeIf(until -> until <= now);
-		for (Map.Entry<ConnectorEnd.Key, ConnectorEnd> entry : List.copyOf(readyPartner.entrySet())) {
+		List<AutoPair> ready = new ArrayList<>();
+		for (Map.Entry<ConnectorEnd.Key, ConnectorEnd> entry : readyPartner.entrySet()) {
 			ConnectorEnd b = entry.getValue();
 			ConnectorEnd a = readyPartner.get(b.key());
 			if (a == null || !entry.getKey().equals(a.key()) || compareKeys(a.key(), b.key()) > 0) {
 				continue;
 			}
-			if (a.isLocked() || b.isLocked() || !DockPermissions.autoLockAllowed(a, b)) {
-				continue;
+			if (!a.isLocked() && !b.isLocked() && DockPermissions.autoLockAllowed(a, b)) {
+				ready.add(AutoPair.of(a, b));
 			}
-			Set<ConnectorEnd.Key> pair = Set.of(a.key(), b.key());
-			if (refusedUntil.containsKey(pair)) {
-				continue;
+		}
+		long start = obstruction.examined();
+		boolean first = true;
+		for (AutoPair candidate : autoLocks.next(ready, now)) {
+			if (!first && obstruction.examined() - start >= autoLockPoints) {
+				autoLocks.cutShort();
+				return;
 			}
-			LockResult result = lock(a, b, null);
+			first = false;
+			autoLocks.tried(candidate);
+			autoLockTries++;
+			LockResult result = lock(candidate.a(), candidate.b(), null);
 			if (result == LockResult.OBSTRUCTED || result == LockResult.GRABBED) {
-				refusedUntil.put(pair, now + REFUSAL_COOLDOWN_TICKS);
+				autoLocks.refused(candidate.pair(), now, REFUSAL_COOLDOWN_TICKS);
 			} else if (result == LockResult.LOCKED) {
 				// Un recalage a pu déplacer un groupe : les autres paires prêtes de ce tick seront réévaluées au suivant.
 				return;
@@ -1265,7 +1418,15 @@ public final class DockingService {
 		}
 	}
 
-	private static int compareKeys(ConnectorEnd.Key a, ConnectorEnd.Key b) {
+	/**
+	 * Ordre des deux connecteurs d'une paire : celui des textes « UUID puis position ». Entre deux vaisseaux, sans les écrire : l'ordre du
+	 * texte hexadécimal d'un UUID est celui de ses deux moitiés non signées (celui de {@link UUID#compareTo} est signé).
+	 */
+	static int compareKeys(ConnectorEnd.Key a, ConnectorEnd.Key b) {
+		if (a.ship() != null && b.ship() != null && !a.ship().equals(b.ship())) {
+			int most = Long.compareUnsigned(a.ship().getMostSignificantBits(), b.ship().getMostSignificantBits());
+			return most != 0 ? most : Long.compareUnsigned(a.ship().getLeastSignificantBits(), b.ship().getLeastSignificantBits());
+		}
 		String sa = (a.ship() == null ? "" : a.ship().toString()) + a.pos().asLong();
 		String sb = (b.ship() == null ? "" : b.ship().toString()) + b.pos().asLong();
 		return sa.compareTo(sb);
@@ -1383,7 +1544,16 @@ public final class DockingService {
 				Quaterniond rotation = new Quaterniond(correction).mul(pose.rotation()).normalize();
 				poses.add(new ShipTransform(position, rotation, pose.centerOfMass()));
 			}
-			if (DockObstruction.obstructed(level, group, poses, OBSTRUCTION_TOLERANCE)) {
+			long before = obstruction.examined();
+			lockExams++;
+			boolean obstructed = obstruction.obstructed(level, group, poses, OBSTRUCTION_TOLERANCE, Set.of(a.key(), b.key()));
+			lockPoints += obstruction.examined() - before;
+			if (requester != null) {
+				requestLeft -= obstruction.examined() - before;
+				lastExam.put(Author.of(requester), (long) lockExams);
+			}
+			if (obstructed) {
+				obstructedAt = obstruction.blocking();
 				return LockResult.OBSTRUCTED;
 			}
 			for (int i = 0; i < group.size(); i++) {
@@ -1457,12 +1627,71 @@ public final class DockingService {
 
 	// --- Demandes des joueurs ----------------------------------------------------------------------
 
-	/** Clic droit sur un connecteur (monde ou bord) : demande traitée en phase d'amarrage. */
+	/**
+	 * Clic droit sur un connecteur (monde ou bord), ou action {@code lock_toggle} : demande traitée en phase d'amarrage, une seule en attente
+	 * par connecteur et par auteur (audit de sécurité de la 0.3.0).
+	 */
 	public void requestToggle(GridContext context, BlockPos gridPos, Player player) {
-		if (player instanceof ServerPlayer serverPlayer) {
-			UUID ship = context.ship().orElse(null) instanceof ShipEntity s ? s.getUUID() : null;
-			requests.add(new ToggleRequest(serverPlayer, new ConnectorEnd.Key(ship, gridPos)));
+		if (player instanceof ServerPlayer author) {
+			ConnectorEnd.Key connector = keyOf(context, gridPos);
+			request(connector, new ToggleRequest(author, connector, false), true);
 		}
+	}
+
+	/** Action {@code lock} d'un connecteur libre : comme un clic, mais répétée, elle laisse la demande en attente à son tour. */
+	public void requestLock(GridContext context, BlockPos gridPos, Player player) {
+		if (player instanceof ServerPlayer author) {
+			ConnectorEnd.Key connector = keyOf(context, gridPos);
+			request(connector, new ToggleRequest(author, connector, false), false);
+		}
+	}
+
+	/**
+	 * Action {@code unlock} d'un connecteur, {@code locked} ou non : déverrouillé s'il l'est, et le verrouillage que le même auteur y avait en
+	 * attente est retiré. Faux s'il n'y avait rien à faire.
+	 */
+	public boolean requestUnlock(GridContext context, BlockPos gridPos, Player player, boolean locked) {
+		if (!(player instanceof ServerPlayer serverPlayer)) {
+			return false;
+		}
+		ConnectorEnd.Key connector = keyOf(context, gridPos);
+		Author author = Author.of(serverPlayer);
+		RequestKey key = new RequestKey(author, connector);
+		Request waiting = requests.get(key);
+		boolean withdrawn = waiting != null && (waiting.resumed() || !locked) && requests.remove(key, waiting);
+		for (Map.Entry<RequestKey, Request> other : requests.entrySet()) {
+			// Même connecteur, dans ce qui reste d'une demande de toute la grille.
+			if (other.getKey().author().equals(author) && other.getValue() instanceof KeyRequest rest && rest.left() != null) {
+				withdrawn |= rest.left().remove(connector);
+			}
+		}
+		if (locked) {
+			request(connector, new ToggleRequest(serverPlayer, connector, false), false);
+		} else if (withdrawn) {
+			serverPlayer.sendOverlayMessage(Component.translatable("message.spacecraft.dock.lock_cancelled"));
+		}
+		return locked || withdrawn;
+	}
+
+	private static ConnectorEnd.Key keyOf(GridContext context, BlockPos gridPos) {
+		return new ConnectorEnd.Key(context.ship().orElse(null) instanceof ShipEntity ship ? ship.getUUID() : null, gridPos);
+	}
+
+	/**
+	 * Une seule demande en attente par auteur et par objet : la même, refaite dans la phase, est ignorée. Si la première attend depuis une
+	 * phase précédente, un nouvel appui ({@code press}) du joueur l'annule ; un automate en boucle la laisse à son tour.
+	 */
+	private void request(Object target, Request request, boolean press) {
+		RequestKey key = new RequestKey(Author.of(request.player()), target);
+		Request waiting = requests.putIfAbsent(key, request);
+		if (!press || waiting == null || !waiting.resumed() || key.author().automated()) {
+			return;
+		}
+		requests.remove(key);
+		if (request instanceof KeyRequest again && waiting instanceof KeyRequest first && first.locked()) {
+			releaseSharedHandbrake(again);
+		}
+		request.player().sendOverlayMessage(Component.translatable("message.spacecraft.dock.lock_cancelled"));
 	}
 
 	/**
@@ -1482,12 +1711,7 @@ public final class DockingService {
 		// Une seule demande de la touche en attente par pilote (audit de sécurité du 2026-12-05, 1.B1) : chacune parcourt tous les
 		// connecteurs du niveau à la phase d'amarrage, et un client ne peut pas en empiler. Le client honnête n'en envoie qu'une
 		// par tick, et la phase d'amarrage les traite à chaque tick.
-		for (Request request : requests) {
-			if (request instanceof KeyRequest key && key.construction() && key.player() == pilot) {
-				return;
-			}
-		}
-		requests.add(new KeyRequest(pilot, ship, handbrake, true));
+		request(PILOT_KEY, new KeyRequest(pilot, ship, handbrake, true, null, false), true);
 	}
 
 	/**
@@ -1498,61 +1722,117 @@ public final class DockingService {
 	public void requestGridLockToggle(ShipEntity ship, ServerPlayer actor) {
 		// Une seule demande en attente par grille et par auteur (revue M6) : chacune parcourt les connecteurs du niveau, et un
 		// automate en boucle (minuterie, programme) ne doit pas en empiler dans un tick.
-		for (Request request : requests) {
-			if (request instanceof KeyRequest key && !key.construction() && key.ship() == ship && key.player().getUUID().equals(actor.getUUID())) {
-				return;
-			}
-		}
-		requests.add(new KeyRequest(actor, ship, false, false));
+		request(ship.getUUID(), new KeyRequest(actor, ship, false, false, null, false), true);
 	}
 
+	/**
+	 * Demandes en attente, dans l'ordre d'arrivée. Un verrouillage examine la coque du côté recalé : quand la réserve de points est épuisée
+	 * ({@link #requestPoints}), ceux qui restent sont repris à la phase suivante, aucun n'est perdu (audit de sécurité de la 0.3.0) ; le
+	 * joueur lit « en attente » la première fois, et un nouvel appui annule ({@link #request}). Le reste d'une demande (déverrouiller,
+	 * répondre « rien à verrouiller ») n'attend jamais.
+	 */
 	private void processRequests(List<ConnectorEnd> ends, long now) {
+		requestLeft = Math.min(requestPoints, requestLeft + REQUEST_REFILL);
 		if (requests.isEmpty()) {
+			lastExam.clear();
 			return;
 		}
-		List<Request> pending = List.copyOf(requests);
+		Map<ConnectorEnd.Key, ConnectorEnd> byKey = new HashMap<>();
+		if (requests.values().stream().anyMatch(ToggleRequest.class::isInstance)) {
+			ends.forEach(end -> byKey.putIfAbsent(end.key(), end));
+		}
+		List<Map.Entry<RequestKey, Request>> pending = inTurn();
 		requests.clear();
-		for (Request request : pending) {
-			switch (request) {
-				case ToggleRequest toggle -> processToggle(toggle, ends);
+		for (Map.Entry<RequestKey, Request> request : pending) {
+			Request left = switch (request.getValue()) {
+				case ToggleRequest toggle -> processToggle(toggle, byKey.get(toggle.connector()));
 				case KeyRequest key -> processKey(key, ends, now);
+			};
+			if (left != null) {
+				requests.put(request.getKey(), left);
 			}
+		}
+		if (requests.isEmpty()) {
+			lastExam.clear();
 		}
 	}
 
 	/**
-	 * Clic sur un connecteur : déverrouillé s'il est verrouillé, sinon verrouillé avec son partenaire prêt. Deux demandes de
-	 * bascule dans la même phase (touche P puis clic, deux clics) peuvent donc verrouiller puis déverrouiller la même paire :
-	 * verrouillée par la première, elle sort des paires prêtes et la seconde la trouve verrouillée.
+	 * Demandes dans l'ordre où les traiter : celui de leur arrivée. Si certaines attendaient, une de chaque auteur à tour de rôle, le plus
+	 * anciennement servi d'abord : celui dont les demandes occupent la réserve ne retient pas les autres.
 	 */
-	private void processToggle(ToggleRequest request, List<ConnectorEnd> ends) {
-		ServerPlayer player = request.player();
-		ConnectorEnd end = null;
-		for (ConnectorEnd candidate : ends) {
-			if (candidate.key().equals(request.connector())) {
-				end = candidate;
-				break;
+	private List<Map.Entry<RequestKey, Request>> inTurn() {
+		List<Map.Entry<RequestKey, Request>> arrived = new ArrayList<>();
+		requests.forEach((key, request) -> arrived.add(Map.entry(key, request)));
+		if (lastExam.isEmpty()) {
+			return arrived;
+		}
+		Map<Author, ArrayDeque<Map.Entry<RequestKey, Request>>> byAuthor = new LinkedHashMap<>();
+		arrived.forEach(request -> byAuthor.computeIfAbsent(request.getKey().author(), author -> new ArrayDeque<>()).add(request));
+		List<Author> authors = new ArrayList<>(byAuthor.keySet());
+		authors.sort(Comparator.comparingLong(author -> lastExam.getOrDefault(author, Long.MIN_VALUE)));
+		List<Map.Entry<RequestKey, Request>> ordered = new ArrayList<>(arrived.size());
+		while (ordered.size() < arrived.size()) {
+			for (Author author : authors) {
+				Map.Entry<RequestKey, Request> next = byAuthor.get(author).poll();
+				if (next != null) {
+					ordered.add(next);
+				}
 			}
 		}
-		if (end == null || player.isRemoved()) {
-			return;
+		return ordered;
+	}
+
+	/** Auteur déconnecté, mort ou parti dans une autre dimension : sa demande est abandonnée. */
+	private boolean gone(ServerPlayer player) {
+		return player.isRemoved() || player.level() != level;
+	}
+
+	/**
+	 * Clic sur un connecteur : déverrouillé s'il est verrouillé, sinon verrouillé avec son partenaire prêt. Deux demandes de
+	 * bascule dans la même phase (touche P puis clic, clics sur les deux connecteurs) peuvent donc verrouiller puis déverrouiller la
+	 * même paire : verrouillée par la première, elle sort des paires prêtes et la seconde la trouve verrouillée. Renvoie ce qui reste à
+	 * faire à la phase suivante, ou null.
+	 */
+	private @Nullable Request processToggle(ToggleRequest request, @Nullable ConnectorEnd end) {
+		ServerPlayer player = request.player();
+		if (end == null || gone(player)) {
+			return null;
 		}
 		if (end.isLocked()) {
-			unlockConnector(end, player);
-			return;
+			if (request.resumed()) {
+				// Verrouillé entre-temps par une autre demande : le joueur a lu « en attente », il lit la fin.
+				player.sendOverlayMessage(Component.translatable("message.spacecraft.dock.locked"));
+			} else {
+				unlockConnector(end, player);
+			}
+			return null;
 		}
 		ConnectorEnd partner = readyPartner.get(end.key());
 		if (partner == null) {
 			player.sendOverlayMessage(Component.translatable("message.spacecraft.dock.not_ready"));
-			return;
+			return null;
+		}
+		if (requestLeft <= 0L) {
+			noticePending(request);
+			return new ToggleRequest(player, request.connector(), true);
 		}
 		reportLock(player, lock(end, partner, player), end, partner);
+		return null;
+	}
+
+	/** Première remise d'un verrouillage à la phase suivante : le joueur est prévenu, une fois. */
+	private static void noticePending(Request request) {
+		if (!request.resumed()) {
+			request.player().sendOverlayMessage(Component.translatable("message.spacecraft.dock.lock_pending"));
+		}
 	}
 
 	private void reportLock(ServerPlayer player, LockResult result, ConnectorEnd a, ConnectorEnd b) {
 		switch (result) {
 			case LOCKED -> player.sendOverlayMessage(Component.translatable("message.spacecraft.dock.locked"));
-			case OBSTRUCTED -> player.sendOverlayMessage(Component.translatable("message.spacecraft.dock.obstructed"));
+			case OBSTRUCTED -> player.sendOverlayMessage(obstructedAt == null ? Component.translatable("message.spacecraft.dock.obstructed")
+				: Component.translatable("message.spacecraft.dock.obstructed_at", obstructedAt.toShortString()));
 			case DENIED -> player.sendOverlayMessage(Component.translatable("message.spacecraft.dock.denied", ownerLabel(a, b, player)));
 			case NOT_READY -> player.sendOverlayMessage(Component.translatable("message.spacecraft.dock.not_ready"));
 			case GRABBED -> player.sendOverlayMessage(Component.translatable(DockPermissions.GRAB_NO_DOCK));
@@ -1634,12 +1914,15 @@ public final class DockingService {
 	 * compris par l'action {@code lock_toggle} d'un automate du vaisseau saisi. Seule la touche P d'un vrai pilote saisit (revue
 	 * I2) : l'action {@code lock_toggle} (automate, faux joueur) ne pose qu'un verrou à la main là où elle le pouvait déjà. Chaque
 	 * refus n'est montré qu'une fois par appui (revue M6).
+	 *
+	 * <p>Réserve de points épuisée ({@link #requestPoints}) : les paires qui restent sont renvoyées, à reprendre à la phase suivante, et les
+	 * patins attendent la fin des paires ; null : plus rien à faire.
 	 */
-	private void processKey(KeyRequest request, List<ConnectorEnd> ends, long now) {
+	private @Nullable Request processKey(KeyRequest request, List<ConnectorEnd> ends, long now) {
 		ShipEntity ship = request.ship();
 		ServerPlayer player = request.player();
-		if (!usable(ship) || player.isRemoved()) {
-			return;
+		if (!usable(ship) || gone(player)) {
+			return null;
 		}
 		// Connecteur sur la tête d'un piston du vaisseau (« plug rétractable ») : la touche du poste de A le prend aussi.
 		List<ShipEntity> construction = request.construction() ? construction(ship) : List.of(ship);
@@ -1648,7 +1931,7 @@ public final class DockingService {
 		List<ConnectorEnd[]> readyPairs = new ArrayList<>();
 		for (ConnectorEnd end : ends) {
 			ConnectorEnd partner = end.ship() != null && members.contains(end.ship()) ? readyPartner.get(end.key()) : null;
-			if (partner != null) {
+			if (partner != null && (request.left() == null || request.left().contains(end.key()))) {
 				readyPairs.add(new ConnectorEnd[] {end, partner});
 			}
 		}
@@ -1657,6 +1940,7 @@ public final class DockingService {
 			&& construction.stream().anyMatch(member -> member.commander() == player);
 		// Patins prêts : éligibles (contrôle léger) ou refusés (message gardé, une fois).
 		List<GearLinks.GearContact> readyGears = new ArrayList<>();
+		List<GearLinks.GearContact> readyGrabs = new ArrayList<>();
 		Set<Component> refusals = new LinkedHashSet<>();
 		for (ShipEntity member : construction) {
 			for (GearLinks.GearContact contact : gears.contactsOf(member)) {
@@ -1670,15 +1954,22 @@ public final class DockingService {
 				} else if (gears.regrabBlocked(contact.gearShip(), contact.carrier(), now)) {
 					refusals.add(Component.translatable("message.spacecraft.dock.grab_too_soon"));
 				} else {
-					readyGears.add(contact);
+					(grant.mode() == DockLink.LockMode.GRAB ? readyGrabs : readyGears).add(contact);
 				}
 			}
 		}
+		// Verrous sur ce que le joueur peut modifier d'abord : un train à cheval se pose sur son propre pont, il ne saisit pas l'autre vaisseau.
+		readyGears.addAll(readyGrabs);
 		if (!readyPairs.isEmpty() || !readyGears.isEmpty()) {
 			// « Verrouillé » en dernier dès qu'une paire l'a été, même si une autre a échoué (refusée, obstruée, écartée par un
 			// recalage du même appui) : les échecs sont signalés avant.
 			boolean locked = false;
+			Set<ConnectorEnd.Key> left = new HashSet<>();
 			for (ConnectorEnd[] pair : readyPairs) {
+				if (requestLeft <= 0L) {
+					left.add(pair[0].key());
+					continue;
+				}
 				LockResult result = lock(pair[0], pair[1], player);
 				if (result == LockResult.LOCKED) {
 					locked = true;
@@ -1686,8 +1977,16 @@ public final class DockingService {
 					reportLock(player, result, pair[0], pair[1]);
 				}
 			}
-			refusals.forEach(player::sendOverlayMessage);
+			if (left.isEmpty()) {
+				refusals.forEach(player::sendOverlayMessage);
+			} else {
+				readyGears.clear();
+			}
 			for (GearLinks.GearContact contact : readyGears) {
+				if (contact.gearShip().dock().linkAt(DockLink.Kind.GEAR, contact.gearPos()) != null) {
+					// Train à cheval sur deux vaisseaux : déjà verrouillé au premier.
+					continue;
+				}
 				// Contrôle complet, claims compris, sur l'état courant (un patin précédent du même appui a pu lier ce vaisseau).
 				DockPermissions.GearGrant grant = DockPermissions.manualGearLock(player, contact.gearShip(), contact.carrier(), contact.touched(),
 					mayGrab, true);
@@ -1702,13 +2001,28 @@ public final class DockingService {
 			}
 			if (locked) {
 				releaseSharedHandbrake(request);
+			}
+			locked |= request.locked();
+			if (!left.isEmpty()) {
+				noticePending(request);
+				return new KeyRequest(player, ship, request.handbrake(), request.construction(), left, locked);
+			}
+			if (locked) {
 				player.sendOverlayMessage(Component.translatable("message.spacecraft.dock.locked"));
 			}
-			return;
+			return null;
+		}
+		if (request.resumed()) {
+			// Plus rien de prêt à la reprise : le joueur a lu « en attente », il lit la fin (sauf s'il a tout retiré, requestUnlock).
+			if (request.locked() || !request.left().isEmpty()) {
+				player.sendOverlayMessage(Component.translatable(request.locked() ? "message.spacecraft.dock.locked"
+					: "message.spacecraft.dock.not_ready"));
+			}
+			return null;
 		}
 		if (construction.stream().allMatch(member -> member.dock().links().stream().allMatch(link -> link.kind() == DockLink.Kind.JOINT))) {
 			player.sendOverlayMessage(refusals.isEmpty() ? nothingMessage(request) : refusals.iterator().next());
-			return;
+			return null;
 		}
 		boolean any = false;
 		boolean held = false;
@@ -1743,6 +2057,7 @@ public final class DockingService {
 		// sans refus, la prise qui tient le vaisseau, ou rien.
 		Component nothing = !refusals.isEmpty() ? refusals.iterator().next() : held ? heldMessage() : nothingMessage(request);
 		player.sendOverlayMessage(any ? Component.translatable("message.spacecraft.dock.unlocked") : nothing);
+		return null;
 	}
 
 	/**
@@ -1859,6 +2174,7 @@ public final class DockingService {
 	/** Composition des groupes d'après les liens actifs ; un groupe de même structure est gardé tel quel. */
 	private void rebuildClusters(List<ShipEntity> ships) {
 		dirty = false;
+		recompositions++;
 		Map<UUID, ShipEntity> byId = new HashMap<>();
 		List<ClusterGraph.Node<UUID>> nodes = new ArrayList<>();
 		known.clear();

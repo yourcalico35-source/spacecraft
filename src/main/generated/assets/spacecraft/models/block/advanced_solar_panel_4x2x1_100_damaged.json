@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_advanced_solar_panel_4x2x1_100",
+  "textures": {
+    "cells": "spacecraft:block/advanced_solar_panel_cells_damaged",
+    "common": "spacecraft:block/machine_parts_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/advanced_solar_panel_cells_damaged",
+    "rear": "spacecraft:block/advanced_solar_panel_rear_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged"
+  }
+}

@@ -1,0 +1,205 @@
+{
+	"__comment": "Gabarit de la case 010 de advanced_solar_panel_4x2x1, découpé par tools/multicell_models.py split depuis tools/maquettes/advanced_solar_panel_4x2x1.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#cells"
+	},
+	"elements": [
+		{
+			"name": "envers [010]",
+			"from": [
+				0,
+				0,
+				1.5
+			],
+			"to": [
+				16,
+				16,
+				2.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "module 1 [010]",
+			"from": [
+				2,
+				0,
+				0.75
+			],
+			"to": [
+				16,
+				14,
+				1.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2,
+						14,
+						16
+					],
+					"texture": "#cells"
+				}
+			}
+		},
+		{
+			"name": "cadre, rive 2 [010]",
+			"from": [
+				0,
+				14,
+				0
+			],
+			"to": [
+				16,
+				16,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2.5,
+						2
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						2.5
+					],
+					"texture": "#se_plate",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						13.5,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "cadre, montant 1 [010]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				2,
+				14,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						2,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						13.5,
+						2,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						2,
+						2.5,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "longeron 2 [010]",
+			"from": [
+				2,
+				7,
+				2.5
+			],
+			"to": [
+				16,
+				10,
+				5.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2,
+						6,
+						16,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						2.5,
+						6,
+						5.5,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						2,
+						2.5,
+						16,
+						5.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						2,
+						10.5,
+						16,
+						13.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		}
+	]
+}

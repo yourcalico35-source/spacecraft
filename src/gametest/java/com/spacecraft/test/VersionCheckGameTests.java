@@ -5,6 +5,9 @@ import com.spacecraft.network.LocalVersion;
 import com.spacecraft.network.PayloadManifest;
 import com.spacecraft.network.VersionCheck;
 import com.spacecraft.registry.ModAttachments;
+import com.spacecraft.registry.ModSounds;
+import com.spacecraft.registry.SESound;
+import com.spacecraft.ship.thrust.sound.ThrusterSoundIds;
 import java.io.IOException;
 import java.io.Writer;
 import java.lang.reflect.Field;
@@ -32,6 +35,8 @@ import net.minecraft.resources.Identifier;
 public class VersionCheckGameTests {
 	/** Empreinte du serveur dédié, relative au répertoire build/ (propriété {@code spacecraft.buildDir} posée par Gradle). */
 	public static final String DEDICATED_SERVER_FILE = "version_check/dedicated_server.properties";
+	/** Sons du mod inscrits au registre : les 14 de la 0.3.0, et ceux de {@link SESound} (0.4.0, déjà incompatible par ses blocs). */
+	private static final int REGISTERED_SOUNDS = 14 + 47 + 11;
 
 	/**
 	 * Chaque payload du mod enregistré chez Fabric est noté dans {@link PayloadManifest}, avec sa phase et son sens (un
@@ -93,6 +98,27 @@ public class VersionCheckGameTests {
 		helper.assertTrue(missing.isEmpty() && extra.isEmpty(), "attachements synchronisés hors de l'empreinte : " + missing
 			+ " ; notés à tort : " + extra);
 		SpaceCraft.LOGGER.info("[VersionCheck] attachements synchronisés : {}", listed);
+		helper.succeed();
+	}
+
+	/**
+	 * Chaque son inscrit au registre entre dans l'empreinte : un de plus que dans la dernière version coupe tous ses jeux du serveur. Un son
+	 * que seul le client joue s'en passe ({@link ModSounds#HELMET_FOLD}). N'allonger cette liste qu'avec une version déjà incompatible.
+	 */
+	@GameTest
+	public void registeredSoundsAreThoseOfThisVersion(GameTestHelper helper) {
+		Set<String> release = new TreeSet<>(Set.of("suit.visor_open", "suit.visor_close"));
+		ThrusterSoundIds.ALL.forEach(entry -> release.add(entry.event()));
+		for (SESound sound : SESound.values()) {
+			release.add(sound.event().location().getPath());
+		}
+		Set<String> registered = new TreeSet<>();
+		for (Identifier id : BuiltInRegistries.SOUND_EVENT.keySet()) {
+			if (id.getNamespace().equals(SpaceCraft.MOD_ID)) {
+				registered.add(id.getPath());
+			}
+		}
+		helper.assertTrue(registered.equals(release) && registered.size() == REGISTERED_SOUNDS, "sons inscrits : " + registered + " au lieu de " + release);
 		helper.succeed();
 	}
 

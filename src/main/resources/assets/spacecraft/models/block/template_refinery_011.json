@@ -1,326 +1,725 @@
 {
 	"__comment": "Gabarit de la case 011 de refinery, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#vessel"
+		"particle": "#se_plate"
 	},
 	"elements": [
 		{
-			"name": "cuve A [011] [011]",
+			"name": "pied arrière 1 [011]",
 			"from": [
-				2,
 				0,
-				0
+				0,
+				11
+			],
+			"to": [
+				5,
+				1,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						0,
+						15,
+						5,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						15,
+						5,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						11,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						11,
+						5,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière ouest [17], pan 0 1 [011]",
+			"from": [
+				1.9215,
+				1,
+				14.25
+			],
+			"to": [
+				3.5785,
+				16,
+				15.25
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière ouest [17], pan 1 2 [011]",
+			"from": [
+				1.9215,
+				1,
+				14.25
+			],
+			"to": [
+				3.5785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					2.75,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière ouest [17], pan 2 3 [011]",
+			"from": [
+				1.9215,
+				1,
+				14.25
+			],
+			"to": [
+				3.5785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					2.75,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière ouest [17], pan 3 4 [011]",
+			"from": [
+				1.9215,
+				1,
+				14.25
+			],
+			"to": [
+				3.5785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					2.75,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 135
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière ouest [17], pan 4 5 [011]",
+			"from": [
+				1.9215,
+				1,
+				14.25
+			],
+			"to": [
+				3.5785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					2.75,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 180
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière ouest [17], pan 5 6 [011]",
+			"from": [
+				1.9215,
+				1,
+				14.25
+			],
+			"to": [
+				3.5785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					2.75,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 225
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière ouest [17], pan 6 7 [011]",
+			"from": [
+				1.9215,
+				1,
+				14.25
+			],
+			"to": [
+				3.5785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					2.75,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 270
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière ouest [17], pan 7 8 [011]",
+			"from": [
+				1.9215,
+				1,
+				14.25
+			],
+			"to": [
+				3.5785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					2.75,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 315
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "foyer, pan 0 1 [011]",
+			"from": [
+				12.7846,
+				0,
+				11
 			],
 			"to": [
 				16,
 				16,
-				8
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						3.2154,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "foyer, pan 10 11 [011]",
+			"from": [
+				12.7846,
+				0,
+				11
+			],
+			"to": [
+				19.2154,
+				16,
+				12
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": 300
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6.4308,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "foyer, pan 11 12 [011]",
+			"from": [
+				12.7846,
+				0,
+				11
+			],
+			"to": [
+				19.2154,
+				16,
+				12
+			],
+			"rotation": {
+				"origin": [
+					16,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": 330
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6.4308,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "cerclage 1, morceau 011 [011]",
+			"from": [
+				12.5166,
+				12.5,
+				11.5
+			],
+			"to": [
+				16,
+				15.5,
+				13
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12.5166,
+						0.5,
+						16,
+						3.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13,
+						3.4834,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						3.4834,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cerclage 11 [011]",
+			"from": [
+				12.5166,
+				12.5,
+				11.5
+			],
+			"to": [
+				19.4834,
+				15.5,
+				13
+			],
+			"rotation": {
+				"origin": [
+					16,
+					12.5,
+					0
+				],
+				"axis": "y",
+				"angle": 300
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						9.0332,
+						0.5,
+						16,
+						3.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cerclage 12 [011]",
+			"from": [
+				12.5166,
+				12.5,
+				11.5
+			],
+			"to": [
+				19.4834,
+				15.5,
+				13
+			],
+			"rotation": {
+				"origin": [
+					16,
+					12.5,
+					0
+				],
+				"axis": "y",
+				"angle": 330
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						9.0332,
+						0.5,
+						16,
+						3.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "vitre ouest off [011]",
+			"from": [
+				2,
+				1.5,
+				0
+			],
+			"to": [
+				2.5,
+				9.5,
+				3
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						10.5,
+						8,
+						13.5,
+						16
+					],
+					"texture": "#melt"
+				}
+			}
+		},
+		{
+			"name": "cadre de hublot 1 [011]",
+			"from": [
+				2,
+				1.5,
+				0
+			],
+			"to": [
+				5,
+				9.5,
+				3
 			],
 			"faces": {
 				"south": {
 					"uv": [
 						2,
-						0,
-						16,
-						16
-					],
-					"texture": "#vessel"
-				}
-			}
-		},
-		{
-			"name": "cuve B [011] [011]",
-			"from": [
-				8,
-				0,
-				0
-			],
-			"to": [
-				16,
-				16,
-				14
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						8,
-						0,
-						16,
-						16
-					],
-					"texture": "#vessel"
-				},
-				"west": {
-					"uv": [
-						0,
-						0,
-						14,
-						16
-					],
-					"texture": "#vessel"
-				}
-			}
-		},
-		{
-			"name": "cuve C [011] [011]",
-			"from": [
-				5,
-				0,
-				0
-			],
-			"to": [
-				16,
-				16,
-				11
-			],
-			"faces": {
-				"south": {
-					"uv": [
+						6.5,
 						5,
-						0,
-						16,
-						16
+						14.5
 					],
-					"texture": "#vessel"
-				}
-			}
-		},
-		{
-			"name": "paroi ouest [011] [011]",
-			"from": [
-				1,
-				0,
-				0
-			],
-			"to": [
-				5,
-				16,
-				13
-			],
-			"faces": {
-				"south": {
+					"texture": "#se_dark"
+				},
+				"up": {
 					"uv": [
-						1,
+						2,
 						0,
 						5,
-						16
+						3
 					],
-					"texture": "#se_plate"
+					"texture": "#se_dark"
 				},
-				"east": {
+				"down": {
 					"uv": [
-						3,
-						0,
-						16,
-						16
-					],
-					"texture": "#se_plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						0,
+						2,
 						13,
+						5,
 						16
 					],
-					"texture": "#se_plate"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "cerclage pied B [011] [011]",
+			"name": "trappe du dos, morceau 011 [011]",
 			"from": [
-				7,
+				12,
 				0,
-				0
+				10
 			],
 			"to": [
 				16,
-				1,
-				15
+				6,
+				13.25
 			],
 			"faces": {
 				"south": {
 					"uv": [
-						7,
+						0,
+						8,
 						4,
-						16,
-						5
+						14
 					],
-					"texture": "#casing"
+					"texture": "#desk"
 				},
 				"west": {
 					"uv": [
-						0,
-						4,
-						15,
-						5
+						10,
+						10,
+						13.25,
+						16
 					],
-					"texture": "#casing"
+					"texture": "#se_dark"
 				},
 				"up": {
 					"uv": [
-						7,
-						0,
+						12,
+						10,
 						16,
-						15
+						13.25
 					],
 					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "cerclage pied C ouest [011] [011]",
+			"name": "poignée du dos [011]",
 			"from": [
-				5,
-				0,
-				0
+				14,
+				1.25,
+				13.25
 			],
 			"to": [
-				7,
-				1,
-				12
+				16,
+				2.75,
+				14.25
 			],
 			"faces": {
 				"south": {
 					"uv": [
-						5,
-						4,
-						7,
-						5
+						14,
+						13.25,
+						16,
+						14.75
 					],
-					"texture": "#casing"
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						13.25,
+						13.25,
+						14.25,
+						14.75
+					],
+					"texture": "#se_chrome"
 				},
 				"up": {
 					"uv": [
-						5,
-						0,
-						7,
-						12
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "cerclage y32 B [011] [011]",
-			"from": [
-				7,
-				15,
-				0
-			],
-			"to": [
-				16,
-				16,
-				15
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						7,
-						5,
+						14,
+						13.25,
 						16,
-						6
+						14.25
 					],
-					"texture": "#casing"
-				},
-				"west": {
-					"uv": [
-						0,
-						5,
-						15,
-						6
-					],
-					"texture": "#casing"
+					"texture": "#se_chrome"
 				},
 				"down": {
 					"uv": [
-						7,
-						1,
-						16,
-						16
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "cerclage y32 C ouest [011] [011]",
-			"from": [
-				5,
-				15,
-				0
-			],
-			"to": [
-				7,
-				16,
-				12
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						5,
-						5,
-						7,
-						6
-					],
-					"texture": "#casing"
-				},
-				"down": {
-					"uv": [
-						5,
-						4,
-						7,
-						16
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "conduite sud-ouest 2 [011]",
-			"from": [
-				1,
-				0,
-				13
-			],
-			"to": [
-				3,
-				16,
-				15
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						0,
 						14,
+						1.75,
 						16,
-						16
+						2.75
 					],
-					"texture": "#console",
-					"rotation": 90
-				},
-				"east": {
-					"uv": [
-						0,
-						14,
-						16,
-						16
-					],
-					"texture": "#console",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						0,
-						14,
-						16,
-						16
-					],
-					"texture": "#console",
-					"rotation": 90
+					"texture": "#se_chrome"
 				}
 			}
 		}
-	]
+	],
+	"ambientocclusion": false
 }

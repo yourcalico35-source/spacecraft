@@ -36,6 +36,7 @@ public final class ModCreativeTabs {
 		ModBlocks.SHIP_PARTS.forEach(output::accept);
 		ModBlocks.ARMOR.forEach(output::accept);
 		ModBlocks.DOORS.forEach(output::accept);
+		ModBlocks.SHIELDS.forEach(output::accept);
 		ModBlocks.DOCKING.forEach(output::accept);
 		ModBlocks.LOGIC.forEach(output::accept);
 		ModBlocks.SHIP_TOOLS.forEach(output::accept);

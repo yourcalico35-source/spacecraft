@@ -1,16 +1,19 @@
 {
   "variants": {
     "build_stage=complete": {
-      "model": "spacecraft:block/gyroscope"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/gyroscope_000"
     },
     "build_stage=damaged": {
-      "model": "spacecraft:block/gyroscope_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/gyroscope_000_damaged"
     },
     "build_stage=frame": {
       "model": "spacecraft:block/construction_frame"
     },
     "build_stage=partial": {
-      "model": "spacecraft:block/gyroscope_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/gyroscope_000_partial"
     }
   }
 }

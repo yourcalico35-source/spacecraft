@@ -6,16 +6,15 @@ import com.spacecraft.client.render.ship.ShipPartRenderers;
 import com.spacecraft.client.render.ship.ShipRenderState;
 import com.spacecraft.client.ship.ClientShipState;
 import com.spacecraft.combat.TurretAim;
-import com.spacecraft.combat.TurretBlock;
-import com.spacecraft.combat.TurretBlockEntity;
-import com.spacecraft.combat.WeaponKind;
-import com.spacecraft.content.block.FacingRollBlock;
-import com.spacecraft.content.block.SEBlock;
+import com.spacecraft.combat.TurretGeometry;
+import com.spacecraft.combat.WeaponHolder;
 import com.spacecraft.grid.construction.BuildStage;
+import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.network.payload.TurretStatePayload;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.ship.ShipEntity;
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
@@ -37,17 +36,33 @@ import org.jspecify.annotations.Nullable;
 /**
  * Têtes de tourelle (P9_DESIGN §8.5, §8.13) : bloc interne {@code turret_head_part} (gatling) ou {@code missile_turret_head_part}
  * (caisson lance-missiles à six tubes) posé sur la face de la monture, tourné de son lacet et de son tangage interpolés
- * ({@link ClientTurrets}). Dans le monde, depuis {@code LevelRenderEvents.COLLECT_SUBMITS}
+ * ({@link ClientTurrets}). Tourelle de 3 × 3 × 3 cases : deux pièces, la fourche qui ne suit que le lacet, puis les canons ou les paniers
+ * qui suivent aussi le tangage ({@link HeadPieces}). Dans le monde, depuis {@code LevelRenderEvents.COLLECT_SUBMITS}
  * (tourelles à moins de {@value #WORLD_RANGE} blocs de la caméra) ; à bord, par le point d'accroche des pièces de vaisseau
  * ({@link ShipPartRenderers}, repère local du vaisseau déjà poussé, même pose que son maillage). Une tête n'est dessinée que
- * sur un socle présent et au-delà du squelette. Repère commun avec le serveur : {@link TurretAim.Frame} (face de pose et roulis du
- * socle, {@link #frame}).
+ * sur un socle présent et au-delà du squelette. Repère et pivot communs avec le serveur : {@link TurretGeometry}.
  */
 public final class TurretRenderer implements ShipPartRenderers.ShipPartRenderer<List<TurretRenderer.Head>> {
 	private static final double WORLD_RANGE = 96.0;
 
-	/** Une tête à dessiner : position de grille, repère de la monture, bloc interne du modèle, orientation, lumière. */
-	public record Head(BlockPos pos, TurretAim.Frame frame, Block part, TurretAim.Angles angles, int light) {
+	/** Une tête à dessiner : position de grille et état du socle (case principale), orientation, lumière. */
+	public record Head(BlockPos pos, BlockState socle, TurretAim.Angles angles, int light) {
+	}
+
+	/** Blocs internes d'une tête : pièce qui ne suit que le lacet (null : aucune), pièce qui suit le lacet et le tangage. */
+	record HeadPieces(@Nullable Block yaw, Block pitch) {
+		private static final HeadPieces GATLING = new HeadPieces(null, ModBlocks.TURRET_HEAD_PART);
+		private static final HeadPieces MISSILE = new HeadPieces(null, ModBlocks.MISSILE_TURRET_HEAD_PART);
+		private static final HeadPieces SIZED_GATLING = new HeadPieces(ModBlocks.GATLING_TURRET_YAW_PART, ModBlocks.GATLING_TURRET_PITCH_PART);
+		private static final HeadPieces SIZED_MISSILE = new HeadPieces(ModBlocks.MISSILE_TURRET_YAW_PART, ModBlocks.MISSILE_TURRET_PITCH_PART);
+
+		static HeadPieces of(BlockState socle) {
+			boolean missile = socle.getBlock() instanceof WeaponHolder holder && holder.kind().firesMissiles();
+			if (TurretGeometry.of(socle).sized()) {
+				return missile ? SIZED_MISSILE : SIZED_GATLING;
+			}
+			return missile ? MISSILE : GATLING;
+		}
 	}
 
 	TurretRenderer() {
@@ -58,23 +73,19 @@ public final class TurretRenderer implements ShipPartRenderers.ShipPartRenderer<
 		return level.getGameTime() + partialTicks;
 	}
 
-	/** La tête se dessine-t-elle sur ce bloc (socle de tourelle au-delà du squelette) ? Monture, ou null. */
-	static @Nullable Direction mount(BlockState state) {
-		if (!(state.getBlock() instanceof TurretBlock) || BuildStage.of(state) == BuildStage.FRAME) {
-			return null;
-		}
-		return SEBlock.facing(state);
+	/** La tête se dessine-t-elle sur ce bloc : socle de tourelle au-delà du squelette, case principale s'il en a plusieurs ? */
+	static boolean carriesHead(BlockState state) {
+		return state.getBlock() instanceof WeaponHolder holder && holder.kind().isTurret() && !MultiCellBlock.isSecondary(state)
+			&& BuildStage.of(state) != BuildStage.FRAME;
 	}
 
-	/** Repère de la monture d'un socle de tourelle : face de pose et roulis (comme {@code TurretBlockEntity#frame}). */
-	static TurretAim.Frame frame(BlockState state) {
-		return TurretAim.Frame.of(SEBlock.facing(state), FacingRollBlock.roll(state));
-	}
-
-	/** Bloc interne du modèle de la tête de ce socle de tourelle : tête gatling, ou caisson lance-missiles. */
-	static Block headPart(BlockState state) {
-		return state.getBlock() instanceof TurretBlock turret && turret.kind() == WeaponKind.MISSILE_TURRET ? ModBlocks.MISSILE_TURRET_HEAD_PART
-			: ModBlocks.TURRET_HEAD_PART;
+	/**
+	 * Case où lire la lumière de la tête : devant la monture ; pour une tourelle de 3 × 3 × 3 cases, au-dessus de l'empreinte, dont les cases
+	 * assombrissent un peu la lumière qu'elles laissent passer.
+	 */
+	static BlockPos lightCell(BlockPos pos, BlockState socle) {
+		Vec3 up = TurretGeometry.frame(socle).up();
+		return pos.relative(Direction.getApproximateNearest(up), TurretGeometry.of(socle).sized() ? 3 : 1);
 	}
 
 	// --- À bord ----------------------------------------------------------------------------------------------------
@@ -94,14 +105,13 @@ public final class TurretRenderer implements ShipPartRenderers.ShipPartRenderer<
 		for (Map.Entry<ClientTurrets.Key, ClientTurrets.State> entry : turrets) {
 			BlockPos pos = entry.getKey().pos();
 			BlockState socle = ship.getStorage().getBlockState(pos);
-			Direction mount = mount(socle);
-			if (mount == null) {
+			if (!carriesHead(socle)) {
 				continue;
 			}
-			BlockPos above = pos.relative(mount);
+			BlockPos above = lightCell(pos, socle);
 			int light = client != null ? client.sectionLight(SectionPos.asLong(SectionPos.blockToSectionCoord(above.getX()),
 				SectionPos.blockToSectionCoord(above.getY()), SectionPos.blockToSectionCoord(above.getZ()))) : state.lightCoords;
-			heads.add(new Head(pos, frame(socle), headPart(socle), entry.getValue().at(now), light));
+			heads.add(new Head(pos, socle, entry.getValue().at(now), light));
 		}
 		return heads.isEmpty() ? null : List.copyOf(heads);
 	}
@@ -112,27 +122,17 @@ public final class TurretRenderer implements ShipPartRenderers.ShipPartRenderer<
 		for (Head head : heads) {
 			poseStack.pushPose();
 			poseStack.translate(head.pos().getX(), head.pos().getY(), head.pos().getZ());
-			submitHead(poseStack, collector, models.of(head.part()), head.frame(), head.angles(), head.light());
+			submitHead(poseStack, collector, models, head.socle(), head.angles(), head.light());
 			poseStack.popPose();
 		}
 	}
 
-	/** Parties des deux modèles de tête, relues au plus une fois par image (rechargement des ressources suivi). */
+	/** Modèles des pièces de tête, relus au plus une fois par image (rechargement des ressources suivi). */
 	private static final class HeadModels {
-		private @Nullable List<BlockStateModelPart> gatling;
-		private @Nullable List<BlockStateModelPart> missile;
+		private final Map<Block, List<BlockStateModelPart>> parts = new IdentityHashMap<>();
 
 		List<BlockStateModelPart> of(Block part) {
-			if (part == ModBlocks.MISSILE_TURRET_HEAD_PART) {
-				if (missile == null) {
-					missile = WeaponModels.parts(part);
-				}
-				return missile;
-			}
-			if (gatling == null) {
-				gatling = WeaponModels.parts(ModBlocks.TURRET_HEAD_PART);
-			}
-			return gatling;
+			return parts.computeIfAbsent(part, WeaponModels::parts);
 		}
 	}
 
@@ -158,14 +158,17 @@ public final class TurretRenderer implements ShipPartRenderers.ShipPartRenderer<
 				continue;
 			}
 			BlockState socle = level.getBlockState(pos);
-			Direction mount = mount(socle);
-			if (mount == null) {
+			if (!carriesHead(socle)) {
 				continue;
 			}
-			int light = LightCoordsUtil.getLightCoords(level, pos.relative(mount));
+			int light = LightCoordsUtil.getLightCoords(level, lightCell(pos, socle));
+			if (TurretGeometry.of(socle).sized()) {
+				// Un plafond juste au-dessus ne doit pas la noircir : la lumière qui entre dans l'empreinte compte aussi.
+				light = LightCoordsUtil.max(light, LightCoordsUtil.getLightCoords(level, pos));
+			}
 			poseStack.pushPose();
 			poseStack.translate(pos.getX() - camera.x, pos.getY() - camera.y, pos.getZ() - camera.z);
-			submitHead(poseStack, context.submitNodeCollector(), models.of(headPart(socle)), frame(socle), entry.getValue().at(now), light);
+			submitHead(poseStack, context.submitNodeCollector(), models, socle, entry.getValue().at(now), light);
 			poseStack.popPose();
 		}
 	}
@@ -173,20 +176,28 @@ public final class TurretRenderer implements ShipPartRenderers.ShipPartRenderer<
 	// --- Commun ------------------------------------------------------------------------------------------------------
 
 	/**
-	 * Tête de la tourelle dont le coin du socle est à l'origine de la pile : centre du socle, rotation vers le repère de la
-	 * monture, pivot à {@code 0,5 + PIVOT_HEIGHT} sur l'axe de la monture, lacet puis tangage, modèle ramené à son pivot
-	 * (8, 5, 8)/16 (les deux modèles de tête ont le même pivot).
+	 * Tête de la tourelle dont le coin de la case principale est à l'origine de la pile : centre de cette case, rotation vers le repère de
+	 * la monture, pivot sur l'axe de la monture ({@link TurretGeometry#pivotHeight}), lacet, pièce de lacet, puis tangage et pièce de
+	 * tangage. Modèles décrits dans la case qui suit la case principale, pivot au milieu de cette case en largeur et en profondeur.
 	 */
-	static void submitHead(PoseStack poseStack, SubmitNodeCollector collector, List<BlockStateModelPart> parts, TurretAim.Frame frame,
+	private static void submitHead(PoseStack poseStack, SubmitNodeCollector collector, HeadModels models, BlockState socle,
 		TurretAim.Angles angles, int light) {
+		HeadPieces pieces = HeadPieces.of(socle);
+		double height = TurretGeometry.of(socle).pivotHeight();
 		poseStack.pushPose();
 		poseStack.translate(0.5F, 0.5F, 0.5F);
-		poseStack.mulPose(mountRotation(frame));
-		poseStack.translate(0.0F, (float) (0.5 + TurretBlockEntity.PIVOT_HEIGHT), 0.0F);
+		poseStack.mulPose(mountRotation(TurretGeometry.frame(socle)));
+		poseStack.translate(0.0F, (float) (0.5 + height), 0.0F);
 		poseStack.mulPose(Axis.YP.rotation((float) -angles.yaw()));
+		if (pieces.yaw() != null) {
+			poseStack.pushPose();
+			poseStack.translate(-0.5F, (float) -height, -0.5F);
+			WeaponModels.submit(poseStack, collector, models.of(pieces.yaw()), light);
+			poseStack.popPose();
+		}
 		poseStack.mulPose(Axis.XP.rotation((float) angles.pitch()));
-		poseStack.translate(-0.5F, (float) -TurretBlockEntity.PIVOT_HEIGHT, -0.5F);
-		WeaponModels.submit(poseStack, collector, parts, light);
+		poseStack.translate(-0.5F, (float) -height, -0.5F);
+		WeaponModels.submit(poseStack, collector, models.of(pieces.pitch()), light);
 		poseStack.popPose();
 	}
 

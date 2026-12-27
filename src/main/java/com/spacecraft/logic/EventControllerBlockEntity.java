@@ -8,6 +8,8 @@ import com.spacecraft.grid.GridContext;
 import com.spacecraft.logic.config.ConfigField;
 import com.spacecraft.logic.config.ConfigSchema;
 import com.spacecraft.logic.config.ConfigValue;
+import com.spacecraft.logic.config.CopiedExtra;
+import com.spacecraft.logic.config.CopyableSettings;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.registry.ModMenus;
 import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
@@ -56,6 +58,9 @@ public class EventControllerBlockEntity extends LogicBlockEntity {
 	/** Retrait de la cible d'index donné. */
 	public static final int FIELD_TARGET_REMOVE = 21;
 	public static final double THRESHOLD_LIMIT = 1.0e9;
+	/** La condition ; les cibles et les listes suivent hors du schéma (« ajouter » et « retirer une cible » sont des commandes). */
+	private static final CopyableSettings COPYABLE = CopyableSettings.own(List.of(FIELD_PROPERTY, FIELD_COMPARATOR, FIELD_THRESHOLD, FIELD_COMBINE),
+		"gui.spacecraft.event.targets", "gui.spacecraft.config.copy.actions");
 
 	private String property = "";
 	private EventCondition.Comparator comparator = EventCondition.Comparator.AT_LEAST;
@@ -271,6 +276,74 @@ public class EventControllerBlockEntity extends LogicBlockEntity {
 			case FIELD_COMBINE -> new ConfigValue.Num(combine.ordinal());
 			default -> null;
 		};
+	}
+
+	@Override
+	public CopyableSettings copyable() {
+		return COPYABLE;
+	}
+
+	@Override
+	public @Nullable CopiedExtra copyExtra() {
+		long self = blockId();
+		List<ActionTarget> copied = targets();
+		CopiedExtra lists = super.copyExtra();
+		return (player, target) -> ((EventControllerBlockEntity) target).pasteTargets(player, self, copied).and(lists.pasteOn(player, target));
+	}
+
+	/**
+	 * « Coller » des cibles, avec la règle des listes d'actions : absente de cette construction, une cible est gardée ; présente et hors
+	 * des droits du joueur, elle est retirée, sauf si ce contrôleur l'avait déjà. La lecture revoit les droits à chaque évaluation ({@link #evaluate}).
+	 */
+	private CopiedExtra.Effect pasteTargets(ServerPlayer player, long copiedId, List<ActionTarget> copied) {
+		GridContext context = gridContext();
+		if (context == null) {
+			return new CopiedExtra.Effect(false, true);
+		}
+		Construct construct = ConstructResolver.resolve(context);
+		TargetRights rights = new TargetRights(new Agent.PlayerAgent(player), player.level());
+		List<ActionTarget> pasted = new ArrayList<>();
+		boolean refused = false;
+		for (ActionTarget target : copied) {
+			ActionTarget here = retarget(target, copiedId);
+			if (!targets.contains(here) && !mayRead(construct, rights, here)) {
+				refused = true;
+			} else if (!pasted.contains(here)) {
+				pasted.add(here);
+			}
+		}
+		boolean changed = !pasted.equals(targets);
+		if (changed) {
+			targets.clear();
+			targets.addAll(pasted);
+			setChanged();
+		}
+		return new CopiedExtra.Effect(changed, refused);
+	}
+
+	private static boolean mayRead(Construct construct, TargetRights rights, ActionTarget target) {
+		return switch (target) {
+			case ActionTarget.GridRef grid -> rights.allowsGrid(construct.root().context());
+			case ActionTarget.BlockRef block -> {
+				Construct.Located located = construct.find(block.blockId());
+				yield located == null || rights.allows(located.context(), located.blockEntity());
+			}
+			case ActionTarget.GroupRef group -> {
+				List<Construct.Located> members = construct.group(group.name());
+				yield members.isEmpty() || members.stream().anyMatch(located -> rights.allows(located.context(), located.blockEntity()));
+			}
+		};
+	}
+
+	/** Réglé par un collage : il part de l'état de sa nouvelle condition, sans jouer de liste ; la suivante partira au prochain front. */
+	@Override
+	public void settingsPasted() {
+		GridContext context = gridContext();
+		if (context != null) {
+			active = isPowered() && evaluate(context);
+			setChanged();
+			showState(context, EventControllerBlock.ACTIVE, active);
+		}
 	}
 
 	@Override

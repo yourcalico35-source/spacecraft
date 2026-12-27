@@ -38,6 +38,17 @@ public final class ItemTransfer {
 		return space;
 	}
 
+	/** La plage [from, to) a-t-elle un emplacement vide ou une pile incomplète ? Sinon, aucun objet n'y entre ({@link #spaceFor} nul). */
+	public static boolean hasRoom(Container container, int from, int to) {
+		for (int slot = from; slot < to; slot++) {
+			ItemStack current = container.getItem(slot);
+			if (current.isEmpty() || current.getCount() < Math.min(container.getMaxStackSize(current), current.getMaxStackSize())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/**
 	 * Insère {@code stack} dans [from, to) : complète d'abord les piles identiques, puis remplit les
 	 * emplacements vides. Ne modifie pas {@code stack}.

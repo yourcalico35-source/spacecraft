@@ -1,0 +1,230 @@
+{
+	"__comment": "Gabarit de la case 021 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "cadre haut [021]",
+			"from": [
+				1,
+				9,
+				0
+			],
+			"to": [
+				16,
+				15,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						1,
+						16,
+						7
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						1,
+						0,
+						16,
+						16
+					],
+					"texture": "#skin"
+				},
+				"down": {
+					"uv": [
+						1,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "coffre [021]",
+			"from": [
+				4,
+				0,
+				0
+			],
+			"to": [
+				16,
+				9,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						7,
+						16,
+						16
+					],
+					"texture": "#wall"
+				}
+			}
+		},
+		{
+			"name": "arceau 1, flanc 1 [021]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				4,
+				16,
+				1
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4,
+						1
+					],
+					"texture": "#se_dark",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "arceau 1, toit [021]",
+			"from": [
+				4,
+				15,
+				0
+			],
+			"to": [
+				16,
+				16,
+				1
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4,
+						0,
+						16,
+						1
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						4,
+						0,
+						16,
+						1
+					],
+					"texture": "#se_dark",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "arceau 2, flanc 1 [021]",
+			"from": [
+				0,
+				0,
+				15
+			],
+			"to": [
+				4,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						15,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						15,
+						4,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "arceau 2, toit [021]",
+			"from": [
+				4,
+				15,
+				15
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						12,
+						1
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						4,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "up"
+				}
+			}
+		}
+	]
+}

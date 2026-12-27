@@ -11,12 +11,13 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 /**
  * Client vers serveur : un groupe ajouté à plusieurs blocs choisis dans le terminal de grille, ou retiré d'eux, en un seul
  * paquet (2026-12-21 ; un seul bloc : {@link TerminalEditPayload}). Au plus {@value #MAX_BLOCKS} identifiants, la borne de la
- * liste du terminal ({@code LogicSettings#terminalMaxEntries}) ; au-delà, le paquet est rejeté à la lecture. Validé par
+ * liste du terminal au réglage le plus haut ({@code TerminalSettings#MAX_BLOCKS}) ; au-delà, le paquet est rejeté à la lecture. Validé par
  * {@code TerminalService#onGroups} : menu de ce numéro ouvert et valide, un jeton de débit pour tout le lot, nom filtré, puis
  * pour chaque bloc : dans la construction, droit de le commander.
  */
 public record TerminalGroupsPayload(int containerId, List<Long> blockIds, boolean add, String group) implements CustomPacketPayload {
-	public static final int MAX_BLOCKS = 1024;
+	/** Un paquet du client a 32 767 octets au plus : 4 000 identifiants de 8 octets, le reste pour les autres champs. */
+	public static final int MAX_BLOCKS = 4_000;
 
 	public static final Type<TerminalGroupsPayload> TYPE = new Type<>(SpaceCraft.id("terminal_groups"));
 	public static final StreamCodec<RegistryFriendlyByteBuf, TerminalGroupsPayload> CODEC = StreamCodec.composite(

@@ -1,3700 +1,1991 @@
 {
 	"__comment": "Gabarit de la case 001 de ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/ion_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#shell"
+		"particle": "#coque"
 	},
 	"elements": [
 		{
-			"name": "coque F, plat dessus [001]",
+			"name": "corps 1 [001]",
 			"from": [
-				6.37,
-				14.43,
+				4.9348,
+				15.3995,
 				0
 			],
 			"to": [
-				9.63,
-				15.43,
-				0.5
+				11.0652,
+				15.4,
+				6
 			],
 			"faces": {
-				"south": {
-					"uv": [
-						6.37,
-						0.57,
-						9.63,
-						1.57
-					],
-					"texture": "#shell"
-				},
 				"up": {
 					"uv": [
-						6.37,
-						0,
-						9.63,
-						0.5
+						6.6848,
+						3.8,
+						12.8152,
+						9.8
 					],
-					"texture": "#shell"
+					"texture": "#coque"
 				}
 			}
 		},
 		{
-			"name": "coque F, plat dessous [001]",
+			"name": "corps 2 [001]",
 			"from": [
-				6.37,
-				0.57,
-				0
+				4.9348,
+				15.3995,
+				-3.8
 			],
 			"to": [
-				9.63,
-				1.57,
-				0.5
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						6.37,
-						14.43,
-						9.63,
-						15.43
-					],
-					"texture": "#shell"
-				},
-				"down": {
-					"uv": [
-						6.37,
-						15.5,
-						9.63,
-						16
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "coque F, fond du renfoncement est [001]",
-			"from": [
-				14,
-				6.48,
-				0
-			],
-			"to": [
-				15,
-				9.52,
-				0.5
-			],
-			"faces": {
-				"east": {
-					"uv": [
-						15.5,
-						6.48,
-						16,
-						9.52
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "coque R, flanc est [001]",
-			"from": [
-				14.13,
-				6.63,
-				8.5
-			],
-			"to": [
-				15.13,
-				9.37,
-				14.25
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0.87,
-						6.63,
-						1.87,
-						9.37
-					],
-					"texture": "#dark"
-				},
-				"east": {
-					"uv": [
-						1.75,
-						6.63,
-						7.5,
-						9.37
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "coque F, fond du renfoncement ouest [001]",
-			"from": [
-				1,
-				6.48,
-				0
-			],
-			"to": [
-				2,
-				9.52,
-				0.5
-			],
-			"faces": {
-				"west": {
-					"uv": [
-						0,
-						6.48,
-						0.5,
-						9.52
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "coque R, flanc ouest [001]",
-			"from": [
-				0.87,
-				6.63,
-				8.5
-			],
-			"to": [
-				1.87,
-				9.37,
-				14.25
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						14.13,
-						6.63,
-						15.13,
-						9.37
-					],
-					"texture": "#dark"
-				},
-				"west": {
-					"uv": [
-						8.5,
-						6.63,
-						14.25,
-						9.37
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "coque M, haut est A [001]",
-			"from": [
-				9.469,
-				13.745,
-				0.5
-			],
-			"to": [
-				12.571,
-				14.745,
-				8.5
+				11.0652,
+				15.4,
+				6
 			],
 			"rotation": {
 				"origin": [
-					11.02,
-					14.745,
-					0.5
+					8,
+					8,
+					-16
 				],
 				"axis": "z",
-				"angle": -13.2299
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.102,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.102,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, haut ouest A [001]",
-			"from": [
-				3.429,
-				13.745,
-				0.5
-			],
-			"to": [
-				6.531,
-				14.745,
-				8.5
-			],
-			"rotation": {
-				"origin": [
-					4.98,
-					14.745,
-					0.5
-				],
-				"axis": "z",
-				"angle": 13.2299
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.102,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.102,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, bas est A [001]",
-			"from": [
-				9.469,
-				0.255,
-				0.5
-			],
-			"to": [
-				12.571,
-				1.255,
-				8.5
-			],
-			"rotation": {
-				"origin": [
-					11.02,
-					1.255,
-					0.5
-				],
-				"axis": "z",
-				"angle": -166.7701
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.102,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.102,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, bas ouest A [001]",
-			"from": [
-				3.429,
-				0.255,
-				0.5
-			],
-			"to": [
-				6.531,
-				1.255,
-				8.5
-			],
-			"rotation": {
-				"origin": [
-					4.98,
-					1.255,
-					0.5
-				],
-				"axis": "z",
-				"angle": -193.2299
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.102,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.102,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, haut est B [001]",
-			"from": [
-				12.078,
-				12.305,
-				0.5
-			],
-			"to": [
-				15.247,
-				13.305,
-				8.5
-			],
-			"rotation": {
-				"origin": [
-					13.662,
-					13.325,
-					0.5
-				],
-				"axis": "z",
-				"angle": -43.2406
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.169,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						10.8,
-						0,
-						13.969,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, haut ouest B [001]",
-			"from": [
-				0.753,
-				12.305,
-				0.5
-			],
-			"to": [
-				3.922,
-				13.305,
-				8.5
-			],
-			"rotation": {
-				"origin": [
-					2.338,
-					13.325,
-					0.5
-				],
-				"axis": "z",
-				"angle": 43.2406
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.169,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						10.8,
-						0,
-						13.969,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, bas est B [001]",
-			"from": [
-				12.078,
-				1.655,
-				0.5
-			],
-			"to": [
-				15.247,
-				2.655,
-				8.5
-			],
-			"rotation": {
-				"origin": [
-					13.662,
-					2.675,
-					0.5
-				],
-				"axis": "z",
-				"angle": -136.7594
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.169,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						10.8,
-						0,
-						13.969,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, bas ouest B [001]",
-			"from": [
-				0.753,
-				1.655,
-				0.5
-			],
-			"to": [
-				3.922,
-				2.655,
-				8.5
-			],
-			"rotation": {
-				"origin": [
-					2.338,
-					2.675,
-					0.5
-				],
-				"axis": "z",
-				"angle": -223.2406
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.169,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						10.8,
-						0,
-						13.969,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, haut est C [001]",
-			"from": [
-				13.703,
-				9.84,
-				0.5
-			],
-			"to": [
-				16.642,
-				10.84,
-				8.5
-			],
-			"rotation": {
-				"origin": [
-					15.172,
-					10.84,
-					0.5
-				],
-				"axis": "z",
-				"angle": -75.1125
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.939,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						7.2,
-						0,
-						10.139,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, haut ouest C [001]",
-			"from": [
-				-0.642,
-				9.84,
-				0.5
-			],
-			"to": [
-				2.297,
-				10.84,
-				8.5
-			],
-			"rotation": {
-				"origin": [
-					0.828,
-					10.84,
-					0.5
-				],
-				"axis": "z",
-				"angle": 75.1125
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.939,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						7.2,
-						0,
-						10.139,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, bas est C [001]",
-			"from": [
-				13.703,
-				4.16,
-				0.5
-			],
-			"to": [
-				16.642,
-				5.16,
-				8.5
-			],
-			"rotation": {
-				"origin": [
-					15.172,
-					5.16,
-					0.5
-				],
-				"axis": "z",
-				"angle": -104.8875
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.939,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						7.2,
-						0,
-						10.139,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, bas ouest C [001]",
-			"from": [
-				-0.642,
-				4.16,
-				0.5
-			],
-			"to": [
-				2.297,
-				5.16,
-				8.5
-			],
-			"rotation": {
-				"origin": [
-					0.828,
-					5.16,
-					0.5
-				],
-				"axis": "z",
-				"angle": -255.1125
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.939,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						8,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						7.2,
-						0,
-						10.139,
-						8
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, plat dessus [001]",
-			"from": [
-				6.44,
-				14.08,
-				0.5
-			],
-			"to": [
-				9.56,
-				15.08,
-				8.5
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						6.44,
-						0.92,
-						9.56,
-						1.92
-					],
-					"texture": "#shell"
-				},
-				"up": {
-					"uv": [
-						6.44,
-						0.5,
-						9.56,
-						8.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "coque M, plat dessous [001]",
-			"from": [
-				6.44,
-				0.92,
-				0.5
-			],
-			"to": [
-				9.56,
-				1.92,
-				8.5
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						6.44,
-						14.08,
-						9.56,
-						15.08
-					],
-					"texture": "#shell"
-				},
-				"down": {
-					"uv": [
-						6.44,
-						7.5,
-						9.56,
-						15.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "coque M, fond du renfoncement est [001]",
-			"from": [
-				14,
-				6.55,
-				0.5
-			],
-			"to": [
-				15,
-				9.45,
-				8.5
-			],
-			"faces": {
-				"east": {
-					"uv": [
-						7.5,
-						6.55,
-						15.5,
-						9.45
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "coque M, fond du renfoncement ouest [001]",
-			"from": [
-				1,
-				6.55,
-				0.5
-			],
-			"to": [
-				2,
-				9.45,
-				8.5
-			],
-			"faces": {
-				"west": {
-					"uv": [
-						0.5,
-						6.55,
-						8.5,
-						9.45
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "coque R, haut est A [001]",
-			"from": [
-				9.391,
-				13.365,
-				8.5
-			],
-			"to": [
-				12.329,
-				14.365,
-				14.25
-			],
-			"rotation": {
-				"origin": [
-					10.86,
-					14.365,
-					8.5
-				],
-				"axis": "z",
-				"angle": -13.1847
-			},
-			"faces": {
-				"east": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						2.938,
-						5.75
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque R, haut ouest A [001]",
-			"from": [
-				3.671,
-				13.365,
-				8.5
-			],
-			"to": [
-				6.609,
-				14.365,
-				14.25
-			],
-			"rotation": {
-				"origin": [
-					5.14,
-					14.365,
-					8.5
-				],
-				"axis": "z",
-				"angle": 13.1847
-			},
-			"faces": {
-				"east": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						2.938,
-						5.75
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque R, bas est A [001]",
-			"from": [
-				9.391,
-				0.635,
-				8.5
-			],
-			"to": [
-				12.329,
-				1.635,
-				14.25
-			],
-			"rotation": {
-				"origin": [
-					10.86,
-					1.635,
-					8.5
-				],
-				"axis": "z",
-				"angle": -166.8153
-			},
-			"faces": {
-				"east": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						2.938,
-						5.75
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque R, bas ouest A [001]",
-			"from": [
-				3.671,
-				0.635,
-				8.5
-			],
-			"to": [
-				6.609,
-				1.635,
-				14.25
-			],
-			"rotation": {
-				"origin": [
-					5.14,
-					1.635,
-					8.5
-				],
-				"axis": "z",
-				"angle": -193.1847
-			},
-			"faces": {
-				"east": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						2.938,
-						5.75
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque R, haut est B [001]",
-			"from": [
-				11.863,
-				12.005,
-				8.5
-			],
-			"to": [
-				14.862,
-				13.005,
-				14.25
-			],
-			"rotation": {
-				"origin": [
-					13.363,
-					13.025,
-					8.5
-				],
-				"axis": "z",
-				"angle": -43.1391
+				"angle": 45
 			},
 			"faces": {
 				"up": {
 					"uv": [
+						0.1848,
 						0,
-						0,
-						2.999,
-						5.75
+						6.3152,
+						9.8
 					],
-					"texture": "#plate_dark"
+					"texture": "#coque"
 				}
 			}
 		},
 		{
-			"name": "coque R, haut ouest B [001]",
+			"name": "corps 4 [001]",
 			"from": [
-				1.138,
-				12.005,
-				8.5
+				4.9348,
+				15.3995,
+				-3.8
 			],
 			"to": [
-				4.137,
-				13.005,
-				14.25
+				11.0652,
+				15.4,
+				6
 			],
 			"rotation": {
 				"origin": [
-					2.637,
-					13.025,
-					8.5
+					8,
+					8,
+					-16
 				],
 				"axis": "z",
-				"angle": 43.1391
+				"angle": 135
 			},
 			"faces": {
 				"up": {
 					"uv": [
+						0.1848,
 						0,
-						0,
-						2.999,
-						5.75
+						6.3152,
+						9.8
 					],
-					"texture": "#plate_dark"
+					"texture": "#coque"
 				}
 			}
 		},
 		{
-			"name": "coque R, bas est B [001]",
+			"name": "corps 5 [001]",
 			"from": [
-				11.863,
-				1.955,
-				8.5
+				4.9348,
+				15.3995,
+				-3.8
 			],
 			"to": [
-				14.862,
-				2.955,
-				14.25
+				11.0652,
+				15.4,
+				6
 			],
 			"rotation": {
 				"origin": [
-					13.363,
-					2.975,
-					8.5
+					8,
+					8,
+					-16
 				],
 				"axis": "z",
-				"angle": -136.8609
+				"angle": 180
 			},
 			"faces": {
 				"up": {
 					"uv": [
+						6.6848,
 						0,
-						0,
-						2.999,
-						5.75
+						12.8152,
+						9.8
 					],
-					"texture": "#plate_dark"
+					"texture": "#coque"
 				}
 			}
 		},
 		{
-			"name": "coque R, bas ouest B [001]",
+			"name": "corps 6 [001]",
 			"from": [
-				1.138,
-				1.955,
-				8.5
+				4.9348,
+				15.3995,
+				-3.8
 			],
 			"to": [
-				4.137,
-				2.955,
-				14.25
+				11.0652,
+				15.4,
+				6
 			],
 			"rotation": {
 				"origin": [
-					2.637,
-					2.975,
-					8.5
+					8,
+					8,
+					-16
 				],
 				"axis": "z",
-				"angle": -223.1391
+				"angle": 225
 			},
 			"faces": {
 				"up": {
 					"uv": [
+						0.1848,
 						0,
-						0,
-						2.999,
-						5.75
+						6.3152,
+						9.8
 					],
-					"texture": "#plate_dark"
+					"texture": "#coque"
 				}
 			}
 		},
 		{
-			"name": "coque R, haut est C [001]",
+			"name": "corps 8 [001]",
 			"from": [
-				13.406,
-				9.68,
-				8.5
+				4.9348,
+				15.3995,
+				-3.8
 			],
 			"to": [
-				16.179,
-				10.68,
-				14.25
+				11.0652,
+				15.4,
+				6
 			],
 			"rotation": {
 				"origin": [
-					14.793,
-					10.68,
-					8.5
+					8,
+					8,
+					-16
 				],
 				"axis": "z",
-				"angle": -75.0619
+				"angle": 315
 			},
 			"faces": {
-				"east": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate_dark"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate_dark"
-				},
 				"up": {
 					"uv": [
-						3.6,
+						0.1848,
 						0,
-						6.373,
-						5.75
+						6.3152,
+						9.8
 					],
-					"texture": "#plate_dark"
+					"texture": "#coque"
 				}
 			}
 		},
 		{
-			"name": "coque R, haut ouest C [001]",
+			"name": "queue, galbe 1 [001]",
 			"from": [
-				-0.179,
-				9.68,
-				8.5
+				4.9348,
+				18.2422,
+				4.829
 			],
 			"to": [
-				2.594,
-				10.68,
-				14.25
+				11.0652,
+				18.2427,
+				7.8556
 			],
 			"rotation": {
 				"origin": [
-					1.207,
-					10.68,
-					8.5
+					8,
+					8,
+					-16
 				],
-				"axis": "z",
-				"angle": 75.0619
+				"axis": "x",
+				"angle": 7.5946
 			},
 			"faces": {
-				"east": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate_dark"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate_dark"
-				},
 				"up": {
 					"uv": [
-						3.6,
-						0,
-						6.373,
-						5.75
-					],
-					"texture": "#plate_dark"
-				}
-			}
-		},
-		{
-			"name": "coque R, bas est C [001]",
-			"from": [
-				13.406,
-				4.32,
-				8.5
-			],
-			"to": [
-				16.179,
-				5.32,
-				14.25
-			],
-			"rotation": {
-				"origin": [
-					14.793,
-					5.32,
-					8.5
-				],
-				"axis": "z",
-				"angle": -104.9381
-			},
-			"faces": {
-				"east": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate_dark"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate_dark"
-				},
-				"up": {
-					"uv": [
-						3.6,
-						0,
-						6.373,
-						5.75
-					],
-					"texture": "#plate_dark"
-				}
-			}
-		},
-		{
-			"name": "coque R, bas ouest C [001]",
-			"from": [
-				-0.179,
-				4.32,
-				8.5
-			],
-			"to": [
-				2.594,
-				5.32,
-				14.25
-			],
-			"rotation": {
-				"origin": [
-					1.207,
-					5.32,
-					8.5
-				],
-				"axis": "z",
-				"angle": -255.0619
-			},
-			"faces": {
-				"east": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate_dark"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						5.75,
-						16
-					],
-					"texture": "#plate_dark"
-				},
-				"up": {
-					"uv": [
-						3.6,
-						0,
-						6.373,
-						5.75
-					],
-					"texture": "#plate_dark"
-				}
-			}
-		},
-		{
-			"name": "coque R, plat dessus [001]",
-			"from": [
-				6.52,
-				13.68,
-				8.5
-			],
-			"to": [
-				9.48,
-				14.68,
-				14.25
-			],
-			"faces": {
-				"up": {
-					"uv": [
-						6.52,
-						8.5,
-						9.48,
-						14.25
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "coque R, plat dessous [001]",
-			"from": [
-				6.52,
-				1.32,
-				8.5
-			],
-			"to": [
-				9.48,
-				2.32,
-				14.25
-			],
-			"faces": {
-				"down": {
-					"uv": [
-						6.52,
-						1.75,
-						9.48,
-						7.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "coque K, haut est A [001]",
-			"from": [
-				9.43,
-				13.555,
-				14.25
-			],
-			"to": [
-				12.45,
-				14.555,
-				16
-			],
-			"rotation": {
-				"origin": [
-					10.94,
-					14.555,
-					14.25
-				],
-				"axis": "z",
-				"angle": -13.2079
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						3.02,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.02,
-						16
-					],
-					"texture": "#trim"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						0,
-						8,
-						3.02,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						0,
-						8,
-						3.02,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, haut ouest A [001]",
-			"from": [
-				3.55,
-				13.555,
-				14.25
-			],
-			"to": [
-				6.57,
-				14.555,
-				16
-			],
-			"rotation": {
-				"origin": [
-					5.06,
-					14.555,
-					14.25
-				],
-				"axis": "z",
-				"angle": 13.2079
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						3.02,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.02,
-						16
-					],
-					"texture": "#trim"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						0,
-						8,
-						3.02,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						0,
-						8,
-						3.02,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, bas est A [001]",
-			"from": [
-				9.43,
-				0.445,
-				14.25
-			],
-			"to": [
-				12.45,
-				1.445,
-				16
-			],
-			"rotation": {
-				"origin": [
-					10.94,
-					1.445,
-					14.25
-				],
-				"axis": "z",
-				"angle": -166.7921
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						3.02,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.02,
-						16
-					],
-					"texture": "#trim"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						0,
-						8,
-						3.02,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						0,
-						8,
-						3.02,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, bas ouest A [001]",
-			"from": [
-				3.55,
-				0.445,
-				14.25
-			],
-			"to": [
-				6.57,
-				1.445,
-				16
-			],
-			"rotation": {
-				"origin": [
-					5.06,
-					1.445,
-					14.25
-				],
-				"axis": "z",
-				"angle": -193.2079
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						3.02,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.02,
-						16
-					],
-					"texture": "#trim"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						0,
-						8,
-						3.02,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						0,
-						8,
-						3.02,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, haut est B [001]",
-			"from": [
-				11.97,
-				12.155,
-				14.25
-			],
-			"to": [
-				15.055,
-				13.155,
-				16
-			],
-			"rotation": {
-				"origin": [
-					13.512,
-					13.175,
-					14.25
-				],
-				"axis": "z",
-				"angle": -43.1913
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						3.085,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.085,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						3.6,
-						8,
-						6.685,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						3.6,
-						8,
-						6.685,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, haut ouest B [001]",
-			"from": [
-				0.945,
-				12.155,
-				14.25
-			],
-			"to": [
-				4.03,
-				13.155,
-				16
-			],
-			"rotation": {
-				"origin": [
-					2.488,
-					13.175,
-					14.25
-				],
-				"axis": "z",
-				"angle": 43.1913
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						3.085,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.085,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						3.6,
-						8,
-						6.685,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						3.6,
-						8,
-						6.685,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, bas est B [001]",
-			"from": [
-				11.97,
-				1.805,
-				14.25
-			],
-			"to": [
-				15.055,
-				2.805,
-				16
-			],
-			"rotation": {
-				"origin": [
-					13.512,
-					2.825,
-					14.25
-				],
-				"axis": "z",
-				"angle": -136.8087
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						3.085,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.085,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						3.6,
-						8,
-						6.685,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						3.6,
-						8,
-						6.685,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, bas ouest B [001]",
-			"from": [
-				0.945,
-				1.805,
-				14.25
-			],
-			"to": [
-				4.03,
-				2.805,
-				16
-			],
-			"rotation": {
-				"origin": [
-					2.488,
-					2.825,
-					14.25
-				],
-				"axis": "z",
-				"angle": -223.1913
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						3.085,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						3.085,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						3.6,
-						8,
-						6.685,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						3.6,
-						8,
-						6.685,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, haut est C [001]",
-			"from": [
-				13.554,
-				9.76,
-				14.25
-			],
-			"to": [
-				16.411,
-				10.76,
-				16
-			],
-			"rotation": {
-				"origin": [
-					14.982,
-					10.76,
-					14.25
-				],
-				"axis": "z",
-				"angle": -75.088
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						2.857,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.857,
-						16
-					],
-					"texture": "#trim"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						7.2,
-						8,
-						10.057,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						7.2,
-						8,
-						10.057,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, haut ouest C [001]",
-			"from": [
-				-0.411,
-				9.76,
-				14.25
-			],
-			"to": [
-				2.446,
-				10.76,
-				16
-			],
-			"rotation": {
-				"origin": [
-					1.018,
-					10.76,
-					14.25
-				],
-				"axis": "z",
-				"angle": 75.088
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						2.857,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.857,
-						16
-					],
-					"texture": "#trim"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						7.2,
-						8,
-						10.057,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						7.2,
-						8,
-						10.057,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, bas est C [001]",
-			"from": [
-				13.554,
-				4.24,
-				14.25
-			],
-			"to": [
-				16.411,
-				5.24,
-				16
-			],
-			"rotation": {
-				"origin": [
-					14.982,
-					5.24,
-					14.25
-				],
-				"axis": "z",
-				"angle": -104.912
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						2.857,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.857,
-						16
-					],
-					"texture": "#trim"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						7.2,
-						8,
-						10.057,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						7.2,
-						8,
-						10.057,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, bas ouest C [001]",
-			"from": [
-				-0.411,
-				4.24,
-				14.25
-			],
-			"to": [
-				2.446,
-				5.24,
-				16
-			],
-			"rotation": {
-				"origin": [
-					1.018,
-					5.24,
-					14.25
-				],
-				"axis": "z",
-				"angle": -255.088
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						2.857,
-						16
-					],
-					"texture": "#trim"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.857,
-						16
-					],
-					"texture": "#trim"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						1.75,
-						16
-					],
-					"texture": "#trim"
-				},
-				"up": {
-					"uv": [
-						7.2,
-						8,
-						10.057,
-						9.75
-					],
-					"texture": "#trim"
-				},
-				"down": {
-					"uv": [
-						7.2,
-						8,
-						10.057,
-						9.75
-					],
-					"texture": "#trim"
-				}
-			}
-		},
-		{
-			"name": "coque K, plat dessus [001]",
-			"from": [
-				6.48,
-				13.88,
-				14.25
-			],
-			"to": [
-				9.52,
-				14.88,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						6.48,
-						1.12,
-						9.52,
-						2.12
-					],
-					"texture": "#dark"
-				},
-				"south": {
-					"uv": [
-						6.48,
-						1.12,
-						9.52,
-						2.12
-					],
-					"texture": "#dark",
-					"cullface": "south"
-				},
-				"up": {
-					"uv": [
-						6.48,
-						14.25,
-						9.52,
-						16
-					],
-					"texture": "#dark"
-				},
-				"down": {
-					"uv": [
-						6.48,
-						0,
-						9.52,
-						1.75
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "coque K, plat dessous [001]",
-			"from": [
-				6.48,
-				1.12,
-				14.25
-			],
-			"to": [
-				9.52,
-				2.12,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						6.48,
-						13.88,
-						9.52,
-						14.88
-					],
-					"texture": "#dark"
-				},
-				"south": {
-					"uv": [
-						6.48,
-						13.88,
-						9.52,
-						14.88
-					],
-					"texture": "#dark",
-					"cullface": "south"
-				},
-				"up": {
-					"uv": [
-						6.48,
-						14.25,
-						9.52,
-						16
-					],
-					"texture": "#dark"
-				},
-				"down": {
-					"uv": [
-						6.48,
-						0,
-						9.52,
-						1.75
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "coque K, flanc est [001]",
-			"from": [
-				14.33,
-				6.59,
-				14.25
-			],
-			"to": [
-				15.33,
-				9.41,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0.67,
-						6.59,
-						1.67,
-						9.41
-					],
-					"texture": "#dark"
-				},
-				"south": {
-					"uv": [
-						14.33,
-						6.59,
-						15.33,
-						9.41
-					],
-					"texture": "#dark",
-					"cullface": "south"
-				},
-				"east": {
-					"uv": [
-						0,
-						6.59,
-						1.75,
-						9.41
-					],
-					"texture": "#dark"
-				},
-				"west": {
-					"uv": [
-						14.25,
-						6.59,
-						16,
-						9.41
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "coque K, flanc ouest [001]",
-			"from": [
-				0.67,
-				6.59,
-				14.25
-			],
-			"to": [
-				1.67,
-				9.41,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						14.33,
-						6.59,
-						15.33,
-						9.41
-					],
-					"texture": "#dark"
-				},
-				"south": {
-					"uv": [
-						0.67,
-						6.59,
-						1.67,
-						9.41
-					],
-					"texture": "#dark",
-					"cullface": "south"
-				},
-				"east": {
-					"uv": [
-						0,
-						6.59,
-						1.75,
-						9.41
-					],
-					"texture": "#dark"
-				},
-				"west": {
-					"uv": [
-						14.25,
-						6.59,
-						16,
-						9.41
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				6,
-				1.5,
-				14.5
-			],
-			"to": [
-				10,
-				2,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						6,
-						14,
-						10,
-						14.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				4,
-				2,
-				14.5
-			],
-			"to": [
-				12,
-				2.5,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						4,
-						13.5,
-						12,
-						14
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				3.5,
-				2.5,
-				14.5
-			],
-			"to": [
-				12.5,
-				3,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						3.5,
-						13,
-						12.5,
-						13.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				3,
-				3,
-				14.5
-			],
-			"to": [
-				13,
-				3.5,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						3,
-						12.5,
-						13,
-						13
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				2,
-				3.5,
-				14.5
-			],
-			"to": [
-				14,
-				4.5,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						2,
-						11.5,
-						14,
-						12.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				1.5,
-				4.5,
-				14.5
-			],
-			"to": [
-				14.5,
-				6.5,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						1.5,
-						9.5,
-						14.5,
-						11.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				1,
-				6.5,
-				14.5
-			],
-			"to": [
-				15,
-				9.5,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						1,
-						6.5,
-						15,
-						9.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				1.5,
-				9.5,
-				14.5
-			],
-			"to": [
-				14.5,
-				11.5,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						1.5,
+						0.1848,
 						4.5,
-						14.5,
-						6.5
+						6.3152,
+						7.5265
 					],
-					"texture": "#dark"
+					"texture": "#queue"
 				}
 			}
 		},
 		{
-			"name": "cœur arrière [001]",
+			"name": "queue, galbe 2 [001]",
 			"from": [
-				2,
-				11.5,
-				14.5
+				4.9348,
+				18.2422,
+				4.829
 			],
 			"to": [
-				14,
-				12.5,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						2,
-						3.5,
-						14,
-						4.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				3,
-				12.5,
-				14.5
-			],
-			"to": [
-				13,
-				13,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						3,
-						3,
-						13,
-						3.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				3.5,
-				13,
-				14.5
-			],
-			"to": [
-				12.5,
-				13.5,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						3.5,
-						2.5,
-						12.5,
-						3
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				4,
-				13.5,
-				14.5
-			],
-			"to": [
-				12,
-				14,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						4,
-						2,
-						12,
-						2.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cœur arrière [001]",
-			"from": [
-				6,
-				14,
-				14.5
-			],
-			"to": [
-				10,
-				14.5,
-				15.8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						6,
-						1.5,
-						10,
-						2
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "plaque à ouïes [001]",
-			"from": [
-				6.7,
-				15.08,
-				1.25
-			],
-			"to": [
-				9.3,
-				15.28,
-				7.75
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15.5,
-						2.6,
-						15.7
-					],
-					"texture": "#detail"
-				},
-				"south": {
-					"uv": [
-						0,
-						15.5,
-						2.6,
-						15.7
-					],
-					"texture": "#detail"
-				},
-				"east": {
-					"uv": [
-						0,
-						15.5,
-						6.5,
-						15.7
-					],
-					"texture": "#detail"
-				},
-				"west": {
-					"uv": [
-						0,
-						15.5,
-						6.5,
-						15.7
-					],
-					"texture": "#detail"
-				},
-				"up": {
-					"uv": [
-						3,
-						0,
-						5.6,
-						6.5
-					],
-					"texture": "#detail"
-				}
-			}
-		},
-		{
-			"name": "bande sombre arrière [001]",
-			"from": [
-				6.95,
-				14.68,
-				9
-			],
-			"to": [
-				9.05,
-				14.88,
-				13.75
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						6.95,
-						1.12,
-						9.05,
-						1.32
-					],
-					"texture": "#dark"
-				},
-				"south": {
-					"uv": [
-						6.95,
-						1.12,
-						9.05,
-						1.32
-					],
-					"texture": "#dark"
-				},
-				"east": {
-					"uv": [
-						2.25,
-						1.12,
-						7,
-						1.32
-					],
-					"texture": "#dark"
-				},
-				"west": {
-					"uv": [
-						9,
-						1.12,
-						13.75,
-						1.32
-					],
-					"texture": "#dark"
-				},
-				"up": {
-					"uv": [
-						6.95,
-						9,
-						9.05,
-						13.75
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "quille milieu [001]",
-			"from": [
-				6.7,
-				0.62,
-				1
-			],
-			"to": [
-				9.3,
-				0.92,
-				7.75
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						6.7,
-						15.08,
-						9.3,
-						15.38
-					],
-					"texture": "#dark"
-				},
-				"south": {
-					"uv": [
-						6.7,
-						15.08,
-						9.3,
-						15.38
-					],
-					"texture": "#dark"
-				},
-				"east": {
-					"uv": [
-						8.25,
-						15.08,
-						15,
-						15.38
-					],
-					"texture": "#dark"
-				},
-				"west": {
-					"uv": [
-						1,
-						15.08,
-						7.75,
-						15.38
-					],
-					"texture": "#dark"
-				},
-				"down": {
-					"uv": [
-						6.7,
-						8.25,
-						9.3,
-						15
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "panneau en relief M haut est [001]",
-			"from": [
-				9.819,
-				14.745,
-				1.25
-			],
-			"to": [
-				12.221,
-				14.945,
-				7.75
+				11.0652,
+				18.2427,
+				7.8556
 			],
 			"rotation": {
 				"origin": [
-					11.02,
-					14.745,
-					0.5
+					8,
+					8,
+					-16
+				],
+				"x": 7.5946,
+				"y": 0,
+				"z": 45
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1848,
+						4.5,
+						6.3152,
+						7.5265
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue, galbe 3 [001]",
+			"from": [
+				4.9348,
+				18.2422,
+				4.829
+			],
+			"to": [
+				11.0652,
+				18.2427,
+				7.8556
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 7.5946,
+				"y": 0,
+				"z": 90
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1848,
+						4.5,
+						6.3152,
+						7.5265
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue, galbe 4 [001]",
+			"from": [
+				4.9348,
+				18.2422,
+				4.829
+			],
+			"to": [
+				11.0652,
+				18.2427,
+				7.8556
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 7.5946,
+				"y": 0,
+				"z": 135
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1848,
+						4.5,
+						6.3152,
+						7.5265
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue, galbe 5 [001]",
+			"from": [
+				4.9348,
+				18.2422,
+				4.829
+			],
+			"to": [
+				11.0652,
+				18.2427,
+				7.8556
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 7.5946,
+				"y": 0,
+				"z": 180
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1848,
+						4.5,
+						6.3152,
+						7.5265
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue, galbe 6 [001]",
+			"from": [
+				4.9348,
+				18.2422,
+				4.829
+			],
+			"to": [
+				11.0652,
+				18.2427,
+				7.8556
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 7.5946,
+				"y": 0,
+				"z": 225
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1848,
+						4.5,
+						6.3152,
+						7.5265
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue, galbe 7 [001]",
+			"from": [
+				4.9348,
+				18.2422,
+				4.829
+			],
+			"to": [
+				11.0652,
+				18.2427,
+				7.8556
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 7.5946,
+				"y": 0,
+				"z": 270
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1848,
+						4.5,
+						6.3152,
+						7.5265
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue, galbe 8 [001]",
+			"from": [
+				4.9348,
+				18.2422,
+				4.829
+			],
+			"to": [
+				11.0652,
+				18.2427,
+				7.8556
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 7.5946,
+				"y": 0,
+				"z": 315
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1848,
+						4.5,
+						6.3152,
+						7.5265
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue 1 [001]",
+			"from": [
+				5.1005,
+				19.7665,
+				7.1417
+			],
+			"to": [
+				10.8995,
+				19.767,
+				11.2209
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "x",
+				"angle": 11.3099
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						6.8505,
+						0,
+						12.6495,
+						4.0792
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue 2 [001]",
+			"from": [
+				5.1005,
+				19.7665,
+				7.1417
+			],
+			"to": [
+				10.8995,
+				19.767,
+				11.2209
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 11.3099,
+				"y": 0,
+				"z": 45
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.3505,
+						0,
+						6.1495,
+						4.0792
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue 3 [001]",
+			"from": [
+				5.1005,
+				19.7665,
+				7.1417
+			],
+			"to": [
+				10.8995,
+				19.767,
+				11.2209
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 11.3099,
+				"y": 0,
+				"z": 90
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						6.8505,
+						0,
+						12.6495,
+						4.0792
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue 4 [001]",
+			"from": [
+				5.1005,
+				19.7665,
+				7.1417
+			],
+			"to": [
+				10.8995,
+				19.767,
+				11.2209
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 11.3099,
+				"y": 0,
+				"z": 135
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.3505,
+						0,
+						6.1495,
+						4.0792
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue 5 [001]",
+			"from": [
+				5.1005,
+				19.7665,
+				7.1417
+			],
+			"to": [
+				10.8995,
+				19.767,
+				11.2209
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 11.3099,
+				"y": 0,
+				"z": 180
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						6.8505,
+						0,
+						12.6495,
+						4.0792
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue 6 [001]",
+			"from": [
+				5.1005,
+				19.7665,
+				7.1417
+			],
+			"to": [
+				10.8995,
+				19.767,
+				11.2209
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 11.3099,
+				"y": 0,
+				"z": 225
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.3505,
+						0,
+						6.1495,
+						4.0792
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue 7 [001]",
+			"from": [
+				5.1005,
+				19.7665,
+				7.1417
+			],
+			"to": [
+				10.8995,
+				19.767,
+				11.2209
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 11.3099,
+				"y": 0,
+				"z": 270
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						6.8505,
+						0,
+						12.6495,
+						4.0792
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "queue 8 [001]",
+			"from": [
+				5.1005,
+				19.7665,
+				7.1417
+			],
+			"to": [
+				10.8995,
+				19.767,
+				11.2209
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"x": 11.3099,
+				"y": 0,
+				"z": 315
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.3505,
+						0,
+						6.1495,
+						4.0792
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "niche ouest, fond [001]",
+			"from": [
+				4.9348,
+				14.1,
+				-3.8
+			],
+			"to": [
+				11.0652,
+				14.2,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
 				],
 				"axis": "z",
-				"angle": -13.2299
+				"angle": 90
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						4.9348,
+						6.2,
+						11.0652,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche ouest, bord haut [001]",
+			"from": [
+				11.0592,
+				14.15,
+				-3.8
+			],
+			"to": [
+				11.0602,
+				15.41,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						13.5,
+						0,
+						14.76,
+						9.8
+					],
+					"texture": "#queue",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "niche ouest, bord bas [001]",
+			"from": [
+				4.9398,
+				14.15,
+				-3.8
+			],
+			"to": [
+				4.9408,
+				15.41,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						13.5,
+						0,
+						14.76,
+						9.8
+					],
+					"texture": "#queue",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "niche ouest, bout arrière [001]",
+			"from": [
+				4.9348,
+				14.15,
+				5.999
+			],
+			"to": [
+				11.0652,
+				15.4,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 90
 			},
 			"faces": {
 				"north": {
 					"uv": [
 						0,
-						15,
-						2.402,
-						15.2
+						11.5,
+						6.1304,
+						12.75
 					],
-					"texture": "#plate"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.402,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						6.5,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						6.5,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0.35,
-						0.75,
-						2.752,
-						7.25
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "panneau en relief M haut ouest [001]",
-			"from": [
-				3.779,
-				14.745,
-				1.25
-			],
-			"to": [
-				6.181,
-				14.945,
-				7.75
-			],
-			"rotation": {
-				"origin": [
-					4.98,
-					14.745,
-					0.5
-				],
-				"axis": "z",
-				"angle": 13.2299
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						2.402,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.402,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						6.5,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						6.5,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0.35,
-						0.75,
-						2.752,
-						7.25
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "panneau en relief R haut est [001]",
-			"from": [
-				9.741,
-				14.365,
-				9.25
-			],
-			"to": [
-				11.979,
-				14.565,
-				13.5
-			],
-			"rotation": {
-				"origin": [
-					10.86,
-					14.365,
-					8.5
-				],
-				"axis": "z",
-				"angle": -13.1847
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						2.238,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.238,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						4.25,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						4.25,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0.35,
-						0.75,
-						2.588,
-						5
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "panneau en relief R haut ouest [001]",
-			"from": [
-				4.021,
-				14.365,
-				9.25
-			],
-			"to": [
-				6.259,
-				14.565,
-				13.5
-			],
-			"rotation": {
-				"origin": [
-					5.14,
-					14.365,
-					8.5
-				],
-				"axis": "z",
-				"angle": 13.1847
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						15,
-						2.238,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"south": {
-					"uv": [
-						0,
-						15,
-						2.238,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						15,
-						4.25,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						15,
-						4.25,
-						15.2
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0.35,
-						0.75,
-						2.588,
-						5
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "conduite est [001]",
-			"from": [
-				15,
-				7.35,
-				0
-			],
-			"to": [
-				15.75,
-				8.65,
-				7.75
-			],
-			"faces": {
-				"east": {
-					"uv": [
-						0,
-						0,
-						7.75,
-						1.3
-					],
-					"texture": "#pipe"
-				},
-				"up": {
-					"uv": [
-						15,
-						6.75,
-						15.75,
-						14.5
-					],
-					"texture": "#pipe"
-				},
-				"down": {
-					"uv": [
-						15,
-						0,
-						15.75,
-						7.75
-					],
-					"texture": "#pipe"
-				}
-			}
-		},
-		{
-			"name": "raccord arrière est [001]",
-			"from": [
-				15,
-				7,
-				7.5
-			],
-			"to": [
-				15.85,
-				9,
-				8.25
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0.15,
-						7,
-						1,
-						9
-					],
-					"texture": "#dark"
-				},
-				"south": {
-					"uv": [
-						15,
-						7,
-						15.85,
-						9
-					],
-					"texture": "#dark"
-				},
-				"east": {
-					"uv": [
-						7.75,
-						7,
-						8.5,
-						9
-					],
-					"texture": "#dark"
-				},
-				"up": {
-					"uv": [
-						15,
-						7.5,
-						15.85,
-						8.25
-					],
-					"texture": "#dark"
-				},
-				"down": {
-					"uv": [
-						15,
-						7.75,
-						15.85,
-						8.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "collier de conduite est z 19.8 [001]",
-			"from": [
-				15,
-				7.15,
-				3.75
-			],
-			"to": [
-				15.82,
-				8.85,
-				4.35
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0.18,
-						7.15,
-						1,
-						8.85
-					],
-					"texture": "#dark"
-				},
-				"south": {
-					"uv": [
-						15,
-						7.15,
-						15.82,
-						8.85
-					],
-					"texture": "#dark"
-				},
-				"east": {
-					"uv": [
-						11.65,
-						7.15,
-						12.25,
-						8.85
-					],
-					"texture": "#dark"
-				},
-				"up": {
-					"uv": [
-						15,
-						3.75,
-						15.82,
-						4.35
-					],
-					"texture": "#dark"
-				},
-				"down": {
-					"uv": [
-						15,
-						11.65,
-						15.82,
-						12.25
-					],
-					"texture": "#dark"
+					"texture": "#queue"
 				}
 			}
 		},
 		{
 			"name": "conduite ouest [001]",
 			"from": [
-				0.25,
-				7.35,
+				7.2,
+				14.3,
+				-3.9
+			],
+			"to": [
+				8.8,
+				15.35,
+				6.1
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0.65,
+						10,
+						1.7
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						6,
+						0.65,
+						16,
+						1.7
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0,
+						1.25,
+						10,
+						2.85
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "niche ouest, lumière [-2.4] [001]",
+			"from": [
+				5.6,
+				14.44,
+				-3.8
+			],
+			"to": [
+				6.1,
+				14.45,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"light_emission": 12,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						15.25,
+						0,
+						15.75,
+						9.8
+					],
+					"texture": "#buse"
+				}
+			}
+		},
+		{
+			"name": "niche ouest, lumière [1.9] [001]",
+			"from": [
+				9.9,
+				14.44,
+				-3.8
+			],
+			"to": [
+				10.4,
+				14.45,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"light_emission": 12,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						15.25,
+						0,
+						15.75,
+						9.8
+					],
+					"texture": "#buse"
+				}
+			}
+		},
+		{
+			"name": "collier ouest [19.25] [001]",
+			"from": [
+				6.5,
+				14.2,
+				3.25
+			],
+			"to": [
+				9.5,
+				15.9,
+				4.75
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.5,
+						0.1,
+						9.5,
+						1.8
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						6.5,
+						0.1,
+						9.5,
+						1.8
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0,
+						0.1,
+						1.5,
+						1.8
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						14.5,
+						0.1,
+						16,
+						1.8
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						6.5,
+						14.5,
+						9.5,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche est, fond [001]",
+			"from": [
+				4.9348,
+				14.1,
+				-3.8
+			],
+			"to": [
+				11.0652,
+				14.2,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						4.9348,
+						6.2,
+						11.0652,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche est, bord haut [001]",
+			"from": [
+				11.0592,
+				14.15,
+				-3.8
+			],
+			"to": [
+				11.0602,
+				15.41,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"west": {
+					"uv": [
+						13.5,
+						0,
+						14.76,
+						9.8
+					],
+					"texture": "#queue",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "niche est, bord bas [001]",
+			"from": [
+				4.9398,
+				14.15,
+				-3.8
+			],
+			"to": [
+				4.9408,
+				15.41,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						13.5,
+						0,
+						14.76,
+						9.8
+					],
+					"texture": "#queue",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "niche est, bout arrière [001]",
+			"from": [
+				4.9348,
+				14.15,
+				5.999
+			],
+			"to": [
+				11.0652,
+				15.4,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						11.5,
+						6.1304,
+						12.75
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "conduite est [001]",
+			"from": [
+				7.2,
+				14.3,
+				-3.9
+			],
+			"to": [
+				8.8,
+				15.35,
+				6.1
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0.65,
+						10,
+						1.7
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						6,
+						0.65,
+						16,
+						1.7
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0,
+						1.25,
+						10,
+						2.85
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "niche est, lumière [-2.4] [001]",
+			"from": [
+				5.6,
+				14.44,
+				-3.8
+			],
+			"to": [
+				6.1,
+				14.45,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"light_emission": 12,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						15.25,
+						0,
+						15.75,
+						9.8
+					],
+					"texture": "#buse"
+				}
+			}
+		},
+		{
+			"name": "niche est, lumière [1.9] [001]",
+			"from": [
+				9.9,
+				14.44,
+				-3.8
+			],
+			"to": [
+				10.4,
+				14.45,
+				6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"light_emission": 12,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						15.25,
+						0,
+						15.75,
+						9.8
+					],
+					"texture": "#buse"
+				}
+			}
+		},
+		{
+			"name": "collier est [19.25] [001]",
+			"from": [
+				6.5,
+				14.2,
+				3.25
+			],
+			"to": [
+				9.5,
+				15.9,
+				4.75
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.5,
+						0.1,
+						9.5,
+						1.8
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						6.5,
+						0.1,
+						9.5,
+						1.8
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0,
+						0.1,
+						1.5,
+						1.8
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						14.5,
+						0.1,
+						16,
+						1.8
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						6.5,
+						14.5,
+						9.5,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "échine, morceau 001 [001]",
+			"from": [
+				6.25,
+				15.1,
 				0
 			],
 			"to": [
-				1,
-				8.65,
-				7.75
+				9.75,
+				15.9,
+				5
 			],
 			"faces": {
+				"south": {
+					"uv": [
+						6.25,
+						0.1,
+						9.75,
+						0.9
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						11,
+						0.1,
+						16,
+						0.9
+					],
+					"texture": "#se_dark"
+				},
 				"west": {
 					"uv": [
-						6.75,
 						0,
-						14.5,
-						1.3
+						0.1,
+						5,
+						0.9
 					],
-					"texture": "#pipe"
+					"texture": "#se_dark"
 				},
 				"up": {
 					"uv": [
-						15,
-						6.75,
-						15.75,
-						14.5
+						12.5,
+						11,
+						16,
+						16
 					],
-					"texture": "#pipe"
-				},
-				"down": {
-					"uv": [
-						15,
-						0,
-						15.75,
-						7.75
-					],
-					"texture": "#pipe"
+					"texture": "#coque"
 				}
 			}
 		},
 		{
-			"name": "raccord arrière ouest [001]",
+			"name": "quille, morceau 001 [001]",
 			"from": [
-				0.15,
-				7,
-				7.5
+				6.25,
+				0.1,
+				0
 			],
 			"to": [
-				1,
-				9,
-				8.25
+				9.75,
+				0.9,
+				5
 			],
 			"faces": {
-				"north": {
-					"uv": [
-						15,
-						7,
-						15.85,
-						9
-					],
-					"texture": "#dark"
-				},
 				"south": {
 					"uv": [
-						0.15,
-						7,
-						1,
-						9
+						6.25,
+						15.1,
+						9.75,
+						15.9
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						11,
+						15.1,
+						16,
+						15.9
+					],
+					"texture": "#se_dark"
 				},
 				"west": {
 					"uv": [
-						7.5,
-						7,
-						8.25,
-						9
+						0,
+						15.1,
+						5,
+						15.9
 					],
-					"texture": "#dark"
-				},
-				"up": {
-					"uv": [
-						0.15,
-						7.5,
-						1,
-						8.25
-					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"down": {
 					"uv": [
-						0.15,
-						7.75,
-						1,
-						8.5
+						12.5,
+						5.5,
+						16,
+						10.5
 					],
-					"texture": "#dark"
+					"texture": "#coque"
 				}
 			}
 		},
 		{
-			"name": "collier de conduite ouest z 19.8 [001]",
+			"name": "bride, avant 1 [001]",
 			"from": [
-				0.18,
-				7.15,
-				3.75
+				5.1833,
+				1.2,
+				13
 			],
 			"to": [
-				1,
-				8.85,
-				4.35
+				10.8167,
+				14.8,
+				13.0005
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						15,
-						7.15,
-						15.82,
-						8.85
+						5.1833,
+						1.2,
+						10.8167,
+						14.8
 					],
-					"texture": "#dark"
-				},
-				"south": {
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bride, avant 2 [001]",
+			"from": [
+				5.1833,
+				1.2,
+				13.01
+			],
+			"to": [
+				10.8167,
+				14.8,
+				13.0105
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
 					"uv": [
-						0.18,
-						7.15,
-						1,
-						8.85
+						5.1833,
+						1.2,
+						10.8167,
+						14.8
 					],
-					"texture": "#dark"
-				},
-				"west": {
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bride, avant 3 [001]",
+			"from": [
+				5.1833,
+				1.2,
+				13.02
+			],
+			"to": [
+				10.8167,
+				14.8,
+				13.0205
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
 					"uv": [
-						3.75,
-						7.15,
-						4.35,
-						8.85
+						5.1833,
+						1.2,
+						10.8167,
+						14.8
 					],
-					"texture": "#dark"
-				},
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bride, avant 4 [001]",
+			"from": [
+				5.1833,
+				1.2,
+				13.03
+			],
+			"to": [
+				10.8167,
+				14.8,
+				13.0305
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						5.1833,
+						1.2,
+						10.8167,
+						14.8
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bride 1 [001]",
+			"from": [
+				5.1833,
+				14.7995,
+				13
+			],
+			"to": [
+				10.8167,
+				14.8,
+				15.99
+			],
+			"faces": {
 				"up": {
 					"uv": [
-						0.18,
-						3.75,
-						1,
-						4.35
+						0.1833,
+						8,
+						5.8167,
+						10.99
 					],
-					"texture": "#dark"
-				},
-				"down": {
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "bride 2 [001]",
+			"from": [
+				5.1833,
+				14.7995,
+				13
+			],
+			"to": [
+				10.8167,
+				14.8,
+				15.99
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"up": {
 					"uv": [
-						0.18,
-						11.65,
-						1,
-						12.25
+						0.1833,
+						8,
+						5.8167,
+						10.99
 					],
-					"texture": "#dark"
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "bride 3 [001]",
+			"from": [
+				5.1833,
+				14.7995,
+				13
+			],
+			"to": [
+				10.8167,
+				14.8,
+				15.99
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1833,
+						8,
+						5.8167,
+						10.99
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "bride 4 [001]",
+			"from": [
+				5.1833,
+				14.7995,
+				13
+			],
+			"to": [
+				10.8167,
+				14.8,
+				15.99
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1833,
+						8,
+						5.8167,
+						10.99
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "bride 5 [001]",
+			"from": [
+				5.1833,
+				14.7995,
+				13
+			],
+			"to": [
+				10.8167,
+				14.8,
+				15.99
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1833,
+						8,
+						5.8167,
+						10.99
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "bride 6 [001]",
+			"from": [
+				5.1833,
+				14.7995,
+				13
+			],
+			"to": [
+				10.8167,
+				14.8,
+				15.99
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 225
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1833,
+						8,
+						5.8167,
+						10.99
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "bride 7 [001]",
+			"from": [
+				5.1833,
+				14.7995,
+				13
+			],
+			"to": [
+				10.8167,
+				14.8,
+				15.99
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1833,
+						8,
+						5.8167,
+						10.99
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "bride 8 [001]",
+			"from": [
+				5.1833,
+				14.7995,
+				13
+			],
+			"to": [
+				10.8167,
+				14.8,
+				15.99
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 315
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1833,
+						8,
+						5.8167,
+						10.99
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "bride, dos 1 [001]",
+			"from": [
+				5.1833,
+				1.2,
+				15.9995
+			],
+			"to": [
+				10.8167,
+				14.8,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						5.1833,
+						1.2,
+						10.8167,
+						14.8
+					],
+					"texture": "#se_dark",
+					"cullface": "south"
+				}
+			}
+		},
+		{
+			"name": "bride, dos 2 [001]",
+			"from": [
+				5.1833,
+				1.2,
+				15.9895
+			],
+			"to": [
+				10.8167,
+				14.8,
+				15.99
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						5.1833,
+						1.2,
+						10.8167,
+						14.8
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bride, dos 3 [001]",
+			"from": [
+				5.1833,
+				1.2,
+				15.9795
+			],
+			"to": [
+				10.8167,
+				14.8,
+				15.98
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						5.1833,
+						1.2,
+						10.8167,
+						14.8
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bride, dos 4 [001]",
+			"from": [
+				5.1833,
+				1.2,
+				15.9695
+			],
+			"to": [
+				10.8167,
+				14.8,
+				15.97
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					-16
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						5.1833,
+						1.2,
+						10.8167,
+						14.8
+					],
+					"texture": "#se_dark"
 				}
 			}
 		}

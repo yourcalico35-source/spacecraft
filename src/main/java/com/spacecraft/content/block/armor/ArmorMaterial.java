@@ -1,6 +1,7 @@
 package com.spacecraft.content.block.armor;
 
 import com.spacecraft.content.block.armor.shape.ArmorShape;
+import com.spacecraft.registry.ModSoundTypes;
 import java.util.Locale;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.SoundType;
@@ -14,11 +15,11 @@ import net.minecraft.world.level.material.MapColor;
  */
 public enum ArmorMaterial implements StringRepresentable {
 	/** Armure légère : bloc plein 500 kg, 2 plaques d'acier, 2 s. */
-	LIGHT("light_armor_block", MapColor.METAL, SoundType.METAL, 5.0F, 600.0F, 500.0, 2.0F),
+	LIGHT("light_armor_block", MapColor.METAL, ModSoundTypes.METAL, 5.0F, 600.0F, 500.0, 2.0F),
 	/** Armure lourde : bloc plein 3 300 kg, plaques 4, grille 2, plaques 2, 6 s. */
-	HEAVY("heavy_armor_block", MapColor.COLOR_GRAY, SoundType.NETHERITE_BLOCK, 25.0F, 1200.0F, 3300.0, 6.0F),
+	HEAVY("heavy_armor_block", MapColor.COLOR_GRAY, ModSoundTypes.HEAVY_ARMOR, 25.0F, 1200.0F, 3300.0, 6.0F),
 	/** Vitre blindée (cube : {@code window_block}) : bloc plein 400 kg, poutrelle 1, verre pare-balles 2, 3 s ; translucide. */
-	WINDOW("window_block", MapColor.NONE, SoundType.GLASS, 3.0F, 300.0F, 400.0, 3.0F);
+	WINDOW("window_block", MapColor.NONE, ModSoundTypes.ARMORED_GLASS, 3.0F, 300.0F, 400.0, 3.0F);
 
 	public static final StringRepresentable.EnumCodec<ArmorMaterial> CODEC = StringRepresentable.fromEnum(ArmorMaterial::values);
 

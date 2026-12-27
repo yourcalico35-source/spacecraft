@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_event_controller_000_active_true",
+  "textures": {
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "quadrant": "spacecraft:block/event_controller_quadrant",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate",
+    "signal": "spacecraft:block/event_controller_signal"
+  }
+}

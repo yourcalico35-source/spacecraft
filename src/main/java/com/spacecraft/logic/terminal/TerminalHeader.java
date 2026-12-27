@@ -1,10 +1,10 @@
 package com.spacecraft.logic.terminal;
 
+import com.spacecraft.content.blockentity.ship.CockpitBlockEntity;
 import com.spacecraft.logic.ActionList;
 import com.spacecraft.logic.CommonFields;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -16,14 +16,14 @@ import net.minecraft.world.level.block.Block;
  * En-tête du terminal de grille (P9_DESIGN §6.8) : libellés des membres de la construction (vaisseaux nommés, stations ; le
  * premier est la grille de l'ancre), emplacement de couleur de chaque membre ({@link GridSlots} : 0 pour la grille de l'ancre,
  * stable tant que le menu est ouvert ; couleur : {@link GridPalette}), table des noms de groupes (au plus 32 : bits du masque
- * des entrées), liste tronquée ou non, et, si le terminal est ouvert assis, la barre d'outils du poste (onglet « Barre
- * d'outils ») et son emplacement équipé.
+ * des entrées), liste tronquée ou non, et, si le terminal est ouvert assis, les six barres d'outils du poste (onglet « Barre
+ * d'outils » ; aucune si le terminal n'est pas ouvert assis) et son emplacement équipé ({@link CockpitBlockEntity#slotId}).
  *
  * <p>Blocs d'autrui (audit du 2026-12-05, 2.B6) : nombre de blocs du monde de la construction dont le poseur n'est pas allié au
  * propriétaire du terminal ({@code foreign}), et les {@value #MAX_FOREIGN} premiers (type, position, poseur) : le terminal ne
  * liste pas ces blocs, qu'un ancien allié a pu laisser dans la base (tourelle qui vise son hôte, poste de pilotage réservé).
  */
-public record TerminalHeader(List<String> members, List<Integer> slots, List<String> groups, boolean truncated, Optional<ActionList> toolbar,
+public record TerminalHeader(List<String> members, List<Integer> slots, List<String> groups, boolean truncated, List<ActionList> toolbars,
 		int equipped, int foreign, List<Foreign> foreignBlocks) {
 	public static final int MAX_MEMBERS = 64;
 	public static final int MAX_GROUPS = 32;
@@ -31,7 +31,7 @@ public record TerminalHeader(List<String> members, List<Integer> slots, List<Str
 	public static final int MAX_FOREIGN = 8;
 	/** Longueur d'un nom de poseur (pseudo de 16 caractères, ou UUID d'un inconnu). */
 	private static final int OWNER_MAX = 36;
-	public static final TerminalHeader EMPTY = new TerminalHeader(List.of(), List.of(), false, Optional.empty(), -1);
+	public static final TerminalHeader EMPTY = new TerminalHeader(List.of(), List.of(), false, List.of(), -1);
 
 	/** Bloc d'autrui signalé : type, position dans le monde, nom de son poseur. */
 	public record Foreign(Block block, BlockPos pos, String owner) {
@@ -56,19 +56,20 @@ public record TerminalHeader(List<String> members, List<Integer> slots, List<Str
 		}
 		slots = List.copyOf(fixed);
 		groups = groups.subList(0, Math.min(groups.size(), MAX_GROUPS)).stream().map(group -> clip(group, CommonFields.GROUP_NAME_MAX * 4)).toList();
+		toolbars = List.copyOf(toolbars);
 		foreignBlocks = List.copyOf(foreignBlocks.subList(0, Math.min(foreignBlocks.size(), MAX_FOREIGN)));
 		foreign = Math.max(foreign, foreignBlocks.size());
 	}
 
 	/** Sans bloc d'autrui signalé (tests). */
-	public TerminalHeader(List<String> members, List<Integer> slots, List<String> groups, boolean truncated, Optional<ActionList> toolbar,
+	public TerminalHeader(List<String> members, List<Integer> slots, List<String> groups, boolean truncated, List<ActionList> toolbars,
 		int equipped) {
-		this(members, slots, groups, truncated, toolbar, equipped, 0, List.of());
+		this(members, slots, groups, truncated, toolbars, equipped, 0, List.of());
 	}
 
 	/** Sans emplacements de couleur : chaque membre a son index (tests). */
-	public TerminalHeader(List<String> members, List<String> groups, boolean truncated, Optional<ActionList> toolbar, int equipped) {
-		this(members, List.of(), groups, truncated, toolbar, equipped);
+	public TerminalHeader(List<String> members, List<String> groups, boolean truncated, List<ActionList> toolbars, int equipped) {
+		this(members, List.of(), groups, truncated, toolbars, equipped);
 	}
 
 	private static String clip(String text, int maxChars) {
@@ -84,7 +85,7 @@ public record TerminalHeader(List<String> members, List<Integer> slots, List<Str
 
 	/** Ouvert assis à un poste : l'onglet de la barre d'outils est proposé. */
 	public boolean seated() {
-		return toolbar.isPresent();
+		return !toolbars.isEmpty();
 	}
 
 	/** Emplacement de couleur du membre {@code member} (hors de la liste : son index). */
@@ -102,7 +103,7 @@ public record TerminalHeader(List<String> members, List<Integer> slots, List<Str
 		ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(MAX_MEMBERS)), TerminalHeader::slots,
 		ByteBufCodecs.stringUtf8(CommonFields.GROUP_NAME_MAX * 4).apply(ByteBufCodecs.list(MAX_GROUPS)), TerminalHeader::groups,
 		ByteBufCodecs.BOOL, TerminalHeader::truncated,
-		ByteBufCodecs.optional(ActionList.STREAM_CODEC), TerminalHeader::toolbar,
+		ActionList.STREAM_CODEC.apply(ByteBufCodecs.list(CockpitBlockEntity.BARS)), TerminalHeader::toolbars,
 		ByteBufCodecs.VAR_INT, TerminalHeader::equipped,
 		ByteBufCodecs.VAR_INT, TerminalHeader::foreign,
 		Foreign.STREAM_CODEC.apply(ByteBufCodecs.list(MAX_FOREIGN)), TerminalHeader::foreignBlocks,

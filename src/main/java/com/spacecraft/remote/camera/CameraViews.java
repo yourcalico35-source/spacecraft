@@ -51,6 +51,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -878,7 +879,7 @@ public final class CameraViews {
 		ScanResult result = scan.result();
 		TargetLock target = CameraScan.seenTarget(level, result, gameTime);
 		if (target == null) {
-			RemoteMessages.tell(player, nothingToLock(level, result));
+			RemoteMessages.tell(player, nothingToLock(player, level, result));
 			sendState(open, camera, false);
 			return new LockOutcome(true, null, 0);
 		}
@@ -906,13 +907,20 @@ public final class CameraViews {
 
 	/**
 	 * Rien de verrouillable (revue du lot 6, I-1) : rayon arrêté au bord d'une zone non chargée (à N m), entité vivante touchée (non
-	 * verrouillable, à N m), ou rien sur toute la longueur balayée.
+	 * verrouillable, à N m), ou rien sur toute la longueur balayée. Un joueur n'est nommé qu'à son équipage, comme un vaisseau
+	 * ({@link #shownName}) : sinon « un joueur ».
 	 */
-	static Component nothingToLock(ServerLevel level, ScanResult result) {
+	static Component nothingToLock(ServerPlayer player, ServerLevel level, ScanResult result) {
 		long distance = Math.round(result.distance());
 		if (result.kind() == ScanResult.Kind.PLAYER || result.kind() == ScanResult.Kind.CREATURE) {
 			Entity entity = result.target().map(level::getEntity).orElse(null);
-			Component name = entity == null ? Component.translatable("message.spacecraft.camera.lock.creature") : entity.getDisplayName();
+			Component name;
+			if (result.kind() == ScanResult.Kind.PLAYER
+				&& !(entity instanceof Player seen && Crew.isCrew(player, seen.getUUID(), seen.getScoreboardName(), level))) {
+				name = Component.translatable("message.spacecraft.camera.lock.player");
+			} else {
+				name = entity == null ? Component.translatable("message.spacecraft.camera.lock.creature") : entity.getDisplayName();
+			}
 			return Component.translatable("message.spacecraft.camera.lock.unlockable", name, distance);
 		}
 		if (result.unloaded()) {

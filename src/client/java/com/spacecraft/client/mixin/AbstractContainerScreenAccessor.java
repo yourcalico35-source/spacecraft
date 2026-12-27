@@ -23,4 +23,8 @@ public interface AbstractContainerScreenAccessor {
 
 	@Accessor("imageHeight")
 	int spacecraft$imageHeight();
+
+	/** Second clic d'un double-clic sur le même emplacement, pas encore relâché : {@code LargeCargoScreen} y envoie son balayage. */
+	@Accessor("doubleclick")
+	boolean spacecraft$doubleclick();
 }

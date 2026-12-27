@@ -9,16 +9,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * O2 des pièces d'un vaisseau dans son NBT (clé {@code room_oxygen}, P7_DESIGN §6.2) : liste de {@code {seed, litres}}
- * (graine locale de la pièce), sauvegardée atomiquement avec les blocs. Décodée élément par élément : un élément illisible
- * est ignoré (journalisé).
+ * O2 des pièces d'un vaisseau dans son NBT (clé {@code room_oxygen}, P7_DESIGN §6.2) : liste de {@code {seed, litres, rule}}
+ * (graine locale de la pièce, litres, règle d'étanchéité), sauvegardée atomiquement avec les blocs. Décodée élément par
+ * élément : un élément illisible est ignoré (journalisé).
  */
 public record RoomOxygenList(List<Entry> entries) {
-	public record Entry(long seed, double litres) {
+	/** Règle d'étanchéité en vigueur à l'écriture, comme dans {@code ChunkRoomOxygen}. */
+	private static final int RULE = 1;
+
+	/** @param old écrit avant la 0.4.0 : son dépôt est à partager ({@code RoomManager#putDeposit(long, double, boolean)}) */
+	public record Entry(long seed, double litres, boolean old) {
+		public Entry(long seed, double litres) {
+			this(seed, litres, false);
+		}
+
 		static final Codec<Entry> CODEC = RecordCodecBuilder.create(i -> i.group(
 			Codec.LONG.fieldOf("seed").forGetter(Entry::seed),
-			Codec.DOUBLE.fieldOf("litres").forGetter(Entry::litres)
-		).apply(i, Entry::new));
+			Codec.DOUBLE.fieldOf("litres").forGetter(Entry::litres),
+			Codec.INT.optionalFieldOf("rule", 0).forGetter(entry -> entry.old() ? 0 : RULE)
+		).apply(i, (seed, litres, rule) -> new Entry(seed, litres, rule < RULE)));
 	}
 
 	public static final RoomOxygenList EMPTY = new RoomOxygenList(List.of());

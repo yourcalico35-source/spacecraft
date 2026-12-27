@@ -34,6 +34,12 @@ public final class AttachmentHooks {
 		return blocked != null && blocked.test(player);
 	}
 
+	/**
+	 * Le joueur local flotte-t-il, sans être coincé par une coque, comme en juge le serveur ({@link ShipEntityCollisions#poseBlocked}) ? Posé
+	 * par le client (null sur un serveur dédié).
+	 */
+	public static volatile @Nullable Predicate<Player> clientFloats;
+
 	/** Appui par le dessus d'une entité non attachée sur un vaisseau (collisions M1) ; le client y attache son joueur. */
 	@FunctionalInterface
 	public interface ContactListener {

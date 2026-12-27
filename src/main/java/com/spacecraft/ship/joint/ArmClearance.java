@@ -4,11 +4,13 @@ import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.collision.BlockBoxes;
 import com.spacecraft.ship.collision.CollisionWorld;
+import com.spacecraft.ship.collision.HullSampler;
 import com.spacecraft.ship.collision.HullSamples;
 import com.spacecraft.ship.collision.LevelCollisionWorld;
 import com.spacecraft.ship.collision.ShipShapes;
 import com.spacecraft.ship.dock.ClusterBody;
 import com.spacecraft.ship.math.ShipTransform;
+import com.spacecraft.ship.storage.ShipBlockStorage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -31,6 +33,8 @@ import org.jspecify.annotations.Nullable;
  *   <li>le centre et les coins rentrés de chaque boîte de collision du bras : ils voient ce bras aligné.</li>
  * </ul>
  * Un obstacle plus fin que l'écart des points (poteau de barrière) peut leur échapper, comme au balayage des articulations.
+ *
+ * <p>Sert aussi à un seul bloc qu'on va poser sur un bras, à sa pose du moment ({@link CellClearance#blockFits}).
  */
 final class ArmClearance {
 	/** Pénétration (blocs) tolérée dans le terrain : celle d'un pas d'articulation, à l'arrondi près ; au-delà, elle resterait bloquée. */
@@ -44,11 +48,25 @@ final class ArmClearance {
 	private final LevelCollisionWorld world;
 	/** Vaisseaux qui ne sont pas des obstacles : ceux qui bougent avec le bras, et celui qui devient des blocs. */
 	private final Set<ShipEntity> moving;
+	private final double shipTolerance;
 
 	ArmClearance(ServerLevel level, Set<ShipEntity> moving) {
+		this(level, moving, SHIP_TOLERANCE);
+	}
+
+	private ArmClearance(ServerLevel level, Set<ShipEntity> moving, double shipTolerance) {
 		this.level = level;
 		this.world = LevelCollisionWorld.forSimulation(level);
 		this.moving = moving;
+		this.shipTolerance = shipTolerance;
+	}
+
+	/**
+	 * Premier obstacle aux blocs {@code blocks} (repère local de {@code ship}) qu'on ajouterait à ce vaisseau, là où il est ; null : la place est
+	 * libre. Sa base est un obstacle comme un autre vaisseau, et rien ne l'en écarterait ensuite : la tolérance est celle du terrain.
+	 */
+	static @Nullable Obstacle toAdd(ServerLevel level, ShipEntity ship, ShipBlockStorage blocks) {
+		return new ArmClearance(level, Set.of(ship), WORLD_TOLERANCE).find(blocks, HullSampler.sample(blocks), ship.getTransform());
 	}
 
 	/** @param blocking bloc du monde (ou case du monde où se trouve celui d'un autre vaisseau) où le bras entrerait ; null : zone pas chargée */
@@ -57,7 +75,11 @@ final class ArmClearance {
 
 	/** Premier obstacle à la coque de {@code ship} en {@code pose}, ou null si la place est libre. */
 	@Nullable Obstacle find(ShipEntity ship, ShipTransform pose) {
-		BoundingBox bounds = ship.getStorage().bounds();
+		return find(ship.getStorage(), ClusterBody.ownHull(ship), pose);
+	}
+
+	private @Nullable Obstacle find(ShipBlockStorage blocks, HullSamples hull, ShipTransform pose) {
+		BoundingBox bounds = blocks.bounds();
 		if (bounds == null) {
 			return null;
 		}
@@ -77,12 +99,11 @@ final class ArmClearance {
 			return null;
 		}
 		Probe probe = new Probe(pose, others);
-		HullSamples hull = ClusterBody.ownHull(ship);
 		for (int i = 0; i < hull.size() && probe.found == null; i++) {
 			probe.test(hull.x(i), hull.y(i), hull.z(i));
 		}
 		BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-		ship.getStorage().forEachBlock((x, y, z, state) -> {
+		blocks.forEachBlock((x, y, z, state) -> {
 			if (probe.found == null) {
 				probe.testInside(BlockBoxes.of(state, cursor.set(x, y, z)), x, y, z);
 			}
@@ -142,7 +163,7 @@ final class ArmClearance {
 				int lx = Mth.floor(local.x);
 				int ly = Mth.floor(local.y);
 				int lz = Mth.floor(local.z);
-				blocked = JointSweep.depth(other.shapes().boxesAt(lx, ly, lz), local.x - lx, local.y - ly, local.z - lz) > SHIP_TOLERANCE;
+				blocked = JointSweep.depth(other.shapes().boxesAt(lx, ly, lz), local.x - lx, local.y - ly, local.z - lz) > shipTolerance;
 			}
 			if (blocked) {
 				found = new Obstacle(new BlockPos(x, y, z));

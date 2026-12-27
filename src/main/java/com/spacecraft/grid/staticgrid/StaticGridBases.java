@@ -4,6 +4,7 @@ import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.content.block.SEEntityBlock;
 import com.spacecraft.content.blockentity.SEBlockEntity;
+import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.GridMembership;
 import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.ship.limit.BaseReconciler;
@@ -20,6 +21,7 @@ import it.unimi.dsi.fastutil.objects.ReferenceLinkedOpenHashSet;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -129,6 +131,63 @@ public final class StaticGridBases {
 		return base == null ? Optional.empty() : base.owner();
 	}
 
+	/** Joueur à qui revient un bloc posé dans le monde, et son nom enregistré à la pose (null : inconnu). */
+	public record Builder(UUID id, @Nullable String name) {
+	}
+
+	/**
+	 * À qui revient le bloc du mod posé en {@code pos} (toute case d'un bloc à plusieurs cases) : à son poseur s'il en garde un, sinon
+	 * (armure, fenêtre, convoyeur) à tous ceux qui ont posé un bloc fonctionnel de sa grille, quel que soit leur nombre de blocs : le
+	 * décompte de la limite de vaisseaux ({@link ShipLimitRules#majorityOwner}) laisserait un joueur prendre la base d'un autre en y posant
+	 * plus de blocs que lui. Vide : aucun poseur. Lu dans la grille elle-même : marche sans limite en usage et ne démarre pas le suivi des
+	 * bases. Grille vue en partie (chunks non chargés) : d'après ce qui est chargé.
+	 */
+	public static List<Builder> buildersOf(ServerLevel level, BlockPos pos) {
+		StaticGridManager manager = StaticGridManager.existing(level);
+		StaticGrid grid = manager == null ? null : manager.gridAt(pos);
+		if (grid == null) {
+			return List.of();
+		}
+		GridContext context = grid.context();
+		if (context.getBlockEntity(MultiCellBlock.owner(context, pos)) instanceof SEBlockEntity blockEntity && blockEntity.placer() != null) {
+			return List.of(new Builder(blockEntity.placer(), blockEntity.placerName()));
+		}
+		return grid.builders(level.getGameTime());
+	}
+
+	/** Joueurs qui ont posé un bloc fonctionnel de {@code grid}, chacun une fois ({@link StaticGrid#builders}). */
+	static List<Builder> builders(StaticGrid grid) {
+		Map<UUID, Builder> builders = new LinkedHashMap<>();
+		for (SEBlockEntity blockEntity : grid.blockEntities()) {
+			UUID placer = blockEntity.placer();
+			if (placer != null) {
+				Builder known = builders.get(placer);
+				if (known == null || known.name() == null) {
+					builders.put(placer, new Builder(placer, blockEntity.placerName()));
+				}
+			}
+		}
+		return List.copyOf(builders.values());
+	}
+
+	/**
+	 * Grille du monde d'une base, vue pour la supprimer ({@code ship.limit.GridDeletion}) : ses cases ({@link BlockPos#asLong}, armure
+	 * comprise) et ses blocs fonctionnels, copiés ; {@code frontier}, les chunks non chargés où elle continue peut-être ;
+	 * {@code truncated}, coupée par le plafond de taille ; {@code settled}, à jour (aucune reconstruction en attente).
+	 */
+	public record Site(LongOpenHashSet members, List<SEBlockEntity> blockEntities, LongOpenHashSet frontier, boolean truncated,
+		boolean settled) {
+	}
+
+	/** Grille du monde qui contient {@code pos} (après un passage), ou {@code null}. Ne charge rien. */
+	public static @Nullable Site siteAt(ServerLevel level, BlockPos pos) {
+		StaticGridManager manager = StaticGridManager.existing(level);
+		StaticGrid grid = manager == null ? null : manager.gridAt(pos);
+		return grid == null ? null : new Site(new LongOpenHashSet(grid.members()), List.copyOf(grid.blockEntities()),
+			new LongOpenHashSet(grid.frontierChunks()), grid.truncated() || grid.partOfTruncated(),
+			!manager.isDirty(grid) && !manager.awaitsRebuild(grid));
+	}
+
 	/** Base qui contient cette position (après un passage), ou {@code null} (aucune base, pas de suivi). */
 	public static BaseRegistry.@Nullable Base baseAt(ServerLevel level, BlockPos pos) {
 		if (!ensureActive(level.getServer())) {
@@ -159,7 +218,7 @@ public final class StaticGridBases {
 				cells.add(cell.pos().asLong());
 			}
 		}
-		return growsSingleBase(level, cells, state.getBlock() instanceof SEEntityBlock ? 1 : 0, placer);
+		return growsSingleBase(level, cells, SEEntityBlock.isFunctional(main == null ? state : main.state()) ? 1 : 0, placer);
 	}
 
 	/**
@@ -435,7 +494,7 @@ public final class StaticGridBases {
 		@Override
 		public boolean mayHoldFunctional(BlockPos pos) {
 			LevelChunk chunk = chunks.get(pos.getX() >> 4, pos.getZ() >> 4);
-			return chunk != null && chunk.getBlockState(cursor.set(pos)).getBlock() instanceof SEEntityBlock;
+			return chunk != null && SEEntityBlock.isFunctional(chunk.getBlockState(cursor.set(pos)));
 		}
 
 		@Override

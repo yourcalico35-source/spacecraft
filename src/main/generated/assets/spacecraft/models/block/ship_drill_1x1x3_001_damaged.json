@@ -1,0 +1,17 @@
+{
+  "parent": "spacecraft:block/template_ship_drill_1x1x3_001",
+  "textures": {
+    "bit": "spacecraft:block/ship_drill_bit_damaged",
+    "common": "spacecraft:block/machine_parts_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "motor": "spacecraft:block/ship_drill_motor_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_hazard": "spacecraft:block/se_hazard_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_port": "spacecraft:block/se_port_damaged"
+  }
+}

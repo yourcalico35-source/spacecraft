@@ -1,95 +1,119 @@
 {
   "variants": {
     "build_stage=complete,facing=down": {
-      "model": "spacecraft:block/pilot_seat",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000",
       "x": 90
     },
     "build_stage=complete,facing=east": {
-      "model": "spacecraft:block/pilot_seat",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000",
       "y": 90
     },
     "build_stage=complete,facing=north": {
-      "model": "spacecraft:block/pilot_seat"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000"
     },
     "build_stage=complete,facing=south": {
-      "model": "spacecraft:block/pilot_seat",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000",
       "y": 180
     },
     "build_stage=complete,facing=up": {
-      "model": "spacecraft:block/pilot_seat",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000",
       "x": 270
     },
     "build_stage=complete,facing=west": {
-      "model": "spacecraft:block/pilot_seat",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000",
       "y": 270
     },
     "build_stage=damaged,facing=down": {
-      "model": "spacecraft:block/pilot_seat_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_damaged",
       "x": 90
     },
     "build_stage=damaged,facing=east": {
-      "model": "spacecraft:block/pilot_seat_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_damaged",
       "y": 90
     },
     "build_stage=damaged,facing=north": {
-      "model": "spacecraft:block/pilot_seat_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_damaged"
     },
     "build_stage=damaged,facing=south": {
-      "model": "spacecraft:block/pilot_seat_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_damaged",
       "y": 180
     },
     "build_stage=damaged,facing=up": {
-      "model": "spacecraft:block/pilot_seat_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_damaged",
       "x": 270
     },
     "build_stage=damaged,facing=west": {
-      "model": "spacecraft:block/pilot_seat_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_damaged",
       "y": 270
     },
     "build_stage=frame,facing=down": {
-      "model": "spacecraft:block/pilot_seat_frame",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_frame",
       "x": 90
     },
     "build_stage=frame,facing=east": {
-      "model": "spacecraft:block/pilot_seat_frame",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_frame",
       "y": 90
     },
     "build_stage=frame,facing=north": {
-      "model": "spacecraft:block/pilot_seat_frame"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_frame"
     },
     "build_stage=frame,facing=south": {
-      "model": "spacecraft:block/pilot_seat_frame",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_frame",
       "y": 180
     },
     "build_stage=frame,facing=up": {
-      "model": "spacecraft:block/pilot_seat_frame",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_frame",
       "x": 270
     },
     "build_stage=frame,facing=west": {
-      "model": "spacecraft:block/pilot_seat_frame",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_frame",
       "y": 270
     },
     "build_stage=partial,facing=down": {
-      "model": "spacecraft:block/pilot_seat_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_partial",
       "x": 90
     },
     "build_stage=partial,facing=east": {
-      "model": "spacecraft:block/pilot_seat_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_partial",
       "y": 90
     },
     "build_stage=partial,facing=north": {
-      "model": "spacecraft:block/pilot_seat_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_partial"
     },
     "build_stage=partial,facing=south": {
-      "model": "spacecraft:block/pilot_seat_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_partial",
       "y": 180
     },
     "build_stage=partial,facing=up": {
-      "model": "spacecraft:block/pilot_seat_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_partial",
       "x": 270
     },
     "build_stage=partial,facing=west": {
-      "model": "spacecraft:block/pilot_seat_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/pilot_seat_000_partial",
       "y": 270
     }
   }

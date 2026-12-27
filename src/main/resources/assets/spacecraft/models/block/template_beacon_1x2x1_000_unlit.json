@@ -1,0 +1,783 @@
+{
+	"__comment": "Gabarit sans émission de la case 000 de beacon_1x2x1, découpé par tools/multicell_models.py split depuis tools/maquettes/beacon_1x2x1.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "plaque basse [000]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				2,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "corps [000]",
+			"from": [
+				2,
+				2,
+				2
+			],
+			"to": [
+				14,
+				13,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						3,
+						14,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						2,
+						3,
+						14,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						2,
+						3,
+						14,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						2,
+						3,
+						14,
+						14
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bouclier avant 1 [000]",
+			"from": [
+				0,
+				2,
+				0
+			],
+			"to": [
+				4,
+				12,
+				4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						4,
+						16,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						4,
+						4,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						12,
+						4,
+						16,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						4,
+						4,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "bouclier avant 2 [000]",
+			"from": [
+				12,
+				2,
+				0
+			],
+			"to": [
+				16,
+				12,
+				4
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4,
+						4,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						12,
+						4,
+						16,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						12,
+						4,
+						16,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						4,
+						4,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						12,
+						0,
+						16,
+						4
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "bouclier arrière 1 [000]",
+			"from": [
+				0,
+				2,
+				12
+			],
+			"to": [
+				4,
+				12,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						4,
+						16,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						4,
+						4,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						4,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						12,
+						4,
+						16,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						4,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "bouclier arrière 2 [000]",
+			"from": [
+				12,
+				2,
+				12
+			],
+			"to": [
+				16,
+				12,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						4,
+						4,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						12,
+						4,
+						16,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						4,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						12,
+						4,
+						16,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						12,
+						12,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "platine d'écran [000]",
+			"from": [
+				4,
+				3,
+				1
+			],
+			"to": [
+				12,
+				11,
+				2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6,
+						8,
+						14
+					],
+					"texture": "#borne"
+				},
+				"up": {
+					"uv": [
+						4,
+						1,
+						12,
+						2
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						4,
+						14,
+						12,
+						15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "écran [000]",
+			"from": [
+				5,
+				5,
+				0.75
+			],
+			"to": [
+				11,
+				10,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						5
+					],
+					"texture": "#borne"
+				},
+				"east": {
+					"uv": [
+						15,
+						6,
+						15.25,
+						11
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0.75,
+						6,
+						1,
+						11
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						5,
+						0.75,
+						11,
+						1
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						5,
+						15,
+						11,
+						15.25
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "volet 1 [000]",
+			"from": [
+				1,
+				3.5,
+				5
+			],
+			"to": [
+				2,
+				10.5,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						5.5,
+						15,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						1,
+						5.5,
+						2,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						9,
+						0,
+						15,
+						7
+					],
+					"texture": "#borne"
+				},
+				"up": {
+					"uv": [
+						1,
+						5,
+						2,
+						11
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						1,
+						5,
+						2,
+						11
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "volet 2 [000]",
+			"from": [
+				14,
+				3.5,
+				5
+			],
+			"to": [
+				15,
+				10.5,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						5.5,
+						2,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						14,
+						5.5,
+						15,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						9,
+						0,
+						15,
+						7
+					],
+					"texture": "#borne"
+				},
+				"up": {
+					"uv": [
+						14,
+						5,
+						15,
+						11
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						14,
+						5,
+						15,
+						11
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "trappe [000]",
+			"from": [
+				5,
+				3.5,
+				14
+			],
+			"to": [
+				11,
+				10.5,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						9,
+						8,
+						15,
+						15
+					],
+					"texture": "#borne"
+				},
+				"east": {
+					"uv": [
+						1,
+						5.5,
+						2,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						14,
+						5.5,
+						15,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						5,
+						14,
+						11,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						5,
+						1,
+						11,
+						2
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "collerette [000]",
+			"from": [
+				1,
+				13,
+				1
+			],
+			"to": [
+				15,
+				15,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						1,
+						15,
+						3
+					],
+					"texture": "#se_hazard"
+				},
+				"south": {
+					"uv": [
+						1,
+						1,
+						15,
+						3
+					],
+					"texture": "#se_hazard"
+				},
+				"east": {
+					"uv": [
+						1,
+						1,
+						15,
+						3
+					],
+					"texture": "#se_hazard"
+				},
+				"west": {
+					"uv": [
+						1,
+						1,
+						15,
+						3
+					],
+					"texture": "#se_hazard"
+				},
+				"up": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "embase [000]",
+			"from": [
+				3,
+				15,
+				3
+			],
+			"to": [
+				13,
+				16,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						0,
+						13,
+						1
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						3,
+						0,
+						13,
+						1
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3,
+						0,
+						13,
+						1
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						13,
+						1
+					],
+					"texture": "#se_plate"
+				}
+			}
+		}
+	]
+}

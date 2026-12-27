@@ -20,11 +20,11 @@ import org.jspecify.annotations.Nullable;
  * <ul>
  *   <li>Réseau propre relié à aucun connecteur verrouillé : lui-même.</li>
  *   <li>Sinon, un {@link ConveyorNetwork} combiné ({@link ConveyorNetwork#combine} : extrémités et nœuds de gaz
- *       concaténés) des réseaux reliés de proche en proche par les connecteurs (le connecteur est un nœud du réseau de sa
+ *       concaténés ; une vue par construction, qui n'a que ses propres puits) des réseaux reliés de proche en proche par les connecteurs (le connecteur est un nœud du réseau de sa
  *       grille, lu à sa position), en cache. Le cache est validé à chaque lecture : chaque réseau membre, relu à la
  *       position de son connecteur sur sa grille courante, doit être identique (identité) à celui mémorisé ; sinon il est
  *       reconstruit (O(liens)). Un cache par table de liens : il disparaît avec elle. La réserve de gaz combinée est donc
- *       stable tant que rien ne change (même identité pour tous les membres).</li>
+ *       stable tant que rien ne change (même identité pour tous les membres, d'une construction à l'autre aussi).</li>
  * </ul>
  * Aucune duplication possible par une grille en attente de reconstruction : {@code ConveyorNetwork} écarte déjà les block
  * entities retirées ou non fonctionnelles. Thread du serveur.
@@ -100,6 +100,8 @@ public final class ConveyorLinks {
 		Set<ConveyorNetwork> seen = Collections.newSetFromMap(new IdentityHashMap<>());
 		List<ConveyorNetwork> networks = new ArrayList<>();
 		List<Member<K>> members = new ArrayList<>();
+		// Réseaux reliés à chacun par une articulation : la même construction.
+		Map<ConveyorNetwork, List<ConveyorNetwork>> jointed = new IdentityHashMap<>();
 		ArrayDeque<BlockGrid> grids = new ArrayDeque<>();
 		ArrayDeque<ConveyorNetwork> queue = new ArrayDeque<>();
 		grids.add(grid);
@@ -121,19 +123,47 @@ public final class ConveyorLinks {
 					continue;
 				}
 				members.add(new Member<>(partner, partnerNetwork));
+				if (graph.sameConstruction(connector)) {
+					jointed.computeIfAbsent(current, key -> new ArrayList<>()).add(partnerNetwork);
+				}
 				if (seen.add(partnerNetwork)) {
 					grids.add(partnerGrid);
 					queue.add(partnerNetwork);
 				}
 			}
 		}
-		ConveyorNetwork combined = networks.size() == 1 ? own : ConveyorNetwork.combine(networks);
-		Cached<K> cached = new Cached<>(List.copyOf(members), combined);
-		for (ConveyorNetwork network : networks) {
-			cache.put(network, cached);
+		List<List<ConveyorNetwork>> constructions = constructions(networks, jointed);
+		List<ConveyorNetwork> views = networks.size() == 1 ? networks : ConveyorNetwork.combine(constructions);
+		List<Member<K>> checked = List.copyOf(members);
+		for (int index = 0; index < constructions.size(); index++) {
+			Cached<K> cached = new Cached<>(checked, views.get(index));
+			for (ConveyorNetwork network : constructions.get(index)) {
+				cache.put(network, cached);
+			}
 		}
 		combinedBuilds++;
-		return combined;
+		return cache.get(own).combined();
+	}
+
+	/** Réseaux groupés par construction : reliés de proche en proche par des articulations, sans passer par un amarrage. */
+	private static List<List<ConveyorNetwork>> constructions(List<ConveyorNetwork> networks, Map<ConveyorNetwork, List<ConveyorNetwork>> jointed) {
+		Set<ConveyorNetwork> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+		List<List<ConveyorNetwork>> constructions = new ArrayList<>();
+		for (ConveyorNetwork start : networks) {
+			if (!seen.add(start)) {
+				continue;
+			}
+			List<ConveyorNetwork> construction = new ArrayList<>(List.of(start));
+			for (int index = 0; index < construction.size(); index++) {
+				for (ConveyorNetwork next : jointed.getOrDefault(construction.get(index), List.of())) {
+					if (seen.add(next)) {
+						construction.add(next);
+					}
+				}
+			}
+			constructions.add(construction);
+		}
+		return constructions;
 	}
 
 	/** Oublie les caches (arrêt du serveur, tests). */

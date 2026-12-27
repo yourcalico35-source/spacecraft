@@ -19,8 +19,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
- * Filtre du trieur de convoyeurs : liste blanche de {@value SorterFilter#SIZE} objets fantômes (un exemplaire, sans composants),
- * comparés par objet seul ; filtre vide : rien ne passe ; sauvegarde nettoyée à la relecture.
+ * Filtre du trieur de convoyeurs : liste de {@value SorterFilter#SIZE} objets fantômes (un exemplaire, sans composants), comparés par
+ * objet seul ; liste blanche vide : rien ne passe ; liste noire : tout passe sauf la liste ; sauvegarde nettoyée à la relecture.
  */
 class SorterFilterTest {
 	@BeforeAll
@@ -32,6 +32,8 @@ class SorterFilterTest {
 	void emptyFilterMatchesNothing() {
 		SorterFilter filter = new SorterFilter();
 		assertTrue(filter.isEmpty(), "filtre neuf vide");
+		assertFalse(filter.blacklist(), "liste blanche par défaut");
+		assertTrue(filter.blocksAll(), "liste blanche vide : rien ne peut passer");
 		assertEquals(0, filter.count(), "aucun emplacement rempli");
 		assertFalse(filter.matches(new ItemStack(Items.COBBLESTONE)), "filtre vide : la pierre ne passe pas");
 		assertFalse(filter.matches(ItemStack.EMPTY), "rien ne correspond au vide");
@@ -54,6 +56,38 @@ class SorterFilterTest {
 		assertTrue(filter.set(4, ItemStack.EMPTY), "emplacement vidé");
 		assertFalse(filter.set(4, ItemStack.EMPTY), "déjà vide : inchangé");
 		assertTrue(filter.isEmpty(), "de nouveau vide");
+	}
+
+	@Test
+	void blacklistPassesEverythingButItsItems() {
+		SorterFilter filter = new SorterFilter();
+		assertTrue(filter.setBlacklist(true), "sens changé");
+		assertFalse(filter.setBlacklist(true), "déjà en liste noire : inchangé");
+		assertFalse(filter.blocksAll(), "liste noire vide : tout peut passer");
+		assertTrue(filter.matches(new ItemStack(Items.COBBLESTONE)) && filter.allows(Items.DIRT), "liste noire vide : tout passe");
+		assertFalse(filter.matches(ItemStack.EMPTY), "rien ne correspond au vide");
+
+		filter.set(3, new ItemStack(Items.DIAMOND_SWORD));
+		ItemStack named = new ItemStack(Items.DIAMOND_SWORD);
+		named.set(DataComponents.CUSTOM_NAME, Component.literal("Excalibur"));
+		named.setDamageValue(17);
+		assertFalse(filter.matches(named), "objet de la liste bloqué, composants ignorés");
+		assertTrue(filter.matches(new ItemStack(Items.IRON_SWORD)), "autre objet : passe");
+		assertTrue(filter.contains(Items.DIAMOND_SWORD) && !filter.contains(Items.IRON_SWORD), "le contenu de la liste ne dépend pas du sens");
+		assertFalse(filter.blocksAll(), "liste noire remplie : le reste passe");
+	}
+
+	@Test
+	void changingTheModeKeepsTheList() {
+		SorterFilter filter = new SorterFilter();
+		filter.set(0, new ItemStack(Items.COBBLESTONE));
+		filter.set(17, new ItemStack(Items.RAW_IRON));
+		assertTrue(filter.allows(Items.COBBLESTONE) && !filter.allows(Items.DIRT), "liste blanche");
+		filter.setBlacklist(true);
+		assertTrue(!filter.allows(Items.COBBLESTONE) && !filter.allows(Items.RAW_IRON) && filter.allows(Items.DIRT), "liste noire");
+		assertTrue(filter.get(0).is(Items.COBBLESTONE) && filter.get(17).is(Items.RAW_IRON) && filter.count() == 2, "mêmes emplacements");
+		assertTrue(filter.clear() && filter.blacklist(), "vider la liste ne change pas son sens");
+		assertTrue(filter.setBlacklist(false) && filter.blocksAll(), "retour en liste blanche, vide : plus rien ne passe");
 	}
 
 	@Test
@@ -104,6 +138,17 @@ class SorterFilterTest {
 		SorterFilter reloaded = new SorterFilter();
 		reloaded.load(TagValueInput.create(ProblemReporter.DISCARDING, RegistryAccess.EMPTY, saved));
 		assertTrue(reloaded.get(0).is(Items.COBBLESTONE) && reloaded.get(17).is(Items.RAW_IRON) && reloaded.count() == 2, "relu");
+		assertFalse(reloaded.blacklist(), "liste blanche relue");
+
+		filter.setBlacklist(true);
+		TagValueOutput black = TagValueOutput.createWithoutContext(ProblemReporter.DISCARDING);
+		filter.save(black);
+		CompoundTag savedBlack = black.buildResult();
+		reloaded.load(TagValueInput.create(ProblemReporter.DISCARDING, RegistryAccess.EMPTY, savedBlack));
+		assertTrue(reloaded.blacklist() && reloaded.count() == 2 && !reloaded.allows(Items.COBBLESTONE), "liste noire relue");
+		savedBlack.remove(SorterFilter.BLACKLIST_KEY);
+		reloaded.load(TagValueInput.create(ProblemReporter.DISCARDING, RegistryAccess.EMPTY, savedBlack));
+		assertTrue(!reloaded.blacklist() && reloaded.allows(Items.COBBLESTONE), "trieur d'avant, sans le champ : liste blanche");
 
 		// NBT trafiqué : pile de 5 nommée, emplacement hors bornes, puis relecture d'un filtre déjà rempli.
 		TagValueOutput forged = TagValueOutput.createWithoutContext(ProblemReporter.DISCARDING);

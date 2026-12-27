@@ -55,14 +55,15 @@ public final class ShipBreakTracker {
 		return false;
 	}
 
-	/** Fin de casse annoncée : vrai si elle est acceptée (même bloc, même état, durée suffisante). */
+	/** Fin de casse annoncée : vrai si elle est acceptée (même bloc, {@link ShipInteractionRules#sameBreakTarget}, durée suffisante). */
 	public static boolean stop(ServerPlayer player, ShipEntity ship, BlockPos local, BlockState state) {
 		Breaking breaking = ACTIVE.remove(player.getUUID());
 		if (breaking == null) {
 			return false;
 		}
 		broadcast(player, ship, breaking.local, -1);
-		if (breaking.shipId != ship.getId() || !breaking.local.equals(local) || breaking.state != state) {
+		if (breaking.shipId != ship.getId() || !breaking.local.equals(local)
+			|| !ShipInteractionRules.sameBreakTarget(breaking.state, state)) {
 			return false;
 		}
 		long ticks = ship.level().getGameTime() - breaking.startTick;
@@ -101,7 +102,8 @@ public final class ShipBreakTracker {
 			ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
 			Breaking breaking = entry.getValue();
 			ShipEntity ship = player == null ? null : ShipManager.get(player.level()).byId(breaking.shipId);
-			if (player == null || ship == null || ship.getBlockState(breaking.local) != breaking.state || !player.isAlive()) {
+			if (player == null || ship == null || !ShipInteractionRules.sameBreakTarget(breaking.state, ship.getBlockState(breaking.local))
+				|| !player.isAlive()) {
 				iterator.remove();
 				if (player != null && ship != null) {
 					broadcast(player, ship, breaking.local, -1);

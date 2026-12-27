@@ -33,6 +33,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Référence vanilla du test d'équivalence du levier L2 (docs/MULTICELL_L2_DESIGN.md §7) : un {@code ModelLoadingPlugin} de test,
  * enregistré une fois sur le fil de rendu, relève pendant un rechargement ({@link #active}) et pour chaque état des blocs à empreinte
+ * et chaque état L2 des autres blocs (blocs d'une case en relief)
  * le couple (modèle, groupe), le candidat L2 et la cuisson vanilla du couple ({@code SimpleModelWrapper#bake}, exactement
  * {@code Variant#bake} : {@code asModelState()} vaut la rotation du groupe sans uvlock). L'appel {@code AfterBakeBlock} a lieu hors
  * de tout {@code compute} du baker ; le modèle est toujours rendu inchangé.
@@ -90,7 +91,7 @@ final class L2Reference {
 	}
 
 	private static BlockStateModel afterBake(BlockStateModel model, ModelModifier.AfterBakeBlock.Context context) {
-		if (!active || !(context.state().getBlock() instanceof FootprintBlock)) {
+		if (!active || !(model instanceof MultiCellPartModel) && !(context.state().getBlock() instanceof FootprintBlock)) {
 			return model;
 		}
 		try {

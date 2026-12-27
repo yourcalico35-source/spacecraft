@@ -1,0 +1,18 @@
+{
+  "parent": "spacecraft:block/template_hydrogen_engine_1x1x2_000",
+  "textures": {
+    "block": "spacecraft:block/hydrogen_engine_block_damaged",
+    "common": "spacecraft:block/machine_parts_damaged",
+    "console": "spacecraft:block/hydrogen_engine_console_damaged",
+    "cooler": "spacecraft:block/hydrogen_engine_cooler_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_copper": "spacecraft:block/se_copper_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_port": "spacecraft:block/se_port_damaged"
+  }
+}

@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
  * bouche vers l'extérieur). Toutes les autres faces sont des accès de convoyeur : ses munitions viennent des cargos de sa
  * grille. Sans menu propre : un clic à main vide ouvre l'écran générique (marche/arrêt, tir continu, état et munitions).
  */
-public class WeaponBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock {
+public class WeaponBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock, WeaponHolder {
 	private final WeaponKind kind;
 	private final MapCodec<WeaponBlock> codec;
 
@@ -29,6 +29,7 @@ public class WeaponBlock extends SEEntityBlock implements ConveyorConnectable, F
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 
+	@Override
 	public WeaponKind kind() {
 		return kind;
 	}

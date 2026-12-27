@@ -11,7 +11,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
  * Serveur vers client : résultat d'un {@link BlockSettingsPayload} (P9_DESIGN §4.4), au seul joueur qui l'a demandé ; l'écran
  * générique le montre quelques secondes dans un bandeau.
  *
- * @param copied identifiant du bloc dont les réglages sont dans le presse-papiers du joueur après l'opération, vide sans
+ * @param copied type du bloc ({@code BlockSuccessors#typeId}) dont les réglages sont dans le presse-papiers du joueur après l'opération, vide sans
  *               copie : le client sait ainsi si « Coller » a un sens sur le bloc ouvert, sans connaître les valeurs copiées. Au
  *               plus {@value #MAX_ID} caractères (coupé à l'écriture, borné à la lecture)
  */

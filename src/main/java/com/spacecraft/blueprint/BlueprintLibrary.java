@@ -509,10 +509,10 @@ public final class BlueprintLibrary {
 	 */
 	private SaveResult.@Nullable Refused checkSave(BlueprintData data, boolean exemptFromPlayerQuota) {
 		BlueprintSettings.Limits limits = server != null ? BlueprintSettings.Limits.current() : BlueprintSettings.Limits.CEILING;
-		if (data.blockCount() > limits.maxBlocks()) {
+		if (data.totalBlockCount() > limits.maxBlocks()) {
 			return new SaveResult.Refused(Refusal.TOO_LARGE, limits.maxBlocks());
 		}
-		if (data.sectionCount() > limits.maxSections()) {
+		if (data.totalSectionCount() > limits.maxSections()) {
 			return new SaveResult.Refused(Refusal.TOO_SPREAD, limits.maxSections());
 		}
 		if (!exemptFromPlayerQuota && data.author() != null && index.countBy(data.author()) >= BlueprintSettings.perPlayer) {

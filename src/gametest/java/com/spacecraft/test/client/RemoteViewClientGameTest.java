@@ -38,11 +38,14 @@ import org.lwjgl.glfw.GLFW;
  * assemblé à 300 m du joueur ; K sans bloc visé ouvre la liste des drones ; un clic sur la ligne prend les commandes. La caméra passe
  * à l'œil de la commande à distance, à plus de 250 m du corps, avec le panneau du drone. 40 ticks de ZQSD et Espace : le drone
  * bouge, le corps non (serveur). F5 : orbite autour du drone. Maj : fin de session des deux côtés, centre de suivi du serveur rendu
- * au chunk du corps. Budget du fournisseur de cadre : médiane ≤ {@value #FRAME_BUDGET_MICROS} µs par image.
+ * au chunk du corps. Budget du fournisseur de cadre : médiane ≤ {@value #FRAME_BUDGET_MICROS} µs par image en régime établi, jugée en
+ * dernier (un dépassement ne cache pas la fin de session).
  */
 public class RemoteViewClientGameTest implements FabricClientGameTest {
 	/** Budget du fournisseur « vue déportée » par image (médiane), µs (référence : 11,6 µs pour l'orbite au poste). */
 	static final double FRAME_BUDGET_MICROS = 15.0;
+	/** Séries de 256 images avant la mesure, comme pour l'orbite au poste ({@link CameraOrbitClientGameTest}) : le JIT a fini. */
+	private static final int WARMUP_ROUNDS = 24;
 	/** Le drone est construit à ce z (le corps reste en z = 6) : 306 m. */
 	private static final int DRONE_Z = -300;
 	private static final BlockPos BODY = new BlockPos(0, -57, 6);
@@ -164,12 +167,15 @@ public class RemoteViewClientGameTest implements FabricClientGameTest {
 			context.runOnClient(minecraft -> minecraft.options.setCameraType(CameraType.FIRST_PERSON));
 			context.waitTicks(3);
 
-			RemoteFrame.Stats stats = context.computeOnClient(minecraft -> RemoteFrame.stats());
+			RemoteFrame.Stats cold = context.computeOnClient(minecraft -> RemoteFrame.stats());
+			for (int round = 0; round < WARMUP_ROUNDS; round++) {
+				measure(context);
+			}
+			RemoteFrame.Stats stats = measure(context);
 			double p50 = stats.p50Nanos() / 1000.0;
-			log(String.format(Locale.ROOT, "fournisseur de cadre : %d images, médiane %.2f µs, maximum %.2f µs (budget %.0f µs)", stats.frames(),
-				p50, stats.maxNanos() / 1000.0, FRAME_BUDGET_MICROS));
-			expect(stats.frames() >= 20, "trop peu d'images mesurées : " + stats.frames());
-			expect(p50 <= FRAME_BUDGET_MICROS, "fournisseur de cadre trop lent : médiane " + p50 + " µs > " + FRAME_BUDGET_MICROS + " µs");
+			log(String.format(Locale.ROOT, "fournisseur de cadre : premières images, médiane %.2f µs (%d) ; après %d séries de 256 : %d images, "
+				+ "médiane %.2f µs, maximum %.2f µs (budget %.0f µs)", cold.p50Nanos() / 1000.0, cold.frames(), WARMUP_ROUNDS, stats.frames(), p50,
+				stats.maxNanos() / 1000.0, FRAME_BUDGET_MICROS));
 
 			// Maj : fin de session, caméra et centre de suivi rendus au corps.
 			context.getInput().pressKey(options -> options.keyShift);
@@ -188,7 +194,15 @@ public class RemoteViewClientGameTest implements FabricClientGameTest {
 			expect(back == null, back);
 			Shots.take(context, "remote_05_retour");
 			server.runCommand("forceload remove all");
+			expect(p50 <= FRAME_BUDGET_MICROS, "fournisseur de cadre trop lent : médiane " + p50 + " µs > " + FRAME_BUDGET_MICROS + " µs");
 		}
+	}
+
+	/** Durées du fournisseur de cadre sur 256 images neuves. */
+	private static RemoteFrame.Stats measure(ClientGameTestContext context) {
+		context.runOnClient(minecraft -> RemoteFrame.resetStats());
+		context.waitFor(minecraft -> RemoteFrame.stats().frames() >= 256, 400);
+		return context.computeOnClient(minecraft -> RemoteFrame.stats());
 	}
 
 	/** K sans bloc visé : écran des commandes à distance, liste reçue avec au moins une ligne chargée. */

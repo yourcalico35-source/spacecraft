@@ -15,6 +15,7 @@ import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.grid.gas.GasType;
 import com.spacecraft.grid.staticgrid.StaticGridManager;
 import com.spacecraft.logic.GridOwners;
+import com.spacecraft.shield.ShieldGuard;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.interact.ShipProtection;
@@ -127,6 +128,14 @@ public final class CrashBlasts {
 		boolean tryReserve(Kind kind);
 
 		void push(Blast blast);
+
+		/**
+		 * Armes coupées, celui qui répond des explosions de la file envers le seul vaisseau accidenté, à la place de leur responsable : ce
+		 * vaisseau n'est plus épargné par les suites d'un éperonnage ancien ({@code GridDamage}). Null : le responsable, comme pour tous.
+		 */
+		default @Nullable Shooter answersForOrigin() {
+			return null;
+		}
 	}
 
 	/**
@@ -380,10 +389,11 @@ public final class CrashBlasts {
 
 	/**
 	 * Fait exploser {@code blast}. {@code origin} : vaisseau accidenté ; {@code rammer} : son éperonneur (null : aucun), tous deux
-	 * toujours abîmés ; {@code shooter} : responsable des dégâts aux tiers ; {@code queue} : file du choc, dont le plafond compte les
-	 * blocs volatils que cette explosion détruit. Bloc volatil détruit par une arme ({@link WeaponBlasts}) : {@code origin} et
-	 * {@code rammer} nuls, tous les vaisseaux relèvent des règles des armes avec le tireur. Lance-missiles : tout de suite
-	 * ({@link #explodeNow}) ; réservoir ou réacteur : remis à {@link BlastJobs} (détonation en fin de tick, dégâts en tranches).
+	 * abîmés sans autre règle, sauf épargnés, armes coupées ({@link BlastJobs#spared}) ; {@code shooter} : responsable des dégâts aux
+	 * tiers ; {@code queue} : file du choc, dont le plafond compte les blocs volatils que cette explosion détruit. Bloc
+	 * volatil détruit par une arme ({@link WeaponBlasts}) : {@code origin} et {@code rammer} nuls, tous les vaisseaux relèvent des
+	 * règles des armes avec le tireur. Lance-missiles : tout de suite ({@link #explodeNow}) ; réservoir ou réacteur : remis à
+	 * {@link BlastJobs} (détonation en fin de tick, dégâts en tranches).
 	 */
 	public static void explode(ServerLevel level, @Nullable ShipEntity origin, @Nullable ShipEntity rammer, Shooter shooter, Blast blast,
 		BlastQueue queue) {
@@ -402,6 +412,7 @@ public final class CrashBlasts {
 	static void explodeNow(ServerLevel level, @Nullable ShipEntity origin, @Nullable ShipEntity rammer, Shooter shooter, Blast blast,
 		BlastQueue queue) {
 		recordDetonation(blast);
+		Shooter liable = BlastJobs.liable(level, shooter, blast);
 		Vec3 center = blast.center();
 		double radius = blast.radius();
 		double reach = ExplosionDamage.reach(radius);
@@ -410,19 +421,20 @@ public final class CrashBlasts {
 			if (ship.isRemoved() || ship.isUnreadable()) {
 				continue;
 			}
-			boolean own = ship == origin || ship == rammer;
-			if (own || WeaponRules.mayDamageShip(level, shooter, ship)) {
-				damageShip(level, ship, own, center, radius, reach, shooter, queue);
+			Shooter answering = ship == origin && queue.answersForOrigin() != null ? queue.answersForOrigin() : liable;
+			boolean own = (ship == origin || ship == rammer) && !BlastJobs.spared(level, answering, ship);
+			if (own || WeaponRules.mayDamageShip(level, shooter, answering, ship)) {
+				damageShip(level, ship, own, blast.carrier(), center, radius, reach, shooter, queue);
 			}
 		}
 		// Audit 4.B7 : les blocs de station suivent le réglage des armes, comme les vaisseaux tiers ci-dessus.
 		if (WeaponSettings.damageShips && WeaponRules.accountable(level, shooter)) {
-			damageWorld(level, center, radius, reach, shooter, queue);
+			damageWorld(level, center, radius, reach, shooter, liable, queue);
 		}
 		// Entités, son et particules : explosion vanilla sans effet sur les blocs (terrain intact, crochet C5 inactif), objets au sol épargnés ;
 		// audit 4.C1 : entités filtrées par les règles des dégâts physiques, attaquant le déclencheur seulement.
-		level.explode(null, level.damageSources().explosion(null, shooter.attacker(level)), BlastJobs.sparingItems(level, shooter, blast), center.x,
-			center.y, center.z, blast.radius(), false, Level.ExplosionInteraction.NONE);
+		ModExplosions.explode(level, null, level.damageSources().explosion(null, shooter.attacker(level)), BlastJobs.sparingItems(level, shooter, blast),
+			center, blast.radius(), Level.ExplosionInteraction.NONE);
 		if (radius >= 2.0) {
 			// Une explosion sans effet sur les blocs est « petite » pour vanilla : la grande gerbe est envoyée à part.
 			level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, true, false, center.x, center.y, center.z, 1, 0.0, 0.0, 0.0, 0.0);
@@ -505,8 +517,8 @@ public final class CrashBlasts {
 	 * Blocs constructibles du vaisseau dans la sphère, case locale par case locale (explosion immédiate) ; hors vaisseau « soi », chunk
 	 * chargé et protections du monde.
 	 */
-	private static void damageShip(ServerLevel level, ShipEntity ship, boolean own, Vec3 center, double radius, double reach, Shooter shooter,
-			BlastQueue queue) {
+	private static void damageShip(ServerLevel level, ShipEntity ship, boolean own, @Nullable ShipEntity carrier, Vec3 center, double radius,
+			double reach, Shooter shooter, BlastQueue queue) {
 		GridContext context = ship.gridContext();
 		if (context == null) {
 			return;
@@ -514,6 +526,7 @@ public final class CrashBlasts {
 		List<BlockPos> targets = new ArrayList<>();
 		List<Float> amounts = new ArrayList<>();
 		collectShipCells(ship, center, radius, reach, 0.0F, targets, amounts);
+		Vec3 local = ship.getTransform().toLocal(center);
 		for (int i = 0; i < targets.size(); i++) {
 			BlockPos pos = targets.get(i);
 			if (!own) {
@@ -522,7 +535,10 @@ public final class CrashBlasts {
 					continue;
 				}
 			}
-			float amount = amounts.get(i);
+			float amount = ShieldGuard.blast(ship, carrier, local, amounts.get(i));
+			if (amount <= 0.0F) {
+				continue;
+			}
 			// Volatil qui va céder : explosion réservée dans le plafond du choc, contenu consommé (sinon lâché comme d'habitude).
 			Blast chained = prepare(context, pos, amount, () -> queue, false);
 			ConstructionRules.DamageResult result = ConstructionService.damage(context, pos, amount, level.getRandom(),
@@ -535,17 +551,19 @@ public final class CrashBlasts {
 
 	/**
 	 * Blocs constructibles du monde (stations) de la sphère, chunks déjà chargés seulement (explosion immédiate) : protections du monde
-	 * bloc par bloc ; un réacteur armé qui cède explose
-	 * à son tour, dans {@code queue} (réservoirs et lance-missiles de station : pas d'explosion, comme avant).
+	 * bloc par bloc, base d'un autre joueur épargnée quand les armes sont coupées ({@code liable} : {@link BlastJobs#liable}) ; un
+	 * réacteur armé qui cède explose à son tour, dans {@code queue} (réservoirs et lance-missiles de station : pas d'explosion, comme
+	 * avant).
 	 */
-	private static void damageWorld(ServerLevel level, Vec3 center, double radius, double reach, Shooter shooter, BlastQueue queue) {
+	private static void damageWorld(ServerLevel level, Vec3 center, double radius, double reach, Shooter shooter, Shooter liable,
+			BlastQueue queue) {
 		StaticGridManager manager = StaticGridManager.get(level);
 		List<BlockPos> targets = new ArrayList<>();
 		List<Float> amounts = new ArrayList<>();
 		collectWorldCells(level, center, radius, reach, 0.0F, targets, amounts);
 		for (int i = 0; i < targets.size(); i++) {
 			BlockPos pos = targets.get(i);
-			if (shooter.mayBreakAt(level, pos)) {
+			if (WeaponRules.mayDamageStation(level, liable, pos) && shooter.mayBreakAt(level, pos)) {
 				GridContext context = manager.contextAt(pos);
 				Blast blast = prepare(context, pos, amounts.get(i), () -> queue, true);
 				ConstructionRules.DamageResult result = ConstructionService.damage(context, pos, amounts.get(i), level.getRandom(),

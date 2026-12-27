@@ -7,6 +7,8 @@ import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.blockentity.SolarPanelBlockEntity;
 import com.spacecraft.content.blockentity.life.MedicalRoomBlockEntity;
 import com.spacecraft.core.definition.BlockDefinitions;
+import com.spacecraft.grid.construction.BuildStage;
+import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.registry.ModAttachments;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.ship.ShipEntity;
@@ -76,7 +78,7 @@ public class RespawnMoveGameTests {
 		players.clear();
 	}
 
-	/** Pont 3 × 3, station au bord sud face au nord, batterie chargée à côté. */
+	/** Pont 3 × 3, station au bord sud face au nord, batterie chargée à côté (à l'ouest si la station occupe la case à l'est). */
 	static void deck(GameTestHelper helper, BlockState station) {
 		for (int x = 2; x <= 4; x++) {
 			for (int z = 2; z <= 4; z++) {
@@ -84,8 +86,9 @@ public class RespawnMoveGameTests {
 			}
 		}
 		helper.setBlock(STATION, station);
-		helper.setBlock(STATION.east(), ModBlocks.BATTERY);
-		helper.getBlockEntity(STATION.east(), BatteryBlockEntity.class).setStored(BlockDefinitions.BATTERY.capacityMWh());
+		BlockPos battery = helper.getBlockState(STATION.east()).isAir() ? STATION.east() : STATION.west();
+		helper.setBlock(battery, ModBlocks.BATTERY);
+		helper.getBlockEntity(battery, BatteryBlockEntity.class).setStored(BlockDefinitions.BATTERY.capacityMWh());
 	}
 
 	static ShipEntity assemble(GameTestHelper helper, BlockPos absolute) {
@@ -145,10 +148,11 @@ public class RespawnMoveGameTests {
 			label + " : configuration réécrite en " + worldCell + " : " + config);
 	}
 
-	/** Station du monde de ce type autour de la zone du test. */
+	/** Station du monde de ce type autour de la zone du test (sa case principale). */
 	private static BlockPos placed(GameTestHelper helper, BlockState station) {
 		for (BlockPos pos : BlockPos.betweenClosed(helper.absolutePos(new BlockPos(-2, 0, -2)), helper.absolutePos(new BlockPos(9, 5, 9)))) {
-			if (helper.getLevel().getBlockState(pos).is(station.getBlock())) {
+			BlockState state = helper.getLevel().getBlockState(pos);
+			if (state.is(station.getBlock()) && !MultiCellBlock.isSecondary(state)) {
 				return pos.immutable();
 			}
 		}
@@ -217,6 +221,12 @@ public class RespawnMoveGameTests {
 	@GameTest(maxTicks = 40, environment = TopologyTests.NO_GRAVITY)
 	public void medicalRoomLinkFollowsTheConversions(GameTestHelper helper) {
 		follow(helper, ROOM);
+	}
+
+	/** Salle médicale à sa vraie taille : même suivi, toujours devant sa case principale. */
+	@GameTest(maxTicks = 40, environment = TopologyTests.NO_GRAVITY)
+	public void sizedMedicalRoomLinkFollowsTheConversions(GameTestHelper helper) {
+		follow(helper, Footprints.mainState(ModBlocks.MEDICAL_ROOM_2X1X2, ShapeOrientation.NORTH_UP, BuildStage.COMPLETE));
 	}
 
 	@GameTest(maxTicks = 40, environment = TopologyTests.NO_GRAVITY)

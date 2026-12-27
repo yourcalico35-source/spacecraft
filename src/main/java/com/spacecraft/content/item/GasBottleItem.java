@@ -4,13 +4,13 @@ import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.grid.gas.GasPool;
 import com.spacecraft.grid.gas.GasType;
 import com.spacecraft.registry.ModDataComponents;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.survival.SuitService;
 import java.util.Locale;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -63,7 +63,7 @@ public class GasBottleItem extends Item {
 	public static double fillFrom(ItemStack stack, GasPool pool, Player player) {
 		double taken = fill(stack, pool, capacity());
 		if (taken > 0.0) {
-			player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 0.8F, 1.0F);
+			SESound.GAS_BOTTLE_FILL.play(player.level(), null, player.position(), SoundSource.PLAYERS);
 		}
 		return taken;
 	}
@@ -102,7 +102,7 @@ public class GasBottleItem extends Item {
 				return InteractionResult.FAIL;
 			}
 			setLitres(stack, litres - moved);
-			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOTTLE_EMPTY, SoundSource.PLAYERS, 0.8F, 1.0F);
+			SESound.GAS_BOTTLE_EMPTY.play(level, null, player.position(), SoundSource.PLAYERS);
 		}
 		return InteractionResult.SUCCESS;
 	}

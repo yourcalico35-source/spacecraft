@@ -1,10 +1,14 @@
 package com.spacecraft.client.screen;
 
+import com.spacecraft.client.logic.ClientBlockScreens;
+import com.spacecraft.client.logic.SettingsCopyBar;
 import com.spacecraft.content.menu.TransmitterMenu;
 import com.spacecraft.core.PowerFormat;
 import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.gps.GpsNames;
+import com.spacecraft.network.payload.BlockSettingsPayload;
 import com.spacecraft.network.payload.TransmitterConfigPayload;
+import com.spacecraft.registry.SESound;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
@@ -12,17 +16,18 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Écran d'un émetteur GPS (P6B_DESIGN §7) : nom (celui du vaisseau à bord), portée réglable par pas de 50 m (×10 avec
  * Maj), marche/arrêt, état et puissance demandée. Les réglages partent par {@link TransmitterConfigPayload} : le nom au
- * bouton « Appliquer » ou à Entrée, la portée et la marche aussitôt.
+ * bouton « Appliquer » ou à Entrée, la portée et la marche aussitôt. « Copier » et « Coller » ({@link SettingsCopyBar}) en bas, leur
+ * bandeau à la place de l'état et du libellé du nom.
  */
-public class TransmitterScreen extends SEScreen<TransmitterMenu> {
+public class TransmitterScreen extends SEScreen<TransmitterMenu> implements SettingsCopyBar.Host {
 	private static final int WIDTH = 176;
-	private static final int HEIGHT = 112;
+	private static final int HEIGHT = 128;
 	private static final int NAME_Y = 41;
 	private static final int RANGE_Y = 60;
 	private static final int MINUS_X = 92;
@@ -35,12 +40,15 @@ public class TransmitterScreen extends SEScreen<TransmitterMenu> {
 	private static final int TOGGLE_X = 8;
 	private static final int APPLY_X = WIDTH - 8 - BUTTON_WIDTH;
 
+	private final SettingsCopyBar settings;
 	private EditBox name;
 	/** Portée demandée en attendant la confirmation du serveur (−1 : celle du menu). */
 	private int pendingRange = -1;
 
 	public TransmitterScreen(TransmitterMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, WIDTH, HEIGHT);
+		settings = new SettingsCopyBar(menu.containerId, WIDTH - 8 - SettingsCopyBar.WIDTH, BUTTON_Y + BUTTON_HEIGHT + 4,
+			new SettingsCopyBar.NoticeArea(4, 17, WIDTH - 8, 2));
 	}
 
 	@Override
@@ -55,6 +63,22 @@ public class TransmitterScreen extends SEScreen<TransmitterMenu> {
 	@Override
 	protected void setInitialFocus() {
 		setInitialFocus(name);
+	}
+
+	@Override
+	public SettingsCopyBar settingsCopy() {
+		return settings;
+	}
+
+	@Override
+	public int stateContainerId() {
+		return menu.containerId;
+	}
+
+	@Override
+	public void removed() {
+		super.removed();
+		ClientBlockScreens.forget(menu.containerId);
 	}
 
 	@Override
@@ -80,6 +104,7 @@ public class TransmitterScreen extends SEScreen<TransmitterMenu> {
 		button(graphics, PLUS_X, RANGE_Y, STEP_SIZE, STEP_HEIGHT, mouseX, mouseY, false);
 		button(graphics, TOGGLE_X, BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT, mouseX, mouseY, menu.active());
 		button(graphics, APPLY_X, BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT, mouseX, mouseY, false);
+		settings.extract(graphics, font, leftPos, topPos, mouseX, mouseY);
 	}
 
 	@Override
@@ -97,9 +122,11 @@ public class TransmitterScreen extends SEScreen<TransmitterMenu> {
 			status = Component.translatable("gui.spacecraft.transmitter.unpowered");
 			color = BAD;
 		}
-		graphics.text(font, status, 8, 19, color, false);
-		graphics.text(font, Component.translatable(menu.opening().onShip() ? "gui.spacecraft.transmitter.ship_name" : "gui.spacecraft.transmitter.name"),
-			8, 31, TEXT_DIM, false);
+		if (!settings.showsNotice()) {
+			graphics.text(font, status, 8, 19, color, false);
+			graphics.text(font, Component.translatable(menu.opening().onShip() ? "gui.spacecraft.transmitter.ship_name" : "gui.spacecraft.transmitter.name"),
+				8, 31, TEXT_DIM, false);
+		}
 		graphics.text(font, Component.translatable("gui.spacecraft.transmitter.range"), 8, RANGE_Y + 2, TEXT, false);
 		String value = range() + " m";
 		int center = (MINUS_X + STEP_SIZE + PLUS_X) / 2;
@@ -114,6 +141,9 @@ public class TransmitterScreen extends SEScreen<TransmitterMenu> {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (settings.mouseClicked(event, this::beforeCopy)) {
+			return true;
+		}
 		if (event.button() == 0) {
 			int step = BlockDefinitions.TRANSMITTER_RANGE_STEP * (event.hasShiftDown() ? 10 : 1);
 			if (inArea(MINUS_X, RANGE_Y, STEP_SIZE, STEP_HEIGHT, event.x(), event.y())) {
@@ -132,6 +162,12 @@ public class TransmitterScreen extends SEScreen<TransmitterMenu> {
 		return super.mouseClicked(event, doubleClick);
 	}
 
+	/** « Coller » : la portée affichée est de nouveau celle du serveur, pas la dernière demandée ici. */
+	private @Nullable Component beforeCopy(BlockSettingsPayload.Op op) {
+		pendingRange = -1;
+		return null;
+	}
+
 	@Override
 	public boolean keyPressed(KeyEvent event) {
 		if (event.isEscape()) {
@@ -148,7 +184,7 @@ public class TransmitterScreen extends SEScreen<TransmitterMenu> {
 	private boolean send(int range, boolean enabled) {
 		pendingRange = range;
 		if (minecraft != null) {
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SESound.UI_CLICK.event(), 1.0F));
 		}
 		if (ClientPlayNetworking.canSend(TransmitterConfigPayload.TYPE)) {
 			ClientPlayNetworking.send(new TransmitterConfigPayload(menu.containerId, name.getValue(), range, enabled));

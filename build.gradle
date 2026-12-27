@@ -77,6 +77,12 @@ if (project.hasProperty('clientTests')) {
 	}
 }
 
+// Un test client en échec n'ouvre pas la fenêtre « Minecraft has crashed! » de Fabric Loader : elle surgissait sur l'écran du joueur et
+// retenait la tâche jusqu'à ce qu'il la ferme. L'erreur reste dans le journal.
+tasks.matching { it.name == 'runClientGameTest' }.configureEach {
+	jvmArgs '-Dfabric.noGui=true'
+}
+
 // Arguments JVM facultatifs du client de test, séparés par des virgules (ou des espaces) : mesures des micro-saccades avec le
 // tas du joueur et la campagne complète, `-PclientJvmArgs=-Xmx20000m,-Xms256m,-Dspacecraft.stutterFull=true`.
 if (project.hasProperty('clientJvmArgs')) {

@@ -28,7 +28,8 @@ import net.minecraft.world.entity.LivingEntity;
  *       porteur, station où il est amarré (grille statique d'un connecteur du monde) et, par elle, les autres vaisseaux amarrés à la même
  *       station. Ils passent par les règles des armes sans l'exclusion de la construction
  *       ({@link WeaponRules#mayDamageShipOfAnyConstruct}, {@link WeaponRules#mayDamageWorldBlockOfAnyConstruct}) : tireur responsable,
- *       alliance et tir ami, {@code spacecraft:break_others_property}, protections du monde ({@link Shooter#mayBreakAt}) ; s'amarrer
+ *       alliance et tir ami, {@code spacecraft:break_others_property}, biens d'autrui épargnés quand les armes sont coupées
+ *       ({@link WeaponRules#sparesOthers}), protections du monde ({@link Shooter#mayBreakAt}) ; s'amarrer
  *       à une station publique ou revendiquée n'ouvre aucun droit. La règle {@code spacecraft:weapon_block_damage} ne compte pas pour les
  *       flammes.</li>
  *   <li><b>Terrain</b> (blocs vanilla du monde) : tireur tenu de répondre de ses actes ({@link WeaponRules#accountable}) ; D1

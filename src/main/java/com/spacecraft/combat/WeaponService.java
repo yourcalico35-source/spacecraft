@@ -12,6 +12,7 @@ import com.spacecraft.logic.PropertyRegistry;
 import com.spacecraft.network.payload.TurretStatePayload;
 import com.spacecraft.network.payload.WeaponFirePayload;
 import com.spacecraft.registry.ModBlockEntities;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.remote.RemoteView;
 import com.spacecraft.ship.ShipEntity;
 import java.util.ArrayList;
@@ -35,7 +36,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -76,6 +76,7 @@ public final class WeaponService {
 		final Set<MissileEntity> missiles = new LinkedHashSet<>();
 		final List<PendingShot> shots = new ArrayList<>();
 		final List<PendingTurret> turrets = new ArrayList<>();
+		final ShotSounds shotSounds = new ShotSounds();
 		/** Missiles en vol (suivis au dernier tick), pour le plafond. */
 		int missileCount;
 		/** Multijoueur (audit 5.B2) : dernier tick où chaque propriétaire a voulu tirer, propriétaires concurrents de ce tick. */
@@ -299,39 +300,41 @@ public final class WeaponService {
 	 * d'une tourelle est réglée). La munition est déjà consommée par l'appelant.
 	 */
 	static void fire(ServerLevel level, GridContext context, AbstractWeaponBlockEntity weapon, Vec3 muzzle, Vec3 dir, Shooter shooter) {
-		fire(level, context, weapon, muzzle, dir, shooter, null);
+		fire(level, context, weapon, muzzle, muzzle, dir, shooter, null);
 	}
 
 	/**
-	 * Comme {@link #fire(ServerLevel, GridContext, AbstractWeaponBlockEntity, Vec3, Vec3, Shooter)} ; un missile suit la cible
-	 * {@code guidance} (tourelle lance-missiles, null : non guidé). Rend le missile lancé, ou null (balle, ou missile refusé par
-	 * le niveau).
+	 * Comme {@link #fire(ServerLevel, GridContext, AbstractWeaponBlockEntity, Vec3, Vec3, Shooter)} ; le projectile part de
+	 * {@code start} (grille), devant la bouche {@code muzzle} quand celle-ci est dans l'empreinte de l'arme : flamme, fumée, traceur et
+	 * son restent à la bouche. Un missile suit la cible {@code guidance} (tourelle lance-missiles, null : non guidé). Rend le missile
+	 * lancé, ou null (balle, ou missile refusé par le niveau).
 	 */
-	static @Nullable MissileEntity fire(ServerLevel level, GridContext context, AbstractWeaponBlockEntity weapon, Vec3 muzzle, Vec3 dir,
+	static @Nullable MissileEntity fire(ServerLevel level, GridContext context, AbstractWeaponBlockEntity weapon, Vec3 start, Vec3 muzzle, Vec3 dir,
 		Shooter shooter, TurretTargeting.@Nullable Target guidance) {
 		var definition = weapon.definition();
 		double range = weapon.shotRange();
+		Vec3 worldStart = context.toWorld(start);
 		Vec3 worldMuzzle = context.toWorld(muzzle);
 		Vec3 worldDir = context.toWorldDir(dir).normalize();
-		Vec3 inherited = WeaponGeometry.pointVelocity(context, muzzle);
+		Vec3 inherited = WeaponGeometry.pointVelocity(context, start);
 		Vec3 aimed = Spread.disperse(worldDir, Math.toRadians(definition.spreadDeg()), level.getRandom());
 		Vec3 velocity = inherited.add(aimed.scale(definition.muzzleSpeed()));
 		LevelState state = state(level);
 		boolean missile = weapon.kind().firesMissiles();
 		MissileEntity launched = null;
 		if (missile) {
-			launched = MissileEntity.launch(level, worldMuzzle, velocity, definition, shooter, range, guidance);
+			launched = MissileEntity.launch(level, worldStart, velocity, definition, shooter, range, guidance);
 			if (launched == null) {
 				return null;
 			}
-			level.playSound(null, worldMuzzle.x, worldMuzzle.y, worldMuzzle.z, SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.BLOCKS, 2.0F, 0.6F);
+			SESound.MISSILE_LAUNCH.play(level, null, worldMuzzle, SoundSource.BLOCKS);
 		} else {
-			if (!state.bullets.add(worldMuzzle, velocity, definition, shooter, range)) {
+			if (!state.bullets.add(worldStart, velocity, definition, shooter, range)) {
 				return null;
 			}
-			if (weapon.shotsFired() % 2 == 0) {
-				level.playSound(null, worldMuzzle.x, worldMuzzle.y, worldMuzzle.z, SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.BLOCKS, 1.2F,
-					1.7F + level.getRandom().nextFloat() * 0.2F);
+			if (weapon.takeShotSound(level.getGameTime()) && state.shotSounds.admit(level.getGameTime(), worldMuzzle)) {
+				// Le fichier porte deux coups. SESound.GATLING_FAR (128 blocs) reste sans appel.
+				SESound.GATLING.play(level, null, worldMuzzle, SoundSource.BLOCKS);
 			}
 		}
 		int shipId = context.ship().orElse(null) instanceof ShipEntity ship ? ship.getId() : WeaponFirePayload.WORLD;

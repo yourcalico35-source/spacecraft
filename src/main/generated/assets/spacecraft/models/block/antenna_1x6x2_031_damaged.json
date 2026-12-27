@@ -1,0 +1,17 @@
+{
+  "parent": "spacecraft:block/template_antenna_1x6x2_031",
+  "textures": {
+    "coffre": "spacecraft:block/antenna_coffre_damaged",
+    "common": "spacecraft:block/machine_parts_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "radio": "spacecraft:block/antenna_radio_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_grate": "spacecraft:block/se_grate_damaged",
+    "se_hazard": "spacecraft:block/se_hazard_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged"
+  }
+}

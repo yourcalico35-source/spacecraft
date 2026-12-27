@@ -20,6 +20,8 @@ public final class ProgramSettings {
 	public static int globalStepsPerTick = 100_000;
 	/** Actions au plus par exécution. */
 	public static int actionsPerRun = 64;
+	/** Écrans au plus écrits par exécution. */
+	public static int screensPerRun = 32;
 	public static int sourceMaxChars = 8_000;
 	public static int outputLines = 20;
 	/** Variables persistantes au plus par programme. */
@@ -55,6 +57,6 @@ public final class ProgramSettings {
 		ScriptLimits base = ScriptLimits.DEFAULT;
 		return new ScriptLimits(Math.max(1, sourceMaxChars), Math.max(1, sourceMaxLines), base.maxDepth(), base.maxExprHeight(), base.maxIdentifier(),
 			base.maxString(), base.maxVariables(), Math.max(0, persistMaxVars), Math.max(1, stepsPerRun), Math.max(0, actionsPerRun),
-			Math.max(1, memoryPerRun), base.maxList(), Math.max(1, outputLines), base.outputLineLength());
+			Math.max(1, memoryPerRun), base.maxList(), Math.max(1, outputLines), base.outputLineLength(), Math.max(0, screensPerRun));
 	}
 }

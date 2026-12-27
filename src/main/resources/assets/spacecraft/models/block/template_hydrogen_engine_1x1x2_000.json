@@ -1,0 +1,1840 @@
+{
+	"__comment": "Gabarit de la case 000 de hydrogen_engine_1x1x2, découpé par tools/multicell_models.py split depuis tools/maquettes/hydrogen_engine_1x1x2.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "semelle [000]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				2.5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13.5,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "joint creux [000]",
+			"from": [
+				0.5,
+				2.5,
+				0.5
+			],
+			"to": [
+				15.5,
+				3.5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0.5,
+						12.5,
+						15.5,
+						13.5
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0,
+						12.5,
+						15.5,
+						13.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0.5,
+						12.5,
+						16,
+						13.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "tablier [000]",
+			"from": [
+				0,
+				3.5,
+				0
+			],
+			"to": [
+				16,
+				4,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						16,
+						12.5
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						0,
+						12,
+						16,
+						12.5
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						12,
+						16,
+						12.5
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "fond avant [000]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				0.5,
+				5
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						0,
+						11,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "fond arrière [000]",
+			"from": [
+				0,
+				0,
+				11
+			],
+			"to": [
+				16,
+				0.5,
+				16
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						5
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "fond ouest [000]",
+			"from": [
+				0,
+				0,
+				5
+			],
+			"to": [
+				5,
+				0.5,
+				11
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						0,
+						5,
+						5,
+						11
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "fond est [000]",
+			"from": [
+				11,
+				0,
+				5
+			],
+			"to": [
+				16,
+				0.5,
+				11
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						11,
+						5,
+						16,
+						11
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "port du dessous [000]",
+			"from": [
+				5,
+				0,
+				5
+			],
+			"to": [
+				11,
+				0.5,
+				11
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "montant avant 1 [000]",
+			"from": [
+				0,
+				4,
+				0
+			],
+			"to": [
+				2,
+				13.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						2.5,
+						16,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						2.5,
+						2,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						13.5,
+						2.5,
+						16,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						2.5,
+						2.5,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "montant avant 2 [000]",
+			"from": [
+				14,
+				4,
+				0
+			],
+			"to": [
+				16,
+				13.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2.5,
+						2,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						14,
+						2.5,
+						16,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						13.5,
+						2.5,
+						16,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						2.5,
+						2.5,
+						12
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "montant de cloison 1 [000]",
+			"from": [
+				0,
+				4,
+				11.25
+			],
+			"to": [
+				2,
+				13.5,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						2.5,
+						16,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						2.5,
+						2,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3,
+						2.5,
+						4.75,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						11.25,
+						2.5,
+						13,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "montant de cloison 2 [000]",
+			"from": [
+				14,
+				4,
+				11.25
+			],
+			"to": [
+				16,
+				13.5,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2.5,
+						2,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						14,
+						2.5,
+						16,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3,
+						2.5,
+						4.75,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						11.25,
+						2.5,
+						13,
+						12
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "capot [000]",
+			"from": [
+				0,
+				13.5,
+				0
+			],
+			"to": [
+				16,
+				16,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						2.5
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						2.5
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3,
+						0,
+						16,
+						2.5
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						13,
+						2.5
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						13
+					],
+					"texture": "#se_plate",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						3,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "noyau de tête [000]",
+			"from": [
+				1.5,
+				4,
+				2.5
+			],
+			"to": [
+				14.5,
+				13.5,
+				12.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.5,
+						2.5,
+						14.5,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						1.5,
+						2.5,
+						14.5,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						3.5,
+						2.5,
+						13.5,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						2.5,
+						2.5,
+						12.5,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "port est [000]",
+			"from": [
+				14.5,
+				5,
+				5
+			],
+			"to": [
+				16,
+				11,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						7.5,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						7.5,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						6,
+						0,
+						7.5,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						7.5,
+						6
+					],
+					"texture": "#se_port"
+				}
+			}
+		},
+		{
+			"name": "port est, platine [000]",
+			"from": [
+				14.5,
+				4.5,
+				4.5
+			],
+			"to": [
+				15.5,
+				11.5,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0.5,
+						4.5,
+						1.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						14.5,
+						4.5,
+						15.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						4.5,
+						11.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						4.5,
+						15.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						14.5,
+						4.5,
+						15.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "port ouest [000]",
+			"from": [
+				0,
+				5,
+				5
+			],
+			"to": [
+				1.5,
+				11,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						7.5,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						7.5,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						6,
+						0,
+						7.5,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						7.5,
+						6
+					],
+					"texture": "#se_port"
+				}
+			}
+		},
+		{
+			"name": "port ouest, platine [000]",
+			"from": [
+				0.5,
+				4.5,
+				4.5
+			],
+			"to": [
+				1.5,
+				11.5,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14.5,
+						4.5,
+						15.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						0.5,
+						4.5,
+						1.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						4.5,
+						4.5,
+						11.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						4.5,
+						1.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						4.5,
+						1.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "lunette [000]",
+			"from": [
+				6.5,
+				7.75,
+				1.75
+			],
+			"to": [
+				13.5,
+				13.25,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6,
+						7,
+						11.5
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						13.5,
+						2.75,
+						14.25,
+						8.25
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						1.75,
+						2.75,
+						2.5,
+						8.25
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						6.5,
+						1.75,
+						13.5,
+						2.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						6.5,
+						13.5,
+						13.5,
+						14.25
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "écran [000]",
+			"from": [
+				7,
+				8.25,
+				1.5
+			],
+			"to": [
+				13,
+				12.75,
+				1.75
+			],
+			"light_emission": 10,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						4.5
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						0,
+						5,
+						4.5,
+						5.25
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						5,
+						4.5,
+						5.25
+					],
+					"texture": "#console",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						0,
+						5,
+						6,
+						5.25
+					],
+					"texture": "#console"
+				},
+				"down": {
+					"uv": [
+						0,
+						5,
+						6,
+						5.25
+					],
+					"texture": "#console"
+				}
+			}
+		},
+		{
+			"name": "jauge [000]",
+			"from": [
+				2.5,
+				9,
+				1.75
+			],
+			"to": [
+				6,
+				12.5,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						7,
+						0,
+						10.5,
+						3.5
+					],
+					"texture": "#console"
+				},
+				"east": {
+					"uv": [
+						13.5,
+						3.5,
+						14.25,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						1.75,
+						3.5,
+						2.5,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						2.5,
+						1.75,
+						6,
+						2.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						2.5,
+						13.5,
+						6,
+						14.25
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "pupitre [000]",
+			"from": [
+				2.5,
+				6.25,
+				1
+			],
+			"to": [
+				13.5,
+				7,
+				4.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7,
+					2.5
+				],
+				"axis": "x",
+				"angle": -25
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						2.5,
+						9,
+						13.5,
+						9.75
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						11.5,
+						9,
+						15,
+						9.75
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1,
+						9,
+						4.5,
+						9.75
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						11,
+						15.5
+					],
+					"texture": "#console"
+				},
+				"down": {
+					"uv": [
+						2.5,
+						11.5,
+						13.5,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "carter [000]",
+			"from": [
+				3.75,
+				4,
+				12.5
+			],
+			"to": [
+				12.25,
+				9.5,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						6.5,
+						3.5,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						6.5,
+						16,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						3.75,
+						12.5,
+						12.25,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "rang 1 [12.5] [000]",
+			"from": [
+				5.5,
+				7.5,
+				12.5
+			],
+			"to": [
+				10.5,
+				12,
+				16
+			],
+			"rotation": {
+				"origin": [
+					8,
+					6.5,
+					20
+				],
+				"axis": "z",
+				"angle": -40
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						10.25,
+						0,
+						13.75,
+						4.5
+					],
+					"texture": "#block"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						3.5,
+						4.5
+					],
+					"texture": "#block"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						12.5,
+						10.5,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "rang 2 [12.5] [000]",
+			"from": [
+				5.5,
+				7.5,
+				12.5
+			],
+			"to": [
+				10.5,
+				12,
+				16
+			],
+			"rotation": {
+				"origin": [
+					8,
+					6.5,
+					20
+				],
+				"axis": "z",
+				"angle": 40
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						10.25,
+						0,
+						13.75,
+						4.5
+					],
+					"texture": "#block"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						3.5,
+						4.5
+					],
+					"texture": "#block"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						12.5,
+						10.5,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "culasse 1 1 [000]",
+			"from": [
+				5,
+				12,
+				13
+			],
+			"to": [
+				11,
+				15,
+				15.75
+			],
+			"rotation": {
+				"origin": [
+					8,
+					6.5,
+					20
+				],
+				"axis": "z",
+				"angle": -40
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						5.5,
+						8.5,
+						11.5,
+						11.5
+					],
+					"texture": "#block"
+				},
+				"south": {
+					"uv": [
+						5.5,
+						8.5,
+						11.5,
+						11.5
+					],
+					"texture": "#block"
+				},
+				"east": {
+					"uv": [
+						12,
+						5,
+						14.75,
+						8
+					],
+					"texture": "#block"
+				},
+				"west": {
+					"uv": [
+						12,
+						5,
+						14.75,
+						8
+					],
+					"texture": "#block"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						5,
+						11.5,
+						7.75
+					],
+					"texture": "#block"
+				},
+				"down": {
+					"uv": [
+						5,
+						0.25,
+						11,
+						3
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "culasse 1 2 [000]",
+			"from": [
+				5,
+				12,
+				13
+			],
+			"to": [
+				11,
+				15,
+				15.75
+			],
+			"rotation": {
+				"origin": [
+					8,
+					6.5,
+					20
+				],
+				"axis": "z",
+				"angle": 40
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						5.5,
+						8.5,
+						11.5,
+						11.5
+					],
+					"texture": "#block"
+				},
+				"south": {
+					"uv": [
+						5.5,
+						8.5,
+						11.5,
+						11.5
+					],
+					"texture": "#block"
+				},
+				"east": {
+					"uv": [
+						12,
+						5,
+						14.75,
+						8
+					],
+					"texture": "#block"
+				},
+				"west": {
+					"uv": [
+						12,
+						5,
+						14.75,
+						8
+					],
+					"texture": "#block"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						5,
+						11.5,
+						7.75
+					],
+					"texture": "#block"
+				},
+				"down": {
+					"uv": [
+						5,
+						0.25,
+						11,
+						3
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "faisceau du radiateur, morceau 000 [000]",
+			"from": [
+				5,
+				11.5,
+				14.5
+			],
+			"to": [
+				11,
+				15.25,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0.75,
+						1.5,
+						4.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						14.5,
+						0.75,
+						16,
+						4.5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						0,
+						6.5,
+						1.5
+					],
+					"texture": "#cooler"
+				},
+				"down": {
+					"uv": [
+						5,
+						0,
+						11,
+						1.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "boîte à eau avant [000]",
+			"from": [
+				4.5,
+				11.25,
+				13
+			],
+			"to": [
+				11.5,
+				16,
+				14.75
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4.5,
+						0,
+						11.5,
+						4.75
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						1.25,
+						0,
+						3,
+						4.75
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						13,
+						0,
+						14.75,
+						4.75
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						13,
+						11.5,
+						14.75
+					],
+					"texture": "#se_chrome",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						1.25,
+						11.5,
+						3
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "collecteur 1 [000]",
+			"from": [
+				13.6701,
+				5.85,
+				13.25
+			],
+			"to": [
+				14.8299,
+				8.65,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						11.1598,
+						2.8
+					],
+					"texture": "#cooler"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						2.75,
+						2.1598
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						12.75,
+						1,
+						15.5,
+						2.1598
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "collecteur 2 [13.25] [000]",
+			"from": [
+				13.6701,
+				5.85,
+				13.25
+			],
+			"to": [
+				14.8299,
+				8.65,
+				16
+			],
+			"rotation": {
+				"origin": [
+					14.25,
+					7.25,
+					13.25
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						11.1598,
+						2.8
+					],
+					"texture": "#cooler"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						2.75,
+						2.1598
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						12.75,
+						1,
+						15.5,
+						2.1598
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "collecteur 3 [13.25] [000]",
+			"from": [
+				13.6701,
+				5.85,
+				13.25
+			],
+			"to": [
+				14.8299,
+				8.65,
+				16
+			],
+			"rotation": {
+				"origin": [
+					14.25,
+					7.25,
+					13.25
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						11.1598,
+						2.8
+					],
+					"texture": "#cooler"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						2.75,
+						2.1598
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						12.75,
+						1,
+						15.5,
+						2.1598
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "collecteur 4 [13.25] [000]",
+			"from": [
+				13.6701,
+				5.85,
+				13.25
+			],
+			"to": [
+				14.8299,
+				8.65,
+				16
+			],
+			"rotation": {
+				"origin": [
+					14.25,
+					7.25,
+					13.25
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						11.1598,
+						2.8
+					],
+					"texture": "#cooler"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						2.75,
+						2.1598
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						12.75,
+						1,
+						15.5,
+						2.1598
+					],
+					"texture": "#se_copper",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "tubulure 1 [000]",
+			"from": [
+				11.75,
+				7,
+				13.6
+			],
+			"to": [
+				13.75,
+				8.5,
+				15.1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2.25,
+						7.5,
+						4.25,
+						9
+					],
+					"texture": "#se_copper"
+				},
+				"south": {
+					"uv": [
+						11.75,
+						7.5,
+						13.75,
+						9
+					],
+					"texture": "#se_copper"
+				},
+				"up": {
+					"uv": [
+						11.75,
+						13.6,
+						13.75,
+						15.1
+					],
+					"texture": "#se_copper"
+				},
+				"down": {
+					"uv": [
+						11.75,
+						0.9,
+						13.75,
+						2.4
+					],
+					"texture": "#se_copper"
+				}
+			}
+		},
+		{
+			"name": "rampe d'hydrogène, morceau 000 [000]",
+			"from": [
+				0.75,
+				7,
+				12.75
+			],
+			"to": [
+				2.25,
+				8.5,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						11.5,
+						12,
+						14.75,
+						13.5
+					],
+					"texture": "#block"
+				},
+				"west": {
+					"uv": [
+						0,
+						12,
+						3.25,
+						13.5
+					],
+					"texture": "#block"
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						3.25,
+						13.5
+					],
+					"texture": "#block",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						11.5,
+						12,
+						14.75,
+						13.5
+					],
+					"texture": "#block",
+					"rotation": 90
+				}
+			}
+		}
+	]
+}

@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import com.spacecraft.content.block.FacingRollBlock;
 import com.spacecraft.content.block.SEEntityBlock;
 import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
-import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.grid.conveyor.ConveyorConnectable;
 import com.spacecraft.ship.joint.JointKind;
 import net.minecraft.core.BlockPos;
@@ -24,7 +23,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
  * Nœud du réseau de convoyeurs de sa grille par toutes ses faces sauf l'avant : la première unité de la tête est prélevée
  * sur ce réseau. Clic : écran de configuration (vitesse, cible, limites, verrou, tête).
  */
-public class JointBaseBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock {
+public class JointBaseBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock, JointBase {
 	private final JointKind kind;
 	private final MapCodec<JointBaseBlock> codec;
 
@@ -35,12 +34,9 @@ public class JointBaseBlock extends SEEntityBlock implements ConveyorConnectable
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP));
 	}
 
+	@Override
 	public JointKind kind() {
 		return kind;
-	}
-
-	public BlockDefinitions.JointDefinition definition() {
-		return BlockDefinitions.joint(kind);
 	}
 
 	@Override

@@ -7,6 +7,7 @@ import com.spacecraft.content.block.SEEntityBlock;
 import com.spacecraft.content.item.ConstructionToolItem;
 import com.spacecraft.content.item.HandToolItem;
 import com.spacecraft.mixin.TrapDoorBlockAccessor;
+import com.spacecraft.ship.grid.ShipFurnace;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
@@ -14,7 +15,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
@@ -32,7 +35,7 @@ import org.jspecify.annotations.Nullable;
  * </ul>
  * Puis, dans l'ordre, comme vanilla :
  * <ol>
- *   <li>bloc interactif (machine, poste, porte, trappe, portillon), sauf accroupi avec un objet en main : utilisé ;</li>
+ *   <li>bloc interactif (machine, poste, porte, trappe, portillon, établi, four), sauf accroupi avec un objet en main : utilisé ;</li>
  *   <li>objet « outil de vaisseau » ({@link ShipTool}, convertisseur de grille) : utilisation vanilla de l'objet ;</li>
  *   <li>bloc posable à bord tenu en main : posé contre la face visée ;</li>
  *   <li>mains vides sur un bloc du mod sans menu ({@link SEEntityBlock} : propulseur, gyroscope, bloc de fusion) : utilisé, ce qui
@@ -42,7 +45,8 @@ import org.jspecify.annotations.Nullable;
  * </ol>
  *
  * <p>Posables : nos blocs ({@link Constructible}), et les blocs vanilla du tag d'objets {@code spacecraft:ship_placeable} (blocs pleins sans état
- * dépendant des voisins du monde : leur état de pose ne lit que le contexte local, ARCHITECTURE risque 8).
+ * dépendant des voisins du monde : leur état de pose ne lit que le contexte local, ARCHITECTURE risque 8), dont l'établi, le four, le haut
+ * fourneau et le fumoir, qui servent à bord comme au sol ({@link ShipCraftingMenu}, {@link ShipFurnace}).
  */
 public final class ShipInteractionRules {
 	public static final TagKey<Item> SHIP_PLACEABLE = TagKey.create(Registries.ITEM, SpaceCraft.id("ship_placeable"));
@@ -73,7 +77,16 @@ public final class ShipInteractionRules {
 		if (block instanceof TrapDoorBlock trapdoor) {
 			return ((TrapDoorBlockAccessor) trapdoor).spacecraft$type().canOpenByHand();
 		}
-		return block instanceof FenceGateBlock;
+		return block instanceof FenceGateBlock || state.is(Blocks.CRAFTING_TABLE) || ShipFurnace.supports(state);
+	}
+
+	/**
+	 * Casse à la main commencée sur {@code started} : le bloc {@code now} est-il encore le même ? Tout changement d'état la fait repartir de
+	 * zéro, sauf un four qui s'allume ou s'éteint seul. Même règle au serveur ({@link ShipBreakTracker}) et au client.
+	 */
+	public static boolean sameBreakTarget(BlockState started, BlockState now) {
+		return started == now || ShipFurnace.supports(now) && now.is(started.getBlock())
+			&& started.setValue(AbstractFurnaceBlock.LIT, now.getValue(AbstractFurnaceBlock.LIT)) == now;
 	}
 
 	/** Cet objet est-il un bloc posable à bord ? */

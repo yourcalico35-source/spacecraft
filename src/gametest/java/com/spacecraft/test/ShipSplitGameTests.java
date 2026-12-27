@@ -544,9 +544,9 @@ public class ShipSplitGameTests {
 	/**
 	 * Scission d'un membre d'un groupe amarré : A (dalle, pont, armure et connecteur) verrouillé à B. Le pont de A est meulé :
 	 * le morceau qui porte le connecteur emporte le lien, B le cite désormais, et le groupe se reforme entre le morceau et B
-	 * (même transformation relative) ; le reste de A n'est plus amarré.
+	 * (même transformation relative) ; le reste de A n'est plus amarré. Zone large : dans celle de 8 blocs, B serait dans la barrière.
 	 */
-	@GameTest(environment = NO_GRAVITY, maxTicks = 60)
+	@GameTest(environment = NO_GRAVITY, structure = TopologyTests.WIDE, maxTicks = 60)
 	public void dockedMemberSplitMovesTheLink(GameTestHelper helper) {
 		ShipBlockStorage storageA = new ShipBlockStorage();
 		box(storageA, new BlockPos(-6, 0, -1), new BlockPos(-2, 0, 2), armor());

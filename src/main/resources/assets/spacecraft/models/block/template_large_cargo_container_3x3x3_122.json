@@ -1,0 +1,174 @@
+{
+	"__comment": "Gabarit de la case 122 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "cadre haut [122]",
+			"from": [
+				0,
+				9,
+				0
+			],
+			"to": [
+				16,
+				15,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						1,
+						16,
+						7
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						15
+					],
+					"texture": "#skin"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "coffre [122]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				9,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						7,
+						16,
+						16
+					],
+					"texture": "#wall"
+				}
+			}
+		},
+		{
+			"name": "arceau 2, toit [122]",
+			"from": [
+				0,
+				15,
+				0
+			],
+			"to": [
+				16,
+				16,
+				4
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						1
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						4
+					],
+					"texture": "#se_dark",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "nervure du dos 1 [122]",
+			"from": [
+				0,
+				0,
+				12
+			],
+			"to": [
+				1,
+				9,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						7,
+						1,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						1,
+						7,
+						4,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "nervure du dos 2 [122]",
+			"from": [
+				15,
+				0,
+				12
+			],
+			"to": [
+				16,
+				9,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						15,
+						7,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						12,
+						7,
+						15,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

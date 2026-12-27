@@ -43,9 +43,9 @@ import org.jspecify.annotations.Nullable;
  * alors à zéro l'état de la paire (délai d'attente, droits).
  *
  * <p>Mode Éjecter (2026-12-16, en fin d'énumération) : puits de dernier recours du réseau de convoyeurs ({@link ConveyorSink}) ;
- * il jette par son port ce que les cargos n'ont pas pris, au débit de {@link ConnectorEject}, et ne tire jamais rien lui-même.
- * Verrouillé, il n'éjecte pas (il partage les réseaux comme en mode normal) ; prêt face à un autre connecteur non plus (il ne
- * jette rien dans le connecteur d'en face).
+ * il détruit ce que les cargos n'ont pas pris, au débit de {@link ConnectorEject}, et ne tire jamais rien lui-même. Aucun objet ne
+ * tombe dans le monde : les joueurs proches voient seulement une animation à la sortie du port.
+ * Verrouillé, il n'éjecte pas (il partage les réseaux comme en mode normal) ; prêt face à un autre connecteur non plus.
  *
  * <p>Réglable par l'écran générique (clic accroupi, {@link Configurable}) : verrouillage automatique et mode de transfert. Pas
  * de marche/arrêt.
@@ -64,10 +64,11 @@ public class ConnectorBlockEntity extends SEBlockEntity implements Configurable,
 			"gui.spacecraft.config.connector.transfer.drain", "gui.spacecraft.config.connector.transfer.receive",
 			"gui.spacecraft.config.connector.transfer.eject")));
 	/**
-	 * Le mode de transfert est propre à chaque connecteur : Vider et Recevoir vont par paire, et Éjecter jette les objets ; donné à
-	 * tous, il viderait la grille.
+	 * Le mode de transfert est propre à chaque connecteur : Vider et Recevoir vont par paire, et Éjecter détruit les objets ; donné à
+	 * tous, il viderait la grille. Éjecter ne se colle pas non plus ({@link #acceptsPaste}).
 	 */
-	private static final CopyableSettings COPYABLE = new CopyableSettings(List.of(FIELD_AUTO_LOCK), List.of(FIELD_TRANSFER_MODE));
+	private static final CopyableSettings COPYABLE = new CopyableSettings(List.of(FIELD_AUTO_LOCK), List.of(FIELD_TRANSFER_MODE), List.of(),
+		"gui.spacecraft.config.paste_connector");
 
 	/** Clés des lignes d'état du transfert. */
 	public static final String STATUS_TRANSFERRING = "gui.spacecraft.connector.status.transferring";
@@ -79,15 +80,20 @@ public class ConnectorBlockEntity extends SEBlockEntity implements Configurable,
 	public static final String STATUS_NO_CARGO = "gui.spacecraft.connector.status.no_cargo";
 	public static final String STATUS_NO_PARTNER_CARGO = "gui.spacecraft.connector.status.no_partner_cargo";
 	public static final String STATUS_DISABLED = "gui.spacecraft.connector.status.disabled";
+	/** Début commun des clés des lignes d'état du mode Éjecter, que lui seul affiche. */
+	public static final String STATUS_EJECT = "gui.spacecraft.connector.status.eject";
 	/** Clés des lignes d'état du mode Éjecter. */
 	public static final String STATUS_EJECTING = "gui.spacecraft.connector.status.ejecting";
 	public static final String STATUS_EJECT_IDLE = "gui.spacecraft.connector.status.eject_idle";
 	public static final String STATUS_EJECT_BLOCKED = "gui.spacecraft.connector.status.eject_blocked";
-	public static final String STATUS_EJECT_CROWDED = "gui.spacecraft.connector.status.eject_crowded";
 	public static final String STATUS_EJECT_LOCKED = "gui.spacecraft.connector.status.eject_locked";
 	public static final String STATUS_EJECT_DOCKING = "gui.spacecraft.connector.status.eject_docking";
 	public static final String STATUS_EJECT_OFF = "gui.spacecraft.connector.status.eject_off";
 	public static final String STATUS_EJECT_DISABLED = "gui.spacecraft.connector.status.eject_disabled";
+	public static final String STATUS_EJECT_UNLOADED = "gui.spacecraft.connector.status.eject_unloaded";
+	/** Argument : nom du bloc à souder. */
+	public static final String STATUS_EJECT_STORAGE = "gui.spacecraft.connector.status.eject_storage";
+	public static final String STATUS_EJECT_ARMING = "gui.spacecraft.connector.status.eject_arming";
 	/**
 	 * Au-delà de tant de ticks sans passage de {@code ConnectorTransfer}, le connecteur n'est plus dans une paire verrouillée
 	 * active (déverrouillé, partenaire non chargé ou non fonctionnel) : « En attente ».
@@ -112,7 +118,7 @@ public class ConnectorBlockEntity extends SEBlockEntity implements Configurable,
 		DRAIN("drain"),
 		/** Range dans les cargos de sa grille ce qu'envoie un connecteur « vider ». */
 		RECEIVE("receive"),
-		/** Jette par son port ce que les cargos de son réseau ne prennent plus (dernier recours) ; ne tire jamais rien. */
+		/** Détruit ce que les cargos de son réseau ne prennent plus (dernier recours) ; ne tire jamais rien. */
 		EJECT("eject");
 
 		private final String name;
@@ -163,7 +169,7 @@ public class ConnectorBlockEntity extends SEBlockEntity implements Configurable,
 	private long movedTick = NEVER;
 	/** Incrémenté à chaque changement de mode (transitoire) : le service repart de zéro pour la paire. */
 	private int transferModeVersion;
-	/** État transitoire du mode Éjecter (débit, conditions du tick, entités du tick). */
+	/** État transitoire du mode Éjecter (débit, conditions du tick, délai d'armement, animation à annoncer). */
 	private final ConnectorEject eject = new ConnectorEject();
 
 	public ConnectorBlockEntity(BlockPos pos, BlockState state) {
@@ -185,14 +191,17 @@ public class ConnectorBlockEntity extends SEBlockEntity implements Configurable,
 		return transferMode;
 	}
 
-	/** Change le mode de transfert ; vrai s'il a changé. */
+	/**
+	 * Change le mode de transfert ; vrai s'il a changé. Tous les chemins passent par ici (écran, terminal, minuterie, barre, programme) :
+	 * le passage en Éjecter y ouvre le délai d'armement ({@link ConnectorEject#ARM_TICKS}).
+	 */
 	public boolean setTransferMode(TransferMode mode) {
 		if (transferMode == mode) {
 			return false;
 		}
 		transferMode = mode;
 		transferModeVersion++;
-		eject.invalidate();
+		eject.rearm(level);
 		// L'état affiché repart de zéro : rien de l'ancien mode (« Transfert en cours » récent compris).
 		outcomeTick = NEVER;
 		movedTick = NEVER;
@@ -272,9 +281,10 @@ public class ConnectorBlockEntity extends SEBlockEntity implements Configurable,
 	}
 
 	/**
-	 * État du mode Éjecter : « Éjection en cours » (objets jetés récemment), « Prêt à éjecter le trop-plein », et en alerte
-	 * « Hors service : n'éjecte rien », « Éjection désactivée sur ce serveur », « Verrouillé : n'éjecte pas », « Connecteur prêt en
-	 * face : éjection suspendue », « Port obstrué », « Trop d'objets au sol ».
+	 * État du mode Éjecter : « Éjection en cours » (objets détruits récemment), « Rien à éjecter », et en alerte
+	 * « Hors service : n'éjecte rien », « Éjection désactivée sur ce serveur », « Verrouillé : éjection suspendue », « Connecteur prêt en
+	 * face : éjection suspendue », « Port obstrué », « Partie non chargée : éjection en attente », « À souder avant d'éjecter : (bloc) ».
+	 * Pendant le délai d'armement : « Éjection dans quelques secondes ».
 	 */
 	private Status ejectStatus() {
 		long now = level != null ? level.getGameTime() : 0L;
@@ -285,13 +295,15 @@ public class ConnectorBlockEntity extends SEBlockEntity implements Configurable,
 			case LOCKED -> new Status(STATUS_EJECT_LOCKED, "", true);
 			case DOCKING -> new Status(STATUS_EJECT_DOCKING, "", true);
 			case BLOCKED -> new Status(STATUS_EJECT_BLOCKED, "", true);
-			case CROWDED -> new Status(STATUS_EJECT_CROWDED, "", true);
+			case UNLOADED -> new Status(STATUS_EJECT_UNLOADED, "", true);
+			case STORAGE -> new Status(STATUS_EJECT_STORAGE, eject.waitedStorage().getBlockState().getBlock().getDescriptionId(), true);
+			case ARMING -> new Status(STATUS_EJECT_ARMING, "", false);
 		};
 	}
 
 	// --- Mode Éjecter (puits du réseau de convoyeurs) ---------------------------------------------------
 
-	/** Objets que le connecteur peut jeter maintenant (0 hors du mode Éjecter). */
+	/** Objets que le connecteur peut détruire maintenant (0 hors du mode Éjecter). */
 	@Override
 	public int conveyorSinkRoom() {
 		return transferMode == TransferMode.EJECT ? eject.room(this) : 0;
@@ -308,15 +320,15 @@ public class ConnectorBlockEntity extends SEBlockEntity implements Configurable,
 		return transferMode == TransferMode.EJECT;
 	}
 
-	/** Port dégagé mais réserve de débit épuisée pour l'instant (le trieur attend son tour, sans alerte). */
+	/** Réserve de débit épuisée ou délai d'armement (le trieur attend son tour, sans alerte). */
 	@Override
 	public boolean conveyorSinkThrottled() {
 		return transferMode == TransferMode.EJECT && eject.throttled(this);
 	}
 
-	/** Entités d'objets de ce connecteur encore en vie (tests). */
-	public int ejectedAlive() {
-		return eject.ownedAlive();
+	/** Objets détruits par ce connecteur depuis son chargement (tests). */
+	public long ejectedItems() {
+		return eject.ejectedItems();
 	}
 
 	/** Conditions du mode Éjecter pour ce tick (tests, terminal). */
@@ -349,6 +361,11 @@ public class ConnectorBlockEntity extends SEBlockEntity implements Configurable,
 	}
 
 	@Override
+	public boolean acceptsPaste(int fieldId, ConfigValue value) {
+		return fieldId != FIELD_TRANSFER_MODE || !(value instanceof ConfigValue.Num num) || (int) num.value() != TransferMode.EJECT.ordinal();
+	}
+
+	@Override
 	public @Nullable ConfigValue configValue(int fieldId) {
 		return switch (fieldId) {
 			case FIELD_AUTO_LOCK -> new ConfigValue.Bool(autoLock);
@@ -369,6 +386,9 @@ public class ConnectorBlockEntity extends SEBlockEntity implements Configurable,
 		CompoundTag tag = new CompoundTag();
 		if (!detail.isEmpty()) {
 			tag.putString(BlockConfigService.STATUS, detail.key());
+			if (!detail.argument().isEmpty()) {
+				tag.putString(BlockConfigService.STATUS_ARG, detail.argument());
+			}
 			if (detail.bad()) {
 				tag.putBoolean(BlockConfigService.STATUS_BAD, true);
 			}
@@ -383,6 +403,7 @@ public class ConnectorBlockEntity extends SEBlockEntity implements Configurable,
 		super.loadAdditional(input);
 		autoLock = input.getBooleanOr(AUTO_LOCK_KEY, false);
 		transferMode = TransferMode.byName(input.getStringOr(TRANSFER_MODE_KEY, TransferMode.NORMAL.getSerializedName()));
+		eject.rearm(level);
 		worldLink = input.child(LINK_KEY).flatMap(link -> link.read("ship", UUIDUtil.CODEC)
 			.flatMap(ship -> link.read("pos", BlockPos.CODEC).map(pos -> new WorldLink(ship, pos)))).orElse(null);
 	}

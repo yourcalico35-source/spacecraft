@@ -13,6 +13,10 @@
     "minecraft:black_concrete",
     "minecraft:glowstone",
     "minecraft:sea_lantern",
+    "minecraft:crafting_table",
+    "minecraft:furnace",
+    "minecraft:blast_furnace",
+    "minecraft:smoker",
     {
       "id": "#minecraft:planks",
       "required": false

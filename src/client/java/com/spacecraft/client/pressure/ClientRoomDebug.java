@@ -6,8 +6,10 @@ import it.unimi.dsi.fastutil.floats.FloatArrayList;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.ARGB;
@@ -17,27 +19,29 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Superposition de débogage des pièces, côté client (P7_DESIGN §11.2) : pièces reçues par {@link RoomDebugPayload}, par hôte
  * (monde, ou vaisseau en coordonnées locales), avec leur maillage précalculé à la réception : une face translucide, rentrée
- * de {@value #INSET}, entre chaque case de la pièce et chaque case voisine hors pièce, plus un petit cube à chaque brèche.
+ * de {@value #INSET}, entre chaque case de la pièce et chaque case voisine hors pièce, plus la position de chaque brèche.
  * Aucun calcul de pièce ici. Vidée au changement de niveau et à la déconnexion.
  */
 public final class ClientRoomDebug {
 	/** Retrait des faces vers l'intérieur de la case (évite le scintillement contre les blocs). */
 	static final float INSET = 0.002F;
-	private static final float BREACH_HALF = 0.22F;
 	private static final int ALPHA = 0x40;
-	private static final int BREACH_COLOR = 0xD0FF6A1A;
 
 	/**
 	 * Pièce prête à dessiner.
 	 *
-	 * @param faces   quadrilatères (4 sommets × xyz) des parois de la pièce
-	 * @param breach  quadrilatères des marqueurs de brèche
-	 * @param center  point de l'étiquette, au-dessus de la boîte (repère de l'hôte)
+	 * @param faces    quadrilatères (4 sommets × xyz) des parois de la pièce
+	 * @param breaches brèches : passages de l'intérieur vers l'extérieur
+	 * @param center   point de l'étiquette, au-dessus de la boîte (repère de l'hôte)
 	 */
-	public record ClientRoom(RoomDebugPayload.RoomView view, float[] faces, float[] breach, int color, Vec3 center) {
+	public record ClientRoom(RoomDebugPayload.RoomView view, float[] faces, List<Breach> breaches, int color, Vec3 center) {
 		public RoomStatus status() {
 			return RoomStatus.byOrdinal(view.status());
 		}
+	}
+
+	/** Passage par où l'air sort : centres de la case intérieure et de la case extérieure (repère de l'hôte). */
+	public record Breach(Vec3 inside, Vec3 outside) {
 	}
 
 	private static final Int2ObjectOpenHashMap<Int2ObjectOpenHashMap<ClientRoom>> HOSTS = new Int2ObjectOpenHashMap<>();
@@ -106,17 +110,14 @@ public final class ClientRoomDebug {
 				}
 			}
 		}
-		FloatArrayList breach = new FloatArrayList();
-		long[] breaches = view.breaches();
-		for (int i = 0; i + 1 < breaches.length; i += 2) {
-			BlockPos inner = BlockPos.of(breaches[i]);
-			BlockPos outer = BlockPos.of(breaches[i + 1]);
-			Vec3 middle = Vec3.atCenterOf(inner).add(Vec3.atCenterOf(outer)).scale(0.5);
-			cube(breach, (float) middle.x, (float) middle.y, (float) middle.z, BREACH_HALF);
+		List<Breach> breaches = new ArrayList<>();
+		long[] cellPairs = view.breaches();
+		for (int i = 0; i + 1 < cellPairs.length; i += 2) {
+			breaches.add(new Breach(Vec3.atCenterOf(BlockPos.of(cellPairs[i])), Vec3.atCenterOf(BlockPos.of(cellPairs[i + 1]))));
 		}
 		// Étiquette au-dessus du plafond de la pièce (la plus haute case + le bloc du plafond), lisible de l'extérieur.
 		Vec3 center = view.cells().length == 0 ? Vec3.ZERO : new Vec3((minX + maxX + 1) / 2.0, maxY + 2.4, (minZ + maxZ + 1) / 2.0);
-		return new ClientRoom(view, faces.toFloatArray(), breach.toFloatArray(), color(view), center);
+		return new ClientRoom(view, faces.toFloatArray(), List.copyOf(breaches), color(view), center);
 	}
 
 	/** Étanche : du rouge (0 %) au cyan (100 %) ; qui fuit : rouge ; en attente : gris. */
@@ -136,10 +137,6 @@ public final class ClientRoomDebug {
 		return ARGB.opaque(room.color());
 	}
 
-	static int breachColor() {
-		return BREACH_COLOR;
-	}
-
 	/** Face {@code direction} de la case {@code (x, y, z)}, rentrée de {@code inset} vers l'intérieur. */
 	private static void face(FloatArrayList out, int x, int y, int z, Direction direction, float inset) {
 		float x0 = x + inset;
@@ -156,21 +153,6 @@ public final class ClientRoomDebug {
 			case WEST -> quad(out, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0);
 			case EAST -> quad(out, x1, y0, z0, x1, y1, z0, x1, y1, z1, x1, y0, z1);
 		}
-	}
-
-	private static void cube(FloatArrayList out, float cx, float cy, float cz, float half) {
-		float x0 = cx - half;
-		float y0 = cy - half;
-		float z0 = cz - half;
-		float x1 = cx + half;
-		float y1 = cy + half;
-		float z1 = cz + half;
-		quad(out, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1);
-		quad(out, x0, y1, z0, x0, y1, z1, x1, y1, z1, x1, y1, z0);
-		quad(out, x0, y0, z0, x0, y1, z0, x1, y1, z0, x1, y0, z0);
-		quad(out, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1);
-		quad(out, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0);
-		quad(out, x1, y0, z0, x1, y1, z0, x1, y1, z1, x1, y0, z1);
 	}
 
 	private static void quad(FloatArrayList out, float... vertices) {

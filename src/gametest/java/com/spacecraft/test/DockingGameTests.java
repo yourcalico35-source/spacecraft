@@ -77,6 +77,7 @@ import org.joml.Vector3d;
  */
 public class DockingGameTests {
 	private static final String NO_GRAVITY = "spacecraft-test:ship_gravity_off";
+	private static final String LINKS = "spacecraft-test:docking_links";
 	private static final String PROTECTION = "spacecraft-test:ship_protection";
 
 	// --- B1 : contenu -----------------------------------------------------------------------------
@@ -384,6 +385,62 @@ public class DockingGameTests {
 		});
 	}
 
+	/**
+	 * Vie d'un lien : verrouillé, les groupes ne sont plus recomposés tant que rien ne change ; partenaire déchargé au loin : A retenu ;
+	 * partenaire relu à sa place : le même lien redevient actif et le groupe se reforme avec le vaisseau relu ; connecteur du partenaire
+	 * remplacé : lien rompu des deux côtés, plus de groupe. Lot seul ({@value #LINKS}) : les recompositions se comptent par niveau.
+	 */
+	@GameTest(environment = LINKS, skyAccess = true, maxTicks = 80)
+	public void partnerComesBackThenLinkBreaks(GameTestHelper helper) {
+		DockingTests.Pair pair = DockingTests.facingPair(helper, new BlockPos(1, 2, 3), DockingTests.simpleA(), DockingTests.simpleB(),
+			new Vector3d(0.2, 0.0, 0.0), 0.0);
+		ShipEntity a = pair.a();
+		DockingService docking = DockingTests.docking(helper);
+		int[] recompositions = new int[1];
+		CompoundTag[] savedB = new CompoundTag[1];
+		ShipEntity[] back = new ShipEntity[1];
+		helper.startSequence()
+			.thenExecuteAfter(3, () -> helper.assertValueEqual(docking.lockForTests(a, CONNECTOR_A, pair.b(), CONNECTOR_B),
+				DockingService.LockResult.LOCKED, "verrouillage"))
+			.thenExecuteAfter(3, () -> {
+				ShipCluster cluster = DockingTests.cluster(a);
+				helper.assertTrue(cluster != null && cluster.contains(pair.b()) && !cluster.isHeld(), "groupe formé : " + cluster);
+				recompositions[0] = docking.recompositions;
+			})
+			.thenExecuteAfter(10, () -> {
+				helper.assertValueEqual(docking.recompositions, recompositions[0], "rien n'a changé en dix ticks : recompositions des groupes");
+				savedB[0] = save(helper, pair.b());
+				pair.b().remove(Entity.RemovalReason.UNLOADED_TO_CHUNK);
+				// Registre : B est loin, dans un chunk non chargé.
+				ShipEntity far = new ShipEntity(ModEntities.SHIP, helper.getLevel());
+				try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(SpaceCraft.LOGGER)) {
+					far.load(TagValueInput.create(reporter, helper.getLevel().registryAccess(), savedB[0]));
+				}
+				far.setPos(far.getX() + 50_000.0, far.getY(), far.getZ());
+				ShipRegistry.get(helper.getLevel().getServer()).update(far);
+			})
+			.thenExecuteAfter(3, () -> {
+				ShipCluster cluster = DockingTests.cluster(a);
+				helper.assertTrue(cluster != null && cluster.isHeld(), "partenaire absent, A retenu : " + cluster);
+				back[0] = reload(helper, savedB[0]);
+			})
+			.thenExecuteAfter(3, () -> {
+				ShipCluster cluster = DockingTests.cluster(a);
+				helper.assertTrue(cluster != null && !cluster.isHeld() && cluster.contains(back[0]) && !cluster.contains(pair.b()),
+					"partenaire revenu, groupe reformé avec lui : " + cluster);
+				helper.assertTrue(DockingTests.linked(a, CONNECTOR_A, DockLink.Kind.CONNECTOR) && DockingTests.linked(back[0], CONNECTOR_B,
+					DockLink.Kind.CONNECTOR), "même lien");
+				back[0].setBlockState(CONNECTOR_B, DockingTests.armor());
+			})
+			.thenExecuteAfter(3, () -> {
+				helper.assertTrue(!a.dock().hasLinks() && !back[0].dock().hasLinks(), "connecteur remplacé : lien rompu des deux côtés");
+				helper.assertTrue(DockingTests.cluster(a) == null && DockingTests.cluster(back[0]) == null, "plus de groupe");
+				a.discard();
+				back[0].discard();
+			})
+			.thenSucceed();
+	}
+
 	// --- B3 : réseaux partagés --------------------------------------------------------------------
 
 	/**
@@ -545,6 +602,15 @@ public class DockingGameTests {
 	// --- B6 : trains et plaques sur un vaisseau -------------------------------------------------
 
 	private static void gearOnDeck(GameTestHelper helper, BlockState pad) {
+		gearOnDeck(helper, DockingTests.blocks(BlockPos.ZERO, pad), new BlockPos(0, 1, 0));
+	}
+
+	/**
+	 * Petit vaisseau de patin principal en (0, 0, 0), tourné vers le bas, et de poste de pilotage en {@code seat}, posé sur le pont d'un
+	 * autre : verrouillé par un seul lien, emporté à 20 m/s, libéré par son pilote.
+	 */
+	static void gearOnDeck(GameTestHelper helper, ShipBlockStorage smallStorage, BlockPos seat) {
+		BlockState pad = smallStorage.getBlockState(BlockPos.ZERO);
 		ShipBlockStorage deck = new ShipBlockStorage();
 		for (int x = 0; x < 5; x++) {
 			for (int z = 0; z < 5; z++) {
@@ -552,12 +618,11 @@ public class DockingGameTests {
 			}
 		}
 		ShipEntity carrier = DockingTests.spawn(helper, deck, new BlockPos(1, 1, 1));
-		ShipBlockStorage smallStorage = DockingTests.blocks(BlockPos.ZERO, pad);
-		Cockpits.put(smallStorage, new BlockPos(0, 1, 0), Direction.NORTH);
+		Cockpits.put(smallStorage, seat, Direction.NORTH);
 		ShipEntity small = DockingTests.spawn(helper, smallStorage, new BlockPos(3, 2, 3));
 		small.wakeUp();
 		ServerPlayer pilot = ConstructionTests.player(helper, GameType.CREATIVE, new BlockPos(3, 4, 3), "gear-pilot");
-		helper.assertTrue(small.trySeat(pilot, new BlockPos(0, 1, 0)) == InteractionResult.SUCCESS, "le pilote du petit vaisseau s'assoit");
+		helper.assertTrue(small.trySeat(pilot, seat) == InteractionResult.SUCCESS, "le pilote du petit vaisseau s'assoit");
 		LocalTransform[] locked = new LocalTransform[1];
 		double[] worst = new double[1];
 		int[] followed = new int[1];
@@ -565,6 +630,7 @@ public class DockingGameTests {
 			.thenWaitUntil(() -> helper.assertTrue(DockingTests.linked(small, BlockPos.ZERO, DockLink.Kind.GEAR), "patin pas encore verrouillé"))
 			.thenExecute(() -> {
 				DockLink gearLink = small.dock().linkAt(DockLink.Kind.GEAR, BlockPos.ZERO);
+				helper.assertTrue(small.dock().links().size() == 1 && carrier.dock().links().size() == 1, "un seul lien : " + small.dock().links());
 				helper.assertTrue(DockingTests.linked(carrier, gearLink.otherPos(), DockLink.Kind.GEAR), "lien réciproque chez le porteur");
 				helper.assertValueEqual(gearLink.mode(), DockLink.LockMode.AUTO, "verrouillage automatique d'atterrissage");
 				helper.assertValueEqual(gearLink.side(), DockLink.GearSide.PAD, "côté du patin noté");
@@ -699,14 +765,20 @@ public class DockingGameTests {
 	 */
 	private static void gearUnlockedByKeyStaysFree(GameTestHelper helper, ShipBlockStorage deck, BlockPos deckOrigin, boolean anchored,
 			boolean gearFrame, String name) {
+		gearUnlockedByKeyStaysFree(helper, DockingTests.blocks(BlockPos.ZERO, ModBlocks.LANDING_GEAR.defaultBlockState().setValue(SEBlock.FACING, Direction.DOWN)),
+			new BlockPos(0, 1, 0), deck, deckOrigin, anchored, gearFrame, name);
+	}
+
+	/** Même scénario, avec le petit vaisseau et la place de son poste ({@link #gearOnDeck(GameTestHelper, ShipBlockStorage, BlockPos)}). */
+	static void gearUnlockedByKeyStaysFree(GameTestHelper helper, ShipBlockStorage smallStorage, BlockPos seat, ShipBlockStorage deck, BlockPos deckOrigin,
+			boolean anchored, boolean gearFrame, String name) {
 		ShipEntity carrier = DockingTests.spawn(helper, deck, deckOrigin);
 		carrier.setAnchored(anchored);
-		ShipBlockStorage smallStorage = DockingTests.blocks(BlockPos.ZERO, ModBlocks.LANDING_GEAR.defaultBlockState().setValue(SEBlock.FACING, Direction.DOWN));
-		Cockpits.put(smallStorage, new BlockPos(0, 1, 0), Direction.NORTH);
+		Cockpits.put(smallStorage, seat, Direction.NORTH);
 		ShipEntity small = DockingTests.spawn(helper, smallStorage, new BlockPos(3, 2, 3));
 		small.wakeUp();
 		ServerPlayer pilot = ConstructionTests.player(helper, GameType.CREATIVE, new BlockPos(3, 4, 3), name);
-		helper.assertTrue(small.trySeat(pilot, new BlockPos(0, 1, 0)) == InteractionResult.SUCCESS, "le pilote du vaisseau du train s'assoit");
+		helper.assertTrue(small.trySeat(pilot, seat) == InteractionResult.SUCCESS, "le pilote du vaisseau du train s'assoit");
 		LocalTransform[] poses = new LocalTransform[2];
 		boolean[] readySeen = new boolean[1];
 		helper.startSequence()
@@ -738,7 +810,7 @@ public class DockingGameTests {
 	}
 
 	/** Pont de {@code size} × {@code size} blocs d'armure légère. */
-	private static ShipBlockStorage deck(int size) {
+	static ShipBlockStorage deck(int size) {
 		ShipBlockStorage deck = new ShipBlockStorage();
 		for (int x = 0; x < size; x++) {
 			for (int z = 0; z < size; z++) {

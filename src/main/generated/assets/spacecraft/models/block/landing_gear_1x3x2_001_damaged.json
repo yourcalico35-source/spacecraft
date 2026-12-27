@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_landing_gear_1x3x2_001",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "leg": "spacecraft:block/landing_gear_leg_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "sole": "spacecraft:block/landing_gear_sole_damaged",
+    "strut": "spacecraft:block/landing_gear_strut_damaged"
+  }
+}

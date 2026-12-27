@@ -13,6 +13,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.DoubleSupplier;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,15 +46,18 @@ import org.jspecify.annotations.Nullable;
  * éperonné, ou qui subit encore les suites d'un éperonnage (audit de sécurité du 2026-12-05, 4.H3 : tant qu'il vole sur sa lancée,
  * {@code GridDamage}) : le déclencheur de l'éperonneur d'origine est l'attaquant ({@link Shooter#attacker}, message de mort « causé
  * par ») et les règles des armes décident qui peut être blessé ({@link WeaponRules#mayHurt} : PvP, équipage, créatures passives sur
- * un serveur). Sinon (crash « à soi »), sur un serveur multijoueur ({@link GridAgent#ownerRequired}), les joueurs suivent les règles
- * des dégâts physiques avec le responsable du groupe ({@link WeaponRules#mayHurtPhysically}, audit 4.H3 et 4.H4) : son équipage est
- * toujours blessé (accident, sans attaquant), un autre joueur seulement avec le PvP, le joueur responsable du groupe étant alors
- * l'attaquant ; les autres occupants sont blessés comme avant. En solo, tous les occupants d'un crash « à soi » sont blessés comme
- * avant l'audit (accident).
+ * un serveur). Armes coupées sur un serveur multijoueur ({@link WeaponRules#sparesOthers}), un éperonneur ne blesse donc pas un joueur
+ * hors de son équipage ; celui-ci garde la part du choc que faisait déjà sa propre vitesse ({@code GridDamage}), jugée comme un crash
+ * « à soi ». De même dès que le vaisseau d'un non-allié participe au choc, qu'il éperonne ou non : de face, le plus lent des deux ne
+ * blesse pas l'autre de sa vitesse. Sinon (crash « à soi »), sur un serveur multijoueur ({@link GridAgent#ownerRequired}), les joueurs
+ * suivent les règles des dégâts physiques avec le responsable du groupe ({@link WeaponRules#mayHurtPhysically}, audit 4.H3 et 4.H4) : son équipage est
+ * toujours blessé (accident, sans attaquant), un autre joueur seulement avec le PvP et des armes actives, le joueur responsable du
+ * groupe étant alors l'attaquant ; les autres occupants sont blessés comme avant. En solo, tous les occupants d'un crash « à soi » sont
+ * blessés comme avant l'audit (accident).
  */
 public final class CrashInjuries {
 	/** Restitution maximale d'un contact : l'impulsion d'un choc change la vitesse d'au plus {@code (1 + e)·v}. */
-	private static final double MAX_REBOUND = 1.1;
+	public static final double MAX_REBOUND = 1.1;
 
 	private CrashInjuries() {
 	}
@@ -66,12 +71,14 @@ public final class CrashInjuries {
 
 	/**
 	 * Blesse les occupants de {@code ship} (et de son groupe) selon la décélération subie à ce tick ({@code impacts} : ses
-	 * chocs ; {@code blame} : son éperonneur, celui de ce tick ou celui dont il subit encore les suites, ou null ; {@code self} :
-	 * responsable du groupe, celui qui le conduit, demandé seulement pour un joueur blessé sans éperonneur). {@code hurt} : occupants
-	 * déjà traités ce tick (complété).
+	 * chocs ; {@code blame} : son éperonneur, celui de ce tick ou celui dont il subit encore les suites, ou null ;
+	 * {@code meetsStranger} : armes coupées, un vaisseau qui doit épargner ce joueur participe-t-il à ces chocs ; {@code ownSpeed} :
+	 * vitesse (m/s) que le groupe y mettait de lui-même, demandée seulement pour un joueur que l'autre vaisseau, ou son éperonneur, ne
+	 * peut pas blesser, armes coupées ; {@code self} : responsable du groupe, celui qui le conduit, demandé seulement pour un joueur blessé sans
+	 * éperonneur ou par cette vitesse). {@code hurt} : occupants déjà traités ce tick (complété).
 	 */
-	public static void apply(ServerLevel level, ShipEntity ship, List<ShipImpact> impacts, @Nullable Shooter blame, Supplier<Shooter> self,
-		Set<LivingEntity> hurt) {
+	public static void apply(ServerLevel level, ShipEntity ship, List<ShipImpact> impacts, @Nullable Shooter blame,
+		Predicate<Player> meetsStranger, DoubleSupplier ownSpeed, Supplier<Shooter> self, Set<LivingEntity> hurt) {
 		ShipCluster cluster = ship.dock().cluster();
 		ShipEntity frame = cluster == null ? ship : cluster.frame();
 		List<ShipEntity> members = cluster == null ? List.of(ship) : cluster.members();
@@ -93,15 +100,28 @@ public final class CrashInjuries {
 				if (!occupant.isAlive() || !hurt.add(occupant)) {
 					continue;
 				}
-				if (occupant instanceof Player && !playersFall || blame != null && !WeaponRules.mayHurt(level, blame, occupant)) {
+				if (occupant instanceof Player && !playersFall) {
 					continue;
 				}
-				float amount = damage(Math.max(impulseChange, speedChange(level, frame, occupant.position())));
+				boolean rammed = blame != null;
+				double change = Math.max(impulseChange, speedChange(level, frame, occupant.position()));
+				if (!(damage(change) > 0.0F)) {
+					continue;
+				}
+				boolean ownOnly = occupant instanceof Player passenger && meetsStranger.test(passenger);
+				if (rammed && !WeaponRules.mayHurt(level, blame, occupant)) {
+					if (!(occupant instanceof Player player) || !WeaponRules.sparesOthers(level) || blame.isCrew(player)) {
+						continue;
+					}
+					rammed = false;
+					ownOnly = true;
+				}
+				float amount = damage(ownOnly ? Math.min(change, MAX_REBOUND * ownSpeed.getAsDouble()) : change);
 				if (!(amount > 0.0F)) {
 					continue;
 				}
 				DamageSource source;
-				if (blame != null) {
+				if (rammed) {
 					if (blamed == null) {
 						ServerPlayer attacker = blame.attacker(level);
 						blamed = level.damageSources().source(ModDamageTypes.SHIP_CRASH, attacker, attacker);

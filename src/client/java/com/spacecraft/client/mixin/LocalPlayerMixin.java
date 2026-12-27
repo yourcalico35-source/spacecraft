@@ -1,5 +1,6 @@
 package com.spacecraft.client.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.spacecraft.client.ship.ClientAttachment;
 import com.spacecraft.ship.attach.ShipAttachable;
 import net.minecraft.client.player.LocalPlayer;
@@ -20,8 +21,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *       position monde ; au tick d'un détachement, le payload de détachement part avant la position vanilla.</li>
  *   <li>K1c {@code moveTowardsClosestSpace} (HEAD, annulable) : pas de poussée hors des blocs du monde que la position
  *       monde du joueur attaché traverse.</li>
+ *   <li>K1d {@code aiStep} ({@code onGround} de la fin) : frôler une coque penchée ne coupe pas le vol créatif.</li>
  * </ul>
- * Aucun événement Fabric ne couvre ces points. Garde : attache non nulle (ou détachement du tick pour K1b).
+ * Aucun événement Fabric ne couvre ces points. Garde : attache non nulle (ou détachement du tick pour K1b), sauf K1d.
  */
 @Mixin(LocalPlayer.class)
 abstract class LocalPlayerMixin {
@@ -41,6 +43,11 @@ abstract class LocalPlayerMixin {
 		if (ShipAttachable.isAttached(self)) {
 			ClientAttachment.absorbImpulses(self);
 		}
+	}
+
+	@ModifyExpressionValue(method = "aiStep", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;onGround()Z", ordinal = 1))
+	private boolean spacecraft$hullSideIsNoGround(boolean onGround) {
+		return onGround && !ClientAttachment.brushesHull((LocalPlayer) (Object) this);
 	}
 
 	@Inject(method = "sendPosition", at = @At("HEAD"), cancellable = true)

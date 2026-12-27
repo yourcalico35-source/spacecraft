@@ -3,11 +3,14 @@ package com.spacecraft.client.logic;
 import com.mojang.serialization.Codec;
 import com.spacecraft.client.screen.SEScreen;
 import com.spacecraft.content.menu.LogicBlockMenu;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.logic.config.BlockConfigService;
 import com.spacecraft.logic.config.ConfigValue;
 import com.spacecraft.logic.program.ProgramCodecs;
 import com.spacecraft.logic.program.ProgrammableBlockEntity;
 import com.spacecraft.logic.terminal.TerminalEntry;
+import com.spacecraft.network.payload.BlockSettingsPayload;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.script.CompiledScript;
 import com.spacecraft.script.ScriptCompiler;
 import com.spacecraft.script.ScriptError;
@@ -21,10 +24,8 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
 import org.jspecify.annotations.Nullable;
@@ -39,12 +40,14 @@ import org.lwjgl.glfw.GLFW;
  * Rien n'est appliqué localement : le serveur valide et recompile tout.
  */
 public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
-		implements ClientBlockScreens.StateListener, ClientTerminal.Listener, ClientPrograms.SourceListener {
+		implements SettingsCopyBar.Host, ClientTerminal.Listener, ClientPrograms.SourceListener {
 	public static final int WIDTH = 400;
-	public static final int HEIGHT = 236;
+	public static final int HEIGHT = 239;
 	private static final int PAD = 8;
-	private static final int TOOLBAR_Y = 29;
-	public static final int EDITOR_Y = 45;
+	/** « Copier » et « Coller », en haut à droite, sur la ligne de l'état. */
+	private static final int COPY_X = WIDTH - PAD - SettingsCopyBar.WIDTH;
+	private static final int TOOLBAR_Y = 32;
+	public static final int EDITOR_Y = 48;
 	private static final int EDITOR_W = 266;
 	private static final int EDITOR_H = 108;
 	private static final int SIDE_X = 280;
@@ -53,8 +56,8 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 	private static final int TAB_BLOCKS = 0;
 	private static final int TAB_VARIABLES = 1;
 	private static final int TAB_HELP = 2;
-	private static final int RUN_Y = 158;
-	public static final int OUTPUT_Y = 175;
+	private static final int RUN_Y = 161;
+	public static final int OUTPUT_Y = 178;
 	private static final int OUTPUT_H = 55;
 	private static final int ROW = 10;
 	private static final long CHECK_DELAY_MS = 400L;
@@ -62,6 +65,7 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 	/** Aide : signatures, insérées au clic (nom et parenthèse). */
 	private static final List<String> HELP = List.of("block(name)", "group(name)", "blocks(type)", "me()", "get(block, prop)", "count(block, item)",
 		"craft(machine, item, n)", "queued(machine, item)", "filtered(sorter, item)",
+		"write(screen, value)", "bar(screen, 0..1)", "color(screen, name)", "size(screen, 1..3)", "clear(screen)",
 		"act(block, action, arg)", "grid(prop)", "gridact(action, arg)", "name(block)", "kind(block)", "exists(block)", "arg()", "tick()", "echo(value)",
 		"abs(x)", "min(a, b)", "max(a, b)", "floor(x)", "ceil(x)", "round(x, d)", "sqrt(x)", "pow(a, b)", "sin(x)", "cos(x)", "tan(x)",
 		"atan2(y, x)", "pi()", "clamp(x, lo, hi)", "len(v)", "str(v)", "num(v)", "sub(s, i, j)", "find(s, t)", "split(s, sep)", "typeof(v)");
@@ -85,9 +89,11 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 	private int outputScroll;
 	private List<SideItem> sideItems = List.of();
 	private int sideVersion = -1;
+	private final SettingsCopyBar settings;
 
 	public ProgramEditorScreen(LogicBlockMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, WIDTH, HEIGHT);
+		settings = new SettingsCopyBar(menu.containerId, COPY_X, 17, new SettingsCopyBar.NoticeArea(4, 17, COPY_X - 9, 1));
 		CompoundTag known = ClientBlockScreens.state(menu.containerId);
 		if (known != null) {
 			read(known);
@@ -107,8 +113,22 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 	}
 
 	@Override
+	public SettingsCopyBar settingsCopy() {
+		return settings;
+	}
+
+	@Override
 	public void onState(CompoundTag newState) {
+		settings.read(newState);
 		read(newState);
+	}
+
+	/**
+	 * Un texte modifié et pas enregistré arrête « Copier » (le serveur copierait l'ancien programme) comme « Coller » (il remplacerait
+	 * celui du bloc sous un texte que l'éditeur garde) : au joueur de l'enregistrer d'abord.
+	 */
+	private @Nullable Component beforeCopy(BlockSettingsPayload.Op op) {
+		return dirty ? Component.translatable("gui.spacecraft.config.unsaved_program") : null;
 	}
 
 	@Override
@@ -180,7 +200,7 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 		int lines = custom.getIntOr(ProgrammableBlockEntity.MAX_LINES_KEY, base.maxSourceLines());
 		return new ScriptLimits(Math.max(1, chars), Math.max(1, lines), base.maxDepth(), base.maxExprHeight(), base.maxIdentifier(), base.maxString(),
 			base.maxVariables(), base.maxPersist(), base.stepsPerRun(), base.actionsPerRun(), base.memoryPerRun(), base.maxList(), base.outputLines(),
-			base.outputLineLength());
+			base.outputLineLength(), base.screensPerRun());
 	}
 
 	/** Message traduit d'une erreur, avec sa position. */
@@ -274,7 +294,7 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 
 	private void click() {
 		if (minecraft != null) {
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SESound.UI_CLICK.event(), 1.0F));
 		}
 	}
 
@@ -329,7 +349,7 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 			if (!entry.name().isEmpty()) {
 				named.putIfAbsent(entry.name(), entry.name());
 			}
-			types.add(BuiltInRegistries.BLOCK.getKey(entry.block()).getPath());
+			types.add(BlockSuccessors.typeId(entry.block()).getPath());
 		}
 		if (!named.isEmpty()) {
 			items.add(new SideItem(Component.translatable("gui.spacecraft.program.side.named").getString(), "", true));
@@ -353,6 +373,7 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 	protected void extractPanelContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		int x = leftPos;
 		int y = topPos;
+		settings.extract(graphics, font, x, y, mouseX, mouseY);
 		graphics.fill(x + PAD, y + TOOLBAR_Y - 3, x + WIDTH - PAD, y + TOOLBAR_Y - 2, AMBER_DIM);
 		LogicUi.button(graphics, font, x + PAD, y + TOOLBAR_Y, 56, 12, Component.translatable("gui.spacecraft.program.check"), mouseX, mouseY, false, true);
 		LogicUi.button(graphics, font, x + PAD + 62, y + TOOLBAR_Y, 70, 12, Component.translatable("gui.spacecraft.program.save"), mouseX, mouseY, dirty,
@@ -466,10 +487,13 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 				default -> BAD;
 			};
 		}
-		graphics.text(font, status, PAD, 18, color, false);
-		Component stats = Component.translatable("gui.spacecraft.program.stats", custom.getIntOr(ProgrammableBlockEntity.STEPS_KEY, 0),
-			custom.getIntOr(ProgrammableBlockEntity.ACTIONS_KEY, 0), custom.getIntOr(ProgrammableBlockEntity.RUNS_KEY, 0));
-		graphics.text(font, stats, WIDTH - PAD - font.width(stats), 18, TEXT_DIM, false);
+		if (!settings.showsNotice()) {
+			graphics.text(font, status, PAD, 18, color, false);
+			Component stats = Component.translatable("gui.spacecraft.program.stats", custom.getIntOr(ProgrammableBlockEntity.STEPS_KEY, 0),
+				custom.getIntOr(ProgrammableBlockEntity.ACTIONS_KEY, 0), custom.getIntOr(ProgrammableBlockEntity.RUNS_KEY, 0));
+			String shown = LogicUi.trim(font, stats.getString(), COPY_X - 2 * PAD - 8 - font.width(status));
+			graphics.text(font, shown, COPY_X - PAD - font.width(shown), 18, TEXT_DIM, false);
+		}
 		if (dirty) {
 			graphics.text(font, Component.translatable("gui.spacecraft.program.modified"), PAD + 138, TOOLBAR_Y + 2, AMBER, false);
 		}
@@ -482,6 +506,9 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (settings.mouseClicked(event, this::beforeCopy)) {
+			return true;
+		}
 		if (event.button() == 0) {
 			double mx = event.x();
 			double my = event.y();
@@ -553,6 +580,11 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 			outputScroll = Math.max(0, outputScroll + (int) Math.signum(scrollY));
 			return true;
 		}
+		// Un écran de conteneur de Minecraft garde la molette pour ses emplacements et ne la donne pas à ses éléments : l'éditeur la
+		// reçoit d'ici.
+		if (editor != null && editor.mouseScrolled(mouseX, mouseY, scrollX, scrollY)) {
+			return true;
+		}
 		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
 	}
 
@@ -580,6 +612,16 @@ public class ProgramEditorScreen extends SEScreen<LogicBlockMenu>
 	@Override
 	public boolean isPauseScreen() {
 		return false;
+	}
+
+	/** Première ligne du programme affichée, à partir de 1 (tests). */
+	public int firstVisibleLine() {
+		return editor.firstVisibleLine();
+	}
+
+	/** Décalage horizontal du programme, en pixels d'interface (tests). */
+	public int horizontalScroll() {
+		return editor.horizontalScroll();
 	}
 
 	/** Texte de l'éditeur (tests). */

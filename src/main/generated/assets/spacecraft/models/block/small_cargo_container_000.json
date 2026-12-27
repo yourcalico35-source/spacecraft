@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_small_cargo_container_000",
+  "textures": {
+    "common": "spacecraft:block/machine_parts",
+    "door": "spacecraft:block/small_cargo_container_door",
+    "frame": "spacecraft:block/machine_frame",
+    "hull": "spacecraft:block/small_cargo_container_hull",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_port": "spacecraft:block/se_port"
+  }
+}

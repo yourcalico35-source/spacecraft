@@ -1,14 +1,16 @@
 {
   "parent": "spacecraft:block/template_large_atmospheric_thruster_113",
   "textures": {
+    "capot": "spacecraft:block/large_atmospheric_thruster_capot",
     "common": "spacecraft:block/machine_parts",
-    "cowl": "spacecraft:block/large_atmospheric_thruster_cowl",
-    "dark": "spacecraft:block/large_atmospheric_thruster_dark",
-    "fan": "spacecraft:block/large_atmospheric_thruster_fan",
     "frame": "spacecraft:block/machine_frame",
-    "lip": "spacecraft:block/large_atmospheric_thruster_lip",
+    "nacelle": "spacecraft:block/large_atmospheric_thruster_nacelle",
     "panel": "spacecraft:block/machine_panel",
     "panel_port": "spacecraft:block/machine_panel_port",
-    "particle": "spacecraft:block/large_atmospheric_thruster_cowl"
+    "particle": "spacecraft:block/large_atmospheric_thruster_nacelle",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "soufflante": "spacecraft:block/large_atmospheric_thruster_soufflante",
+    "tuyere": "spacecraft:block/large_atmospheric_thruster_tuyere"
   }
 }

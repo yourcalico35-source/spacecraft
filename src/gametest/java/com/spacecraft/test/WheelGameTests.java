@@ -1004,7 +1004,7 @@ public class WheelGameTests {
 
 	/**
 	 * A6 (porteur) et A9 : le porteur franchit une marche de 1,5 bloc ; plein gaz, plus de puissance que le camion, mais pas plus que son
-	 * petit réacteur (1,5 MW pour 6 × 450 kW demandés : la propulsion ne crée pas d'énergie). Puis, endormi sur le plateau, il se
+	 * petit réacteur (1 MW pour 6 × 450 kW demandés : la propulsion ne crée pas d'énergie). Puis, endormi sur le plateau, il se
 	 * réveille quand on retire le bloc sous une roue, à plus d'un bloc sous son châssis (bornes avec les roues).
 	 */
 	@GameTest(environment = WHEELS, maxTicks = 1000)
@@ -1037,9 +1037,9 @@ public class WheelGameTests {
 					double climbed = c.chassisBottom() - lane.floorY();
 					if (front(lane, c) >= 48.0 && climbed >= 1.5 + 1.6) {
 						log("A6 porteur : marche de 1,5 bloc franchie en %d ticks (bas du châssis à %.2f) ; A9 : %.1f kW au plus, %.1f kW sur le plat "
-							+ "lancé (réacteur 1 500 kW, facteur d'énergie %.3f)", s.tick, climbed, power[0], power[1], power[2]);
+							+ "lancé (réacteur 1 000 kW, facteur d'énergie %.3f)", s.tick, climbed, power[0], power[1], power[2]);
 						s.check(power[0] > 660.0, "porteur plein gaz : plus que le camion (%.1f kW)", power[0]);
-						s.check(power[1] <= 1500.0 * 1.1, "la propulsion ne dépasse pas ce que fournit le réacteur : %.1f kW", power[1]);
+						s.check(power[1] <= 1000.0 * 1.1, "la propulsion ne dépasse pas ce que fournit le réacteur : %.1f kW", power[1]);
 						s.next();
 					} else {
 						s.check(s.tick < 700, "marche de 1,5 non franchie : avant à %.2f, bas du châssis à %.2f", front(lane, c), climbed);

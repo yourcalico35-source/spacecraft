@@ -101,21 +101,23 @@ class TerminalDiffTest {
 		assertEquals(thruster, TerminalEntry.STREAM_CODEC.decode(buf), "limite de puissance transmise");
 		assertTrue(thruster.hasPowerLimit() && !tool.hasPowerLimit());
 		ActionList toolbar = ActionList.EMPTY.with(2, Optional.of(new ActionSlot(new ActionTarget.GroupRef("Portes"), "toggle")));
-		TerminalHeader header = new TerminalHeader(List.of("S:Navette", "W:"), List.of("Portes", "Foreuses"), true, Optional.of(toolbar), 2);
+		TerminalHeader header = new TerminalHeader(List.of("S:Navette", "W:"), List.of("Portes", "Foreuses"), true,
+			List.of(ActionList.EMPTY, toolbar, ActionList.EMPTY, ActionList.EMPTY, ActionList.EMPTY, ActionList.EMPTY), 11);
 		TerminalHeader.STREAM_CODEC.encode(buf, header);
 		TerminalHeader decoded = TerminalHeader.STREAM_CODEC.decode(buf);
 		assertEquals(header, decoded);
 		assertTrue(decoded.seated());
+		assertEquals(toolbar, decoded.toolbars().get(1), "six barres transmises, vides comprises");
 		assertEquals(1, decoded.groupIndex("Foreuses"));
 		assertEquals(List.of(0, 1), decoded.slots(), "sans emplacements donnés : l'index de chaque membre");
 		// Emplacements de couleur des grilles (blanc pour l'ancre, puis stables) : transmis, un par membre.
-		TerminalHeader colored = new TerminalHeader(List.of("W#1a2b", "S:Navette", "S#abcd"), List.of(0, 3, 1), List.of(), false, Optional.empty(), -1);
+		TerminalHeader colored = new TerminalHeader(List.of("W#1a2b", "S:Navette", "S#abcd"), List.of(0, 3, 1), List.of(), false, List.of(), -1);
 		TerminalHeader.STREAM_CODEC.encode(buf, colored);
 		TerminalHeader coloredDecoded = TerminalHeader.STREAM_CODEC.decode(buf);
 		assertEquals(colored, coloredDecoded);
 		assertEquals(3, coloredDecoded.slot(1));
 		assertEquals(5, coloredDecoded.slot(5), "membre inconnu : son index");
-		assertEquals(List.of(0, 1), new TerminalHeader(List.of("S:A", "S:B"), List.of(-4, 1, 9), List.of(), false, Optional.empty(), -1).slots(),
+		assertEquals(List.of(0, 1), new TerminalHeader(List.of("S:A", "S:B"), List.of(-4, 1, 9), List.of(), false, List.of(), -1).slots(),
 			"un emplacement par membre, jamais négatif");
 	}
 }

@@ -1,6 +1,11 @@
 package com.spacecraft.space.solar;
 
+import com.spacecraft.content.block.ConstructibleBehaviour;
+import com.spacecraft.content.block.SEBlock;
+import com.spacecraft.content.block.multicell.FootprintBlock;
 import com.spacecraft.core.TestHooks;
+import com.spacecraft.core.definition.BlockSuccessors;
+import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.grid.staticgrid.WorldGridContext;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
@@ -14,6 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
@@ -31,7 +37,8 @@ import org.jspecify.annotations.Nullable;
  *       ({@link EarthShadow}, test rayon-boîte en coordonnées globales, depuis toutes les tranches, sans portée maximale ni
  *       rayon compté dans {@link SolarBudget}) ; P6C_DESIGN §I ;</li>
  *   <li>avec lumière du ciel (overworld) : le calcul P1 (exposition au ciel de la case juste devant la face, météo), étendu aux six
- *       faces, ce qui préserve l'équilibrage : un bloc plein posé contre la face l'éteint, le verre laisse passer ;</li>
+ *       faces, ce qui préserve l'équilibrage : un bloc plein posé contre la face l'éteint, le verre laisse passer ; un bloc en relief du
+ *       mod, où la lumière du ciel entre désormais, l'éteint toujours ({@link #closesFace}) ;</li>
  *   <li>sans lumière du ciel hors de l'espace (Nether, {@link #sunless}) : toujours nulle, aucun rayon lancé ;</li>
  *   <li>sans lumière du ciel (espace) : un rayon vers le soleil, sur {@value #MAX_RAY_BLOCKS} blocs du monde (ombre des
  *       astéroïdes et constructions ; un chunk absent compte comme dégagé), puis contre les autres vaisseaux ;</li>
@@ -96,6 +103,9 @@ public final class SolarExposure {
 		float base;
 		if (skyLight) {
 			base = WorldGridContext.skyAndWeather(level, pos);
+			if (base > 0.0F && closesFace(level, pos)) {
+				base = 0.0F;
+			}
 		} else {
 			Vec3 origin = faceCenter.add(normal.scale(FACE_OFFSET));
 			base = SolarRaycast.isClear(new WorldOccluder(level), origin.x, origin.y, origin.z, sun.x, sun.y, sun.z, MAX_RAY_BLOCKS) ? 1.0F : 0.0F;
@@ -171,6 +181,24 @@ public final class SolarExposure {
 	/** Un bloc arrête la lumière du soleil : ni air, ni transparent à la lumière du ciel (verre, vitres). */
 	public static boolean occludes(BlockState state) {
 		return !state.isAir() && !state.propagatesSkylightDown();
+	}
+
+	/** Le bloc du monde posé contre la face (case {@code pos}) l'éteint-il à lui seul ? Lecture non chargeante. */
+	private static boolean closesFace(ServerLevel level, BlockPos pos) {
+		LevelChunk chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+		return chunk != null && closesFace(chunk.getBlockState(pos));
+	}
+
+	/**
+	 * Blocs du mod qui étaient des cubes opaques (cubes en relief, successeurs à la vraie taille) : la lumière du ciel n'y est plus nulle
+	 * (elle éclaire leurs faces en retrait), mais ils couvrent un panneau comme avant s'ils arrêtent le soleil. Les blocs à empreinte qui
+	 * laissaient déjà entrer la lumière (batterie, raffinerie…), les paliers ajourés, les feuilles et l'eau gardent leur part de diffus.
+	 */
+	public static boolean closesFace(BlockState state) {
+		Block block = state.getBlock();
+		boolean opaqueBefore = block instanceof FootprintBlock ? BlockSuccessors.predecessor(block) != null
+			: block instanceof SEBlock && ConstructibleBehaviour.isReliefCube(state);
+		return opaqueBefore && BuildStage.isOperational(state) && occludes(state);
 	}
 
 	/** Blocs du monde en lecture non chargeante : un chunk absent ou la sortie du haut du monde arrêtent le rayon, dégagé. */

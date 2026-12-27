@@ -1,6 +1,8 @@
 package com.spacecraft.grid.staticgrid;
 
 import com.spacecraft.content.blockentity.SEBlockEntity;
+import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
+import com.spacecraft.content.blockentity.ship.ConnectorBlockEntity;
 import com.spacecraft.grid.BlockGrid;
 import com.spacecraft.grid.conveyor.ConveyorNetwork;
 import com.spacecraft.grid.link.ConveyorLinks;
@@ -49,6 +51,11 @@ public final class StaticGrid implements BlockGrid {
 	 * la première observation, pour ne retenir aucune grille dissoute.
 	 */
 	private List<StaticGrid> touchedTruncated;
+	/** Blocs qui peuvent porter un lien vers un vaisseau ({@link #linkHolders}), ou null : à relever. */
+	private @Nullable List<SEBlockEntity> linkHolders;
+	/** Joueurs qui ont posé ses blocs fonctionnels ({@link #builders}), et le tick où ils ont été relevés. */
+	private List<StaticGridBases.Builder> builders = List.of();
+	private long buildersTick = Long.MIN_VALUE;
 	/** Base du registre des bases ({@code BaseRegistry}) à laquelle la grille a été rattachée, ou 0. */
 	private long baseId;
 
@@ -95,6 +102,18 @@ public final class StaticGrid implements BlockGrid {
 	@Override
 	public Collection<SEBlockEntity> blockEntities() {
 		return blockEntitiesView;
+	}
+
+	/**
+	 * Connecteurs et bases d'articulation de la grille, les seuls blocs qui peuvent porter un lien vers un vaisseau. Relevés une fois : les
+	 * BE d'une grille ne changent que par {@link #detach}.
+	 */
+	public List<SEBlockEntity> linkHolders() {
+		if (linkHolders == null) {
+			linkHolders = blockEntities.stream()
+				.filter(blockEntity -> blockEntity instanceof ConnectorBlockEntity || blockEntity instanceof JointBaseBlockEntity).toList();
+		}
+		return linkHolders;
 	}
 
 	/** Vrai si cette BE fait partie de la grille (et donc de son réseau électrique). */
@@ -185,6 +204,7 @@ public final class StaticGrid implements BlockGrid {
 		if (!blockEntities.remove(blockEntity)) {
 			return false;
 		}
+		linkHolders = null;
 		power.remove(blockEntity);
 		return true;
 	}
@@ -206,6 +226,18 @@ public final class StaticGrid implements BlockGrid {
 
 	void forgetTouchedTruncated() {
 		touchedTruncated = List.of();
+	}
+
+	/**
+	 * Joueurs qui ont posé les blocs fonctionnels de la grille ({@link StaticGridBases#buildersOf}) : relevés au plus une fois par tick, une
+	 * explosion ou un choc en demande un par bloc touché.
+	 */
+	List<StaticGridBases.Builder> builders(long gameTime) {
+		if (buildersTick != gameTime) {
+			builders = StaticGridBases.builders(this);
+			buildersTick = gameTime;
+		}
+		return builders;
 	}
 
 	long baseId() {

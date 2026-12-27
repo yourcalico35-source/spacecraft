@@ -534,7 +534,7 @@ public final class BlueprintCommands {
 		}
 		BlueprintItem.write(player, InteractionHand.MAIN_HAND, held, BlueprintRef.of(data.info()));
 		String fileName = entry.fileName();
-		source.sendSuccess(() -> Component.translatable("command.spacecraft.blueprint.load.done", data.name(), data.blockCount(), fileName), false);
+		source.sendSuccess(() -> Component.translatable("command.spacecraft.blueprint.load.done", data.name(), data.totalBlockCount(), fileName), false);
 		return 1;
 	}
 

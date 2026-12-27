@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/magnetic_plate"
+    "model": "spacecraft:block/magnetic_plate_item"
   }
 }

@@ -9,15 +9,15 @@ import com.spacecraft.ship.joint.JointKind;
  *
  * <p><b>Énergie, au rythme de Minecraft.</b> Les MWh se comptent en temps réel (20 ticks = 1 s) ; une journée dure
  * 20 min, soit 1/3 h. D'après la courbe {@code visual/sun_angle} de l'overworld, le soleil reste levé ≈ 11,3 min par
- * jour et l'éclairement moyen d'une face tournée vers le ciel vaut 0,381 sur la journée entière : un panneau de 40 kW
- * produit 5,09 kWh par jour (15,3 kW en moyenne). Cibles, calculées et vérifiées par {@code EnergyBalanceTest} (tableau
+ * jour et l'éclairement moyen d'une face tournée vers le ciel vaut 0,381 sur la journée entière : un panneau de 20 kW
+ * produit 2,54 kWh par jour (7,6 kW en moyenne). Cibles, calculées et vérifiées par {@code EnergyBalanceTest} (tableau
  * dans ARCHITECTURE §7) :
  * <ul>
- *   <li>4 panneaux et 1 batterie font tourner un kit de survie jour et nuit ; 3 panneaux ne suffisent pas ;</li>
- *   <li>une raffinerie et un assembleur en continu demandent 14 panneaux et 1 batterie (ou plus tard un réacteur) ;</li>
+ *   <li>8 panneaux et 1 batterie font tourner un kit de survie dès la première nuit, 7 ensuite ; 6 ne suffisent pas ;</li>
+ *   <li>une raffinerie et un assembleur en continu demandent 27 panneaux et 1 batterie (ou plus tard un réacteur) ;</li>
  *   <li>un petit vaisseau (≈ 100 blocs, 60 t, 4 à 6 propulseurs atmosphériques à 30–40 % de commande en moyenne) vole
  *       5 à 10 min avec 1 ou 2 batteries ;</li>
- *   <li>8 panneaux remplissent une batterie vide en une journée, de l'aube au crépuscule.</li>
+ *   <li>16 panneaux remplissent une batterie vide en une journée, de l'aube au crépuscule.</li>
  * </ul>
  * Comme dans Space Engineers, le solaire est lent : les vaisseaux vivent sur leurs batteries (puis les réacteurs et
  * l'hydrogène), qui délivrent beaucoup de puissance mais se vident en quelques minutes.
@@ -31,10 +31,10 @@ import com.spacecraft.ship.joint.JointKind;
  * de référence en vol stationnaire (≈ 2/3 de poussée sur 4 propulseurs) demande 0,75 MW.
  */
 public final class BlockDefinitions {
-	/** Panneau solaire de base (objets vanilla) : 40 kW au zénith. */
-	public static final PowerSourceDefinition SOLAR_PANEL = new PowerSourceDefinition(0.04);
-	/** Panneau solaire avancé (cellules solaires) : 2,5 fois le panneau de base. */
-	public static final PowerSourceDefinition ADVANCED_SOLAR_PANEL = new PowerSourceDefinition(0.1);
+	/** Panneau solaire de base (objets vanilla) : 20 kW au zénith (40 kW jusqu'à la 0.3.0). */
+	public static final PowerSourceDefinition SOLAR_PANEL = new PowerSourceDefinition(0.02);
+	/** Panneau solaire avancé (cellules solaires) : 40 kW, le double du panneau de base (100 kW jusqu'à la 0.3.0). */
+	public static final PowerSourceDefinition ADVANCED_SOLAR_PANEL = new PowerSourceDefinition(0.04);
 	/** Batterie de base : 40 kWh, 0,5 MW en charge, 1 MW en décharge. */
 	public static final PowerStorageDefinition BATTERY = new PowerStorageDefinition(0.04, 0.5, 1.0);
 	/**
@@ -56,7 +56,8 @@ public final class BlockDefinitions {
 	/**
 	 * Trieur de convoyeurs : 2 kW en service avec un filtre non vide (0 sinon), 800 kg. Il fait passer au plus
 	 * {@value #SORTER_ITEMS_PER_CYCLE} objets tous les {@value #CONVEYOR_INTERVAL} ticks (64 par seconde, la foreuse en produit environ
-	 * 16), et s'arrête au bout de {@value #SORTER_MAX_REFUSALS} sortes refusées par l'avant dans un même cycle.
+	 * 16), et s'arrête au bout de {@value #SORTER_MAX_REFUSALS} sortes refusées par l'avant dans un même cycle. Ce plafond vaut vers les
+	 * cargos ; vers un connecteur en mode Éjecter, seul le débit d'éjection compte.
 	 */
 	public static final LogicDefinition CONVEYOR_SORTER = new LogicDefinition(0.002, 800.0);
 	public static final int SORTER_ITEMS_PER_CYCLE = 32;
@@ -149,11 +150,11 @@ public final class BlockDefinitions {
 	}
 
 	/**
-	 * Moteur à hydrogène : la sortie d'une batterie (1 MW), source à carburant ; 10 L/tick d'H2 à pleine sortie, en
+	 * Moteur à hydrogène : 500 kW (1 MW jusqu'à la 0.3.0), source à carburant ; 10 L/tick d'H2 à pleine sortie, en
 	 * proportion. Tampon de 1000 L rempli au plus à 20 L/tick depuis le réseau. Un générateur à plein régime l'alimente :
-	 * gain net ≈ 0,88 MW pour une glace par seconde (la glace est le combustible : ≈ 0,24 kWh net par unité).
+	 * gain net ≈ 0,38 MW pour une glace par seconde (la glace est le combustible : ≈ 0,11 kWh net par unité).
 	 */
-	public static final HydrogenEngineDefinition HYDROGEN_ENGINE = new HydrogenEngineDefinition(BATTERY.maxOutputMW(), 10.0, 1000.0, 20.0, 2000.0);
+	public static final HydrogenEngineDefinition HYDROGEN_ENGINE = new HydrogenEngineDefinition(0.5, 10.0, 1000.0, 20.0, 2000.0);
 	/** Salle médicale : 50 kW (un kit de survie) pendant un soin ; 1 PV/s, +10 % d'énergie par seconde, gaz 2 L/tick. */
 	public static final HealingStationDefinition MEDICAL_ROOM = new HealingStationDefinition(SURVIVAL_KIT.powerMW(), 1.0, 0.10, 2.0, false, 1500.0);
 	/**
@@ -176,22 +177,21 @@ public final class BlockDefinitions {
 	// --- Espace II (P6b) : réacteurs, gravité artificielle, émetteurs GPS (P6B_DESIGN §10) ---------------
 
 	/**
-	 * Énergie d'un lingot d'uranium (MWh), brûlée en proportion de la puissance tirée : un petit réacteur à pleine sortie
-	 * en consomme un toutes les 20 min réelles, une base industrielle (≈ 640 kW) toutes les 47 min. L'uranium est rare
-	 * (−64..0 et astéroïdes), mais son raffinage rend 1 : à 1 MWh, une pile alimenterait une base des semaines réelles ; à
-	 * 0,25 MWh, le grand réacteur brûlerait un lingot toutes les 75 s à plein régime.
+	 * Énergie d'un lingot d'uranium (MWh), brûlée en proportion de la puissance tirée : 1 MW pendant 5 min, soit ≈ 83 kWh (0,5 MWh
+	 * jusqu'à la 0.3.0). À pleine sortie, un petit réacteur en consomme un toutes les 5 min réelles, un grand un par minute ; une base
+	 * industrielle (≈ 640 kW) un toutes les 7,8 min.
 	 */
-	public static final double URANIUM_INGOT_MWH = 0.5;
+	public static final double URANIUM_INGOT_MWH = 1.0 / 12.0;
 	/**
-	 * Petit réacteur : 1,5 MW (1,5 batterie en décharge), 3 emplacements d'uranium, 2,5 t ; détruit en marche avec de l'uranium, il
+	 * Petit réacteur : 1 MW (une batterie en décharge ; 1,5 MW jusqu'à la 0.3.0), 3 emplacements d'uranium, 2,5 t ; détruit en marche avec de l'uranium, il
 	 * explose dans un rayon de 8 (un lingot) à 12 (plein, 192 lingots).
 	 */
-	public static final ReactorDefinition SMALL_REACTOR = new ReactorDefinition(1.5, 3, 2500.0, 8.0, 12.0);
+	public static final ReactorDefinition SMALL_REACTOR = new ReactorDefinition(1.0, 3, 2500.0, 8.0, 12.0);
 	/**
-	 * Grand réacteur : 12 MW (8 petits), 9 emplacements, 9 t : le plus gros vaisseau en vol stationnaire au sol ; rayon d'explosion de
-	 * 13 (un lingot) à 16 (plein, 576 lingots).
+	 * Grand réacteur : 5 MW (5 petits ; 12 MW jusqu'à la 0.3.0), 9 emplacements, 9 t : il en faut 3 au plus gros vaisseau en vol
+	 * stationnaire au sol ; rayon d'explosion de 13 (un lingot) à 16 (plein, 576 lingots).
 	 */
-	public static final ReactorDefinition LARGE_REACTOR = new ReactorDefinition(12.0, 9, 9000.0, 13.0, 16.0);
+	public static final ReactorDefinition LARGE_REACTOR = new ReactorDefinition(5.0, 9, 9000.0, 13.0, 16.0);
 	/**
 	 * Générateur de gravité : demi-côté maximal 32 (champ de 65³), 2 kW au repos, 250 kW de plus pour le champ maximal à
 	 * 1 g ; la puissance suit {@code |s| × (V / 65³)^(2/3)} (surface du champ) : 19 kW pour le champ par défaut.
@@ -226,6 +226,10 @@ public final class BlockDefinitions {
 	public static final LogicDefinition INTERIOR_LIGHT = new LogicDefinition(0.0005, 100.0);
 	/** Bloc programmable (lot 6) : 0,5 kW, 800 kg. */
 	public static final LogicDefinition PROGRAMMABLE_BLOCK = new LogicDefinition(0.0005, 800.0);
+	/** Écrans des programmes (SCREENS_DESIGN §6) : 100 W et 100 kg par bloc de dalle. */
+	public static final LogicDefinition SCREEN_1X1 = new LogicDefinition(0.0001, 100.0);
+	public static final LogicDefinition SCREEN_2X1 = new LogicDefinition(0.0002, 200.0);
+	public static final LogicDefinition SCREEN_3X2 = new LogicDefinition(0.0006, 600.0);
 	/**
 	 * Commande à distance (REMOTE_CONTROL_DESIGN, valeurs proposées) : 2 kW, 140 kg (masse de SE, somme des composants). Poste
 	 * sans siège : la même barre d'outils que le poste de pilotage, pilotée de loin.

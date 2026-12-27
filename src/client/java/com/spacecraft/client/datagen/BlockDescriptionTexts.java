@@ -4,6 +4,7 @@ import com.spacecraft.content.block.armor.ArmorMaterial;
 import com.spacecraft.content.block.armor.shape.ArmorShape;
 import com.spacecraft.core.definition.ConstructionDefinitions;
 import com.spacecraft.registry.ModBlocks;
+import java.util.List;
 import java.util.function.BinaryOperator;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.world.level.block.Block;
@@ -47,14 +48,18 @@ final class BlockDescriptionTexts {
 			"Porte étanche qui coulisse avec les portes voisines, pour fermer un sas.");
 		desc(builder, pick, ModBlocks.HANGAR_SHUTTER, "Housing that rolls out an airtight curtain to close a ship bay.",
 			"Caisson qui déroule un rideau étanche pour fermer un passage de vaisseau.");
+		desc(builder, pick, ModBlocks.FORCE_FIELD_FRAME, "Placed all around an opening, it holds the air in and lets players and ships through.",
+			"Posé tout autour d'un passage, il retient l'air et laisse passer joueurs et vaisseaux.");
+		desc(builder, pick, ModBlocks.SHIELD_GENERATOR, "Shields the ship from shots, blasts and crashes. A bigger ship needs more power.",
+			"Protège le vaisseau des tirs, explosions et chocs. Plus il est grand, plus il consomme.");
 
 		// Logistique.
 		desc(builder, pick, ModBlocks.CONVEYOR_TUBE, "Links machines and containers so items and gas can flow.",
 			"Relie machines et conteneurs pour faire circuler objets et gaz.");
 		desc(builder, pick, ModBlocks.CONVEYOR_JUNCTION, "Solid conveyor block, connected on every face.",
 			"Bloc plein de convoyeur, raccordé sur toutes ses faces.");
-		desc(builder, pick, ModBlocks.CONVEYOR_SORTER, "Lets only the items on its list pass from back to front, and splits the conveyor network in two.",
-			"Ne laisse passer de l'arrière vers l'avant que les objets de sa liste, et coupe le réseau en deux.");
+		desc(builder, pick, ModBlocks.CONVEYOR_SORTER, "Lets through or blocks the items on its list, and splits the conveyor network in two.",
+			"Laisse passer ou bloque les objets de sa liste, et coupe le réseau de convoyeurs en deux.");
 		desc(builder, pick, ModBlocks.SMALL_CARGO_CONTAINER, "Stores items and makes them available to conveyors.",
 			"Stocke des objets et les met à disposition des convoyeurs.");
 		desc(builder, pick, ModBlocks.LARGE_CARGO_CONTAINER, "Large item storage, linked to conveyors.",
@@ -164,6 +169,10 @@ final class BlockDescriptionTexts {
 			"Boutons à presser, chacun avec sa propre liste d'actions.");
 		desc(builder, pick, ModBlocks.PROGRAMMABLE_BLOCK, "Runs a GS program that reads blocks and acts on them.",
 			"Exécute un programme en langage GS qui lit les blocs et agit sur eux.");
+		for (Block screen : List.of(ModBlocks.SCREEN_1X1, ModBlocks.SCREEN_2X1, ModBlocks.SCREEN_3X2)) {
+			desc(builder, pick, screen, "Shows the text and bars that a programmable block writes on it.",
+				"Affiche le texte et les barres qu'un bloc programmable y écrit.");
+		}
 
 		// Mécanique.
 		desc(builder, pick, ModBlocks.ROTOR, "Spins a head on which you build a moving part.",

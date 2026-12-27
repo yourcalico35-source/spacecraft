@@ -9,6 +9,7 @@ import com.spacecraft.content.block.logic.ProgrammableBlock;
 import com.spacecraft.content.blockentity.BatteryBlockEntity;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.blockentity.door.SlidingDoorBlockEntity;
+import com.spacecraft.content.blockentity.life.GasTankBlockEntity;
 import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
 import com.spacecraft.content.blockentity.power.ReactorBlockEntity;
 import com.spacecraft.content.blockentity.ship.ThrusterBlockEntity;
@@ -18,6 +19,7 @@ import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
 import com.spacecraft.grid.GridContext;
+import com.spacecraft.grid.gas.GasType;
 import com.spacecraft.logic.ActionArg;
 import com.spacecraft.logic.ActionList;
 import com.spacecraft.logic.ActionService;
@@ -164,6 +166,7 @@ public class ProgramGameTests {
 		  return
 		end
 		act(trieur, "filter_clear")
+		act(trieur, "blacklist_off")
 		for objet in split("iron_ingot gold_ingot nickel_ingot cobalt_ingot", " ") do
 		  act(trieur, "filter_add", objet)
 		end
@@ -243,7 +246,7 @@ public class ProgramGameTests {
 		return block.defaultBlockState().setValue(SEBlock.FACING, direction);
 	}
 
-	private static BatteryBlockEntity battery(GameTestHelper helper, BlockPos pos) {
+	static BatteryBlockEntity battery(GameTestHelper helper, BlockPos pos) {
 		helper.setBlock(pos, ModBlocks.BATTERY);
 		BatteryBlockEntity battery = helper.getBlockEntity(pos, BatteryBlockEntity.class);
 		battery.setStored(battery.capacity());
@@ -256,7 +259,7 @@ public class ProgramGameTests {
 	}
 
 	/** Bloc programmable posé avec sa source (compilée sans erreur). */
-	private static ProgrammableBlockEntity program(GameTestHelper helper, BlockPos pos, String source) {
+	static ProgrammableBlockEntity program(GameTestHelper helper, BlockPos pos, String source) {
 		ProgrammableBlockEntity program = place(helper, pos, facing(ModBlocks.PROGRAMMABLE_BLOCK, Direction.NORTH), ProgrammableBlockEntity.class);
 		ScriptError error = program.setSource(source);
 		helper.assertTrue(error == null, "programme refusé : " + (error == null ? "" : error.getMessage()));
@@ -343,6 +346,39 @@ public class ProgramGameTests {
 			})
 			.thenWaitUntil(() -> helper.assertTrue(program.runs() == 2 && thrusters.stream().noneMatch(SEBlockEntity::isEnabled), "propulseurs éteints"))
 			.thenExecute(() -> helper.assertValueEqual(program.output(), List.of("charge 0.2"), "sortie à 20 %"))
+			.thenSucceed();
+	}
+
+	/**
+	 * Un ancien bloc et son successeur à la vraie taille sont du même type pour un programme : {@code blocks("oxygen_tank")} rend les
+	 * deux, avec le même {@code kind} ; le nouvel identifiant ne rend que le nouveau.
+	 */
+	@GameTest(maxTicks = 100)
+	public void oldAndSizedBlocksShareTheirType(GameTestHelper helper) {
+		BlockPos base = new BlockPos(3, 1, 3);
+		battery(helper, base);
+		GasTankBlockEntity legacy = place(helper, base.east(), ModBlocks.OXYGEN_TANK.defaultBlockState(), GasTankBlockEntity.class);
+		legacy.setGasAmount(GasType.OXYGEN, 1_000.0);
+		Footprints.place(helper, ModBlocks.OXYGEN_TANK_1X2X1, base.south(), ShapeOrientation.NORTH_UP);
+		helper.getBlockEntity(base.south(), GasTankBlockEntity.class).setGasAmount(GasType.OXYGEN, 2_000.0);
+		ProgrammableBlockEntity program = program(helper, base.west(), """
+			var litres = 0
+			for b in blocks("oxygen_tank") do
+			  litres = litres + get(b, "litres")
+			  echo(kind(b))
+			end
+			echo(len(blocks("oxygen_tank")), round(litres))
+			for b in blocks("oxygen_tank_1x2x1") do
+			  echo(kind(b), round(get(b, "litres")))
+			end
+			echo(len(blocks("hydrogen_tank")), len(blocks("oxygen")))
+			""");
+		helper.startSequence()
+			.thenWaitUntil(() -> helper.assertTrue(program.canRun(), "alimenté"))
+			.thenExecute(() -> helper.assertTrue(program.requestRun(""), "lancement demandé"))
+			.thenWaitUntil(() -> helper.assertValueEqual(program.runs(), 1, "lancements"))
+			.thenExecute(() -> helper.assertValueEqual(program.output(), List.of("oxygen_tank", "oxygen_tank", "2 3000",
+				"oxygen_tank 2000", "0 0"), "sortie"))
 			.thenSucceed();
 	}
 
@@ -909,26 +945,40 @@ public class ProgramGameTests {
 	@GameTest(maxTicks = 300)
 	public void programKeepsStock(GameTestHelper helper) {
 		BlockPos sorterPos = new BlockPos(3, 1, 3);
+		helper.setBlock(sorterPos.east(), ModBlocks.SMALL_CARGO_CONTAINER);
+		keepsStock(helper, sorterPos, sorterPos.east(), 0);
+	}
+
+	/** Le même programme, ses objets dans les derniers des 729 emplacements d'un grand conteneur : compte, trieur et assembleur les voient. */
+	@GameTest(maxTicks = 300)
+	public void programKeepsStockInALargeCargo(GameTestHelper helper) {
+		BlockPos sorterPos = new BlockPos(3, 2, 3);
+		BlockPos cargoPos = Footprints.mainAt(ModBlocks.LARGE_CARGO_CONTAINER_3X3X3, new BlockPos(4, 1, 2), ShapeOrientation.NORTH_UP);
+		Footprints.place(helper, ModBlocks.LARGE_CARGO_CONTAINER_3X3X3, cargoPos, ShapeOrientation.NORTH_UP);
+		keepsStock(helper, sorterPos, cargoPos, 724);
+	}
+
+	private static void keepsStock(GameTestHelper helper, BlockPos sorterPos, BlockPos cargoPos, int firstSlot) {
 		helper.setBlock(sorterPos.west(2), ModBlocks.ASSEMBLER);
 		helper.setBlock(sorterPos.west(), ModBlocks.CONVEYOR_TUBE);
 		Footprints.place(helper, ModBlocks.CONVEYOR_SORTER, sorterPos, ShapeOrientation.EAST_UP);
-		helper.setBlock(sorterPos.east(), ModBlocks.SMALL_CARGO_CONTAINER);
 		battery(helper, sorterPos.above());
 		var assembler = helper.getBlockEntity(sorterPos.west(2), com.spacecraft.content.blockentity.MachineBlockEntity.class);
 		var sorter = helper.getBlockEntity(sorterPos, com.spacecraft.content.blockentity.ConveyorSorterBlockEntity.class);
-		var cargo = helper.getBlockEntity(sorterPos.east(), com.spacecraft.content.blockentity.CargoContainerBlockEntity.class);
+		var cargo = helper.getBlockEntity(cargoPos, com.spacecraft.content.blockentity.CargoContainerBlockEntity.class);
 		sorter.setCustomName("Tri lingots");
+		sorter.setBlacklist(true);
 		// Filtre plein d'autre chose : le programme le vide puis le remplit dans le même lancement.
 		for (int slot = 0; slot < com.spacecraft.grid.conveyor.SorterFilter.SIZE; slot++) {
 			sorter.setFilterSlot(slot, new ItemStack(net.minecraft.world.item.Items.COBBLESTONE));
 		}
-		cargo.setItem(0, new ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 64));
-		cargo.setItem(1, new ItemStack(ModItems.STEEL_PLATE, 64));
-		cargo.setItem(2, new ItemStack(ModItems.STEEL_PLATE, 64));
-		cargo.setItem(3, new ItemStack(ModItems.STEEL_PLATE, 64));
-		cargo.setItem(4, new ItemStack(ModItems.STEEL_PLATE, 6));
+		cargo.setItem(firstSlot, new ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 64));
+		for (int i = 1; i <= 3; i++) {
+			cargo.setItem(firstSlot + i, new ItemStack(ModItems.STEEL_PLATE, 64));
+		}
+		cargo.setItem(firstSlot + 4, new ItemStack(ModItems.STEEL_PLATE, 6));
 		ProgrammableBlockEntity sort = program(helper, sorterPos.above().west(), EXAMPLE_SORTER);
-		ProgrammableBlockEntity stock = program(helper, sorterPos.above().east(), EXAMPLE_STOCK);
+		ProgrammableBlockEntity stock = program(helper, sorterPos.above(2), EXAMPLE_STOCK);
 		helper.startSequence()
 			.thenWaitUntil(() -> helper.assertTrue(sort.canRun() && stock.canRun(), "alimentés"))
 			.thenExecute(() -> helper.assertTrue(sort.requestRun("") && stock.requestRun(""), "lancements"))
@@ -936,6 +986,7 @@ public class ProgramGameTests {
 			.thenExecute(() -> {
 				helper.assertValueEqual(sort.output(), List.of("Trieur réglé"), "sortie du trieur : " + sort.error());
 				helper.assertValueEqual(sorter.filter().count(), 4, "quatre lingots au filtre");
+				helper.assertFalse(sorter.filter().blacklist(), "liste blanche");
 				helper.assertFalse(sorter.filter().contains(net.minecraft.world.item.Items.COBBLESTONE), "ancien filtre vidé");
 				helper.assertValueEqual(stock.output(), List.of("Commandé : 2"), "sortie du stock");
 				helper.assertValueEqual(assembler.queued(ModItems.STEEL_PLATE), 2, "deux plaques en file");
@@ -950,6 +1001,37 @@ public class ProgramGameTests {
 			})
 			.thenWaitUntil(() -> helper.assertValueEqual(stock.runs(), 3, "exécuté"))
 			.thenExecute(() -> helper.assertValueEqual(stock.output(), List.of("En stock : 200 ; en cours : 0"), "stock atteint"))
+			.thenSucceed();
+	}
+
+	/**
+	 * Fonctions d'écran sur une construction sans écran : liste vide, faux ; conteneur, erreur qui donne son nom ; bloc retiré depuis le
+	 * lancement qui l'a gardé, faux sans erreur (l'hôte le dit absent).
+	 */
+	@GameTest(maxTicks = 100)
+	public void screenFunctionsWithoutScreen(GameTestHelper helper) {
+		BlockPos base = new BlockPos(2, 1, 2);
+		battery(helper, base);
+		BlockPos cargoPos = base.above();
+		place(helper, cargoPos, ModBlocks.SMALL_CARGO_CONTAINER.defaultBlockState(), SEBlockEntity.class).setCustomName("Cargo");
+		ProgrammableBlockEntity lists = program(helper, base.east(), "echo(write(blocks(\"screen\"), \"a\"), bar(group(\"Vide\"), 1))");
+		ProgrammableBlockEntity wrong = program(helper, base.west(), "write(block(\"Cargo\"), \"a\")");
+		ProgrammableBlockEntity kept = program(helper, base.south(),
+			"persist var e = block(\"Cargo\")\nif arg() == \"écrire\" then echo(exists(e), write(e, \"a\")) end");
+		helper.startSequence()
+			.thenWaitUntil(() -> helper.assertTrue(lists.canRun() && wrong.canRun() && kept.canRun(), "alimentés"))
+			.thenExecute(() -> helper.assertTrue(lists.requestRun("") && wrong.requestRun("") && kept.requestRun(""), "lancements"))
+			.thenWaitUntil(() -> helper.assertTrue(lists.runs() == 1 && wrong.runs() == 1 && kept.runs() == 1, "exécutés"))
+			.thenExecute(() -> {
+				helper.assertValueEqual(lists.output(), List.of("false false"), "aucun écran : " + lists.error());
+				ScriptError error = wrong.error();
+				helper.assertTrue(error != null && error.key().equals(ScriptError.NOT_A_SCREEN) && error.args().equals(List.of("Cargo")),
+					"un conteneur n'est pas un écran : " + error);
+				helper.setBlock(cargoPos, net.minecraft.world.level.block.Blocks.AIR);
+			})
+			.thenWaitUntil(() -> helper.assertTrue(kept.canRun() && kept.requestRun("écrire"), "relancé"))
+			.thenWaitUntil(() -> helper.assertValueEqual(kept.runs(), 2, "exécuté"))
+			.thenExecute(() -> helper.assertValueEqual(kept.output(), List.of("false false"), "bloc retiré : " + kept.error()))
 			.thenSucceed();
 	}
 

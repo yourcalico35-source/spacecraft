@@ -111,8 +111,9 @@ public final class ModAttachments {
 		.syncWith(SuitLook.STREAM_CODEC, AttachmentSyncPredicate.all()));
 
 	/**
-	 * Joueur en tenue : ce que les autres voient de sa combinaison (visière, voyants, flammes : {@code SuitStatus}, un octet). Non
-	 * persistant, posé par {@code SuitLookService} quand il change, jamais envoyé au joueur lui-même, qui a son propre instantané.
+	 * Joueur en tenue, ou porté par son jetpack : ce que les autres en voient (visière, voyants, flammes, vol : {@code SuitStatus}, un
+	 * octet). Non persistant, posé par {@code SuitLookService} quand il change, jamais envoyé au joueur lui-même, qui a son propre
+	 * instantané.
 	 */
 	public static final AttachmentType<Byte> SUIT_STATUS = AttachmentRegistry.create(SpaceCraft.id("suit_status"),
 		builder -> builder.syncWith(ByteBufCodecs.BYTE, AttachmentSyncPredicate.allButTarget()));

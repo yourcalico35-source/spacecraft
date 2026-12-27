@@ -1,687 +1,527 @@
 {
 	"__comment": "Gabarit de la case 010 de large_reactor, état active=true, découpé par tools/multicell_models.py split depuis tools/maquettes/large_reactor.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#cradle"
+		"particle": "#se_plate"
 	},
 	"elements": [
 		{
-			"name": "pan -11.25/303.75 [010]",
+			"name": "équateur haut 10 [010]",
 			"from": [
-				19.82,
-				3.8723,
-				3.5
+				9.2178,
+				11.9032,
+				7.5606
 			],
 			"to": [
-				28.18,
-				12.1277,
-				5
+				17.2142,
+				15.9804,
+				8.1606
 			],
 			"rotation": {
 				"origin": [
-					24,
-					8,
-					24
+					13.216,
+					13.9418,
+					7.8606
 				],
-				"x": -11.25,
-				"y": 56.25,
+				"x": -11.1721,
+				"y": 213.75,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						0.07,
-						8.3777,
-						8.43,
-						0.1223
+						0,
+						4,
+						7.9964,
+						8.0772
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						4.0772
 					],
-					"texture": "#sphere",
-					"rotation": 180
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						8.3777,
-						16,
-						0.1223
+						0,
+						15.1,
+						4.0772
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"up": {
 					"uv": [
-						14.5,
-						0.07,
-						16,
-						8.43
+						0,
+						7,
+						7.9964,
+						7.6
 					],
-					"texture": "#sphere",
-					"rotation": 90
-				},
-				"down": {
-					"uv": [
-						16,
-						0.07,
-						14.5,
-						8.43
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		},
 		{
-			"name": "pan -11.25/326.25 [010]",
+			"name": "équateur haut 11 [010]",
 			"from": [
-				19.82,
-				3.8723,
-				3.5
+				3.8624,
+				11.9032,
+				12.916
 			],
 			"to": [
-				28.18,
-				12.1277,
-				5
+				11.8588,
+				15.9804,
+				13.516
 			],
 			"rotation": {
 				"origin": [
-					24,
-					8,
-					24
+					7.8606,
+					13.9418,
+					13.216
 				],
-				"x": -11.25,
-				"y": 33.75,
+				"x": -11.1721,
+				"y": 236.25,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						0.07,
-						8.3777,
-						8.43,
-						0.1223
+						0,
+						4,
+						7.9964,
+						8.0772
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						4.0772
 					],
-					"texture": "#sphere",
-					"rotation": 180
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						8.3777,
-						16,
-						0.1223
+						0,
+						15.1,
+						4.0772
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"up": {
 					"uv": [
-						14.5,
-						0.07,
-						16,
-						8.43
+						0,
+						7,
+						7.9964,
+						7.6
 					],
-					"texture": "#sphere",
-					"rotation": 90
-				},
-				"down": {
-					"uv": [
-						16,
-						0.07,
-						14.5,
-						8.43
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		},
 		{
-			"name": "pan +11.25/303.75 [010]",
+			"name": "équateur bas 10 [010]",
 			"from": [
-				19.82,
-				3.8723,
-				3.5
+				9.2178,
+				0.0195,
+				7.5606
 			],
 			"to": [
-				28.18,
-				12.1277,
-				5
+				17.2142,
+				4.0967,
+				8.1606
 			],
 			"rotation": {
 				"origin": [
-					24,
-					8,
-					24
+					13.216,
+					2.0581,
+					7.8606
 				],
-				"x": 11.25,
-				"y": 56.25,
+				"x": 11.1721,
+				"y": 213.75,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						0.07,
-						0.1223,
-						8.43,
-						8.3777
+						0,
+						0,
+						7.9964,
+						4.0772
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
-						16,
-						0.1223,
 						14.5,
-						8.3777
+						0,
+						15.1,
+						4.0772
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						4.0772
 					],
-					"texture": "#sphere"
-				},
-				"up": {
-					"uv": [
-						14.5,
-						0.07,
-						16,
-						8.43
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				},
 				"down": {
 					"uv": [
-						16,
-						0.07,
-						14.5,
-						8.43
+						0,
+						7,
+						7.9964,
+						7.6
 					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		},
 		{
-			"name": "pan +11.25/326.25 [010]",
+			"name": "équateur bas 11 [010]",
 			"from": [
-				19.82,
-				3.8723,
-				3.5
+				3.8624,
+				0.0195,
+				12.916
 			],
 			"to": [
-				28.18,
-				12.1277,
-				5
+				11.8588,
+				4.0967,
+				13.516
 			],
 			"rotation": {
 				"origin": [
-					24,
-					8,
-					24
+					7.8606,
+					2.0581,
+					13.216
 				],
-				"x": 11.25,
-				"y": 33.75,
+				"x": 11.1721,
+				"y": 236.25,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						0.07,
-						0.1223,
-						8.43,
-						8.3777
+						0,
+						0,
+						7.9964,
+						4.0772
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
-						16,
-						0.1223,
 						14.5,
-						8.3777
+						0,
+						15.1,
+						4.0772
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						4.0772
 					],
-					"texture": "#sphere"
-				},
-				"up": {
-					"uv": [
-						14.5,
-						0.07,
-						16,
-						8.43
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				},
 				"down": {
 					"uv": [
-						16,
-						0.07,
-						14.5,
-						8.43
+						0,
+						7,
+						7.9964,
+						7.6
 					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		},
 		{
-			"name": "frette basse 13 [010]",
+			"name": "lèvre haute 10 [010]",
 			"from": [
-				2,
-				4.4,
-				19.615
+				8.215,
+				10.5,
+				5.7259
 			],
 			"to": [
-				4.1,
-				5.9,
-				28.385
+				16.8678,
+				13.25,
+				7.9759
 			],
 			"rotation": {
 				"origin": [
-					24,
-					8,
-					24
+					12.5414,
+					11.875,
+					6.8509
 				],
 				"axis": "y",
-				"angle": -33.75
+				"angle": 213.75
 			},
 			"faces": {
-				"west": {
+				"south": {
 					"uv": [
-						0.115,
-						9,
-						8.885,
-						10.5
+						0,
+						10,
+						8.6528,
+						12.75
 					],
-					"texture": "#uranium"
+					"texture": "#belt"
 				},
 				"up": {
 					"uv": [
-						0.5,
-						12.5,
-						3.5,
-						15.5
+						0,
+						13,
+						8.6528,
+						15.25
 					],
-					"texture": "#uranium"
+					"texture": "#belt"
 				},
 				"down": {
 					"uv": [
-						0.5,
-						12.5,
-						3.5,
-						15.5
+						0,
+						13,
+						8.6528,
+						15.25
 					],
-					"texture": "#uranium"
+					"texture": "#belt"
 				}
 			}
 		},
 		{
-			"name": "frette haute 13 [010]",
+			"name": "lèvre haute 11 [010]",
 			"from": [
-				2,
-				10.1,
-				19.615
+				2.5245,
+				10.5,
+				11.4164
 			],
 			"to": [
-				4.1,
-				11.6,
-				28.385
+				11.1773,
+				13.25,
+				13.6664
 			],
 			"rotation": {
 				"origin": [
-					24,
-					8,
-					24
+					6.8509,
+					11.875,
+					12.5414
 				],
 				"axis": "y",
-				"angle": -33.75
+				"angle": 236.25
 			},
 			"faces": {
-				"west": {
+				"south": {
 					"uv": [
-						0.115,
-						9,
-						8.885,
-						10.5
+						0,
+						10,
+						8.6528,
+						12.75
 					],
-					"texture": "#uranium"
+					"texture": "#belt"
 				},
 				"up": {
 					"uv": [
-						0.5,
-						12.5,
-						3.5,
-						15.5
+						0,
+						13,
+						8.6528,
+						15.25
 					],
-					"texture": "#uranium"
+					"texture": "#belt"
 				},
 				"down": {
 					"uv": [
-						0.5,
-						12.5,
-						3.5,
-						15.5
+						0,
+						13,
+						8.6528,
+						15.25
 					],
-					"texture": "#uranium"
+					"texture": "#belt"
 				}
 			}
 		},
 		{
-			"name": "lueur allumée 13 [010]",
+			"name": "lèvre basse 10 [010]",
 			"from": [
-				2.8,
-				5.9,
-				19.775
+				8.215,
+				2.75,
+				5.7259
 			],
 			"to": [
-				4.1,
-				10.1,
-				28.225
+				16.8678,
+				5.5,
+				7.9759
 			],
 			"rotation": {
 				"origin": [
-					24,
-					8,
-					24
+					12.5414,
+					4.125,
+					6.8509
 				],
 				"axis": "y",
-				"angle": -33.75
+				"angle": 213.75
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						10,
+						8.6528,
+						12.75
+					],
+					"texture": "#belt"
+				},
+				"up": {
+					"uv": [
+						0,
+						13,
+						8.6528,
+						15.25
+					],
+					"texture": "#belt"
+				},
+				"down": {
+					"uv": [
+						0,
+						13,
+						8.6528,
+						15.25
+					],
+					"texture": "#belt"
+				}
+			}
+		},
+		{
+			"name": "lèvre basse 11 [010]",
+			"from": [
+				2.5245,
+				2.75,
+				11.4164
+			],
+			"to": [
+				11.1773,
+				5.5,
+				13.6664
+			],
+			"rotation": {
+				"origin": [
+					6.8509,
+					4.125,
+					12.5414
+				],
+				"axis": "y",
+				"angle": 236.25
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						10,
+						8.6528,
+						12.75
+					],
+					"texture": "#belt"
+				},
+				"up": {
+					"uv": [
+						0,
+						13,
+						8.6528,
+						15.25
+					],
+					"texture": "#belt"
+				},
+				"down": {
+					"uv": [
+						0,
+						13,
+						8.6528,
+						15.25
+					],
+					"texture": "#belt"
+				}
+			}
+		},
+		{
+			"name": "lueur allumée 10 [010]",
+			"from": [
+				8.8108,
+				5.5,
+				6.8706
+			],
+			"to": [
+				16.9664,
+				10.5,
+				7.8706
+			],
+			"rotation": {
+				"origin": [
+					12.8886,
+					8,
+					7.3706
+				],
+				"axis": "y",
+				"angle": 213.75
 			},
 			"light_emission": 15,
 			"shade": false,
 			"faces": {
-				"west": {
+				"south": {
 					"uv": [
-						0.025,
-						4.65,
-						8.475,
-						8.85
+						0,
+						0,
+						8.1556,
+						5
 					],
-					"texture": "#uranium"
+					"texture": "#belt"
 				}
 			}
 		},
 		{
-			"name": "frette basse 14 [010]",
+			"name": "lueur allumée 11 [010]",
 			"from": [
-				19.615,
-				4.4,
-				2
+				3.2928,
+				5.5,
+				12.3886
 			],
 			"to": [
-				28.385,
-				5.9,
-				4.1
+				11.4484,
+				10.5,
+				13.3886
 			],
 			"rotation": {
 				"origin": [
-					24,
+					7.3706,
 					8,
-					24
+					12.8886
 				],
 				"axis": "y",
-				"angle": 33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0.115,
-						9,
-						8.885,
-						10.5
-					],
-					"texture": "#uranium"
-				},
-				"up": {
-					"uv": [
-						0.5,
-						12.5,
-						3.5,
-						15.5
-					],
-					"texture": "#uranium"
-				},
-				"down": {
-					"uv": [
-						0.5,
-						12.5,
-						3.5,
-						15.5
-					],
-					"texture": "#uranium"
-				}
-			}
-		},
-		{
-			"name": "frette haute 14 [010]",
-			"from": [
-				19.615,
-				10.1,
-				2
-			],
-			"to": [
-				28.385,
-				11.6,
-				4.1
-			],
-			"rotation": {
-				"origin": [
-					24,
-					8,
-					24
-				],
-				"axis": "y",
-				"angle": 33.75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0.115,
-						9,
-						8.885,
-						10.5
-					],
-					"texture": "#uranium"
-				},
-				"up": {
-					"uv": [
-						0.5,
-						12.5,
-						3.5,
-						15.5
-					],
-					"texture": "#uranium"
-				},
-				"down": {
-					"uv": [
-						0.5,
-						12.5,
-						3.5,
-						15.5
-					],
-					"texture": "#uranium"
-				}
-			}
-		},
-		{
-			"name": "lueur allumée 14 [010]",
-			"from": [
-				19.775,
-				5.9,
-				2.8
-			],
-			"to": [
-				28.225,
-				10.1,
-				4.1
-			],
-			"rotation": {
-				"origin": [
-					24,
-					8,
-					24
-				],
-				"axis": "y",
-				"angle": 33.75
+				"angle": 236.25
 			},
 			"light_emission": 15,
 			"shade": false,
 			"faces": {
-				"north": {
-					"uv": [
-						0.025,
-						4.65,
-						8.475,
-						8.85
-					],
-					"texture": "#uranium"
-				}
-			}
-		},
-		{
-			"name": "montant 010 [010]",
-			"from": [
-				10,
-				0,
-				0.5
-			],
-			"to": [
-				10.8,
-				1.5,
-				1.3
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						13.8,
-						1.5,
-						13
-					],
-					"texture": "#cradle",
-					"rotation": 90
-				},
 				"south": {
 					"uv": [
 						0,
-						13.8,
-						1.5,
-						13
-					],
-					"texture": "#cradle",
-					"rotation": 90
-				},
-				"east": {
-					"uv": [
 						0,
-						13.8,
-						1.5,
-						13
+						8.1556,
+						5
 					],
-					"texture": "#cradle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						0,
-						13.8,
-						1.5,
-						13
-					],
-					"texture": "#cradle",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "main courante 010 [010]",
-			"from": [
-				10,
-				1.5,
-				0.5
-			],
-			"to": [
-				16,
-				2.3,
-				1.3
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						7,
-						6,
-						7.8
-					],
-					"texture": "#cradle"
-				},
-				"south": {
-					"uv": [
-						10,
-						7,
-						16,
-						7.8
-					],
-					"texture": "#cradle"
-				},
-				"west": {
-					"uv": [
-						0.5,
-						7,
-						1.3,
-						7.8
-					],
-					"texture": "#cradle"
-				},
-				"up": {
-					"uv": [
-						10,
-						7,
-						16,
-						7.8
-					],
-					"texture": "#cradle"
-				},
-				"down": {
-					"uv": [
-						10,
-						7.8,
-						16,
-						7
-					],
-					"texture": "#cradle"
+					"texture": "#belt"
 				}
 			}
 		}
-	]
+	],
+	"ambientocclusion": false
 }

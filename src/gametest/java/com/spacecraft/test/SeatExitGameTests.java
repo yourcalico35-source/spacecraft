@@ -1068,7 +1068,8 @@ public class SeatExitGameTests {
 	}
 
 	/**
-	 * M5 : l'attache de fin de tick échoue (sa case est occupée : deux blocs posés à la place de sortie dans le tick de la descente) ;
+	 * M5 : l'attache de fin de tick n'a pas lieu (abandonnée : un autre mod téléporte le joueur sur place dans le tick de la descente ; avant
+	 * la 0.4.0, deux blocs posés à la place de sortie, mais le serveur en trouve maintenant une voisine, {@code SafeArrival}) ;
 	 * le joueur reste au point de sortie de la descente, dans la cabine qui vole en virage à 10 m/s (0,5 rad/s). Son client se tait
 	 * ensuite (ni confirmation ni paquet : le garde seul). Le garde des coques le rattrape : la paroi qui arrive le pousse, et aucune
 	 * poussée ne lui fait changer de côté d'une paroi. À chaque tick, à la pose où sa position est jugée, le centre de sa boîte est
@@ -1104,18 +1105,13 @@ public class SeatExitGameTests {
 			} else if (exitTick[0] < 0L && now - seatedTick[0] >= 8 && client.idle()) {
 				player.stopRiding();
 				helper.assertTrue(!player.isPassenger(), "montage : pas descendu");
-				// Place de sortie occupée avant la fin du tick suivant (pose courante : celle de la descente).
-				BlockPos cell = BlockPos.containing(ship.getTransform().toLocal(player.position().add(0.0, 0.5, 0.0)));
-				helper.assertTrue(ship.getStorage().getBlockState(cell).isAir() && ship.getStorage().getBlockState(cell.above()).isAir(),
-					"montage : place de sortie pas libre " + cell);
-				ship.setBlockState(cell, TopologyTests.armor());
-				ship.setBlockState(cell.above(), TopologyTests.armor());
+				player.connection.teleport(player.getX(), player.getY(), player.getZ(), player.getYRot(), player.getXRot());
 				client.silent = true;
 				exitTick[0] = now;
 				pushesBefore[0] = ServerShipAttachments.session(player).hullPushes;
 			} else if (exitTick[0] >= 0L && failure[0] == null) {
 				if (now == exitTick[0] + 1) {
-					helper.assertTrue(!ShipAttachable.isAttached(player), "montage : attaché malgré la place occupée");
+					helper.assertTrue(!ShipAttachable.isAttached(player), "montage : attaché malgré la téléportation");
 				}
 				double tick = HullGuard.judgedPositionTick(player);
 				ShipTransform pose = Double.isNaN(tick) ? null : ship.poseHistory().at(tick);

@@ -37,8 +37,13 @@ public final class RemoteHud implements HudElement {
 	private static final int BOSS_BAR = 5;
 	/** Images où le panneau a été dessiné (tests). */
 	public static int drawn;
-	/** Haut du panneau à la dernière image (tests). */
+	/** Haut du panneau à la dernière image. */
 	public static int lastTop;
+
+	/** Bas du panneau à la dernière image : ce qui se dessine en haut pendant une prise en main passe dessous. */
+	public static int bottom() {
+		return lastTop + HudPalette.panelHeight(ROWS);
+	}
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {

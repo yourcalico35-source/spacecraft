@@ -665,6 +665,9 @@ public class CockpitGameTests {
 		ServerPlayer player = ShipAttachGameTests.survivalPlayer(helper);
 		SuitService.runtime(player).setOxygen(50.0);
 		SuitService.runtime(player).set(SuitState.HELMET_CLOSED, false);
+		// L'œil dans la pièce : à travers la coque, le poste ne se prend pas (ShipReachGameTests#stationSeatsNeedALineOfSightToo).
+		Vec3 eye = Vec3.atCenterOf(helper.absolutePos(front));
+		player.snapTo(eye.x, eye.y - player.getEyeHeight(), eye.z, 0.0F, 0.0F);
 		helper.assertValueEqual(use(helper, player, seat), InteractionResult.SUCCESS, "assis");
 		helper.runAfterDelay(15, () -> {
 			try {

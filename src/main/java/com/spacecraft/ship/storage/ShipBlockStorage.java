@@ -207,6 +207,18 @@ public final class ShipBlockStorage {
 		return blockCount;
 	}
 
+	/**
+	 * Blocs construits : {@link #blockCount} sans le voile des champs de force, qui ne compte ni dans la taille permise ni dans la réserve
+	 * d'un bouclier. Un compteur par section.
+	 */
+	public int builtCount() {
+		int count = blockCount;
+		for (ShipSection section : sections.values()) {
+			count -= section.veilCount();
+		}
+		return count;
+	}
+
 	// --- Journal des modifications ------------------------------------------------------------
 
 	/** Nombre de modifications de blocs (changements d'état effectifs) depuis la création : version du contenu. */

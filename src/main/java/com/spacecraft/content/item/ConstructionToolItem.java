@@ -9,6 +9,7 @@ import com.spacecraft.content.block.door.HangarShutterCurtainBlock;
 import com.spacecraft.content.block.multicell.Footprint;
 import com.spacecraft.content.block.multicell.FootprintBlock;
 import com.spacecraft.content.block.multicell.FootprintEntityBlock;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
 import com.spacecraft.grid.GridContext;
@@ -66,8 +67,18 @@ public class ConstructionToolItem extends Item {
 		super(properties);
 	}
 
+	/**
+	 * Sélection de l'outil ou du raccourci. Une sélection enregistrée avec un ancien bloc remplacé ({@link BlockSuccessors}) est lue
+	 * comme celle de son successeur, en pose automatique : leurs orientations ne se correspondent pas.
+	 */
 	public static @Nullable ConstructionSelection selection(ItemStack stack) {
-		return stack.get(ModDataComponents.CONSTRUCTION_SELECTION);
+		ConstructionSelection selection = stack.get(ModDataComponents.CONSTRUCTION_SELECTION);
+		if (selection == null) {
+			return null;
+		}
+		Block block = BuiltInRegistries.BLOCK.getValue(selection.block());
+		Block current = BlockSuccessors.current(block);
+		return current == block ? selection : new ConstructionSelection(BuiltInRegistries.BLOCK.getKey(current), Optional.empty());
 	}
 
 	/** Bloc sélectionné s'il existe et déclare une liste de construction, sinon null. */
@@ -80,7 +91,7 @@ public class ConstructionToolItem extends Item {
 		if (selection == null) {
 			return null;
 		}
-		Block block = BuiltInRegistries.BLOCK.getValue(selection.block());
+		Block block = BlockSuccessors.current(BuiltInRegistries.BLOCK.getValue(selection.block()));
 		return ConstructionDefinitions.isDeclared(block) && !ConstructionDefinitions.isHidden(block) ? block : null;
 	}
 
@@ -354,6 +365,11 @@ public class ConstructionToolItem extends Item {
 	private static void pick(ServerPlayer player, InteractionHand hand, BlockState state, boolean copyOrientation) {
 		Block block = state.getBlock();
 		Identifier id = BuiltInRegistries.BLOCK.getKey(block);
+		if (BlockSuccessors.current(block) != block) {
+			// Ancien bloc remplacé : son successeur, en pose automatique.
+			select(player, hand, id, ConstructionSelectPayload.AUTO);
+			return;
+		}
 		if (copyOrientation && block instanceof OrientedBlock oriented) {
 			if (!select(player, hand, id, ConstructionSelectPayload.AUTO, (byte) oriented.orientationOf(state).ordinal())) {
 				// Orientation refusée (face hors de la liste du bloc) : le bloc seul, en pose automatique.
@@ -382,7 +398,8 @@ public class ConstructionToolItem extends Item {
 	 * Comme {@link #select(ServerPlayer, InteractionHand, Identifier, byte)}, avec une orientation parmi les 24
 	 * ({@code ShapeOrientation}, −1 : pose automatique), acceptée seulement pour un bloc orientable ({@link OrientedBlock} : forme
 	 * d'armure, porte de hangar, bloc à empreinte, bloc à face et roulis, panneau solaire) et ramenée à son représentant canonique ;
-	 * refusée hors bornes, ou pour un bloc à face et roulis dont la face sort de sa liste ({@link #imposableFacings}).
+	 * refusée hors bornes, ou pour un bloc à face et roulis dont la face sort de sa liste ({@link #imposableFacings}). Un ancien bloc
+	 * remplacé sélectionne son successeur, en pose automatique.
 	 */
 	public static boolean select(ServerPlayer player, InteractionHand hand, Identifier blockId, byte facing, byte orientation) {
 		ItemStack stack = player.getItemInHand(hand);
@@ -390,6 +407,10 @@ public class ConstructionToolItem extends Item {
 			return false;
 		}
 		Block block = BuiltInRegistries.BLOCK.getOptional(blockId).orElse(null);
+		if (block != null && BlockSuccessors.current(block) != block) {
+			return select(player, hand, BuiltInRegistries.BLOCK.getKey(BlockSuccessors.current(block)), ConstructionSelectPayload.AUTO,
+				ConstructionSelectPayload.AUTO);
+		}
 		// Bloc caché (tête d'articulation, créée par sa base) : jamais sélectionné, même à la pipette (revue des raccourcis, I1).
 		// Bloc de test : réservé au développement et aux opérateurs (relecture MULTICELL), même à la pipette.
 		ConstructionDefinition def = block == null || !ConstructionDefinitions.isDeclared(block) || ConstructionDefinitions.isHidden(block)

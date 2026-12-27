@@ -7,11 +7,16 @@ import com.spacecraft.content.block.power.BatteryBlock;
 import com.spacecraft.content.blockentity.BatteryBlockEntity;
 import com.spacecraft.content.item.ConstructionToolItem;
 import com.spacecraft.content.item.ToolTarget;
+import com.spacecraft.content.menu.BatteryMenu;
+import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.core.definition.ConstructionDefinitions;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.grid.construction.ChunkConstructionStore;
 import com.spacecraft.grid.construction.PlayerComponentSource;
+import com.spacecraft.grid.power.PowerConsumer;
+import com.spacecraft.grid.power.PowerNetwork;
+import com.spacecraft.grid.power.PowerPriority;
 import com.spacecraft.logic.Agent;
 import com.spacecraft.logic.RateLimits;
 import com.spacecraft.logic.TargetRights;
@@ -43,6 +48,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerSynchronizer;
+import net.minecraft.world.inventory.RemoteSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -470,6 +478,100 @@ public class BatteryGameTests {
 	}
 
 	// --- Fonctions ----------------------------------------------------------------------------------------
+
+	/** Menu du client après l'envoi des données de {@code opened}, coupées à 16 bits comme par le paquet de Minecraft. */
+	private static BatteryMenu received(ServerPlayer player, AbstractContainerMenu opened) {
+		BatteryMenu client = new BatteryMenu(opened.containerId, player.getInventory());
+		opened.setSynchronizer(new ContainerSynchronizer() {
+			@Override
+			public void sendInitialData(AbstractContainerMenu container, List<ItemStack> slotItems, ItemStack carried, int[] dataSlots) {
+				for (int i = 0; i < dataSlots.length; i++) {
+					client.setData(i, (short) dataSlots[i]);
+				}
+			}
+
+			@Override
+			public void sendSlotChange(AbstractContainerMenu container, int slotIndex, ItemStack itemStack) {
+			}
+
+			@Override
+			public void sendCarriedChange(AbstractContainerMenu container, ItemStack itemStack) {
+			}
+
+			@Override
+			public void sendDataChange(AbstractContainerMenu container, int id, int value) {
+			}
+
+			@Override
+			public RemoteSlot createSlot() {
+				return RemoteSlot.PLACEHOLDER;
+			}
+		});
+		return client;
+	}
+
+	private static void assertNear(GameTestHelper helper, double actual, double expected, String what) {
+		helper.assertTrue(Math.abs(actual - expected) < 1.0E-4, what + " : " + actual + " au lieu de " + expected);
+	}
+
+	/**
+	 * Batterie avancée : elle débite réellement ses 16 MW et se charge à 8 MW, et son écran montre ces valeurs (retour d'un joueur : elles
+	 * plafonnaient à 3,28 MW, la plus grande qu'une donnée de menu puisse porter). La batterie de base ne change pas.
+	 */
+	@GameTest(maxTicks = 20)
+	public void theScreenShowsTheRealPowers(GameTestHelper helper) {
+		BlockPos basic = new BlockPos(1, 1, 1);
+		BlockPos advanced = new BlockPos(4, 1, 4);
+		helper.setBlock(basic, block(ModBlocks.BATTERY).mainState(ShapeOrientation.EAST_UP));
+		Footprints.place(helper, ModBlocks.ADVANCED_BATTERY, advanced, ShapeOrientation.EAST_UP);
+		ServerPlayer player = ConstructionTests.survivalPlayer(helper, new BlockPos(2, 1, 2));
+		try {
+			for (BlockPos pos : List.of(basic, advanced)) {
+				BatteryBlockEntity battery = helper.getBlockEntity(pos, BatteryBlockEntity.class);
+				BlockDefinitions.PowerStorageDefinition definition = battery.definition();
+				String what = helper.getBlockState(pos).getBlock().toString();
+				battery.setStored(battery.capacity());
+				PowerNetwork network = new PowerNetwork();
+				network.add(battery);
+				double[] served = new double[1];
+				network.add(new PowerConsumer() {
+					@Override
+					public PowerPriority priority() {
+						return PowerPriority.FACTORY;
+					}
+
+					@Override
+					public double demand() {
+						return 100.0;
+					}
+
+					@Override
+					public double maxDemand() {
+						return 100.0;
+					}
+
+					@Override
+					public void onPowerSupplied(double satisfaction) {
+						served[0] = satisfaction * 100.0;
+					}
+				});
+				network.resolve();
+				assertNear(helper, served[0], definition.maxOutputMW(), what + " : MW réellement fournis");
+				BatteryMenu discharging = received(player, battery.createMenu(1, player.getInventory(), player));
+				assertNear(helper, discharging.flowMW(), -definition.maxOutputMW(), what + " : décharge affichée");
+				assertNear(helper, discharging.maxOutputMW(), definition.maxOutputMW(), what + " : sortie maximale affichée");
+				assertNear(helper, discharging.maxInputMW(), definition.maxInputMW(), what + " : entrée maximale affichée");
+				assertNear(helper, discharging.capacityMWh(), definition.capacityMWh(), what + " : capacité affichée");
+				assertNear(helper, discharging.storedMWh(), battery.stored(), what + " : charge affichée");
+				battery.onStorageResolved(battery.stored(), definition.maxInputMW());
+				assertNear(helper, received(player, battery.createMenu(1, player.getInventory(), player)).flowMW(), definition.maxInputMW(),
+					what + " : recharge affichée");
+			}
+		} finally {
+			ConstructionTests.remove(helper, player);
+		}
+		helper.succeed();
+	}
 
 	/**
 	 * Modes de charge sur le nouveau bloc (recharge seule : ne débite rien ; décharge seule : n'absorbe rien ; automatique : les deux)

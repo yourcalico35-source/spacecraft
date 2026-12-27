@@ -9,11 +9,11 @@ import com.spacecraft.content.blockentity.life.AirVentBlockEntity;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.conveyor.ConveyorConnectable;
 import com.spacecraft.logic.LogicPermissions;
+import com.spacecraft.registry.SESound;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
@@ -74,7 +74,7 @@ public class AirVentBlock extends SEEntityBlock implements ConveyorConnectable, 
 			}
 			BlockState toggled = state.cycle(DEPRESSURIZE);
 			context.setBlockState(gridPos, toggled, Block.UPDATE_ALL);
-			context.playSound(gridPos, SoundEvents.COPPER_TRAPDOOR_CLOSE, 0.8F, toggled.getValue(DEPRESSURIZE) ? 0.8F : 1.2F);
+			playToggle(context, gridPos, toggled);
 			player.sendOverlayMessage(Component.translatable("message.spacecraft.vent.mode_set", modeName(toggled)));
 			return InteractionResult.SUCCESS;
 		}
@@ -83,6 +83,12 @@ public class AirVentBlock extends SEEntityBlock implements ConveyorConnectable, 
 			player.sendOverlayMessage(vent.describe(context));
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	/** Son de la bascule vers {@code toggled} : le même, un peu plus grave quand la bouche aspire, un peu plus aigu quand elle souffle. */
+	public static void playToggle(GridContext context, BlockPos gridPos, BlockState toggled) {
+		context.playSound(gridPos, SESound.AIR_VENT_TOGGLE.event(), SESound.AIR_VENT_TOGGLE.volume(),
+			toggled.getValue(DEPRESSURIZE) ? SESound.VENT_INTAKE_PITCH : SESound.VENT_OUTLET_PITCH);
 	}
 
 	/** Nom du mode de la bouche (pressurisation ou dépressurisation). */

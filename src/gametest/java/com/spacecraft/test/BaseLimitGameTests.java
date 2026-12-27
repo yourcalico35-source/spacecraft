@@ -4,6 +4,7 @@ import com.spacecraft.blueprint.BlueprintData;
 import com.spacecraft.blueprint.ProjectionService;
 import com.spacecraft.blueprint.ProjectorBlockEntity;
 import com.spacecraft.content.block.SEBlock;
+import com.spacecraft.content.block.armor.shape.ShapeOrientation;
 import com.spacecraft.content.blockentity.BatteryBlockEntity;
 import com.spacecraft.content.blockentity.CargoContainerBlockEntity;
 import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
@@ -90,7 +91,6 @@ public class BaseLimitGameTests {
 	private static final String LIST_BASE = "message.spacecraft.ship.limit.list_base";
 	private static final String BASES_ONE = "message.spacecraft.ship.limit.bases_one";
 	private static final String SHIPS_MANY = "message.spacecraft.ship.limit.ships_many";
-	private static final String LIST_BASE_ID = "message.spacecraft.ship.limit.list_base_id";
 	/** Chunks du Nether vus déchargés pour de vrai (événements de Fabric), pour {@link #realUnloadKeepsTheBase}. */
 	private static final Set<Long> UNLOADED_CHUNKS = ConcurrentHashMap.newKeySet();
 	private static final Set<Long> UNLOADED_BLOCK_ENTITY_CHUNKS = ConcurrentHashMap.newKeySet();
@@ -433,14 +433,24 @@ public class BaseLimitGameTests {
 	 */
 	@GameTest(environment = LIMITS, maxTicks = 200)
 	public void singleRotorBaseCountsOnceItCarriesAHead(GameTestHelper helper) {
+		singleBaseCountsOnceItCarriesAHead(helper, ModBlocks.ROTOR, JointKind.ROTOR, "baserotor");
+	}
+
+	/** Même règle pour le piston à sa vraie taille : ses deux cases font un seul bloc, la base et sa tête une seule grille. */
+	@GameTest(environment = LIMITS, maxTicks = 200)
+	public void singleSizedPistonCountsOnceItCarriesAHead(GameTestHelper helper) {
+		singleBaseCountsOnceItCarriesAHead(helper, ModBlocks.PISTON_1X1X2, JointKind.PISTON, "basepiston");
+	}
+
+	private static void singleBaseCountsOnceItCarriesAHead(GameTestHelper helper, Block block, JointKind kind, String name) {
 		Scene scene = new Scene(helper);
-		Probe player = scene.player("baserotor", false);
+		Probe player = scene.player(name, false);
 		BlockPos pos = new BlockPos(3, 1, 3);
-		helper.setBlock(pos, JointTests.base(ModBlocks.ROTOR, Direction.UP));
+		JointTests.placeBase(helper, pos, block, Direction.UP);
 		JointBaseBlockEntity base = helper.getBlockEntity(pos, JointBaseBlockEntity.class);
 		base.setAutoHead(false);
 		base.setPlacer(player.getUUID(), player.getScoreboardName());
-		Item unit = ConstructionDefinitions.get(ModBlocks.jointHead(JointKind.ROTOR)).unit(0);
+		Item unit = ConstructionDefinitions.get(ModBlocks.jointHead(kind)).unit(0);
 		ShipEntity[] head = new ShipEntity[1];
 		helper.startSequence()
 			.thenWaitUntil(() -> helper.assertTrue(base.gridContext() != null && base.isFunctional(), "grille de la base"))
@@ -523,6 +533,46 @@ public class BaseLimitGameTests {
 			.thenSucceed();
 	}
 
+	/**
+	 * Un bloc de plusieurs cases compte pour un bloc fonctionnel, sur sa case principale, et seulement s'il a une block entity. Un moteur de
+	 * deux cases désassemblé contre la batterie seule d'un autre joueur est à égalité avec elle : la base reste à l'autre, rien n'est refusé
+	 * au premier, à sa limite (compté deux fois, il l'aurait prise). À la pose, le train d'atterrissage de six cases, sans block entity, ne
+	 * commence pas de base ; la balise en commence une, qu'on la pose par sa case principale ou par l'autre.
+	 */
+	@GameTest(environment = LIMITS, maxTicks = 100)
+	public void sizedBlocksCountAsOneFunctionalBlock(GameTestHelper helper) {
+		Scene scene = new Scene(helper);
+		Probe player = scene.player("sizedlimit", false);
+		Probe other = scene.player("sizedother", false);
+		BlockPos battery = new BlockPos(5, 1, 5);
+		placedBy(helper, battery, ModBlocks.BATTERY, other);
+		helper.startSequence()
+			.thenWaitUntil(() -> helper.assertTrue(grids(helper).gridAt(helper.absolutePos(battery)) != null, "grille de la batterie"))
+			.thenExecute(scene.last(() -> {
+				limited(scene, player, "1");
+				scene.assembled(player, 0, "vaisseau du joueur");
+				BlockPos alone = helper.absolutePos(new BlockPos(2, 5, 2));
+				for (int part = 0; part < 6; part++) {
+					BlockState gear = Footprints.block(ModBlocks.LANDING_GEAR_1X3X2).cellState(
+						Footprints.mainState(ModBlocks.LANDING_GEAR_1X3X2, ShapeOrientation.NORTH_UP, BuildStage.COMPLETE), part);
+					helper.assertTrue(ShipLimits.baseRefusal(helper.getLevel(), alone, gear, player) == null, "train d'atterrissage refusé, case " + part);
+				}
+				for (int part = 0; part < 2; part++) {
+					BlockState beacon = Footprints.block(ModBlocks.BEACON_1X2X1).cellState(
+						Footprints.mainState(ModBlocks.BEACON_1X2X1, ShapeOrientation.NORTH_UP, BuildStage.COMPLETE), part);
+					ShipLimitGameTests.assertRefusal(helper, ShipLimits.baseRefusal(helper.getLevel(), alone.above(part), beacon, player), REACHED_BASE, 1, 1,
+						"balise, case " + part);
+				}
+				ShipBlockStorage storage = new ShipBlockStorage();
+				Footprints.put(storage, ModBlocks.HYDROGEN_ENGINE_1X1X2, BlockPos.ZERO, ShapeOrientation.NORTH_UP);
+				ShipEntity engine = scene.keep(TopologyTests.spawn(helper, storage, battery.north(2)));
+				engine.setOwner(player.getUUID(), player.getScoreboardName());
+				ShipOperationResult landed = ShipDisassembler.disassemble(engine, player);
+				helper.assertTrue(landed.success(), "un seul bloc fonctionnel, à égalité avec la batterie : " + landed.message().getString());
+			}))
+			.thenSucceed();
+	}
+
 	/** Vaisseau d'un seul bloc du joueur, à l'arrêt en {@code relative}. */
 	private static ShipEntity singleBlockShip(Scene scene, Probe player, BlockPos relative, Block block) {
 		ShipBlockStorage storage = new ShipBlockStorage();
@@ -538,13 +588,23 @@ public class BaseLimitGameTests {
 	 */
 	@GameTest(environment = LIMITS, maxTicks = 300)
 	public void articulatedBaseConvertsBothWaysAtTheLimit(GameTestHelper helper) {
+		articulatedBaseConvertsBothWays(helper, ModBlocks.PISTON, "basejoints");
+	}
+
+	/** Même base, avec un piston à sa vraie taille qui traverse le pont. */
+	@GameTest(environment = LIMITS, maxTicks = 300)
+	public void articulatedBaseWithASizedPistonConvertsBothWaysAtTheLimit(GameTestHelper helper) {
+		articulatedBaseConvertsBothWays(helper, ModBlocks.PISTON_1X1X2, "basesizedjoints");
+	}
+
+	private static void articulatedBaseConvertsBothWays(GameTestHelper helper, Block piston, String name) {
 		Scene scene = new Scene(helper);
-		Probe player = scene.player("basejoints", false);
+		Probe player = scene.player(name, false);
 		for (int x = 1; x < 6; x++) {
 			helper.setBlock(new BlockPos(x, 1, 3), ModBlocks.LIGHT_ARMOR_BLOCK);
 		}
 		List<JointBaseBlockEntity> bases = List.of(loneBase(helper, new BlockPos(1, 2, 3), ModBlocks.ROTOR, player),
-			loneBase(helper, new BlockPos(3, 2, 3), ModBlocks.HINGE, player), loneBase(helper, new BlockPos(5, 2, 3), ModBlocks.PISTON, player));
+			loneBase(helper, new BlockPos(3, 2, 3), ModBlocks.HINGE, player), loneBase(helper, new BlockPos(5, 2, 3), piston, player));
 		List<ShipEntity> heads = new ArrayList<>();
 		ShipEntity[] ship = new ShipEntity[1];
 		helper.startSequence()
@@ -589,7 +649,7 @@ public class BaseLimitGameTests {
 
 	/** Base d'articulation seule de sa grille, du joueur, sans tête automatique. */
 	private static JointBaseBlockEntity loneBase(GameTestHelper helper, BlockPos relative, Block block, Probe owner) {
-		helper.setBlock(relative, JointTests.base(block, Direction.UP));
+		JointTests.placeBase(helper, relative, block, Direction.UP);
 		JointBaseBlockEntity base = helper.getBlockEntity(relative, JointBaseBlockEntity.class);
 		base.setAutoHead(false);
 		base.setPlacer(owner.getUUID(), owner.getScoreboardName());
@@ -1041,8 +1101,8 @@ public class BaseLimitGameTests {
 	// --- 7 ter : base fantôme oubliée par un administrateur ----------------------------------------------------------
 
 	/**
-	 * Revue 3, m9 : une base fantôme (notée au registre, son chunk jamais chargé) compte. Le joueur ne voit pas les identifiants ;
-	 * un opérateur (niveau 2) les voit dans la liste, sans pouvoir oublier la base ; un administrateur (niveau 3) l'oublie avec
+	 * Revue 3, m9 : une base fantôme (notée au registre, son chunk jamais chargé) compte. Le joueur en voit l'identifiant,
+	 * cliquable ; un opérateur (niveau 2) le voit aussi, sans pouvoir oublier la base ; un administrateur (niveau 3) l'oublie avec
 	 * {@code /spacecraft ship limit forget_base <id>}, puis l'identifiant est inconnu.
 	 */
 	@GameTest(environment = LIMITS, maxTicks = 20)
@@ -1061,11 +1121,12 @@ public class BaseLimitGameTests {
 
 			ShipLimitGameTests.run(scene.server, player.createCommandSourceStack(), "spacecraft ship limit");
 			Component own = ShipLimitGameTests.lastComponent(helper, player.messages, STATUS);
-			helper.assertTrue(ShipLimitGameTests.find(own, LIST_BASE) != null && ShipLimitGameTests.find(own, LIST_BASE_ID) == null,
-				"joueur : liste sans identifiant : " + own.getString());
+			TranslatableContents mine = ShipLimitGameTests.find(own, LIST_BASE);
+			helper.assertTrue(mine != null && mine.getArgs()[5] instanceof Component shown && shown.getString().equals(Long.toString(id)),
+				"joueur : identifiant de sa base : " + own.getString());
 
 			ShipLimitGameTests.run(scene.server, operator.createCommandSourceStack(), "spacecraft ship limit " + player.getScoreboardName());
-			TranslatableContents line = ShipLimitGameTests.find(ShipLimitGameTests.lastComponent(helper, operator.messages, STATUS), LIST_BASE_ID);
+			TranslatableContents line = ShipLimitGameTests.find(ShipLimitGameTests.lastComponent(helper, operator.messages, STATUS), LIST_BASE);
 			helper.assertTrue(line != null && Long.valueOf(id).equals(line.getArgs()[5]), "opérateur : identifiant listé");
 
 			String forget = "spacecraft ship limit forget_base " + id;

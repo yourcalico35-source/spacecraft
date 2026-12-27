@@ -1,0 +1,213 @@
+{
+	"__comment": "Gabarit de la case 010 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "montant avant 1 [010]",
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				7,
+				16,
+				7
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						0,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						7,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						9,
+						0,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1,
+						0,
+						7,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "coffre [010]",
+			"from": [
+				4,
+				0,
+				4
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						12,
+						16
+					],
+					"texture": "#leaf"
+				},
+				"west": {
+					"uv": [
+						4,
+						0,
+						16,
+						16
+					],
+					"texture": "#wall"
+				}
+			}
+		},
+		{
+			"name": "arceau 1, flanc 1 [010]",
+			"from": [
+				0,
+				0,
+				12
+			],
+			"to": [
+				4,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "barre extérieure 2 1 [010]",
+			"from": [
+				10,
+				0,
+				0.25
+			],
+			"to": [
+				12,
+				16,
+				2.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5.5,
+						16,
+						7.5
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						16,
+						6
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						4,
+						16,
+						6
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "levier 1 [010]",
+			"from": [
+				12,
+				5,
+				0.5
+			],
+			"to": [
+				16,
+				7,
+				2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						9,
+						5,
+						11
+					],
+					"texture": "#gear"
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						4,
+						13.5
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						0,
+						12,
+						4,
+						13.5
+					],
+					"texture": "#gear"
+				}
+			}
+		}
+	]
+}

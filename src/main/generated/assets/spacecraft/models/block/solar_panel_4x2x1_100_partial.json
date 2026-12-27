@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_solar_panel_4x2x1_100",
+  "textures": {
+    "cells": "spacecraft:block/solar_panel_cells_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/solar_panel_cells_partial",
+    "rear": "spacecraft:block/solar_panel_rear_partial",
+    "se_chrome": "spacecraft:block/se_chrome_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_plate": "spacecraft:block/se_plate_partial"
+  }
+}

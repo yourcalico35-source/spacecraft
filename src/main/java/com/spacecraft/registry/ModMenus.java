@@ -8,6 +8,7 @@ import com.spacecraft.content.menu.BlockConfigMenu;
 import com.spacecraft.content.menu.ConveyorSorterMenu;
 import com.spacecraft.content.menu.GasGeneratorMenu;
 import com.spacecraft.content.menu.GravityGeneratorMenu;
+import com.spacecraft.content.menu.LargeCargoMenu;
 import com.spacecraft.content.menu.LogicBlockMenu;
 import com.spacecraft.content.menu.MachineMenu;
 import com.spacecraft.content.menu.MedicalRoomMenu;
@@ -15,6 +16,7 @@ import com.spacecraft.content.menu.ProgramMenu;
 import com.spacecraft.content.menu.ReactorMenu;
 import com.spacecraft.content.menu.TransmitterMenu;
 import com.spacecraft.logic.terminal.GridTerminalMenu;
+import com.spacecraft.shield.ShieldMenu;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,7 +24,7 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 
-/** Types de menus ; les cargos réutilisent les menus coffre vanilla (9×3, 9×6). */
+/** Types de menus ; les cargos d'une case réutilisent les menus coffre vanilla (9×3, 9×6). */
 public final class ModMenus {
 	public static final MenuType<MachineMenu> SURVIVAL_KIT = register("survival_kit",
 		(containerId, inventory) -> new MachineMenu(MachineKind.SURVIVAL_KIT, containerId, inventory));
@@ -30,6 +32,8 @@ public final class ModMenus {
 		(containerId, inventory) -> new MachineMenu(MachineKind.REFINERY, containerId, inventory));
 	public static final MenuType<MachineMenu> ASSEMBLER = register("assembler",
 		(containerId, inventory) -> new MachineMenu(MachineKind.ASSEMBLER, containerId, inventory));
+	/** Grand conteneur de 729 emplacements : fenêtre de six rangées qui défile côté client. */
+	public static final MenuType<LargeCargoMenu> LARGE_CARGO = register("large_cargo", LargeCargoMenu::new);
 	public static final MenuType<BatteryMenu> BATTERY = register("battery", BatteryMenu::new);
 	/** Trieur de convoyeurs : emplacements fantômes du filtre, synchronisés par vanilla. */
 	public static final MenuType<ConveyorSorterMenu> CONVEYOR_SORTER = register("conveyor_sorter", ConveyorSorterMenu::new);
@@ -64,6 +68,9 @@ public final class ModMenus {
 	 */
 	public static final MenuType<BlockConfigMenu> REMOTE_CONTROL = config("remote_control");
 	public static final MenuType<BlockConfigMenu> CAMERA = config("camera");
+
+	/** Générateur de bouclier (SHIELD_FIELD_DESIGN) : écran propre sur le menu de configuration générique. */
+	public static final MenuType<ShieldMenu> SHIELD_GENERATOR = register("shield_generator", ShieldMenu::new);
 
 	private ModMenus() {
 	}

@@ -492,8 +492,6 @@ public class WeaponGameTests {
 	 */
 	@GameTest(environment = PROTECTION, maxTicks = 160)
 	public void weaponsRespectProtections(GameTestHelper helper) {
-		// Seul test d'armes de ce lot : le serveur de GameTest est dédié, les armes y sont activées pour lui (remis à la fin du lot).
-		WeaponSettings.mode = WeaponSettings.Mode.ON;
 		backstop(helper, 7);
 		UUID owner = UUID.randomUUID();
 		List<WeaponBlockEntity> guns = new ArrayList<>();

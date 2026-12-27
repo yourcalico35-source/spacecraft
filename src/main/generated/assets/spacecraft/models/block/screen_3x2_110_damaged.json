@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_screen_3x2_110",
+  "textures": {
+    "cadre": "spacecraft:block/screen_3x2_cadre_damaged",
+    "common": "spacecraft:block/machine_parts_damaged",
+    "dalle": "spacecraft:block/screen_3x2_dalle_damaged",
+    "eteinte": "spacecraft:block/screen_3x2_eteinte_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged"
+  }
+}

@@ -8,6 +8,7 @@ import com.spacecraft.grid.GridContext;
 import com.spacecraft.ship.ShipEntity;
 import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
@@ -128,7 +129,7 @@ public final class ActionService {
 	}
 
 	/**
-	 * Passage d'une action (une cible, ou tous les membres d'un groupe) : compteurs du couple (construction, propriétaire) et
+	 * Passage d'une action (une cible, tous les membres d'un groupe, ou un lot du terminal) : compteurs du couple (construction, propriétaire) et
 	 * plafonds de visites, auteur direct ou non, règles du multijoueur, et l'arrêt demandé quand un budget, un quota ou la file
 	 * sont épuisés (les membres suivants seraient refusés un par un).
 	 */
@@ -333,6 +334,38 @@ public final class ActionService {
 	}
 
 	/**
+	 * La même action sans argument sur des blocs désignés un par un (lot du terminal de grille), aux règles d'une action de groupe :
+	 * construction résolue une fois, une visite par bloc, et un seul passage, qui s'arrête au premier budget, quota ou file épuisé (les blocs
+	 * suivants sont {@link Result#THROTTLED}, sans être résolus) et ne dit qu'un refus au joueur. Une exception n'abandonne que son bloc
+	 * (audit 6.B5). Un résultat par bloc, dans l'ordre.
+	 */
+	public static List<Result> performBlocks(GridContext source, TargetRights rights, List<Long> blockIds, String actionId) {
+		ServerLevel level = rights.level();
+		if (blockIds.isEmpty() || source.level() != level) {
+			return Collections.nCopies(blockIds.size(), Result.REFUSED);
+		}
+		Agent agent = rights.agent();
+		Construct construct = ConstructResolver.resolve(source);
+		GridKey grid = sourceGrid(source, agent);
+		BlockLocator block = sourceBlock(agent);
+		Pass pass = new Pass(usage(level, construct, rights), direct(agent), multiplayer(level));
+		List<Result> results = new ArrayList<>(blockIds.size());
+		for (long blockId : blockIds) {
+			Result result = Result.THROTTLED;
+			if (!pass.stop) {
+				try {
+					result = execute(level, construct, grid, block, rights, new ActionSlot(new ActionTarget.BlockRef(blockId), actionId), pass, false);
+				} catch (RuntimeException e) {
+					failure(level, "lot du terminal, action " + actionId, e);
+					result = Result.REFUSED;
+				}
+			}
+			results.add(result);
+		}
+		return results;
+	}
+
+	/**
 	 * Début du tick du niveau : exécute les actions différées aux ticks précédents. En solo, toutes, dans l'ordre d'arrivée
 	 * (comme avant l'audit). En multijoueur, tant que le travail du tick ({@link LogicSettings#deferredWorkPerTick} : une
 	 * unité par entrée et par visite) et sa durée ({@link LogicSettings#deferredMillisPerTick}, au-delà de
@@ -452,6 +485,14 @@ public final class ActionService {
 		return state(level).budget.usage(construct.budgetKey(), rights.author(), level.getGameTime());
 	}
 
+	/** Oublie les actions différées qui attendent sur ce bloc (paquet d'un joueur : jamais pendant {@link #tickDeferred}). */
+	public static void cancelDeferred(ServerLevel level, SEBlockEntity target) {
+		LevelState state = LEVELS.get(level);
+		if (state != null) {
+			state.queue.cancel(target);
+		}
+	}
+
 	/** Entrées en attente dans la file différée du niveau, reportées comprises (tests). */
 	public static int queued(ServerLevel level) {
 		LevelState state = LEVELS.get(level);
@@ -489,11 +530,17 @@ public final class ActionService {
 
 	private static Result execute(ServerLevel level, Construct construct, GridKey sourceGrid, @Nullable BlockLocator sourceBlock,
 			TargetRights rights, ActionSlot slot, boolean fromQueue) {
+		return execute(level, construct, sourceGrid, sourceBlock, rights, slot,
+			new Pass(usage(level, construct, rights), direct(rights.agent()), multiplayer(level)), fromQueue);
+	}
+
+	private static Result execute(ServerLevel level, Construct construct, GridKey sourceGrid, @Nullable BlockLocator sourceBlock,
+			TargetRights rights, ActionSlot slot, Pass pass, boolean fromQueue) {
 		if (depth >= MAX_DEPTH) {
 			return Result.REFUSED;
 		}
-		Pass pass = new Pass(usage(level, construct, rights), direct(rights.agent()), multiplayer(level));
 		if (!pass.tryVisit()) {
+			pass.stop = true;
 			return Result.THROTTLED;
 		}
 		return switch (slot.target()) {

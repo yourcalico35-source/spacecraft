@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_wheel_suspension_3x3_000",
+  "textures": {
+    "coil": "spacecraft:block/wheel_suspension_3x3_coil",
+    "common": "spacecraft:block/machine_parts",
+    "deck": "spacecraft:block/wheel_suspension_3x3_deck",
+    "frame": "spacecraft:block/machine_frame",
+    "hub": "spacecraft:block/wheel_suspension_3x3_hub",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate"
+  }
+}

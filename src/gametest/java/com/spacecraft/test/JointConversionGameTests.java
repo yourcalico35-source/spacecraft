@@ -1,9 +1,11 @@
 package com.spacecraft.test;
 
 import com.spacecraft.access.AccessRules;
+import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
 import com.spacecraft.grid.GridMembership;
+import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.registry.ModItems;
 import com.spacecraft.ship.ShipEntity;
@@ -31,6 +33,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Consumer;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -48,6 +51,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -152,7 +156,9 @@ public class JointConversionGameTests {
 		static Rig aboard(GameTestHelper helper, Block block, List<BlockPos> extra) {
 			ShipEntity ship = JointTests.shipWithBase(helper, SHIP_ORIGIN, block, Direction.UP, 1, storage -> {
 				for (BlockPos pos : BlockPos.betweenClosed(JointTests.SHIP_BASE.offset(-2, -1, -2), JointTests.SHIP_BASE.offset(2, -1, 2))) {
-					storage.setBlockState(pos.immutable(), TopologyTests.armor());
+					if (!storage.getBlockState(pos).is(block)) {
+						storage.setBlockState(pos.immutable(), TopologyTests.armor());
+					}
 				}
 				for (BlockPos offset : extra) {
 					storage.setBlockState(JointTests.SHIP_BASE.offset(offset), TopologyTests.armor());
@@ -317,11 +323,12 @@ public class JointConversionGameTests {
 			}
 		}
 
-		/** Seule base de ce type posée dans la zone du test. */
+		/** Seule base de ce type posée dans la zone du test (sa case principale). */
 		private JointBaseBlockEntity findWorldBase(Block block) {
 			JointBaseBlockEntity found = null;
 			for (BlockPos pos : zone(helper)) {
-				if (helper.getLevel().getBlockState(pos).is(block)) {
+				BlockState state = helper.getLevel().getBlockState(pos);
+				if (state.is(block) && !MultiCellBlock.isSecondary(state)) {
 					helper.assertTrue(found == null, "deux bases du monde après le désassemblage");
 					found = helper.getLevel().getBlockEntity(pos) instanceof JointBaseBlockEntity base ? base : null;
 				}
@@ -414,12 +421,15 @@ public class JointConversionGameTests {
 			helper.assertTrue(helper.getLevel().addFreshEntity(joint.head), "tête relue ajoutée");
 		}
 
-		/** Block entity de la base du monde remplacée par celle relue de son NBT. */
-		void reloadWorldBase() {
+		/** Block entity de la base du monde remplacée par celle relue de son NBT, sans les réglages d'articulation {@code forgotten}. */
+		void reloadWorldBase(String... forgotten) {
 			Joint joint = root();
 			ServerLevel level = helper.getLevel();
 			BlockPos pos = joint.base.getBlockPos();
 			CompoundTag saved = joint.base.saveWithFullMetadata(level.registryAccess());
+			for (String key : forgotten) {
+				saved.getCompoundOrEmpty(JointBaseBlockEntity.KEY).remove(key);
+			}
 			level.removeBlockEntity(pos);
 			BlockEntity loaded = BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess());
 			helper.assertTrue(loaded instanceof JointBaseBlockEntity, "base relue : " + loaded);
@@ -583,6 +593,24 @@ public class JointConversionGameTests {
 		worldToShip(helper, ModBlocks.PISTON, 10.0);
 	}
 
+	/** Piston à sa vraie taille, à mi-course, rentré et sorti au maximum : sa tête reste liée comme celle de l'ancien. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void worldToShipKeepsHeadSizedPiston(GameTestHelper helper) {
+		worldToShip(helper, ModBlocks.PISTON_1X1X2, 2.25);
+	}
+
+	/** Piston à sa vraie taille, rentré. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void worldToShipKeepsHeadSizedPistonRetracted(GameTestHelper helper) {
+		worldToShip(helper, ModBlocks.PISTON_1X1X2, 0.0);
+	}
+
+	/** Piston à sa vraie taille, sorti au maximum. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void worldToShipKeepsHeadSizedPistonExtended(GameTestHelper helper) {
+		worldToShip(helper, ModBlocks.PISTON_1X1X2, 10.0);
+	}
+
 	// --- 3 et 2 : vaisseau → monde -------------------------------------------------------------------------------------
 
 	/**
@@ -651,10 +679,125 @@ public class JointConversionGameTests {
 		shipToWorld(helper, ModBlocks.PISTON, 10.0, TILT_YAW);
 	}
 
+	/** Piston à sa vraie taille, à mi-course. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void shipToWorldKeepsHeadSizedPiston(GameTestHelper helper) {
+		shipToWorld(helper, ModBlocks.PISTON_1X1X2, 2.25, TILT_YAW);
+	}
+
+	/** Piston à sa vraie taille, rentré. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void shipToWorldKeepsHeadSizedPistonRetracted(GameTestHelper helper) {
+		shipToWorld(helper, ModBlocks.PISTON_1X1X2, 0.0, TILT_YAW);
+	}
+
+	/** Piston à sa vraie taille, sorti au maximum. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void shipToWorldKeepsHeadSizedPistonExtended(GameTestHelper helper) {
+		shipToWorld(helper, ModBlocks.PISTON_1X1X2, 10.0, TILT_YAW);
+	}
+
+	/** Piston à sa vraie taille, vaisseau couché sur le côté : ses deux cases sont posées couchées, la tête devant celle de l'avant. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void shipToWorldOnItsSideKeepsHeadSizedPiston(GameTestHelper helper) {
+		shipToWorld(helper, ModBlocks.PISTON_1X1X2, 2.25, new Quaterniond().rotateZ(-Math.PI / 2.0 - TILT_YAW));
+	}
+
 	/** Vaisseau tourné d'un quart de tour (et un peu plus) : l'axe de la charnière, couché, tourne avec les blocs posés. */
 	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
 	public void shipToWorldQuarterTurnKeepsHeadHinge(GameTestHelper helper) {
 		shipToWorld(helper, ModBlocks.HINGE, 0.4, Math.PI / 2.0 + TILT_YAW);
+	}
+
+	/**
+	 * Vaisseau basculé d'un quart de tour vers le sud, désassemblé : la charnière garde le sens de son axe, qui n'est plus celui d'une
+	 * charnière posée dans sa nouvelle orientation. Tête détachée puis rattachée : même angle, même signe ; sous la même cible, le bras
+	 * revient où il était, sans partir de l'autre côté.
+	 */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 400)
+	public void tippedHingeReattachesOnTheSameSide(GameTestHelper helper) {
+		tippedHinge(helper, false, rig -> {
+			JointBaseBlockEntity base = rig.root().base;
+			helper.assertValueEqual(JointHeads.attachAlignedResult(base, base.gridContext()), JointHeads.Result.ATTACHED, "tête rattachée");
+			helper.assertTrue(base.value() > 0.2 && base.value() < 0.6, "du même côté qu'avant (0,4) : " + base.value());
+		});
+	}
+
+	/** Même chose pour une tête recréée : sous la même cible, elle va du même côté que celle d'avant. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 400)
+	public void tippedHingeTurnsANewHeadToTheSameSide(GameTestHelper helper) {
+		tippedHinge(helper, false, rig -> {
+			JointBaseBlockEntity base = rig.root().base;
+			rig.root().head.discard();
+			helper.assertValueEqual(JointHeads.spawnFree(base, base.gridContext()), JointHeads.Result.SPAWNED, "nouvelle tête");
+		});
+	}
+
+	/** Même chose pour une base sauvegardée avant que le sens de l'axe ne soit noté (0.3.0) : il est repris de son lien. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 400)
+	public void tippedHingeFromAnOldSaveReattachesOnTheSameSide(GameTestHelper helper) {
+		tippedHinge(helper, true, rig -> {
+			JointBaseBlockEntity base = rig.root().base;
+			helper.assertValueEqual(JointHeads.attachAlignedResult(base, base.gridContext()), JointHeads.Result.ATTACHED, "tête rattachée");
+			helper.assertTrue(base.value() > 0.2 && base.value() < 0.6, "du même côté qu'avant (0,4) : " + base.value());
+		});
+	}
+
+	/**
+	 * Charnière pliée à 0,4 rad à bord, vaisseau basculé puis désassemblé ({@code oldSave} : base relue sans le sens de son axe), tête
+	 * détachée ; {@code again} redonne une tête à la base, et l'avant de cette tête doit revenir où était celui de la première.
+	 */
+	private static void tippedHinge(GameTestHelper helper, boolean oldSave, Consumer<Rig> again) {
+		Rig rig = Rig.aboard(helper, ModBlocks.HINGE, List.of());
+		Quaterniond tipped = new Quaterniond().rotateX(Math.PI / 2.0 + TILT_YAW);
+		Vector3d front = new Vector3d();
+		helper.startSequence()
+			.thenWaitUntil(rig::spawned)
+			.thenExecute(() -> {
+				rig.arm();
+				command(rig.root().base, 0.4);
+			})
+			.thenWaitUntil(rig::atTarget)
+			.thenExecute(() -> rig.place(TILT_OFFSET, tipped))
+			.thenExecuteAfter(3, () -> {
+				rig.disassemble();
+				rig.assertKept("aussitôt après le désassemblage");
+				helper.assertValueEqual(SEBlock.facing(rig.root().base.getBlockState()), Direction.SOUTH, "préparation : base posée face au sud");
+				// Avant tout tick : les réglages tournés avec la grille suffisent, la base n'a pas encore pu relire son lien.
+				helper.assertTrue(axisGap(rig.root().base) < 1.0e-9, "sens de l'axe gardé par la conversion : écart " + axisGap(rig.root().base));
+				if (oldSave) {
+					rig.reloadWorldBase("axis_reversed");
+					helper.assertTrue(axisGap(rig.root().base) > 1.0, "préparation : sens de l'axe oublié : écart " + axisGap(rig.root().base));
+				}
+			})
+			.thenExecuteAfter(5, () -> {
+				JointBaseBlockEntity base = rig.root().base;
+				front.set(headFront(rig.root().head));
+				helper.assertTrue(JointHeads.detach(base, base.gridContext(), "test"), "tête détachée");
+			})
+			.thenWaitUntil(() -> helper.assertTrue(rig.root().head.dock().links().isEmpty() && rig.root().head.dock().cluster() == null, "tête libre"))
+			.thenExecute(() -> {
+				again.accept(rig);
+				rig.root().head = JointTests.requireHead(helper, rig.root().base);
+			})
+			.thenWaitUntil(rig::linked)
+			.thenWaitUntil(rig::atTarget)
+			.thenExecuteAfter(2, () -> {
+				double gap = headFront(rig.root().head).distance(front);
+				helper.assertTrue(gap < 1.0e-6, "avant de la tête revenu où il était : écart " + gap);
+			})
+			.thenSucceed();
+	}
+
+	/** Écart entre l'axe qu'une base du monde donnerait à une tête et celui de son lien (2 : opposés). */
+	private static double axisGap(JointBaseBlockEntity base) {
+		return base.axis().axis().distance(base.worldLink().axis().axis());
+	}
+
+	/** Direction de l'avant du bloc de tête, dans le monde. */
+	private static Vector3d headFront(ShipEntity head) {
+		Direction facing = SEBlock.facing(head.getBlockState(BlockPos.ZERO));
+		return JointTests.worldOf(head).applyDirection(new Vector3d(facing.getStepX(), facing.getStepY(), facing.getStepZ()), new Vector3d());
 	}
 
 	/** Vaisseau couché sur le côté (un quart de tour de roulis et un peu plus) : l'axe du rotor, vertical à bord, est posé couché. */
@@ -736,6 +879,12 @@ public class JointConversionGameTests {
 	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
 	public void movingPistonKeepsHeadBothWays(GameTestHelper helper) {
 		movingBothWays(helper, ModBlocks.PISTON);
+	}
+
+	/** Piston à sa vraie taille, en mouvement. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void movingSizedPistonKeepsHeadBothWays(GameTestHelper helper) {
+		movingBothWays(helper, ModBlocks.PISTON_1X1X2);
 	}
 
 	/** Charnière en mouvement. */
@@ -1014,6 +1163,35 @@ public class JointConversionGameTests {
 			.thenSucceed();
 	}
 
+	/**
+	 * Zone protégée qui ne couvre que la case du bloc de tête d'un rotor, pas un seul bloc posé (audit de sécurité de la 0.3.0) : refus
+	 * entier, rien n'a changé ; protection levée, le même joueur désassemble et la tête suit.
+	 */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void protectedHeadCellRefusesDisassembly(GameTestHelper helper) {
+		Rig rig = Rig.aboard(helper, ModBlocks.ROTOR, List.of());
+		TestPlayers.Probe player = TestPlayers.probe(helper, GameType.CREATIVE, new BlockPos(2, 1, 1), TestPlayers.uniqueName("tete"), false);
+		TestCleanups.always(helper, () -> TestPlayers.disconnect(helper, player));
+		// Base en (10, 4, 3) : une fois le vaisseau redressé, sa tête est juste au-dessus.
+		BlockPos head = new BlockPos(10, 5, 3);
+		helper.startSequence()
+			.thenWaitUntil(rig::spawned)
+			.thenExecute(() -> {
+				rig.arm();
+				rig.place(new Vector3d(), 0.35);
+			})
+			.thenExecuteAfter(3, () -> {
+				rig.remember();
+				Zone before = Zone.capture(helper);
+				DisassemblyProtectionGameTests.claim(helper, player, head, head, false);
+				assertRefused(helper, ShipDisassembler.disassemble(rig.ship(), player), before, "ship.protected", "case de la tête protégée");
+				DisassemblyProtectionGameTests.release(player);
+				rig.disassembled(ShipDisassembler.disassemble(rig.ship(), player));
+				rig.assertLinks("protection levée");
+			})
+			.thenSucceed();
+	}
+
 	/** Long bras à l'est de la tête, à la hauteur du premier bloc du bras. */
 	private static final List<BlockPos> LONG_ARM = List.of(new BlockPos(2, 1, 0), new BlockPos(3, 1, 0), new BlockPos(4, 1, 0), new BlockPos(5, 1, 0));
 	/** Case du bout de ce bras une fois le vaisseau redressé (relative au test) : base en (10, 4, 3), tête en y = 5, bras en y = 6. */
@@ -1112,6 +1290,46 @@ public class JointConversionGameTests {
 				ShipAttachment attachment = ShipAttachable.of(player[0]);
 				helper.assertTrue(attachment != null && attachment.shipId == rig.root().head.getId(), "le joueur n'est plus à bord du bras");
 				helper.assertTrue(attachment.feet.distanceTo(feet) < 0.05, "le joueur a bougé sur le bras : " + attachment.feet);
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Le bras est téléporté avec sa base désassemblée : un pas du même tick à travers la vitre d'un vaisseau voisin, que rien n'a encore jugé, n'y
+	 * mène pas le joueur ; il reste à bord du bras, et son pas suivant est accepté.
+	 */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void aStepThenADisassemblyDoNotCrossANeighbour(GameTestHelper helper) {
+		Rig rig = Rig.aboard(helper, ModBlocks.ROTOR, PILLAR);
+		Vec3 feet = new Vec3(1.6, 2.0, 0.5);
+		ServerPlayer[] player = new ServerPlayer[1];
+		double pane = 4.5;
+		helper.startSequence()
+			.thenWaitUntil(rig::spawned)
+			.thenExecute(() -> {
+				rig.arm();
+				rig.place(new Vector3d(0.3, 0.0, 0.0), 0.0);
+				ShipBlockStorage storage = new ShipBlockStorage();
+				TopologyTests.box(storage, BlockPos.ZERO, new BlockPos(3, 1, 0), Blocks.GLASS_PANE.defaultBlockState()
+					.setValue(CrossCollisionBlock.EAST, true).setValue(CrossCollisionBlock.WEST, true));
+				Vec3 at = helper.relativeVec(rig.root().head.getTransform().toWorld(feet));
+				TopologyTests.spawn(helper, storage, new BlockPos(10, (int) Math.round(at.y), 4)).setAnchored(true);
+				player[0] = ProjectileTests.attachedPlayer(helper, rig.root().head, feet, 0.0F);
+				TestCleanups.always(helper, () -> ProjectileTests.remove(helper, player[0]));
+			})
+			.thenExecuteAfter(1, () -> {
+				double z = helper.relativeVec(player[0].position()).z;
+				helper.assertTrue(Math.abs(z - 3.5) < 0.01, "montage : joueur en z " + z);
+				HeldPlaceGameTests.send(player[0], rig.root().head, feet.add(0.0, 0.0, 1.45));
+				helper.assertTrue(ShipAttachable.of(player[0]).feet.z > 1.9, "montage : pas refusé");
+				rig.disassemble();
+			})
+			.thenExecuteAfter(1, () -> {
+				double z = helper.relativeVec(player[0].position()).z;
+				helper.assertTrue(z < pane - 0.3, "de l'autre côté de la vitre : z " + z);
+				helper.assertTrue(ShipAttachable.isAttached(player[0]), "détaché");
+				HeldPlaceGameTests.send(player[0], rig.root().head, feet.add(-0.2, 0.0, 0.0));
+				helper.assertTrue(ShipAttachable.of(player[0]).feet.x < 1.5, "pas suivant refusé");
 			})
 			.thenSucceed();
 	}
@@ -1456,7 +1674,17 @@ public class JointConversionGameTests {
 	/** Tête et base du monde relues de leur NBT, puis assemblées : lien gardé avec la tête relue. */
 	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
 	public void linkSurvivesReloadThenConversion(GameTestHelper helper) {
-		Rig rig = Rig.inWorld(helper, ModBlocks.ROTOR, List.of());
+		reloadThenConversion(helper, ModBlocks.ROTOR);
+	}
+
+	/** Même chose avec un piston à sa vraie taille. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void sizedPistonLinkSurvivesReloadThenConversion(GameTestHelper helper) {
+		reloadThenConversion(helper, ModBlocks.PISTON_1X1X2);
+	}
+
+	private static void reloadThenConversion(GameTestHelper helper, Block block) {
+		Rig rig = Rig.inWorld(helper, block, List.of());
 		helper.startSequence()
 			.thenWaitUntil(rig::spawned)
 			.thenExecute(() -> {
@@ -1485,7 +1713,17 @@ public class JointConversionGameTests {
 	/** Vaisseau désassemblé, puis tête et base du monde relues de leur NBT : lien gardé avec la tête relue. */
 	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
 	public void linkSurvivesConversionThenReload(GameTestHelper helper) {
-		Rig rig = Rig.aboard(helper, ModBlocks.ROTOR, List.of());
+		conversionThenReload(helper, ModBlocks.ROTOR);
+	}
+
+	/** Même chose avec un piston à sa vraie taille. */
+	@GameTest(environment = NO_GRAVITY, structure = TALL, maxTicks = 300)
+	public void sizedPistonLinkSurvivesConversionThenReload(GameTestHelper helper) {
+		conversionThenReload(helper, ModBlocks.PISTON_1X1X2);
+	}
+
+	private static void conversionThenReload(GameTestHelper helper, Block block) {
+		Rig rig = Rig.aboard(helper, block, List.of());
 		helper.startSequence()
 			.thenWaitUntil(rig::spawned)
 			.thenExecute(() -> {

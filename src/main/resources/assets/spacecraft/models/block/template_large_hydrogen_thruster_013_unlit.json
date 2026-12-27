@@ -1,0 +1,177 @@
+{
+	"__comment": "Gabarit sans émission de la case 013 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#corps"
+	},
+	"elements": [
+		{
+			"name": "bloc, avant [4.8, 16] [013]",
+			"from": [
+				4.8,
+				0,
+				3
+			],
+			"to": [
+				16,
+				16,
+				3.0005
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.8,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bloc, avant, bord [16] 2 [013]",
+			"from": [
+				1,
+				0,
+				3
+			],
+			"to": [
+				4.8,
+				16,
+				3.0005
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.8,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bloc, flanc [16] 2 [013]",
+			"from": [
+				1,
+				0,
+				3
+			],
+			"to": [
+				1.0005,
+				16,
+				13.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						10.5,
+						16
+					],
+					"texture": "#flanc"
+				}
+			}
+		},
+		{
+			"name": "bloc, chant, flanc [16] 2 [013]",
+			"from": [
+				1,
+				0,
+				13.5
+			],
+			"to": [
+				1.0005,
+				16,
+				15.5
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					],
+					"texture": "#se_hazard"
+				}
+			}
+		},
+		{
+			"name": "bloc, dos [4.8, 16] [013]",
+			"from": [
+				4.8,
+				0,
+				15.4995
+			],
+			"to": [
+				16,
+				16,
+				15.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4.8,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bloc, dos, bord [16] 2 [013]",
+			"from": [
+				1,
+				0,
+				15.4995
+			],
+			"to": [
+				4.8,
+				16,
+				15.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						3.8,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bloc, voyant 2 [013]",
+			"from": [
+				2.2,
+				1.5,
+				2.95
+			],
+			"to": [
+				3.4,
+				13.5,
+				2.9505
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10.5,
+						0,
+						11.7,
+						12
+					],
+					"texture": "#echine"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

@@ -181,11 +181,14 @@ public interface FootprintBlock extends MultiCellBlock, OrientedBlock {
 	 * pour une case principale en {@code mainPos}.
 	 */
 	static Vec3 toGrid(BlockState state, BlockPos mainPos, Vec3 model) {
-		FootprintBlock block = (FootprintBlock) state.getBlock();
-		Footprint footprint = block.spec().footprint();
+		return toGrid(((FootprintBlock) state.getBlock()).spec().footprint(), orientation(state), mainPos, model);
+	}
+
+	/** Même point, pour une empreinte et une orientation données. */
+	static Vec3 toGrid(Footprint footprint, ShapeOrientation orientation, BlockPos mainPos, Vec3 model) {
 		int m = footprint.mainPart();
 		// Repère centré sur le centre de la case principale, tourné, puis ramené au coin de la case principale.
-		Vector3d rotated = orientation(state).rotation().transform(model.x - footprint.x(m) - 0.5, model.y - footprint.y(m) - 0.5,
+		Vector3d rotated = orientation.rotation().transform(model.x - footprint.x(m) - 0.5, model.y - footprint.y(m) - 0.5,
 			model.z - footprint.z(m) - 0.5, new Vector3d());
 		return new Vec3(mainPos.getX() + 0.5 + rotated.x, mainPos.getY() + 0.5 + rotated.y, mainPos.getZ() + 0.5 + rotated.z);
 	}

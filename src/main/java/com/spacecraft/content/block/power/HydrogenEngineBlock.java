@@ -52,6 +52,11 @@ public class HydrogenEngineBlock extends SEEntityBlock implements ConveyorConnec
 
 	@Override
 	public InteractionResult useInGrid(GridContext context, BlockState state, BlockPos gridPos, Player player, BlockHitResult hitResult) {
+		return useEngine(context, state, gridPos, player);
+	}
+
+	/** Clic sur un moteur à hydrogène de l'une ou l'autre taille ; {@code gridPos} porte la block entity. */
+	static InteractionResult useEngine(GridContext context, BlockState state, BlockPos gridPos, Player player) {
 		if (openConfigOnSneak(context, gridPos, player)) {
 			return InteractionResult.SUCCESS;
 		}

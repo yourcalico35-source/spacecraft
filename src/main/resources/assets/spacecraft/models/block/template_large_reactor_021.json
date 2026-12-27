@@ -1,440 +1,339 @@
 {
 	"__comment": "Gabarit de la case 021 de large_reactor, découpé par tools/multicell_models.py split depuis tools/maquettes/large_reactor.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#cradle"
+		"particle": "#se_plate"
 	},
 	"elements": [
 		{
-			"name": "pan +33.75/258.75 [021]",
+			"name": "ventre haut 12 [021]",
 			"from": [
-				20.135,
-				-12.1277,
-				-12.5
+				20.159,
+				-10.7276,
+				23.456
 			],
 			"to": [
-				27.865,
-				-3.8723,
-				-11
+				27.841,
+				-2.5736,
+				24.056
 			],
 			"rotation": {
 				"origin": [
 					24,
-					-8,
+					0,
 					8
 				],
-				"x": 33.75,
-				"y": 101.25,
+				"x": -33.7485,
+				"y": 258.75,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						8.135,
-						0.1223,
-						15.865,
-						8.3777
+						0,
+						0,
+						7.682,
+						8.154
 					],
-					"texture": "#console"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
-						16,
-						0.1223,
 						14.5,
-						8.3777
+						0,
+						15.1,
+						8.154
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						8.154
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"up": {
 					"uv": [
-						14.5,
-						0.385,
-						16,
-						8.115
+						0,
+						0,
+						7.682,
+						0.6
 					],
-					"texture": "#sphere",
-					"rotation": 90
-				},
-				"down": {
-					"uv": [
-						16,
-						0.385,
-						14.5,
-						8.115
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		},
 		{
-			"name": "pan +33.75/281.25 [021]",
+			"name": "ventre haut 13 [021]",
 			"from": [
-				20.135,
-				-12.1277,
-				-12.5
+				20.159,
+				-10.7276,
+				23.456
 			],
 			"to": [
-				27.865,
-				-3.8723,
-				-11
+				27.841,
+				-2.5736,
+				24.056
 			],
 			"rotation": {
 				"origin": [
 					24,
-					-8,
+					0,
 					8
 				],
-				"x": 33.75,
-				"y": 78.75,
+				"x": -33.7485,
+				"y": 281.25,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						8.135,
-						0.1223,
-						15.865,
-						8.3777
+						0,
+						0,
+						7.682,
+						8.154
 					],
-					"texture": "#console"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
-						16,
-						0.1223,
 						14.5,
-						8.3777
+						0,
+						15.1,
+						8.154
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						8.154
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"up": {
 					"uv": [
-						14.5,
-						0.385,
-						16,
-						8.115
+						0,
+						0,
+						7.682,
+						0.6
 					],
-					"texture": "#sphere",
-					"rotation": 90
-				},
-				"down": {
-					"uv": [
-						16,
-						0.385,
-						14.5,
-						8.115
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		},
 		{
-			"name": "pan +56.25/236.25 [021]",
+			"name": "calotte haute 11 [021]",
 			"from": [
-				21.04,
-				-12.1277,
-				-12.5
+				21.06,
+				-5.5093,
+				15.611
 			],
 			"to": [
-				26.96,
-				-3.8723,
-				-11
+				26.94,
+				2.6448,
+				16.211
 			],
 			"rotation": {
 				"origin": [
 					24,
-					-8,
+					6.78,
 					8
 				],
-				"x": 56.25,
-				"y": 123.75,
+				"x": -56.2515,
+				"y": 236.25,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						8.54,
-						0.1223,
-						14.46,
-						8.3777
+						8,
+						0,
+						13.88,
+						8.1541
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
-						16,
-						0.1223,
 						14.5,
-						8.3777
+						0,
+						15.1,
+						8.1541
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						8.1541
 					],
-					"texture": "#sphere"
-				},
-				"up": {
-					"uv": [
-						14.5,
-						1.29,
-						16,
-						7.21
-					],
-					"texture": "#sphere",
-					"rotation": 90
-				},
-				"down": {
-					"uv": [
-						16,
-						1.29,
-						14.5,
-						7.21
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		},
 		{
-			"name": "pan +56.25/258.75 [021]",
+			"name": "calotte haute 12 [021]",
 			"from": [
-				21.04,
-				-12.1277,
-				-12.5
+				21.06,
+				-5.5093,
+				15.611
 			],
 			"to": [
-				26.96,
-				-3.8723,
-				-11
+				26.94,
+				2.6448,
+				16.211
 			],
 			"rotation": {
 				"origin": [
 					24,
-					-8,
+					6.78,
 					8
 				],
-				"x": 56.25,
-				"y": 101.25,
+				"x": -56.2515,
+				"y": 258.75,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						8.54,
-						0.1223,
-						14.46,
-						8.3777
+						8,
+						0,
+						13.88,
+						8.1541
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
-						16,
-						0.1223,
 						14.5,
-						8.3777
+						0,
+						15.1,
+						8.1541
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						8.1541
 					],
-					"texture": "#sphere"
-				},
-				"up": {
-					"uv": [
-						14.5,
-						1.29,
-						16,
-						7.21
-					],
-					"texture": "#sphere",
-					"rotation": 90
-				},
-				"down": {
-					"uv": [
-						16,
-						1.29,
-						14.5,
-						7.21
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		},
 		{
-			"name": "pan +56.25/281.25 [021]",
+			"name": "calotte haute 13 [021]",
 			"from": [
-				21.04,
-				-12.1277,
-				-12.5
+				21.06,
+				-5.5093,
+				15.611
 			],
 			"to": [
-				26.96,
-				-3.8723,
-				-11
+				26.94,
+				2.6448,
+				16.211
 			],
 			"rotation": {
 				"origin": [
 					24,
-					-8,
+					6.78,
 					8
 				],
-				"x": 56.25,
-				"y": 78.75,
+				"x": -56.2515,
+				"y": 281.25,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						8.54,
-						0.1223,
-						14.46,
-						8.3777
+						8,
+						0,
+						13.88,
+						8.1541
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
-						16,
-						0.1223,
 						14.5,
-						8.3777
+						0,
+						15.1,
+						8.1541
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						8.1541
 					],
-					"texture": "#sphere"
-				},
-				"up": {
-					"uv": [
-						14.5,
-						1.29,
-						16,
-						7.21
-					],
-					"texture": "#sphere",
-					"rotation": 90
-				},
-				"down": {
-					"uv": [
-						16,
-						1.29,
-						14.5,
-						7.21
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		},
 		{
-			"name": "pan +56.25/303.75 [021]",
+			"name": "calotte haute 14 [021]",
 			"from": [
-				21.04,
-				-12.1277,
-				-12.5
+				21.06,
+				-5.5093,
+				15.611
 			],
 			"to": [
-				26.96,
-				-3.8723,
-				-11
+				26.94,
+				2.6448,
+				16.211
 			],
 			"rotation": {
 				"origin": [
 					24,
-					-8,
+					6.78,
 					8
 				],
-				"x": 56.25,
-				"y": 56.25,
+				"x": -56.2515,
+				"y": 303.75,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						8.54,
-						0.1223,
-						14.46,
-						8.3777
+						8,
+						0,
+						13.88,
+						8.1541
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
-						16,
-						0.1223,
 						14.5,
-						8.3777
+						0,
+						15.1,
+						8.1541
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						8.1541
 					],
-					"texture": "#sphere"
-				},
-				"up": {
-					"uv": [
-						14.5,
-						1.29,
-						16,
-						7.21
-					],
-					"texture": "#sphere",
-					"rotation": 90
-				},
-				"down": {
-					"uv": [
-						16,
-						1.29,
-						14.5,
-						7.21
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		}
-	]
+	],
+	"ambientocclusion": false
 }

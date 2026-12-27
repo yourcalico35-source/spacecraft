@@ -56,15 +56,11 @@ public class TerminalGroupsClientGameTest implements FabricClientGameTest {
 	/** Groupes ajoutés à la dernière étape, répartis sur les lampes. */
 	private static final int MANY_GROUPS = 20;
 	/**
-	 * Champ de nom (à droite du texte : le curseur va en fin de nom), champ de groupe et bouton « Ajouter » du détail, champ de
-	 * filtre de la liste : relatifs au panneau de 400 × 226.
+	 * Champ de nom (à droite du texte : le curseur va en fin de nom) et champ de filtre de la liste : relatifs au panneau de
+	 * 400 × 226.
 	 */
 	private static final int RENAME_FIELD_X = 210 + 100;
 	private static final int RENAME_FIELD_Y = 60 + 6;
-	private static final int GROUP_FIELD_X = 210 + 48 + 30;
-	private static final int GROUP_FIELD_Y = 92 + 6;
-	private static final int ADD_BUTTON_X = 210 + 136 + 23;
-	private static final int ADD_BUTTON_Y = 92 + 6;
 	private static final int FILTER_X = 30;
 	private static final int FILTER_Y = 38;
 
@@ -198,6 +194,12 @@ public class TerminalGroupsClientGameTest implements FabricClientGameTest {
 		click(context, origin[0] + x, origin[1] + y);
 	}
 
+	/** Clic dans le champ de groupe, ou sur « Ajouter » ({@code add}). */
+	private static void clickGroupLine(ClientGameTestContext context, boolean add) {
+		int[] point = context.computeOnClient(minecraft -> ((TerminalScreen) minecraft.gui.screen()).groupLinePoint(add));
+		click(context, point[0], point[1]);
+	}
+
 	/** Capture, curseur écarté (aucune ligne ni pastille survolée). */
 	private static void shot(ClientGameTestContext context, String name) {
 		hover(context, 0, 0);
@@ -290,7 +292,7 @@ public class TerminalGroupsClientGameTest implements FabricClientGameTest {
 	private static void firstGroup(ClientGameTestContext context, TestServerContext server, int containerId) {
 		clickRow(context, containerId, 0);
 		waitChips(context, List.of(Map.entry("Éclairage", 0)), "premier bloc choisi");
-		clickPanel(context, GROUP_FIELD_X, GROUP_FIELD_Y);
+		clickGroupLine(context, false);
 		context.getInput().typeChars("Foreuses");
 		context.getInput().pressKey(GLFW.GLFW_KEY_ENTER);
 		waitServer(context, server, s -> light(s, 0).inGroup("Foreuses"), "groupe tapé posé sur " + name(0));
@@ -361,10 +363,10 @@ public class TerminalGroupsClientGameTest implements FabricClientGameTest {
 		clickRow(context, containerId, 0);
 		shiftClickRow(context, containerId, DRILLS - 1);
 		expectSelection(context, containerId, 0, DRILLS, "Maj+clic");
-		clickPanel(context, GROUP_FIELD_X, GROUP_FIELD_Y);
+		clickGroupLine(context, false);
 		context.getInput().typeChars("Mine");
 		// Par le bouton « Ajouter » (les autres étapes valident par Entrée).
-		clickPanel(context, ADD_BUTTON_X, ADD_BUTTON_Y);
+		clickGroupLine(context, true);
 		// Douze blocs d'un coup : des modifications simples s'arrêteraient au débit par seconde (TerminalService#onEdit).
 		waitServer(context, server, s -> members(s, "Mine", LAMPS) == DRILLS && members(s, "Mine", DRILLS) == DRILLS, "lot « Mine » sur les douze foreuses");
 		// Ordre alphabétique, quel que soit l'état : « Mine » (tous) ne passe pas devant « Foreuses » (certains).
@@ -410,7 +412,7 @@ public class TerminalGroupsClientGameTest implements FabricClientGameTest {
 		int lamp = LAMPS - 1;
 		clickRow(context, containerId, lamp);
 		waitChips(context, List.of(Map.entry("Foreuses", 0)), "groupes proposés à " + name(lamp));
-		clickPanel(context, GROUP_FIELD_X, GROUP_FIELD_Y);
+		clickGroupLine(context, false);
 		context.getInput().typeChars("foreuses");
 		context.getInput().pressKey(GLFW.GLFW_KEY_ENTER);
 		waitServer(context, server, s -> !light(s, lamp).groups().isEmpty(), "groupe tapé posé sur " + name(lamp));
@@ -445,7 +447,7 @@ public class TerminalGroupsClientGameTest implements FabricClientGameTest {
 			throw new AssertionError("groupes trop nombreux : " + shown.size() + " pastilles et " + hidden + " de plus, " + shown);
 		}
 		shot(context, "terminal_groupes_04a_debordement");
-		clickPanel(context, GROUP_FIELD_X, GROUP_FIELD_Y);
+		clickGroupLine(context, false);
 		context.getInput().typeChars("G2");
 		waitChips(context, List.of(Map.entry("G2", 0), Map.entry("G20", 0)), "pastilles filtrées par le champ de groupe");
 		if (context.computeOnClient(minecraft -> screen(minecraft).hiddenGroups()) != 0) {
@@ -462,7 +464,7 @@ public class TerminalGroupsClientGameTest implements FabricClientGameTest {
 		setLanguage(context, "fr_fr");
 		try {
 			// Champ de groupe vidé (« G2 ») : toutes les pastilles reviennent.
-			clickPanel(context, GROUP_FIELD_X, GROUP_FIELD_Y);
+			clickGroupLine(context, false);
 			context.getInput().pressKey(GLFW.GLFW_KEY_BACKSPACE);
 			context.getInput().pressKey(GLFW.GLFW_KEY_BACKSPACE);
 			clickRow(context, containerId, 0);

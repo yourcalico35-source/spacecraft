@@ -1,0 +1,1295 @@
+{
+	"__comment": "Gabarit sans émission de la case 000 de pilot_seat, découpé par tools/multicell_models.py split depuis tools/maquettes/pilot_seat.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "socle [000]",
+			"from": [
+				1,
+				0,
+				1
+			],
+			"to": [
+				15,
+				2,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						14,
+						15,
+						16
+					],
+					"texture": "#se_hazard"
+				},
+				"south": {
+					"uv": [
+						1,
+						14,
+						15,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						1,
+						14,
+						15,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						1,
+						14,
+						15,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#se_dark",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "pied 1 [000]",
+			"from": [
+				6.9644,
+				2,
+				5.5
+			],
+			"to": [
+				9.0356,
+				4.75,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6.9644,
+						11.25,
+						9.0356,
+						14
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						6.9644,
+						11.25,
+						9.0356,
+						14
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "pied 2 [000]",
+			"from": [
+				6.9644,
+				2,
+				5.5
+			],
+			"to": [
+				9.0356,
+				4.75,
+				10.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.9644,
+						11.25,
+						9.0356,
+						14
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						6.9644,
+						11.25,
+						9.0356,
+						14
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "pied 3 [000]",
+			"from": [
+				6.9644,
+				2,
+				5.5
+			],
+			"to": [
+				9.0356,
+				4.75,
+				10.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.9644,
+						11.25,
+						9.0356,
+						14
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						6.9644,
+						11.25,
+						9.0356,
+						14
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "pied 4 [000]",
+			"from": [
+				6.9644,
+				2,
+				5.5
+			],
+			"to": [
+				9.0356,
+				4.75,
+				10.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					2,
+					8
+				],
+				"axis": "y",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.9644,
+						11.25,
+						9.0356,
+						14
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						6.9644,
+						11.25,
+						9.0356,
+						14
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "coque d'assise [000]",
+			"from": [
+				3,
+				4.75,
+				1.5
+			],
+			"to": [
+				13,
+				6,
+				12.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						10,
+						13,
+						11.25
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3.5,
+						10,
+						14.5,
+						11.25
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1.5,
+						10,
+						12.5,
+						11.25
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						3,
+						1.5,
+						13,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						3,
+						3.5,
+						13,
+						14.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "coussin d'assise [000]",
+			"from": [
+				4,
+				6,
+				1.5
+			],
+			"to": [
+				12,
+				7,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10.5,
+						8,
+						11.5
+					],
+					"texture": "#cuir"
+				},
+				"east": {
+					"uv": [
+						0,
+						10.5,
+						9.5,
+						11.5
+					],
+					"texture": "#cuir"
+				},
+				"west": {
+					"uv": [
+						0,
+						10.5,
+						9.5,
+						11.5
+					],
+					"texture": "#cuir"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						8,
+						9.5
+					],
+					"texture": "#cuir"
+				}
+			}
+		},
+		{
+			"name": "coque de dossier [000]",
+			"from": [
+				3,
+				4.5,
+				10.75
+			],
+			"to": [
+				13,
+				13,
+				13.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					5.5,
+					11
+				],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						3,
+						13,
+						11.5
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						3,
+						3,
+						13,
+						11.5
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						2.5,
+						3,
+						5.25,
+						11.5
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						10.75,
+						3,
+						13.5,
+						11.5
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						3,
+						10.75,
+						13,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						3,
+						2.5,
+						13,
+						5.25
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "coussin de dossier [000]",
+			"from": [
+				4,
+				5.5,
+				10
+			],
+			"to": [
+				12,
+				12.5,
+				10.75
+			],
+			"rotation": {
+				"origin": [
+					8,
+					5.5,
+					11
+				],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						16,
+						7
+					],
+					"texture": "#cuir"
+				},
+				"east": {
+					"uv": [
+						14.5,
+						7.5,
+						15.25,
+						14.5
+					],
+					"texture": "#cuir"
+				},
+				"west": {
+					"uv": [
+						14.5,
+						7.5,
+						15.25,
+						14.5
+					],
+					"texture": "#cuir"
+				},
+				"up": {
+					"uv": [
+						0,
+						10.5,
+						8,
+						11.25
+					],
+					"texture": "#cuir"
+				}
+			}
+		},
+		{
+			"name": "tige d'appui-tête [000]",
+			"from": [
+				6.5,
+				13,
+				11
+			],
+			"to": [
+				9.5,
+				13.5,
+				12
+			],
+			"rotation": {
+				"origin": [
+					8,
+					5.5,
+					11
+				],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.5,
+						2.5,
+						9.5,
+						3
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						6.5,
+						2.5,
+						9.5,
+						3
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						4,
+						2.5,
+						5,
+						3
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						11,
+						2.5,
+						12,
+						3
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "appui-tête [000]",
+			"from": [
+				5,
+				13.5,
+				10
+			],
+			"to": [
+				11,
+				15.9,
+				12.25
+			],
+			"rotation": {
+				"origin": [
+					8,
+					5.5,
+					11
+				],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						7.5,
+						14,
+						9.9
+					],
+					"texture": "#cuir"
+				},
+				"south": {
+					"uv": [
+						5,
+						0.1,
+						11,
+						2.5
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3.75,
+						0.1,
+						6,
+						2.5
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						10,
+						0.1,
+						12.25,
+						2.5
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						5,
+						10,
+						11,
+						12.25
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						5,
+						3.75,
+						11,
+						6
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "capot de servitude [000]",
+			"from": [
+				5.5,
+				5.5,
+				13.5
+			],
+			"to": [
+				10.5,
+				11.5,
+				14.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					5.5,
+					11
+				],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						5,
+						6
+					],
+					"texture": "#commandes"
+				},
+				"east": {
+					"uv": [
+						0,
+						6.5,
+						6,
+						7.5
+					],
+					"texture": "#commandes",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						6.5,
+						6,
+						7.5
+					],
+					"texture": "#commandes",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						0,
+						6.5,
+						5,
+						7.5
+					],
+					"texture": "#commandes"
+				},
+				"down": {
+					"uv": [
+						0,
+						6.5,
+						5,
+						7.5
+					],
+					"texture": "#commandes"
+				}
+			}
+		},
+		{
+			"name": "bras de console 1 [000]",
+			"from": [
+				13,
+				4.75,
+				7.5
+			],
+			"to": [
+				15,
+				8,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						8,
+						3,
+						11.25
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						13,
+						8,
+						15,
+						11.25
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						5.5,
+						8,
+						8.5,
+						11.25
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						7.5,
+						8,
+						10.5,
+						11.25
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						13,
+						5.5,
+						15,
+						8.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bras de console 2 [000]",
+			"from": [
+				1,
+				4.75,
+				7.5
+			],
+			"to": [
+				3,
+				8,
+				10.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13,
+						8,
+						15,
+						11.25
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						1,
+						8,
+						3,
+						11.25
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						5.5,
+						8,
+						8.5,
+						11.25
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						7.5,
+						8,
+						10.5,
+						11.25
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						1,
+						5.5,
+						3,
+						8.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "accoudoir 1 [000]",
+			"from": [
+				12.5,
+				8,
+				5
+			],
+			"to": [
+				15.5,
+				10,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0.5,
+						6,
+						3.5,
+						8
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						12.5,
+						6,
+						15.5,
+						8
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3,
+						6,
+						11,
+						8
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						5,
+						6,
+						13,
+						8
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						12.5,
+						5,
+						15.5,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						12.5,
+						3,
+						15.5,
+						11
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "accoudoir 2 [000]",
+			"from": [
+				0.5,
+				8,
+				5
+			],
+			"to": [
+				3.5,
+				10,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.5,
+						6,
+						15.5,
+						8
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0.5,
+						6,
+						3.5,
+						8
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3,
+						6,
+						11,
+						8
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						5,
+						6,
+						13,
+						8
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						5,
+						3.5,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						3,
+						3.5,
+						11
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "console est [000]",
+			"from": [
+				12,
+				9.75,
+				1.2
+			],
+			"to": [
+				16,
+				11.25,
+				7.2
+			],
+			"rotation": {
+				"origin": [
+					14,
+					10,
+					6
+				],
+				"axis": "x",
+				"angle": 15
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.5,
+						14,
+						10.5,
+						15.5
+					],
+					"texture": "#commandes"
+				},
+				"south": {
+					"uv": [
+						6.5,
+						14,
+						10.5,
+						15.5
+					],
+					"texture": "#commandes"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						6,
+						15.5
+					],
+					"texture": "#commandes"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						6,
+						15.5
+					],
+					"texture": "#commandes"
+				},
+				"down": {
+					"uv": [
+						12,
+						8.8,
+						16,
+						14.8
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "écran de vol [000]",
+			"from": [
+				12,
+				11,
+				1.2
+			],
+			"to": [
+				16,
+				11.25,
+				7.2
+			],
+			"rotation": {
+				"origin": [
+					14,
+					10,
+					6
+				],
+				"axis": "x",
+				"angle": 15
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						4,
+						8,
+						8,
+						14
+					],
+					"texture": "#commandes"
+				}
+			}
+		},
+		{
+			"name": "manche est [000]",
+			"from": [
+				13,
+				11.4,
+				1.8
+			],
+			"to": [
+				15,
+				15.5,
+				3.8
+			],
+			"rotation": {
+				"origin": [
+					14,
+					11.5,
+					2.5
+				],
+				"axis": "x",
+				"angle": -8
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						11.5,
+						0,
+						13.5,
+						4.1
+					],
+					"texture": "#commandes"
+				},
+				"south": {
+					"uv": [
+						9,
+						0,
+						11,
+						4.1
+					],
+					"texture": "#commandes"
+				},
+				"east": {
+					"uv": [
+						9,
+						0,
+						11,
+						4.1
+					],
+					"texture": "#commandes"
+				},
+				"west": {
+					"uv": [
+						9,
+						0,
+						11,
+						4.1
+					],
+					"texture": "#commandes"
+				},
+				"up": {
+					"uv": [
+						14,
+						0,
+						16,
+						2
+					],
+					"texture": "#commandes"
+				}
+			}
+		},
+		{
+			"name": "console ouest [000]",
+			"from": [
+				0,
+				9.75,
+				1.2
+			],
+			"to": [
+				4,
+				11.25,
+				7.2
+			],
+			"rotation": {
+				"origin": [
+					2,
+					10,
+					6
+				],
+				"axis": "x",
+				"angle": 15
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						6.5,
+						14,
+						10.5,
+						15.5
+					],
+					"texture": "#commandes"
+				},
+				"south": {
+					"uv": [
+						6.5,
+						14,
+						10.5,
+						15.5
+					],
+					"texture": "#commandes"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						6,
+						15.5
+					],
+					"texture": "#commandes"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						6,
+						15.5
+					],
+					"texture": "#commandes"
+				},
+				"down": {
+					"uv": [
+						0,
+						8.8,
+						4,
+						14.8
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "clavier [000]",
+			"from": [
+				0,
+				11,
+				1.2
+			],
+			"to": [
+				4,
+				11.25,
+				7.2
+			],
+			"rotation": {
+				"origin": [
+					2,
+					10,
+					6
+				],
+				"axis": "x",
+				"angle": 15
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						8,
+						4,
+						14
+					],
+					"texture": "#commandes"
+				}
+			}
+		},
+		{
+			"name": "manche ouest [000]",
+			"from": [
+				1,
+				11.4,
+				1.8
+			],
+			"to": [
+				3,
+				15.5,
+				3.8
+			],
+			"rotation": {
+				"origin": [
+					2,
+					11.5,
+					2.5
+				],
+				"axis": "x",
+				"angle": -8
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						11.5,
+						0,
+						13.5,
+						4.1
+					],
+					"texture": "#commandes"
+				},
+				"south": {
+					"uv": [
+						9,
+						0,
+						11,
+						4.1
+					],
+					"texture": "#commandes"
+				},
+				"east": {
+					"uv": [
+						9,
+						0,
+						11,
+						4.1
+					],
+					"texture": "#commandes"
+				},
+				"west": {
+					"uv": [
+						9,
+						0,
+						11,
+						4.1
+					],
+					"texture": "#commandes"
+				},
+				"up": {
+					"uv": [
+						14,
+						0,
+						16,
+						2
+					],
+					"texture": "#commandes"
+				}
+			}
+		}
+	]
+}

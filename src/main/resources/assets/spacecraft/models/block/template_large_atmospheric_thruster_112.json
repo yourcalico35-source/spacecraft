@@ -1,258 +1,153 @@
 {
 	"__comment": "Gabarit de la case 112 de large_atmospheric_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_atmospheric_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#cowl"
+		"particle": "#nacelle"
 	},
 	"elements": [
 		{
-			"name": "capot 1 [112]",
+			"name": "capot, virole avant 1 [112]",
 			"from": [
-				-2.067,
-				13.7,
-				0.5
+				0,
+				15.6995,
+				0
 			],
 			"to": [
-				2.067,
+				3.123,
 				15.7,
-				16.5
+				12
 			],
-			"rotation": {
-				"origin": [
-					0,
-					0,
-					16.5
-				],
-				"axis": "z",
-				"angle": -7.5
-			},
 			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
 				"up": {
 					"uv": [
-						4.317,
-						8,
-						2.25,
-						0
+						9.75,
+						3.5,
+						12.873,
+						15.5
 					],
-					"texture": "#cowl"
+					"texture": "#nacelle"
 				}
 			}
 		},
 		{
-			"name": "capot 2 [112]",
+			"name": "capot, virole avant 14 [112]",
 			"from": [
-				-2.067,
-				13.7,
-				0.5
+				-3.123,
+				15.6995,
+				-3.5
 			],
 			"to": [
-				2.067,
+				3.123,
 				15.7,
-				16.5
+				12
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					16.5
+					-32
 				],
 				"axis": "z",
-				"angle": -22.5
+				"angle": 292.5
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
 				"up": {
 					"uv": [
-						2.067,
-						13.25,
+						0.127,
 						0,
-						5.25
+						6.373,
+						15.5
 					],
-					"texture": "#cowl"
+					"texture": "#nacelle"
 				}
 			}
 		},
 		{
-			"name": "capot 4 [112]",
+			"name": "capot, virole avant 15 [112]",
 			"from": [
-				-2.067,
-				13.7,
-				0.5
+				-3.123,
+				15.6995,
+				-3.5
 			],
 			"to": [
-				2.067,
+				3.123,
 				15.7,
-				16.5
+				12
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					16.5
+					-32
 				],
 				"axis": "z",
-				"angle": -52.5
+				"angle": 315
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
 				"up": {
 					"uv": [
-						2.067,
-						13.25,
+						0.127,
 						0,
-						5.25
+						6.373,
+						15.5
 					],
-					"texture": "#cowl"
+					"texture": "#nacelle"
 				}
 			}
 		},
 		{
-			"name": "capot 5 [112]",
+			"name": "capot, virole avant 16 [112]",
 			"from": [
-				-2.067,
-				13.7,
-				0.5
+				-3.123,
+				15.6995,
+				-3.5
 			],
 			"to": [
-				2.067,
+				3.123,
 				15.7,
-				16.5
+				12
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					16.5
+					-32
 				],
 				"axis": "z",
-				"angle": -67.5
+				"angle": 337.5
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
 				"up": {
 					"uv": [
-						2.067,
-						13.25,
+						0.127,
 						0,
-						5.25
+						6.373,
+						15.5
 					],
-					"texture": "#cowl"
+					"texture": "#nacelle"
 				}
 			}
 		},
 		{
-			"name": "capot 3 [112]",
+			"name": "capot, virole arrière 1 [112]",
 			"from": [
-				-2.067,
-				13.7,
-				0.5
+				0,
+				15.6995,
+				12
 			],
 			"to": [
-				2.067,
+				3.123,
 				15.7,
-				16.5
+				16
 			],
-			"rotation": {
-				"origin": [
-					0,
-					0,
-					16.5
-				],
-				"axis": "z",
-				"angle": -37.5
-			},
 			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
 				"up": {
 					"uv": [
-						6.567,
-						8,
-						4.5,
-						0
+						3.25,
+						0,
+						6.373,
+						4
 					],
-					"texture": "#cowl"
-				}
-			}
-		},
-		{
-			"name": "capot 6 [112]",
-			"from": [
-				-2.067,
-				13.7,
-				0.5
-			],
-			"to": [
-				2.067,
-				15.7,
-				16.5
-			],
-			"rotation": {
-				"origin": [
-					0,
-					0,
-					16.5
-				],
-				"axis": "z",
-				"angle": -82.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
-				"up": {
-					"uv": [
-						4.317,
-						16,
-						2.25,
-						8
-					],
-					"texture": "#cowl"
+					"texture": "#capot"
 				}
 			}
 		}

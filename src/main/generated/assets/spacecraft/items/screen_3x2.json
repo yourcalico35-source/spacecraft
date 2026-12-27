@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "spacecraft:block/screen_3x2_item"
+  }
+}

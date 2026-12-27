@@ -1,0 +1,177 @@
+{
+	"__comment": "Gabarit sans émission de la case 313 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#corps"
+	},
+	"elements": [
+		{
+			"name": "bloc, avant [48, 16] [313]",
+			"from": [
+				0,
+				0,
+				3
+			],
+			"to": [
+				11.2,
+				16,
+				3.0005
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						11.2,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bloc, avant, bord [16] 1 [313]",
+			"from": [
+				11.2,
+				0,
+				3
+			],
+			"to": [
+				15,
+				16,
+				3.0005
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.8,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bloc, flanc [16] 1 [313]",
+			"from": [
+				14.9995,
+				0,
+				3
+			],
+			"to": [
+				15,
+				16,
+				13.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						10.5,
+						16
+					],
+					"texture": "#flanc"
+				}
+			}
+		},
+		{
+			"name": "bloc, chant, flanc [16] 1 [313]",
+			"from": [
+				14.9995,
+				0,
+				13.5
+			],
+			"to": [
+				15,
+				16,
+				15.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						2,
+						16
+					],
+					"texture": "#se_hazard"
+				}
+			}
+		},
+		{
+			"name": "bloc, dos [48, 16] [313]",
+			"from": [
+				0,
+				0,
+				15.4995
+			],
+			"to": [
+				11.2,
+				16,
+				15.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						11.2,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bloc, dos, bord [16] 1 [313]",
+			"from": [
+				11.2,
+				0,
+				15.4995
+			],
+			"to": [
+				15,
+				16,
+				15.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						3.8,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bloc, voyant 1 [313]",
+			"from": [
+				12.6,
+				1.5,
+				2.95
+			],
+			"to": [
+				13.8,
+				13.5,
+				2.9505
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10.5,
+						0,
+						11.7,
+						12
+					],
+					"texture": "#echine"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

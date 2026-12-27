@@ -18,13 +18,14 @@ class ScriptFuzzTest {
 		"break", "continue", "return", "and", "or", "not", "true", "false", "nil", "x", "y", "i", "l", "=", "==", "!=", "<", "<=", ">", ">=", "+",
 		"-", "*", "/", "%", "..", "(", ")", "[", "]", ",", ";", "\n", "0", "1", "2.5", "1e3", "\"a\"", "\"\"", "echo", "act", "get", "block",
 		"group", "me", "len", "split", "sub", "str", "num", "abs", "min", "max", "sqrt", "round", "tick", "arg", "count", "grid", "gridact",
-		"name", "kind", "exists", "typeof", "find", "clamp", "pow", "#");
+		"name", "kind", "exists", "typeof", "find", "clamp", "pow", "write", "bar", "color", "size", "clear", "\"red\"", "#");
 
 	@Test
 	void randomSourcesNeverEscape() {
 		Random random = new Random(0x5EED_6L);
 		FakeHost host = new FakeHost();
 		host.add(10, "A", "battery").group("G").property("charge", 0.5);
+		host.add(11, "E", "screen_1x1").screen(8).group("G");
 		ScriptLimits limits = ScriptLimits.DEFAULT.withSteps(2_000);
 		int compiled = 0;
 		for (int n = 0; n < 10_000; n++) {
@@ -73,18 +74,21 @@ class ScriptFuzzTest {
 		Random random = new Random(42);
 		FakeHost host = new FakeHost();
 		host.add(10, "A", "battery").group("G").property("charge", 0.5);
+		host.add(11, "E", "screen_1x1").screen(8).group("G");
 		int ran = 0;
 		for (int n = 0; n < 2_000; n++) {
 			StringBuilder source = new StringBuilder("var a = ").append(random.nextInt(10)).append("\nvar b = ").append(random.nextInt(10) + 1)
 				.append("\n");
 			for (int s = 0; s < 1 + random.nextInt(8); s++) {
-				source.append(switch (random.nextInt(7)) {
+				source.append(switch (random.nextInt(8)) {
 					case 0 -> "a = a " + pick(random, "+", "-", "*", "/", "%") + " b\n";
 					case 1 -> "if a " + pick(random, "<", ">", "==", "!=") + " b then echo(a) else b = b + 1 end\n";
 					case 2 -> "for i = 1, " + random.nextInt(20) + " do a = a + i end\n";
 					case 3 -> "while a < " + random.nextInt(100) + " do a = a + b end\n";
 					case 4 -> "echo(str(a) .. \"/\" .. str(b))\n";
 					case 5 -> "for x in group(\"G\") do act(x, \"on\") end\n";
+					case 6 -> pick(random, "write(block(\"E\"), a, b)", "bar(group(\"G\"), a / b)", "size(block(\"E\"), 2)", "color(group(\"G\"), \"red\")",
+						"clear(block(\"E\"))") + "\n";
 					default -> "b = clamp(abs(b), 1, 9)\n";
 				});
 			}

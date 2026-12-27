@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_beacon_1x2x1_000_unlit",
+  "textures": {
+    "borne": "spacecraft:block/beacon_borne_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/se_plate_partial",
+    "phare": "spacecraft:block/beacon_phare_partial",
+    "se_chrome": "spacecraft:block/se_chrome_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_hazard": "spacecraft:block/se_hazard_partial",
+    "se_plate": "spacecraft:block/se_plate_partial"
+  }
+}

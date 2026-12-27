@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/programmable_block"
+    "model": "spacecraft:block/programmable_block_item"
   }
 }

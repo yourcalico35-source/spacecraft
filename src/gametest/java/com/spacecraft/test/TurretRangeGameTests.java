@@ -438,6 +438,9 @@ public class TurretRangeGameTests {
 				}
 				double worst = measure(helper, level, probe, shooter, pivot, muzzle, 1000.0, "1 000 m, camp en ligne seul (6 lignes de vue de 900 m)",
 					loaded);
+				probe.setTargetMobs(false);
+				double without = measure(helper, level, probe, shooter, pivot, muzzle, 1000.0, "1 000 m, camp en ligne seul, mobs coupés", loaded);
+				probe.setTargetMobs(true);
 				// Mémoire des cibles masquées : après une recherche, les 6 monstres à 900 m sont écartés pendant 45 ticks.
 				probe.sightMemory().clear();
 				helper.assertTrue(TurretTargeting.find(level, probe, shooter, pivot, up, muzzle) == null, "camp en ligne masqué");
@@ -453,9 +456,9 @@ public class TurretRangeGameTests {
 				SpaceCraft.LOGGER.info("[TurretRangePerf] ligne de vue de 900 m à travers des chunks chargés : médiane {} ms",
 					String.format(Locale.ROOT, "%.4f", sight));
 				// Bornes : 1 ms par recherche (mesuré le 2026-10-22 : 0,02 à 0,1 ms selon le cas).
-				for (double median : new double[] {near, all, worst, idle}) {
+				for (double median : new double[] {near, all, worst, without, idle}) {
 					helper.assertTrue(median < 1.0, "recherche : " + median + " ms (borne 1 ms ; 96 m " + near + ", toutes " + all + ", pire cas "
-						+ worst + ", vide " + idle + ")");
+						+ worst + ", mobs coupés " + without + ", vide " + idle + ")");
 				}
 				// 20 tourelles dans le pire cas : seul le camp en ligne (monstres recréés).
 				spawnLineCamp(level, lineCamp, hostiles.getLast());

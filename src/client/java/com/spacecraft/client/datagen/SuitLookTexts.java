@@ -16,11 +16,11 @@ final class SuitLookTexts {
 		"Cyber", "Colossus", "Nomad", "Specter");
 	private static final List<String> SERIES_FR = List.of("Pionnier", "Assaut", "Explorateur", "Titan", "Voyageur", "Lunaire", "Ingénieur",
 		"Sentinelle", "Cyber", "Colosse", "Nomade", "Spectre");
-	/** Le casque a deux modèles de plus après les quatre premières séries. */
+	/** Le casque a deux modèles de plus après les quatre premières séries, et un dernier hors série. */
 	private static final List<String> HELMETS_EN = List.of("Pioneer", "Assault", "Explorer", "Titan", "Pilot", "Miner", "Voyager", "Lunar",
-		"Engineer", "Sentinel", "Cyber", "Colossus", "Nomad", "Specter");
+		"Engineer", "Sentinel", "Cyber", "Colossus", "Nomad", "Specter", "Folding helmet");
 	private static final List<String> HELMETS_FR = List.of("Pionnier", "Assaut", "Explorateur", "Titan", "Pilote", "Mineur", "Voyageur", "Lunaire",
-		"Ingénieur", "Sentinelle", "Cyber", "Colosse", "Nomade", "Spectre");
+		"Ingénieur", "Sentinelle", "Cyber", "Colosse", "Nomade", "Spectre", "Casque repliable");
 	private static final List<String> BACKPACKS_EN = List.of("Life support", "Oxygen tanks", "Thruster", "Twin jets", "Voyager pack",
 		"Lunar life support", "Engineer pack", "Sentinel jets", "Cyber spine", "Boiler", "Hiking pack", "Cape");
 	private static final List<String> BACKPACKS_FR = List.of("Module de survie", "Bouteilles d'oxygène", "Propulseur", "Réacteurs jumeaux",
@@ -109,6 +109,8 @@ final class SuitLookTexts {
 		models(out, SuitSlot.ACCESSORY, "accessory", ACCESSORIES_EN, ACCESSORIES_FR);
 		builder.add("subtitles.spacecraft.suit.visor_open", pick.apply("Visor opens", "Une visière s'ouvre"));
 		builder.add("subtitles.spacecraft.suit.visor_close", pick.apply("Visor closes", "Une visière se ferme"));
+		builder.add("subtitles.spacecraft.suit.helmet_fold", pick.apply("Helmet folds away", "Un casque se replie"));
+		builder.add("subtitles.spacecraft.suit.helmet_unfold", pick.apply("Helmet unfolds", "Un casque se forme"));
 	}
 
 	/** Un nom par modèle ; un modèle ajouté sans nom, ou l'inverse, fait échouer la datagen. */

@@ -1,0 +1,121 @@
+{
+	"block": "piston_head",
+	"size": [1, 1, 1],
+	"particle": "se_plate",
+	"elements": [
+		{
+			"name": "plateau",
+			"from": [1, 1, 1],
+			"to": [15, 15, 5],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"south": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"},
+				"down": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "cornière 1",
+			"from": [0, 0, 0],
+			"to": [4, 4, 5.5],
+			"faces": {
+				"north": {"texture": "#pad", "uv": [0, 0, 4, 4]},
+				"south": {"texture": "#se_plate", "uv": [0, 12, 4, 16]},
+				"east": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 270},
+				"west": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 90},
+				"up": {"texture": "#pad", "uv": [0, 5, 4, 10.5]},
+				"down": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 180}
+			}
+		},
+		{
+			"name": "cornière 2",
+			"from": [12, 0, 0],
+			"to": [16, 4, 5.5],
+			"faces": {
+				"north": {"texture": "#pad", "uv": [0, 0, 4, 4]},
+				"south": {"texture": "#se_plate", "uv": [12, 12, 16, 16]},
+				"east": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 270},
+				"west": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 90},
+				"up": {"texture": "#pad", "uv": [0, 5, 4, 10.5]},
+				"down": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 180}
+			}
+		},
+		{
+			"name": "cornière 3",
+			"from": [0, 12, 0],
+			"to": [4, 16, 5.5],
+			"faces": {
+				"north": {"texture": "#pad", "uv": [0, 0, 4, 4]},
+				"south": {"texture": "#se_plate", "uv": [0, 0, 4, 4]},
+				"east": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 270},
+				"west": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 90},
+				"up": {"texture": "#pad", "uv": [0, 5, 4, 10.5]},
+				"down": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 180}
+			}
+		},
+		{
+			"name": "cornière 4",
+			"from": [12, 12, 0],
+			"to": [16, 16, 5.5],
+			"faces": {
+				"north": {"texture": "#pad", "uv": [0, 0, 4, 4]},
+				"south": {"texture": "#se_plate", "uv": [12, 0, 16, 4]},
+				"east": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 270},
+				"west": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 90},
+				"up": {"texture": "#pad", "uv": [0, 5, 4, 10.5]},
+				"down": {"texture": "#pad", "uv": [0, 5, 4, 10.5], "rotation": 180}
+			}
+		},
+		{
+			"name": "port",
+			"from": [5, 5, 0],
+			"to": [11, 11, 1],
+			"faces": {
+				"north": {"texture": "#se_port", "uv": [0, 0, 6, 6]},
+				"east": {"texture": "#se_port", "uv": [6, 0, 7, 6]},
+				"west": {"texture": "#se_port", "uv": [6, 0, 7, 6]},
+				"up": {"texture": "#se_port", "uv": [0, 6, 6, 7]},
+				"down": {"texture": "#se_port", "uv": [0, 6, 6, 7]}
+			}
+		},
+		{
+			"name": "collet",
+			"from": [3, 3, 5],
+			"to": [13, 13, 8.5],
+			"faces": {
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_hazard", "uv": "proj"},
+				"west": {"texture": "#se_hazard", "uv": "proj"},
+				"up": {"texture": "#se_hazard", "uv": "proj"},
+				"down": {"texture": "#se_hazard", "uv": "proj"}
+			}
+		},
+		{
+			"name": "tige",
+			"from": [5, 5, 8.5],
+			"to": [11, 11, 16],
+			"faces": {
+				"south": {"texture": "#se_chrome", "uv": [5, 5, 11, 11]},
+				"east": {"texture": "#se_chrome", "uv": [0, 1, 7.5, 7]},
+				"west": {"texture": "#se_chrome", "uv": [0, 1, 7.5, 7]},
+				"up": {"texture": "#se_chrome", "uv": [0, 1, 7.5, 7], "rotation": 90},
+				"down": {"texture": "#se_chrome", "uv": [0, 1, 7.5, 7], "rotation": 90}
+			}
+		},
+		{
+			"name": "butée",
+			"from": [4, 4, 14],
+			"to": [12, 12, 15.5],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"},
+				"up": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		}
+	]
+}

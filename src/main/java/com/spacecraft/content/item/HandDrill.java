@@ -4,6 +4,7 @@ import com.spacecraft.SpaceCraft;
 import com.spacecraft.access.ContainerOwnership;
 import com.spacecraft.grid.construction.ConstructionSettings;
 import com.spacecraft.grid.construction.PlayerComponentSource;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.ship.interact.ShipProtection;
 import com.spacecraft.survival.SuitSettings;
 import java.util.ArrayList;
@@ -37,7 +38,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -88,8 +88,6 @@ public final class HandDrill {
 	/** Éclats de forage envoyés aux autres joueurs : intervalle (ticks) et nombre. */
 	private static final int PARTICLE_INTERVAL = 2;
 	private static final int PARTICLE_COUNT = 3;
-	/** Bruit de forage pour les autres joueurs : intervalle (ticks), comme celui du foreur. */
-	private static final int SOUND_INTERVAL = 4;
 
 	/**
 	 * Progression d'un joueur : niveau, point de forage, bloc entamé, dureté déjà abattue, blocs refusés, et sa fissure (gardée
@@ -237,9 +235,8 @@ public final class HandDrill {
 				}
 			}
 		}
-		if (now % SOUND_INTERVAL == 0) {
-			SoundType sound = state.getSoundType();
-			level.playSound(driller, at.x, at.y, at.z, sound.getHitSound(), SoundSource.PLAYERS, 0.5F, sound.getPitch() * 0.7F);
+		if (now % SESound.TOOL_INTERVAL == 0) {
+			SESound.HAND_DRILL.play(level, driller, at, SoundSource.PLAYERS);
 		}
 	}
 

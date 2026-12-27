@@ -178,7 +178,7 @@ public final class ProtectedBlueprints {
 	}
 
 	private static PlanRef refOf(BlueprintData data) {
-		return new PlanRef(data.id(), data.name(), data.blockCount());
+		return new PlanRef(data.id(), data.name(), data.totalBlockCount());
 	}
 
 	// --- Épinglage et nettoyage ------------------------------------------------------------------------------

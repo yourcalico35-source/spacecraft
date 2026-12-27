@@ -7,6 +7,7 @@ import com.spacecraft.content.menu.SEMenu;
 import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.grid.BlockGrid;
 import com.spacecraft.grid.GridContext;
+import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.grid.conveyor.ConveyorNetwork;
 import com.spacecraft.grid.gas.GasPool;
 import com.spacecraft.grid.gas.GasType;
@@ -46,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * dans l'espace sans générateur.
  */
 public final class SuitStation {
-	/** Portée du soin : œil à au plus 3 blocs du centre du bloc. */
+	/** Portée du soin : œil à au plus 3 blocs du centre du bloc (de sa case la plus proche s'il en a plusieurs). */
 	public static final double RANGE = 3.0;
 	private static final int ELECTROLYSIS_INTERVAL = 20;
 	private static final long NEVER = Long.MIN_VALUE / 2;
@@ -76,7 +77,8 @@ public final class SuitStation {
 			return players.size();
 		}
 		ConveyorNetwork network = context.grid().conveyorNetwork(owner.gridPos());
-		GasPool pool = network != null ? network.gas() : GasPool.empty();
+		// Réservoirs publics ou d'alliés du propriétaire de la station seulement (docs/OWNERSHIP.md).
+		GasPool pool = network != null ? network.gasFor(owner) : GasPool.empty();
 		for (ServerPlayer player : players) {
 			SuitRuntime runtime = SuitService.runtime(player);
 			float health = player.getHealth();
@@ -138,10 +140,31 @@ public final class SuitStation {
 		return player.containerMenu instanceof SEMenu menu && menu.blockEntity() == owner;
 	}
 
-	/** Œil du joueur à au plus {@link #RANGE} blocs du centre du bloc (position monde, vaisseau compris). */
+	/**
+	 * Œil du joueur à au plus {@link #RANGE} blocs du centre du bloc (position monde, vaisseau compris) ; bloc de plusieurs cases : du
+	 * centre de sa case la plus proche, pour qu'on soit soigné de tous ses côtés.
+	 */
 	public static boolean inRange(Player player, GridContext context, BlockPos gridPos) {
-		Vec3 center = context.toWorld(Vec3.atCenterOf(gridPos));
-		return player.getEyePosition().distanceToSqr(center) <= RANGE * RANGE;
+		for (BlockPos cell : stationCells(context.getBlockState(gridPos), gridPos)) {
+			if (player.getEyePosition().distanceToSqr(context.toWorld(Vec3.atCenterOf(cell))) <= RANGE * RANGE) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Cases d'une station dont la case principale, d'état {@code state}, est en {@code pos} : elle d'abord. */
+	public static List<BlockPos> stationCells(BlockState state, BlockPos pos) {
+		List<MultiCellBlock.Cell> others = MultiCellBlock.secondaries(state, pos);
+		if (others.isEmpty()) {
+			return List.of(pos);
+		}
+		List<BlockPos> cells = new ArrayList<>(others.size() + 1);
+		cells.add(pos);
+		for (MultiCellBlock.Cell cell : others) {
+			cells.add(cell.pos());
+		}
+		return cells;
 	}
 
 	/** Une unité de glace de l'inventaire du joueur toutes les 20 ticks, la plus petite d'abord ; vrai si elle a servi. */
@@ -175,8 +198,9 @@ public final class SuitStation {
 	// --- Réapparition --------------------------------------------------------------------------------
 
 	/**
-	 * Case d'arrivée d'une station : devant sa face avant, sinon au-dessus ; deux blocs libres (règle vanilla de la
-	 * réapparition forcée : {@code isPossibleToRespawnInThis}). Null s'il n'y a pas de place. Case avant dans un chunk pas chargé
+	 * Case d'arrivée d'une station : devant la face avant de sa case principale, sinon au-dessus d'elle ; deux blocs libres (règle
+	 * vanilla de la réapparition forcée : {@code isPossibleToRespawnInThis}), jamais une case de la station elle-même (couchée, ses
+	 * autres cases sont au-dessus : on passe par-dessus). Null s'il n'y a pas de place. Case avant dans un chunk pas chargé
 	 * (station au bord de la zone chargée, à la mort d'un joueur lointain) : tenue pour libre, sans la lire, car la lire chargerait le
 	 * chunk ; elle est relue à la réapparition.
 	 */
@@ -195,7 +219,11 @@ public final class SuitStation {
 		if (facing.getAxis().isHorizontal() && free.test(front) && free.test(front.above())) {
 			return front;
 		}
+		List<BlockPos> own = stationCells(state, pos);
 		BlockPos above = pos.above();
+		while (own.contains(above)) {
+			above = above.above();
+		}
 		return free.test(above) && free.test(above.above()) ? above : null;
 	}
 

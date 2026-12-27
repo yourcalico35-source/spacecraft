@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_beacon_1x2x1_010",
+  "textures": {
+    "borne": "spacecraft:block/beacon_borne_damaged",
+    "common": "spacecraft:block/machine_parts_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "phare": "spacecraft:block/beacon_phare_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_hazard": "spacecraft:block/se_hazard_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged"
+  }
+}

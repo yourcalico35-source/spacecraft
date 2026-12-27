@@ -3,7 +3,8 @@ package com.spacecraft.grid.power;
 import com.spacecraft.content.block.power.BatteryBlock;
 import com.spacecraft.content.block.power.FuelReactorBlock;
 import com.spacecraft.content.block.power.HydrogenEngineBlock;
-import com.spacecraft.content.block.power.SolarPanelBlock;
+import com.spacecraft.content.block.power.LargeHydrogenEngineBlock;
+import com.spacecraft.content.block.power.SolarPanel;
 import com.spacecraft.core.definition.BlockDefinitions;
 import net.minecraft.world.level.block.Block;
 
@@ -19,9 +20,10 @@ public final class PowerRatings {
 	/** Puissance maximale fournie (MW) : panneau en plein soleil, réacteur, moteur, batterie qui se décharge ; 0 pour les autres blocs. */
 	public static double maxOutputMW(Block block) {
 		return switch (block) {
-			case SolarPanelBlock panel -> panel.definition().maxOutputMW();
+			case SolarPanel panel -> panel.definition().maxOutputMW();
 			case FuelReactorBlock reactor -> reactor.definition().maxOutputMW();
 			case HydrogenEngineBlock ignored -> BlockDefinitions.HYDROGEN_ENGINE.maxOutputMW();
+			case LargeHydrogenEngineBlock ignored -> BlockDefinitions.HYDROGEN_ENGINE.maxOutputMW();
 			case BatteryBlock battery -> battery.definition().maxOutputMW();
 			default -> 0.0;
 		};

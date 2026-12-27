@@ -1,0 +1,34 @@
+{
+	"ambientocclusion": false,
+	"textures": {
+		"n": "spacecraft:block/force_field_neon_off",
+		"t": "spacecraft:block/force_field_tube_off",
+		"particle": "spacecraft:block/force_field_neon"
+	},
+	"elements": [
+		{
+			"from": [5, -1, 11],
+			"to": [11, 17, 16],
+			"faces": {
+				"down": {
+					"uv": [11, 5, 16, 11],
+					"texture": "#t",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [11, 5, 16, 11],
+					"texture": "#t",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [11, 5, 16, 6],
+					"texture": "#t"
+				},
+				"east": {
+					"uv": [11, 5, 16, 6],
+					"texture": "#t"
+				}
+			}
+		}
+	]
+}

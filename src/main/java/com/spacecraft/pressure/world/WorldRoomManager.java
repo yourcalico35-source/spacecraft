@@ -1,6 +1,7 @@
 package com.spacecraft.pressure.world;
 
 import com.spacecraft.SpaceCraft;
+import com.spacecraft.pressure.Airtightness;
 import com.spacecraft.pressure.Blowout;
 import com.spacecraft.pressure.Decompression;
 import com.spacecraft.pressure.Room;
@@ -53,6 +54,11 @@ public final class WorldRoomManager extends RoomManager {
 	@Override
 	protected RoomSpace openSpace() {
 		return new WorldRoomSpace(level);
+	}
+
+	@Override
+	protected RoomSpace openOldSpace() {
+		return new WorldRoomSpace(level, Airtightness::oldProfile);
 	}
 
 	@Override
@@ -114,11 +120,13 @@ public final class WorldRoomManager extends RoomManager {
 			return;
 		}
 		long seed = room.seed();
-		// Un dépôt pas encore absorbé sous la même graine s'ajoute (il disparaîtrait sinon sous la nouvelle valeur).
+		// Un dépôt pas encore absorbé sous la même graine s'ajoute (il disparaîtrait sinon sous la nouvelle valeur), et la somme
+		// reste à partager s'il l'était.
 		double litres = room.oxygen() + deposits().getOrDefault(seed, 0.0);
+		boolean old = isOldDeposit(seed);
 		long seedChunk = chunkOf(seed);
 		if (seedChunk == unloadingKey) {
-			ChunkOxygenStore.write(unloading, seed, litres);
+			ChunkOxygenStore.write(unloading, seed, litres, old);
 			return;
 		}
 		LevelChunk holder = level.getChunkSource().getChunkNow(BlockPos.getX(seed) >> 4, BlockPos.getZ(seed) >> 4);
@@ -126,8 +134,8 @@ public final class WorldRoomManager extends RoomManager {
 			SpaceCraft.LOGGER.warn("O2 de la pièce {} non sauvegardé : chunk de sa graine {} inaccessible", room, BlockPos.of(seed).toShortString());
 			return;
 		}
-		ChunkOxygenStore.write(holder, seed, litres);
-		putDeposit(seed, litres);
+		ChunkOxygenStore.write(holder, seed, litres, old);
+		putDeposit(seed, litres, old);
 	}
 
 	/** Le chunk devient accessible : ses enregistrements deviennent des dépôts, les attentes sont reprises. */
@@ -139,7 +147,7 @@ public final class WorldRoomManager extends RoomManager {
 				Room live = roomAt(seed);
 				// Jamais deux fois : l'enregistrement d'une pièce vivante n'est pas un dépôt.
 				if (live == null || live.seed() != seed) {
-					putDeposit(seed, entry.getDoubleValue());
+					putDeposit(seed, entry.getDoubleValue(), records.isOld(seed));
 				}
 			}
 		}

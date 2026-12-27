@@ -7,6 +7,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.world.level.chunk.PalettedContainer;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -85,6 +86,12 @@ public final class LevelCollisionWorld implements CollisionWorld {
 	}
 
 	@Override
+	public @Nullable PalettedContainer<BlockState> statesAt(int x, int y, int z) {
+		LevelChunk chunk = y < minY || y > maxY ? null : chunk(x >> 4, z >> 4);
+		return chunk == null ? null : chunk.getSection(chunk.getSectionIndex(y)).getStates();
+	}
+
+	@Override
 	public BlockBoxes boxesAt(int x, int y, int z) {
 		if (y < minY || y > maxY) {
 			return BlockBoxes.EMPTY;
@@ -99,6 +106,12 @@ public final class LevelCollisionWorld implements CollisionWorld {
 		}
 		BlockState state = section.getBlockState(x & 15, y & 15, z & 15);
 		return state.isAir() ? BlockBoxes.EMPTY : BlockBoxes.of(state, cursor.set(x, y, z));
+	}
+
+	/** Bloc de la case, lu comme {@link #boxesAt} ; null hors du monde ou dans un chunk indisponible. */
+	public @Nullable BlockState stateAt(int x, int y, int z) {
+		LevelChunk chunk = y < minY || y > maxY ? null : chunk(x >> 4, z >> 4);
+		return chunk == null ? null : chunk.getSection(chunk.getSectionIndex(y)).getBlockState(x & 15, y & 15, z & 15);
 	}
 
 	/** Surface pour les roues : lue comme {@link #boxesAt}, neutre hors du monde, dans un chunk indisponible ou dans l'air. */

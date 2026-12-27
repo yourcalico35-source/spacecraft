@@ -7,13 +7,13 @@ import com.spacecraft.paint.PaintGunSettings;
 import com.spacecraft.paint.Paintable;
 import com.spacecraft.paint.WorldPaintStore;
 import com.spacecraft.registry.ModDataComponents;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipOwnership;
 import com.spacecraft.survival.SuitSettings;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -105,8 +105,7 @@ public class PaintGunItem extends HandToolItem {
 			return;
 		}
 		if (target.context().setPaint(pos, paint)) {
-			player.level().playSound(null, target.worldHit().x, target.worldHit().y, target.worldHit().z, SoundEvents.SLIME_SQUISH_SMALL,
-				SoundSource.PLAYERS, 0.5F, 1.4F);
+			SESound.PAINT.play(player.level(), null, target.worldHit(), SoundSource.PLAYERS);
 		}
 	}
 }

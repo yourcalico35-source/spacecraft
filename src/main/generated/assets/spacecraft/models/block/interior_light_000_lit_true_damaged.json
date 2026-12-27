@@ -1,0 +1,14 @@
+{
+  "parent": "spacecraft:block/template_interior_light_000_lit_true",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "lentille": "spacecraft:block/interior_light_lentille_damaged",
+    "lueur": "spacecraft:block/interior_light_lueur_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged"
+  }
+}

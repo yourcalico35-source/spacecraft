@@ -127,9 +127,17 @@ public class CockpitBodyClientGameTest implements FabricClientGameTest {
 	private static final double SHIP_ROLL = 20.0;
 	/** Âges où le balancement avant-arrière des bras est à ses extrêmes ({@code sin(âge · 0,067) = ±1}). */
 	private static final float[] BOB_AGES = {(float) (Math.PI / 2.0 / 0.067), (float) (3.0 * Math.PI / 2.0 / 0.067)};
-	/** Pièces des gabarits ignorées par le critère de la coque (préfixes de nom) : mesurées à part. */
-	private static final String SEAT_PREFIX = "siège";
-	private static final String BULKHEAD_PREFIX = "masse, cloison";
+	/**
+	 * Pièces des gabarits ignorées par le critère de la coque, mesurées à part (préfixes des noms de {@code tools/maquettes/cockpit.json}) :
+	 * le siège et la cloison derrière lui ; la « cloison du pédalier » est de la coque.
+	 */
+	private static final List<String> SEAT_PREFIXES = List.of("socle du siège", "coussin", "lèvre du coussin", "dossier", "bas du dossier", "appui-tête");
+	private static final String BULKHEAD_PREFIX = "cloison [";
+	private static final String PEDALS_PREFIX = "palonnier";
+	/** Comptes exacts : une pièce ajoutée, perdue ou renommée doit être classée ici avant d'être mesurée. */
+	private static final int SHELL_PIECES = 137;
+	private static final int SEAT_PIECES = 7;
+	private static final int BULKHEAD_PIECES = 2;
 
 	// --- Géométrie ----------------------------------------------------------------------------------------
 
@@ -225,21 +233,21 @@ public class CockpitBodyClientGameTest implements FabricClientGameTest {
 					JsonObject e = element.getAsJsonObject();
 					String name = e.has("name") ? e.get("name").getAsString() : path;
 					Box box = elementBox(name, e, 0, 16 * y, 16 * z);
-					if (name.startsWith(SEAT_PREFIX)) {
+					if (SEAT_PREFIXES.stream().anyMatch(name::startsWith)) {
 						seat.add(box);
 					} else if (name.startsWith(BULKHEAD_PREFIX)) {
 						bulkhead.add(box);
 					} else {
 						shell.add(box);
 					}
-					if (name.startsWith("pédale")) {
+					if (name.startsWith(PEDALS_PREFIX)) {
 						noseInner = Math.max(noseInner, box.max(2));
 					}
 				}
 			}
 		}
-		check(shell.size() > 150 && !seat.isEmpty() && !bulkhead.isEmpty() && noseInner > 0, "gabarits du poste incomplets : " + shell.size()
-			+ " pièces de coque, " + seat.size() + " du siège, " + bulkhead.size() + " de la cloison, nez intérieur " + noseInner);
+		check(shell.size() == SHELL_PIECES && seat.size() == SEAT_PIECES && bulkhead.size() == BULKHEAD_PIECES && noseInner > 0,
+			"gabarits du poste inattendus : " + shell.size() + " pièces de coque, " + seat.size() + " du siège, " + bulkhead.size() + " de la cloison, nez intérieur " + noseInner);
 		return new Hull(shell, bulkhead, seat, noseInner);
 	}
 

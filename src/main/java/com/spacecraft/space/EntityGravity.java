@@ -125,6 +125,18 @@ public final class EntityGravity {
 		return felt(entity).length();
 	}
 
+	/** Comme {@link #feltStrength}, si l'entité, debout, avait ses pieds en {@code feet} (monde). */
+	public static double feltStrengthAt(Entity entity, Vec3 feet) {
+		double base = base(entity);
+		double natural = factor(entity.level().dimension(), feet.y);
+		double center = feet.y + entity.getBbHeight() * 0.5;
+		ArtificialGravityIndex index = ArtificialGravityIndex.get(entity.level());
+		double vertical = index == null ? 0.0 : index.verticalAt(feet.x, center, feet.z);
+		double world = vertical == 0.0 ? natural : ArtificialGravity.entityFactor(natural, vertical);
+		ShipFieldSum fields = shipFields(entity, natural, feet.x, center, feet.z, null);
+		return base * (fields == null ? world : ArtificialGravity.combine(fields.vector(), UP, natural, world - natural).length());
+	}
+
 	/**
 	 * Champs des vaisseaux au centre de l'entité, ou null s'il n'y en a aucun ou si la gravité naturelle les annule. Sans l'atténuation ;
 	 * tampon à lire tout de suite ({@link ShipFieldSum}).
@@ -146,7 +158,7 @@ public final class EntityGravity {
 	 *   <li>une entité à bord : sa physique locale s'en charge ;</li>
 	 *   <li>les véhicules, les montures, leurs passagers et le sable qui tombe : leur physique suppose le bas du monde ;</li>
 	 *   <li>une entité dans un fluide ou en lévitation : vanilla y remplace la gravité par autre chose ;</li>
-	 *   <li>une entité au sol que l'adhérence retient ({@link AttachSettings#stiction}, comme à bord).</li>
+	 *   <li>une entité au sol que l'adhérence retient ({@link AttachSettings#grip}, comme à bord).</li>
 	 * </ul>
 	 */
 	public static void pullAside(Entity entity) {
@@ -167,7 +179,7 @@ public final class EntityGravity {
 			// Droit vers le bas : vanilla a tout appliqué.
 			return;
 		}
-		if (entity.onGround() && total.y < 0.0 && side <= AttachSettings.stiction * -total.y) {
+		if (entity.onGround() && total.y < 0.0 && side <= AttachSettings.grip(ArtificialGravity.attenuation(natural)) * -total.y) {
 			return;
 		}
 		if (entity instanceof LivingEntity living) {

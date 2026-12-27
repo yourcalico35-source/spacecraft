@@ -1,21 +1,15 @@
 {
   "parent": "spacecraft:block/template_ion_thruster_001",
   "textures": {
-    "chrome": "spacecraft:block/ion_thruster_chrome_damaged",
-    "chrome_in": "spacecraft:block/ion_thruster_chrome_in_damaged",
+    "buse": "spacecraft:block/ion_thruster_buse_damaged",
     "common": "spacecraft:block/machine_parts_damaged",
-    "dark": "spacecraft:block/ion_thruster_dark_damaged",
-    "detail": "spacecraft:block/ion_thruster_detail_damaged",
+    "coque": "spacecraft:block/ion_thruster_coque_damaged",
     "frame": "spacecraft:block/machine_frame_damaged",
-    "glow": "spacecraft:block/ion_thruster_glow_damaged",
-    "light": "spacecraft:block/ion_thruster_light_damaged",
     "panel": "spacecraft:block/machine_panel_damaged",
     "panel_port": "spacecraft:block/machine_panel_port_damaged",
-    "particle": "spacecraft:block/ion_thruster_shell_damaged",
-    "pipe": "spacecraft:block/ion_thruster_pipe_damaged",
-    "plate": "spacecraft:block/ion_thruster_plate_damaged",
-    "plate_dark": "spacecraft:block/ion_thruster_plate_dark_damaged",
-    "shell": "spacecraft:block/ion_thruster_shell_damaged",
-    "trim": "spacecraft:block/ion_thruster_trim_damaged"
+    "particle": "spacecraft:block/ion_thruster_coque_damaged",
+    "queue": "spacecraft:block/ion_thruster_queue_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged"
   }
 }

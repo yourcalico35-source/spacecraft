@@ -3,6 +3,7 @@ package com.spacecraft.logic.program;
 import com.mojang.serialization.Codec;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.content.block.logic.ProgrammableBlock;
+import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.menu.LogicBlockMenu;
 import com.spacecraft.content.menu.ProgramMenu;
 import com.spacecraft.core.definition.BlockDefinitions;
@@ -13,17 +14,25 @@ import com.spacecraft.logic.ActionSlot;
 import com.spacecraft.logic.Agent;
 import com.spacecraft.logic.GridOwners;
 import com.spacecraft.logic.LogicBlockEntity;
+import com.spacecraft.logic.RateLimits;
 import com.spacecraft.logic.StatusDetail;
 import com.spacecraft.logic.TargetRights;
 import com.spacecraft.logic.config.ConfigField;
 import com.spacecraft.logic.config.ConfigSchema;
 import com.spacecraft.logic.config.ConfigValue;
+import com.spacecraft.logic.config.CopiedExtra;
+import com.spacecraft.logic.config.CopyableSettings;
+import com.spacecraft.logic.config.SettingsCopyService;
+import com.spacecraft.logic.screen.ScreenIndex;
+import com.spacecraft.logic.screen.ScreenNotice;
+import com.spacecraft.logic.screen.TextScreenBlockEntity;
 import com.spacecraft.network.payload.ProgramSourcePayload;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.registry.ModMenus;
 import com.spacecraft.script.CompiledScript;
 import com.spacecraft.script.Interpreter;
 import com.spacecraft.script.RunResult;
+import com.spacecraft.script.ScreenWrite;
 import com.spacecraft.script.ScriptAction;
 import com.spacecraft.script.ScriptCompiler;
 import com.spacecraft.script.ScriptError;
@@ -36,6 +45,7 @@ import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -89,6 +99,12 @@ public class ProgrammableBlockEntity extends LogicBlockEntity implements StatusD
 	public static final int FIELD_STOP = 18;
 	public static final int FIELD_RESET = 19;
 	private static final String[] LIST_KEYS = {};
+	/** Fréquence et texte du programme ; jamais « Exécuter », « Arrêter », « Réinitialiser », les variables ni la sortie. */
+	private static final CopyableSettings COPYABLE = new CopyableSettings(List.of(), List.of(FIELD_FREQUENCY),
+		List.of("gui.spacecraft.config.copy.source"), "gui.spacecraft.config.paste_program");
+	/** Manque d'énergie supporté avant le bandeau « Programme arrêté », et rappel du bandeau, en ticks. */
+	private static final int OFF_GRACE_TICKS = 20;
+	private static final int NOTICE_PERIOD = 100;
 
 	/** Lancement automatique. */
 	public enum Frequency {
@@ -152,6 +168,9 @@ public class ProgrammableBlockEntity extends LogicBlockEntity implements StatusD
 	/** Questions posées aux protections du monde au dernier lancement, réponses gardées exclues (audit 6.B1 ; tests). */
 	private int lastClaimChecks;
 	private boolean internalLogged;
+	/** Bandeau posé sur les écrans de ce programme, et ticks sans énergie depuis le dernier bilan ({@link #updateScreens}). */
+	private ScreenNotice screenNotice = ScreenNotice.NONE;
+	private int offTicks;
 
 	public ProgrammableBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlockEntities.PROGRAMMABLE_BLOCK, pos, state);
@@ -350,7 +369,7 @@ public class ProgrammableBlockEntity extends LogicBlockEntity implements StatusD
 		return changed;
 	}
 
-	/** « Réinitialiser » : erreur, arrêt, variables persistantes, sortie et attente effacés ; recompilation. */
+	/** « Réinitialiser » : erreur, arrêt, variables persistantes, sortie et attente effacés, écrans de ce programme vidés ; recompilation. */
 	public boolean reset() {
 		runError = null;
 		stopped = false;
@@ -358,6 +377,9 @@ public class ProgrammableBlockEntity extends LogicBlockEntity implements StatusD
 		output = List.of();
 		pending.clear();
 		compileDirty = true;
+		if (assignedBlockId() != 0L && level instanceof ServerLevel serverLevel) {
+			ScreenIndex.wipe(serverLevel, assignedBlockId());
+		}
 		setChanged();
 		return true;
 	}
@@ -415,6 +437,7 @@ public class ProgrammableBlockEntity extends LogicBlockEntity implements StatusD
 			if (result.ok()) {
 				persisted = new LinkedHashMap<>(result.persisted());
 				lastActions = commit(context, host, result.actions());
+				publish(host, result.screens());
 			} else {
 				runError = result.error();
 				lastActions = 0;
@@ -478,9 +501,52 @@ public class ProgrammableBlockEntity extends LogicBlockEntity implements StatusD
 		return accepted;
 	}
 
+	/** Pages d'un lancement réussi, après ses actions : chacune remplace celle de son écran, dont les droits sont revus ici. */
+	private void publish(BlockScriptHost host, List<ScreenWrite> pages) {
+		for (ScreenWrite write : pages) {
+			TextScreenBlockEntity screen = host.screen(write.screen());
+			if (screen != null) {
+				screen.show(write.page(), blockId(), customName());
+			}
+		}
+	}
+
+	/**
+	 * Bandeau des écrans de ce programme (SCREENS_DESIGN §1), revu quand il change et toutes les {@value #NOTICE_PERIOD} ticks : un écran
+	 * dont le chunk n'était pas chargé au moment du changement est ainsi rattrapé. Un manque d'énergie doit durer
+	 * {@value #OFF_GRACE_TICKS} ticks : après un chargement, un assemblage ou une scission, le premier bilan du réseau se fait attendre.
+	 */
+	private void updateScreens(State state) {
+		offTicks = state == State.OFF ? Math.min(OFF_GRACE_TICKS, offTicks + 1) : 0;
+		long id = assignedBlockId();
+		if (id == 0L || !(level instanceof ServerLevel serverLevel) || state == State.OFF && offTicks < OFF_GRACE_TICKS) {
+			return;
+		}
+		ScreenNotice notice = switch (state) {
+			case READY -> ScreenNotice.NONE;
+			case COMPILE_ERROR, ERROR -> ScreenNotice.ERROR;
+			case EMPTY, STOPPED, DISABLED, OFF -> ScreenNotice.STOPPED;
+		};
+		if (notice != screenNotice || Math.floorMod(level.getGameTime() - id, NOTICE_PERIOD) == 0) {
+			screenNotice = notice;
+			ScreenIndex.mark(serverLevel, id, notice);
+		}
+	}
+
+	/** Bloc détruit : plus personne ne tient ses écrans à jour. */
+	@Override
+	public void onBlockRemoved() {
+		super.onBlockRemoved();
+		if (assignedBlockId() != 0L && level instanceof ServerLevel serverLevel) {
+			ScreenIndex.mark(serverLevel, assignedBlockId(), ScreenNotice.STOPPED);
+		}
+	}
+
 	@Override
 	public void serverTick(GridContext context) {
-		boolean ready = canRun();
+		State state = state();
+		boolean ready = state == State.READY;
+		updateScreens(state);
 		showState(context, ProgrammableBlock.RUNNING, ready);
 		if (ready && !queued && !pending.isEmpty()) {
 			// Lancements gardés par le NBT (scission, fusion, chargement : revue finale) : remis dans la file dès que le programme
@@ -538,6 +604,49 @@ public class ProgrammableBlockEntity extends LogicBlockEntity implements StatusD
 	@Override
 	public @Nullable ConfigValue configValue(int fieldId) {
 		return fieldId == FIELD_FREQUENCY ? new ConfigValue.Num(frequency.ordinal()) : null;
+	}
+
+	@Override
+	public CopyableSettings copyable() {
+		return COPYABLE;
+	}
+
+	/** Le programme enregistré : celui que l'éditeur montre à qui peut configurer le bloc, le droit qu'exige déjà « Copier ». */
+	@Override
+	public CopiedExtra copyExtra() {
+		return new CopiedSource(source);
+	}
+
+	/** Texte copié ; vide, il n'efface pas le programme d'un autre bloc. */
+	private record CopiedSource(String text) implements CopiedExtra {
+		@Override
+		public SettingsCopyService.@Nullable Outcome refusal(SEBlockEntity target) {
+			return text.isBlank() && !((ProgrammableBlockEntity) target).source.isBlank() ? SettingsCopyService.Outcome.EMPTY_PROGRAM : null;
+		}
+
+		@Override
+		public Effect pasteOn(ServerPlayer player, SEBlockEntity target) {
+			return ((ProgrammableBlockEntity) target).pasteSource(player, text);
+		}
+	}
+
+	/** « Coller » du programme : mêmes débit et tailles qu'un enregistrement de l'éditeur ({@link ProgramService#onSave}). */
+	private CopiedExtra.Effect pasteSource(ServerPlayer player, String copied) {
+		if (copied.equals(source)) {
+			return new CopiedExtra.Effect(false, false);
+		}
+		if (ProgramService.tooLong(copied)
+			|| !RateLimits.tryConsume(player, RateLimits.Channel.PROGRAM_SAVE, Math.max(1, ProgramSettings.savesPerSecond))) {
+			return new CopiedExtra.Effect(false, true);
+		}
+		setSource(copied);
+		return new CopiedExtra.Effect(true, false);
+	}
+
+	/** Réglé par un collage : arrêté, il attend « Exécuter » ; à une fréquence propre, il partirait seul. */
+	@Override
+	public void settingsPasted() {
+		stop();
 	}
 
 	@Override

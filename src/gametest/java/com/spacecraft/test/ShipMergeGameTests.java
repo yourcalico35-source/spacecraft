@@ -8,6 +8,7 @@ import static com.spacecraft.test.TopologyTests.box;
 
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.blueprint.BlueprintData;
+import com.spacecraft.blueprint.ProjectionLayers;
 import com.spacecraft.blueprint.ProjectorBlockEntity;
 import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.content.block.ship.MergeBlock;
@@ -15,6 +16,7 @@ import com.spacecraft.content.blockentity.BatteryBlockEntity;
 import com.spacecraft.content.blockentity.CargoContainerBlockEntity;
 import com.spacecraft.content.blockentity.life.GravityGeneratorBlockEntity;
 import com.spacecraft.content.blockentity.life.MedicalRoomBlockEntity;
+import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
 import com.spacecraft.content.blockentity.ship.MergeBlockEntity;
 import com.spacecraft.core.TestHooks;
 import com.spacecraft.core.definition.BlockDefinitions;
@@ -37,6 +39,7 @@ import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.attach.ShipAttachable;
 import com.spacecraft.ship.attach.ShipAttachment;
 import com.spacecraft.ship.control.PilotInput;
+import com.spacecraft.ship.joint.JointAxis;
 import com.spacecraft.ship.math.AxisRotation;
 import com.spacecraft.ship.storage.ShipBlockStorage;
 import com.spacecraft.space.gravity.GravityFieldSpec;
@@ -137,6 +140,61 @@ public class ShipMergeGameTests {
 	}
 
 	// --- C5 : détection --------------------------------------------------------------------------------
+
+	/**
+	 * Refus en rafale (audit de sécurité de la 0.3.0) : deux vaisseaux d'équipages différents, six paires de blocs de fusion alignées à la
+	 * fois. Un seul essai par {@link MergeService#SHIP_REFUSAL_COOLDOWN_TICKS} ticks, pas un par tick ; chaque paire de blocs a son tour.
+	 * La cause du refus levée, la fusion se fait au plus tard au prochain essai, sans attendre le délai de la paire refusée.
+	 */
+	@GameTest(environment = PROTECTION, maxTicks = 200)
+	public void refusedShipsWaitBetweenAttempts(GameTestHelper helper) {
+		int pairs = 6;
+		ShipBlockStorage survivor = new ShipBlockStorage();
+		box(survivor, new BlockPos(0, 0, 0), new BlockPos(1, 0, pairs - 1), armor());
+		box(survivor, new BlockPos(2, 0, 0), new BlockPos(2, 0, pairs - 1), merge(Direction.EAST));
+		ShipBlockStorage absorbed = new ShipBlockStorage();
+		box(absorbed, new BlockPos(0, 0, 0), new BlockPos(0, 0, pairs - 1), merge(Direction.WEST));
+		box(absorbed, new BlockPos(1, 0, 0), new BlockPos(1, 0, pairs - 1), armor());
+		ShipEntity s = TopologyTests.spawn(helper, survivor, new BlockPos(1, 10, 1));
+		ShipEntity a = TopologyTests.spawn(helper, absorbed, new BlockPos(1, 28, 1));
+		TestCleanups.always(helper, s::discard);
+		TestCleanups.always(helper, a::discard);
+		s.setOwner(UUID.randomUUID(), "Equipage1");
+		a.setOwner(UUID.randomUUID(), "Equipage2");
+		align(s, new BlockPos(2, 0, 0), Direction.EAST, a, BlockPos.ZERO, AxisRotation.IDENTITY, new Vector3d(0.05, 0.0, 0.0), 0.0);
+		// Un essai refusé remet à zéro le décompte de ses deux blocs, et d'eux seuls.
+		int[] counted = new int[pairs];
+		List<Long> refusals = new ArrayList<>();
+		List<Integer> refusedPairs = new ArrayList<>();
+		Runnable observe = () -> {
+			for (int z = 0; z < pairs; z++) {
+				int ticks = TopologyTests.hosted(helper, s, new BlockPos(2, 0, z), MergeBlockEntity.class).alignedTicks();
+				if (ticks < counted[z]) {
+					refusals.add(helper.getLevel().getGameTime());
+					refusedPairs.add(z);
+				}
+				counted[z] = ticks;
+			}
+		};
+		long[] corrected = new long[1];
+		helper.startSequence()
+			.thenExecuteFor(ShipSettings.mergeAlignTicks + 3 * MergeService.SHIP_REFUSAL_COOLDOWN_TICKS, observe)
+			.thenExecute(() -> {
+				helper.assertTrue(refusals.size() >= 2 && refusals.size() <= 4, "essais refusés : " + refusals);
+				for (int i = 1; i < refusals.size(); i++) {
+					helper.assertTrue(refusals.get(i) - refusals.get(i - 1) >= MergeService.SHIP_REFUSAL_COOLDOWN_TICKS, "essais trop rapprochés : " + refusals);
+				}
+				helper.assertValueEqual(refusedPairs.stream().distinct().count(), (long) refusedPairs.size(), "paire refusée retentée avant les autres");
+				a.setOwner(s.owner(), s.ownerName());
+				corrected[0] = helper.getLevel().getGameTime();
+			})
+			.thenWaitUntil(() -> helper.assertTrue(a.isRemoved() || s.isRemoved(), "fusion attendue"))
+			.thenExecute(() -> {
+				long elapsed = helper.getLevel().getGameTime() - corrected[0];
+				helper.assertTrue(elapsed <= MergeService.SHIP_REFUSAL_COOLDOWN_TICKS + 2, "second essai après " + elapsed + " ticks");
+			})
+			.thenSucceed();
+	}
 
 	/**
 	 * Deux paires : la première alignée (0,05 bloc d'écart, 1°) compte ses ticks (état « aligning » des deux blocs, HUD),
@@ -269,8 +327,8 @@ public class ShipMergeGameTests {
 	}
 
 	/**
-	 * A, tourné d'un quart de tour, porte un générateur de gravité au champ allongé (7 × 9 × 3) : après la fusion, le champ, en axes de la
-	 * grille de S, a tourné avec lui (3 × 9 × 7).
+	 * A, tourné d'un quart de tour, porte un générateur de gravité au champ allongé (7 × 9 × 3), incliné : après la fusion, le champ, en axes
+	 * de la grille de S, a tourné avec lui (3 × 9 × 7), et l'attraction aussi.
 	 */
 	@GameTest(environment = NO_GRAVITY, maxTicks = 60)
 	public void mergeTurnsTheGravityField(GameTestHelper helper) {
@@ -281,12 +339,58 @@ public class ShipMergeGameTests {
 		ShipEntity a = TopologyTests.spawn(helper, absorbed, new BlockPos(2, 20, 2));
 		helper.runAfterDelay(2, () -> {
 			try {
-				TopologyTests.hosted(helper, a, generator, GravityGeneratorBlockEntity.class).configure(3, 4, 1, -0.5F, true);
+				GravityGeneratorBlockEntity tilted = TopologyTests.hosted(helper, a, generator, GravityGeneratorBlockEntity.class);
+				tilted.configure(3, 4, 1, -0.5F, true);
+				tilted.configureTilt(30, -20);
+				Vec3 expected = mapping(QUARTER, Direction.EAST).applyDirection(tilted.spec().pull().vector());
 				align(s, S_BLOCK, Direction.EAST, a, A_BLOCK, QUARTER, new Vector3d(), 0.0);
 				helper.assertValueEqual(MergeService.merge(s, S_BLOCK, a, A_BLOCK), MergeService.Result.MERGED, "fusion");
 				GravityFieldSpec spec = TopologyTests.hosted(helper, s, mapping(QUARTER, Direction.EAST).apply(generator), GravityGeneratorBlockEntity.class).spec();
 				helper.assertTrue(spec.hx() == 1 && spec.hy() == 4 && spec.hz() == 3, "demi-côtés après la fusion : " + spec);
-				helper.assertTrue(spec.down() == Direction.DOWN && spec.strength() == -0.5F, "sens et intensité gardés : " + spec);
+				helper.assertTrue(spec.pull().down() == Direction.DOWN && spec.strength() == -0.5F, "sens et intensité gardés : " + spec);
+				helper.assertTrue(spec.pull().vector().distanceTo(expected) < 1.0e-12, "attraction tournée avec la grille : " + spec + ", attendu " + expected);
+			} finally {
+				s.discard();
+				a.discard();
+			}
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * A, tourné d'un quart de tour, porte deux charnières sans tête : après la fusion, l'axe de chacune a tourné avec la grille et garde
+	 * son sens. Celle face au nord (posée à l'ouest) n'a plus le sens par défaut de sa nouvelle orientation, celle face à l'est l'a encore.
+	 */
+	@GameTest(environment = NO_GRAVITY, maxTicks = 60)
+	public void mergeKeepsTheHingeAxis(GameTestHelper helper) {
+		BlockPos[] hinges = {new BlockPos(-1, 1, 1), new BlockPos(1, 1, 1)};
+		Direction[] facings = {Direction.NORTH, Direction.EAST};
+		ShipBlockStorage absorbed = quarterAbsorbed();
+		for (int i = 0; i < hinges.length; i++) {
+			absorbed.setBlockState(hinges[i], JointTests.base(ModBlocks.HINGE, facings[i]));
+		}
+		ShipEntity s = TopologyTests.spawn(helper, survivor(), new BlockPos(0, 2, 0));
+		ShipEntity a = TopologyTests.spawn(helper, absorbed, new BlockPos(2, 20, 2));
+		helper.runAfterDelay(2, () -> {
+			try {
+				Vector3d[] expected = new Vector3d[hinges.length];
+				for (int i = 0; i < hinges.length; i++) {
+					JointBaseBlockEntity base = TopologyTests.hosted(helper, a, hinges[i], JointBaseBlockEntity.class);
+					helper.assertFalse(base.hasHead(), "préparation : charnière sans tête");
+					expected[i] = QUARTER.transform(base.axis().axis().x(), base.axis().axis().y(), base.axis().axis().z(), new Vector3d());
+				}
+				align(s, S_BLOCK, Direction.EAST, a, A_BLOCK, QUARTER, new Vector3d(), 0.0);
+				helper.assertValueEqual(MergeService.merge(s, S_BLOCK, a, A_BLOCK), MergeService.Result.MERGED, "fusion");
+				for (int i = 0; i < hinges.length; i++) {
+					JointBaseBlockEntity base = TopologyTests.hosted(helper, s, mapping(QUARTER, Direction.EAST).apply(hinges[i]), JointBaseBlockEntity.class);
+					Direction facing = SEBlock.facing(base.getBlockState());
+					helper.assertValueEqual(facing, QUARTER.apply(facings[i]), "face tournée");
+					helper.assertTrue(base.axis().axis().distance(expected[i]) < 1.0e-9, "axe de la charnière face à " + facing + " : " + base.axis().axis()
+						+ ", attendu " + expected[i]);
+					Direction usual = JointAxis.hingeAxis(facing);
+					boolean reversed = expected[i].dot(usual.getStepX(), usual.getStepY(), usual.getStepZ()) < 0.0;
+					helper.assertValueEqual(reversed, i == 0, "préparation : sens opposé au sens par défaut, face à " + facing);
+				}
 			} finally {
 				s.discard();
 				a.discard();
@@ -297,7 +401,7 @@ public class ShipMergeGameTests {
 
 	/**
 	 * A, tourné d'un quart de tour, porte un projecteur décalé de (3, 0, 0) dont le plan est déjà construit : après la fusion, la
-	 * projection, réglée en axes de la grille, est toujours sur les blocs venus de A.
+	 * projection, réglée en axes de la grille, est toujours sur les blocs venus de A, et sa couche choisie reste.
 	 */
 	@GameTest(environment = NO_GRAVITY, maxTicks = 60)
 	public void mergeTurnsTheProjection(GameTestHelper helper) {
@@ -312,10 +416,13 @@ public class ShipMergeGameTests {
 		helper.runAfterDelay(2, () -> {
 			try {
 				BlueprintGameTests.project(helper, TopologyTests.hosted(helper, a, projector, ProjectorBlockEntity.class), plan, offset, AxisRotation.IDENTITY);
+				ProjectionLayers layers = new ProjectionLayers(ProjectionLayers.Mode.SINGLE, 1);
+				TopologyTests.hosted(helper, a, projector, ProjectorBlockEntity.class).setLayers(layers);
 				align(s, S_BLOCK, Direction.EAST, a, A_BLOCK, QUARTER, new Vector3d(), 0.0);
 				helper.assertValueEqual(MergeService.merge(s, S_BLOCK, a, A_BLOCK), MergeService.Result.MERGED, "fusion");
-				BlueprintGameTests.assertProjectionBuilt(helper,
-					TopologyTests.hosted(helper, s, mapping(QUARTER, Direction.EAST).apply(projector), ProjectorBlockEntity.class), "après la fusion");
+				ProjectorBlockEntity merged = TopologyTests.hosted(helper, s, mapping(QUARTER, Direction.EAST).apply(projector), ProjectorBlockEntity.class);
+				BlueprintGameTests.assertProjectionBuilt(helper, merged, "après la fusion");
+				helper.assertValueEqual(merged.layers(), layers, "couche gardée, le haut est resté en haut");
 			} finally {
 				s.discard();
 				a.discard();

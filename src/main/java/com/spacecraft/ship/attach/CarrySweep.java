@@ -86,6 +86,10 @@ public final class CarrySweep {
 	static final int MAX_STEPS = 128;
 	/** Chemin (blocs) jusqu'auquel les détours en deux jambes sont essayés après la ligne droite. */
 	public static final double DETOUR_LIMIT = 4.0;
+	/** Malus (blocs) d'une place qui recoupe la coque du vaisseau quitté ({@link #boxAround}). */
+	private static final double HULL_MALUS = 2.0;
+	/** Rotation (radians) du vaisseau porteur par sous-pas du balayage du corps d'un joueur porté ({@link #bodyCarried}). */
+	private static final double BODY_TURN = 0.0125;
 	/** Chunks qu'une restauration à bord peut charger sur le champ ({@link #restorable}). */
 	static final int MAX_LOADED_CHUNKS = 16;
 	/** Jeu (blocs) contre les membres du groupe du vaisseau porteur : deux fois la pénétration tolérée d'une articulation. */
@@ -170,7 +174,8 @@ public final class CarrySweep {
 		return detourClear(player, carrier, from, vertical, horizontal, fromTick) || detourClear(player, carrier, from, horizontal, vertical, fromTick);
 	}
 
-	private static boolean detourClear(ServerPlayer player, @Nullable ShipEntity carrier, Vec3 from, Vec3 first, Vec3 second, double fromTick) {
+	/** Les deux jambes {@code first} puis {@code second}, non nulles, sont-elles libres ? */
+	static boolean detourClear(ServerPlayer player, @Nullable ShipEntity carrier, Vec3 from, Vec3 first, Vec3 second, double fromTick) {
 		if (first.lengthSqr() == 0.0 || second.lengthSqr() == 0.0) {
 			// Une seule jambe : c'est la ligne droite, déjà bloquée.
 			return false;
@@ -471,7 +476,11 @@ public final class CarrySweep {
 			return Judgement.UNSAFE;
 		}
 		// Mesuré depuis la boîte réduite du jeu : la vraie boîte se pose sur le bloc, sans le recouper (attache possible au point sûr).
-		return reachable(player, ship, feet.subtract(0.0, Math.max(0.0, drop - AttachSettings.contactSlack), 0.0), feet, load);
+		Vec3 safe = feet.subtract(0.0, Math.max(0.0, drop - AttachSettings.contactSlack), 0.0);
+		Judgement upright = reachable(player, ship, safe, feet, load);
+		// Vaisseau penché : la boîte droite dans le monde peut mordre la roche à travers la coque, alors que le corps, droit dans le
+		// vaisseau, tient à bord (docs/SUFFOCATION_DESIGN.md) ; il touche le même bloc au point sûr, rien ne peut s'intercaler non plus.
+		return upright.verdict() == Restore.UNSAFE && bodyReaches(player, ship, safe, feet) ? new Judgement(Restore.SAFE, safe) : upright;
 	}
 
 	/**
@@ -572,7 +581,9 @@ public final class CarrySweep {
 		ShipTransform pose = ship.getTransform();
 		Vec3 from = AttachFrames.worldPosition(pose, safe, player.getEyeHeight());
 		Vec3 to = AttachFrames.worldPosition(pose, feet, player.getEyeHeight());
-		AABB area = box(player, from).minmax(box(player, to)).inflate(1.0);
+		// Boîte droite et corps, que l'un ou l'autre avis juge.
+		AABB area = box(player, from).minmax(box(player, to)).minmax(pose.toWorldAabb(AttachFrames.localBox(player, safe)
+			.minmax(AttachFrames.localBox(player, feet)))).inflate(1.0);
 		BlockPos min = BlockPos.containing(area.minX, area.minY, area.minZ);
 		BlockPos max = BlockPos.containing(area.maxX, area.maxY, area.maxZ);
 		if (!columnsLoaded(level, min, max) && !(load && loadChunks(level, min, max))) {
@@ -590,12 +601,184 @@ public final class CarrySweep {
 		return new Judgement(path.leg(from, delta, 0.0, 1.0) > 1.0 ? Restore.SAFE : Restore.UNSAFE, safe);
 	}
 
+	// --- Corps d'un joueur droit dans le vaisseau (docs/SUFFOCATION_DESIGN.md) ----------------------
+
+	/** La boîte droite du joueur aux pieds monde {@code feet} est libre du monde et des vaisseaux autres que {@code except} (jeu de contact exclu). */
+	static boolean uprightFree(ServerPlayer player, @Nullable ShipEntity except, Vec3 feet) {
+		AABB box = box(player, feet).deflate(AttachSettings.contactSlack);
+		return player.level().noBlockCollision(player, box) && !overlapsOtherShip(player.level(), except, box);
+	}
+
+	/**
+	 * Placement : le corps du joueur, droit dans {@code ship} à sa pose courante, aux pieds locaux {@code feet}, est libre du monde et des
+	 * autres vaisseaux. Une revendication, à la pose que voyait le client, est jugée par {@code ServerShipAttachments#clearOfTerrain}.
+	 */
+	static boolean bodyFree(ServerPlayer player, ShipEntity ship, Vec3 feet) {
+		ShipTransform pose = ship.getTransform();
+		AABB body = AttachFrames.localBox(player, feet).deflate(AttachSettings.contactSlack);
+		return !bodyOverlaps(player, ship.level(), pose, othersAround(ship.level(), ship, pose.toWorldAabb(body)), body);
+	}
+
+	/**
+	 * Le corps va de {@code start} à {@code feet} (pieds locaux) sans rien recouper du monde ni d'un autre vaisseau, départ compris : un
+	 * bloc recoupé au départ serait ignoré sur tout le chemin.
+	 */
+	static boolean bodyReaches(ServerPlayer player, ShipEntity ship, Vec3 start, Vec3 feet) {
+		ShipTransform pose = ship.getTransform();
+		AABB from = AttachFrames.localBox(player, start).deflate(AttachSettings.contactSlack);
+		Vec3 delta = feet.subtract(start);
+		List<ShipEntity> others = othersAround(ship.level(), ship, pose.toWorldAabb(from.minmax(from.move(delta))));
+		return !bodyOverlaps(player, ship.level(), pose, others, from) && bodyClear(player, ship, others, from, delta);
+	}
+
+	/**
+	 * Attache d'un joueur debout à une place libre du monde, aux pieds locaux {@code feet} : son corps, tourné autour de son œil dans le
+	 * repère de {@code ship}, y tient et va jusque-là sans rien toucher. Il contient l'œil avant comme après : rien ne les sépare.
+	 */
+	static boolean bodyBoards(ServerPlayer player, ShipEntity ship, Vec3 feet) {
+		return uprightFree(player, ship, player.position())
+			&& bodyReaches(player, ship, AttachFrames.feetFromEye(ship.getTransform(), player.getEyePosition(), player.getEyeHeight()), feet);
+	}
+
+	/** Place {@code feet} (pieds locaux) joignable par un joueur non attaché : par son corps depuis {@code start}, ou debout depuis sa position. */
+	static boolean arrivalClear(ServerPlayer player, ShipEntity ship, Vec3 start, Vec3 feet) {
+		return bodyReaches(player, ship, start, feet) || uprightFree(player, ship, player.position())
+			&& clear(player, ship, player.position(), AttachFrames.worldPosition(ship.getTransform(), feet, player.getEyeHeight()),
+				player.level().getGameTime());
+	}
+
+	/**
+	 * Second avis sur un joueur porté dont la boîte droite rencontre un bloc : son corps, droit dans le vaisseau ({@code before},
+	 * {@code beforeFeet} : pose et pieds locaux au tick {@code beforeTick}), va jusqu'à la pose {@code after}, aux pieds {@code feet}, sans rien
+	 * recouper du monde ni d'un autre vaisseau, départ compris. Balayé par sous-pas d'au plus {@link #BODY_TURN} radian, la boîte orientée
+	 * de fin englobant celle de début : arrêtée un peu tôt, jamais enfoncée.
+	 */
+	static boolean bodyCarried(ServerPlayer player, ShipEntity ship, ShipTransform before, Vec3 beforeFeet, long beforeTick, ShipTransform after,
+		Vec3 feet) {
+		return bodyCarried(player, ship, before, beforeFeet, beforeTick, after, feet, true);
+	}
+
+	/** Comme {@link #bodyCarried}, contre les autres vaisseaux seulement : les blocs du monde l'ont déjà retenu ({@link TerrainBody#carry}). */
+	static boolean clearOfShips(ServerPlayer player, ShipEntity ship, ShipTransform before, Vec3 beforeFeet, long beforeTick, ShipTransform after,
+		Vec3 feet) {
+		return bodyCarried(player, ship, before, beforeFeet, beforeTick, after, feet, false);
+	}
+
+	private static boolean bodyCarried(ServerPlayer player, ShipEntity ship, ShipTransform before, Vec3 beforeFeet, long beforeTick,
+		ShipTransform after, Vec3 feet, boolean terrain) {
+		Level level = ship.level();
+		AABB from = AttachFrames.localBox(player, beforeFeet).deflate(AttachSettings.contactSlack);
+		Vec3 step = feet.subtract(beforeFeet);
+		double length = before.toWorld(from.getCenter()).distanceTo(after.toWorld(from.move(step).getCenter()));
+		double turn = angle(before, after);
+		if (length > MAX_SWEEP || turn > MAX_STEPS * BODY_TURN) {
+			return false;
+		}
+		int steps = Math.max(1, Math.max((int) Math.ceil(length / SEGMENT), (int) Math.ceil(turn / BODY_TURN)));
+		long now = level.getGameTime();
+		double shipTick = Math.max(beforeTick, now - MAX_SHIP_LAG);
+		double reach = Math.max(0.0, now - shipTick) * ShipPhysics.TICK_SECONDS * ShipSettings.maxLinearSpeed;
+		AABB area = before.toWorldAabb(from).minmax(after.toWorldAabb(from.move(step))).inflate(1.0);
+		List<ShipEntity> others = othersAround(level, ship, area.inflate(reach));
+		sweptBlocks += length;
+		ShipCluster group = ship.dock().cluster();
+		List<ShipTransform> starts = new ArrayList<>(others.size());
+		for (ShipEntity other : others) {
+			examinedShips++;
+			starts.add(poseAt(other, shipTick, now));
+		}
+		for (int k = 0; k < steps; k++) {
+			double s0 = (double) k / steps;
+			double s1 = (double) (k + 1) / steps;
+			ShipTransform pose0 = before.interpolate(after, s0);
+			ShipTransform pose1 = before.interpolate(after, s1);
+			AABB body0 = from.move(step.scale(s0));
+			AABB body1 = from.move(step.scale(s1));
+			SweptObb.Obb a = SweptObb.Obb.ofLocal(pose0, body0, null);
+			SweptObb.Obb b = SweptObb.Obb.ofLocal(pose1, body1, null);
+			SweptObb.Obb moving = a.alignedWith(b);
+			Vec3 delta = b.center.subtract(a.center);
+			if (terrain) {
+				for (VoxelShape shape : level.getBlockCollisions(player, moving.bounds().expandTowards(delta))) {
+					if (moving.overlaps(shape) || sweeps(moving, delta, shape)) {
+						return false;
+					}
+				}
+			}
+			for (int i = 0; i < others.size(); i++) {
+				ShipEntity other = others.get(i);
+				ShipTransform frame0 = starts.get(i).interpolate(other.getTransform(), s0);
+				ShipTransform frame1 = starts.get(i).interpolate(other.getTransform(), s1);
+				double own = shipShrink(group, other, AttachSettings.contactSlack) - AttachSettings.contactSlack;
+				SweptObb.Obb end = SweptObb.Obb.ofLocal(pose1, body1.deflate(own), frame1);
+				SweptObb.Obb start = SweptObb.Obb.ofLocal(pose0, body0.deflate(own), frame0).alignedWith(end);
+				Vec3 relative = end.center.subtract(start.center);
+				boolean[] hit = {false};
+				ShipLocalCollider.forEachShape(other.getStorage(), start.bounds().expandTowards(relative), (pos, state, shape) -> {
+					hit[0] = start.overlaps(shape) || sweeps(start, relative, shape);
+					return !hit[0];
+				});
+				if (hit[0]) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/** La boîte orientée {@code moving} touche {@code shape}, qu'elle ne recoupe pas au départ, en avançant de {@code delta}. */
+	private static boolean sweeps(SweptObb.Obb moving, Vec3 delta, VoxelShape shape) {
+		if (delta.lengthSqr() == 0.0) {
+			return false;
+		}
+		SweptObb contact = new SweptObb(moving, moving, delta);
+		contact.accept(shape);
+		return contact.first() <= 1.0;
+	}
+
+	/**
+	 * Place d'un joueur qui quitte un vaisseau alors que sa boîte droite mord un bloc ({@link ShipAttachment#wedged}) : une boîte de hauteur
+	 * {@code height}, libre du monde et des autres vaisseaux, qui contient son œil {@code eye} (point libre : elle est donc du même côté que
+	 * lui de toute paroi), la plus proche de la place voulue {@code wanted} ; hors de la coque du porteur {@code ship} de préférence. Pieds
+	 * monde, ou null.
+	 */
+	static @Nullable Vec3 boxAround(ServerPlayer player, @Nullable ShipEntity ship, Vec3 eye, float height, Vec3 wanted) {
+		double half = player.getBbWidth() / 2.0 - 0.05;
+		double span = height - 0.1;
+		// Dans la case de l'œil : une boîte allongée y tient toujours, si elle est vide.
+		Vec3 cell = new Vec3(Math.clamp(eye.x, Math.floor(eye.x) + half + 0.05, Math.floor(eye.x) + 0.95 - half),
+			Math.max(Math.floor(eye.y), Math.min(eye.y - 0.05, Math.floor(eye.y) + 1.0 - height)),
+			Math.clamp(eye.z, Math.floor(eye.z) + half + 0.05, Math.floor(eye.z) + 0.95 - half));
+		Vec3 best = null;
+		double bestScore = Double.MAX_VALUE;
+		for (int n = 0; n <= 99; n++) {
+			Vec3 feet = n == 99 ? cell : new Vec3(eye.x + (n % 3 - 1) * half, eye.y - 0.05 - span * (n / 9) / 10.0, eye.z + (n / 3 % 3 - 1) * half);
+			double score = feet.distanceTo(wanted);
+			if (score >= bestScore) {
+				continue;
+			}
+			AABB box = AttachFrames.box(player.getBbWidth(), height, feet);
+			AABB inner = box.deflate(AttachSettings.contactSlack);
+			if (!inner.contains(eye) || !player.level().noBlockCollision(player, inner) || overlapsOtherShip(player.level(), ship, inner)) {
+				continue;
+			}
+			if (ship != null && HullPath.overlaps(ship.getStorage(), ship.getTransform(), box, AttachSettings.contactSlack)) {
+				score += HULL_MALUS;
+			}
+			if (score < bestScore) {
+				best = feet;
+				bestScore = score;
+			}
+		}
+		return best;
+	}
+
 	/**
 	 * Blocs du monde connus de {@code min} à {@code max} : colonnes de chunks chargées, ou zone entière hors de la hauteur de
 	 * construction (aucun bloc : un vaisseau dans une tranche d'espace vole souvent au-delà). Vanilla
 	 * ({@code hasChunksAt} en trois dimensions) tient une telle zone pour jamais chargée.
 	 */
-	private static boolean columnsLoaded(Level level, BlockPos min, BlockPos max) {
+	static boolean columnsLoaded(Level level, BlockPos min, BlockPos max) {
 		return max.getY() < level.getMinY() || min.getY() > level.getMaxY() || level.hasChunksAt(min.getX(), min.getZ(), max.getX(), max.getZ());
 	}
 
@@ -667,7 +850,7 @@ public final class CarrySweep {
 		AABB area = pose.toWorldAabb(start.minmax(arrival));
 		List<ShipEntity> others = othersAround(level, ship, area);
 		boolean open = others.isEmpty() && level.noBlockCollision(player, area);
-		if (!open && bodyOverlaps(player, pose, others, arrival)) {
+		if (!open && bodyOverlaps(player, ship.level(), pose, others, arrival)) {
 			return ExitVerdict.OCCUPIED;
 		}
 		AABB bounds = AttachFrames.localBounds(ship);
@@ -678,7 +861,7 @@ public final class CarrySweep {
 		if (open) {
 			return ExitVerdict.FREE;
 		}
-		if (!adjacent && bodyOverlaps(player, pose, others, start)) {
+		if (!adjacent && bodyOverlaps(player, ship.level(), pose, others, start)) {
 			// Ce que le corps recoupe au départ serait ignoré jusqu'à l'arrivée.
 			return ExitVerdict.CUT_OFF;
 		}
@@ -708,10 +891,13 @@ public final class CarrySweep {
 		return others;
 	}
 
-	/** Le corps {@code body} (boîte locale d'un vaisseau à la pose {@code pose}) recoupe un bloc du monde ou d'un des vaisseaux {@code others}. */
-	private static boolean bodyOverlaps(ServerPlayer player, ShipTransform pose, List<ShipEntity> others, AABB body) {
+	/**
+	 * Le corps {@code body} (boîte locale d'un vaisseau à la pose {@code pose}) recoupe un bloc de {@code level}, le niveau du vaisseau (le
+	 * joueur peut encore être dans un autre), ou d'un des vaisseaux {@code others}.
+	 */
+	private static boolean bodyOverlaps(ServerPlayer player, Level level, ShipTransform pose, List<ShipEntity> others, AABB body) {
 		SweptObb.Obb inWorld = SweptObb.Obb.ofLocal(pose, body, null);
-		for (VoxelShape shape : player.level().getBlockCollisions(player, inWorld.bounds())) {
+		for (VoxelShape shape : level.getBlockCollisions(player, inWorld.bounds())) {
 			if (inWorld.overlaps(shape)) {
 				return true;
 			}
@@ -763,7 +949,7 @@ public final class CarrySweep {
 		SweptObb.Obb from = SweptObb.Obb.ofLocal(pose, start, null);
 		SweptObb.Obb moving = from.moved(pose.toWorldDir(offset));
 		SweptObb world = new SweptObb(from, moving, worldDelta);
-		for (VoxelShape shape : player.level().getBlockCollisions(player, moving.bounds().expandTowards(worldDelta))) {
+		for (VoxelShape shape : ship.level().getBlockCollisions(player, moving.bounds().expandTowards(worldDelta))) {
 			world.accept(shape);
 		}
 		if (world.first() <= 1.0) {
@@ -791,7 +977,7 @@ public final class CarrySweep {
 	}
 
 	/** La boîte monde recoupe un bloc d'un vaisseau autre que {@code carrier} (contacts de surface exclus). */
-	private static boolean overlapsOtherShip(Level level, ShipEntity carrier, AABB box) {
+	private static boolean overlapsOtherShip(Level level, @Nullable ShipEntity carrier, AABB box) {
 		ShipManager ships = ShipManager.get(level);
 		if (!ships.anyIntersecting(box)) {
 			return false;

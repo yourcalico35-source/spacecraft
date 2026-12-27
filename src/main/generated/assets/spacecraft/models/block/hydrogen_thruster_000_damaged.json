@@ -1,20 +1,19 @@
 {
   "parent": "spacecraft:block/template_hydrogen_thruster_000",
   "textures": {
-    "armor": "spacecraft:block/hydrogen_thruster_armor_damaged",
+    "cloche": "spacecraft:block/hydrogen_thruster_cloche_damaged",
     "common": "spacecraft:block/machine_parts_damaged",
-    "copper": "spacecraft:block/hydrogen_thruster_copper_damaged",
-    "dark": "spacecraft:block/hydrogen_thruster_dark_damaged",
-    "engine": "spacecraft:block/hydrogen_thruster_engine_damaged",
     "frame": "spacecraft:block/machine_frame_damaged",
-    "glow": "spacecraft:block/hydrogen_thruster_glow_damaged",
-    "hazard": "spacecraft:block/hydrogen_thruster_hazard_damaged",
-    "nozzle": "spacecraft:block/hydrogen_thruster_nozzle_damaged",
-    "nozzle_col": "spacecraft:block/hydrogen_thruster_nozzle_col_damaged",
-    "nozzle_hot": "spacecraft:block/hydrogen_thruster_nozzle_hot_damaged",
+    "gorge": "spacecraft:block/hydrogen_thruster_gorge_damaged",
+    "moteur": "spacecraft:block/hydrogen_thruster_moteur_damaged",
     "panel": "spacecraft:block/machine_panel_damaged",
     "panel_port": "spacecraft:block/machine_panel_port_damaged",
-    "particle": "spacecraft:block/hydrogen_thruster_steel_damaged",
-    "steel": "spacecraft:block/hydrogen_thruster_steel_damaged"
+    "particle": "spacecraft:block/hydrogen_thruster_moteur_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_copper": "spacecraft:block/se_copper_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_hazard": "spacecraft:block/se_hazard_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_port": "spacecraft:block/se_port_damaged"
   }
 }

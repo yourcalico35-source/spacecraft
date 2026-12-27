@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_missile_turret_3x3x3_101",
+  "textures": {
+    "base": "spacecraft:block/missile_turret_base_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/se_plate_partial",
+    "se_chrome": "spacecraft:block/se_chrome_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_plate": "spacecraft:block/se_plate_partial",
+    "se_port": "spacecraft:block/se_port_partial"
+  }
+}

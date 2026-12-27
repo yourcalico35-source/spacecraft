@@ -1,0 +1,291 @@
+{
+	"__comment": "Gabarit de la case 202 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "pièce de coin basse arrière 2 [202]",
+			"from": [
+				8,
+				0,
+				8
+			],
+			"to": [
+				16,
+				8,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#gear"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#gear",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#gear",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#gear"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#gear",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "cadre bas [202]",
+			"from": [
+				0,
+				1,
+				0
+			],
+			"to": [
+				15,
+				7,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						9,
+						15,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						1,
+						9,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						15,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						15,
+						16
+					],
+					"texture": "#skin"
+				}
+			}
+		},
+		{
+			"name": "montant arrière 2 [202]",
+			"from": [
+				9,
+				7,
+				9
+			],
+			"to": [
+				15,
+				16,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0,
+						7,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						9,
+						0,
+						15,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						7,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						9,
+						0,
+						15,
+						9
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "coffre [202]",
+			"from": [
+				0,
+				7,
+				0
+			],
+			"to": [
+				12,
+				16,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						12,
+						9
+					],
+					"texture": "#wall"
+				},
+				"east": {
+					"uv": [
+						4,
+						0,
+						16,
+						9
+					],
+					"texture": "#wall"
+				}
+			}
+		},
+		{
+			"name": "arceau 2, flanc 2 [202]",
+			"from": [
+				12,
+				1.25,
+				0
+			],
+			"to": [
+				16,
+				16,
+				4
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						0,
+						16,
+						14.75
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						16,
+						14.75
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"down": {
+					"uv": [
+						12,
+						12,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "nervure du dos 2 [202]",
+			"from": [
+				0,
+				7,
+				12
+			],
+			"to": [
+				4,
+				16,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						9
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						1,
+						0,
+						4,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

@@ -412,6 +412,11 @@ public class CameraOrbitClientGameTest implements FabricClientGameTest {
 	 * après la mise à jour, n'est pas compté (vanilla en alloue un aussi).
 	 */
 	private static void cost(ClientGameTestContext context, String where, int warmupRounds) {
+		cost(context, where, warmupRounds, 20.0);
+	}
+
+	/** Même mesure avec un autre budget médian (µs) : recul très long ({@link CameraTerrainClientGameTest}). */
+	static void cost(ClientGameTestContext context, String where, int warmupRounds, double medianMicros) {
 		OrbitCamera.Stats warm = null;
 		for (int round = 0; round < warmupRounds; round++) {
 			context.runOnClient(minecraft -> OrbitCamera.resetStats());
@@ -436,7 +441,7 @@ public class CameraOrbitClientGameTest implements FabricClientGameTest {
 			where, warm == null ? Double.NaN : warm.p50Nanos() / 1000.0, warm == null ? Double.NaN : warm.maxNanos() / 1000.0, warmupRounds, total,
 			timing.frames(), timing.p50Nanos() / 1000.0, timing.maxNanos() / 1000.0, allocations.allocatedBytesPerFrame(),
 			allocations.p50Nanos() / 1000.0));
-		expect(timing.p50Nanos() <= 20_000L, "coût médian de la caméra " + where + " : " + timing.p50Nanos() / 1000.0 + " µs");
+		expect(timing.p50Nanos() <= medianMicros * 1000.0, "coût médian de la caméra " + where + " : " + timing.p50Nanos() / 1000.0 + " µs");
 		expect(timing.maxNanos() <= 200_000L, "coût maximal de la caméra " + where + " : " + timing.maxNanos() / 1000.0 + " µs");
 		expect(allocations.allocatedBytesPerFrame() <= 1024.0, "allocations de la caméra " + where + " : " + allocations.allocatedBytesPerFrame()
 			+ " o/image");

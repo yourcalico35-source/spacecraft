@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_button_panel_000_lit_0",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "glow": "spacecraft:block/button_panel_glow_damaged",
+    "keys": "spacecraft:block/button_panel_keys_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "se_copper": "spacecraft:block/se_copper_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_vent": "spacecraft:block/se_vent_damaged"
+  }
+}

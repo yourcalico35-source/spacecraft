@@ -5,6 +5,7 @@ import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.render.ship.ShipMesh;
 import com.spacecraft.client.ship.ClientShipState;
 import com.spacecraft.client.space.ClientSlices;
+import com.spacecraft.client.suit.FlightMotion;
 import com.spacecraft.network.payload.GhostPlayerLookPayload;
 import com.spacecraft.network.payload.GhostPlayerPayload;
 import com.spacecraft.network.payload.GhostRemovePayload;
@@ -596,9 +597,12 @@ public final class ClientGhosts {
 		boolean awaitingReal, int posesReceived, Vec3 latestVelocity) {
 	}
 
-	/** Vue d'un joueur fantôme (tests) : tranche source, pieds dans le repère de l'observateur, drapeaux de pose, tenue et équipement dessinés. */
+	/**
+	 * Vue d'un joueur fantôme (tests) : tranche source, pieds dans le repère de l'observateur, drapeaux de pose, tenue, équipement et pose
+	 * de vol dessinés.
+	 */
 	public record PlayerView(UUID id, int sourceSlice, double x, double y, double z, int flags, boolean awaitingReal, @Nullable SuitLook look,
-		List<ItemStack> equipment) {
+		List<ItemStack> equipment, FlightMotion.@Nullable Pose flight) {
 	}
 
 	/** Maillages des vaisseaux fantômes à jour (tests ; un fantôme hors du champ n'avance pas). */
@@ -638,7 +642,7 @@ public final class ClientGhosts {
 			}
 			GhostPlayer.Pose pose = ghost.timeline.current();
 			views.add(new PlayerView(ghost.id, ghost.sourceSlice, pose.x(), pose.y() + ghost.offsetTo(slice.getAsInt()), pose.z(), pose.flags(),
-				ghost.awaitingUntil >= 0, ghost.shownLook(), ghost.shownEquipment()));
+				ghost.awaitingUntil >= 0, ghost.shownLook(), ghost.shownEquipment(), ghost.flight));
 		}
 		return views;
 	}

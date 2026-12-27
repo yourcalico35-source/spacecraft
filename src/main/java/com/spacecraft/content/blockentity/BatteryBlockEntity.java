@@ -89,18 +89,19 @@ public class BatteryBlockEntity extends SEBlockEntity implements PowerStorage, M
 	/** Flux de la dernière résolution, horodaté : affiché à 0 si la batterie n'est plus résolue. */
 	private final SuppliedPower flow = new SuppliedPower();
 
-	/** Données du menu (shorts, pas de 0,1 kWh ou 0,1 kW) : énergie, flux, capacité et puissances maximales. */
+	/** Données du menu ({@link BatteryMenu#encode}) : énergie, flux, capacité et puissances maximales. */
 	private final ContainerData data = new ContainerData() {
 		@Override
 		public int get(int index) {
-			return switch (index) {
-				case BatteryMenu.DATA_STORED -> BatteryMenu.encode(stored);
-				case BatteryMenu.DATA_FLOW -> BatteryMenu.encode(lastFlow());
-				case BatteryMenu.DATA_CAPACITY -> BatteryMenu.encode(capacity());
-				case BatteryMenu.DATA_MAX_INPUT -> BatteryMenu.encode(maxInput());
-				case BatteryMenu.DATA_MAX_OUTPUT -> BatteryMenu.encode(maxOutput());
-				default -> 0;
+			double value = switch (BatteryMenu.valueOf(index)) {
+				case BatteryMenu.DATA_STORED -> stored;
+				case BatteryMenu.DATA_FLOW -> lastFlow();
+				case BatteryMenu.DATA_CAPACITY -> capacity();
+				case BatteryMenu.DATA_MAX_INPUT -> maxInput();
+				case BatteryMenu.DATA_MAX_OUTPUT -> maxOutput();
+				default -> 0.0;
 			};
+			return BatteryMenu.encode(value, index);
 		}
 
 		@Override

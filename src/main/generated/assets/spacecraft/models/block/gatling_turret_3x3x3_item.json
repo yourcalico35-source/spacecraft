@@ -1,0 +1,19 @@
+{
+  "parent": "spacecraft:block/template_gatling_turret_3x3x3_item",
+  "textures": {
+    "barrel": "spacecraft:block/gatling_turret_head_barrel",
+    "base": "spacecraft:block/gatling_turret_base",
+    "breech": "spacecraft:block/gatling_turret_head_breech",
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_hazard": "spacecraft:block/se_hazard",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_port": "spacecraft:block/se_port",
+    "yoke": "spacecraft:block/gatling_turret_head_yoke"
+  }
+}

@@ -27,7 +27,7 @@ import net.minecraft.world.level.ItemLike;
 /**
  * Recettes : raffinage et assemblage (types du mod), plus l'établi pour démarrer. Gameplay façon
  * Space Engineers : les minerais du mod ne passent plus au four, ils se raffinent ; le four vanilla
- * reste inchangé pour le fer et l'or. Les blocs de minerai brut ne se raffinent pas : on les décompose d'abord.
+ * reste inchangé pour le fer et l'or. Un bloc de minerai brut vaut ses neuf minerais bruts : neuf produits, en neuf fois plus de temps.
  *
  * <p>Construction (P4) : les blocs ne se fabriquent plus à l'établi, ils se construisent (squelette posé à l'outil de
  * construction, puis soudure avec les composants de leur liste, {@code ConstructionDefinitions}). Seuls les trois blocs de
@@ -36,6 +36,9 @@ import net.minecraft.world.level.ItemLike;
  * ajoute une recette de bloc par datapack doit l'aligner sur la liste du bloc (sinon : conversion de valeur).
  */
 public class ModRecipeProvider extends FabricRecipeProvider {
+	/** Minerais bruts dans un bloc de minerai brut. */
+	private static final int RAW_PER_BLOCK = 9;
+
 	public ModRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
 		super(output, registries);
 	}
@@ -61,15 +64,25 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						case MEDIUM -> 50;
 						case RARE -> 60;
 					};
-					refining(ore.material(), Ingredient.of(ModItems.raw(ore), ModBlocks.ore(ore), ModBlocks.deepslateOre(ore)),
-						ModItems.refined(ore), 1.0F, time);
+					oreRefining(ore.material(), Ingredient.of(ModItems.raw(ore), ModBlocks.ore(ore), ModBlocks.deepslateOre(ore)),
+						ModBlocks.rawBlock(ore), ModItems.refined(ore), time);
 				}
-				refining("iron", Ingredient.of(Items.RAW_IRON, Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE), Items.IRON_INGOT, 1.0F, 40);
-				refining("gold", Ingredient.of(Items.RAW_GOLD, Items.GOLD_ORE, Items.DEEPSLATE_GOLD_ORE), Items.GOLD_INGOT, 1.0F, 50);
-				refining("copper", Ingredient.of(Items.RAW_COPPER, Items.COPPER_ORE, Items.DEEPSLATE_COPPER_ORE), Items.COPPER_INGOT, 1.0F, 40);
+				oreRefining("iron", Ingredient.of(Items.RAW_IRON, Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE), Items.RAW_IRON_BLOCK, Items.IRON_INGOT, 40);
+				oreRefining("gold", Ingredient.of(Items.RAW_GOLD, Items.GOLD_ORE, Items.DEEPSLATE_GOLD_ORE), Items.RAW_GOLD_BLOCK, Items.GOLD_INGOT, 50);
+				oreRefining("copper", Ingredient.of(Items.RAW_COPPER, Items.COPPER_ORE, Items.DEEPSLATE_COPPER_ORE), Items.RAW_COPPER_BLOCK,
+					Items.COPPER_INGOT, 40);
 				// La roche ne donne que du gravier, à moitié : on cumule les fractions d'un bloc à l'autre.
 				refining("gravel", Ingredient.of(Items.STONE, Items.COBBLESTONE, Items.DEEPSLATE, Items.COBBLED_DEEPSLATE),
 					ModItems.REFINED_GRAVEL, 0.5F, 20);
+			}
+
+			/**
+			 * Un minerai (brut ou en bloc de minerai) donne un produit en {@code time} ticks ; son bloc de minerai brut en donne
+			 * {@value #RAW_PER_BLOCK}, en {@value #RAW_PER_BLOCK} fois plus de temps : même débit, ni gain ni perte à empaqueter.
+			 */
+			private void oreRefining(String material, Ingredient ore, ItemLike rawBlock, ItemLike result, int time) {
+				refining(material, ore, result, 1.0F, time);
+				refining("raw_" + material + "_block", Ingredient.of(rawBlock), result, RAW_PER_BLOCK, RAW_PER_BLOCK * time);
 			}
 
 			private void refining(String name, Ingredient input, ItemLike result, float yield, int time) {

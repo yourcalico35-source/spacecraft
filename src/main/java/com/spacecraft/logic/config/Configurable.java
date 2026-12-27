@@ -42,10 +42,28 @@ public interface Configurable {
 	}
 
 	/**
-	 * Champs du schéma que l'écran générique sait reporter sur d'autres blocs du même type (« Appliquer à tous », « Copier »,
-	 * « Coller » ; {@link SettingsCopyService}) ; aucun par défaut. Jamais un champ en lecture seule ni un champ-commande.
+	 * Réglages que les écrans savent reporter sur d'autres blocs du même type (« Appliquer à tous », « Copier », « Coller » ;
+	 * {@link SettingsCopyService}) ; aucun par défaut. Jamais un champ en lecture seule ni un champ-commande. Un bloc réglable qui n'en
+	 * déclare aucun est nommé, avec sa raison, dans {@code SettingsCopyGameTests}.
 	 */
 	default CopyableSettings copyable() {
 		return CopyableSettings.NONE;
+	}
+
+	/** Instantané des réglages hors du schéma ({@link CopyableSettings#extra}), pour « Copier » ; null par défaut : aucun. */
+	default @Nullable CopiedExtra copyExtra() {
+		return null;
+	}
+
+	/** Cette valeur copiée peut-elle être collée ici ? Non pour une valeur qui détruirait des objets : le joueur la choisit à la main. */
+	default boolean acceptsPaste(int fieldId, ConfigValue value) {
+		return true;
+	}
+
+	/**
+	 * Un collage vient de changer au moins un réglage. À redéfinir par un bloc que ses nouveaux réglages feraient partir seul : coller ne
+	 * met jamais rien en route.
+	 */
+	default void settingsPasted() {
 	}
 }

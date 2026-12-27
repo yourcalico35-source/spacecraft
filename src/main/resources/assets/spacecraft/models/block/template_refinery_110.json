@@ -1,312 +1,749 @@
 {
 	"__comment": "Gabarit de la case 110 de refinery, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#vessel"
+		"particle": "#se_plate"
 	},
 	"elements": [
 		{
-			"name": "cuve A [110] [110]",
+			"name": "pied avant 2 [110]",
+			"from": [
+				11,
+				0,
+				0
+			],
+			"to": [
+				16,
+				1,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						15,
+						5,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						11,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						11,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						15,
+						5,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						11,
+						0,
+						16,
+						5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "conduite avant est [17], pan 0 1 [110]",
+			"from": [
+				12.4215,
+				1,
+				3.75
+			],
+			"to": [
+				14.0785,
+				16,
+				4.75
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite avant est [17], pan 1 2 [110]",
+			"from": [
+				12.4215,
+				1,
+				3.75
+			],
+			"to": [
+				14.0785,
+				16,
+				4.75
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					2.75
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite avant est [17], pan 2 3 [110]",
+			"from": [
+				12.4215,
+				1,
+				3.75
+			],
+			"to": [
+				14.0785,
+				16,
+				4.75
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					2.75
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite avant est [17], pan 3 4 [110]",
+			"from": [
+				12.4215,
+				1,
+				3.75
+			],
+			"to": [
+				14.0785,
+				16,
+				4.75
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					2.75
+				],
+				"axis": "y",
+				"angle": 135
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite avant est [17], pan 4 5 [110]",
+			"from": [
+				12.4215,
+				1,
+				3.75
+			],
+			"to": [
+				14.0785,
+				16,
+				4.75
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					2.75
+				],
+				"axis": "y",
+				"angle": 180
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite avant est [17], pan 5 6 [110]",
+			"from": [
+				12.4215,
+				1,
+				3.75
+			],
+			"to": [
+				14.0785,
+				16,
+				4.75
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					2.75
+				],
+				"axis": "y",
+				"angle": 225
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite avant est [17], pan 6 7 [110]",
+			"from": [
+				12.4215,
+				1,
+				3.75
+			],
+			"to": [
+				14.0785,
+				16,
+				4.75
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					2.75
+				],
+				"axis": "y",
+				"angle": 270
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite avant est [17], pan 7 8 [110]",
+			"from": [
+				12.4215,
+				1,
+				3.75
+			],
+			"to": [
+				14.0785,
+				16,
+				4.75
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					2.75
+				],
+				"axis": "y",
+				"angle": 315
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "foyer, pan 4 5 [110]",
+			"from": [
+				-3.2154,
+				0,
+				27
+			],
+			"to": [
+				3.2154,
+				16,
+				28
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					16
+				],
+				"axis": "y",
+				"angle": 120
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6.4308,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "foyer, pan 5 6 [110]",
+			"from": [
+				-3.2154,
+				0,
+				27
+			],
+			"to": [
+				3.2154,
+				16,
+				28
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					16
+				],
+				"axis": "y",
+				"angle": 150
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6.4308,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "foyer, pan 6 7 [110]",
+			"from": [
+				-3.2154,
+				0,
+				27
+			],
+			"to": [
+				3.2154,
+				16,
+				28
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					16
+				],
+				"axis": "y",
+				"angle": 180
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6.4308,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "cerclage 5 [110]",
+			"from": [
+				-3.4834,
+				12.5,
+				27.5
+			],
+			"to": [
+				3.4834,
+				15.5,
+				29
+			],
+			"rotation": {
+				"origin": [
+					0,
+					12.5,
+					16
+				],
+				"axis": "y",
+				"angle": 120
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0.5,
+						6.9668,
+						3.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cerclage 6 [110]",
+			"from": [
+				-3.4834,
+				12.5,
+				27.5
+			],
+			"to": [
+				3.4834,
+				15.5,
+				29
+			],
+			"rotation": {
+				"origin": [
+					0,
+					12.5,
+					16
+				],
+				"axis": "y",
+				"angle": 150
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0.5,
+						6.9668,
+						3.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cerclage 7 [110]",
+			"from": [
+				-3.4834,
+				12.5,
+				27.5
+			],
+			"to": [
+				3.4834,
+				15.5,
+				29
+			],
+			"rotation": {
+				"origin": [
+					0,
+					12.5,
+					16
+				],
+				"axis": "y",
+				"angle": 180
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0.5,
+						6.9668,
+						3.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "jambage 2 [110]",
+			"from": [
+				7,
+				0,
+				1
+			],
+			"to": [
+				10,
+				11,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						5,
+						9,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						6,
+						5,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1,
+						5,
+						10,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "linteau [110]",
+			"from": [
+				0,
+				8,
+				1
+			],
+			"to": [
+				7,
+				11,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						5,
+						16,
+						8
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						6,
+						7,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "dessus du linteau [110]",
+			"from": [
+				0,
+				10,
+				1
+			],
+			"to": [
+				10,
+				11,
+				10
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						1,
+						10,
+						10
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "fonte off [16] [110]",
 			"from": [
 				0,
 				0,
-				8
+				3.5
+			],
+			"to": [
+				7,
+				4,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						7,
+						14
+					],
+					"texture": "#melt"
+				}
+			}
+		},
+		{
+			"name": "vitre est off [110]",
+			"from": [
+				13.5,
+				1.5,
+				13
 			],
 			"to": [
 				14,
-				16,
+				9.5,
 				16
 			],
 			"faces": {
-				"north": {
-					"uv": [
-						2,
-						0,
-						16,
-						16
-					],
-					"texture": "#vessel"
-				},
 				"east": {
 					"uv": [
-						0,
-						0,
+						10.5,
 						8,
+						13.5,
 						16
 					],
-					"texture": "#vessel"
+					"texture": "#melt"
 				}
 			}
 		},
 		{
-			"name": "cuve B [110] [110]",
+			"name": "voûte froide [110]",
 			"from": [
 				0,
-				0,
-				2
+				4,
+				3.5
 			],
 			"to": [
+				7,
 				8,
-				16,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						16,
-						16
-					],
-					"texture": "#vessel"
-				},
-				"east": {
-					"uv": [
-						0,
-						0,
-						14,
-						16
-					],
-					"texture": "#vessel"
-				}
-			}
-		},
-		{
-			"name": "cuve C [110] [110]",
-			"from": [
-				0,
-				0,
 				5
 			],
-			"to": [
-				11,
-				16,
-				16
-			],
 			"faces": {
 				"north": {
 					"uv": [
-						5,
-						0,
+						9,
+						8,
 						16,
-						16
-					],
-					"texture": "#vessel"
-				},
-				"east": {
-					"uv": [
-						0,
-						0,
-						11,
-						16
-					],
-					"texture": "#vessel"
-				}
-			}
-		},
-		{
-			"name": "cerclage pied B [110] [110]",
-			"from": [
-				0,
-				0,
-				1
-			],
-			"to": [
-				9,
-				1,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						7,
-						4,
-						16,
-						5
-					],
-					"texture": "#casing"
-				},
-				"east": {
-					"uv": [
-						0,
-						4,
-						15,
-						5
-					],
-					"texture": "#casing"
-				},
-				"up": {
-					"uv": [
-						0,
-						1,
-						9,
-						16
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "cerclage pied C est [110] [110]",
-			"from": [
-				9,
-				0,
-				4
-			],
-			"to": [
-				12,
-				1,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						4,
-						4,
-						7,
-						5
-					],
-					"texture": "#casing"
-				},
-				"east": {
-					"uv": [
-						0,
-						4,
-						12,
-						5
-					],
-					"texture": "#casing"
-				},
-				"up": {
-					"uv": [
-						9,
-						4,
-						12,
-						16
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "cerclage pied A [110] [110]",
-			"from": [
-				12,
-				0,
-				7
-			],
-			"to": [
-				15,
-				1,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						4,
-						4,
-						5
-					],
-					"texture": "#casing"
-				},
-				"east": {
-					"uv": [
-						0,
-						4,
-						9,
-						5
-					],
-					"texture": "#casing"
-				},
-				"up": {
-					"uv": [
-						12,
-						7,
-						15,
-						16
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "cerclage y32 B [110] [110]",
-			"from": [
-				0,
-				15,
-				1
-			],
-			"to": [
-				9,
-				16,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						7,
-						5,
-						16,
-						6
-					],
-					"texture": "#casing"
-				},
-				"east": {
-					"uv": [
-						0,
-						5,
-						15,
-						6
-					],
-					"texture": "#casing"
-				},
-				"down": {
-					"uv": [
-						0,
-						0,
-						9,
-						15
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "cerclage y32 C est [110] [110]",
-			"from": [
-				9,
-				15,
-				4
-			],
-			"to": [
-				12,
-				16,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						4,
-						5,
-						7,
-						6
-					],
-					"texture": "#casing"
-				},
-				"east": {
-					"uv": [
-						0,
-						5,
-						12,
-						6
-					],
-					"texture": "#casing"
-				},
-				"down": {
-					"uv": [
-						9,
-						0,
-						12,
 						12
 					],
 					"texture": "#se_dark"
@@ -314,659 +751,98 @@
 			}
 		},
 		{
-			"name": "cerclage y32 A [110] [110]",
+			"name": "barreau [18.75] [110]",
 			"from": [
-				12,
-				15,
-				7
-			],
-			"to": [
-				15,
-				16,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						5,
-						4,
-						6
-					],
-					"texture": "#casing"
-				},
-				"east": {
-					"uv": [
-						0,
-						5,
-						9,
-						6
-					],
-					"texture": "#casing"
-				},
-				"down": {
-					"uv": [
-						12,
-						0,
-						15,
-						9
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "conduite nord-est 2 [110]",
-			"from": [
-				13,
+				2.75,
 				0,
-				1
+				2.25
 			],
 			"to": [
-				15,
-				16,
+				3.75,
+				8,
 				3
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						0,
-						14,
-						16,
+						12.25,
+						8,
+						13.25,
 						16
 					],
-					"texture": "#console",
-					"rotation": 90
+					"texture": "#se_dark"
 				},
 				"south": {
 					"uv": [
-						0,
-						14,
-						16,
+						2.75,
+						8,
+						3.75,
 						16
 					],
-					"texture": "#console",
-					"rotation": 90
+					"texture": "#se_dark"
 				},
 				"east": {
 					"uv": [
-						0,
-						14,
-						16,
+						13,
+						8,
+						13.75,
 						16
 					],
-					"texture": "#console",
-					"rotation": 90
+					"texture": "#se_dark"
 				},
 				"west": {
 					"uv": [
-						0,
-						14,
-						16,
+						2.25,
+						8,
+						3,
 						16
 					],
-					"texture": "#console",
-					"rotation": 90
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "seuil [110] [110]",
+			"name": "cadre de hublot 2 [110]",
 			"from": [
-				0,
-				1,
-				0
+				11,
+				1.5,
+				13
 			],
 			"to": [
-				7,
-				3,
-				2
+				14,
+				9.5,
+				16
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						1,
-						1,
-						8,
+						2,
+						6.5,
+						5,
+						14.5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						11,
+						13,
+						14,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						11,
+						0,
+						14,
 						3
 					],
-					"texture": "#casing",
-					"cullface": "north"
-				},
-				"east": {
-					"uv": [
-						14,
-						13,
-						16,
-						15
-					],
 					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						8,
-						12,
-						15,
-						14
-					],
-					"texture": "#console"
-				},
-				"down": {
-					"uv": [
-						0,
-						14,
-						7,
-						16
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "jambage est [110]",
-			"from": [
-				5,
-				3,
-				0
-			],
-			"to": [
-				7,
-				11,
-				2
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						10,
-						0,
-						12,
-						8
-					],
-					"texture": "#hearth",
-					"cullface": "north"
-				},
-				"east": {
-					"uv": [
-						12,
-						0,
-						14,
-						8
-					],
-					"texture": "#hearth"
-				},
-				"west": {
-					"uv": [
-						14,
-						0,
-						16,
-						8
-					],
-					"texture": "#hearth"
-				}
-			}
-		},
-		{
-			"name": "linteau [110] [110]",
-			"from": [
-				0,
-				11,
-				0
-			],
-			"to": [
-				8,
-				14,
-				2
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						9,
-						8,
-						12
-					],
-					"texture": "#console",
-					"cullface": "north"
-				},
-				"east": {
-					"uv": [
-						14,
-						2,
-						16,
-						5
-					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						8,
-						2
-					],
-					"texture": "#se_dark"
-				},
-				"down": {
-					"uv": [
-						8,
-						12,
-						16,
-						14
-					],
-					"texture": "#console"
-				}
-			}
-		},
-		{
-			"name": "fonte froide [110] [110]",
-			"from": [
-				0,
-				3,
-				1
-			],
-			"to": [
-				5,
-				11,
-				2
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						5,
-						8
-					],
-					"texture": "#hearth"
-				}
-			}
-		},
-		{
-			"name": "barreau milieu [110] [110]",
-			"from": [
-				0,
-				3,
-				0.5
-			],
-			"to": [
-				0.5,
-				11,
-				1
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						10,
-						0,
-						10.5,
-						8
-					],
-					"texture": "#hearth"
-				},
-				"east": {
-					"uv": [
-						14,
-						0,
-						14.5,
-						8
-					],
-					"texture": "#hearth"
-				}
-			}
-		},
-		{
-			"name": "barreau est [110]",
-			"from": [
-				2,
-				3,
-				0.5
-			],
-			"to": [
-				3,
-				11,
-				1
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						10,
-						0,
-						11,
-						8
-					],
-					"texture": "#hearth"
-				},
-				"east": {
-					"uv": [
-						14,
-						0,
-						14.5,
-						8
-					],
-					"texture": "#hearth"
-				},
-				"west": {
-					"uv": [
-						14,
-						0,
-						14.5,
-						8
-					],
-					"texture": "#hearth"
-				}
-			}
-		},
-		{
-			"name": "fentes cadre haut [110]",
-			"from": [
-				14,
-				12,
-				9
-			],
-			"to": [
-				15.5,
-				13,
-				15
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0.5,
-						3,
-						2,
-						4
-					],
-					"texture": "#se_dark"
-				},
-				"south": {
-					"uv": [
-						14,
-						3,
-						15.5,
-						4
-					],
-					"texture": "#se_dark"
-				},
-				"east": {
-					"uv": [
-						1,
-						3,
-						7,
-						4
-					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						14,
-						9,
-						15.5,
-						15
-					],
-					"texture": "#se_dark"
-				},
-				"down": {
-					"uv": [
-						14,
-						1,
-						15.5,
-						7
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "fentes cadre bas [110]",
-			"from": [
-				14,
-				3,
-				9
-			],
-			"to": [
-				15.5,
-				4,
-				15
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0.5,
-						12,
-						2,
-						13
-					],
-					"texture": "#se_dark"
-				},
-				"south": {
-					"uv": [
-						14,
-						12,
-						15.5,
-						13
-					],
-					"texture": "#se_dark"
-				},
-				"east": {
-					"uv": [
-						1,
-						12,
-						7,
-						13
-					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						14,
-						9,
-						15.5,
-						15
-					],
-					"texture": "#se_dark"
-				},
-				"down": {
-					"uv": [
-						14,
-						1,
-						15.5,
-						7
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "fentes cadre nord [110]",
-			"from": [
-				14,
-				4,
-				9
-			],
-			"to": [
-				15.5,
-				12,
-				10
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0.5,
-						4,
-						2,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"south": {
-					"uv": [
-						14,
-						4,
-						15.5,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"east": {
-					"uv": [
-						6,
-						4,
-						7,
-						12
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "fentes cadre sud [110]",
-			"from": [
-				14,
-				4,
-				14
-			],
-			"to": [
-				15.5,
-				12,
-				15
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0.5,
-						4,
-						2,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"south": {
-					"uv": [
-						14,
-						4,
-						15.5,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"east": {
-					"uv": [
-						1,
-						4,
-						2,
-						12
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "fentes lame 1 [110]",
-			"from": [
-				14.5,
-				6,
-				10
-			],
-			"to": [
-				15.5,
-				7,
-				14
-			],
-			"faces": {
-				"east": {
-					"uv": [
-						2,
-						9,
-						6,
-						10
-					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						14.5,
-						10,
-						15.5,
-						14
-					],
-					"texture": "#se_chrome"
-				},
-				"down": {
-					"uv": [
-						14.5,
-						2,
-						15.5,
-						6
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "fentes lame 2 [110]",
-			"from": [
-				14.5,
-				9,
-				10
-			],
-			"to": [
-				15.5,
-				10,
-				14
-			],
-			"faces": {
-				"east": {
-					"uv": [
-						2,
-						6,
-						6,
-						7
-					],
-					"texture": "#se_chrome"
-				},
-				"up": {
-					"uv": [
-						14.5,
-						10,
-						15.5,
-						14
-					],
-					"texture": "#se_chrome"
-				},
-				"down": {
-					"uv": [
-						14.5,
-						2,
-						15.5,
-						6
-					],
-					"texture": "#se_chrome"
-				}
-			}
-		},
-		{
-			"name": "fentes lueur éteinte [110]",
-			"from": [
-				14,
-				4,
-				10
-			],
-			"to": [
-				14.5,
-				12,
-				14
-			],
-			"faces": {
-				"east": {
-					"uv": [
-						0,
-						0,
-						4,
-						8
-					],
-					"texture": "#hearth"
 				}
 			}
 		}
-	]
+	],
+	"ambientocclusion": false
 }

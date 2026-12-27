@@ -32,12 +32,15 @@ import com.spacecraft.space.orbit.OrbitTransitions;
 import com.spacecraft.space.transit.TransitPlan;
 import com.spacecraft.tools.ShipTools;
 import it.unimi.dsi.fastutil.longs.Long2ByteMap;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -151,16 +154,27 @@ public final class ShipSync {
 
 	/** Données du HUD, à chaque joueur assis à bord du vaisseau (pilote et passagers), et au pilote distant (REMOTE_CONTROL_DESIGN, lot 2). */
 	public static void sendPilotStatus(ShipEntity ship) {
+		List<ServerPlayer> receivers = new ArrayList<>();
 		for (int id : ship.seats().occupantIds()) {
-			if (ship.level().getEntity(id) instanceof ServerPlayer player && ServerPlayNetworking.canSend(player, PilotStatusPayload.TYPE)) {
-				ServerPlayNetworking.send(player, pilotStatus(ship, id));
-			}
+			addReceiver(receivers, ship, id);
 		}
-		int remote = ship.seats().remoteId();
-		if (remote != -1 && ship.level().getEntity(remote) instanceof ServerPlayer player
-			&& ServerPlayNetworking.canSend(player, PilotStatusPayload.TYPE)) {
-			ServerPlayNetworking.send(player, pilotStatus(ship, remote));
+		addReceiver(receivers, ship, ship.seats().remoteId());
+		List<PilotStatusPayload> statuses = pilotStatuses(ship, receivers);
+		for (int i = 0; i < receivers.size(); i++) {
+			ServerPlayNetworking.send(receivers.get(i), statuses.get(i));
 		}
+	}
+
+	private static void addReceiver(List<ServerPlayer> receivers, ShipEntity ship, int id) {
+		if (id != -1 && ship.level().getEntity(id) instanceof ServerPlayer player && ServerPlayNetworking.canSend(player, PilotStatusPayload.TYPE)) {
+			receivers.add(player);
+		}
+	}
+
+	/** Données du HUD de chacun de ces occupants ; outils, cargos et armes du vaisseau ne sont lus qu'une fois pour tous. */
+	public static List<PilotStatusPayload> pilotStatuses(ShipEntity ship, List<ServerPlayer> occupants) {
+		Equipment equipment = new Equipment(ship);
+		return occupants.stream().map(player -> pilotStatus(ship, player.getId(), equipment)).toList();
 	}
 
 	/**
@@ -171,6 +185,10 @@ public final class ShipSync {
 	 * électrique, ni les outils, ni les armes.
 	 */
 	public static PilotStatusPayload pilotStatus(ShipEntity ship, int occupantId) {
+		return pilotStatus(ship, occupantId, new Equipment(ship));
+	}
+
+	private static PilotStatusPayload pilotStatus(ShipEntity ship, int occupantId, Equipment equipment) {
 		// Contenu du vaisseau (réservoirs, cargos, énergie, outils, armes) : seulement pour qui y a accès (docs/OWNERSHIP.md §2.2).
 		boolean insider = !(ship.level().getEntity(occupantId) instanceof Player occupant)
 			|| AccessRules.mayAccess(occupant, ship.owner(), ship.ownerName());
@@ -181,9 +199,8 @@ public final class ShipSync {
 		float gravity = ShipSettings.gravityEnabled
 			? (float) GravityField.at(ship.level(), ship.getX(), ship.getY(), ship.getZ(), new Vector3d()).add(ship.vehicleGravity().field()).length() : 0.0F;
 		float thrust = ship.wasSimulatedLastTick() ? (float) control.lastThrottle() : 0.0F;
-		ShipTools.Summary tools = insider && host != null ? ShipTools.summarize(host.blockEntities()) : ShipTools.Summary.NONE;
-		WeaponService.Summary weapons = insider && host != null && ship.level().getServer() != null
-			? WeaponService.summarize(host.blockEntities(), WeaponSettings.active(ship.level().getServer())) : WeaponService.Summary.EMPTY;
+		ShipTools.Summary tools = insider ? equipment.tools() : ShipTools.Summary.NONE;
+		WeaponService.Summary weapons = insider ? equipment.weapons() : WeaponService.Summary.EMPTY;
 		// Roues (WHEELS_DESIGN, lot R2) : jeu du corps simulé (celui du repère pour un membre de groupe) ; puissance du dernier tick simulé.
 		WheelSet wheels = ship.dock().frame(ship).getCollisionBody().wheels();
 		int wheelCount = wheels == null ? 0 : wheels.size();
@@ -197,6 +214,38 @@ public final class ShipSync {
 			(byte) OrbitTransitions.state(ship).ordinal(), TransitPlan.Kind.networkId(OrbitTransitions.transitKind(ship)), dockState(ship),
 			tools.flags(), tools.cargoFill(), weapons.state(), weapons.rounds(), control.handbrake(),
 			(byte) wheelsTouching, (byte) wheelCount, wheelPower);
+	}
+
+	/**
+	 * Outils (avec le remplissage des cargos) et armes d'un vaisseau, lus au premier occupant qui y a accès puis gardés pour les autres du
+	 * même envoi : le parcours des cargos ne dépend pas du nombre de personnes à bord.
+	 */
+	private static final class Equipment {
+		private final ShipEntity ship;
+		private ShipTools.@Nullable Summary tools;
+		private WeaponService.@Nullable Summary weapons;
+
+		Equipment(ShipEntity ship) {
+			this.ship = ship;
+		}
+
+		ShipTools.Summary tools() {
+			if (tools == null) {
+				ShipBlockEntityHost host = ship.blockEntityHost();
+				tools = host != null ? ShipTools.summarize(host.blockEntities()) : ShipTools.Summary.NONE;
+			}
+			return tools;
+		}
+
+		WeaponService.Summary weapons() {
+			if (weapons == null) {
+				ShipBlockEntityHost host = ship.blockEntityHost();
+				MinecraftServer server = ship.level().getServer();
+				weapons = host != null && server != null ? WeaponService.summarize(host.blockEntities(), WeaponSettings.active(server))
+					: WeaponService.Summary.EMPTY;
+			}
+			return weapons;
+		}
 	}
 
 	/** Drapeaux d'amarrage du HUD ({@code PilotStatusPayload#dockState}) : connecteurs et patins (lot B), fusion (lot C). */

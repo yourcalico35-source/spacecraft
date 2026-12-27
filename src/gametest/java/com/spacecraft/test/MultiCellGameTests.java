@@ -7,6 +7,7 @@ import com.spacecraft.blueprint.ProjectedPlan;
 import com.spacecraft.blueprint.ProjectionLayers;
 import com.spacecraft.blueprint.ProjectionService;
 import com.spacecraft.blueprint.ProjectorBlockEntity;
+import com.spacecraft.content.block.ConstructibleBehaviour;
 import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.content.block.door.DoorHalf;
 import com.spacecraft.content.block.door.SlidingDoorBlock;
@@ -48,6 +49,7 @@ import com.spacecraft.ship.math.AxisRotation;
 import com.spacecraft.ship.physics.BlockMass;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -832,6 +834,76 @@ public class MultiCellGameTests {
 		helper.assertValueEqual(full.getLightDampening(), 15, "atténuation d'une case fermée");
 		helper.assertValueEqual(block().cellState(full, footprint().part(1, 0, 0)).getLightDampening(), 1, "atténuation d'une case lightPassing");
 		helper.assertValueEqual(full.setValue(BuildStage.PROPERTY, BuildStage.FRAME).getLightDampening(), 1, "atténuation d'un squelette");
+		helper.succeed();
+	}
+
+	/** Blocs d'une case en relief à collision pleine qui gardent leurs propriétés. */
+	private static final List<Block> RELIEF_CUBES = List.of(ModBlocks.SMALL_CARGO_CONTAINER, ModBlocks.CONVEYOR_JUNCTION, ModBlocks.CONNECTOR,
+		ModBlocks.MERGE_BLOCK, ModBlocks.AIR_VENT, ModBlocks.GYROSCOPE, ModBlocks.GRAVITY_GENERATOR, ModBlocks.INTERIOR_LIGHT, ModBlocks.GATLING_GUN,
+		ModBlocks.ROTOR, ModBlocks.ROTOR_HEAD, ModBlocks.HINGE, ModBlocks.HINGE_HEAD, ModBlocks.PISTON_HEAD, ModBlocks.WHEEL_SUSPENSION_1X1,
+		ModBlocks.WHEEL_SUSPENSION_2X2, ModBlocks.WHEEL_SUSPENSION_3X3, ModBlocks.PROGRAMMABLE_BLOCK, ModBlocks.TIMER_BLOCK, ModBlocks.SENSOR,
+		ModBlocks.EVENT_CONTROLLER, ModBlocks.BUTTON_PANEL, ModBlocks.PROJECTOR, ModBlocks.SHIELD_GENERATOR);
+
+	/**
+	 * Blocs d'une case en relief qui gardent leurs propriétés : modèle sans occlusion, mais dans tous leurs états le cube plein d'avant
+	 * (collision, étouffement, vue, redstone, apparition de monstres, faces porteuses, étanchéité aux paliers complet et endommagé).
+	 * Seule la lumière change : elle entre dans leur case, atténuée de 1 à tous les paliers. La plaque magnétique garde sa collision
+	 * réduite et laisse passer la lumière.
+	 */
+	@GameTest
+	public void reliefBlocksStayFullCubes(GameTestHelper helper) {
+		Level level = helper.getLevel();
+		for (Block block : RELIEF_CUBES) {
+			for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+				boolean operational = BuildStage.isOperational(state);
+				helper.assertFalse(state.canOcclude(), "occlusion d'un modèle en relief : " + state);
+				helper.assertTrue(state.isCollisionShapeFullBlock(level, BlockPos.ZERO), "collision pleine : " + state);
+				helper.assertTrue(state.isSuffocating(level, BlockPos.ZERO), "étouffement : " + state);
+				helper.assertTrue(state.isViewBlocking(level, BlockPos.ZERO), "vue bouchée : " + state);
+				helper.assertTrue(state.isRedstoneConductor(level, BlockPos.ZERO), "conducteur de redstone : " + state);
+				helper.assertValueEqual(state.isValidSpawn(level, BlockPos.ZERO, EntityTypes.ZOMBIE), state.getLightEmission() < 14,
+					"apparition de monstres sur " + state);
+				helper.assertValueEqual(state.getLightDampening(), 1, "atténuation de " + state);
+				helper.assertValueEqual(Airtightness.profile(state).wall(), operational, "étanchéité de " + state);
+				for (Direction side : Direction.values()) {
+					helper.assertTrue(state.isFaceSturdy(level, BlockPos.ZERO, side), "face porteuse " + side + " : " + state);
+				}
+			}
+		}
+		for (BlockState state : ModBlocks.MAGNETIC_PLATE.getStateDefinition().getPossibleStates()) {
+			helper.assertFalse(state.isCollisionShapeFullBlock(level, BlockPos.ZERO), "collision réduite : " + state);
+			helper.assertValueEqual(state.getLightDampening(), 0, "atténuation de " + state);
+		}
+		helper.succeed();
+	}
+
+	/**
+	 * Règle unique de la lumière : tout cube en relief, et toute case d'un bloc à empreinte, l'atténue de 1 dans tous ses états ; sinon
+	 * faces en retrait et pièces inclinées sortent noires, éclairage lissé coupé. L'armure et les 18 anciens cubes pleins l'arrêtent
+	 * toujours aux paliers complet et endommagé.
+	 */
+	@GameTest
+	public void everyReliefBlockLetsTheLightIn(GameTestHelper helper) {
+		Set<Block> cubes = new HashSet<>();
+		for (Block block : ModBlocks.constructible()) {
+			for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+				if (block instanceof FootprintBlock ? block != ModBlocks.TEST_FOOTPRINT
+					: block instanceof SEBlock && ConstructibleBehaviour.isReliefCube(state)) {
+					helper.assertValueEqual(state.getLightDampening(), 1, "atténuation de " + state);
+					if (!(block instanceof FootprintBlock)) {
+						cubes.add(block);
+					}
+				}
+			}
+		}
+		helper.assertValueEqual(cubes, Set.copyOf(RELIEF_CUBES), "cubes en relief");
+		List<Block> closed = new ArrayList<>(ModBlocks.LEGACY_ONE_CELL);
+		closed.addAll(List.of(ModBlocks.LIGHT_ARMOR_BLOCK, ModBlocks.HEAVY_ARMOR_BLOCK));
+		for (Block block : closed) {
+			for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+				helper.assertValueEqual(state.getLightDampening(), BuildStage.isOperational(state) ? 15 : 1, "atténuation de " + state);
+			}
+		}
 		helper.succeed();
 	}
 

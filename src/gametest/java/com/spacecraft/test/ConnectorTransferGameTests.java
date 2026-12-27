@@ -3,6 +3,7 @@ package com.spacecraft.test;
 import static com.spacecraft.test.DockingTests.CONNECTOR_A;
 import static com.spacecraft.test.DockingTests.CONNECTOR_B;
 
+import com.spacecraft.content.block.armor.shape.ShapeOrientation;
 import com.spacecraft.content.blockentity.CargoContainerBlockEntity;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.blockentity.ship.ConnectorBlockEntity;
@@ -14,6 +15,7 @@ import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.ComponentSource;
 import com.spacecraft.grid.construction.ConstructionService;
 import com.spacecraft.grid.construction.ConstructionSettings;
+import com.spacecraft.grid.construction.ItemSink;
 import com.spacecraft.logic.ActionArg;
 import com.spacecraft.logic.ActionService;
 import com.spacecraft.logic.ActionSlot;
@@ -190,7 +192,7 @@ public class ConnectorTransferGameTests {
 		});
 	}
 
-	private static ActionService.Result act(SEBlockEntity block, String action) {
+	static ActionService.Result act(SEBlockEntity block, String action) {
 		GridContext context = block.gridContext();
 		if (context == null) {
 			throw new AssertionError("bloc hors de toute grille : " + block);
@@ -470,6 +472,65 @@ public class ConnectorTransferGameTests {
 				helper.assertValueEqual(statusKey(drain), ConnectorBlockEntity.STATUS_NO_PARTNER_CARGO, "vaisseau : aucun cargo en face");
 				assertNoItemsOnGround(helper);
 				ConstructionTests.remove(helper, grinder);
+				ship.discard();
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Grand conteneur de 729 emplacements, plein et « vider », meulé jusqu'au retrait pendant que son connecteur transfère : chaque objet est
+	 * dans le vaisseau ou au sol, une seule fois, et plus rien ne passe ensuite. Son dernier emplacement part comme les autres.
+	 */
+	@GameTest(environment = NO_GRAVITY, structure = TopologyTests.WIDE, maxTicks = 200)
+	public void largeCargoGroundDownWhileDraining(GameTestHelper helper) {
+		BlockPos connector = new BlockPos(5, 2, 6);
+		ShapeOrientation orientation = ShapeOrientation.WEST_UP;
+		BlockPos main = Footprints.mainAt(ModBlocks.LARGE_CARGO_CONTAINER_3X3X3, new BlockPos(2, 1, 5), orientation);
+		Footprints.place(helper, ModBlocks.LARGE_CARGO_CONTAINER_3X3X3, main, orientation);
+		helper.setBlock(connector, DockingTests.connector(Direction.EAST));
+		Station station = new Station(helper.getBlockEntity(connector, ConnectorBlockEntity.class),
+			helper.getBlockEntity(main, CargoContainerBlockEntity.class), helper.absolutePos(connector));
+		station.connector().setTransferMode(TransferMode.DRAIN);
+		for (int slot = 0; slot < station.cargo().getContainerSize(); slot++) {
+			station.cargo().setItem(slot, new ItemStack(slot == 728 ? Items.DIAMOND : KINDS.get(slot % 5), 8));
+		}
+		ShipBlockStorage storage = DockingTests.blocks(BlockPos.ZERO, DockingTests.connector(Direction.WEST), SHIP_CARGO,
+			ModBlocks.SMALL_CARGO_CONTAINER.defaultBlockState(), SHIP_CARGO_2, ModBlocks.SMALL_CARGO_CONTAINER.defaultBlockState());
+		ShipEntity ship = DockingTests.spawn(helper, storage, new BlockPos(6, 2, 6));
+		ship.setPose(new Vector3d(ship.getTransform().position()).add(0.25, 0.0, -0.1), ship.getTransform().rotation());
+		shipConnector(helper, ship, CONNECTOR_B).setTransferMode(TransferMode.RECEIVE);
+		CargoContainerBlockEntity first = cargo(helper, ship, SHIP_CARGO);
+		CargoContainerBlockEntity second = cargo(helper, ship, SHIP_CARGO_2);
+		Map<String, Integer> expected = tally(station.cargo());
+		int total = count(station.cargo());
+		Supplier<Map<String, Integer>> everything = () -> {
+			List<ItemStack> all = stacks(station.cargo(), first, second);
+			all.addAll(ground(helper));
+			Map<String, Integer> tally = tally(all);
+			// Le meulage rend aussi les composants du bloc.
+			tally.keySet().retainAll(expected.keySet());
+			return tally;
+		};
+		int[] received = new int[1];
+		helper.startSequence()
+			.thenExecuteAfter(5, () -> lockToStation(helper, ship, station))
+			.thenWaitUntil(() -> helper.assertTrue(count(first, second) >= 64, "transfert pas encore commencé"))
+			.thenExecute(() -> {
+				helper.assertValueEqual(everything.get(), expected, "total pendant le transfert");
+				BlockPos corner = helper.absolutePos(new BlockPos(2, 3, 5));
+				GridContext context = ConstructionTests.context(helper, main);
+				for (int tick = 0; tick < 5_000 && !context.getBlockState(corner).isAir(); tick++) {
+					ConstructionService.grind(context, corner, ComponentSource.CREATIVE, 10.0F, ItemSink.dropOrGive(context, corner, null));
+				}
+				helper.assertTrue(station.cargo().isRemoved() && count(station.cargo()) == 0, "conteneur retiré et vide");
+				received[0] = count(first, second);
+				helper.assertTrue(received[0] < total, "transfert encore en cours");
+				helper.assertValueEqual(everything.get(), expected, "total juste après le meulage");
+			})
+			.thenExecuteAfter(20, () -> {
+				helper.assertValueEqual(count(first, second), received[0], "plus rien n'arrive au vaisseau");
+				helper.assertValueEqual(everything.get(), expected, "total à la fin");
+				helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(2.0)).forEach(ItemEntity::discard);
 				ship.discard();
 			})
 			.thenSucceed();

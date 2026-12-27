@@ -20,7 +20,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * construction du poste. Tout joueur peut s'y asseoir ({@code SeatRights}). Comme le siège de pilotage, il ne fournit ni air ni
  * recharge de combinaison.
  *
- * <p>Se reconnaît à son cuir bleu et à ses accoudoirs nus (gabarit {@code template_passenger_seat}).
+ * <p>Se reconnaît à son cuir bleu et à ses accoudoirs nus (gabarit {@code template_passenger_seat_000}).
  */
 public class PassengerSeatBlock extends PilotSeatBlock {
 	public static final MapCodec<PassengerSeatBlock> CODEC = simpleCodec(PassengerSeatBlock::new);

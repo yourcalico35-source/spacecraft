@@ -1,0 +1,14 @@
+{
+  "parent": "spacecraft:block/template_timer_block_item",
+  "textures": {
+    "bezel": "spacecraft:block/timer_block_bezel",
+    "common": "spacecraft:block/machine_parts",
+    "dial": "spacecraft:block/timer_block_dial",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate"
+  }
+}

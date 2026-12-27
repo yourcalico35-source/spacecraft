@@ -20,8 +20,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
  */
 public record BlueprintContentsPayload(BlueprintData data) implements CustomPacketPayload {
 	public static final int MAX_SIZE = 8 << 20;
-	/** Canal renommé avec celui de {@code ProjectionPayload} (ancre en entiers variables, 2026-12-05). */
-	public static final Type<BlueprintContentsPayload> TYPE = new Type<>(SpaceCraft.id("blueprint_contents_v2"));
+	/** Canal renommé quand les octets d'un plan changent (ancre en entiers variables, 2026-12-05 ; parties mobiles, 2026-12-26). */
+	public static final Type<BlueprintContentsPayload> TYPE = new Type<>(SpaceCraft.id("blueprint_contents_v3"));
 	public static final StreamCodec<RegistryFriendlyByteBuf, BlueprintContentsPayload> CODEC = CustomPacketPayload.codec(
 		(payload, buf) -> buf.writeBytes(payload.data.networkBytes()), buf -> new BlueprintContentsPayload(BlueprintData.read(buf)));
 

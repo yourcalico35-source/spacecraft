@@ -3,6 +3,7 @@ package com.spacecraft.content.block.multicell;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.content.block.SEEntityBlock;
 import com.spacecraft.content.block.armor.shape.ShapeOrientation;
+import com.spacecraft.content.item.SuccessorBlockItem;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.grid.construction.MultiCellBlock;
@@ -100,12 +101,17 @@ public abstract class FootprintEntityBlock extends SEEntityBlock implements Foot
 		}
 	}
 
-	/** Block entity de la case principale. */
-	protected abstract BlockEntity newMainBlockEntity(BlockPos pos, BlockState state);
+	/** Block entity de la case principale ; null pour un bloc qui n'en a pas (train d'atterrissage). */
+	protected abstract @Nullable BlockEntity newMainBlockEntity(BlockPos pos, BlockState state);
 
 	/** Nombre de poses par {@code onPlace} (objet, outil, {@code /setblock}) qui ont laissé au moins une case : tests. */
 	public static long incompletePlacements() {
 		return INCOMPLETE.get();
+	}
+
+	@Override
+	protected boolean hasBlockEntity(BlockState state) {
+		return isMain(state);
 	}
 
 	/** Block entity seulement sur la case principale. */
@@ -119,9 +125,11 @@ public abstract class FootprintEntityBlock extends SEEntityBlock implements Foot
 	/**
 	 * Orientation de la pose automatique pour un contexte (monde ou bord : {@code ShipPlaceContext} donne le regard et la face cliquée
 	 * dans le repère local). {@code FACE_OUT} : avant hors de la face pleine cliquée ({@link #supportFace}), regard en repli.
+	 * {@code MOUNT_OUT} : monture sur la face cliquée, pleine ou non.
 	 */
 	public ShapeOrientation autoOrientation(BlockPlaceContext context) {
-		return spec.autoOrientation().orientation(context.getHorizontalDirection(), context.getNearestLookingDirection(), supportFace(context));
+		return spec.autoOrientation().orientation(context.getHorizontalDirection(), context.getNearestLookingDirection(), supportFace(context),
+			context.replacingClickedOnBlock() ? null : context.getClickedFace());
 	}
 
 	/**
@@ -161,7 +169,7 @@ public abstract class FootprintEntityBlock extends SEEntityBlock implements Foot
 	 */
 	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-		BlockItemStateProperties properties = context.getItemInHand().getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY);
+		BlockItemStateProperties properties = SuccessorBlockItem.stateProperties(context.getItemInHand());
 		ShapeOrientation forced = properties.get(ORIENTATION);
 		ShapeOrientation orientation = forced != null ? forced : autoOrientation(context);
 		FootprintPlacement.Result result = solve(context, orientation);

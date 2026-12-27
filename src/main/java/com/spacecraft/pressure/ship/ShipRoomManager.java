@@ -1,5 +1,6 @@
 package com.spacecraft.pressure.ship;
 
+import com.spacecraft.pressure.Airtightness;
 import com.spacecraft.pressure.Blowout;
 import com.spacecraft.pressure.Decompression;
 import com.spacecraft.pressure.OxygenStore;
@@ -13,9 +14,11 @@ import com.spacecraft.ship.storage.ShipBlockStorage;
 import it.unimi.dsi.fastutil.longs.Long2DoubleLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2DoubleMap;
 import it.unimi.dsi.fastutil.longs.LongIterator;
+import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.LongPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
@@ -50,6 +53,11 @@ public final class ShipRoomManager extends RoomManager {
 	}
 
 	@Override
+	protected RoomSpace openOldSpace() {
+		return new ShipRoomSpace(ship.getStorage(), Airtightness::oldProfile);
+	}
+
+	@Override
 	protected void applyBlowout(Decompression blowout) {
 		Blowout.applyShip(ship, blowout);
 	}
@@ -68,13 +76,13 @@ public final class ShipRoomManager extends RoomManager {
 		for (Long2DoubleMap.Entry deposit : deposits().long2DoubleEntrySet()) {
 			litres.addTo(deposit.getLongKey(), deposit.getDoubleValue());
 		}
-		return toList(litres);
+		return toList(litres, this::isOldDeposit);
 	}
 
 	/** O2 relu de la sauvegarde : devient des dépôts. */
 	public void loadDeposits(RoomOxygenList list) {
 		for (RoomOxygenList.Entry entry : list.entries()) {
-			putDeposit(entry.seed(), entry.litres());
+			putDeposit(entry.seed(), entry.litres(), entry.old());
 		}
 	}
 
@@ -103,7 +111,7 @@ public final class ShipRoomManager extends RoomManager {
 	 * la majorité reçoit tout son O2, avec pour graine la plus petite de ses cases (à égalité, il reste). Un dépôt pas encore
 	 * absorbé est attribué de même, d'après les premières parois rencontrées dans les six directions. Une pièce dont les
 	 * parois se partagent fuira au recalcul d'un côté comme de l'autre (brèche : perte, comme en P7). Le repère local étant
-	 * conservé, les graines restent valides dans le morceau.
+	 * conservé, les graines restent valides dans le morceau ; un dépôt d'avant la 0.4.0 y reste à partager.
 	 */
 	public OxygenSplit splitOff(LongSet piece) {
 		ShipBlockStorage storage = ship.getStorage();
@@ -153,7 +161,7 @@ public final class ShipRoomManager extends RoomManager {
 			}
 			(inPiece > inRest ? moved : kept).addTo(seed, deposit.getDoubleValue());
 		}
-		return new OxygenSplit(toList(moved), toList(kept));
+		return new OxygenSplit(toList(moved, this::isOldDeposit), toList(kept, this::isOldDeposit));
 	}
 
 	/** O2 d'un vaisseau absorbé (fusion) ramené dans le repère du survivant : graines transformées par {@code mapping}. */
@@ -162,23 +170,29 @@ public final class ShipRoomManager extends RoomManager {
 			return list;
 		}
 		Long2DoubleLinkedOpenHashMap litres = new Long2DoubleLinkedOpenHashMap();
+		LongOpenHashSet old = new LongOpenHashSet();
 		for (RoomOxygenList.Entry entry : list.entries()) {
-			litres.addTo(mapping.apply(entry.seed()), entry.litres());
+			long seed = mapping.apply(entry.seed());
+			litres.addTo(seed, entry.litres());
+			if (entry.old()) {
+				old.add(seed);
+			}
 		}
-		return toList(litres);
+		return toList(litres, old::contains);
 	}
 
 	private static boolean occupied(ShipBlockStorage storage, long pos) {
 		return !storage.getBlockState(BlockPos.getX(pos), BlockPos.getY(pos), BlockPos.getZ(pos)).isAir();
 	}
 
-	private static RoomOxygenList toList(Long2DoubleLinkedOpenHashMap litres) {
+	/** @param old graines dont l'O2 vient d'une sauvegarde d'avant la 0.4.0 et attend son partage */
+	private static RoomOxygenList toList(Long2DoubleLinkedOpenHashMap litres, LongPredicate old) {
 		if (litres.isEmpty()) {
 			return RoomOxygenList.EMPTY;
 		}
 		List<RoomOxygenList.Entry> entries = new ArrayList<>(litres.size());
 		for (Long2DoubleMap.Entry entry : litres.long2DoubleEntrySet()) {
-			entries.add(new RoomOxygenList.Entry(entry.getLongKey(), entry.getDoubleValue()));
+			entries.add(new RoomOxygenList.Entry(entry.getLongKey(), entry.getDoubleValue(), old.test(entry.getLongKey())));
 		}
 		return new RoomOxygenList(List.copyOf(entries));
 	}

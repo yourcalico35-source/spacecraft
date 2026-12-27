@@ -36,6 +36,22 @@ public abstract class SEEntityBlock extends SEBlock implements EntityBlock {
 	@Override
 	protected abstract MapCodec<? extends SEEntityBlock> codec();
 
+	/**
+	 * Cet état porte-t-il une block entity ? Même réponse que {@link #newBlockEntity}, sans la créer : non pour la case secondaire d'un
+	 * bloc de plusieurs cases, ni pour un bloc de cette famille qui n'en a pas (train d'atterrissage).
+	 */
+	protected boolean hasBlockEntity(BlockState state) {
+		return true;
+	}
+
+	/**
+	 * Bloc « fonctionnel » : l'état porte une block entity du mod, donc fait une base à lui seul (limite de vaisseaux et de bases). Vrai
+	 * une seule fois par bloc, quelle que soit sa taille : sur sa case principale.
+	 */
+	public static boolean isFunctional(BlockState state) {
+		return state.getBlock() instanceof SEEntityBlock block && block.hasBlockEntity(state);
+	}
+
 	/** Faux pour les BE purement passives (aucun ticker enregistré). */
 	protected boolean ticks() {
 		return true;

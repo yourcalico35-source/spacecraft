@@ -15,10 +15,13 @@ import com.spacecraft.logic.config.ConfigField;
 import com.spacecraft.logic.config.ConfigSchema;
 import com.spacecraft.logic.config.ConfigValue;
 import com.spacecraft.logic.config.Configurable;
+import com.spacecraft.logic.config.CopyableSettings;
 import com.spacecraft.network.payload.ProjectionPayload;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.math.AxisRotation;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,7 +49,12 @@ import org.jspecify.annotations.Nullable;
  * ({@link ProjectorIndex}, lu par les soudeuses et la synchronisation des clients), bilan plan ↔ réalité toutes les
  * {@link BlueprintSettings#compareIntervalTicks} ticks (étalé par bloc), état {@code active} de la face avant.
  *
+ * <p>Plan à parties mobiles (P9_DESIGN §9.12) : chaque partie dont la tête est là est projetée dans la grille de cette tête
+ * ({@link ProjectedParts}), avec les couches et le bilan du plan entier ; les autres attendent, et l'écran le dit.
+ *
  * <p>Même code dans le monde et à bord (règle R1) : à bord, la projection est dans le repère local du vaisseau et le suit.
+ * Couches montrées ({@link #layers}, P9_DESIGN §9.11) : communes à tous, changées par {@link ProjectionLayersService}, gardées d'une
+ * grille à l'autre (assemblage, scission) tant que le haut de la grille reste le haut ({@link #rotated}).
  * Réglages par le payload générique ({@link Configurable}) depuis son écran ({@link ProjectorMenu}) ; propriété
  * {@code remaining} (blocs restants) pour la logique ; état détaillé au terminal ({@link StatusDetail}).
  */
@@ -54,6 +62,7 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 	public static final String BLUEPRINT_KEY = "blueprint";
 	public static final String OFFSET_KEY = "offset";
 	public static final String ROTATION_KEY = "rotation";
+	public static final String LAYERS_KEY = "layers";
 	/** Chargements refusés à un joueur en créatif, au journal : une rafale, puis une ligne de temps en temps. */
 	private static final LogThrottle DENIED_LOG = LogThrottle.flood();
 
@@ -63,6 +72,8 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 	public static final int FIELD_ROTATION = FIELD_OFFSET_X + 3;
 	/** Bouton « Retirer le plan » (vrai : la copie est effacée). */
 	public static final int FIELD_CLEAR = FIELD_OFFSET_X + 4;
+	/** Place du plan projeté ; jamais le plan lui-même (une copie protégée changerait de main) ni « Retirer le plan ». */
+	private static final CopyableSettings COPYABLE = CopyableSettings.own(List.of(FIELD_OFFSET_X, FIELD_OFFSET_Y, FIELD_OFFSET_Z, FIELD_ROTATION));
 
 	/** Clés de l'état d'écran propre. */
 	public static final String PLAN_NAME = "plan_name";
@@ -79,11 +90,20 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 	private @Nullable BlueprintData plan;
 	private BlockPos offset = BlockPos.ZERO;
 	private int rotation;
+	/** Couches choisies, numéro tel quel : un plan tourné puis remis d'aplomb retrouve sa couche ({@link #layers} le borne). */
+	private ProjectionLayers layers = ProjectionLayers.ALL;
 	private final SuppliedPower supplied = new SuppliedPower();
 	private final int phase;
 	// Transitoire : projection placée (refaite quand le plan, le décalage, la rotation ou l'orientation changent), bilan.
 	private @Nullable ProjectedPlan projection;
 	private @Nullable Direction projectionFacing;
+	private ProjectionLayers.@Nullable Filter shown;
+	/** Parties mobiles du plan projeté (null : il n'en a pas). */
+	private @Nullable ProjectedParts parts;
+	/** Entrées de l'index, gardées d'un tick à l'autre ; null : à refaire. */
+	private ProjectorIndex.@Nullable Entry mainEntry;
+	private List<ProjectorIndex.Entry> partEntries = List.of();
+	private List<ProjectorIndex.Head> heads = List.of();
 	private ProjectionCompare.Report report = ProjectionCompare.Report.EMPTY;
 	private boolean reportDirty = true;
 	private boolean projecting;
@@ -138,14 +158,16 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 				: Component.translatable("message.spacecraft.blueprint.not_found_remote", ref.name());
 		}
 		BlueprintSettings.Limits limits = BlueprintSettings.Limits.current();
-		if (data.get().blockCount() > limits.maxBlocks()) {
-			return Component.translatable("message.spacecraft.blueprint.too_large", data.get().blockCount(), limits.maxBlocks());
+		int blocks = data.get().totalBlockCount();
+		if (blocks > limits.maxBlocks()) {
+			return Component.translatable("message.spacecraft.blueprint.too_large", blocks, limits.maxBlocks());
 		}
-		if (data.get().sectionCount() > limits.maxSections()) {
-			return Component.translatable("message.spacecraft.blueprint.too_spread", data.get().sectionCount(), limits.maxSections());
+		int sections = data.get().totalSectionCount();
+		if (sections > limits.maxSections()) {
+			return Component.translatable("message.spacecraft.blueprint.too_spread", sections, limits.maxSections());
 		}
 		setPlan(data.get());
-		return Component.translatable("message.spacecraft.blueprint.loaded", data.get().name(), data.get().blockCount());
+		return Component.translatable("message.spacecraft.blueprint.loaded", data.get().name(), blocks);
 	}
 
 	private static void denied(ServerPlayer player, BlueprintRef ref, String why) {
@@ -154,8 +176,11 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 			player.getUUID(), ref.id(), ref.name(), why);
 	}
 
-	/** Pose une copie du plan (null : retire le plan) ; décalage et rotation remis à zéro. */
+	/** Pose une copie du plan (null : retire le plan) ; décalage et rotation remis à zéro ; un autre plan montre toutes ses couches. */
 	public void setPlan(@Nullable BlueprintData plan) {
+		if (plan == null || this.plan == null || !plan.id().equals(this.plan.id())) {
+			layers = ProjectionLayers.ALL;
+		}
 		this.plan = plan;
 		this.offset = BlockPos.ZERO;
 		this.rotation = 0;
@@ -199,8 +224,46 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 		return true;
 	}
 
+	/** Couches montrées à tous et seules constructibles, numéro borné à celles de la projection. */
+	public ProjectionLayers layers() {
+		ProjectedPlan current = projection();
+		return current == null ? ProjectionLayers.ALL : shown(current).layers();
+	}
+
+	/** Change les couches montrées (numéro borné), tout de suite pour les soudeuses ; vrai si elles ont changé. */
+	public boolean setLayers(ProjectionLayers wanted) {
+		ProjectedPlan current = projection();
+		if (current == null) {
+			return false;
+		}
+		ProjectionLayers clamped = wanted.clamped(current.layerCount());
+		if (clamped.equals(shown(current).layers())) {
+			return false;
+		}
+		layers = clamped;
+		shown = null;
+		mainEntry = null;
+		if (projecting && level instanceof ServerLevel serverLevel && gridContext() instanceof GridContext context) {
+			enlist(serverLevel, context, current);
+		}
+		setChanged();
+		return true;
+	}
+
+	private ProjectionLayers.Filter shown(ProjectedPlan current) {
+		if (shown == null) {
+			shown = layers.clamped(current.layerCount()).filter(current);
+		}
+		return shown;
+	}
+
 	private void invalidate() {
 		projection = null;
+		shown = null;
+		parts = null;
+		mainEntry = null;
+		partEntries = List.of();
+		heads = List.of();
 		reportDirty = true;
 	}
 
@@ -216,10 +279,11 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 		}
 		Direction facing = facing();
 		if (projection == null || projectionFacing != facing) {
+			invalidate();
 			projection = new ProjectedPlan(current, BlueprintTransform.of(gridPos(), facing, current.anchor(), current.anchorFacing(), offset,
 				AxisRotation.byIndex(rotation)));
 			projectionFacing = facing;
-			reportDirty = true;
+			parts = ProjectedParts.of(projection);
 		}
 		return projection;
 	}
@@ -248,18 +312,22 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 		ProjectedPlan current = projecting ? projection() : null;
 		if (current == null) {
 			ProjectorIndex.remove(this);
+			if (mainEntry != null) {
+				// Têtes oubliées à l'arrêt : elles seront cherchées de nouveau.
+				invalidate();
+			}
 			if (report != ProjectionCompare.Report.EMPTY) {
 				report = ProjectionCompare.Report.EMPTY;
 			}
 			reportDirty = true;
 			return;
 		}
-		ProjectorIndex.update(level, this, context.ship().orElse(null) instanceof ShipEntity ship ? ship : null, current, now);
+		enlist(level, context, current);
 		int interval = Math.max(1, BlueprintSettings.compareIntervalTicks);
 		if (reportDirty || Math.floorMod(now + phase, interval) == 0) {
 			// Budget de bilans du serveur (revue finale, I6) : au-delà, le bilan attend le tick suivant.
-			if (ProjectionService.tryConsumeCompare(level, current)) {
-				report = ProjectionService.compare(context, current);
+			if (ProjectionService.tryConsumeCompare(level, ProjectionService.compareCost(current) + (parts == null ? 0L : parts.compareCost()))) {
+				report = compare(context, current);
 				reportDirty = false;
 			} else {
 				reportDirty = true;
@@ -267,12 +335,90 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 		}
 	}
 
+	/** Cherche les têtes des parties mobiles et inscrit tout ce qui se projette ; une partie qui paraît ou disparaît refait le bilan. */
+	private void enlist(ServerLevel level, GridContext context, ProjectedPlan current) {
+		ShipEntity carrier = context.ship().orElse(null) instanceof ShipEntity ship ? ship : null;
+		boolean moved = parts != null && parts.resolve(level, carrier);
+		reportDirty |= moved;
+		if (moved || mainEntry == null || mainEntry.carrier() != carrier) {
+			ProjectionLayers.Filter filter = shown(current);
+			mainEntry = new ProjectorIndex.Entry(this, carrier, gridPos(), carrier, current, filter, null);
+			partEntries = partEntries(carrier, filter.layers());
+			heads = heads(filter.layers());
+		}
+		ProjectorIndex.update(level, mainEntry, partEntries, heads);
+		if (moved) {
+			ProjectionSync.partsChanged(mainEntry);
+		}
+	}
+
+	/** Parties en attente dont la base a déjà une tête ({@link ProjectedParts#headed}). */
+	int headedParts() {
+		return parts == null ? 0 : parts.headed();
+	}
+
+	/** Têtes attendues que les couches montrent, chacune dans la projection qui porte sa base. */
+	private List<ProjectorIndex.Head> heads(ProjectionLayers layers) {
+		if (parts == null) {
+			return List.of();
+		}
+		List<ProjectorIndex.Head> result = new ArrayList<>();
+		for (int index = 1; index <= parts.count(); index++) {
+			ProjectedPlan waiting = parts.headless(index);
+			if (waiting == null) {
+				continue;
+			}
+			BlueprintPart part = waiting.plan().parts().get(index - 1);
+			BlockPos cell = waiting.transform().toGrid(part.head());
+			ProjectedPlan.Cell planned = waiting.cellAt(cell);
+			if (planned != null && layers.filter(waiting).cell(cell, planned)) {
+				ProjectorIndex.Entry holder = part.parent() == 0 ? mainEntry : entry(part.parent());
+				result.add(new ProjectorIndex.Head(holder, holder.projection().transform().toGrid(part.base()), cell, planned.planState()));
+			}
+		}
+		return List.copyOf(result);
+	}
+
+	private ProjectorIndex.Entry entry(int part) {
+		for (ProjectorIndex.Entry entry : partEntries) {
+			if (entry.projection().index() == part) {
+				return entry;
+			}
+		}
+		throw new IllegalStateException("partie " + part + " non projetée");
+	}
+
+	private List<ProjectorIndex.Entry> partEntries(@Nullable ShipEntity carrier, ProjectionLayers layers) {
+		if (parts == null) {
+			return List.of();
+		}
+		List<ProjectorIndex.Entry> entries = new ArrayList<>();
+		for (int index = 1; index <= parts.count(); index++) {
+			ProjectedParts.Placed placed = parts.placed(index);
+			if (placed != null) {
+				entries.add(new ProjectorIndex.Entry(this, carrier, gridPos(), placed.ship(), placed.projection(), layers.filter(placed.projection()),
+					placed.link()));
+			}
+		}
+		return List.copyOf(entries);
+	}
+
+	/** Bilan de tout le plan : grille principale et parties mobiles, en attente comprises. */
+	private ProjectionCompare.Report compare(GridContext context, ProjectedPlan current) {
+		ProjectionCompare.Report main = ProjectionService.compare(context, current);
+		return parts == null ? main : main.plus(parts.compare());
+	}
+
 	/** Recalcule le bilan tout de suite (tests, commandes). */
 	public ProjectionCompare.Report refreshReport() {
 		GridContext context = gridContext();
 		ProjectedPlan current = projection();
 		if (context != null && current != null) {
-			report = ProjectionService.compare(context, current);
+			if (parts != null && context.level() instanceof ServerLevel serverLevel) {
+				parts.resolve(serverLevel, context.ship().orElse(null) instanceof ShipEntity ship ? ship : null);
+				mainEntry = null;
+			}
+			report = compare(context, current);
 			reportDirty = false;
 		}
 		return report;
@@ -364,6 +510,11 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 		};
 	}
 
+	@Override
+	public CopyableSettings copyable() {
+		return COPYABLE;
+	}
+
 	/** Plan, état et bilan pour l'écran du projecteur (et la ligne d'état de l'écran générique). */
 	@Override
 	public CompoundTag screenState() {
@@ -387,7 +538,7 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 		if (current != null) {
 			tag.putString(PLAN_NAME, current.name());
 			tag.putString(PLAN_AUTHOR, current.authorName());
-			tag.putInt(PLAN_BLOCKS, current.blockCount());
+			tag.putInt(PLAN_BLOCKS, current.totalBlockCount());
 			tag.putString(PLAN_ID, current.info().shortId());
 			ProjectionCompare.Report r = report;
 			CompoundTag counts = new CompoundTag();
@@ -400,6 +551,7 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 			counts.putInt("conflicts", r.conflicts() + r.unrotatable());
 			counts.putInt("unknown", r.unknown());
 			counts.putInt("extras", r.extras());
+			counts.putInt("waiting_parts", r.waitingParts());
 			counts.putBoolean("extras_counted", r.extrasCounted());
 			tag.put(REPORT, counts);
 		}
@@ -440,6 +592,7 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 		plan = input.read(BLUEPRINT_KEY, BlueprintData.CODEC).map(SharedPlans::intern).orElse(null);
 		offset = input.read(OFFSET_KEY, BlockPos.CODEC).orElse(BlockPos.ZERO);
 		rotation = Mth.clamp(input.getIntOr(ROTATION_KEY, 0), 0, AxisRotation.ALL.size() - 1);
+		layers = input.read(LAYERS_KEY, ProjectionLayers.CODEC).orElse(ProjectionLayers.ALL);
 		invalidate();
 	}
 
@@ -455,12 +608,16 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 		if (rotation != 0) {
 			output.putInt(ROTATION_KEY, rotation);
 		}
+		if (!layers.equals(ProjectionLayers.ALL)) {
+			output.store(LAYERS_KEY, ProjectionLayers.CODEC, layers);
+		}
 	}
 
 	/**
 	 * Copie de réglages sauvegardés d'un projecteur qui était orienté {@code facing}, décalage et rotation (axes de la grille) tournés par
-	 * {@code grid} avec la grille : la projection reste sur la structure. Sans plan, rien à tourner. Le plan, qui peut être gros, est
-	 * partagé avec {@code data} et non recopié.
+	 * {@code grid} avec la grille : la projection reste sur la structure. Les couches, horizontales, sont gardées si le haut de la grille
+	 * reste le haut ; basculées, elles ne désignent plus les mêmes blocs et toutes sont montrées. Sans plan, rien à tourner. Le plan, qui
+	 * peut être gros, est partagé avec {@code data} et non recopié.
 	 */
 	public static CompoundTag rotated(CompoundTag data, Direction facing, AxisRotation grid) {
 		CompoundTag blueprint = data.getCompound(BLUEPRINT_KEY).orElse(null);
@@ -474,6 +631,9 @@ public class ProjectorBlockEntity extends SEBlockEntity implements PowerConsumer
 		data.forEach(turned::put);
 		turned.store(OFFSET_KEY, BlockPos.CODEC, grid.apply(offset.getX(), offset.getY(), offset.getZ()));
 		turned.putInt(ROTATION_KEY, BlueprintTransform.turnedUserRotation(facing, anchorFacing, user, grid).index());
+		if (grid.apply(Direction.UP) != Direction.UP) {
+			turned.remove(LAYERS_KEY);
+		}
 		return turned;
 	}
 }

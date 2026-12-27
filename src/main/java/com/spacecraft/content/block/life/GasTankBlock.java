@@ -32,7 +32,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * droit : contenu du réservoir en barre d'action ; avec une bouteille du même gaz en main, il la remplit depuis le
  * réseau de convoyeurs (ou depuis le réservoir seul s'il n'est relié à rien). Cassé, il perd son contenu.
  */
-public class GasTankBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock {
+public class GasTankBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock, GasTank {
 	private final GasType gas;
 	private final BlockDefinitions.GasTankDefinition definition;
 	private final MapCodec<GasTankBlock> codec;
@@ -45,10 +45,12 @@ public class GasTankBlock extends SEEntityBlock implements ConveyorConnectable, 
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 
+	@Override
 	public GasType gas() {
 		return gas;
 	}
 
+	@Override
 	public BlockDefinitions.GasTankDefinition definition() {
 		return definition;
 	}
@@ -77,6 +79,11 @@ public class GasTankBlock extends SEEntityBlock implements ConveyorConnectable, 
 
 	@Override
 	public InteractionResult useInGrid(GridContext context, BlockState state, BlockPos gridPos, Player player, BlockHitResult hitResult) {
+		return useTank(context, state, gridPos, player);
+	}
+
+	/** Clic sur un réservoir de l'une ou l'autre taille ; {@code gridPos} porte la block entity. */
+	static InteractionResult useTank(GridContext context, BlockState state, BlockPos gridPos, Player player) {
 		if (openConfigOnSneak(context, gridPos, player)) {
 			return InteractionResult.SUCCESS;
 		}
@@ -92,16 +99,18 @@ public class GasTankBlock extends SEEntityBlock implements ConveyorConnectable, 
 		if (!AccessRules.checkAccess(player, context, gridPos)) {
 			return InteractionResult.SUCCESS;
 		}
+		GasType gas = tank.gas();
 		ItemStack held = player.getMainHandItem();
 		if (held.getItem() instanceof GasBottleItem bottle && bottle.gas() == gas) {
 			ConveyorNetwork network = context.grid().conveyorNetwork(gridPos);
-			GasPool pool = network != null && !network.gas().isEmpty() ? network.gas() : new GasPool(List.of(tank));
-			GasBottleItem.fillFrom(held, pool, player);
+			// Au nom du réservoir, comme un tirage d'objets : jamais le gaz d'un non-allié relié au même réseau.
+			GasPool shared = network != null ? network.gasFor(tank) : GasPool.empty();
+			GasBottleItem.fillFrom(held, shared.isEmpty() ? new GasPool(List.of(tank)) : shared, player);
 			player.sendOverlayMessage(Component.translatable("message.spacecraft.gas_bottle.filled", Component.translatable("gas.spacecraft." + gas.id()),
 				GasFormat.litresOf(GasBottleItem.litres(held), GasBottleItem.capacity())));
 			return InteractionResult.SUCCESS;
 		}
-		player.sendOverlayMessage(Component.translatable("message.spacecraft.gas_tank", Component.translatable(getDescriptionId()),
+		player.sendOverlayMessage(Component.translatable("message.spacecraft.gas_tank", state.getBlock().getName(),
 			GasFormat.litresOf(tank.gasAmount(gas), tank.gasCapacity(gas))));
 		return InteractionResult.SUCCESS;
 	}

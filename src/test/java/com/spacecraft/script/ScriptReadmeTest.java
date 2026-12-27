@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Le guide du joueur (README, section du bloc programmable) : chacun de ses blocs de code compile et s'exécute sans erreur
  * interne contre un faux hôte ; les exemples branchés sur les autres lots (rotor vers un angle, soudeuses et projection, salve
- * des armes) rendent les actions et la sortie attendues. Les exemples complets sont aussi joués en jeu par
+ * des armes) rendent les actions et la sortie attendues, ceux des écrans leurs pages. Les exemples complets sont aussi joués en jeu par
  * {@code ProgramGameTests#readmeExamplesWork}, {@code #programOrientsRotor}, {@code #programWatchesProjectorAndWelders},
  * {@code WeaponGameTests#programFiresSalvo} et {@code #weaponActionsRefusedWhenDisabled}.
  */
@@ -166,11 +166,84 @@ class ScriptReadmeTest {
 		assertEquals(List.of(), enough.actions());
 		assertEquals(List.of("En stock : 254 ; en cours : 5"), enough.output());
 
-		host.add(50, "Tri lingots", "conveyor_sorter").action("filter_clear", "none").action("filter_add", "text").action("requests_on", "none");
+		host.add(50, "Tri lingots", "conveyor_sorter").action("filter_clear", "none").action("blacklist_off", "none").action("filter_add", "text")
+			.action("requests_on", "none");
 		RunResult sorted = run(guideExample("# Règle le trieur"), host, "");
-		assertEquals(List.of("filter_clear", "filter_add", "filter_add", "filter_add", "filter_add", "requests_on"),
+		assertEquals(List.of("filter_clear", "blacklist_off", "filter_add", "filter_add", "filter_add", "filter_add", "requests_on"),
 			sorted.actions().stream().map(ScriptAction::action).toList());
-		assertEquals(new ScriptValue.Str("iron_ingot"), sorted.actions().get(1).arg());
+		assertEquals(new ScriptValue.Str("iron_ingot"), sorted.actions().get(2).arg());
+	}
+
+	/** « Stock de minerais » : la même page sur chaque écran, juste à la taille d'un 1×1 (huit rangées). */
+	@Test
+	void oreStockExampleFillsEveryScreen() throws IOException {
+		CompiledScript script = guideExample("# Stock de minerais");
+		FakeHost host = new FakeHost();
+		host.add(40, "", "large_cargo_container").item("raw_iron", 1200).item("raw_copper", 64).item("raw_silicon", 7);
+		host.add(41, "", "small_cargo_container").item("raw_iron", 34).item("raw_gold", 5).item("raw_nickel", 90);
+		host.add(50, "", "screen_1x1").screen(8);
+		host.add(51, "", "screen_3x2").screen(18);
+		List<ScreenPage.Line> lines = new ArrayList<>(List.of(new ScreenPage.Text("Minerais", 2, ScreenPage.Color.WHITE)));
+		for (String line : List.of("Fer : 1234", "Cuivre : 64", "Or : 5", "Nickel : 90", "Cobalt : 0", "Silicium : 7")) {
+			lines.add(new ScreenPage.Text(line, 1, ScreenPage.Color.WHITE));
+		}
+		ScreenPage page = new ScreenPage(lines);
+		assertEquals(List.of(new ScreenWrite(50, page), new ScreenWrite(51, page)), run(script, host, "").screens());
+	}
+
+	/** Conteneurs que l'exemple des minerais compte sans dépasser le quota, avec un écran et {@code others} autres blocs. */
+	private static int oreStockContainers(int others) throws IOException {
+		CompiledScript script = guideExample("# Stock de minerais");
+		FakeHost host = new FakeHost();
+		host.add(2, "", "screen_1x1").screen(8);
+		for (int i = 0; i < others; i++) {
+			host.add(10_000 + i, "", "interior_light");
+		}
+		int containers = 0;
+		while (true) {
+			host.add(100 + containers, "", "small_cargo_container").item("raw_iron", 64);
+			RunResult result = Interpreter.run(script, host, ScriptLimits.DEFAULT, "", Map.of());
+			if (!result.ok()) {
+				assertEquals(ScriptError.TOO_MANY_STEPS, result.error().key());
+				return containers;
+			}
+			containers++;
+		}
+	}
+
+	/** Les deux nombres de conteneurs donnés par le guide sont ceux que l'exemple supporte vraiment. */
+	@Test
+	void oreStockExampleLimitIsTheOneWritten() throws IOException {
+		int small = oreStockContainers(0);
+		int large = oreStockContainers(500);
+		String readme = Files.readString(projectRoot().resolve("README.md"), StandardCharsets.UTF_8);
+		String written = "jusqu'à " + small + " conteneurs sur une petite base, " + large + " si elle a 500 autres blocs";
+		assertTrue(readme.contains(written), "mesuré : " + written);
+	}
+
+	/** « Charge des batteries » : barre et pourcentage, rouges sous 25 %, verts au-dessus ; sans batterie, ni l'une ni l'autre. */
+	@Test
+	void batteryExampleDrawsAColoredBar() throws IOException {
+		CompiledScript script = guideExample("# Charge des batteries");
+		FakeHost host = new FakeHost();
+		RunResult nameless = run(script, host, "");
+		assertEquals(List.of(), nameless.screens());
+		assertEquals(List.of("Aucun bloc nommé Énergie"), nameless.output());
+
+		host.add(50, "Énergie", "screen_2x1").screen(8);
+		assertEquals(List.of(new ScreenWrite(50, new ScreenPage(List.of(new ScreenPage.Text("Batteries : 0", 1, ScreenPage.Color.WHITE))))),
+			run(script, host, "").screens());
+
+		FakeHost.Block battery = host.add(60, "", "battery").property("charge", 0.1);
+		host.add(61, "", "battery").property("charge", 0.2);
+		assertEquals(batteryPage("15 %", 150, ScreenPage.Color.RED), run(script, host, "").screens());
+		battery.property("charge", 0.8);
+		assertEquals(batteryPage("50 %", 500, ScreenPage.Color.GREEN), run(script, host, "").screens());
+	}
+
+	private static List<ScreenWrite> batteryPage(String percent, int level, ScreenPage.Color color) {
+		return List.of(new ScreenWrite(50, new ScreenPage(List.of(new ScreenPage.Text("Batteries : 2", 1, ScreenPage.Color.WHITE),
+			new ScreenPage.Bar(level, 1, color), new ScreenPage.Text(percent, 1, color)))));
 	}
 
 	/**

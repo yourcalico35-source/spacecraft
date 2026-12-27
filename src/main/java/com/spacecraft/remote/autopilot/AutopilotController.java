@@ -1,5 +1,6 @@
 package com.spacecraft.remote.autopilot;
 
+import com.spacecraft.combat.WeaponRules;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.blockentity.ship.RemoteControlBlockEntity;
 import com.spacecraft.grid.GridContext;
@@ -78,6 +79,8 @@ public final class AutopilotController {
 		TARGET_FRIENDLY,
 		/** Mode cible : la cible fait partie de la construction du drone. */
 		TARGET_SELF,
+		/** Mode cible : les armes sont désactivées sur le serveur (audit de la 0.3.0, fiche 80 : l'éperon en est une). */
+		WEAPONS_OFF,
 		/**
 		 * Un autre que l'auteur commande le drone (joueur assis aux commandes ou pilote distant) : seul lui engage (revue finale, IMP-2 :
 		 * jugé à l'exécution, plus au moment de {@code act}).
@@ -223,14 +226,18 @@ public final class AutopilotController {
 	}
 
 	/**
-	 * Raison de couper le pilote automatique engagé, ou null : commande à distance désactivée sur le serveur, entrée de mouvement du
-	 * commandant reçue depuis l'engagement, amortisseurs basculés, transit orbital (croisière), amarré ({@link #docked}), commande
-	 * éteinte, endommagée ou ne recevant plus rien depuis {@value #UNPOWERED_GRACE_TICKS} ticks, poussée insuffisante depuis
-	 * {@value AutopilotMath#STARVED_TICKS} ticks (jamais en éperon, lot 7).
+	 * Raison de couper le pilote automatique engagé, ou null : commande à distance désactivée sur le serveur, attaque alors que les armes
+	 * viennent d'y être coupées ({@link #weaponsOff}), entrée de mouvement du commandant reçue depuis l'engagement, amortisseurs
+	 * basculés, transit orbital (croisière), amarré ({@link #docked}), commande éteinte, endommagée ou ne recevant plus rien depuis
+	 * {@value #UNPOWERED_GRACE_TICKS} ticks, poussée insuffisante depuis {@value AutopilotMath#STARVED_TICKS} ticks (jamais en éperon,
+	 * lot 7).
 	 */
 	static @Nullable AutopilotStop cutReason(ShipEntity ship, ShipControlState control, RemoteControlBlockEntity remote, long gameTime) {
 		if (!RemoteSettings.enabled()) {
 			return AutopilotStop.DISABLED;
+		}
+		if (remote.attacking() && weaponsOff(ship)) {
+			return AutopilotStop.WEAPONS_OFF;
 		}
 		if (control.freshInputSince(control.autopilotSince(), gameTime)) {
 			return AutopilotStop.PILOT_INPUT;
@@ -260,6 +267,15 @@ public final class AutopilotController {
 	}
 
 	/**
+	 * Les armes sont-elles coupées pour protéger les autres joueurs ({@link WeaponRules#sparesOthers}, la même règle que les chocs) ?
+	 * « Attaquer », qui éperonne, est alors refusé et une attaque en cours s'arrête ; le vol vers des points, le retour et l'arrêt restent
+	 * permis. En solo, armes coupées ou non, les chocs font leurs dégâts : « Attaquer » y reste permis.
+	 */
+	private static boolean weaponsOff(ShipEntity ship) {
+		return ship.level() instanceof ServerLevel level && WeaponRules.sparesOthers(level);
+	}
+
+	/**
 	 * Amarré pour le pilote automatique (revue du lot 5, I-6) : figé (groupe statique, relié à une station ; ou retenu jusqu'à la
 	 * reformation de son groupe) ou membre passif d'un groupe dynamique. Il ne s'engage pas, se coupe, ne garde pas ses chunks et ne
 	 * reste pas éveillé pour lui. Le membre de commande d'un groupe dynamique ({@code PhysicsMode.FOLLOW} ou repère du groupe) n'est
@@ -274,8 +290,8 @@ public final class AutopilotController {
 	 * Raison de ne pas reprendre le pilote automatique {@code data} de {@code remote} à bord de {@code ship}, quand la commande le
 	 * reprend (vaisseau chargé, commande arrivée dans un autre vaisseau ; revue du lot 5, I-3 et I-4), ou null : commande à distance
 	 * désactivée sur le serveur, engagé sur un autre vaisseau (données copiées, commande partie avec un morceau ou fusionnée), plus
-	 * de point, point dans une autre dimension, transit, amarré, plafond par propriétaire atteint ({@code key} : clé du plafond,
-	 * null : sans plafond). Les points hors du niveau ont déjà été retirés par la commande.
+	 * de point, point dans une autre dimension, attaque armes coupées, transit, amarré, plafond par propriétaire atteint ({@code key} :
+	 * clé du plafond, null : sans plafond). Les points hors du niveau ont déjà été retirés par la commande.
 	 */
 	public static @Nullable AutopilotStop resumeStop(ShipEntity ship, AutopilotData data, @Nullable UUID key) {
 		if (!RemoteSettings.enabled()) {
@@ -293,6 +309,8 @@ public final class AutopilotController {
 			if (!point.dimension().equals(ship.level().dimension())) {
 				return AutopilotStop.WRONG_DIMENSION;
 			}
+		} else if (weaponsOff(ship)) {
+			return AutopilotStop.WEAPONS_OFF;
 		}
 		if (ship.control().isCoasting(ship.level().getGameTime())) {
 			return AutopilotStop.TRANSIT;
@@ -408,6 +426,9 @@ public final class AutopilotController {
 			return Refusal.NO_SHIP;
 		}
 		if (data.mode() == AutopilotMode.TARGET) {
+			if (weaponsOff(ship)) {
+				return Refusal.WEAPONS_OFF;
+			}
 			Refusal target = targetRefusal(ship, remote, player);
 			if (target != null) {
 				return target;

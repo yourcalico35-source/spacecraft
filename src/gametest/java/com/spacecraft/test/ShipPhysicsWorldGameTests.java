@@ -6,6 +6,7 @@ import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.grid.construction.ConstructionState;
 import com.spacecraft.registry.ModBlocks;
+import com.spacecraft.registry.ModEntities;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.assembly.ShipTopologyHooks;
 import com.spacecraft.ship.attach.ShipPoseHistory;
@@ -293,6 +294,9 @@ public class ShipPhysicsWorldGameTests {
 		helper.startSequence()
 			.thenExecuteAfter(3, () -> {
 				helper.assertTrue(!ship.isAsleep() && ship.wasSimulatedLastTick(), "vaisseau simulé avant le gel");
+				// Vanilla ne gèle pas un véhicule occupé par un joueur : resté d'un autre test, il ferait avancer la physique du niveau.
+				helper.assertTrue(helper.getLevel().getEntities(ModEntities.SHIP, other -> other.countPlayerPassengers() > 0).isEmpty(),
+					"aucun vaisseau occupé dans le niveau avant le gel");
 				probe[0] = new FreezeProbe(ship, frozenTicks);
 				freezeProbe = probe[0];
 				helper.getLevel().getServer().tickRateManager().setFrozen(true);

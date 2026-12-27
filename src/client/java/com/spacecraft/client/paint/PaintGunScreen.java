@@ -5,6 +5,7 @@ import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.input.ModKeyMappings;
 import com.spacecraft.client.logic.LogicButton;
 import com.spacecraft.client.logic.LogicUi;
+import com.spacecraft.client.sound.UiSounds;
 import com.spacecraft.content.item.PaintGunItem;
 import com.spacecraft.paint.Paint;
 import com.spacecraft.paint.PaintFinish;
@@ -19,7 +20,6 @@ import java.util.Set;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
@@ -27,6 +27,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -467,7 +468,7 @@ public final class PaintGunScreen extends Screen {
 	}
 
 	private void click() {
-		AbstractWidget.playButtonClickSound(minecraft.getSoundManager());
+		UiSounds.click(minecraft.getSoundManager());
 	}
 
 	@Override
@@ -753,6 +754,11 @@ public final class PaintGunScreen extends Screen {
 				18, 18, choice.displayName(), button -> choose(choice), DEFAULT_NARRATION);
 			this.choice = choice;
 			setTooltip(Tooltip.create(choice.displayName()));
+		}
+
+		@Override
+		public void playDownSound(SoundManager sounds) {
+			UiSounds.click(sounds);
 		}
 
 		@Override

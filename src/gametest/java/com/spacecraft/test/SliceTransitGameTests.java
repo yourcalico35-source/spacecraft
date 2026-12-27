@@ -14,6 +14,8 @@ import com.spacecraft.ship.dock.DockingService;
 import com.spacecraft.ship.dock.LocalTransform;
 import com.spacecraft.ship.dock.ShipCluster;
 import com.spacecraft.ship.storage.ShipBlockStorage;
+import com.spacecraft.space.orbit.LevelOccupancyProbe;
+import com.spacecraft.space.orbit.OccupancyProbe;
 import com.spacecraft.space.orbit.OrbitPreload;
 import com.spacecraft.space.orbit.OrbitState;
 import com.spacecraft.space.orbit.OrbitTransitions;
@@ -34,6 +36,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
@@ -440,24 +443,30 @@ public class SliceTransitGameTests {
 
 	// --- 6. Arrivée encombrée --------------------------------------------------------------------------------
 
-	/** Arrivée occupée par un autre vaisseau : décalage dans le sens du déplacement (+8 blocs en montant), Y global sinon conservé. */
+	/**
+	 * Arrivée occupée par un autre vaisseau : décalage dans le sens du déplacement (+8 blocs en montant), Y global sinon conservé.
+	 * Vitesse lente : un passage remis de quelques essais (chunks d'arrivée pas prêts : 10 ticks chacun) arrive toujours dans l'obstacle,
+	 * ce que le test contrôle. À 10 m/s, un seul essai remis l'amenait 5 blocs plus loin, au-dessus de l'obstacle, à une place libre.
+	 */
 	@GameTest(environment = SPACE_SLICES, maxTicks = 3000)
 	public void obstructedArrivalIsOffset(GameTestHelper helper) {
 		ServerLevel end = OrbitGameTests.end(helper);
 		ServerLevel nether = OrbitGameTests.nether(helper);
 		Vec3 site = site(helper, 7);
-		Vec3 start = at(site, 2047.0);
+		Vec3 start = at(site, SpaceSlices.THRESHOLD - 0.1);
 		Vec3 blockerAt = at(site, -2016.0);
 		ShipEntity[] ship = new ShipEntity[1];
 		ShipEntity[] blocker = new ShipEntity[1];
 		TransitCapture[] capture = new TransitCapture[1];
+		AABB[] hull = new AABB[1];
 		helper.startSequence()
 			.thenWaitUntil(() -> helper.assertTrue(ready(end, start) && ready(nether, blockerAt), "chunks pas encore prêts"))
 			.thenExecute(() -> {
 				blocker[0] = EarthTransitGameTests.box(helper, nether, blockerAt, 5, 5, 5);
+				hull[0] = TransitCapture.State.of(blocker[0]).box();
 				ship[0] = EarthTransitGameTests.box(helper, end, start, 3, 2, 3);
 				capture[0] = TransitCapture.watch(ship[0].getUUID());
-				ship[0].setVelocity(new Vector3d(0.0, 10.0, 0.0));
+				ship[0].setVelocity(new Vector3d(0.0, 0.5, 0.0));
 			})
 			.thenWaitUntil(() -> helper.assertTrue(EarthTransitGameTests.shipIn(nether, ship[0].getUUID()) != null,
 				"pas encore passé (état " + OrbitTransitions.state(ship[0]) + ")"))
@@ -466,7 +475,9 @@ public class SliceTransitGameTests {
 				TransitCapture.State departure = capture[0].departure(uuid);
 				TransitCapture.State arrival = capture[0].arrival(uuid);
 				helper.assertTrue(departure != null && arrival != null, "passage non relevé");
+				assertPlannedInside(helper, departure, hull[0]);
 				assertContinuous(helper, departure, arrival, 0, 1, 8.0);
+				helper.assertTrue(!arrival.box().intersects(hull[0]), "arrivé dans l'autre vaisseau : " + arrival.box() + " et " + hull[0]);
 				capture[0].close();
 				EarthTransitGameTests.shipIn(nether, uuid).discard();
 				blocker[0].discard();
@@ -474,6 +485,161 @@ public class SliceTransitGameTests {
 				force(nether, blockerAt, false);
 			})
 			.thenSucceed();
+	}
+
+	/** Mise en place : sans décalage, l'arrivée (un pas de tranche plus bas) serait bien dans cette coque. */
+	private static void assertPlannedInside(GameTestHelper helper, TransitCapture.State departure, AABB hull) {
+		AABB planned = departure.box().move(0.0, -SpaceSlices.PITCH, 0.0);
+		helper.assertTrue(planned.intersects(hull), "mise en place : l'arrivée prévue " + planned + " n'est pas dans l'obstacle " + hull);
+	}
+
+	// --- 6 bis. Arrivée pendant que la zone se charge ------------------------------------------------------------
+
+	/** Rien n'est chargé à l'arrivée quand le passage est demandé : l'autre vaisseau, relu avec sa zone, est évité. */
+	@GameTest(environment = SPACE_SLICES, maxTicks = 3000)
+	public void arrivalInAnUnloadedZoneSeesTheShip(GameTestHelper helper) {
+		arriveOnAnUnloadedShip(helper, 1, 5, 0.0);
+	}
+
+	/**
+	 * Un long vaisseau dont la coque recouvre l'arrivée, mais dont le chunk, trois chunks plus loin, n'est pas encore chargé alors que tous
+	 * ceux de l'arrivée le sont : le passage l'attend, au lieu de poser le vaisseau dedans.
+	 */
+	@GameTest(environment = SPACE_SLICES, maxTicks = 3000)
+	public void arrivalWaitsForALongShipStillLoading(GameTestHelper helper) {
+		arriveOnAnUnloadedShip(helper, 2, 105, 48.0);
+	}
+
+	/**
+	 * Passage vers une place prise par un vaisseau déchargé, long de {@code length} blocs en z et centré à {@code distance} blocs de
+	 * l'arrivée. Le vaisseau qui passe est créé au-delà du seuil : son premier essai a lieu au tick où le préchargement est posé, donc
+	 * toujours avant que l'autre soit relu. Avec {@code distance} non nul, les chunks de l'arrivée sont déjà prêts.
+	 */
+	private static void arriveOnAnUnloadedShip(GameTestHelper helper, int k, int length, double distance) {
+		ServerLevel end = OrbitGameTests.end(helper);
+		ServerLevel nether = OrbitGameTests.nether(helper);
+		Vec3 column = farColumn(helper, k);
+		Vec3 start = at(column, SpaceSlices.THRESHOLD + 0.5);
+		Vec3 planned = at(column, start.y - SpaceSlices.PITCH);
+		OrbitPreload arrivalZone = new OrbitPreload();
+		Vec3 blockerAt = at(column, -SpaceSlices.ARRIVAL_Y).add(0.0, 0.0, distance);
+		ShipEntity[] ship = new ShipEntity[1];
+		ShipEntity[] blocker = new ShipEntity[1];
+		TransitCapture[] capture = new TransitCapture[1];
+		AABB[] hull = new AABB[1];
+		TestCleanups.always(helper, () -> {
+			if (capture[0] != null) {
+				capture[0].close();
+			}
+			for (ShipEntity each : new ShipEntity[] {ship[0], blocker[0]}) {
+				for (ServerLevel level : List.of(end, nether)) {
+					ShipEntity copy = each == null ? null : EarthTransitGameTests.shipIn(level, each.getUUID());
+					if (copy != null) {
+						copy.discard();
+					}
+				}
+			}
+			force(end, start, false);
+			force(nether, blockerAt, false);
+			arrivalZone.release();
+		});
+		helper.startSequence()
+			.thenWaitUntil(() -> helper.assertTrue(ready(end, start) && ready(nether, blockerAt), "chunks pas encore prêts"))
+			.thenExecute(() -> {
+				blocker[0] = EarthTransitGameTests.box(helper, nether, blockerAt, 5, 5, length);
+				hull[0] = TransitCapture.State.of(blocker[0]).box();
+				force(nether, blockerAt, false);
+			})
+			.thenWaitUntil(() -> assertUnloaded(helper, nether, blocker[0], blockerAt))
+			.thenWaitUntil(() -> {
+				if (distance > 0.0) {
+					// Ticket au rayon exact : un chunk forcé rendrait aussi complets ses voisins, dont celui de l'autre vaisseau.
+					arrivalZone.update(nether, ChunkPos.containing(BlockPos.containing(planned)), 2, nether.getGameTime());
+					OrbitGameTests.letLoadersWork();
+					helper.assertTrue(LevelOccupancyProbe.chunksReady(nether, AABB.ofSize(planned, 3.0, 2.0, 3.0).inflate(16.0)),
+						"chunks de l'arrivée pas encore prêts");
+				}
+				assertUnloaded(helper, nether, blocker[0], blockerAt);
+				ship[0] = EarthTransitGameTests.box(helper, end, start, 3, 2, 3);
+				capture[0] = TransitCapture.watch(ship[0].getUUID());
+				ship[0].setVelocity(new Vector3d(0.0, 0.1, 0.0));
+			})
+			.thenWaitUntil(() -> {
+				OrbitGameTests.letLoadersWork();
+				helper.assertTrue(EarthTransitGameTests.shipIn(nether, ship[0].getUUID()) != null,
+					"pas encore passé (état " + OrbitTransitions.state(ship[0]) + ")");
+			})
+			.thenExecute(() -> {
+				UUID uuid = ship[0].getUUID();
+				TransitCapture.State departure = capture[0].departure(uuid);
+				TransitCapture.State arrival = capture[0].arrival(uuid);
+				helper.assertTrue(departure != null && arrival != null, "passage non relevé");
+				assertPlannedInside(helper, departure, hull[0]);
+				helper.assertTrue(!arrival.box().intersects(hull[0]), "arrivé dans l'autre vaisseau : " + arrival.box() + " et " + hull[0]);
+				assertContinuous(helper, departure, arrival, 0, 1, 8.0);
+			})
+			.thenWaitUntil(() -> {
+				// L'autre vaisseau existait bien, à la même place.
+				helper.assertTrue(ready(nether, blockerAt), "chunks de l'autre vaisseau pas encore prêts");
+				ShipEntity reloaded = EarthTransitGameTests.shipIn(nether, blocker[0].getUUID());
+				helper.assertTrue(reloaded != null, "autre vaisseau pas encore relu");
+				AABB box = TransitCapture.State.of(reloaded).box();
+				helper.assertTrue(box.getCenter().distanceTo(hull[0].getCenter()) < 0.01, "autre vaisseau déplacé : " + box + " au lieu de " + hull[0]);
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Chunk complet dont les entités ne sont pas encore lues : la sonde d'arrivée attend, elle ne déclare pas libre la place d'un vaisseau
+	 * (cas des décalages latéraux de la recherche d'arrivée, au-delà des chunks contrôlés d'avance).
+	 */
+	@GameTest(environment = SPACE_SLICES, maxTicks = 3000)
+	public void probeWaitsForTheEntitiesOfAChunk(GameTestHelper helper) {
+		ServerLevel nether = OrbitGameTests.nether(helper);
+		Vec3 blockerAt = at(farColumn(helper, 3), -SpaceSlices.ARRIVAL_Y);
+		ChunkPos home = ChunkPos.containing(BlockPos.containing(blockerAt));
+		// Au centre du vaisseau, dans son seul chunk.
+		AABB inside = AABB.ofSize(blockerAt, 0.5, 0.5, 0.5);
+		ShipEntity[] blocker = new ShipEntity[1];
+		TestCleanups.always(helper, () -> {
+			ShipEntity copy = blocker[0] == null ? null : EarthTransitGameTests.shipIn(nether, blocker[0].getUUID());
+			if (copy != null) {
+				copy.discard();
+			}
+			force(nether, blockerAt, false);
+		});
+		helper.startSequence()
+			.thenWaitUntil(() -> helper.assertTrue(ready(nether, blockerAt), "chunks pas encore prêts"))
+			.thenExecute(() -> {
+				blocker[0] = EarthTransitGameTests.box(helper, nether, blockerAt, 5, 5, 5);
+				helper.assertValueEqual(new LevelOccupancyProbe(nether).test(inside), OccupancyProbe.Occupancy.BLOCKED, "vaisseau chargé");
+				force(nether, blockerAt, false);
+			})
+			.thenWaitUntil(() -> assertUnloaded(helper, nether, blocker[0], blockerAt))
+			.thenExecute(() -> {
+				// Chargement attendu sur place : les entités ne sont ajoutées qu'au tick suivant du niveau.
+				nether.getChunk(home.x(), home.z());
+				helper.assertTrue(nether.getChunkSource().getChunkNow(home.x(), home.z()) != null && !nether.areEntitiesLoaded(home.pack()),
+					"mise en place : chunk complet sans ses entités");
+				helper.assertValueEqual(new LevelOccupancyProbe(nether).test(inside), OccupancyProbe.Occupancy.NOT_READY, "entités pas encore lues");
+			})
+			.thenWaitUntil(() -> helper.assertTrue(ready(nether, blockerAt), "chunks pas encore relus"))
+			.thenExecute(() -> helper.assertValueEqual(new LevelOccupancyProbe(nether).test(inside), OccupancyProbe.Occupancy.BLOCKED, "vaisseau relu"))
+			.thenSucceed();
+	}
+
+	/** Colonne à l'écart de celles des autres tests (décalées en z) : aucun ne charge ni ne libère ses chunks. */
+	private static Vec3 farColumn(GameTestHelper helper, int k) {
+		return site(helper, 0).add(-1024.0 * k, 0.0, 0.0);
+	}
+
+	/** Vaisseau écrit avec son chunk et retiré du niveau. */
+	private static void assertUnloaded(GameTestHelper helper, ServerLevel level, ShipEntity ship, Vec3 point) {
+		OrbitGameTests.letLoadersWork();
+		ChunkPos chunk = ChunkPos.containing(BlockPos.containing(point));
+		helper.assertTrue(ship.getRemovalReason() == Entity.RemovalReason.UNLOADED_TO_CHUNK
+			&& level.getChunkSource().getChunkNow(chunk.x(), chunk.z()) == null && !level.areEntitiesLoaded(chunk.pack()),
+			"autre vaisseau pas encore déchargé (" + ship.getRemovalReason() + ")");
 	}
 
 	// --- 7. Trop grand ------------------------------------------------------------------------------------

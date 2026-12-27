@@ -3,9 +3,10 @@ package com.spacecraft.ship.physics;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.content.block.armor.ArmorMaterial;
 import com.spacecraft.content.block.armor.shape.ArmorShape;
-import com.spacecraft.content.block.mech.JointBaseBlock;
+import com.spacecraft.content.block.mech.JointBase;
 import com.spacecraft.core.OreType;
 import com.spacecraft.core.definition.BlockDefinitions;
+import com.spacecraft.core.definition.LargeBlockDefinitions;
 import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.ship.ShipSettings;
@@ -79,7 +80,7 @@ public final class BlockMass {
 	 */
 	public static double whole(Block block) {
 		BlockState state = block.defaultBlockState();
-		return of(state) * MultiCellBlock.cells(state) + (block instanceof JointBaseBlock ? BlockDefinitions.JOINT_HEAD_MASS_KG : 0.0);
+		return of(state) * MultiCellBlock.cells(state) + (block instanceof JointBase ? BlockDefinitions.JOINT_HEAD_MASS_KG : 0.0);
 	}
 
 	/** Masse d'un bloc sans masse fixe : matériau × volume, ou valeur par défaut pour nos autres blocs. */
@@ -197,6 +198,10 @@ public final class BlockMass {
 			masses.put(ModBlocks.SMALL_REACTOR, BlockDefinitions.SMALL_REACTOR.massKg());
 			masses.put(ModBlocks.LARGE_REACTOR, BlockDefinitions.LARGE_REACTOR.massKg());
 			masses.put(ModBlocks.GRAVITY_GENERATOR, BlockDefinitions.GRAVITY_GENERATOR.massKg());
+			// Bouclier et champ de force (SHIELD_FIELD_DESIGN) : voile sans masse (il s'étend et se retire sans changer le vol).
+			masses.put(ModBlocks.SHIELD_GENERATOR, 4000.0);
+			masses.put(ModBlocks.FORCE_FIELD_FRAME, 300.0);
+			masses.put(ModBlocks.FORCE_FIELD, 0.0);
 			masses.put(ModBlocks.BEACON, BlockDefinitions.BEACON.massKg());
 			masses.put(ModBlocks.ANTENNA, BlockDefinitions.ANTENNA.massKg());
 			// Interactions entre grilles (P8, lot B, P8_DESIGN §12).
@@ -233,11 +238,35 @@ public final class BlockMass {
 			}
 			// Bloc programmable (P9, lot 6).
 			masses.put(ModBlocks.PROGRAMMABLE_BLOCK, BlockDefinitions.PROGRAMMABLE_BLOCK.massKg());
+			// Écrans (SCREENS_DESIGN) : masse totale, répartie sur les cases.
+			masses.put(ModBlocks.SCREEN_1X1, BlockDefinitions.SCREEN_1X1.massKg());
+			masses.put(ModBlocks.SCREEN_2X1, BlockDefinitions.SCREEN_2X1.massKg());
+			masses.put(ModBlocks.SCREEN_3X2, BlockDefinitions.SCREEN_3X2.massKg());
 			// Armes (P9, lot 4).
 			masses.put(ModBlocks.GATLING_GUN, BlockDefinitions.GATLING.massKg());
 			masses.put(ModBlocks.MISSILE_LAUNCHER, BlockDefinitions.MISSILE.massKg());
 			masses.put(ModBlocks.GATLING_TURRET, BlockDefinitions.GATLING_TURRET.massKg());
 			masses.put(ModBlocks.MISSILE_TURRET, BlockDefinitions.MISSILE_TURRET.massKg());
+			// Blocs agrandis (BLOCS_GRANDE_TAILLE_DESIGN §5) : masse totale, répartie sur les cases. Panneaux (masse par
+			// défaut d'un bloc), moteur, générateur, soudeuse, meuleuse, armes et piston gardent celle de l'ancien ; conteneur : 4 fois.
+			masses.put(ModBlocks.OXYGEN_TANK_1X2X1, LargeBlockDefinitions.OXYGEN_TANK.massKg());
+			masses.put(ModBlocks.HYDROGEN_TANK_1X2X1, LargeBlockDefinitions.HYDROGEN_TANK.massKg());
+			masses.put(ModBlocks.OXYGEN_HYDROGEN_GENERATOR_1X2X1, BlockDefinitions.OXYGEN_HYDROGEN_GENERATOR.massKg());
+			masses.put(ModBlocks.HYDROGEN_ENGINE_1X1X2, BlockDefinitions.HYDROGEN_ENGINE.massKg());
+			masses.put(ModBlocks.SOLAR_PANEL_4X2X1, ShipSettings.defaultBlockMass);
+			masses.put(ModBlocks.ADVANCED_SOLAR_PANEL_4X2X1, ShipSettings.defaultBlockMass);
+			masses.put(ModBlocks.LARGE_CARGO_CONTAINER_3X3X3, 4 * ShipSettings.defaultBlockMass);
+			masses.put(ModBlocks.MEDICAL_ROOM_2X1X2, LargeBlockDefinitions.MEDICAL_ROOM_MASS_KG);
+			masses.put(ModBlocks.BEACON_1X2X1, LargeBlockDefinitions.BEACON_MASS_KG);
+			masses.put(ModBlocks.ANTENNA_1X6X2, LargeBlockDefinitions.ANTENNA_MASS_KG);
+			masses.put(ModBlocks.SHIP_DRILL_1X1X3, LargeBlockDefinitions.SHIP_DRILL_MASS_KG);
+			masses.put(ModBlocks.SHIP_WELDER_1X1X2, BlockDefinitions.SHIP_WELDER.massKg());
+			masses.put(ModBlocks.SHIP_GRINDER_1X1X2, BlockDefinitions.SHIP_GRINDER.massKg());
+			masses.put(ModBlocks.MISSILE_LAUNCHER_1X1X2, BlockDefinitions.MISSILE.massKg());
+			masses.put(ModBlocks.GATLING_TURRET_3X3X3, BlockDefinitions.GATLING_TURRET.massKg());
+			masses.put(ModBlocks.MISSILE_TURRET_3X3X3, BlockDefinitions.MISSILE_TURRET.massKg());
+			masses.put(ModBlocks.LANDING_GEAR_1X3X2, LargeBlockDefinitions.LANDING_GEAR_MASS_KG);
+			masses.put(ModBlocks.PISTON_1X1X2, BlockDefinitions.PISTON.massKg());
 			// Blocs de minerai brut : la masse de raw_iron_block (son de pierre, bloc plein), pas notre valeur par défaut.
 			for (OreType ore : OreType.values()) {
 				masses.put(ModBlocks.rawBlock(ore), STONE_KG);

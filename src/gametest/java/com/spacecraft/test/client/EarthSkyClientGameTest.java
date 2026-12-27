@@ -104,6 +104,8 @@ public class EarthSkyClientGameTest implements FabricClientGameTest {
 			context.waitFor(minecraft -> minecraft.level != null && minecraft.level.dimension() == SLICE0, 600);
 			server.runCommand("gamemode spectator @a");
 			context.waitTicks(20);
+			// Le Soleil dessiné remplace le cube uni dès que sa texture est prête (dessinée sur un fil de fond à l'arrivée).
+			context.waitFor(minecraft -> SpaceSkyStats.snapshot().sunShown(), 200);
 
 			// Départ (au-dessus de l'astéroïde de départ, 0 1100 0) : vue en coin sur le dessus et les faces est et sud, à ~1,56 km.
 			view(context, server, "terre_01_depart", SLICE0, 0.5, START_EYE_Y, 0.5, 135.0F, 29.0F);
@@ -111,8 +113,7 @@ public class EarthSkyClientGameTest implements FabricClientGameTest {
 			check(start.imposter() != null && start.earthFaces() == 3 && start.showsMap()
 				&& start.imposter().isVisible(EarthFace.TOP) && start.imposter().isVisible(EarthFace.EAST) && start.imposter().isVisible(EarthFace.SOUTH),
 				"départ : dessus, est et sud tournés vers l'œil, avec la carte : " + start);
-			check(start.sunFaces() >= 1 && start.atmosphereFaces() > 0 && start.cloudFaces() == 3,
-				"faces tournées vers l'œil du Soleil, de l'atmosphère et des nuages : " + start);
+			check(start.atmosphereFaces() > 0 && start.cloudFaces() == 3, "faces tournées vers l'œil de l'atmosphère et des nuages : " + start);
 			context.runOnClient(minecraft -> {
 				try {
 					EarthTextures.dumpMap(minecraft.gameDirectory.toPath().resolve("screenshots").resolve("carte_atlas.png"));
@@ -437,9 +438,10 @@ public class EarthSkyClientGameTest implements FabricClientGameTest {
 		context.waitTicks(120);
 		SpaceSkyStats.Snapshot snapshot = stats(context);
 		SpaceCraft.LOGGER.info(String.format(Locale.ROOT, "[EarthSkyTest] coût du ciel : médiane %.4f ms, moyenne %.4f ms, 95e centile %.4f ms,"
-			+ " au plus %.4f ms, sur %d images ; atlas de la carte peint en %.1f ms (fil de fond), envoyé au GPU en %.1f ms",
+			+ " au plus %.4f ms, sur %d images ; atlas de la carte peint en %.1f ms (fil de fond), envoyé au GPU en %.1f ms ; Soleil dessiné en"
+			+ " %.1f ms (fil de fond), envoyé en %.1f ms",
 			snapshot.medianMillis(), snapshot.averageMillis(), snapshot.p95Millis(), snapshot.maxMillis(), snapshot.frames(), snapshot.mapBuildMillis(),
-			snapshot.mapUploadMillis()));
+			snapshot.mapUploadMillis(), snapshot.sunBuildMillis(), snapshot.sunUploadMillis()));
 		check(snapshot.frames() >= 60, "images dessinées : " + snapshot.frames());
 		check(snapshot.medianMillis() < COST_BUDGET_MS, String.format(Locale.ROOT, "ciel trop coûteux : %.4f ms par image (médiane)",
 			snapshot.medianMillis()));

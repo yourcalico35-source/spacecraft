@@ -14,7 +14,7 @@ import net.minecraft.network.codec.StreamCodec;
 
 /**
  * Liste de {@value #SIZE} emplacements d'actions, éventuellement vides (P9_DESIGN §4.3) : listes de la minuterie, du
- * capteur, du bouton, barre d'outils d'un poste (NBT {@code toolbar}, lot 2). Immuable.
+ * capteur, du bouton, barres d'outils d'un poste (NBT {@code toolbar}…, lot 2). Immuable.
  *
  * <p>NBT : {@code {slots: [{index: 0, target: …, action: "on"}, …]}}, seuls les emplacements occupés ; un index hors de
  * [0, 8] ou un emplacement illisible est ignoré à la lecture (liste tolérante, jamais d'échec du bloc entier).

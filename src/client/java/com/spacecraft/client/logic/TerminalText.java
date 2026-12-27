@@ -1,6 +1,6 @@
 package com.spacecraft.client.logic;
 
-import com.spacecraft.content.block.mech.JointBaseBlock;
+import com.spacecraft.content.block.mech.JointBase;
 import com.spacecraft.core.PowerFormat;
 import com.spacecraft.logic.ActionArg;
 import com.spacecraft.logic.ActionDef;
@@ -78,7 +78,7 @@ public final class TerminalText {
 		if (entry.mainProperty().isEmpty() || Float.isNaN(entry.mainValue())) {
 			return "";
 		}
-		if (entry.mainProperty().equals("value") && entry.block() instanceof JointBaseBlock joint) {
+		if (entry.mainProperty().equals("value") && entry.block() instanceof JointBase joint) {
 			return String.format(Locale.ROOT, joint.kind().rotates() ? "%.1f°" : "%.2f m", entry.mainValue());
 		}
 		return format(entry.mainProperty(), entry.mainValue(), PropertyRegistry.find(entry.type(), entry.mainProperty()));
@@ -130,7 +130,8 @@ public final class TerminalText {
 		};
 	}
 
-	private static String labelKey(ActionSlot slot, ClientTerminal.View view) {
+	/** Clé du libellé d'une action. */
+	static String labelKey(ActionSlot slot, ClientTerminal.View view) {
 		if (slot.actionId().equals(EquipService.EQUIP)) {
 			return EquipService.EQUIP_LABEL;
 		}

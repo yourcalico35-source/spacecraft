@@ -4,7 +4,7 @@ import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.content.block.armor.ArmorShapeBlock;
 import com.spacecraft.content.block.armor.shape.ShapeProfiles;
 import com.spacecraft.content.block.armor.shape.ShapeSampling;
-import com.spacecraft.content.block.ship.LandingGearBlock;
+import com.spacecraft.content.block.ship.LandingPad;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.ship.storage.ShipBlockStorage;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
@@ -126,7 +126,7 @@ public final class HullSampler {
 	/** Face du patin si le bloc est un train d'atterrissage fonctionnel (porte le vaisseau au garage, P4), sinon -1. */
 	static int gearFacing(BlockState state) {
 		// Seuls les trains fonctionnels portent le vaisseau au garage ; la forme ne dépend pas du palier.
-		if (state.getBlock() instanceof LandingGearBlock && BuildStage.isOperational(state)) {
+		if (LandingPad.at(state) && BuildStage.isOperational(state)) {
 			return SEBlock.facing(state).ordinal();
 		}
 		return -1;
@@ -166,6 +166,11 @@ public final class HullSampler {
 		long qy = Math.round(y * KEY_SCALE) & 0x1FFFFF;
 		long qz = Math.round(z * KEY_SCALE) & 0x1FFFFF;
 		return qx << 42 | qy << 21 | qz;
+	}
+
+	/** {@link #key} d'un point donné en demi-blocs entiers : même clé, sans arrondi. */
+	static long keyOfHalves(long hx, long hy, long hz) {
+		return (hx * 32L & 0x1FFFFF) << 42 | (hy * 32L & 0x1FFFFF) << 21 | hz * 32L & 0x1FFFFF;
 	}
 
 	/** Coordonnée x d'une clé de point (inverse de {@link #key}, au 1/64 près). */

@@ -3,6 +3,8 @@ package com.spacecraft.client.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.spacecraft.client.suit.FlightMotion;
+import com.spacecraft.client.suit.JetpackPose;
 import com.spacecraft.client.suit.SeatedRendering;
 import com.spacecraft.client.suit.look.ClientSuitLooks;
 import com.spacecraft.client.suit.look.SuitRender;
@@ -27,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * K10 — tenue du joueur (docs/SUIT_LOOK_DESIGN.md). La tenue elle-même est une couche ordinaire ({@code SuitLayer}, événement de Fabric)
- * et suit donc la pose finale du modèle, K7 et K9 compris ; ces deux injections font ce qu'aucun événement ne permet :
+ * et suit donc la pose finale du modèle, K7 et K9 compris ; ces injections font ce qu'aucun événement ne permet :
  *
  * <ul>
  *   <li>{@code extractRenderState} (TAIL, version {@code Avatar}) : la tenue à dessiner est photographiée avec l'état du joueur, et ce
@@ -35,6 +37,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *       pas touché. Garde : une tenue activée ; un joueur invisible ou spectateur garde l'affichage normal
  *       (l'aperçu de l'écran de tenue, lui, montre toujours la tenue).</li>
  *   <li>{@code renderHand} (enveloppée) : le bras à la première personne porte la manche de la tenue, sans celle de l'apparence.</li>
+ *   <li>{@code setupRotations} (TAIL) : un joueur qui vole au jetpack, en tenue ou non, penche tout entier dans le sens de son mouvement
+ *       ({@link JetpackPose#lean}). Garde : donnée {@link JetpackPose#KEY}, posée par K6.</li>
  * </ul>
  */
 @Mixin(AvatarRenderer.class)
@@ -64,6 +68,16 @@ abstract class AvatarRendererMixin {
 		state.showRightSleeve = false;
 		state.showLeftPants = false;
 		state.showRightPants = false;
+	}
+
+	@Inject(
+		method = "setupRotations(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;FF)V",
+		at = @At("TAIL"))
+	private void spacecraft$leanInFlight(AvatarRenderState state, PoseStack poseStack, float bodyRot, float entityScale, CallbackInfo ci) {
+		FlightMotion.Pose flight = state.getData(JetpackPose.KEY);
+		if (flight != null) {
+			JetpackPose.lean(flight, poseStack);
+		}
 	}
 
 	/** Détails visibles à cette distance, longue-vue et zoom des caméras du mod compris (K1 : le champ de la caméra les contient). */

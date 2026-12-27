@@ -7,8 +7,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Disposition des boutons du panneau sur sa face avant, calquée sur le modèle rendu (logique pure, testée en JUnit contre le
- * blockstate généré et la rotation vanilla des modèles). Texture {@code button_panel_front} (16 × 16 pixels, origine en haut à
- * gauche, vue de face ; {@code tools/gen_textures.py}) : quatre boutons carrés de {@value #BUTTON_PX} pixels, coins
+ * blockstate généré et la rotation vanilla des modèles). « Texture » : le dessin de la face avant (16 × 16 pixels, origine en haut à
+ * gauche, vue de face ; touches du modèle en relief {@code template_button_panel_000}) : quatre boutons carrés de {@value #BUTTON_PX} pixels, coins
  * haut-gauche en (3, 3), (9, 3), (3, 9) et (9, 9) : 0 en haut à gauche, 1 en haut à droite, 2 en bas à gauche, 3 en bas à
  * droite. Un point ne désigne un bouton que sur la face avant (à {@value #DEPTH_TOLERANCE} bloc près) et dans le carré du
  * bouton élargi de {@value #MARGIN_PX} pixel : le liseré du panneau et la séparation entre les boutons ne désignent rien.

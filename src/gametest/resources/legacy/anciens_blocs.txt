@@ -1,0 +1,36 @@
+large_cargo_container @0, 1, 0 Block{spacecraft:large_cargo_container}[build_stage=complete,facing=west,roll=0]
+   null {Items:[{Slot:0b,count:64,id:"spacecraft:steel_plate"},{Slot:17b,count:3,id:"minecraft:diamond"},{Slot:53b,count:11,id:"spacecraft:computer"}],custom_name:"Vieux large_cargo_container",enabled:1b,groups:["Anciens"],placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+oxygen_tank @2, 1, 0 Block{spacecraft:oxygen_tank}[build_stage=complete,facing=up,roll=2]
+   null {custom_name:"Vieux oxygen_tank",enabled:0b,groups:["Anciens"],litres:12345.0d,placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+hydrogen_tank @4, 1, 0 Block{spacecraft:hydrogen_tank}[build_stage=complete,facing=down,roll=2]
+   null {custom_name:"Vieux hydrogen_tank",enabled:1b,groups:["Anciens"],litres:43210.0d,placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+oxygen_hydrogen_generator @6, 1, 0 Block{spacecraft:oxygen_hydrogen_generator}[build_stage=complete,facing=north,roll=3]
+   null {Items:[{Slot:0b,count:37,id:"minecraft:ice"}],custom_name:"Vieux oxygen_hydrogen_generator",enabled:1b,groups:["Anciens"],hydrogen:222.0d,ice_reserve:0.35d,oxygen:111.0d,placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+hydrogen_engine @8, 1, 0 Block{spacecraft:hydrogen_engine}[build_stage=damaged,facing=south,roll=3]
+   ConstructionState[mounted=9, integrity=472.80002] {custom_name:"Vieux hydrogen_engine",enabled:1b,groups:["Anciens"],hydrogen:640.0d,placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+solar_panel @10, 1, 0 Block{spacecraft:solar_panel}[build_stage=complete,orientation=north_down]
+   null {custom_name:"Vieux solar_panel",enabled:0b,groups:["Anciens"],placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+advanced_solar_panel @0, 1, 2 Block{spacecraft:advanced_solar_panel}[build_stage=complete,orientation=down_north]
+   null {custom_name:"Vieux advanced_solar_panel",enabled:1b,groups:["Anciens"],placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+medical_room @2, 1, 2 Block{spacecraft:medical_room}[build_stage=complete,facing=east,roll=1]
+   null {custom_name:"Vieux medical_room",enabled:1b,groups:["Anciens"],placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+beacon @4, 1, 2 Block{spacecraft:beacon}[build_stage=complete,facing=south,roll=1]
+   null {custom_name:"Vieux beacon",enabled:1b,groups:["Anciens"],last_powered:0b,placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien",range:750}
+antenna @6, 1, 2 Block{spacecraft:antenna}[build_stage=complete,facing=north,roll=0]
+   null {custom_name:"Vieux antenna",enabled:1b,groups:["Anciens"],last_powered:0b,placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien",range:750}
+ship_drill @8, 1, 2 Block{spacecraft:ship_drill}[build_stage=partial,facing=east,roll=2]
+   ConstructionState[mounted=5, integrity=360.0] {Items:[{Slot:0b,count:20,id:"minecraft:cobblestone"}],continuous:1b,custom_name:"Vieux ship_drill",enabled:1b,groups:["Anciens"],placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+ship_welder @10, 1, 2 Block{spacecraft:ship_welder}[build_stage=complete,facing=east,roll=3]
+   null {Items:[{Slot:0b,count:20,id:"spacecraft:steel_plate"}],continuous:1b,custom_name:"Vieux ship_welder",enabled:1b,groups:["Anciens"],placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+ship_grinder @0, 1, 4 Block{spacecraft:ship_grinder}[build_stage=complete,facing=west,roll=3]
+   null {Items:[{Slot:0b,count:20,id:"spacecraft:steel_plate"}],continuous:1b,custom_name:"Vieux ship_grinder",enabled:1b,groups:["Anciens"],placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+missile_launcher @2, 1, 4 Block{spacecraft:missile_launcher}[build_stage=damaged,facing=up,roll=1]
+   ConstructionState[mounted=10, integrity=496.80002] {Items:[{Slot:0b,count:2,id:"spacecraft:missile"}],continuous:1b,custom_name:"Vieux missile_launcher",enabled:0b,groups:["Anciens"],placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}
+gatling_turret @4, 1, 4 Block{spacecraft:gatling_turret}[build_stage=complete,facing=east,roll=0]
+   null {Items:[{Slot:0b,count:2,id:"spacecraft:gatling_ammo"}],custom_name:"Vieux gatling_turret",enabled:1b,groups:["Anciens"],pitch:0.0f,placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien",range:42.0d,target_players:1b,target_ships:1b,yaw:0.0f}
+missile_turret @6, 1, 4 Block{spacecraft:missile_turret}[build_stage=complete,facing=south,roll=2]
+   null {Items:[{Slot:0b,count:2,id:"spacecraft:missile"}],custom_name:"Vieux missile_turret",enabled:1b,groups:["Anciens"],pitch:0.0f,placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien",range:42.0d,target_players:1b,target_ships:1b,yaw:0.0f}
+landing_gear @8, 1, 4 Block{spacecraft:landing_gear}[build_stage=frame,facing=west,roll=1]
+   - -
+piston @10, 1, 4 Block{spacecraft:piston}[build_stage=complete,facing=up,roll=3]
+   null {custom_name:"Vieux piston",enabled:0b,groups:["Anciens"],joint:{auto_head:0b,effort:0.5d,locked:1b,lower:0.25d,mode:"velocity",rate:0.0d,target:0.0d,upper:1.5d,value:0.0d,velocity:0.75d},placer:[I;1523453050,16384,-2147483648,48],placer_name:"Ancien"}

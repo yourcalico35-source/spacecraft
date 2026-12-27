@@ -1,5 +1,6 @@
 package com.spacecraft.content.blockentity.life;
 
+import com.spacecraft.content.block.FacingRollBlock;
 import com.spacecraft.content.block.life.GravityGeneratorBlock;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.menu.GravityGeneratorMenu;
@@ -8,6 +9,11 @@ import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.power.PowerConsumer;
 import com.spacecraft.grid.power.PowerPriority;
 import com.spacecraft.grid.power.SuppliedPower;
+import com.spacecraft.logic.config.ConfigField;
+import com.spacecraft.logic.config.ConfigSchema;
+import com.spacecraft.logic.config.ConfigValue;
+import com.spacecraft.logic.config.Configurable;
+import com.spacecraft.logic.config.CopyableSettings;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.grid.ShipGravityFields;
@@ -16,6 +22,8 @@ import com.spacecraft.space.EntityGravity;
 import com.spacecraft.space.gravity.ArtificialGravity;
 import com.spacecraft.space.gravity.ArtificialGravityIndex;
 import com.spacecraft.space.gravity.GravityFieldSpec;
+import com.spacecraft.space.gravity.GravityPull;
+import java.util.List;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -49,21 +57,48 @@ import org.jspecify.annotations.Nullable;
  * (joueurs, créatures, objets, projectiles), à bord ou non, dans la direction du bas du générateur ; au plus
  * {@link ShipGravityFields#MAX_FIELDS} champs actifs par vaisseau, les générateurs au-delà restent inactifs, sans demande d'énergie
  * ({@link Status#TOO_MANY_FIELDS}). Jamais sur les vaisseaux eux-mêmes.
+ *
+ * <p>Deux angles inclinent l'attraction par rapport au bloc ({@link GravityPull}, §22), 0° par défaut. Ils sont dans le repère du bloc :
+ * face et roulis tournent avec la grille (assemblage, désassemblage, fusion), donc l'attraction aussi, sans rien à convertir.
+ *
+ * <p>Ses réglages sont aussi des champs de l'écran générique ({@link Configurable}, mêmes bornes que les boutons de son menu), et
+ * se copient d'un générateur à l'autre.
  */
-public class GravityGeneratorBlockEntity extends SEBlockEntity implements PowerConsumer, ExtendedMenuProvider<GravityGeneratorMenu.Target> {
+public class GravityGeneratorBlockEntity extends SEBlockEntity implements PowerConsumer, Configurable,
+	ExtendedMenuProvider<GravityGeneratorMenu.Target> {
 	private static final String HX = "hx";
 	private static final String HY = "hy";
 	private static final String HZ = "hz";
 	private static final String STRENGTH = "strength";
+	private static final String TILT_FORWARD = "tilt_forward";
+	private static final String TILT_SIDE = "tilt_side";
 	/** Donnée de mise à jour seulement (dérivée, jamais sauvegardée) : champ actif. */
 	private static final String ACTIVE = "active";
 	/** Pas de réglage de l'intensité (g). */
 	public static final float STRENGTH_STEP = 0.05F;
+	/** Pas de réglage d'un angle (degrés), et avec Maj. */
+	public static final int TILT_STEP = 5;
+	public static final int TILT_BIG_STEP = 15;
+
+	/** Demi-côtés du champ (blocs, axes de la grille), intensité (g), puis inclinaisons vers l'avant et la droite du bloc (degrés). */
+	public static final int FIELD_HALF_X = ConfigSchema.FIRST_BLOCK_FIELD;
+	public static final int FIELD_HALF_Y = FIELD_HALF_X + 1;
+	public static final int FIELD_HALF_Z = FIELD_HALF_X + 2;
+	public static final int FIELD_STRENGTH = FIELD_HALF_X + 3;
+	public static final int FIELD_TILT_FORWARD = FIELD_HALF_X + 4;
+	public static final int FIELD_TILT_SIDE = FIELD_HALF_X + 5;
+	private static final CopyableSettings COPYABLE = CopyableSettings.own(List.of(FIELD_HALF_X, FIELD_HALF_Y, FIELD_HALF_Z, FIELD_STRENGTH,
+		FIELD_TILT_FORWARD, FIELD_TILT_SIDE));
 
 	private int hx = BlockDefinitions.GRAVITY_DEFAULT_HALF_X;
 	private int hy = BlockDefinitions.GRAVITY_DEFAULT_HALF_Y;
 	private int hz = BlockDefinitions.GRAVITY_DEFAULT_HALF_Z;
 	private float strength = 1.0F;
+	/** Inclinaison de l'attraction par rapport au bloc (degrés, ]−180, 180]) : vers son avant, vers sa droite. */
+	private int tiltForward;
+	private int tiltSide;
+	/** Attraction de ces réglages, refaite quand ils changent ou que le bloc est tourné ({@link #pull}). */
+	private GravityPull pull = GravityPull.straight(Direction.DOWN);
 	/** Côté client : état actif reçu ; côté serveur : état publié au dernier tick. */
 	private boolean active;
 	/** Serveur, à bord : le plafond de champs actifs du vaisseau est atteint, ce générateur reste inactif. */
@@ -74,11 +109,14 @@ public class GravityGeneratorBlockEntity extends SEBlockEntity implements PowerC
 	private @Nullable ShipEntity publishedShip;
 
 	/**
-	 * État affiché par l'écran. {@code NO_EFFECT_OUTSIDE_SHIP} : couché ou retourné dans le monde, où seule la gravité vers le bas agit.
-	 * {@code CANCELLED} : gravité naturelle de 0,5 g ou plus, le champ est nul ; {@code ATTENUATED} : en dessous, il est seulement affaibli.
+	 * État affiché par l'écran. {@code NO_EFFECT_OUTSIDE_SHIP} : dans le monde, où seule la gravité vers le bas agit, il tire à l'horizontale
+	 * ou vers le haut ; {@code PARTIAL_OUTSIDE_SHIP} : il tire de biais, seule sa part vers le bas agit.
+	 * {@code CANCELLED} : gravité naturelle de 0,5 g ou plus, le champ est nul ; {@code ATTENUATED} : en dessous, il est seulement affaibli ;
+	 * {@code PARTIAL_ATTENUATED} : affaibli, et de biais dans le monde.
 	 */
 	public enum Status {
-		ACTIVE, OFF, UNPOWERED, ATTENUATED, NO_EFFECT_OUTSIDE_SHIP, NOT_FUNCTIONAL, TOO_MANY_FIELDS, CANCELLED;
+		ACTIVE, OFF, UNPOWERED, ATTENUATED, NO_EFFECT_OUTSIDE_SHIP, NOT_FUNCTIONAL, TOO_MANY_FIELDS, CANCELLED,
+		PARTIAL_OUTSIDE_SHIP, PARTIAL_ATTENUATED;
 
 		public static Status byOrdinal(int ordinal) {
 			Status[] values = values();
@@ -97,6 +135,10 @@ public class GravityGeneratorBlockEntity extends SEBlockEntity implements PowerC
 				case GravityGeneratorMenu.DATA_DEMAND -> (int) Math.round(demandWhenOn() * 10000.0);
 				case GravityGeneratorMenu.DATA_STATUS -> status().ordinal();
 				case GravityGeneratorMenu.DATA_ON_SHIP -> isHosted() ? 1 : 0;
+				case GravityGeneratorMenu.DATA_ORIENTATION -> FacingRollBlock.orientation(getBlockState()).ordinal();
+				case GravityGeneratorMenu.DATA_TILT_FORWARD -> tiltForward;
+				case GravityGeneratorMenu.DATA_TILT_SIDE -> tiltSide;
+				case GravityGeneratorMenu.DATA_SHARE -> sharePercent();
 				default -> 0;
 			};
 		}
@@ -154,7 +196,17 @@ public class GravityGeneratorBlockEntity extends SEBlockEntity implements PowerC
 
 	/** Spécification courante du champ (repère de la grille). */
 	public GravityFieldSpec spec() {
-		return new GravityFieldSpec(gridPos(), GravityGeneratorBlock.down(getBlockState()), hx, hy, hz, effectiveStrength(), active);
+		return new GravityFieldSpec(gridPos(), pull(), hx, hy, hz, effectiveStrength(), active);
+	}
+
+	/** Attraction du bloc tel qu'il est tourné, inclinée par ses réglages. */
+	private GravityPull pull() {
+		Direction down = GravityGeneratorBlock.down(getBlockState());
+		Direction forward = GravityGeneratorBlock.forward(getBlockState());
+		if (!pull.is(down, forward, tiltForward, tiltSide)) {
+			pull = GravityPull.of(down, forward, tiltForward, tiltSide);
+		}
+		return pull;
 	}
 
 	@Override
@@ -222,14 +274,36 @@ public class GravityGeneratorBlockEntity extends SEBlockEntity implements PowerC
 		if (!active) {
 			return Status.UNPOWERED;
 		}
-		double attenuation = level != null ? ArtificialGravity.attenuation(naturalFactor()) : 1.0;
+		double attenuation = attenuation();
 		if (attenuation == 0.0) {
 			return Status.CANCELLED;
 		}
-		if (!isHosted() && GravityGeneratorBlock.down(getBlockState()) != Direction.DOWN) {
+		double downShare = downShare();
+		if (downShare <= 0.0) {
 			return Status.NO_EFFECT_OUTSIDE_SHIP;
 		}
+		if (downShare < 1.0) {
+			return attenuation < 1.0 ? Status.PARTIAL_ATTENUATED : Status.PARTIAL_OUTSIDE_SHIP;
+		}
 		return attenuation < 1.0 ? Status.ATTENUATED : Status.ACTIVE;
+	}
+
+	/**
+	 * Part de l'intensité réglée qui agit vraiment (%), atténuation par la gravité naturelle comprise : dans le monde, seulement vers le bas.
+	 * 100 veut dire « entière » et 0 « aucune », jamais « presque ».
+	 */
+	public int sharePercent() {
+		double share = attenuation() * downShare();
+		return share <= 0.0 ? 0 : share >= 1.0 ? 100 : Mth.clamp((int) Math.round(100.0 * share), 1, 99);
+	}
+
+	private double attenuation() {
+		return level != null ? ArtificialGravity.attenuation(naturalFactor()) : 1.0;
+	}
+
+	/** Part de l'attraction qui compte : entière à bord, celle vers le bas dans le monde. */
+	private double downShare() {
+		return isHosted() ? 1.0 : pull().downShare();
 	}
 
 	private double naturalFactor() {
@@ -243,7 +317,8 @@ public class GravityGeneratorBlockEntity extends SEBlockEntity implements PowerC
 
 	/**
 	 * Bouton du menu : 0 marche/arrêt ; 1 à 6 demi-côtés x, y, z ± 1 (bornés à [1, 32]) ; 7 et 8 intensité ± 0,05 (monde
-	 * [0, 1] : un champ du monde ne pousse jamais vers le haut ; à bord [−1, 1]). Faux pour un identifiant inconnu.
+	 * [0, 1] : un champ du monde ne pousse jamais vers le haut ; à bord [−1, 1]) ; 9 à 12 inclinaisons avant puis droite ∓ 5°, 13 à 16 les
+	 * mêmes ∓ 15°, 17 les deux à 0°. Faux pour un identifiant inconnu.
 	 */
 	public boolean applyButton(int button) {
 		int max = BlockDefinitions.GRAVITY_GENERATOR.maxHalfExtent();
@@ -260,6 +335,15 @@ public class GravityGeneratorBlockEntity extends SEBlockEntity implements PowerC
 				float step = button == 7 ? -STRENGTH_STEP : STRENGTH_STEP;
 				strength = Mth.clamp(Math.round((strength + step) * 20.0F) / 20.0F, min, 1.0F);
 			}
+			case 9 -> setTilt(tiltForward - TILT_STEP, tiltSide);
+			case 10 -> setTilt(tiltForward + TILT_STEP, tiltSide);
+			case 11 -> setTilt(tiltForward, tiltSide - TILT_STEP);
+			case 12 -> setTilt(tiltForward, tiltSide + TILT_STEP);
+			case 13 -> setTilt(tiltForward - TILT_BIG_STEP, tiltSide);
+			case 14 -> setTilt(tiltForward + TILT_BIG_STEP, tiltSide);
+			case 15 -> setTilt(tiltForward, tiltSide - TILT_BIG_STEP);
+			case 16 -> setTilt(tiltForward, tiltSide + TILT_BIG_STEP);
+			case GravityGeneratorMenu.BUTTON_STRAIGHTEN -> setTilt(0, 0);
 			default -> {
 				return false;
 			}
@@ -279,8 +363,77 @@ public class GravityGeneratorBlockEntity extends SEBlockEntity implements PowerC
 		setChanged();
 	}
 
+	/** Inclinaison réglée directement (tests, commandes) : degrés vers l'avant et vers la droite du bloc, ramenés dans un tour. */
+	public void configureTilt(int forward, int side) {
+		setTilt(forward, side);
+		setChanged();
+	}
+
+	/** Un tour complet n'a pas de butée : après 180° vient −175°. */
+	private void setTilt(int forward, int side) {
+		tiltForward = GravityPull.wrap(forward);
+		tiltSide = GravityPull.wrap(side);
+	}
+
 	public boolean isActive() {
 		return active;
+	}
+
+	@Override
+	public ConfigSchema schema() {
+		int max = BlockDefinitions.GRAVITY_GENERATOR.maxHalfExtent();
+		return ConfigSchema.of(
+			ConfigField.number(FIELD_HALF_X, "gui.spacecraft.gravity.half_x", 1, max, 1),
+			ConfigField.number(FIELD_HALF_Y, "gui.spacecraft.gravity.half_y", 1, max, 1),
+			ConfigField.number(FIELD_HALF_Z, "gui.spacecraft.gravity.half_z", 1, max, 1),
+			ConfigField.number(FIELD_STRENGTH, "gui.spacecraft.gravity.strength_g", isHosted() ? -1.0 : 0.0, 1.0, 0.05),
+			ConfigField.number(FIELD_TILT_FORWARD, "gui.spacecraft.gravity.tilt_forward_deg", -180, 180, TILT_STEP),
+			ConfigField.number(FIELD_TILT_SIDE, "gui.spacecraft.gravity.tilt_side_deg", -180, 180, TILT_STEP));
+	}
+
+	@Override
+	public boolean configure(ServerPlayer player, int fieldId, ConfigValue value) {
+		if (!(value instanceof ConfigValue.Num num)) {
+			return false;
+		}
+		int whole = (int) Math.round(num.value());
+		int oldX = hx;
+		int oldY = hy;
+		int oldZ = hz;
+		float oldStrength = strength;
+		int oldForward = tiltForward;
+		int oldSide = tiltSide;
+		switch (fieldId) {
+			case FIELD_HALF_X -> configure(whole, hy, hz, strength, isEnabled());
+			case FIELD_HALF_Y -> configure(hx, whole, hz, strength, isEnabled());
+			case FIELD_HALF_Z -> configure(hx, hy, whole, strength, isEnabled());
+			case FIELD_STRENGTH -> configure(hx, hy, hz, Math.round(num.value() * 20.0) / 20.0F, isEnabled());
+			case FIELD_TILT_FORWARD -> configureTilt(whole, tiltSide);
+			case FIELD_TILT_SIDE -> configureTilt(tiltForward, whole);
+			default -> {
+				return false;
+			}
+		}
+		return hx != oldX || hy != oldY || hz != oldZ || strength != oldStrength || tiltForward != oldForward || tiltSide != oldSide;
+	}
+
+	@Override
+	public @Nullable ConfigValue configValue(int fieldId) {
+		return switch (fieldId) {
+			case FIELD_HALF_X -> new ConfigValue.Num(hx);
+			case FIELD_HALF_Y -> new ConfigValue.Num(hy);
+			case FIELD_HALF_Z -> new ConfigValue.Num(hz);
+			// Au centième : le float 0,35 n'est pas le nombre 0,35 du pas de l'écran.
+			case FIELD_STRENGTH -> new ConfigValue.Num(Math.round(strength * 100.0) / 100.0);
+			case FIELD_TILT_FORWARD -> new ConfigValue.Num(tiltForward);
+			case FIELD_TILT_SIDE -> new ConfigValue.Num(tiltSide);
+			default -> null;
+		};
+	}
+
+	@Override
+	public CopyableSettings copyable() {
+		return COPYABLE;
 	}
 
 	@Override
@@ -311,6 +464,8 @@ public class GravityGeneratorBlockEntity extends SEBlockEntity implements PowerC
 		hz = Mth.clamp(input.getIntOr(HZ, BlockDefinitions.GRAVITY_DEFAULT_HALF_Z), 1, max);
 		float read = input.getFloatOr(STRENGTH, 1.0F);
 		strength = Float.isFinite(read) ? Mth.clamp(read, -1.0F, 1.0F) : 1.0F;
+		// Absents d'une sauvegarde d'avant ces réglages : aucune inclinaison.
+		setTilt(input.getIntOr(TILT_FORWARD, 0), input.getIntOr(TILT_SIDE, 0));
 		active = input.getBooleanOr(ACTIVE, false);
 		if (level != null && level.isClientSide() && !isRemoved() && !isHosted()) {
 			// Donnée de mise à jour reçue : le champ de l'index client suit.
@@ -325,9 +480,14 @@ public class GravityGeneratorBlockEntity extends SEBlockEntity implements PowerC
 		output.putInt(HY, hy);
 		output.putInt(HZ, hz);
 		output.putFloat(STRENGTH, strength);
+		output.putInt(TILT_FORWARD, tiltForward);
+		output.putInt(TILT_SIDE, tiltSide);
 	}
 
-	/** Copie de réglages sauvegardés, dimensions du champ (axes de la grille) tournées par {@code rotation} avec la grille. */
+	/**
+	 * Copie de réglages sauvegardés, dimensions du champ (axes de la grille) tournées par {@code rotation} avec la grille. Les angles, dans
+	 * le repère du bloc, sont gardés : c'est le bloc qui tourne.
+	 */
 	public static CompoundTag rotated(CompoundTag data, AxisRotation rotation) {
 		CompoundTag turned = data.copy();
 		BlockPos half = rotation.apply(data.getIntOr(HX, BlockDefinitions.GRAVITY_DEFAULT_HALF_X), data.getIntOr(HY, BlockDefinitions.GRAVITY_DEFAULT_HALF_Y),

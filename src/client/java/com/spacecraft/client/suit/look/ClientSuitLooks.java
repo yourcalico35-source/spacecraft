@@ -1,6 +1,8 @@
 package com.spacecraft.client.suit.look;
 
 import com.spacecraft.client.suit.ClientSuit;
+import com.spacecraft.client.suit.look.gui.SuitLookScreen;
+import com.spacecraft.client.suit.look.model.SuitModels;
 import com.spacecraft.network.payload.SetSuitLookPayload;
 import com.spacecraft.network.payload.SuitLookRefusedPayload;
 import com.spacecraft.registry.ModAttachments;
@@ -19,6 +21,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import org.jspecify.annotations.Nullable;
@@ -30,11 +34,13 @@ import org.jspecify.annotations.Nullable;
  */
 public final class ClientSuitLooks {
 	private static final float VISOR_SECONDS = 0.45F;
+	/** Le casque repliable met plus longtemps : ses plaques partent l'une après l'autre. */
+	private static final float FOLD_SECONDS = 1.3F;
 	private static final float FOG_SECONDS = 3.0F;
 	private static final float FLAME_SECONDS = 0.15F;
 	/** Ticks sans nouvelle retouche avant l'envoi : glisser sur la palette n'envoie que la couleur retenue. */
 	private static final int SEND_DELAY = 5;
-	/** Ticks d'attente de la réponse du serveur ; passé ce délai, la retouche est tenue pour perdue. */
+	/** Ticks d'attente de la réponse du serveur ; passé ce délai, la retouche est tenue pour refusée. */
 	private static final int CONFIRM_TIMEOUT = 100;
 	/** Ticks sans être vu avant d'oublier le mouvement d'un joueur (parti, trop loin). */
 	private static final int FORGET_AFTER = 100;
@@ -51,6 +57,8 @@ public final class ClientSuitLooks {
 	private static int refusedAt = -FORGET_AFTER;
 	private static boolean previewing;
 	private static byte previewStatus = SuitStatus.CALM;
+	/** Tests : ouverture (0 à 1) à laquelle toutes les visières restent arrêtées, le temps d'une capture ; NaN en jeu. */
+	public static float heldOpen = Float.NaN;
 
 	private ClientSuitLooks() {
 	}
@@ -61,10 +69,7 @@ public final class ClientSuitLooks {
 				helper.register(new SuitLayer(avatar));
 			}
 		});
-		ClientPlayNetworking.registerGlobalReceiver(SuitLookRefusedPayload.TYPE, (payload, context) -> {
-			dropDraft();
-			refusedAt = tick;
-		});
+		ClientPlayNetworking.registerGlobalReceiver(SuitLookRefusedPayload.TYPE, (payload, context) -> refuse(context.player()));
 		ClientTickEvents.END_CLIENT_TICK.register(ClientSuitLooks::endTick);
 		ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> client.execute(ClientSuitLooks::reset));
 	}
@@ -73,6 +78,15 @@ public final class ClientSuitLooks {
 		dropDraft();
 		LIVING.clear();
 		PREVIEW.restart();
+	}
+
+	/** Retouche perdue : l'écran de tenue le dit, ou la discussion s'il est déjà fermé (la salle médicale couvre la barre d'objets). */
+	private static void refuse(LocalPlayer player) {
+		dropDraft();
+		refusedAt = tick;
+		if (!(Minecraft.getInstance().gui.screen() instanceof SuitLookScreen)) {
+			player.sendSystemMessage(Component.translatable("gui.spacecraft.look.refused"));
+		}
 	}
 
 	private static void dropDraft() {
@@ -133,8 +147,11 @@ public final class ClientSuitLooks {
 				sendIn--;
 			} else if (sendIn == 0) {
 				send(draft);
-			} else if (draft.equals(player.getAttached(ModAttachments.SUIT_LOOK)) || ++waited > CONFIRM_TIMEOUT) {
+			} else if (draft.equals(player.getAttached(ModAttachments.SUIT_LOOK))) {
 				dropDraft();
+			} else if (++waited > CONFIRM_TIMEOUT) {
+				// Un serveur en 0.3.0 ne connaît pas le casque repliable : il répond par une autre tenue, sans refuser.
+				refuse(player);
 			}
 		}
 		listen(minecraft.level);
@@ -196,17 +213,28 @@ public final class ClientSuitLooks {
 		return status == null ? SuitStatus.CALM : status;
 	}
 
-	/** Souffle d'air des visières qui s'ouvrent ou se ferment, pour soi et pour les joueurs du niveau ; un joueur qui arrive est muet. */
+	private static SoundEvent sound(SuitLook look, boolean closed) {
+		if (SuitModels.foldsHelmet(look)) {
+			return closed ? ModSounds.HELMET_UNFOLD : ModSounds.HELMET_FOLD;
+		}
+		return closed ? ModSounds.VISOR_CLOSE : ModSounds.VISOR_OPEN;
+	}
+
+	/**
+	 * Souffle d'air des visières qui s'ouvrent ou se ferment, ou cliquetis du casque repliable, pour soi et pour les joueurs du niveau ; un
+	 * joueur qui arrive est muet.
+	 */
 	private static void listen(ClientLevel level) {
 		for (Player player : level.players()) {
-			if (!of(player).enabled() || player.isInvisible() || player.isSpectator()) {
+			SuitLook look = of(player);
+			if (!look.enabled() || player.isInvisible() || player.isSpectator()) {
 				continue;
 			}
 			Living living = living(player);
 			boolean closed = SuitStatus.helmetClosed(status(player));
 			if (living.heardAt == tick - 1 && living.heardClosed != closed) {
-				level.playLocalSound(player.getX(), player.getEyeY(), player.getZ(), closed ? ModSounds.VISOR_CLOSE : ModSounds.VISOR_OPEN,
-					SoundSource.PLAYERS, 1.0F, 1.0F, false);
+				level.playLocalSound(player.getX(), player.getEyeY(), player.getZ(), sound(look, closed), SoundSource.PLAYERS, 1.0F, 1.0F,
+					false);
 			}
 			living.heardAt = tick;
 			living.heardClosed = closed;
@@ -237,10 +265,10 @@ public final class ClientSuitLooks {
 				open = target;
 				started = true;
 			}
-			open = approach(open, target, seconds / VISOR_SECONDS);
+			open = approach(open, target, seconds / (SuitModels.foldsHelmet(look) ? FOLD_SECONDS : VISOR_SECONDS));
 			fog = approach(fog, SuitStatus.fogged(status) ? 1.0F : 0.0F, seconds / FOG_SECONDS);
 			thrust = approach(thrust, SuitStatus.thrusting(status) ? 1.0F : 0.0F, seconds / FLAME_SECONDS);
-			return SuitRender.State.of(look, open * open * (3.0F - 2.0F * open), SuitStatus.oxygen(status), fog, thrust);
+			return SuitRender.State.of(look, Float.isNaN(heldOpen) ? open * open * (3.0F - 2.0F * open) : heldOpen, SuitStatus.oxygen(status), fog, thrust);
 		}
 
 		private static float approach(float from, float to, float step) {

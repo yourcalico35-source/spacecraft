@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_advanced_solar_panel_4x2x1_210",
+  "textures": {
+    "cells": "spacecraft:block/advanced_solar_panel_cells",
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/advanced_solar_panel_cells",
+    "rear": "spacecraft:block/advanced_solar_panel_rear",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/conveyor_junction"
+    "model": "spacecraft:block/conveyor_junction_item"
   }
 }

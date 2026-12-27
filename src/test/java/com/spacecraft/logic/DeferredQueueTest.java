@@ -271,6 +271,24 @@ class DeferredQueueTest {
 	}
 
 	@Test
+	void cancelledTargetNeverRuns() {
+		DeferredQueue<Entry> queue = new DeferredQueue<>(() -> 8);
+		DeferredQueue.Quota quota = quota("base", "x", false);
+		queue.offer("A", quota, new Entry("A", "x"));
+		queue.offer("B", quota, new Entry("B", "x"));
+		queue.beginBatch(false);
+		// Lot laissé au tick suivant, puis une seconde demande sur A.
+		queue.offer("A", quota, new Entry("A", "y"));
+		queue.cancel("A");
+		assertEquals(1, queue.size());
+		assertEquals(1, queue.groupSize("base"));
+		assertEquals(1, queue.ownerSize("x"));
+		assertEquals(DeferredQueue.Offer.ACCEPTED, queue.offer("A", quota, new Entry("A", "z")), "une demande d'après passe");
+		assertEquals(List.of(new Entry("B", "x"), new Entry("A", "z")), drain(queue));
+		assertEquals(0, queue.size());
+	}
+
+	@Test
 	void budgetPerConstructAndTick() {
 		ActionBudget budget = new ActionBudget();
 		for (int i = 0; i < 3; i++) {

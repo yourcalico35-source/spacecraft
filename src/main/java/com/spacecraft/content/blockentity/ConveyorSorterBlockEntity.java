@@ -21,9 +21,11 @@ import com.spacecraft.logic.config.ConfigField;
 import com.spacecraft.logic.config.ConfigSchema;
 import com.spacecraft.logic.config.ConfigValue;
 import com.spacecraft.logic.config.Configurable;
+import com.spacecraft.logic.config.CopiedExtra;
 import com.spacecraft.logic.config.CopyableSettings;
 import com.spacecraft.registry.ModBlockEntities;
 import java.util.List;
+import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -42,15 +44,17 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Trieur de convoyeurs ({@link ConveyorSorterBlock}) : liste blanche de {@value SorterFilter#SIZE} objets fantômes ({@link SorterFilter},
- * sauvegardée sous {@value SorterFilter#KEY}). Tous les {@link BlockDefinitions#CONVEYOR_INTERVAL} ticks, en service, alimenté et avec
- * un filtre non vide, il fait passer de son arrière vers son avant au plus {@link BlockDefinitions#SORTER_ITEMS_PER_CYCLE} objets du
- * filtre (× satisfaction électrique, au moins 1) : {@link ConveyorNetwork#moveTo}, avec lui-même pour acteur (droits d'échange). Les
+ * Trieur de convoyeurs ({@link ConveyorSorterBlock}) : liste de {@value SorterFilter#SIZE} objets fantômes à laisser passer (liste
+ * blanche, défaut) ou à bloquer (liste noire), sauvegardée avec son sens ({@link SorterFilter}). Tous les {@link
+ * BlockDefinitions#CONVEYOR_INTERVAL} ticks, en service, alimenté et avec un filtre qui laisse passer quelque chose, il fait passer de
+ * son arrière vers son avant au plus {@link BlockDefinitions#SORTER_ITEMS_PER_CYCLE} objets permis par le filtre (× satisfaction
+ * électrique, au moins 1) : {@link ConveyorNetwork#moveTo}, avec lui-même pour acteur (droits d'échange). Ce que
+ * les cargos de l'avant refusent part vers les connecteurs en mode Éjecter à leur propre débit, sans compter dans ce plafond. Les
  * deux côtés sont les réseaux des voisins reliés à ses ports (vues combinées à travers les connecteurs verrouillés comprises) ; même
  * réseau des deux côtés : boucle, rien ne bouge.
  *
- * <p><b>Demandes des assembleurs</b> ({@link ConveyorGate}) : alimenté, il laisse aussi passer, dans les deux sens, les ingrédients de son
- * filtre que réclame la file d'une machine, qui les prend directement dans les cargos triés. Réglage {@value #REQUESTS_KEY} (sauvegardé,
+ * <p><b>Demandes des assembleurs</b> ({@link ConveyorGate}) : alimenté, il laisse aussi passer, dans les deux sens, les ingrédients permis
+ * par son filtre que réclame la file d'une machine, qui les prend directement dans les cargos triés. Réglage {@value #REQUESTS_KEY} (sauvegardé,
  * <b>actif par défaut</b>), dans son écran, l'écran générique, le terminal et les programmes ; sans lui, aucune demande ne passe.
  *
  * <p><b>Jamais un {@code Container} ni un {@code ConveyorEndpoint}</b> : les fantômes ne sont pas des objets réels (ni entonnoir, ni
@@ -61,8 +65,13 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 	ActionGate {
 	public static final String REQUESTS_KEY = "requests";
 	public static final int FIELD_REQUESTS = ConfigSchema.FIRST_BLOCK_FIELD;
-	private static final ConfigSchema SCHEMA = ConfigSchema.of(ConfigField.bool(FIELD_REQUESTS, "gui.spacecraft.config.sorter.requests"));
-	private static final CopyableSettings COPYABLE = new CopyableSettings(List.of(FIELD_REQUESTS), List.of());
+	/** Sens de la liste : 0 laisser passer (liste blanche), 1 bloquer (liste noire). */
+	public static final int FIELD_BLACKLIST = ConfigSchema.FIRST_BLOCK_FIELD + 1;
+	private static final ConfigSchema SCHEMA = ConfigSchema.of(ConfigField.bool(FIELD_REQUESTS, "gui.spacecraft.config.sorter.requests"),
+		ConfigField.choice(FIELD_BLACKLIST, "gui.spacecraft.config.sorter.list", List.of("gui.spacecraft.sorter.allow", "gui.spacecraft.sorter.block")));
+	/** La liste d'objets et son sens sont propres à chaque trieur d'une grille : « Coller » seulement, jamais « Appliquer à tous ». */
+	private static final CopyableSettings COPYABLE = new CopyableSettings(List.of(FIELD_REQUESTS), List.of(FIELD_BLACKLIST),
+		List.of("gui.spacecraft.config.copy.filter"), "gui.spacecraft.config.paste_sorter");
 	/** Objets passés depuis moins de tant de ticks : propriété {@code active}, état « Tri en cours ». */
 	public static final int ACTIVE_TICKS = 20;
 	private static final long NEVER = Long.MIN_VALUE;
@@ -119,6 +128,7 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 				case ConveyorSorterMenu.DATA_ENABLED -> isEnabled() ? 1 : 0;
 				case ConveyorSorterMenu.DATA_STATUS -> status().ordinal();
 				case ConveyorSorterMenu.DATA_REQUESTS -> requests ? 1 : 0;
+				case ConveyorSorterMenu.DATA_BLACKLIST -> filter.blacklist() ? 1 : 0;
 				default -> 0;
 			};
 		}
@@ -135,6 +145,8 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 	/** Laisse passer les demandes des assembleurs. */
 	private boolean requests = true;
 	private int conveyorCooldown;
+	/** La liste ne laissait rien passer au dernier tick : le trieur, même allumé, était au repos. */
+	private boolean atRest = true;
 	/** Curseur de reprise côté arrière ({@link ConveyorNetwork#moveTo}), transitoire. */
 	private int cursor;
 	private Outcome outcome = Outcome.NONE;
@@ -165,6 +177,15 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 	/** Vide le filtre ; vrai s'il contenait quelque chose. */
 	public boolean clearFilter() {
 		if (!filter.clear()) {
+			return false;
+		}
+		setChanged();
+		return true;
+	}
+
+	/** Bloque les objets de la liste (liste noire) ou ne laisse passer qu'eux (liste blanche) ; vrai si le réglage change. */
+	public boolean setBlacklist(boolean blacklist) {
+		if (!filter.setBlacklist(blacklist)) {
 			return false;
 		}
 		setChanged();
@@ -220,16 +241,25 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 	@Override
 	public @Nullable ConveyorNetwork across(ConveyorNetwork from, Item item) {
 		GridContext context = gridContext();
-		if (!requests || !isWorking() || !filter.contains(item) || context == null || supplied.get(context.level().getGameTime()) <= 0.0) {
+		if (!requests || !isWorking() || !filter.allows(item) || context == null || supplied.get(context.level().getGameTime()) <= 0.0) {
+			return null;
+		}
+		return otherSide(from);
+	}
+
+	@Override
+	public @Nullable ConveyorNetwork otherSide(ConveyorNetwork from) {
+		GridContext context = gridContext();
+		if (context == null || !isFunctional()) {
 			return null;
 		}
 		BlockState state = getBlockState();
 		ConveyorNetwork back = side(context, state, ConveyorSorterBlock.back(state));
 		ConveyorNetwork front = side(context, state, ConveyorSorterBlock.front(state));
-		if (back == front) {
+		if (back == null || front == null || back.sameAs(front)) {
 			return null;
 		}
-		return from == back ? front : from == front ? back : null;
+		return back.sameAs(from) ? front : front.sameAs(from) ? back : null;
 	}
 
 	// --- Énergie ----------------------------------------------------------------------------------------
@@ -239,16 +269,16 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 		return PowerPriority.FACTORY;
 	}
 
-	/** 2 kW en service avec un filtre non vide, rien sinon. */
+	/** 2 kW en service si le filtre laisse passer quelque chose, rien sinon. */
 	@Override
 	public double demand() {
-		return isWorking() && !filter.isEmpty() ? BlockDefinitions.CONVEYOR_SORTER.powerMW() : 0.0;
+		return isWorking() && !filter.blocksAll() ? BlockDefinitions.CONVEYOR_SORTER.powerMW() : 0.0;
 	}
 
-	/** Sans filtre, le trieur ne trie pas et ne demande jamais rien. */
+	/** Liste blanche vide : le trieur ne trie pas et ne demande jamais rien. */
 	@Override
 	public double maxDemand() {
-		return filter.isEmpty() ? 0.0 : BlockDefinitions.CONVEYOR_SORTER.powerMW();
+		return filter.blocksAll() ? 0.0 : BlockDefinitions.CONVEYOR_SORTER.powerMW();
 	}
 
 	@Override
@@ -262,6 +292,7 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 
 	@Override
 	public void serverTick(GridContext context) {
+		atRest = filter.blocksAll();
 		if (--conveyorCooldown > 0) {
 			return;
 		}
@@ -271,7 +302,7 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 
 	private Outcome cycle(GridContext context) {
 		lastMoved = 0;
-		if (!isWorking() || filter.isEmpty()) {
+		if (!isWorking() || filter.blocksAll()) {
 			return Outcome.NONE;
 		}
 		long now = context.level().getGameTime();
@@ -287,7 +318,10 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 			return Outcome.UNLINKED; // déjà rendu par obstacle(), écrit pour l'analyse de nullité
 		}
 		int budget = Math.max(1, (int) Math.floor(BlockDefinitions.SORTER_ITEMS_PER_CYCLE * satisfaction));
-		ConveyorNetwork.MoveResult result = back.moveTo(front, filter::matches, budget, BlockDefinitions.SORTER_MAX_REFUSALS, this, cursor);
+		int room = front.sinkRoom(this);
+		int ejectBudget = room == 0 ? 0 : Math.max(1, (int) Math.floor(room * satisfaction));
+		ConveyorNetwork.MoveResult result = back.moveTo(front, filter::matches, budget, ejectBudget, BlockDefinitions.SORTER_MAX_REFUSALS, this,
+			cursor);
 		cursor = result.cursor();
 		lastMoved = result.moved();
 		if (result.moved() > 0) {
@@ -313,14 +347,14 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 		}
 		BlockPos backPos = gridPos().relative(ConveyorSorterBlock.back(state));
 		BlockPos frontPos = gridPos().relative(ConveyorSorterBlock.front(state));
-		if (back == front || context.grid().ownConveyorNetwork(backPos) == context.grid().ownConveyorNetwork(frontPos)) {
+		if (back.sameAs(front) || context.grid().ownConveyorNetwork(backPos) == context.grid().ownConveyorNetwork(frontPos)) {
 			return Outcome.LOOP;
 		}
 		return null;
 	}
 
 	/**
-	 * État avant le premier cycle qui suit un réglage (filtre rempli, remise en marche, pose) : obstacles lus tout de suite, sans
+	 * État avant le premier cycle qui suit un réglage (filtre ouvert, remise en marche, pose) : obstacles lus tout de suite, sans
 	 * rien déplacer (la cadence d'un cycle par intervalle ne change pas), « rien à trier » sinon.
 	 */
 	private SorterStatus provisional() {
@@ -377,7 +411,7 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 		if (!isEnabled()) {
 			return SorterStatus.OFF;
 		}
-		if (filter.isEmpty()) {
+		if (filter.blocksAll()) {
 			return SorterStatus.EMPTY_FILTER;
 		}
 		if (active()) {
@@ -413,17 +447,45 @@ public class ConveyorSorterBlockEntity extends SEBlockEntity implements PowerCon
 
 	@Override
 	public boolean configure(ServerPlayer player, int fieldId, ConfigValue value) {
+		if (fieldId == FIELD_BLACKLIST) {
+			return value instanceof ConfigValue.Num num && setBlacklist(num.value() != 0.0);
+		}
 		return fieldId == FIELD_REQUESTS && value instanceof ConfigValue.Bool bool && setRequests(bool.value());
 	}
 
 	@Override
 	public @Nullable ConfigValue configValue(int fieldId) {
-		return fieldId == FIELD_REQUESTS ? new ConfigValue.Bool(requests) : null;
+		return switch (fieldId) {
+			case FIELD_REQUESTS -> new ConfigValue.Bool(requests);
+			case FIELD_BLACKLIST -> new ConfigValue.Num(filter.blacklist() ? 1 : 0);
+			default -> null;
+		};
 	}
 
 	@Override
 	public CopyableSettings copyable() {
 		return COPYABLE;
+	}
+
+	/** Les {@value SorterFilter#SIZE} objets de la liste, chacun à sa place ; jamais de vrais objets ({@link SorterFilter}). */
+	@Override
+	public CopiedExtra copyExtra() {
+		List<ItemStack> copied = IntStream.range(0, SorterFilter.SIZE).mapToObj(filter::get).toList();
+		return (player, target) -> {
+			boolean changed = false;
+			for (int slot = 0; slot < SorterFilter.SIZE; slot++) {
+				changed |= ((ConveyorSorterBlockEntity) target).setFilterSlot(slot, copied.get(slot));
+			}
+			return new CopiedExtra.Effect(changed, false);
+		};
+	}
+
+	/** Un trieur qui ne laissait rien passer est éteint : allumé, il partirait aussitôt, peut-être vers un connecteur qui détruit. */
+	@Override
+	public void settingsPasted() {
+		if (atRest && !filter.blocksAll()) {
+			setEnabled(false);
+		}
 	}
 
 	@Override

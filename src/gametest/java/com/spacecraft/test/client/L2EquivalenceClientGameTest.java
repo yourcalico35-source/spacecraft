@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Équivalence au bit près du levier L2 (docs/MULTICELL_L2_DESIGN.md §7), sur l'écran titre : un rechargement relève, pour chaque état
- * des blocs à empreinte, la cuisson vanilla de son couple (modèle, groupe) et le candidat L2 ({@link L2Reference}), puis
+ * des blocs à empreinte et des blocs d'une case en relief, la cuisson vanilla de son couple (modèle, groupe) et le candidat L2 ({@link L2Reference}), puis
  * <ul>
  *   <li>chaque couple recensé est comparé ({@link QuadEquivalence}) : 0 écart exigé ; chaque bloc à empreinte a au moins un couple ;</li>
  *   <li>avant de choisir le mode : {@link MultiCellBudget#checkLazyLoaded} (des états de bloc qui déclarent
@@ -132,9 +132,10 @@ public class L2EquivalenceClientGameTest implements FabricClientGameTest {
 		couples.addAll(states.values());
 		check(!couples.isEmpty(), "[L2] aucun couple relevé (mode " + mode + ") : plugin de référence inactif ?");
 
-		// Couverture : chaque bloc à empreinte a au moins un couple ; en mode « après », au moins un état L2 et aucune particule manquante.
-		List<Block> footprintBlocks = BuiltInRegistries.BLOCK.stream().filter(block -> block instanceof FootprintBlock).toList();
-		for (Block block : footprintBlocks) {
+		// Couverture : chaque bloc à empreinte, et chaque bloc d'une case en relief (un état L2 publié), a au moins un couple ; en mode « après », au moins un état L2 et aucune particule manquante.
+		List<Block> reliefBlocks = BuiltInRegistries.BLOCK.stream().filter(block -> block instanceof FootprintBlock
+			|| block.getStateDefinition().getPossibleStates().stream().anyMatch(state -> models.get(state) instanceof MultiCellPartModel)).toList();
+		for (Block block : reliefBlocks) {
 			String id = BuiltInRegistries.BLOCK.getKey(block).toString();
 			check(states.keySet().stream().anyMatch(state -> state.getBlock() == block), "[L2] " + id + " : aucun couple relevé (mode " + mode + ")");
 			if (after) {
@@ -220,9 +221,9 @@ public class L2EquivalenceClientGameTest implements FabricClientGameTest {
 		String fallback = after ? fallback(lazyGeometries) : "repli non testé (mode avant)";
 		long lazyCouples = lazyStates.stream().map(states::get).distinct().count();
 		SpaceCraft.LOGGER.info("[L2] équivalence (mode {}) : {} couples comparés / {} recensés ({} quads), 0 écart, dont {} couples d'états L2 ({} "
-			+ "états) ; {} géométries ({} quads d'identité), dont {} désignées par un état L2 et {} par des états restés vanilla {} ; {} blocs à "
-			+ "empreinte couverts ; {} ; {} ; {} ; {} ; {}", mode, compared, couples.size(), quads, lazyCouples, lazyStates.size(), geometries.size(),
-			identityQuads, lazyGeometries.size(), geometries.size() - lazyGeometries.size(), others, footprintBlocks.size(), emitted, negative,
+			+ "états) ; {} géométries ({} quads d'identité), dont {} désignées par un état L2 et {} par des états restés vanilla {} ; {} blocs en "
+			+ "relief couverts ; {} ; {} ; {} ; {} ; {}", mode, compared, couples.size(), quads, lazyCouples, lazyStates.size(), geometries.size(),
+			identityQuads, lazyGeometries.size(), geometries.size() - lazyGeometries.size(), others, reliefBlocks.size(), emitted, negative,
 			mutations, race, fallback);
 	}
 

@@ -9,7 +9,6 @@ import com.spacecraft.logic.terminal.TerminalHeader;
 import io.netty.buffer.Unpooled;
 import io.netty.handler.codec.DecoderException;
 import java.util.List;
-import java.util.Optional;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -58,7 +57,7 @@ class ReviewBoundsTest {
 	@Test
 	void terminalHeaderClipsLongLabels() {
 		String longName = "S:" + "Ω".repeat(400);
-		TerminalHeader header = new TerminalHeader(List.of(longName, "W:"), List.of("g".repeat(300)), false, Optional.empty(), -1);
+		TerminalHeader header = new TerminalHeader(List.of(longName, "W:"), List.of("g".repeat(300)), false, List.of(), -1);
 		assertEquals(CommonFields.NAME_MAX * 4, header.members().getFirst().length(), "libellé coupé à la borne du paquet");
 		assertEquals("W:", header.members().get(1));
 		assertEquals(CommonFields.GROUP_NAME_MAX * 4, header.groups().getFirst().length());

@@ -1,5 +1,9 @@
 package com.spacecraft.ship.collision;
 
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.PalettedContainer;
+import org.jspecify.annotations.Nullable;
+
 /**
  * Monde vu par les collisions vaisseau↔monde, en coordonnées de blocs monde. Les accès ne chargent jamais de
  * chunk (règle R5) : un chunk absent est « indisponible », ce qui se distingue de l'air.
@@ -30,6 +34,15 @@ public interface CollisionWorld extends ShapeSource {
 	 */
 	@Override
 	BlockBoxes boxesAt(int x, int y, int z);
+
+	/**
+	 * États de la section 16³ du bloc monde {@code (x, y, z)}, pour la relire d'un coup ({@link WorldRegionCache}) : sauf formes
+	 * dynamiques, ils doivent donner les mêmes boîtes que {@link #boxesAt}. Null si ce monde n'a pas de sections (mondes synthétiques) ou
+	 * si celle-ci n'est pas lisible (chunk indisponible, hors des limites verticales) : elle est alors lue case par case.
+	 */
+	default @Nullable PalettedContainer<BlockState> statesAt(int x, int y, int z) {
+		return null;
+	}
 
 	/**
 	 * Surface du bloc monde {@code (x, y, z)} pour les roues (WHEELS_DESIGN, « Gravité et environnements ») : neutre par défaut
@@ -67,7 +80,7 @@ public interface CollisionWorld extends ShapeSource {
 		 * Surface d'un état de bloc ({@code Block#getFriction}, {@code Block#getSpeedFactor}, propres au bloc) : une par bloc, gardée
 		 * (lue par roue et par sous-pas, sans allocation sur la glace, le slime, le sable des âmes ou le miel).
 		 */
-		public static Surface of(net.minecraft.world.level.block.state.BlockState state) {
+		public static Surface of(BlockState state) {
 			return BY_BLOCK.computeIfAbsent(state.getBlock(), block -> of(block.getFriction(), block.getSpeedFactor()));
 		}
 

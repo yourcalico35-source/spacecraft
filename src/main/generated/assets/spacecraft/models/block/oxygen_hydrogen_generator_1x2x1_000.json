@@ -1,0 +1,19 @@
+{
+  "parent": "spacecraft:block/template_oxygen_hydrogen_generator_1x2x1_000",
+  "textures": {
+    "cell": "spacecraft:block/oxygen_hydrogen_generator_cell",
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "hopper": "spacecraft:block/oxygen_hydrogen_generator_hopper",
+    "ice": "spacecraft:block/oxygen_hydrogen_generator_ice",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_copper": "spacecraft:block/se_copper",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_hazard": "spacecraft:block/se_hazard",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_port": "spacecraft:block/se_port"
+  }
+}

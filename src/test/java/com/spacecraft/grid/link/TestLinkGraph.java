@@ -20,6 +20,8 @@ final class TestLinkGraph implements LinkGraph<TestLinkGraph.Connector> {
 		TestGrid grid;
 		final BlockPos pos;
 		@Nullable Connector partner;
+		/** Articulation plutôt qu'amarrage. */
+		boolean joint;
 
 		Connector(TestGrid grid, BlockPos pos) {
 			this.grid = grid;
@@ -40,6 +42,13 @@ final class TestLinkGraph implements LinkGraph<TestLinkGraph.Connector> {
 		a.partner = b;
 		b.partner = a;
 		version++;
+	}
+
+	/** Base et tête d'une articulation : une même construction. */
+	void joint(Connector a, Connector b) {
+		link(a, b);
+		a.joint = true;
+		b.joint = true;
 	}
 
 	void unlink(Connector a) {
@@ -69,6 +78,11 @@ final class TestLinkGraph implements LinkGraph<TestLinkGraph.Connector> {
 	@Override
 	public @Nullable Connector partner(Connector connector) {
 		return connector.partner;
+	}
+
+	@Override
+	public boolean sameConstruction(Connector connector) {
+		return connector.joint;
 	}
 
 	@Override

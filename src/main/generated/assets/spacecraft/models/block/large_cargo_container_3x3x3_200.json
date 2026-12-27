@@ -1,0 +1,18 @@
+{
+  "parent": "spacecraft:block/template_large_cargo_container_3x3x3_200",
+  "textures": {
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "gear": "spacecraft:block/large_cargo_container_gear",
+    "leaf": "spacecraft:block/large_cargo_container_leaf",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_port": "spacecraft:block/se_port",
+    "skin": "spacecraft:block/large_cargo_container_skin",
+    "wall": "spacecraft:block/large_cargo_container_wall"
+  }
+}

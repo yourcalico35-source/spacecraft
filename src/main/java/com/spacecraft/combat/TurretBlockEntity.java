@@ -1,6 +1,5 @@
 package com.spacecraft.combat;
 
-import com.spacecraft.content.block.FacingRollBlock;
 import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.power.PowerConsumer;
@@ -14,6 +13,7 @@ import com.spacecraft.registry.ModBlockEntities;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.BiPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,33 +33,39 @@ import org.jspecify.annotations.Nullable;
  *       {@link PowerPriority#UTILITY}) ; sans énergie, elle ne cherche ni ne tire.</li>
  *   <li><b>Recherche</b> toutes les {@link WeaponSettings#turretSearchInterval} ticks (décalée par bloc) dans un rayon réglable
  *       de 16 à 1 000 blocs, 96 par défaut (gatling), ou de 16 à 2 000, 800 par défaut (lance-missiles) ({@link TurretTargeting}) ;
- *       la cible suivie est revalidée à chaque tick (vivante, à portée, tangage atteignable, filtres). Rien n'est chargé pour elle : une cible hors des
+ *       la cible suivie est revalidée à chaque tick (vivante, à portée, filtres) ; le centre passé sous la butée, elle laisse sa
+ *       place à une autre mieux placée ; seule, elle reste suivie. Rien n'est chargé pour elle : une cible hors des
  *       chunks chargés côté serveur (distance de vue autour des joueurs, tickets des vaisseaux en vol) est introuvable, et la
  *       tourelle elle-même ne tourne que dans la distance de simulation.</li>
  *   <li><b>Visée</b> dans le repère monde, vitesse de la bouche retranchée (une tourelle à bord d'un vaisseau en vol compense son
  *       propre mouvement) : interception exacte d'une balle ({@link TurretAim#intercept}) ou d'un missile qui accélère
  *       ({@link MissileGuidance#aimPoint} : 50 → 200 m/s), ramenée dans le repère de la monture ; tête tournée d'au plus
- *       {@code TURRET_TURN_RATE / 20} rad par tick et par axe, tangage de −10° à +90°.</li>
+ *       {@code TURRET_TURN_RATE / 20} rad par tick et par axe, tangage de la butée basse ({@link TurretGeometry#minPitch} : −10° pour une
+ *       tourelle d'une case, −43° ou −58° pour celle de 3 × 3 × 3 cases) à +90°.</li>
  *   <li><b>Tir</b> quand le canon est à moins de {@value #FIRE_TOLERANCE_DEGREES}° (gatling) ou
- *       {@value #MISSILE_FIRE_TOLERANCE_DEGREES}° (lance-missiles) de la direction voulue et que la ligne de vue depuis la bouche
- *       est libre (monde, autres vaisseaux, sa propre construction ; revérifiée toutes les 4 ticks, moins souvent au-delà de
+ *       {@value #MISSILE_FIRE_TOLERANCE_DEGREES}° (lance-missiles) de la direction voulue (en butée basse, le tir descend de cet écart au
+ *       plus sous le canon, jusqu'au point visé : {@link #lowestPitch}) et que la ligne de vue depuis la bouche
+ *       est libre (monde, autres vaisseaux, sa propre construction ; la tourelle de 3 × 3 × 3 cases regarde et tire depuis le bord de
+ *       son empreinte, {@link TurretGeometry} ; revérifiée toutes les 4 ticks, moins souvent au-delà de
  *       500 m, {@link #SIGHT_TICKS}) ; balles de la gatling ou missiles, qui parcourent au plus la portée réglée
- *       ({@link #shotRange}). Les missiles partent à tour de rôle des six tubes de la tête et suivent la cible verrouillée
+ *       ({@link #shotRange}). Les missiles partent à tour de rôle des six tubes de la tête ({@link TurretGeometry#tubes}) et suivent la cible verrouillée
  *       ({@link MissileEntity}, guidage léger) ; contre une entité, la salve est dosée ({@link #salvoAllows}).</li>
  *   <li><b>Synchronisation</b> : lacet et tangage aux clients ({@code TurretStatePayload}) toutes les 2 ticks en mouvement, et une
  *       fois par seconde au repos (nouveaux joueurs).</li>
  * </ul>
  * Tout se fait en fin de tick du niveau, après la physique ({@link WeaponService}) : pose finale du vaisseau porteur.
  * Réglages sauvegardés : portée ({@code range}, absente à la valeur par défaut de la tourelle : une tourelle gatling sauvegardée
- * avant le réglage jusqu'à 1 000 m se relit à 96 m ou à sa portée d'alors), joueurs ({@code target_players}), vaisseaux
- * ({@code target_ships}) ; orientation de la tête ({@code yaw}, {@code pitch}).
+ * avant le réglage jusqu'à 1 000 m se relit à 96 m ou à sa portée d'alors), mobs ({@code target_mobs}, écrite seulement coupée : une
+ * tourelle d'avant ce réglage les vise toujours), joueurs ({@code target_players}), vaisseaux ({@code target_ships}) ; orientation de la
+ * tête ({@code yaw}, {@code pitch}).
  */
 public class TurretBlockEntity extends AbstractWeaponBlockEntity implements PowerConsumer {
 	public static final int FIELD_RANGE = ConfigSchema.FIRST_BLOCK_FIELD;
 	public static final int FIELD_PLAYERS = ConfigSchema.FIRST_BLOCK_FIELD + 1;
 	public static final int FIELD_SHIPS = ConfigSchema.FIRST_BLOCK_FIELD + 2;
+	public static final int FIELD_MOBS = ConfigSchema.FIRST_BLOCK_FIELD + 3;
 	/** Tout se reporte d'une tourelle à l'autre : aucun de ces réglages ne dépend de sa place. */
-	private static final CopyableSettings COPYABLE = new CopyableSettings(List.of(FIELD_RANGE, FIELD_PLAYERS, FIELD_SHIPS), List.of());
+	private static final CopyableSettings COPYABLE = new CopyableSettings(List.of(FIELD_RANGE, FIELD_MOBS, FIELD_PLAYERS, FIELD_SHIPS), List.of());
 	public static final double MIN_RANGE = 16.0;
 	/** Portée maximale réglable de la tourelle gatling (m) : {@link BlockDefinitions#TURRET_MAX_RANGE}. */
 	public static final double MAX_RANGE = BlockDefinitions.TURRET_MAX_RANGE;
@@ -75,16 +81,17 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 	public static final double RANGE_STEP = 1.0;
 	public static final double RANGE_BUTTON_STEP = 10.0;
 	public static final String RANGE_KEY = "range";
+	public static final String MOBS_KEY = "target_mobs";
 	public static final String PLAYERS_KEY = "target_players";
 	public static final String SHIPS_KEY = "target_ships";
 	public static final String YAW_KEY = "yaw";
 	public static final String PITCH_KEY = "pitch";
 	/**
-	 * Hauteur du pivot de la tête au-dessus de la face de la monture (blocs) ; modèles {@code turret_head_part} et
-	 * {@code missile_turret_head_part} : 5/16.
+	 * Hauteur du pivot de la tête d'une tourelle d'une case au-dessus de la face de la monture (blocs) ; modèles
+	 * {@code turret_head_part} et {@code missile_turret_head_part} : 5/16. Celle de 3 × 3 × 3 cases : {@link TurretGeometry}.
 	 */
 	public static final double PIVOT_HEIGHT = 5.0 / 16.0;
-	/** Longueur des canons de la gatling depuis le pivot (blocs) : la bouche. */
+	/** Longueur des canons de la gatling d'une case depuis le pivot (blocs) : la bouche. */
 	public static final double BARREL_LENGTH = 1.0;
 	/** Bouche des tubes lance-missiles depuis le pivot (blocs) : face avant du caisson à 7/16, tubes (4/16 de côté) qui dépassent de 1,5/16. */
 	public static final double MISSILE_BARREL_LENGTH = 0.6;
@@ -95,13 +102,6 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 	 * pas pendant que la tête tourne encore (à 2 000 m, 0,5° vaut 17 m, que le guidage rattrape en moins d'une seconde).
 	 */
 	public static final double MISSILE_FIRE_TOLERANCE_DEGREES = 0.5;
-	/**
-	 * Centres des six tubes de la tête lance-missiles dans le plan de la bouche (blocs, vers la droite et le haut de la tête),
-	 * deux rangées de trois : modèle {@code template_missile_turret_head}. Les missiles en partent à tour de rôle.
-	 */
-	static final double[][] MISSILE_TUBES = {
-		{-4.0 / 16.0, 2.0 / 16.0}, {0.0, 2.0 / 16.0}, {4.0 / 16.0, 2.0 / 16.0},
-		{-4.0 / 16.0, -2.0 / 16.0}, {0.0, -2.0 / 16.0}, {4.0 / 16.0, -2.0 / 16.0}};
 	/** Horizon du calcul d'interception de la visée des missiles (s) : la portée maximale demande 10,2 s de vol. */
 	private static final double MISSILE_AIM_HORIZON = 30.0;
 	/** Synchronisation : en mouvement, toutes les 2 ticks au plus ; battement au repos. */
@@ -116,24 +116,23 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 	private static final double SIGHT_TICK_DISTANCE = 100.0;
 
 	/**
-	 * Réglages propres à une tourelle : bornes et valeur par défaut de la portée (et schéma de l'écran qui les porte), longueur
-	 * des canons (bouche), tolérance de tir.
+	 * Réglages propres à une tourelle, les mêmes aux deux tailles : bornes et valeur par défaut de la portée (et schéma de l'écran qui
+	 * les porte), tolérance de tir. Pivot et bouches : {@link TurretGeometry}.
 	 */
-	public record Profile(double minRange, double maxRange, double defaultRange, double barrelLength, double fireToleranceDegrees,
-		ConfigSchema schema) {
-		static Profile of(double maxRange, double defaultRange, double barrelLength, double fireToleranceDegrees) {
-			return new Profile(MIN_RANGE, maxRange, defaultRange, barrelLength, fireToleranceDegrees, ConfigSchema.of(
+	public record Profile(double minRange, double maxRange, double defaultRange, double fireToleranceDegrees, ConfigSchema schema) {
+		static Profile of(double maxRange, double defaultRange, double fireToleranceDegrees) {
+			return new Profile(MIN_RANGE, maxRange, defaultRange, fireToleranceDegrees, ConfigSchema.of(
 				ConfigField.number(FIELD_RANGE, "gui.spacecraft.turret.range", MIN_RANGE, maxRange, RANGE_STEP, RANGE_BUTTON_STEP),
+				ConfigField.bool(FIELD_MOBS, "gui.spacecraft.turret.target_mobs"),
 				ConfigField.bool(FIELD_PLAYERS, "gui.spacecraft.turret.target_players"),
 				ConfigField.bool(FIELD_SHIPS, "gui.spacecraft.turret.target_ships")));
 		}
 	}
 
-	/** Tourelle gatling : 16 à 1 000 m, 96 par défaut ; canons de 1 bloc ; tir à moins de 2°. */
-	public static final Profile GATLING_PROFILE = Profile.of(MAX_RANGE, DEFAULT_RANGE, BARREL_LENGTH, FIRE_TOLERANCE_DEGREES);
-	/** Tourelle lance-missiles : 16 à 2 000 m, 800 par défaut ; bouche à 0,6 bloc ; tir à moins de 0,5°. */
-	public static final Profile MISSILE_PROFILE = Profile.of(MISSILE_MAX_RANGE, MISSILE_DEFAULT_RANGE, MISSILE_BARREL_LENGTH,
-		MISSILE_FIRE_TOLERANCE_DEGREES);
+	/** Tourelle gatling : 16 à 1 000 m, 96 par défaut ; tir à moins de 2°. */
+	public static final Profile GATLING_PROFILE = Profile.of(MAX_RANGE, DEFAULT_RANGE, FIRE_TOLERANCE_DEGREES);
+	/** Tourelle lance-missiles : 16 à 2 000 m, 800 par défaut ; tir à moins de 0,5°. */
+	public static final Profile MISSILE_PROFILE = Profile.of(MISSILE_MAX_RANGE, MISSILE_DEFAULT_RANGE, MISSILE_FIRE_TOLERANCE_DEGREES);
 
 	/** Réglages de la tourelle de cette arme. */
 	public static Profile profile(WeaponKind kind) {
@@ -142,7 +141,9 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 
 	private final WeaponKind kind;
 	private final Profile profile;
+	private final TurretGeometry geometry;
 	private double range;
+	private boolean targetMobs = true;
 	private boolean targetPlayers;
 	private boolean targetShips;
 	private TurretAim.Angles angles = TurretAim.Angles.ZERO;
@@ -150,6 +151,8 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 	private final TurretTargeting.SightMemory sightMemory = new TurretTargeting.SightMemory();
 	private TurretTargeting.@Nullable Target target;
 	private boolean sightClear;
+	/** La cible suivie est assez haute pour le tir, là où elle est ou là où il la rejoindrait (dernier tick de combat). */
+	private boolean targetInReach;
 	private long sightTick = Long.MIN_VALUE;
 	private TurretAim.Angles sentAngles = new TurretAim.Angles(Double.NaN, Double.NaN);
 	private long sentTick = Long.MIN_VALUE;
@@ -164,15 +167,18 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 	private final List<MissileEntity> inFlight = new ArrayList<>();
 	/** Prochain tube à tirer (lance-missiles ; transitoire). */
 	private int nextTube;
+	/** Tube dont {@link #sightClear} dit la vue ; −1 : aucun encore, l'axe seul a été vérifié par la recherche. */
+	private int sightTube = -1;
 
 	public TurretBlockEntity(BlockPos pos, BlockState state) {
-		this(pos, state, state.getBlock() instanceof TurretBlock block ? block.kind() : WeaponKind.GATLING_TURRET);
+		this(pos, state, state.getBlock() instanceof WeaponHolder block ? block.kind() : WeaponKind.GATLING_TURRET);
 	}
 
 	private TurretBlockEntity(BlockPos pos, BlockState state, WeaponKind kind) {
 		super(ModBlockEntities.TURRET, pos, state, kind);
 		this.kind = kind;
 		this.profile = profile(kind);
+		this.geometry = TurretGeometry.of(state);
 		this.range = profile.defaultRange();
 	}
 
@@ -181,9 +187,22 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 		return kind;
 	}
 
-	/** Réglages propres à cette tourelle (bornes de la portée, bouche, tolérance de tir). */
+	/** Réglages propres à cette tourelle (bornes de la portée, tolérance de tir). */
 	public Profile profile() {
 		return profile;
+	}
+
+	/** Pivot, bouches et départ des tirs, selon la taille du socle. */
+	public TurretGeometry geometry() {
+		return geometry;
+	}
+
+	/**
+	 * Tangage du tir le plus bas (rad) : la butée basse, moins la tolérance de tir. Le canon arrêté en butée, le tir finit la descente jusqu'au
+	 * point visé : il touche ce qu'il vise au lieu de passer au-dessus, et un petit monstre collé au socle de la gatling est à sa portée.
+	 */
+	public double lowestPitch() {
+		return geometry.minPitch() - Math.toRadians(profile.fireToleranceDegrees());
 	}
 
 	// --- Réglages ------------------------------------------------------------------------------------------------------
@@ -202,6 +221,20 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 			return false;
 		}
 		this.range = clamped;
+		setChanged();
+		return true;
+	}
+
+	/** Vise les créatures hostiles ({@link TurretTargeting}) ; vrai par défaut. Coupé, celle qu'elle suit est lâchée au tick de combat suivant. */
+	public boolean targetsMobs() {
+		return targetMobs;
+	}
+
+	public boolean setTargetMobs(boolean value) {
+		if (targetMobs == value) {
+			return false;
+		}
+		targetMobs = value;
 		setChanged();
 		return true;
 	}
@@ -251,24 +284,24 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 		return sightMemory;
 	}
 
-	/** Cible suivie, ou null. */
+	/** Cible suivie, ou null ; peut-être trop basse pour le tir, la tête l'attend ({@link #hasTarget}). */
 	public TurretTargeting.@Nullable Target target() {
 		return target;
 	}
 
-	/** A une cible (propriété {@code has_target}). */
+	/** A une cible, assez haute pour être tirée (propriété {@code has_target}). */
 	public boolean hasTarget() {
-		return target != null && isWorking();
+		return target != null && targetInReach && isWorking();
 	}
 
 	/** Pivot de la tête, en coordonnées de grille. */
 	public Vec3 pivot() {
-		return center().add(facing().getUnitVec3().scale(0.5 + PIVOT_HEIGHT));
+		return geometry.pivot(center(), frame());
 	}
 
-	/** Repère de la monture (grille) : face de pose et roulis du socle ({@code TurretAim.Frame.of(monture, roulis)}). */
+	/** Repère de la monture (grille) : face de pose et roulis du socle, ou orientation de l'empreinte. */
 	public TurretAim.Frame frame() {
-		return TurretAim.Frame.of(facing(), FacingRollBlock.roll(getBlockState()));
+		return TurretGeometry.frame(getBlockState());
 	}
 
 	/** Direction du canon (grille). */
@@ -278,7 +311,7 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 
 	/** Bouche (grille) : pivot avancé de la longueur des canons le long du canon. */
 	public Vec3 muzzle() {
-		return pivot().add(barrel().scale(profile.barrelLength()));
+		return pivot().add(barrel().scale(geometry.barrelLength()));
 	}
 
 	/** Missiles tirés par cette tourelle encore en vol (lance-missiles ; tests, mesures). */
@@ -366,43 +399,61 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 		Vec3 pivot = context.toWorld(pivotGrid);
 		TurretAim.Frame frame = frame();
 		Vec3 up = context.toWorldDir(frame.up());
-		if (target != null && !TurretTargeting.stillValid(level, this, shooter, pivot, up, target)) {
+		boolean valid = target != null && TurretTargeting.stillValid(level, this, shooter, pivot, up, target);
+		if (target != null && !valid && !TurretTargeting.allowed(level, this, shooter, pivot, target)) {
 			target = null;
 		}
 		boolean search = Math.floorMod(now + phase, Math.max(1, WeaponSettings.turretSearchInterval)) == 0;
-		if (target == null && search) {
-			Vec3 muzzle = context.toWorld(pivotGrid.add(barrel().scale(profile.barrelLength())));
-			target = TurretTargeting.find(level, this, shooter, pivot, up, muzzle);
-			sightClear = target != null;
-			sightTick = now;
+		Vec3 shooterVelocity = WeaponGeometry.pointVelocity(context, pivotGrid);
+		Lead lead = target == null ? null : lead(pivot, up, shooterVelocity, target, now);
+		TurretTargeting.Reach reach = !search || lead == null ? TurretTargeting.Reach.NONE
+			: TurretTargeting.reach(this, pivot, up, target, lead.velocity(), shooterVelocity);
+		if (search && reach != TurretTargeting.Reach.CENTER) {
+			// Aucune cible, ou une dont le centre est sous la butée : une autre, mieux placée, passe devant. Seule, la tête la suit toujours,
+			// prête à tirer dès qu'elle remonte ; plus basse que la butée, tant qu'elle reste en vue.
+			TurretTargeting.Reach worst = reach == TurretTargeting.Reach.BODY ? TurretTargeting.Reach.CENTER
+				: valid ? TurretTargeting.Reach.BODY : TurretTargeting.Reach.NONE;
+			Vec3 muzzle = context.toWorld(pivotGrid.add(barrel().scale(geometry.barrelLength())));
+			// 3 × 3 × 3 cases, vue jugée vers chaque candidat : la bouche du moment, en face d'une autre cible, serait derrière la tourelle.
+			BiPredicate<TurretTargeting.Target, Vec3> sight = geometry.sized()
+				? (candidate, at) -> wouldSee(level, context, frame, pivotGrid, candidate, at)
+				: (candidate, at) -> TurretTargeting.lineOfSight(level, muzzle, at, candidate.ship());
+			TurretTargeting.Target other = TurretTargeting.find(level, this, shooter, pivot, up, shooterVelocity, sight, target, worst);
+			if (other != null || worst == TurretTargeting.Reach.NONE && target != null && !sight.test(target, target.position())) {
+				target = other;
+				valid = other != null;
+				lead = other == null ? null : lead(pivot, up, shooterVelocity, other, now);
+				sightClear = other != null;
+				sightTick = now;
+				sightTube = -1;
+			}
 		}
-		if (target == null) {
-			status = availableRounds() > 0 ? WeaponStatus.SEARCHING : WeaponStatus.NO_AMMO;
+		if (target == null || lead == null) {
+			status = waitingStatus();
 			syncIfMoved(level, context, now);
 			return true;
 		}
-		// Visée : point d'interception dans le repère monde, vitesse de la bouche retranchée.
-		BlockDefinitions.WeaponDefinition def = definition();
-		Vec3 shooterVelocity = WeaponGeometry.pointVelocity(context, pivotGrid);
-		Vec3 velocity = targetVelocity(target, now);
-		Vec3 aim = kind.firesMissiles()
-			? MissileGuidance.aimPoint(pivot, shooterVelocity, target.position(), velocity, def.muzzleSpeed(), def.accel(), def.maxSpeed(),
-				MISSILE_AIM_HORIZON)
-			: TurretAim.intercept(pivot, shooterVelocity, target.position(), velocity, def.muzzleSpeed());
+		targetInReach = valid || lead.aim() != null;
+		// Visée : point d'interception dans le repère monde, vitesse de la bouche retranchée ; et ce point du corps de la cible, où il est.
+		Vec3 aim = lead.aim() == null ? target.position().add(lead.drift()) : lead.aim();
+		Vec3 point = aim.subtract(lead.drift());
 		Vec3 wanted = WeaponGeometry.toGridDir(context, aim.subtract(pivot));
 		if (wanted.lengthSqr() < 1.0e-8) {
 			status = WeaponStatus.TRACKING;
 			return true;
 		}
-		angles = TurretAim.step(angles, TurretAim.anglesOf(frame, wanted), BlockDefinitions.TURRET_TURN_RATE / 20.0);
+		TurretAim.Angles toAim = TurretAim.anglesOf(frame, wanted);
+		angles = TurretAim.step(angles, toAim, BlockDefinitions.TURRET_TURN_RATE / 20.0, geometry.minPitch());
 		Vec3 barrel = TurretAim.directionOf(frame, angles);
-		double error = Math.toDegrees(TurretAim.angleBetween(barrel, wanted));
-		Vec3 muzzleGrid = pivotGrid.add(barrel.scale(profile.barrelLength()));
-		if (error < profile.fireToleranceDegrees()) {
-			long sightTicks = Math.max(SIGHT_TICKS, (long) (target.position().distanceTo(pivot) / SIGHT_TICK_DISTANCE));
-			if (now - sightTick >= sightTicks || now < sightTick || search) {
-				sightClear = TurretTargeting.lineOfSight(level, context.toWorld(muzzleGrid), target.position(), target.ship());
+		Vec3 line = shotLine(frame, barrel, toAim);
+		double error = Math.toDegrees(TurretAim.angleBetween(line, wanted));
+		if (lead.aim() != null && error < profile.fireToleranceDegrees()) {
+			long sightTicks = Math.max(SIGHT_TICKS, (long) (point.distanceTo(pivot) / SIGHT_TICK_DISTANCE));
+			if (now - sightTick >= sightTicks || now < sightTick || search || geometry.sized() && sightTube != nextTube) {
+				sightClear = geometry.sized() ? tubeInSight(level, context, frame, pivotGrid, target, point)
+					: TurretTargeting.lineOfSight(level, context.toWorld(pivotGrid.add(barrel.scale(geometry.barrelLength()))), point, target.ship());
 				sightTick = now;
+				sightTube = nextTube;
 			}
 			if (!sightClear) {
 				status = WeaponStatus.BLOCKED;
@@ -414,18 +465,19 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 				// Assez de missiles en vol vers elle : la tête la suit sans tirer.
 				status = WeaponStatus.TRACKING;
 			} else if (cadence.ready(now) && hasFireCapacity(level, () -> shooter)) {
-				if (consumeRound()) {
+				Shot shot = shot(context, frame, pivotGrid, barrel, line, wanted, point);
+				if (shot == null) {
+					// Passée trop près depuis le dernier contrôle de vue, qui le verra au prochain : pas de missile, pas de munition perdue.
+					status = WeaponStatus.BLOCKED;
+				} else if (consumeRound()) {
 					cadence.fired(now);
 					firedThisTick = true;
 					status = WeaponStatus.FIRING;
-					if (kind.firesMissiles()) {
-						MissileEntity missile = WeaponService.fire(level, context, this, muzzleGrid.add(nextTubeOffset(frame, barrel)), barrel, shooter,
-							target);
-						if (missile != null) {
-							inFlight.add(missile);
-						}
-					} else {
-						WeaponService.fire(level, context, this, muzzleGrid, barrel, shooter);
+					nextTube = (nextTube + 1) % geometry.tubeCount();
+					MissileEntity missile = WeaponService.fire(level, context, this, shot.start(), shot.muzzle(), shot.dir(), shooter,
+						kind.firesMissiles() ? target : null);
+					if (missile != null) {
+						inFlight.add(missile);
 					}
 				} else {
 					status = WeaponStatus.NO_AMMO;
@@ -434,10 +486,39 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 				status = WeaponStatus.FIRING;
 			}
 		} else {
-			status = WeaponStatus.TRACKING;
+			status = targetInReach ? WeaponStatus.TRACKING : waitingStatus();
 		}
 		syncIfMoved(level, context, now);
 		return true;
+	}
+
+	/** Rien à tirer : en veille, ou sans munitions. */
+	private WeaponStatus waitingStatus() {
+		return availableRounds() > 0 ? WeaponStatus.SEARCHING : WeaponStatus.NO_AMMO;
+	}
+
+	/**
+	 * Anticipation d'une cible : sa vitesse {@code velocity} (monde, m/s), son déplacement {@code drift} d'ici à l'impact, vu de la tourelle
+	 * (monde), et le point à viser alors ; null s'il est sous le tir le plus bas ({@link #lowestPitch}).
+	 */
+	private record Lead(Vec3 velocity, Vec3 drift, @Nullable Vec3 aim) {
+	}
+
+	private Lead lead(Vec3 pivot, Vec3 up, Vec3 shooterVelocity, TurretTargeting.Target target, long now) {
+		Vec3 velocity = targetVelocity(target, now);
+		Vec3 drift = drift(pivot, velocity.subtract(shooterVelocity), target);
+		return new Lead(velocity, drift, TurretTargeting.aimPoint(this, pivot, up, target, drift));
+	}
+
+	/**
+	 * Déplacement (monde) de la cible, vu de la tourelle, pendant le vol d'une balle ou d'un missile tiré maintenant de {@code pivot} pour
+	 * l'atteindre : elle va à {@code velocity} par rapport à la tourelle (m/s).
+	 */
+	Vec3 drift(Vec3 pivot, Vec3 velocity, TurretTargeting.Target target) {
+		BlockDefinitions.WeaponDefinition def = definition();
+		return velocity.scale(kind.firesMissiles()
+			? MissileGuidance.aimTime(pivot, velocity, target.position(), def.muzzleSpeed(), def.accel(), def.maxSpeed(), MISSILE_AIM_HORIZON)
+			: TurretAim.interceptTime(pivot, velocity, target.position(), def.muzzleSpeed()));
 	}
 
 	/**
@@ -461,20 +542,106 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 	}
 
 	/**
-	 * Décalage (grille) de la bouche du prochain tube lance-missiles autour de l'axe du canon ({@link #MISSILE_TUBES}, à tour de
-	 * rôle) : droite de la tête {@code cos(lacet)·right − sin(lacet)·forward}, haut de la tête {@code droite × canon}.
+	 * Direction d'un tir du canon {@code barrel} vers les angles voulus : celle du canon ; sous la butée basse, elle garde son lacet et
+	 * descend jusqu'au point visé, de la tolérance de tir au plus ({@link #lowestPitch}).
 	 */
-	private Vec3 nextTubeOffset(TurretAim.Frame frame, Vec3 barrel) {
-		double[] tube = MISSILE_TUBES[Math.floorMod(nextTube, MISSILE_TUBES.length)];
-		nextTube = Math.floorMod(nextTube + 1, MISSILE_TUBES.length);
-		Vec3 right = frame.right().scale(Math.cos(angles.yaw())).subtract(frame.forward().scale(Math.sin(angles.yaw())));
-		Vec3 up = right.cross(barrel);
-		return right.scale(tube[0]).add(up.scale(tube[1]));
+	private Vec3 shotLine(TurretAim.Frame frame, Vec3 barrel, TurretAim.Angles wanted) {
+		if (wanted.pitch() >= geometry.minPitch()) {
+			return barrel;
+		}
+		double lowest = angles.pitch() - Math.toRadians(profile.fireToleranceDegrees());
+		return TurretAim.directionOf(frame, new TurretAim.Angles(angles.yaw(), Math.max(wanted.pitch(), lowest)));
+	}
+
+	/** Tir prêt à partir (grille) : départ du projectile, bouche où restent flamme, fumée et son, direction. */
+	private record Shot(Vec3 start, Vec3 muzzle, Vec3 dir) {
+	}
+
+	/**
+	 * Tir du canon, ou du prochain tube (à tour de rôle), le long de {@code line} vers le point visé, à {@code aim} du pivot (grille) : le
+	 * projectile part hors de l'empreinte ({@link TurretGeometry#departure}), ou au ras de la tête vers une cible, visée en {@code point}
+	 * (monde), plus proche encore. Null pour un missile, qui naîtrait alors derrière elle.
+	 */
+	private @Nullable Shot shot(GridContext context, TurretAim.Frame frame, Vec3 pivotGrid, Vec3 barrel, Vec3 line, Vec3 aim, Vec3 point) {
+		Vec3 offset = geometry.tubeOffset(nextTube, frame, angles.yaw(), barrel);
+		Vec3 axis = pivotGrid.add(offset);
+		Vec3 dir = geometry.launchDir(offset, line, aim);
+		double departure = geometry.departure(frame, offset, dir);
+		if (geometry.sized() && point.distanceTo(context.toWorld(axis)) <= departure) {
+			if (kind.firesMissiles()) {
+				return null;
+			}
+			departure = geometry.closeStart(frame, dir);
+		}
+		return new Shot(axis.add(dir.scale(departure)), axis.add(barrel.scale(geometry.barrelLength())), dir);
+	}
+
+	/** Un tube au moins voit-il la cible (tourelle de 3 × 3 × 3 cases) ? Masqué, le prochain cède son tour au premier qui la voit. */
+	private boolean tubeInSight(ServerLevel level, GridContext context, TurretAim.Frame frame, Vec3 pivotGrid, TurretTargeting.Target target,
+		Vec3 point) {
+		int tube = seeingTube(level, context, frame, pivotGrid, angles, target, point);
+		if (tube < 0) {
+			return false;
+		}
+		nextTube = tube;
+		return true;
+	}
+
+	/**
+	 * Premier tube qui voit la cible en {@code point}, à partir du prochain, la tête dans l'orientation {@code head} ; −1 : aucun. Les tubes sont à 1,25 bloc de
+	 * l'axe, un bloc peut en boucher un seul, ou les six sans masquer l'axe.
+	 */
+	private int seeingTube(ServerLevel level, GridContext context, TurretAim.Frame frame, Vec3 pivotGrid, TurretAim.Angles head,
+		TurretTargeting.Target target, Vec3 point) {
+		Vec3 barrel = TurretAim.directionOf(frame, head);
+		for (int i = 0; i < geometry.tubeCount(); i++) {
+			int tube = (nextTube + i) % geometry.tubeCount();
+			if (sees(level, context, frame, pivotGrid.add(geometry.tubeOffset(tube, frame, head.yaw(), barrel)), target, point)) {
+				return tube;
+			}
+		}
+		return -1;
+	}
+
+	/**
+	 * Recherche (tourelle de 3 × 3 × 3 cases) : la tête, une fois tournée vers la cible, la verrait-elle ? Par l'axe d'abord (une cible masquée
+	 * ne coûte qu'une ligne de vue), puis par un tube : une cible que l'axe seul voit serait reprise sans fin, au détriment des autres.
+	 */
+	private boolean wouldSee(ServerLevel level, GridContext context, TurretAim.Frame frame, Vec3 pivotGrid, TurretTargeting.Target target, Vec3 point) {
+		if (!sees(level, context, frame, pivotGrid, target, point)) {
+			return false;
+		}
+		if (geometry.tubeCount() == 1) {
+			return true;
+		}
+		Vec3 toTarget = WeaponGeometry.toGridDir(context, point.subtract(context.toWorld(pivotGrid)));
+		TurretAim.Angles head = TurretAim.clamp(TurretAim.anglesOf(frame, toTarget), geometry.minPitch());
+		return seeingTube(level, context, frame, pivotGrid, head, target, point) >= 0;
+	}
+
+	/**
+	 * Cible en vue, en {@code point} (monde), depuis {@code from} (grille, dans l'empreinte) : rien entre la sortie de l'empreinte et elle. Plus proche que le départ d'un
+	 * tir, elle est jugée du ras de la tête, d'où partira la balle ; un missile naîtrait derrière elle : elle n'est pas en vue.
+	 */
+	private boolean sees(ServerLevel level, GridContext context, TurretAim.Frame frame, Vec3 from, TurretTargeting.Target target, Vec3 point) {
+		Vec3 toTarget = WeaponGeometry.toGridDir(context, point.subtract(context.toWorld(from)));
+		double distance = toTarget.length();
+		if (distance < 1.0e-6) {
+			return false;
+		}
+		Vec3 dir = toTarget.scale(1.0 / distance);
+		Vec3 offset = from.subtract(pivot());
+		boolean close = distance <= geometry.departure(frame, offset, dir);
+		if (close && kind.firesMissiles()) {
+			return false;
+		}
+		double start = close ? geometry.closeStart(frame, dir) : geometry.sightStart(frame, offset, dir);
+		return distance > start && TurretTargeting.lineOfSight(level, context.toWorld(from.add(dir.scale(start))), point, target.ship());
 	}
 
 	/**
 	 * Vitesse (m/s) de la cible : celle du vaisseau visé ; pour une entité, son déplacement mesuré par la tourelle depuis le tick
-	 * précédent (au premier tick, le déplacement de l'entité pendant son dernier tick).
+	 * précédent (au premier tick, sa propre vitesse, {@link WeaponGeometry#entityVelocity}).
 	 */
 	private Vec3 targetVelocity(TurretTargeting.Target target, long now) {
 		if (target instanceof TurretTargeting.ShipTarget) {
@@ -531,6 +698,7 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 	public boolean configure(ServerPlayer player, int fieldId, ConfigValue value) {
 		return switch (fieldId) {
 			case FIELD_RANGE -> value instanceof ConfigValue.Num num && setRange(num.value());
+			case FIELD_MOBS -> value instanceof ConfigValue.Bool bool && setTargetMobs(bool.value());
 			case FIELD_PLAYERS -> value instanceof ConfigValue.Bool bool && setTargetPlayers(bool.value());
 			case FIELD_SHIPS -> value instanceof ConfigValue.Bool bool && setTargetShips(bool.value());
 			default -> false;
@@ -541,6 +709,7 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 	public @Nullable ConfigValue configValue(int fieldId) {
 		return switch (fieldId) {
 			case FIELD_RANGE -> new ConfigValue.Num(range);
+			case FIELD_MOBS -> new ConfigValue.Bool(targetMobs);
 			case FIELD_PLAYERS -> new ConfigValue.Bool(targetPlayers);
 			case FIELD_SHIPS -> new ConfigValue.Bool(targetShips);
 			default -> null;
@@ -559,9 +728,10 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 		super.loadAdditional(input);
 		double saved = input.getDoubleOr(RANGE_KEY, profile.defaultRange());
 		range = Double.isFinite(saved) ? Mth.clamp(saved, profile.minRange(), profile.maxRange()) : profile.defaultRange();
+		targetMobs = input.getBooleanOr(MOBS_KEY, true);
 		targetPlayers = input.getBooleanOr(PLAYERS_KEY, false);
 		targetShips = input.getBooleanOr(SHIPS_KEY, false);
-		angles = TurretAim.clamp(new TurretAim.Angles(input.getFloatOr(YAW_KEY, 0.0F), input.getFloatOr(PITCH_KEY, 0.0F)));
+		angles = TurretAim.clamp(new TurretAim.Angles(input.getFloatOr(YAW_KEY, 0.0F), input.getFloatOr(PITCH_KEY, 0.0F)), geometry.minPitch());
 	}
 
 	@Override
@@ -569,6 +739,9 @@ public class TurretBlockEntity extends AbstractWeaponBlockEntity implements Powe
 		super.saveAdditional(output);
 		if (range != profile.defaultRange()) {
 			output.putDouble(RANGE_KEY, range);
+		}
+		if (!targetMobs) {
+			output.putBoolean(MOBS_KEY, false);
 		}
 		if (targetPlayers) {
 			output.putBoolean(PLAYERS_KEY, true);

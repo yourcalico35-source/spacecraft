@@ -3,13 +3,13 @@
   "textures": {
     "common": "spacecraft:block/machine_parts",
     "frame": "spacecraft:block/machine_frame",
-    "housing": "spacecraft:block/camera_housing",
-    "optics": "spacecraft:block/camera_optics",
     "panel": "spacecraft:block/machine_panel",
     "panel_port": "spacecraft:block/machine_panel_port",
-    "particle": "spacecraft:block/camera_housing",
+    "particle": "spacecraft:block/se_plate",
     "se_chrome": "spacecraft:block/se_chrome",
     "se_dark": "spacecraft:block/se_dark",
-    "se_plate": "spacecraft:block/se_plate"
+    "se_plate": "spacecraft:block/se_plate",
+    "se_vent": "spacecraft:block/se_vent",
+    "viseur": "spacecraft:block/camera_viseur"
   }
 }

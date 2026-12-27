@@ -1,6 +1,7 @@
 package com.spacecraft.ship.collision;
 
 import com.spacecraft.ship.ShipSettings;
+import it.unimi.dsi.fastutil.bytes.ByteArrayList;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import org.joml.Vector3d;
@@ -59,9 +60,9 @@ public final class WorldContactGenerator {
 		body.region = world.scan(minX, minY, minZ, maxX, maxY, maxZ);
 		if (body.region == CollisionWorld.Region.BLOCKS && !body.hullEmpty()) {
 			long volume = (long) (maxX - minX + 1) * (maxY - minY + 1) * (maxZ - minZ + 1);
+			body.regionCache.fill(world, minX, minY, minZ, maxX, maxY, maxZ);
 			if (volume <= MAX_FEATURE_SCAN) {
-				ShapeSource source = body.regionCache.fill(world, minX, minY, minZ, maxX, maxY, maxZ) ? body.regionCache : world;
-				collectFeatures(body, source, world, bounds, sweep + v.length() * dt, minX, minY, minZ, maxX, maxY, maxZ);
+				collectFeatures(body, world, bounds, sweep + v.length() * dt, minX, minY, minZ, maxX, maxY, maxZ);
 			}
 		}
 		return body.region;
@@ -83,11 +84,17 @@ public final class WorldContactGenerator {
 
 	// --- Points saillants du monde ------------------------------------------------------------
 
-	private static void collectFeatures(CollisionBody body, ShapeSource source, CollisionWorld world, double[] bounds, double reach,
+	/**
+	 * Relevé des arêtes convexes de la zone, section par section puis case par case (x, y, z croissants : l'ordre des points est celui
+	 * des contacts). Avec le cache, seules les cases qui peuvent en avoir une sont visitées ({@link WorldRegionCache#edgeCandidates}).
+	 */
+	static void collectFeatures(CollisionBody body, CollisionWorld world, double[] bounds, double reach,
 			int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
+		WorldRegionCache cache = body.regionCache;
 		double[] local = new double[3];
 		boolean[] neighborFull = new boolean[6];
 		double[] point = new double[3];
+		int[] columns = new int[256];
 		// Un bloc dont le centre est à plus de √3/2 + portée des blocs du corps ne peut pas le toucher ce tick.
 		double margin = 0.87 + reach;
 		for (int sx = minX >> 4; sx <= maxX >> 4; sx++) {
@@ -99,30 +106,54 @@ public final class WorldContactGenerator {
 					int x1 = Math.min(maxX, (sx << 4) + 15);
 					int y1 = Math.min(maxY, (sy << 4) + 15);
 					int z1 = Math.min(maxZ, (sz << 4) + 15);
-					if (body.regionCache.active() ? !body.regionCache.anyBlocks(x0, y0, z0, x1, y1, z1)
-						: world.scan(x0, y0, z0, x1, y1, z1) != CollisionWorld.Region.BLOCKS) {
+					if (cache.active()) {
+						if (!cache.edgeCandidates(x0, y0, z0, x1, y1, z1, columns)) {
+							continue;
+						}
+						for (int x = x0; x <= x1; x++) {
+							for (int y = y0; y <= y1; y++) {
+								int column = (x & 15) << 4 | y & 15;
+								for (int left = columns[column]; left != 0; left &= left - 1) {
+									int z = (sz << 4) + Integer.numberOfTrailingZeros(left);
+									if (!inReach(body, x, y, z, bounds, margin, local)) {
+										continue;
+									}
+									BlockBoxes boxes = cache.boxesAt(x, y, z);
+									if (boxes.isFull()) {
+										addFullBlockEdges(body, x, y, z, cache.fullNeighbors(x, y, z));
+									} else {
+										addConvexEdges(body, cache, boxes, x, y, z, neighborFull, point);
+									}
+								}
+								columns[column] = 0;
+							}
+						}
+						continue;
+					}
+					if (world.scan(x0, y0, z0, x1, y1, z1) != CollisionWorld.Region.BLOCKS) {
 						continue;
 					}
 					for (int x = x0; x <= x1; x++) {
 						for (int y = y0; y <= y1; y++) {
 							for (int z = z0; z <= z1; z++) {
-								BlockBoxes boxes = source.boxesAt(x, y, z);
-								if (boxes.isEmpty()) {
-									continue;
+								BlockBoxes boxes = world.boxesAt(x, y, z);
+								if (!boxes.isEmpty() && inReach(body, x, y, z, bounds, margin, local)) {
+									addConvexEdges(body, world, boxes, x, y, z, neighborFull, point);
 								}
-								body.toLocal(x + 0.5, y + 0.5, z + 0.5, local);
-								if (local[0] < bounds[0] - margin || local[0] > bounds[3] + margin
-									|| local[1] < bounds[1] - margin || local[1] > bounds[4] + margin
-									|| local[2] < bounds[2] - margin || local[2] > bounds[5] + margin) {
-									continue;
-								}
-								addConvexEdges(body, source, boxes, x, y, z, neighborFull, point);
 							}
 						}
 					}
 				}
 			}
 		}
+	}
+
+	/** Vrai si le centre du bloc est à moins de {@code margin} de la boîte des blocs du corps ({@code bounds}, repère du corps). */
+	private static boolean inReach(CollisionBody body, int x, int y, int z, double[] bounds, double margin, double[] local) {
+		body.toLocal(x + 0.5, y + 0.5, z + 0.5, local);
+		return !(local[0] < bounds[0] - margin || local[0] > bounds[3] + margin
+			|| local[1] < bounds[1] - margin || local[1] > bounds[4] + margin
+			|| local[2] < bounds[2] - margin || local[2] > bounds[5] + margin);
 	}
 
 	/**
@@ -166,13 +197,74 @@ public final class WorldContactGenerator {
 	}
 
 	private static boolean isBlocked(BlockBoxes boxes, int box, int axis, boolean positive, boolean[] neighborFull) {
-		Direction face = Direction.fromAxisAndDirection(Direction.Axis.VALUES[axis],
-			positive ? Direction.AxisDirection.POSITIVE : Direction.AxisDirection.NEGATIVE);
+		Direction face = face(axis, positive);
 		return neighborFull[face.ordinal()] && HullSampler.onBlockBoundary(boxes, box, face);
 	}
 
+	private static Direction face(int axis, boolean positive) {
+		return Direction.fromAxisAndDirection(Direction.Axis.VALUES[axis],
+			positive ? Direction.AxisDirection.POSITIVE : Direction.AxisDirection.NEGATIVE);
+	}
+
+	/**
+	 * {@link #addConvexEdges} pour un cube plein (presque tous les blocs du terrain) : mêmes points, dans le même ordre, tirés d'une table
+	 * ({@link #FULL_BLOCK_POINTS}). Sommets et milieux d'arêtes : des demi-blocs, exacts, dont la clé se calcule en entiers.
+	 *
+	 * @param fullNeighbors voisins pleins, un bit par ordinal de {@link Direction}
+	 */
+	private static void addFullBlockEdges(CollisionBody body, int x, int y, int z, int fullNeighbors) {
+		byte[] halves = FULL_BLOCK_POINTS[fullNeighbors];
+		for (int i = 0; i < halves.length; i += 3) {
+			long hx = 2L * x + halves[i];
+			long hy = 2L * y + halves[i + 1];
+			long hz = 2L * z + halves[i + 2];
+			addFeature(body, HullSampler.keyOfHalves(hx, hy, hz) | Long.MIN_VALUE, hx * 0.5, hy * 0.5, hz * 0.5);
+		}
+	}
+
+	/** Points des arêtes convexes d'un cube plein (x, y, z en demi-blocs), sans doublon, par ensemble de voisins pleins. */
+	private static final byte[][] FULL_BLOCK_POINTS = fullBlockPoints();
+
+	private static byte[][] fullBlockPoints() {
+		byte[][] table = new byte[64][];
+		for (int neighbors = 0; neighbors < table.length; neighbors++) {
+			// Même parcours que addConvexEdges ; un point déjà donné par une autre arête du bloc ne compte qu'à sa première place.
+			ByteArrayList points = new ByteArrayList();
+			boolean[] seen = new boolean[27];
+			int[] half = new int[3];
+			for (int a = 0; a < 3; a++) {
+				for (int b = a + 1; b < 3; b++) {
+					int c = 3 - a - b;
+					for (int signs = 0; signs < 4; signs++) {
+						boolean positiveA = (signs & 1) != 0;
+						boolean positiveB = (signs & 2) != 0;
+						if ((neighbors >> face(a, positiveA).ordinal() & 1) != 0 || (neighbors >> face(b, positiveB).ordinal() & 1) != 0) {
+							continue;
+						}
+						half[a] = positiveA ? 2 : 0;
+						half[b] = positiveB ? 2 : 0;
+						for (half[c] = 0; half[c] <= 2; half[c]++) {
+							int index = (half[0] * 3 + half[1]) * 3 + half[2];
+							if (!seen[index]) {
+								seen[index] = true;
+								points.add((byte) half[0]);
+								points.add((byte) half[1]);
+								points.add((byte) half[2]);
+							}
+						}
+					}
+				}
+			}
+			table[neighbors] = points.toByteArray();
+		}
+		return table;
+	}
+
 	private static void addFeature(CollisionBody body, double x, double y, double z) {
-		long key = HullSampler.key(x, y, z) | Long.MIN_VALUE;
+		addFeature(body, HullSampler.key(x, y, z) | Long.MIN_VALUE, x, y, z);
+	}
+
+	private static void addFeature(CollisionBody body, long key, double x, double y, double z) {
 		if (body.featureSeen.add(key)) {
 			body.worldFeatures.add(x);
 			body.worldFeatures.add(y);

@@ -308,6 +308,7 @@ public class PilotSeatGameTests {
 		InteriorLightBlockEntity light = helper.getBlockEntity(LIGHT, InteriorLightBlockEntity.class);
 		CockpitBlockEntity cockpit = helper.getBlockEntity(SEAT, CockpitBlockEntity.class);
 		cockpit.setToolbar(list(slot(light, "onoff")));
+		cockpit.setActionList(3, list(slot(light, "on")));
 		ServerPlayer player = ConstructionTests.player(helper, GameType.SURVIVAL, new BlockPos(3, 2, 1), uniqueName("sitter"));
 		RateLimits.forget(player);
 		helper.assertValueEqual(use(helper, player, SEAT), InteractionResult.SUCCESS, "on s'assoit au siège du monde");
@@ -322,6 +323,8 @@ public class PilotSeatGameTests {
 		ToolbarService.Trigger trigger = ToolbarService.onTrigger(player, new ToolbarTriggerPayload(mount.getId(), helper.absolutePos(SEAT), 0));
 		helper.assertTrue(trigger.accepted(), "barre d'outils : " + trigger);
 		helper.assertTrue(!light.isEnabled(), "la barre bascule la lampe de la grille");
+		helper.assertTrue(ToolbarService.onTrigger(player, new ToolbarTriggerPayload(mount.getId(), helper.absolutePos(SEAT), 3, 0)).accepted()
+			&& light.isEnabled(), "la barre 4 rallume la lampe");
 		helper.assertValueEqual(ToolbarService.onTrigger(player, new ToolbarTriggerPayload(mount.getId() + 1, helper.absolutePos(SEAT), 0)).outcome(),
 			ToolbarService.Outcome.NOT_SEATED, "autre monture : refusé");
 		helper.assertTrue(TerminalService.open(player, ToolTarget.NONE), "terminal ouvert assis");
@@ -372,7 +375,7 @@ public class PilotSeatGameTests {
 			ToolbarService.Trigger refused = ToolbarService.onTrigger(stranger, new ToolbarTriggerPayload(mount.getId(), helper.absolutePos(SEAT), 0));
 			helper.assertTrue(!refused.accepted() && refused.result() == ActionService.Result.REFUSED, "barre refusée sur la lampe d'autrui : " + refused);
 			helper.assertTrue(light.isEnabled(), "la lampe d'autrui n'a pas bougé");
-			SeatToolbarPayload.Slot hidden = ToolbarService.payloadFor(stranger, SeatSession.of(stranger)).slots().get(0);
+			SeatToolbarPayload.Slot hidden = ToolbarService.payloadFor(stranger, SeatSession.of(stranger)).bar(0).slot(0);
 			helper.assertTrue(hidden.has(SeatToolbarPayload.MISSING) && hidden.name().isEmpty() && !hidden.has(SeatToolbarPayload.ON),
 				"cible d'autrui affichée absente, sans nom : " + hidden);
 			light.setPlacer(stranger.getUUID(), stranger.getScoreboardName());
@@ -416,6 +419,9 @@ public class PilotSeatGameTests {
 		ServerPlayer player = ShipAttachGameTests.survivalPlayer(helper);
 		SuitService.runtime(player).setOxygen(50.0);
 		SuitService.runtime(player).set(SuitState.HELMET_CLOSED, false);
+		// L'œil dans la pièce : à travers la coque, le siège ne se prend pas (ShipReachGameTests#stationSeatsNeedALineOfSightToo).
+		Vec3 eye = Vec3.atCenterOf(helper.absolutePos(seat.above(cockpit ? 2 : 1)));
+		player.snapTo(eye.x, eye.y - player.getEyeHeight(), eye.z, 0.0F, 0.0F);
 		helper.assertValueEqual(use(helper, player, seat), InteractionResult.SUCCESS, "assis");
 		helper.runAfterDelay(15, () -> {
 			try {
@@ -503,6 +509,9 @@ public class PilotSeatGameTests {
 			((SEBlock) state.getBlock()).useInGrid(ship.gridContext(), state, shipSeat, player,
 				new BlockHitResult(Vec3.ZERO, Direction.UP, shipSeat, false));
 			helper.assertTrue(player.getVehicle() == null, "fenêtre au-dessus du siège du vaisseau : refusé");
+			// Devant le poste : le siège du monde et sa lampe ne le cachent pas.
+			Vec3 front = Vec3.atBottomCenterOf(helper.absolutePos(cockpit.north(2)));
+			player.snapTo(front.x, front.y, front.z, 0.0F, 0.0F);
 			helper.assertValueEqual(use(helper, player, cockpit), InteractionResult.SUCCESS, "poste sous un plafond : accepté");
 			helper.assertTrue(player.getVehicle() instanceof WorldSeatEntity, "assis au poste");
 			player.stopRiding();
@@ -649,6 +658,8 @@ public class PilotSeatGameTests {
 		CockpitBlockEntity cockpit = helper.getBlockEntity(SEAT, CockpitBlockEntity.class);
 		ActionList toolbar = list(slot(light, "onoff"), slot(light, "on"));
 		cockpit.setToolbar(toolbar);
+		cockpit.setActionList(5, list(slot(light, "off")));
+		List<ActionList> toolbars = cockpit.toolbars();
 		ServerPlayer player = ConstructionTests.player(helper, GameType.SURVIVAL, new BlockPos(3, 2, 1), uniqueName("assembler"));
 		helper.assertValueEqual(use(helper, player, SEAT), InteractionResult.SUCCESS, "assis");
 		WorldSeatEntity mount = (WorldSeatEntity) player.getVehicle();
@@ -659,9 +670,9 @@ public class PilotSeatGameTests {
 		helper.assertTrue(player.getY() > helper.absolutePos(SEAT).getY() - 1.0e-6, "debout sur la dalle : " + player.position());
 		BlockPos local = helper.absolutePos(SEAT).subtract(helper.absolutePos(new BlockPos(1, 1, 2)));
 		CockpitBlockEntity hosted = TopologyTests.hosted(helper, ship, local, CockpitBlockEntity.class);
-		helper.assertValueEqual(hosted.toolbar(), toolbar, "barre à bord");
+		helper.assertValueEqual(hosted.toolbars(), toolbars, "barres à bord");
 		ShipEntity reloaded = TopologyTests.read(helper, TopologyTests.save(helper, ship));
-		helper.assertValueEqual(TopologyTests.hosted(helper, reloaded, local, CockpitBlockEntity.class).toolbar(), toolbar, "barre relue");
+		helper.assertValueEqual(TopologyTests.hosted(helper, reloaded, local, CockpitBlockEntity.class).toolbars(), toolbars, "barres relues");
 		reloaded.discard();
 		helper.startSequence()
 			.thenExecuteAfter(2, () -> helper.assertTrue(mount.isRemoved(), "monture retirée"))
@@ -669,7 +680,7 @@ public class PilotSeatGameTests {
 				try {
 					ShipOperationResult back = ShipDisassembler.disassemble(ship);
 					helper.assertTrue(back.success(), "désassemblage : " + back.message().getString());
-					helper.assertValueEqual(helper.getBlockEntity(SEAT, CockpitBlockEntity.class).toolbar(), toolbar, "barre revenue dans le monde");
+					helper.assertValueEqual(helper.getBlockEntity(SEAT, CockpitBlockEntity.class).toolbars(), toolbars, "barres revenues dans le monde");
 				} finally {
 					ConstructionTests.remove(helper, player);
 					if (!ship.isRemoved()) {

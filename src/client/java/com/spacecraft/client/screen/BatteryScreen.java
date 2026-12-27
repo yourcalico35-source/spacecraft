@@ -1,23 +1,26 @@
 package com.spacecraft.client.screen;
 
+import com.spacecraft.client.logic.ClientBlockScreens;
+import com.spacecraft.client.logic.SettingsCopyBar;
 import com.spacecraft.client.network.ClientGridInfo;
 import com.spacecraft.content.menu.BatteryMenu;
 import com.spacecraft.core.PowerFormat;
 import com.spacecraft.grid.power.PowerPriority;
 import com.spacecraft.grid.power.PowerReport;
 import com.spacecraft.network.payload.GridInfoPayload;
+import com.spacecraft.registry.SESound;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 
 /**
  * Écran de la batterie, en deux onglets : la batterie elle-même (charge, flux) et la grille
- * (production, consommation, stock et satisfaction par priorité, reçus par {@link GridInfoPayload}).
+ * (production, consommation, stock et satisfaction par priorité, reçus par {@link GridInfoPayload}). « Copier » et « Coller »
+ * ({@link SettingsCopyBar}) sont au bas du premier.
  */
-public class BatteryScreen extends SEScreen<BatteryMenu> {
+public class BatteryScreen extends SEScreen<BatteryMenu> implements SettingsCopyBar.Host {
 	private static final int WIDTH = 176;
 	private static final int HEIGHT = 158;
 	private static final int TAB_Y = 19;
@@ -25,10 +28,28 @@ public class BatteryScreen extends SEScreen<BatteryMenu> {
 	private static final int TAB_WIDTH = 78;
 	private static final int CONTENT_Y = 38;
 
+	private final SettingsCopyBar settings;
 	private boolean gridTab;
 
 	public BatteryScreen(BatteryMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, WIDTH, HEIGHT);
+		settings = new SettingsCopyBar(menu.containerId, WIDTH - 8 - SettingsCopyBar.WIDTH, 140, new SettingsCopyBar.NoticeArea(4, 113, WIDTH - 8, 2));
+	}
+
+	@Override
+	public SettingsCopyBar settingsCopy() {
+		return settings;
+	}
+
+	@Override
+	public int stateContainerId() {
+		return menu.containerId;
+	}
+
+	@Override
+	public void removed() {
+		super.removed();
+		ClientBlockScreens.forget(menu.containerId);
 	}
 
 	@Override
@@ -49,6 +70,7 @@ public class BatteryScreen extends SEScreen<BatteryMenu> {
 
 		if (!gridTab) {
 			bar(graphics, leftPos + 8, topPos + CONTENT_Y + 2, WIDTH - 16, 14, (float) ratio(menu.storedMWh(), menu.capacityMWh()), AMBER);
+			settings.extract(graphics, font, leftPos, topPos, mouseX, mouseY);
 		} else {
 			GridInfoPayload info = ClientGridInfo.forMenu(menu.containerId);
 			if (info != null) {
@@ -163,6 +185,9 @@ public class BatteryScreen extends SEScreen<BatteryMenu> {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (!gridTab && settings.mouseClicked(event, op -> null)) {
+			return true;
+		}
 		if (event.button() == 0) {
 			if (inArea(8, TAB_Y, TAB_WIDTH, TAB_HEIGHT, event.x(), event.y())) {
 				return selectTab(false);
@@ -177,7 +202,7 @@ public class BatteryScreen extends SEScreen<BatteryMenu> {
 	private boolean selectTab(boolean grid) {
 		if (gridTab != grid && minecraft != null) {
 			gridTab = grid;
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SESound.UI_CLICK.event(), 1.0F));
 		}
 		return true;
 	}

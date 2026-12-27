@@ -16,6 +16,7 @@ import com.spacecraft.ship.attach.AttachFrames;
 import com.spacecraft.ship.attach.AttachSettings;
 import com.spacecraft.ship.attach.CarrySweep;
 import com.spacecraft.ship.attach.HullPath;
+import com.spacecraft.ship.attach.SafeArrival;
 import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.attach.ShipAnchor;
 import com.spacecraft.ship.attach.ShipAttachable;
@@ -114,7 +115,7 @@ public class MovementSecurityGameTests {
 	}
 
 	/** Pas local annoncé par le client, au tick de pose courant. */
-	private static void send(ServerPlayer player, ShipEntity ship, Vec3 feet, Vec3 velocity, int flags) {
+	static void send(ServerPlayer player, ShipEntity ship, Vec3 feet, Vec3 velocity, int flags) {
 		sendAt(player, ship, ship.level().getGameTime(), feet, velocity, flags);
 	}
 
@@ -125,7 +126,7 @@ public class MovementSecurityGameTests {
 	}
 
 	/** Place le joueur sur le pont dans le monde, puis revendique l'attache comme le client ; vérifie l'acceptation. */
-	private static void attach(GameTestHelper helper, ShipEntity ship, ServerPlayer player, Vec3 feet) {
+	static void attach(GameTestHelper helper, ShipEntity ship, ServerPlayer player, Vec3 feet) {
 		Vec3 world = AttachFrames.worldPosition(ship.getTransform(), feet, player.getEyeHeight());
 		player.snapTo(world.x, world.y, world.z, 0.0F, 0.0F);
 		ServerShipAttachments.Session session = ServerShipAttachments.session(player);
@@ -940,8 +941,8 @@ public class MovementSecurityGameTests {
 
 	/**
 	 * Éperonnage : joueur attaché qui flotte 1,5 bloc devant la proue (dans la marge), vaisseau lancé à 4 m/s contre le mur d'un
-	 * bloc d'une base. Porté contre le mur, le joueur en est raclé au point du contact ({@code OBSTRUCTED}) : il n'entre jamais dans
-	 * le mur, et un détachement sur place ensuite (s'il était resté attaché) ne le pose pas dans la base.
+	 * bloc d'une base. Porté contre le mur, le joueur y est retenu à bord (0.4.0 ; avant, détaché {@code OBSTRUCTED}) : il n'entre jamais
+	 * dans le mur, et un détachement sur place ensuite, à ses pieds annoncés, qui sont maintenant dans la base, ne l'y pose pas.
 	 */
 	@GameTest(environment = NO_GRAVITY, structure = WIDE, skyAccess = true, maxTicks = 80)
 	public void rammingIntoBaseWallKeepsThePlayerOutside(GameTestHelper helper) {
@@ -955,8 +956,9 @@ public class MovementSecurityGameTests {
 		ServerPlayer player = ShipAttachGameTests.survivalPlayer(helper);
 		attach(helper, ship, player, CENTER);
 		send(player, ship, new Vec3(4.5, 1.0, 2.5), new Vec3(2.0, 0.0, 0.0), 0);
-		send(player, ship, new Vec3(6.5, 1.0, 2.5), new Vec3(2.0, 0.0, 0.0), 0);
-		helper.assertValueEqual(feet(player), new Vec3(6.5, 1.0, 2.5), "devant la proue");
+		Vec3 front = new Vec3(6.5, 1.0, 2.5);
+		send(player, ship, front, new Vec3(2.0, 0.0, 0.0), 0);
+		helper.assertValueEqual(feet(player), front, "devant la proue");
 		ship.setVelocity(new Vector3d(4.0, 0.0, 0.0));
 		int[] tick = {0};
 		helper.onEachTick(() -> {
@@ -966,11 +968,13 @@ public class MovementSecurityGameTests {
 		});
 		helper.runAfterDelay(40, () -> {
 			try {
-				if (ShipAttachable.isAttached(player)) {
-					detachAt(player, ship.level().getGameTime(), feet(player));
-				}
+				assertHeldAboard(helper, player, front);
+				// Muet depuis 40 ticks, il annonce les pieds de son dernier pas, passés derrière le mur.
+				Vec3 announced = AttachFrames.worldPosition(ship.getTransform(), front, player.getEyeHeight());
+				helper.assertTrue(announced.x > wall, "montage : pieds annoncés hors du mur : " + announced);
+				detachAt(player, ship.level().getGameTime(), front);
+				helper.assertTrue(!ShipAttachable.isAttached(player), "détachement refusé");
 				helper.assertTrue(player.getBoundingBox().maxX <= wall + 1.0e-6, "joueur dans la base : " + player.position());
-				helper.assertValueEqual(lastReason(player), ServerShipAttachments.Reason.OBSTRUCTED, "raison du détachement");
 			} finally {
 				remove(helper, player);
 				ship.discard();
@@ -1108,14 +1112,33 @@ public class MovementSecurityGameTests {
 		});
 	}
 
+	/** Un bloc du monde le retient à bord, en deçà des pieds {@code last} de son dernier pas : jamais détaché par le serveur. */
+	private static void assertHeldAboard(GameTestHelper helper, ServerPlayer player, Vec3 last) {
+		ShipAttachment attachment = ShipAttachable.of(player);
+		helper.assertTrue(attachment != null, "détaché : " + lastReason(player));
+		helper.assertTrue(attachment.lastPlacedFeet != null && attachment.lastPlacedFeet.x < last.x - 0.1,
+			"montage : pas retenu, placé en " + attachment.lastPlacedFeet + ", dernier pas " + last);
+	}
+
 	/**
 	 * Coincé : joueur debout à 0,1 bloc devant une paroi arrière du pont, linteau de pierre du monde devant lui, à hauteur de tête
 	 * (le pont passe dessous). Vitesse choisie pour qu'au tick du contact, un arrêt au contact réduit du jeu (0,001) laisse la
 	 * paroi à 0,0005 bloc derrière lui : la sortie du linteau vers l'arrière entrerait dans la paroi, et il resterait dans le
 	 * linteau. Arrêté au contact exact, il n'y entre pas (au-delà du jeu tant qu'il est attaché, pas du tout une fois détaché).
+	 * Balayage jugé seul : l'arrivée est oubliée, le serveur ne lui rend pas de place à bord ({@link SafeArrival}, 0.4.0).
 	 */
 	@GameTest(environment = NO_GRAVITY, structure = WIDE, skyAccess = true, maxTicks = 60)
 	public void squeezedPlayerIsStoppedAtTheExactContact(GameTestHelper helper) {
+		squeezed(helper, false);
+	}
+
+	/** Le même, que le serveur peut replacer à bord : jamais dans le linteau, ni derrière. */
+	@GameTest(environment = NO_GRAVITY, structure = WIDE, skyAccess = true, maxTicks = 60)
+	public void squeezedPlayerIsNeverPutPastTheLintel(GameTestHelper helper) {
+		squeezed(helper, true);
+	}
+
+	private static void squeezed(GameTestHelper helper, boolean rescued) {
 		for (int y = 4; y <= 5; y++) {
 			for (int z = 3; z <= 12; z++) {
 				helper.setBlock(new BlockPos(4, y, z), Blocks.STONE);
@@ -1133,11 +1156,15 @@ public class MovementSecurityGameTests {
 		helper.assertValueEqual(feet(player), nearWall, "devant la paroi arrière");
 		// Face avant à 1,3 bloc du linteau, paroi à 0,1 derrière : contact au 7e tick ; 7 ticks font 1,4005 bloc.
 		ship.setVelocity(new Vector3d(1.4005 / 7.0 * 20.0, 0.0, 0.0));
-		helper.onEachTick(() -> helper.assertTrue(player.getBoundingBox().maxX <= wall + tolerance(player), "joueur dans le linteau : x max "
-			+ player.getBoundingBox().maxX));
+		helper.onEachTick(() -> {
+			if (!rescued && !ShipAttachable.isAttached(player)) {
+				SafeArrival.forget(player);
+			}
+			helper.assertTrue(player.getBoundingBox().maxX <= wall + tolerance(player), "joueur dans le linteau : x max " + player.getBoundingBox().maxX);
+		});
 		helper.runAfterDelay(30, () -> {
 			try {
-				helper.assertTrue(!ShipAttachable.isAttached(player), "toujours attaché");
+				helper.assertTrue(rescued || !ShipAttachable.isAttached(player), "toujours attaché");
 				helper.assertValueEqual(lastReason(player), ServerShipAttachments.Reason.OBSTRUCTED, "raison du détachement");
 			} finally {
 				remove(helper, player);

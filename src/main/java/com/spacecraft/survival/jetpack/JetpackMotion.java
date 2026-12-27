@@ -93,6 +93,13 @@ public final class JetpackMotion {
 	public record Settings(double accel, double dampingTicks, double maxSpeed) {
 	}
 
+	/** Sens où poussent ses touches (repère du calcul), sans amortisseurs ni gravité ; nul sans touche. Lacet : comme {@link #step}. */
+	public static Vec3 commanded(Command command, float yawDeg) {
+		Basis basis = command.basis() != null ? command.basis() : Basis.ofYaw(yawDeg);
+		return basis.forward().scale(Integer.signum(command.forward())).add(basis.left().scale(Integer.signum(command.strafe())))
+			.add(basis.up().scale(Integer.signum(command.vertical())));
+	}
+
 	/**
 	 * Un pas d'un tick.
 	 *

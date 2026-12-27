@@ -59,7 +59,8 @@ import org.jspecify.annotations.Nullable;
  *   <li>{@code ownership_coop} (2026-10-22, docs/OWNERSHIP.md) : protection active comme {@code ship_protection}, règle de jeu
  *       {@code spacecraft:break_others_property} fausse (serveur coopératif, rendue au démontage) ; gravité des vaisseaux coupée ;</li>
  *   <li>{@code grab_breakaway}, {@code grab_breakaway_still}, {@code grab_breakaway_shear}, {@code grab_breakaway_joint},
- *       {@code grab_breakaway_static}, {@code grab_breakaway_tow}, {@code grab_breakaway_toggle}, {@code grab_breakaway_head}
+ *       {@code grab_breakaway_static}, {@code grab_breakaway_tow}, {@code grab_breakaway_toggle}, {@code grab_breakaway_head},
+ *       {@code grab_breakaway_sized}
  *       (remorquage, 2026-12-16) : protection active, gravité des vaisseaux coupée ; force de rupture des saisies
  *       ({@code docking.grab_break_force_kn}) changée en cours de test, un lot par test, remise au démontage ;</li>
  *   <li>{@code grab_pvp_off} (remorquage) : protection active, règle de jeu {@code pvp} fausse (rendue au démontage), gravité
@@ -74,6 +75,13 @@ import org.jspecify.annotations.Nullable;
  *       embarquées ;</li>
  *   <li>{@code load_bench} (audit de sécurité du 2026-12-05, lot D) : gravité des vaisseaux coupée ; lot seul pour les mesures
  *       ponctuelles de charge serveur ({@code LoadBenchGameTests}) et les tests de coût du lot ;</li>
+ *   <li>{@code merge_load} (audit de sécurité de la 0.3.0) : gravité des vaisseaux coupée ; lot seul pour le coût de la détection des
+ *       blocs de fusion ({@code MergeLoadGameTests}), mesuré sur tout le niveau ;</li>
+ *   <li>{@code connector_load} (audit de sécurité de la 0.3.0) : gravité des vaisseaux coupée ; lot seul pour le coût de la phase
+ *       d'amarrage avec beaucoup de connecteurs ({@code ConnectorLoadGameTests}), mesuré sur tout le niveau ;</li>
+ *   <li>{@code auto_lock_load} (audit de sécurité de la 0.3.0) : gravité des vaisseaux coupée ; lot seul pour le coût du verrouillage
+ *       automatique de nombreuses paires obstruées ({@code AutoLockLoadGameTests}), mesuré sur tout le niveau, et pour les tests qui
+ *       enchaînent eux-mêmes des phases d'amarrage ({@code LockRequestGameTests}, {@code DockOverlapGameTests}) ;</li>
  *   <li>{@code load_audit}, {@code load_split}, {@code load_weapons} (lot D, {@code LoadAuditGameTests}) : gravité des vaisseaux
  *       coupée ; serveur multijoueur (celui des GameTests est dédié) ; lots seuls pour les plafonds par niveau et par tick (morceaux
  *       de scission, part des armes par propriétaire) ; {@code load_grids} : de plus, budget de reconstruction des grilles statiques
@@ -106,7 +114,8 @@ import org.jspecify.annotations.Nullable;
  *   <li>{@code weapons_range}, {@code weapons_range_perf} (tourelle à 1 000 m, 2026-10-22) : armes actives ({@code ON}), gravité
  *       coupée ; lots seuls : une tourelle réglée à 1 000 m verrait les monstres de tous les tests du lot (tirs à longue distance,
  *       puis mesure du coût de la recherche dans un monde peuplé, chacun loin des structures, chunks forcés par le test) ;</li>
- *   <li>{@code weapons_missile}, {@code weapons_missile_range}, {@code weapons_missile_perf} (tourelle lance-missiles, 2026-10-22) :
+ *   <li>{@code weapons_missile}, {@code weapons_missile_range}, {@code weapons_missile_perf} (tourelle lance-missiles, 2026-10-22),
+ *       {@code weapons_invisible} (joueur invisible, 2026-12-23) :
  *       armes actives ({@code ON}), gravité coupée ; lots seuls : tirs et explosions des missiles près des structures, puis tirs à
  *       500, 1 000 et 2 000 m et mesure du coût d'une recherche à 2 000 m, loin des structures, chunks forcés par le test (une
  *       tourelle réglée à 2 000 m verrait les cibles de tous les tests du lot) ;</li>
@@ -117,6 +126,10 @@ import org.jspecify.annotations.Nullable;
  *       n'atteignent pas les structures voisines ;</li>
  *   <li>{@code weapons_off} (P9, fusion des lots 4 et 6) : armes désactivées ({@code WeaponSettings.mode = OFF}), gravité
  *       coupée ; lot seul, pour que le mode ne change jamais pendant un test d'un autre lot ;</li>
+ *   <li>{@code unarmed} et {@code unarmed_solo} (audit de sécurité de la 0.3.0, fiche 53) : armes {@code OFF} comme sur un serveur aux
+ *       armes coupées, tir ami au réglage livré, flammes et explosions des blocs volatils actives, gravité coupée ; le second est
+ *       traité en partie solo ; {@code unarmed_gravity} : comme le premier, gravité active ; {@code armed} : comme le premier, armes
+ *       actives ;</li>
  *   <li>{@code blowout_off} (P7, étape 9) : souffle des décompressions coupé ({@code PressureSettings.blowoutEnabled = false}) ;</li>
  *   <li>{@code remote} (commande à distance, lot 2) : gravité des vaisseaux coupée, protection automatique (active : serveur
  *       dédié) ;</li>
@@ -213,10 +226,13 @@ import org.jspecify.annotations.Nullable;
  *   <li>{@code impact}, {@code impact_zero_g}, {@code impact_no_fall} (chocs du personnage) : gravité des vaisseaux coupée ;
  *       le second annule aussi la gravité naturelle (dérive en apesanteur), le troisième met la règle {@code fall_damage} à
  *       faux (rendue au démontage) ; {@code impact_pvp_off} (audit 4.H4, 2026-12-05) : comme {@code impact_zero_g}, règle
- *       {@code pvp} fausse (rendue au démontage). Lots seuls : leurs joueurs fictifs volent à grande vitesse.</li>
+ *       {@code pvp} fausse (rendue au démontage) ; armes actives dans ces lots, sauf {@code impact_unarmed} : comme
+ *       {@code impact_zero_g}, armes coupées. Lots seuls : leurs joueurs fictifs volent à grande vitesse.</li>
  *   <li>{@code hull_guard_unchecked} (coques en mouvement, 1.H2, sixième passage) : gravité des vaisseaux coupée, règle
  *       {@code player_movement_check} fausse (rendue au démontage) : le garde des coques ne contrôle personne ;
  *       {@code hull_guard_perf} : gravité des vaisseaux coupée, lot seul pour mesurer le coût du garde.</li>
+ *   <li>{@code crush_unarmed}, {@code crush_armed}, {@code crush_solo} (écrasement sous une coque, docs/SUFFOCATION_DESIGN.md) : gravité des
+ *       vaisseaux coupée ; armes {@code OFF}, {@code ON}, puis {@code OFF} en partie solo simulée ;</li>
  *   <li>{@code projectiles} (projectiles vanilla contre les coques, docs/PROJECTILES_DESIGN.md) : gravité des vaisseaux coupée ; lot
  *       seul : flèches, perles et boules de feu tirées sur des vaisseaux qui filent ou tournent n'atteignent pas les autres tests ;
  *       {@code projectiles_perf} : de même, lot seul pour mesurer le coût des projectiles ; {@code projectiles_no_ships} : de même,
@@ -240,6 +256,8 @@ import org.jspecify.annotations.Nullable;
  *       gelé). Dans un lot de 50 tests, les ticks sont plus lents et les chunks des tests voisins déjà chargés : la génération
  *       suivait parfois le vaisseau jusqu'au bout (suites complètes du 2026-12-16 : aucun tick gelé sur une passe, un seul sur deux
  *       autres).</li>
+ *   <li>{@code docking_links} (vie d'un lien d'amarrage, {@link DockingGameTests}) : gravité des vaisseaux coupée ; lot seul : le test
+ *       exige qu'aucun groupe du niveau ne soit recomposé pendant dix ticks, ce que l'amarrage d'un test voisin provoquerait.</li>
  *   <li>{@code drill_effects} (animation de minage, {@link DrillEffectsGameTests}) : aucun réglage changé, gravité active ; lot
  *       seul : les tests comptent les événements de casse et les gerbes reçus par un témoin, que les plafonds par niveau et par tick
  *       ({@code DrillEffects#levelBreakEventsPerTick}, {@code levelBurstsPerTick}) partagent entre toutes les foreuses ; dans le lot
@@ -247,7 +265,7 @@ import org.jspecify.annotations.Nullable;
  *       2026-12-16).</li>
  *   <li>{@code blueprint_quota} (bibliothèque globale des plans) : gravité des vaisseaux coupée ; lot seul : les tests abaissent les
  *       quotas de plans ({@code BlueprintSettings.perPlayer}, {@code total} ; plans reçus des clients : {@code uploadsPerPlayer},
- *       {@code uploadsPerWorld}), qui refuseraient les plans des autres tests ; quotas rendus au démontage.</li>
+ *       {@code uploadsPerWorld}, {@code uploadIdleDays}), qui refuseraient les plans des autres tests ; quotas rendus au démontage.</li>
  *   <li>{@code thruster_vacuum} (effets de poussée) : atmosphère de l'overworld supprimée (densité nulle à toute altitude, comme dans
  *       l'espace : propulseurs atmosphériques sans effet, ioniques à plein régime), gravité des vaisseaux coupée ; profil rendu au
  *       démontage. Lot seul : les autres tests verraient le vide.</li>
@@ -328,6 +346,7 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 	private static int savedBlueprintTotal = -1;
 	private static int savedUploadsPerPlayer = -1;
 	private static int savedUploadsPerWorld = -1;
+	private static int savedUploadIdleDays = -1;
 	/** Profil d'atmosphère avant le lot {@code thruster_vacuum}, rendu au démontage. */
 	private static double savedAtmosphereFull = Double.NaN;
 	private static double savedAtmosphereZero = Double.NaN;
@@ -385,6 +404,12 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 	/** Seau avant ce lot (capacité, recharge), rendu au démontage (null : rien à rendre). */
 	private static long @Nullable [] savedSyncBytes;
 
+	/** Le beau temps imposé n'efface pas la pluie d'un coup (0,01 par tick) : les nuages qui restent d'un autre lot sont retirés. */
+	private static void clearSky(ServerLevel level) {
+		level.setRainLevel(0.0F);
+		level.setThunderLevel(0.0F);
+	}
+
 	@Override
 	public Boolean setup(ServerLevel level) {
 		boolean gravity = ShipSettings.gravityEnabled;
@@ -393,6 +418,15 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 			|| setting.startsWith("thruster_damage") || setting.startsWith("reactor_blasts")) {
 			WeaponSettings.friendlyFire = false;
 		}
+		// Lots de chocs, de flammes, d'explosions et d'attaque entre joueurs non alliés : armes actives. Le serveur de GameTest est dédié :
+		// en mode automatique elles y sont coupées, et les biens d'autrui épargnés (audit de sécurité de la 0.3.0, fiche 53). Un serveur
+		// aux armes coupées : lots « unarmed ». Lot « ship_protection » : ses tests d'armes et d'alliance ({@code WeaponGameTests},
+		// {@code GroupGameTests}) passaient ou non selon l'ordre des tests du lot tant que l'un d'eux les activait pour tous.
+		if (setting.startsWith("crash_") || setting.startsWith("crater_") || setting.startsWith("thruster_damage") || setting.startsWith("reactor_")
+			|| setting.startsWith("autopilot") || setting.startsWith("impact") || setting.equals("remote_script") || setting.equals("attack_gs_perf")
+			|| setting.equals("ship_protection")) {
+			WeaponSettings.mode = WeaponSettings.Mode.ON;
+		}
 		switch (setting) {
 			case "natural_gravity_off" -> TestHooks.setNaturalGravity(0.0);
 			case "station_gravity" -> {
@@ -400,10 +434,12 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 				TestHooks.setShipNaturalGravity(0.0);
 			}
 			case "solar_forced" -> {
+				clearSky(level);
 				TestHooks.setSunDirection(FORCED_SUN);
 				ShipSettings.gravityEnabled = false;
 			}
 			case "solar_below_horizon" -> {
+				clearSky(level);
 				TestHooks.setSunDirection(BELOW_HORIZON_SUN);
 				ShipSettings.gravityEnabled = false;
 			}
@@ -433,7 +469,7 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 			// Remorquage (GrabTowGameTests, GrabTowRulesGameTests, GrabTowHoldGameTests) : la force de rupture des saisies y est changée en cours de test,
 			// un lot par test (deux tests du même lot jouent en même temps et liraient le réglage de l'autre) ; remise au démontage.
 			case "grab_breakaway", "grab_breakaway_still", "grab_breakaway_shear", "grab_breakaway_joint", "grab_breakaway_static",
-				"grab_breakaway_tow", "grab_breakaway_toggle", "grab_breakaway_head" -> {
+				"grab_breakaway_tow", "grab_breakaway_toggle", "grab_breakaway_head", "grab_breakaway_sized" -> {
 				ShipSettings.shipProtection = ShipSettings.Protection.ON;
 				ShipSettings.gravityEnabled = false;
 			}
@@ -443,13 +479,13 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 				level.getGameRules().set(GameRules.PVP, false, level.getServer());
 				ShipSettings.gravityEnabled = false;
 			}
-			case "tick_freeze", "joint_fast_flight" -> ShipSettings.gravityEnabled = false;
+			case "tick_freeze", "joint_fast_flight", "docking_links" -> ShipSettings.gravityEnabled = false;
 			case "save_hold_flight", "save_hold_split", "save_hold_assembly", "save_hold_misc", "save_hold_remote" -> ShipSettings.gravityEnabled = false;
 			case "ship_perf" -> {
 			}
 			case "carried_perf", "load_bench", "load_audit", "load_split", "load_split_pair", "load_split_retry", "load_split_guard",
 				"load_weapons", "hull_guard_perf", "projectiles", "projectiles_perf", "projectiles_pearl_perf", "projectiles_pearl_cells",
-				"projectiles_pearl_burst" ->
+				"projectiles_pearl_burst", "merge_load", "connector_load", "auto_lock_load" ->
 				ShipSettings.gravityEnabled = false;
 			case "projectiles_no_ships", "weather_cost" -> {
 				discardLeftoverShips(level);
@@ -487,7 +523,8 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 			}
 			case "logic_solo" -> TestHooks.setSimulatedSingleplayer(true);
 			case "weapons", "weapons_perf", "weapons_explosions", "weapon_blocks", "weapon_blocks_perf", "weapon_blocks_blasts", "weapon_blocks_queue", "weapons_range",
-				"weapons_range_perf", "weapons_missile", "weapons_missile_range", "weapons_missile_perf" -> {
+				"weapons_range_perf", "weapons_missile", "weapons_missile_range", "weapons_missile_perf", "weapons_invisible", "shield_perf", "shield_sounds",
+				"force_field_starved" -> {
 				// Le serveur de GameTest de Fabric est un serveur dédié : en mode automatique, les armes y seraient inactives.
 				WeaponSettings.mode = WeaponSettings.Mode.ON;
 				ShipSettings.gravityEnabled = false;
@@ -513,6 +550,13 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 			case "weapons_off" -> {
 				WeaponSettings.mode = WeaponSettings.Mode.OFF;
 				ShipSettings.gravityEnabled = false;
+			}
+			case "unarmed", "unarmed_solo", "unarmed_gravity", "armed" -> {
+				WeaponSettings.mode = setting.equals("armed") ? WeaponSettings.Mode.ON : WeaponSettings.Mode.OFF;
+				TestHooks.setSimulatedSingleplayer(setting.equals("unarmed_solo"));
+				volatileRules(level, true, true);
+				level.getGameRules().set(ThrusterFlames.RULE, true, level.getServer());
+				ShipSettings.gravityEnabled = setting.equals("unarmed_gravity");
 			}
 			case "weapon_blocks_off" -> {
 				level.getGameRules().set(VanillaBlockDamage.RULE, false, level.getServer());
@@ -582,7 +626,7 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 				ShipSettings.gravityEnabled = false;
 				RemoteSettings.MAX_AUTOPILOTS_PER_OWNER.set(AUTOPILOT_PERF_CAP);
 			}
-			case "autopilot_target" -> {
+			case "autopilot_target", "autopilot_target_unarmed" -> {
 				// Mode cible (lot 7) : volatils qui explosent au choc, tir ami coupé (cibles alliées refusées), gravité coupée.
 				volatileRules(level, true, true);
 				WeaponSettings.friendlyFire = false;
@@ -636,6 +680,7 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 				savedBlueprintTotal = BlueprintSettings.total;
 				savedUploadsPerPlayer = BlueprintSettings.uploadsPerPlayer;
 				savedUploadsPerWorld = BlueprintSettings.uploadsPerWorld;
+				savedUploadIdleDays = BlueprintSettings.uploadIdleDays;
 				ShipSettings.gravityEnabled = false;
 			}
 			// Tailles réglables (ShipSizeGameTests) : les tests du lot les gardent changées plusieurs ticks ; remises au démontage. La
@@ -649,7 +694,10 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 				ShipSettings.atmosphereZeroY = -1.0e7 + 1.0;
 				ShipSettings.gravityEnabled = false;
 			}
-			case "impact_zero_g" -> {
+			case "impact_zero_g", "impact_unarmed" -> {
+				if (setting.equals("impact_unarmed")) {
+					WeaponSettings.mode = WeaponSettings.Mode.OFF;
+				}
 				TestHooks.setNaturalGravity(0.0);
 				ShipSettings.gravityEnabled = false;
 			}
@@ -660,6 +708,11 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 			}
 			case "impact_no_fall" -> {
 				level.getGameRules().set(GameRules.FALL_DAMAGE, false, level.getServer());
+				ShipSettings.gravityEnabled = false;
+			}
+			case "crush_unarmed", "crush_armed", "crush_solo" -> {
+				WeaponSettings.mode = setting.equals("crush_armed") ? WeaponSettings.Mode.ON : WeaponSettings.Mode.OFF;
+				TestHooks.setSimulatedSingleplayer(setting.equals("crush_solo"));
 				ShipSettings.gravityEnabled = false;
 			}
 			case "hull_guard_unchecked" -> {
@@ -830,10 +883,9 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 		if (setting.equals("earth_clearance")) {
 			EarthClearanceGameTests.forceEarthChunks(level.getServer(), false);
 		}
-		if (setting.startsWith("thruster_damage")) {
-			// Valeur du harnais (SpaceCraftTestMod) : les autres lots ne brûlent rien.
-			level.getGameRules().set(ThrusterFlames.RULE, false, level.getServer());
-		}
+		// Valeur du harnais (SpaceCraftTestMod), rendue après chaque lot : les autres ne brûlent rien. Rendue seulement après certains lots,
+		// elle restait vraie après « armed », jusqu'au lot par défaut quand il suivait de près (ordre des lots tiré au hasard).
+		level.getGameRules().set(ThrusterFlames.RULE, false, level.getServer());
 		if (setting.equals("thruster_damage_passive") || setting.equals("thruster_damage_claims")) {
 			WeaponSettings.damagePassiveEntities = savedDamagePassiveEntities;
 		}
@@ -904,8 +956,7 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 		// vraies pour les lots suivants (un réacteur chargé meulé y explosait : uranium perdu, ReactorGameTests et SmallReactorGameTests).
 		volatileRules(level, false, false);
 		if (setting.startsWith("reactor_")) {
-			// Flammes des propulseurs et casse de la propriété d'autrui : valeurs du harnais.
-			level.getGameRules().set(ThrusterFlames.RULE, false, level.getServer());
+			// Casse de la propriété d'autrui : valeur du harnais.
 			level.getGameRules().set(AccessRules.BREAK_OTHERS_PROPERTY, true, level.getServer());
 		}
 		if (setting.equals("impact_no_fall")) {
@@ -922,6 +973,7 @@ public record SettingEnvironment(String setting) implements TestEnvironmentDefin
 			BlueprintSettings.total = savedBlueprintTotal;
 			BlueprintSettings.uploadsPerPlayer = savedUploadsPerPlayer;
 			BlueprintSettings.uploadsPerWorld = savedUploadsPerWorld;
+			BlueprintSettings.uploadIdleDays = savedUploadIdleDays;
 			savedBlueprintPerPlayer = -1;
 		}
 		if (setting.equals("ship_sizes") || setting.equals("ship_size_welder")) {

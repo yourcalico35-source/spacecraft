@@ -39,7 +39,8 @@ import org.jspecify.annotations.Nullable;
  * <p>Coins des cubes du ciel de l'espace et du masque de profondeur de la Terre ({@link #corner}) : 4 sommets par face,
  * {@code n + a·t_u + b·t_v} pour (a, b) = (−1, −1), (−1, 1), (1, 1), (1, −1), dans le sens direct vu de l'extérieur (on avance
  * le long de t_v, puis de t_u : {@code t_v × t_u = n}). Le pipeline élimine les faces arrière sur cet enroulement ; un seul ordre
- * pour le rendu et les tests ({@code ImposterCullingTest}).
+ * pour le rendu et les tests ({@code ImposterCullingTest}). Les faces éclairées du ciel sont découpées en cases ({@link #point}),
+ * dont les sommets se suivent dans le même ordre.
  */
 public enum EarthFace {
 	TOP(1, 1, 1, 0, 0, 0, 0, 1),
@@ -84,11 +85,7 @@ public enum EarthFace {
 		this.rotationToOverworld = new Quaterniond().setFromNormalized(rotation).normalize();
 		this.rotationToSpace = new Quaterniond(rotationToOverworld).conjugate();
 		for (int corner = 0; corner < CORNERS; corner++) {
-			int a = cornerA(corner);
-			int b = cornerB(corner);
-			// Composantes −1, 0 ou 1 : exactes en float.
-			corners[corner] = new Vector3f((float) (normal.x + a * tangentU.x + b * tangentV.x), (float) (normal.y + a * tangentU.y + b * tangentV.y),
-				(float) (normal.z + a * tangentU.z + b * tangentV.z));
+			corners[corner] = point(cornerA(corner), cornerB(corner));
 		}
 	}
 
@@ -174,6 +171,15 @@ public enum EarthFace {
 	private static final class Corners {
 		static final int[] A = {-1, -1, 1, 1};
 		static final int[] B = {-1, 1, 1, -1};
+	}
+
+	/**
+	 * Point {@code n + a·t_u + b·t_v} de cette face du cube {@code [−1 ; 1]³}, a et b dans [−1 ; 1]. Une seule des trois valeurs
+	 * compte par axe : aucun arrondi, un point d'une arête est le même vu de ses deux faces.
+	 */
+	public Vector3f point(float a, float b) {
+		return new Vector3f((float) (normal.x + a * tangentU.x + b * tangentV.x), (float) (normal.y + a * tangentU.y + b * tangentV.y),
+			(float) (normal.z + a * tangentU.z + b * tangentV.z));
 	}
 
 	/**

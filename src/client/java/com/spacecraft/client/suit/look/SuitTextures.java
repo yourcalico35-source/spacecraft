@@ -78,7 +78,7 @@ final class SuitTextures {
 		boolean right = px == w - 1;
 		boolean thin = w < 4 || h < 4;
 		return switch (material) {
-			case GLOW, FLAME -> 255;
+			case GLOW, EYES, FLAME -> 255;
 			// Deux reflets en diagonale sur la vitre.
 			case GLASS -> {
 				int diagonal = Math.floorMod(px + py, 22);

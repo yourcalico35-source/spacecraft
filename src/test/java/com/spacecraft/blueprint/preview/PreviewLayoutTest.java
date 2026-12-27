@@ -61,6 +61,10 @@ class PreviewLayoutTest {
 		assertTrue(layout.contains(layout.x(), layout.y()));
 		assertFalse(layout.contains(layout.x() - 1, layout.y()));
 		assertFalse(layout.contains(layout.x() + layout.width(), layout.y()));
+		// L'espace entre la fenêtre et le panneau : hors du panneau, mais rien n'y est jeté.
+		assertTrue(layout.shields(layout.x() - PreviewLayout.MARGIN, layout.y()) && layout.shields(layout.x() + layout.width() - 1, layout.y()));
+		assertFalse(layout.shields(layout.x() - PreviewLayout.MARGIN - 1, layout.y()));
+		assertFalse(layout.shields(layout.x() + layout.width(), layout.y()));
 		assertTrue(layout.inView(layout.viewX() + 1, layout.viewY() + 1));
 		assertFalse(layout.inView(layout.x() + 1, layout.y() + 1), "en-tête hors de la vue");
 		assertFalse(layout.inView(layout.viewX(), layout.summaryY()), "bande hors de la vue");

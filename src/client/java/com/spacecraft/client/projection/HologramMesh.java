@@ -27,7 +27,7 @@ import org.joml.Vector3fc;
  * Maillage d'un hologramme de projection (P9_DESIGN §9.4), immuable : quads des modèles <b>complets</b> des cases montrées
  * (comme l'aperçu fantôme de l'outil de construction, P4), en coordonnées relatives à {@link #origin} (position de grille
  * du projecteur : flottants petits, monde comme vaisseau), teintés par sorte de case (à construire, en attente d'appui,
- * indicative, en conflit), et arêtes des cases en conflit et des blocs en trop. Les faces entre deux cases pleines montrées,
+ * indicative, en conflit, partie mobile sans tête), et arêtes des cases en conflit et des blocs en trop. Les faces entre deux cases pleines montrées,
  * ou contre un bloc réel opaque, sont retirées à la construction ({@link Cell#cullMask}).
  *
  * <p>Construit sur un fil de maillage des vaisseaux (P8 F1) à partir de cases relevées sur le fil du client
@@ -40,8 +40,10 @@ final class HologramMesh {
 	static final int FLOATING = 1;
 	static final int INDICATIVE = 2;
 	static final int CONFLICT = 3;
-	/** Couleurs (ARGB, alpha de sommet) par sorte : bleu de l'aperçu fantôme, bleu pâle, gris, rouge. */
-	private static final int[] COLORS = {0x705AA8FF, 0x385AA8FF, 0x48D8DEE6, 0x80FF4D4D};
+	/** Case d'une partie mobile qui attend sa tête, au repos. */
+	static final int WAITING = 4;
+	/** Couleurs (ARGB, alpha de sommet) par sorte : bleu de l'aperçu fantôme, bleu pâle, gris clair, rouge, gris. */
+	private static final int[] COLORS = {0x705AA8FF, 0x385AA8FF, 0x48D8DEE6, 0x80FF4D4D, 0x8C909090};
 	/** Arêtes des conflits et des blocs en trop. */
 	static final int CONFLICT_EDGE = 0xE0FF4D4D;
 	static final int EXTRA_EDGE = 0xE0FF9A3C;
@@ -54,7 +56,7 @@ final class HologramMesh {
 	 *
 	 * @param pos      position de grille
 	 * @param state    modèle à dessiner (état prévu ; état du plan si la rotation est impossible)
-	 * @param kind     {@link #BUILDABLE}, {@link #FLOATING}, {@link #INDICATIVE} ou {@link #CONFLICT}
+	 * @param kind     {@link #BUILDABLE}, {@link #FLOATING}, {@link #INDICATIVE}, {@link #CONFLICT} ou {@link #WAITING}
 	 * @param cullMask faces cachées (bit {@code 1 << Direction#ordinal()})
 	 */
 	record Cell(BlockPos pos, BlockState state, int kind, int cullMask) {

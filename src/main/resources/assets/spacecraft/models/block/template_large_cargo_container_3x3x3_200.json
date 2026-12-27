@@ -1,0 +1,312 @@
+{
+	"__comment": "Gabarit de la case 200 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "pièce de coin basse avant 2 [200]",
+			"from": [
+				8,
+				0,
+				0
+			],
+			"to": [
+				16,
+				8,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#gear",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#gear"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#gear",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#gear"
+				},
+				"up": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#gear",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "cadre bas [200]",
+			"from": [
+				0,
+				1,
+				1
+			],
+			"to": [
+				15,
+				7,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						9,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						9,
+						15,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						15,
+						15
+					],
+					"texture": "#skin"
+				}
+			}
+		},
+		{
+			"name": "montant avant 2 [200]",
+			"from": [
+				9,
+				7,
+				1
+			],
+			"to": [
+				15,
+				16,
+				7
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0,
+						7,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						9,
+						0,
+						15,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						9,
+						0,
+						15,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1,
+						0,
+						7,
+						9
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "coffre [200]",
+			"from": [
+				0,
+				7,
+				4
+			],
+			"to": [
+				12,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						16,
+						9
+					],
+					"texture": "#leaf"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						12,
+						9
+					],
+					"texture": "#wall"
+				}
+			}
+		},
+		{
+			"name": "arceau 1, flanc 2 [200]",
+			"from": [
+				12,
+				1.25,
+				12
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						14.75
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						4,
+						14.75
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"down": {
+					"uv": [
+						12,
+						0,
+						16,
+						4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "barre extérieure 1 2 [200]",
+			"from": [
+				4,
+				3,
+				0.25
+			],
+			"to": [
+				6,
+				16,
+				2.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5.5,
+						13,
+						7.5
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						13,
+						6
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						4,
+						13,
+						6
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						4,
+						13.75,
+						6,
+						15.75
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

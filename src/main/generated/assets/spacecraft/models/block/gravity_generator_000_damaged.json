@@ -1,0 +1,13 @@
+{
+  "parent": "spacecraft:block/template_gravity_generator_000",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "noyau": "spacecraft:block/gravity_generator_noyau_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "plateau": "spacecraft:block/gravity_generator_plateau_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged"
+  }
+}

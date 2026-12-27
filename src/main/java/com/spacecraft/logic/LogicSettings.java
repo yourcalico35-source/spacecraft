@@ -79,8 +79,6 @@ public final class LogicSettings {
 	public static int sensorMaxExtent = 32;
 	public static int sensorIntervalTicks = 10;
 	public static int eventIntervalTicks = 10;
-	/** Entrées au plus dans le terminal de grille. */
-	public static int terminalMaxEntries = 1024;
 	/**
 	 * Énergie du terminal de grille (2026-12-22) : positions du monde demandées au plus aux protections par relevé, en plus de celles déjà
 	 * vérifiées pour la liste. Au-delà, les blocs du monde suivants ne sont pas comptés et l'écran le dit. Les vaisseaux n'en demandent

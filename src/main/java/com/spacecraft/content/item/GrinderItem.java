@@ -11,6 +11,7 @@ import com.spacecraft.grid.construction.ConstructionService;
 import com.spacecraft.grid.construction.ConstructionSettings;
 import com.spacecraft.grid.construction.ItemSink;
 import com.spacecraft.grid.construction.PlayerComponentSource;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.survival.SuitSettings;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
@@ -18,7 +19,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.player.Player;
@@ -46,8 +46,9 @@ import net.minecraft.world.phys.Vec3;
  * position, face : un rafraîchissement de la cible ne le renvoie pas). Pour le démonter sans danger, on l'éteint d'abord.
  */
 public class GrinderItem extends HandToolItem {
-	private static final int PARTICLE_INTERVAL = 4;
-	private static final int SOUND_INTERVAL = 6;
+	/** Étincelles vues par les autres joueurs : intervalle (ticks) et nombre ; autant de paquets et d'étincelles qu'avant, comme la soudeuse. */
+	private static final int PARTICLE_INTERVAL = 6;
+	private static final int PARTICLE_COUNT = 5;
 	/** Retour « réacteur armé » de la session : l'avertissement n'est renvoyé que si le bloc visé change ({@code ToolTargets#set}). */
 	private static final Object ARMED_REACTOR = new Object();
 
@@ -118,11 +119,10 @@ public class GrinderItem extends HandToolItem {
 
 	private static void effects(ServerLevel level, ServerPlayer player, Vec3 hit, int elapsedTicks) {
 		if (elapsedTicks % PARTICLE_INTERVAL == 0) {
-			level.sendParticles(ParticleTypes.CRIT, hit.x, hit.y, hit.z, 3, 0.1, 0.1, 0.1, 0.2);
+			level.sendParticles(ParticleTypes.CRIT, hit.x, hit.y, hit.z, PARTICLE_COUNT, 0.1, 0.1, 0.1, 0.2);
 		}
-		if (elapsedTicks % SOUND_INTERVAL == 0) {
-			float pitch = 1.2F + level.getRandom().nextFloat() * 0.2F;
-			level.playSound(player, hit.x, hit.y, hit.z, SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.3F, pitch);
+		if (elapsedTicks % SESound.TOOL_INTERVAL == 0) {
+			SESound.HAND_GRINDER.play(level, player, hit, SoundSource.PLAYERS);
 		}
 	}
 }

@@ -1,411 +1,357 @@
 {
 	"__comment": "Gabarit de la case 212 de large_ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_ion_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#shell"
+		"particle": "#coque"
 	},
 	"elements": [
 		{
-			"name": "coque M, haut est B [212]",
+			"name": "tronçon milieu, facette A haut est [212]",
 			"from": [
-				2.115,
-				11.233,
-				-0.5
+				-0.2853,
+				12.5495,
+				0
 			],
 			"to": [
-				7.405,
-				13.233,
-				13.5
+				8.4853,
+				12.55,
+				16
 			],
 			"rotation": {
 				"origin": [
-					4.76,
-					13.253,
-					-0.5
+					4.1,
+					12.55,
+					0
 				],
 				"axis": "z",
-				"angle": -12.5906
+				"angle": 339.291
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						14,
-						5.29,
-						16
-					],
-					"texture": "#plate_side"
-				},
 				"up": {
 					"uv": [
-						8.5,
+						3.6147,
 						0,
-						13.79,
-						14
+						12.3853,
+						16
 					],
-					"texture": "#plate_side"
+					"texture": "#dessus"
 				}
 			}
 		},
 		{
-			"name": "coque M, haut est C [212]",
+			"name": "tronçon milieu, facette B haut est [212]",
 			"from": [
-				7.041,
-				9.614,
-				-0.5
+				6.9553,
+				7.9995,
+				0
 			],
 			"to": [
-				11.527,
-				11.614,
-				13.5
+				15.4447,
+				8,
+				16
 			],
 			"rotation": {
 				"origin": [
-					9.284,
-					11.614,
-					-0.5
+					11.2,
+					8,
+					0
 				],
 				"axis": "z",
-				"angle": -28.456
+				"angle": 315
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						14,
-						4.486,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate"
-				},
 				"up": {
 					"uv": [
-						11.3,
+						0.6303,
 						0,
-						15.786,
-						14
+						9.1197,
+						16
 					],
-					"texture": "#plate"
+					"texture": "#coque"
 				}
 			}
 		},
 		{
-			"name": "coque M, haut est D [212]",
+			"name": "marche milieu, A haut est [212]",
 			"from": [
-				10.536,
-				7.029,
-				-0.5
+				-0.2853,
+				10.95,
+				15.9795
 			],
 			"to": [
-				14.528,
-				9.029,
-				13.5
+				8.4853,
+				12.55,
+				15.98
 			],
 			"rotation": {
 				"origin": [
-					12.532,
-					9.049,
-					-0.5
+					4.1,
+					12.55,
+					15.9795
 				],
 				"axis": "z",
-				"angle": -49.5425
+				"angle": 339.291
 			},
 			"faces": {
 				"south": {
 					"uv": [
+						7.2294,
 						0,
-						14,
-						3.992,
-						16
+						16,
+						1.6
 					],
-					"texture": "#plate_side"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.992,
-						14
-					],
-					"texture": "#plate_side"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "coque M, haut est E [212]",
+			"name": "marche milieu, B haut est [212]",
 			"from": [
-				12.525,
-				3.7,
-				-0.5
+				6.9553,
+				6.4,
+				15.9695
 			],
 			"to": [
-				16.483,
-				5.7,
-				13.5
+				15.4447,
+				8,
+				15.97
 			],
 			"rotation": {
 				"origin": [
-					14.504,
-					5.7,
-					-0.5
+					11.2,
+					8,
+					15.9695
 				],
 				"axis": "z",
-				"angle": -69.4084
+				"angle": 315
 			},
 			"faces": {
 				"south": {
 					"uv": [
+						7.5106,
 						0,
-						14,
-						3.958,
-						16
+						16,
+						1.6
 					],
-					"texture": "#plate_side"
-				},
-				"east": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate_side"
-				},
-				"west": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate_side"
-				},
-				"up": {
-					"uv": [
-						4.25,
-						0,
-						8.208,
-						14
-					],
-					"texture": "#plate_side"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "coque M, fond du renfoncement est [212]",
+			"name": "niche, fond 1 [212]",
 			"from": [
-				11.5,
+				11.4995,
 				0,
 				0
 			],
 			"to": [
-				13.5,
-				3.878,
-				13.5
-			],
-			"faces": {
-				"east": {
-					"uv": [
-						2.5,
-						12.122,
-						16,
-						16
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "coque R, flanc est [212]",
-			"from": [
-				11.98,
-				0,
-				13.5
-			],
-			"to": [
-				13.98,
-				3.54,
+				11.5,
+				5,
 				16
 			],
 			"faces": {
-				"north": {
-					"uv": [
-						2.02,
-						12.46,
-						4.02,
-						16
-					],
-					"texture": "#shell"
-				},
 				"east": {
 					"uv": [
 						0,
-						12.46,
-						2.5,
+						11,
+						16,
 						16
 					],
-					"texture": "#shell"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "conduite est haute, z 32 [212]",
+			"name": "niche, bout arrière 1 [212]",
 			"from": [
-				13.5,
-				1,
+				11.5,
+				0,
+				15.9495
+			],
+			"to": [
+				12.95,
+				5,
+				15.95
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3.05,
+						11,
+						4.5,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche, rive milieu [4.1] 1 [212]",
+			"from": [
+				11.4,
+				4.1,
 				0
 			],
 			"to": [
-				15,
-				2.5,
-				12.5
+				14.2,
+				5,
+				15.95
 			],
 			"faces": {
+				"south": {
+					"uv": [
+						11.4,
+						11,
+						14.2,
+						11.9
+					],
+					"texture": "#se_dark"
+				},
 				"east": {
 					"uv": [
+						10,
 						0,
-						0,
-						12.5,
-						1.5
+						10.9,
+						15.95
 					],
-					"texture": "#pipe"
-				},
-				"up": {
-					"uv": [
-						0,
-						2,
-						1.5,
-						14.5
-					],
-					"texture": "#pipe"
+					"texture": "#coque",
+					"rotation": 90
 				},
 				"down": {
 					"uv": [
+						10,
 						0,
-						2,
-						1.5,
-						14.5
+						12.8,
+						15.95
 					],
-					"texture": "#pipe"
+					"texture": "#coque"
 				}
 			}
 		},
 		{
-			"name": "raccord arrière est [212]",
+			"name": "conduite [1.6] 1 [212]",
 			"from": [
-				13.5,
-				0,
-				12
+				12.2,
+				1.6,
+				0
 			],
 			"to": [
-				15.4,
-				3.25,
-				13.5
+				14.2,
+				3.6,
+				15.95
 			],
 			"faces": {
-				"north": {
-					"uv": [
-						0.6,
-						12.75,
-						2.5,
-						16
-					],
-					"texture": "#dark"
-				},
 				"south": {
 					"uv": [
-						13.5,
-						12.75,
-						15.4,
-						16
+						12.2,
+						12.4,
+						14.2,
+						14.4
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"east": {
 					"uv": [
-						2.5,
-						12.75,
-						4,
-						16
+						0.05,
+						12.4,
+						16,
+						14.4
 					],
-					"texture": "#dark"
+					"texture": "#se_chrome"
 				},
 				"up": {
 					"uv": [
-						13.5,
-						12,
-						15.4,
-						13.5
+						12.2,
+						0,
+						14.2,
+						15.95
 					],
-					"texture": "#dark"
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						12.2,
+						0.05,
+						14.2,
+						16
+					],
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "collier de conduite est z 38 [212]",
+			"name": "niche, lumière [32] 1 [212]",
 			"from": [
-				13.5,
+				11.7495,
 				0,
-				5.5
+				0
 			],
 			"to": [
-				15.3,
-				2.8,
-				6.5
+				11.75,
+				0.5,
+				15.95
+			],
+			"light_emission": 12,
+			"shade": false,
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						15,
+						15.95,
+						15.5
+					],
+					"texture": "#emission"
+				}
+			}
+		},
+		{
+			"name": "collier [43] 1 [212]",
+			"from": [
+				11.5,
+				0,
+				11
+			],
+			"to": [
+				14.9,
+				4.05,
+				13.2
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						0.7,
-						13.2,
-						2.5,
+						1.1,
+						11.95,
+						4.5,
 						16
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"south": {
 					"uv": [
-						13.5,
-						13.2,
-						15.3,
+						11.5,
+						11.95,
+						14.9,
 						16
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"east": {
 					"uv": [
-						9.5,
-						13.2,
-						10.5,
+						2.8,
+						11.95,
+						5,
 						16
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"up": {
 					"uv": [
-						13.5,
-						5.5,
-						15.3,
-						6.5
+						11.5,
+						11,
+						14.9,
+						13.2
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				}
 			}
 		}

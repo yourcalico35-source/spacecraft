@@ -1,21 +1,15 @@
 {
   "parent": "spacecraft:block/template_ion_thruster_000",
   "textures": {
-    "chrome": "spacecraft:block/ion_thruster_chrome",
-    "chrome_in": "spacecraft:block/ion_thruster_chrome_in",
+    "buse": "spacecraft:block/ion_thruster_buse",
     "common": "spacecraft:block/machine_parts",
-    "dark": "spacecraft:block/ion_thruster_dark",
-    "detail": "spacecraft:block/ion_thruster_detail",
+    "coque": "spacecraft:block/ion_thruster_coque",
     "frame": "spacecraft:block/machine_frame",
-    "glow": "spacecraft:block/ion_thruster_glow",
-    "light": "spacecraft:block/ion_thruster_light",
     "panel": "spacecraft:block/machine_panel",
     "panel_port": "spacecraft:block/machine_panel_port",
-    "particle": "spacecraft:block/ion_thruster_shell",
-    "pipe": "spacecraft:block/ion_thruster_pipe",
-    "plate": "spacecraft:block/ion_thruster_plate",
-    "plate_dark": "spacecraft:block/ion_thruster_plate_dark",
-    "shell": "spacecraft:block/ion_thruster_shell",
-    "trim": "spacecraft:block/ion_thruster_trim"
+    "particle": "spacecraft:block/ion_thruster_coque",
+    "queue": "spacecraft:block/ion_thruster_queue",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark"
   }
 }

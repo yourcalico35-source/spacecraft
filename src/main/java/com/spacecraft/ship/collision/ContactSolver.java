@@ -99,6 +99,7 @@ public final class ContactSolver implements ShipContactSolver {
 	 * choc désigne la partie touchée ({@link ShipImpact#owner()}). Aussi pour un obstacle d'îlot, non simulé mais heurté.
 	 */
 	public static void dispatchImpacts(CollisionBody body, @Nullable ShipEntity ship) {
+		ShipPushes.dispatch(body, ship);
 		List<ShipImpact> impacts = body.drainImpacts();
 		if (!impacts.isEmpty() && !ShipImpactListener.LISTENERS.isEmpty()) {
 			if (ship == null) {

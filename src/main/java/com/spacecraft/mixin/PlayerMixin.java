@@ -78,7 +78,7 @@ abstract class PlayerMixin {
 			EntityDimensions dimensions = self.getDimensions(pose);
 			// Pas debout sous un plafond du monde : se relever y enfoncerait la tête, que le pas suivant laisserait passer.
 			cir.setReturnValue(ShipLocalCollider.isFree(ship.getStorage(), new ShipWorldShapes(self.level(), ship.getTransform()),
-				AttachFrames.box(dimensions.width(), dimensions.height(), attachment.feet).deflate(1.0E-7)));
+				AttachFrames.box(dimensions.width(), dimensions.height(), attachment.actualFeet()).deflate(1.0E-7)));
 		}
 	}
 

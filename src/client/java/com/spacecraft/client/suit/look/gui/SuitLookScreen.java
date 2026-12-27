@@ -1,6 +1,7 @@
 package com.spacecraft.client.suit.look.gui;
 
 import com.spacecraft.client.logic.LogicUi;
+import com.spacecraft.client.sound.UiSounds;
 import com.spacecraft.client.suit.look.ClientSuitLooks;
 import com.spacecraft.client.suit.look.SuitOutfits;
 import com.spacecraft.client.suit.look.Thumbnail;
@@ -668,7 +669,7 @@ public final class SuitLookScreen extends Screen {
 			// Relâché sans avoir tourné : c'était un clic sur une pièce.
 			Section part = dragged < 3.0 ? partAt(event.x(), event.y()) : null;
 			if (part != null) {
-				AbstractWidget.playButtonClickSound(minecraft.getSoundManager());
+				UiSounds.click(minecraft.getSoundManager());
 				rememberView();
 				section = part;
 				rebuildWidgets();

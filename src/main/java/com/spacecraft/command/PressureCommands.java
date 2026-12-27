@@ -8,6 +8,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.spacecraft.core.PowerFormat;
 import com.spacecraft.pressure.PressureDebug;
 import com.spacecraft.pressure.PressureService;
+import com.spacecraft.pressure.PressureSettings;
 import com.spacecraft.pressure.PressureStats;
 import com.spacecraft.pressure.Room;
 import com.spacecraft.pressure.RoomManager;
@@ -23,8 +24,11 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -33,7 +37,7 @@ import org.jspecify.annotations.Nullable;
  * {@code /spacecraft pressure …} (opérateurs, niveau 2, P7_DESIGN §11.3) :
  * <ul>
  *   <li>{@code info [<pos>]} : pièce à cette position (bloc de vaisseau compris), calculée tout de suite si besoin ; sans
- *       position, la pièce où respire l'exécutant ;</li>
+ *       position, la pièce où respire l'exécutant ; une pièce qui fuit donne sa brèche (les deux cases et leur bloc) ;</li>
  *   <li>{@code set <pourcent> [<pos>]} : fixe l'O2 d'une pièce étanche (aussi {@code /spacecraft room fill <pourcent>
  *       [<pos>]}, pour tester la respiration et la superposition avant la fusion des gaz de P5) ;</li>
  *   <li>{@code debug on|off} : abonnement à la superposition de débogage ;</li>
@@ -139,7 +143,47 @@ public final class PressureCommands {
 			return 0;
 		}
 		send(source, describe(room, target.ship()));
+		Component breach = describeBreach(source.getLevel(), room, target.ship());
+		if (breach != null) {
+			send(source, breach);
+		}
 		return room.volume();
+	}
+
+	/**
+	 * Par où fuit une pièce : « Brèche : l'air sort de x y z (Demi-bloc d'armure légère) vers x y z (Air) », en coordonnées du
+	 * monde même à bord (celles du F3 et de {@code info <pos>}). Pièce trop grande ou case à l'air libre : pas de brèche, le
+	 * message le dit. Null si la pièce ne fuit pas.
+	 */
+	public static @Nullable Component describeBreach(ServerLevel level, Room room, @Nullable ShipEntity ship) {
+		if (room.reason() == null) {
+			return null;
+		}
+		MutableComponent message;
+		if (room.breaches().size() >= 2) {
+			BlockPos inside = BlockPos.of(room.breaches().getLong(0));
+			BlockPos outside = BlockPos.of(room.breaches().getLong(1));
+			message = Component.translatable("command.spacecraft.pressure.breach", place(level, inside, ship), place(level, outside, ship));
+		} else if (room.reason().hasBreach()) {
+			message = Component.translatable("command.spacecraft.pressure.breach_open");
+		} else {
+			message = Component.translatable("command.spacecraft.pressure.breach_too_large", PressureSettings.maxRoomCells);
+		}
+		return message.withStyle(ChatFormatting.GOLD);
+	}
+
+	/** « x y z (bloc) », ou la seule position si le chunk n'est pas chargé : une commande n'en charge aucun (R5). */
+	private static Component place(ServerLevel level, BlockPos cell, @Nullable ShipEntity ship) {
+		BlockPos pos = ship == null ? cell : BlockPos.containing(ship.getTransform().toWorld(Vec3.atCenterOf(cell)));
+		MutableComponent place = Component.literal(pos.getX() + " " + pos.getY() + " " + pos.getZ());
+		BlockState state;
+		if (ship != null) {
+			state = ship.getStorage().getBlockState(cell);
+		} else {
+			LevelChunk chunk = level.getChunkSource().getChunkNow(cell.getX() >> 4, cell.getZ() >> 4);
+			state = chunk == null ? null : chunk.getBlockState(cell);
+		}
+		return state == null ? place : place.append(" (").append(state.getBlock().getName()).append(")");
 	}
 
 	/** « Pièce n°12 (vaisseau 5) : étanche, 75 m³, 6 525 / 7 500 L (87 %), graine x y z ». */

@@ -179,7 +179,7 @@ public final class Thumbnail {
 
 	private static void add(PieceModel model, PieceLook piece, SuitRender.State state, PoseStack pose, List<Face> faces) {
 		Matrix4f matrix = pose.last().pose();
-		for (PieceModel.Part part : List.of(model.fixed(), model.moving())) {
+		for (PieceModel.Part part : List.of(model.fixed(), model.moving(), model.folding().formed())) {
 			for (List<Quad> quads : List.of(part.solid(), part.glass())) {
 				for (Quad quad : quads) {
 					Vector3f normal = matrix.transformDirection(new Vector3f(quad.normalX(), quad.normalY(), quad.normalZ())).normalize();
@@ -190,7 +190,7 @@ public final class Thumbnail {
 					for (int i = 0; i < 4; i++) {
 						corners[i] = matrix.transformPosition(new Vector3f(quad.x(i), quad.y(i), quad.z(i)));
 					}
-					float light = quad.material() == Material.GLOW ? 1.0F
+					float light = quad.material().shines() ? 1.0F
 						: 0.62F + 0.38F * Math.max(0.0F, -normal.y * 0.7F - normal.z * 0.6F - normal.x * 0.3F);
 					faces.add(new Face(corners, quad, SuitRender.color(quad.material(), piece, state), piece.finish(), Math.min(light, 1.0F)));
 				}

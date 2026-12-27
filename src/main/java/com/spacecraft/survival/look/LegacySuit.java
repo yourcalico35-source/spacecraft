@@ -13,9 +13,9 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Tenues composées avec l'addon SpaceCraft Suit (0.1 à 0.6.1), dont cette fonction est issue : l'attachement {@code spacecraft_suit:look}
- * du joueur est relu à son arrivée et devient {@code spacecraft:suit_look}. Mêmes champs, donc même codec ; un modèle que nous n'avons pas
- * repris retombe sur le premier, et les accessoires au-delà du quatrième sont ôtés ({@link SuitLook}). Lecture seule : l'ancienne donnée
- * est retirée à la première conversion.
+ * du joueur est relu à son arrivée et devient {@code spacecraft:suit_look}. Mêmes champs et mêmes numéros de modèles, donc même
+ * codec ; seuls les accessoires au-delà du quatrième sont ôtés ({@link SuitLook}). Lecture seule : l'ancienne donnée est retirée à la
+ * première conversion.
  *
  * <p>Sans effet si l'addon est installé : les deux ne peuvent pas marcher ensemble ({@code breaks} de {@code fabric.mod.json}).
  */

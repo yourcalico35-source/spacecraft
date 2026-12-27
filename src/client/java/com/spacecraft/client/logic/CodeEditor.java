@@ -1,5 +1,6 @@
 package com.spacecraft.client.logic;
 
+import com.spacecraft.client.sound.UiSounds;
 import com.spacecraft.script.ScriptCompiler;
 import com.spacecraft.script.ScriptSyntax;
 import java.util.ArrayDeque;
@@ -13,6 +14,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
 import org.lwjgl.glfw.GLFW;
@@ -28,6 +30,9 @@ public class CodeEditor extends AbstractWidget {
 	private static final int GUTTER = 24;
 	private static final int PAD = 3;
 	private static final int UNDO_MAX = 200;
+	/** Défilement par cran de molette : lignes, et pixels avec Maj. */
+	private static final double WHEEL_LINES = 3.0;
+	private static final double WHEEL_PIXELS = 18.0;
 	private static final int BACKGROUND = 0xFF14171B;
 	private static final int GUTTER_FILL = 0xFF1B1F24;
 	private static final int GUTTER_TEXT = 0xFF5E6873;
@@ -48,6 +53,9 @@ public class CodeEditor extends AbstractWidget {
 	private int anchor = -1;
 	private int scrollLine;
 	private int scrollX;
+	/** Fractions de cran pas encore utilisées (pavé tactile, molette peu sensible), verticale et horizontale. */
+	private double wheelY;
+	private double wheelX;
 	/** Abscisse voulue pour haut / bas (pixels), -1 : celle du curseur. */
 	private int wantedX = -1;
 	private int maxChars = 8_000;
@@ -536,6 +544,11 @@ public class CodeEditor extends AbstractWidget {
 	}
 
 	@Override
+	public void playDownSound(SoundManager sounds) {
+		UiSounds.click(sounds);
+	}
+
+	@Override
 	public void onClick(MouseButtonEvent event, boolean doubleClick) {
 		int index = indexAtMouse(event.x(), event.y());
 		if (doubleClick) {
@@ -570,12 +583,36 @@ public class CodeEditor extends AbstractWidget {
 			return false;
 		}
 		if (scrollXAmount != 0.0 || Minecraft.getInstance().hasShiftDown()) {
-			double amount = scrollXAmount != 0.0 ? scrollXAmount : scrollYAmount;
-			scrollX = Math.max(0, scrollX - (int) Math.round(amount * 18.0));
+			wheelX += (scrollXAmount != 0.0 ? scrollXAmount : scrollYAmount) * WHEEL_PIXELS;
+			int pixels = (int) wheelX;
+			wheelX -= pixels;
+			scrollX = Math.clamp(scrollX - pixels, 0, Math.max(scrollX, longestLine() - textWidth() + 12));
 		} else {
-			scrollLine = Math.clamp(scrollLine - (int) Math.round(scrollYAmount * 3.0), 0, Math.max(0, lineStarts.length - visibleLines()));
+			wheelY += scrollYAmount * WHEEL_LINES;
+			int lines = (int) wheelY;
+			wheelY -= lines;
+			scrollLine = Math.clamp(scrollLine - lines, 0, Math.max(0, lineStarts.length - visibleLines()));
 		}
 		return true;
+	}
+
+	/** Largeur de la plus longue ligne (pixels) : borne du défilement horizontal. */
+	private int longestLine() {
+		int longest = 0;
+		for (int line = 0; line < lineStarts.length; line++) {
+			longest = Math.max(longest, font.width(lineText(line)));
+		}
+		return longest;
+	}
+
+	/** Première ligne affichée, à partir de 1 (tests). */
+	public int firstVisibleLine() {
+		return scrollLine + 1;
+	}
+
+	/** Décalage horizontal du texte, en pixels d'interface (tests). */
+	public int horizontalScroll() {
+		return scrollX;
 	}
 
 	@Override

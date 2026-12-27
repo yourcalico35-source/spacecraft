@@ -1,0 +1,253 @@
+{
+	"block": "passenger_seat",
+	"size": [1, 1, 1],
+	"particle": "se_plate",
+	"elements": [
+		{
+			"name": "socle",
+			"from": [1, 0, 1],
+			"to": [15, 2, 15],
+			"faces": {
+				"north": {"texture": "#se_hazard", "uv": "proj"},
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"},
+				"up": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "pied 1",
+			"from": [6.9644, 2, 5.5],
+			"to": [9.0356, 4.75, 10.5],
+			"faces": {
+				"north": {"texture": "#se_chrome", "uv": "proj"},
+				"south": {"texture": "#se_chrome", "uv": "proj"}
+			}
+		},
+		{
+			"name": "pied 2",
+			"from": [6.9644, 2, 5.5],
+			"to": [9.0356, 4.75, 10.5],
+			"rotation": {
+				"origin": [8, 2, 8],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"north": {"texture": "#se_chrome", "uv": [6.9644, 11.25, 9.0356, 14]},
+				"south": {"texture": "#se_chrome", "uv": [6.9644, 11.25, 9.0356, 14]}
+			}
+		},
+		{
+			"name": "pied 3",
+			"from": [6.9644, 2, 5.5],
+			"to": [9.0356, 4.75, 10.5],
+			"rotation": {
+				"origin": [8, 2, 8],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"north": {"texture": "#se_chrome", "uv": [6.9644, 11.25, 9.0356, 14]},
+				"south": {"texture": "#se_chrome", "uv": [6.9644, 11.25, 9.0356, 14]}
+			}
+		},
+		{
+			"name": "pied 4",
+			"from": [6.9644, 2, 5.5],
+			"to": [9.0356, 4.75, 10.5],
+			"rotation": {
+				"origin": [8, 2, 8],
+				"axis": "y",
+				"angle": 135
+			},
+			"faces": {
+				"north": {"texture": "#se_chrome", "uv": [6.9644, 11.25, 9.0356, 14]},
+				"south": {"texture": "#se_chrome", "uv": [6.9644, 11.25, 9.0356, 14]}
+			}
+		},
+		{
+			"name": "coque d'assise",
+			"from": [3, 4.75, 1.5],
+			"to": [13, 6, 12.5],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"},
+				"down": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "coussin d'assise",
+			"from": [4, 6, 1.5],
+			"to": [12, 7, 11],
+			"faces": {
+				"north": {"texture": "#cuir", "uv": [0, 10.5, 8, 11.5]},
+				"east": {"texture": "#cuir", "uv": [0, 10.5, 9.5, 11.5]},
+				"west": {"texture": "#cuir", "uv": [0, 10.5, 9.5, 11.5]},
+				"up": {"texture": "#cuir", "uv": [0, 0, 8, 9.5]}
+			}
+		},
+		{
+			"name": "coque de dossier",
+			"from": [3, 4.5, 10.75],
+			"to": [13, 13, 13.5],
+			"rotation": {
+				"origin": [8, 5.5, 11],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": [3, 3, 13, 11.5]},
+				"south": {"texture": "#se_plate", "uv": [3, 3, 13, 11.5]},
+				"east": {"texture": "#se_plate", "uv": [2.5, 3, 5.25, 11.5]},
+				"west": {"texture": "#se_plate", "uv": [10.75, 3, 13.5, 11.5]},
+				"up": {"texture": "#se_plate", "uv": [3, 10.75, 13, 13.5]},
+				"down": {"texture": "#se_plate", "uv": [3, 2.5, 13, 5.25]}
+			}
+		},
+		{
+			"name": "coussin de dossier",
+			"from": [4, 5.5, 10],
+			"to": [12, 12.5, 10.75],
+			"rotation": {
+				"origin": [8, 5.5, 11],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"north": {"texture": "#cuir", "uv": [8, 0, 16, 7]},
+				"east": {"texture": "#cuir", "uv": [14.5, 7.5, 15.25, 14.5]},
+				"west": {"texture": "#cuir", "uv": [14.5, 7.5, 15.25, 14.5]},
+				"up": {"texture": "#cuir", "uv": [0, 10.5, 8, 11.25]}
+			}
+		},
+		{
+			"name": "tige d'appui-tête",
+			"from": [6.5, 13, 11],
+			"to": [9.5, 13.5, 12],
+			"rotation": {
+				"origin": [8, 5.5, 11],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"north": {"texture": "#se_chrome", "uv": [6.5, 2.5, 9.5, 3]},
+				"south": {"texture": "#se_chrome", "uv": [6.5, 2.5, 9.5, 3]},
+				"east": {"texture": "#se_chrome", "uv": [4, 2.5, 5, 3]},
+				"west": {"texture": "#se_chrome", "uv": [11, 2.5, 12, 3]}
+			}
+		},
+		{
+			"name": "appui-tête",
+			"from": [5, 13.5, 10],
+			"to": [11, 15.9, 12.25],
+			"rotation": {
+				"origin": [8, 5.5, 11],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"north": {"texture": "#cuir", "uv": [8, 7.5, 14, 9.9]},
+				"south": {"texture": "#se_plate", "uv": [5, 0.1, 11, 2.5]},
+				"east": {"texture": "#se_plate", "uv": [3.75, 0.1, 6, 2.5]},
+				"west": {"texture": "#se_plate", "uv": [10, 0.1, 12.25, 2.5]},
+				"up": {"texture": "#se_plate", "uv": [5, 10, 11, 12.25]},
+				"down": {"texture": "#se_plate", "uv": [5, 3.75, 11, 6]}
+			}
+		},
+		{
+			"name": "bras d'accoudoir 1",
+			"from": [13, 4.75, 7.5],
+			"to": [15, 8, 10.5],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "bras d'accoudoir 2",
+			"from": [1, 4.75, 7.5],
+			"to": [3, 8, 10.5],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "accoudoir 1",
+			"from": [12.5, 8, 4],
+			"to": [15.5, 9.25, 13],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"south": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"},
+				"down": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "accoudoir 2",
+			"from": [0.5, 8, 4],
+			"to": [3.5, 9.25, 13],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"south": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"},
+				"down": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "manchette 1",
+			"from": [12.5, 9.25, 4.75],
+			"to": [15.5, 10, 10.25],
+			"faces": {
+				"north": {"texture": "#cuir", "uv": [0, 10.5, 3, 11.25]},
+				"south": {"texture": "#cuir", "uv": [0, 10.5, 3, 11.25]},
+				"east": {"texture": "#cuir", "uv": [0, 10.5, 5.5, 11.25]},
+				"west": {"texture": "#cuir", "uv": [0, 10.5, 5.5, 11.25]},
+				"up": {"texture": "#cuir", "uv": [10.5, 10.5, 13.5, 16]}
+			}
+		},
+		{
+			"name": "manchette 2",
+			"from": [0.5, 9.25, 4.75],
+			"to": [3.5, 10, 10.25],
+			"faces": {
+				"north": {"texture": "#cuir", "uv": [0, 10.5, 3, 11.25]},
+				"south": {"texture": "#cuir", "uv": [0, 10.5, 3, 11.25]},
+				"east": {"texture": "#cuir", "uv": [0, 10.5, 5.5, 11.25]},
+				"west": {"texture": "#cuir", "uv": [0, 10.5, 5.5, 11.25]},
+				"up": {"texture": "#cuir", "uv": [10.5, 10.5, 13.5, 16]}
+			}
+		},
+		{
+			"name": "pochette",
+			"from": [5, 7.5, 13.5],
+			"to": [11, 11.5, 14.25],
+			"rotation": {
+				"origin": [8, 5.5, 11],
+				"axis": "x",
+				"angle": 12
+			},
+			"faces": {
+				"south": {"texture": "#cuir", "uv": [0, 12, 6, 16]},
+				"east": {"texture": "#cuir", "uv": [14.5, 7.5, 15.25, 11.5]},
+				"west": {"texture": "#cuir", "uv": [14.5, 7.5, 15.25, 11.5]},
+				"up": {"texture": "#cuir", "uv": [0, 10.5, 6, 11.25]},
+				"down": {"texture": "#cuir", "uv": [0, 10.5, 6, 11.25]}
+			}
+		}
+	]
+}

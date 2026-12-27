@@ -2,6 +2,7 @@ package com.spacecraft.client.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.spacecraft.client.ModUiScale;
 import com.spacecraft.client.camera.CameraHalo;
 import com.spacecraft.client.camera.OrbitCamera;
@@ -51,6 +52,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  *       chiffre choisit l'emplacement (garde : {@code FreeOrientation#isFree}) ; la touche I ouvre l'inventaire en toutes
  *       circonstances. Caméra orbitale ({@code CAMERA_DESIGN.md} décision 3), sans nouvelle injection : touche d'orbite tenue,
  *       le clic molette recentre la caméra au lieu de choisir le bloc (appuis consommés avant vanilla).</li>
+ *   <li>M10b {@code handleGlobalKeyPress} (HEAD) : appui d'une touche ou d'un bouton de souris, avant tout le reste ; Ctrl + chiffre
+ *       aux commandes change la barre d'outils affichée ({@link ClientToolbar#onPress}). {@code handleKeybinds} ne lit les appuis
+ *       qu'au tick suivant, quand Ctrl peut déjà être relâché. Garde : barre d'un poste reçue, aucun écran.</li>
  *   <li>Vue déportée (REMOTE_CONTROL_DESIGN, lot 4), sans nouvelle injection : pendant une session distante, le corps est
  *       neutralisé côté client pour qu'aucun refus du serveur ne se voie : {@code pick} ne vise rien, {@code startAttack},
  *       {@code continueAttack} et {@code startUseItem} sont annulés, et en tête de {@code handleKeybinds} les appuis « lâcher »,
@@ -145,6 +149,11 @@ abstract class MinecraftMixin {
 			rightClickDelay = 4;
 			ci.cancel();
 		}
+	}
+
+	@Inject(method = "handleGlobalKeyPress", at = @At("HEAD"))
+	private void spacecraft$chooseSeatToolbar(InputConstants.Key key, boolean controlDown, CallbackInfoReturnable<Boolean> cir) {
+		ClientToolbar.onPress((Minecraft) (Object) this, key);
 	}
 
 	@Inject(method = "handleKeybinds", at = @At("HEAD"))

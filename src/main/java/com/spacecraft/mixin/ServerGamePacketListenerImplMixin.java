@@ -12,9 +12,12 @@ import com.spacecraft.ship.attach.HullGuard;
 import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.attach.ShipBlocksAround;
 import com.spacecraft.ship.attach.ShipAttachable;
+import com.spacecraft.survival.drift.DriftGuard;
 import com.spacecraft.survival.impact.PlayerImpacts;
 import java.util.Set;
+import net.minecraft.network.protocol.game.ClientboundContainerClosePacket;
 import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
+import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
 import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 import net.minecraft.network.protocol.game.ServerboundPickItemFromBlockPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket;
@@ -24,6 +27,7 @@ import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PositionMoveRotation;
 import net.minecraft.world.entity.Relative;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -57,7 +61,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *       joueur attaché (C3l). Au retour (RETURN), voir C3i.</li>
  *   <li>C3d {@code handlePlayerKnownMovement} (HEAD) : appelé seulement quand une position vanilla est acceptée (après le
  *       rejeu anticheat et {@code absSnapTo}), avec le déplacement d'un tick client : échantillon des chocs du personnage
- *       ({@link PlayerImpacts#onWorldMove}). Garde (dans l'appel) : ni passager, ni attaché.</li>
+ *       ({@link PlayerImpacts#onWorldMove}), et vitesse connue d'un joueur en apesanteur ({@link DriftGuard#onAccepted}). Garde (dans
+ *       l'appel) : ni passager, ni attaché.</li>
  *   <li>C3e {@code handlePickItemFromBlock}, appel {@code ServerboundPickItemFromBlockPacket#includeData} : la copie d'un bloc
  *       avec ses données (créatif, Ctrl + clic molette) ne recopie pas le contenu d'un conteneur que le joueur n'a pas le droit
  *       d'ouvrir (docs/OWNERSHIP.md, {@link ContainerOwnership#mayCopyData}) ; il reçoit le bloc seul. Garde : données
@@ -77,16 +82,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *       privée, vérifié au bytecode) : un paquet que le rejeu vanilla allait accepter est refusé aussi s'il traverse une coque en
  *       mouvement à la pose que voyait le client ({@link HullGuard#refusesMove}, audit du 2026-12-05, 1.H2, sixième passage) ;
  *       vanilla renvoie alors le joueur à son départ. Garde (dans l'appel) : un vaisseau chargé, joueur contrôlé et non attaché.
- *       Et à chaque téléportation (C3c), la vue en attente du garde est abandonnée ({@link HullGuard#onTeleport}) ; au retour de
- *       {@code teleport} (même cible, RETURN), une destination autre que la position jugée rompt la continuité du garde
- *       ({@link HullGuard#onTeleported}, septième passage). Garde : un vaisseau chargé, joueur non attaché.</li>
+ *       Avant lui, un gain de vitesse sans cause en apesanteur est refusé de la même façon ({@link DriftGuard#refuses}, audit de la
+ *       0.3.0, fiche 50) ; garde : joueur contrôlé, puis la gravité naturelle. Et à chaque téléportation (C3c), la vue en attente du
+ *       garde est abandonnée ({@link HullGuard#onTeleport}) ; au retour de {@code teleport} (même cible, RETURN), une destination
+ *       autre que la position jugée rompt la continuité du garde ({@link HullGuard#onTeleported}, septième passage). Garde : un
+ *       vaisseau chargé, joueur non attaché.</li>
  *   <li>C3j {@code handleMoveVehicle}, appel {@code isEntityCollidingWithAnythingNew} (unique dans la méthode, vérifié au bytecode) :
  *       le déplacement d'une monture que le rejeu vanilla allait accepter est refusé aussi s'il traverse une coque qu'elle recoupe
  *       déjà, selon la mémoire de son écrasement ({@link HullGuard#refusesVehicleMove}, dixième passage, I-2) ; vanilla renvoie alors
  *       la monture à son départ. Garde (dans l'appel) : joueur contrôlé, la boîte de départ recoupe un vaisseau.</li>
  *   <li>C3k {@code handleAcceptTeleportPacket} (RETURN, neuvième passage, I-A) : la cible d'une téléportation déplacée par un
  *       recalage pendant l'attente est renvoyée à la confirmation ({@link HullGuard#onTeleportAccepted}) ; jamais à un joueur
- *       attaché (treizième passage).</li>
+ *       attaché (treizième passage). Tout ce que le serveur avait envoyé avant est alors appliqué chez le client
+ *       ({@link DriftGuard#onTeleportConfirmed}).</li>
  *   <li>C3l {@code updateAwaitingTeleport}, appel {@code teleport(DDDFF)V} (privée, seul appel, vérifié au bytecode,
  *       {@code require = 1}, à revérifier à chaque montée de version ; treizième passage, faille de la sortie de poste en vol) : un
  *       drapeau marque le renvoi vanilla d'une téléportation non confirmée (plus de 20 ticks). Pour un joueur attaché, C3c n'y voit
@@ -97,6 +105,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *       téléportation en attente suit toute position imposée par le mod ({@code ServerShipAttachments#followAwaitingTeleport},
  *       par l'accesseur {@link ServerGamePacketListenerImplAccessor}), et la confirmation ne déplace rien. Une heuristique (même
  *       cible, sans composante relative) confondrait un mod qui téléporte un joueur attaché sur lui-même avec ce renvoi.</li>
+ *   <li>C3m {@code handleContainerClose}, appel {@code ServerPlayer#doCloseContainer} (unique) : le joueur ferme son écran pendant que
+ *       le serveur en ouvre un autre à sa place (conteneur relié, bloc ouvert depuis le terminal). Vanilla ne lit pas le numéro du
+ *       paquet : il ferme le nouveau menu, et le client affiche ensuite un écran dont plus rien ne répond. Le menu est fermé comme
+ *       avant, et le client est prévenu. Garde : le numéro fermé n'est pas celui du menu ouvert.</li>
  * </ul>
  * Fabric n'a aucun événement de paquet de mouvement ni de téléportation (seulement le changement de dimension), ni de paquet
  * d'inventaire ; ses rappels d'utilisation (bloc, entité) précèdent l'interaction et ne voient pas où l'objet est parti.
@@ -136,7 +148,8 @@ abstract class ServerGamePacketListenerImplMixin {
 		target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;isEntityCollidingWithAnythingNew(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;DDD)Z"))
 	private boolean spacecraft$movingHullsCollide(ServerGamePacketListenerImpl self, LevelReader level, Entity entity, AABB oldAABB, double x, double y,
 		double z, Operation<Boolean> original) {
-		return original.call(self, level, entity, oldAABB, x, y, z) || HullGuard.refusesMove(player, oldAABB, x, y, z);
+		return original.call(self, level, entity, oldAABB, x, y, z) || DriftGuard.refuses(player, oldAABB, x, y, z)
+			|| HullGuard.refusesMove(player, oldAABB, x, y, z);
 	}
 
 	@WrapOperation(method = "handleMoveVehicle", at = @At(value = "INVOKE",
@@ -194,6 +207,8 @@ abstract class ServerGamePacketListenerImplMixin {
 	/** C3k : confirmation d'une téléportation : la position déplacée pendant l'attente est renvoyée (garde des coques, neuvième passage, I-A). */
 	@Inject(method = "handleAcceptTeleportPacket", at = @At("RETURN"))
 	private void spacecraft$afterTeleportAccepted(ServerboundAcceptTeleportationPacket packet, CallbackInfo ci) {
+		// Avant le garde des coques, qui peut renvoyer une téléportation : celle-ci n'est pas encore confirmée.
+		DriftGuard.onTeleportConfirmed(player, packet.getId());
 		HullGuard.onTeleportAccepted(player);
 	}
 
@@ -206,6 +221,7 @@ abstract class ServerGamePacketListenerImplMixin {
 	@Inject(method = "handlePlayerKnownMovement", at = @At("HEAD"))
 	private void spacecraft$observeImpacts(Vec3 movement, CallbackInfo ci) {
 		PlayerImpacts.onWorldMove(player, movement);
+		DriftGuard.onAccepted(player, movement);
 	}
 
 	@Inject(method = {"handleContainerClick", "handleSetCreativeModeSlot", "handlePlayerAction", "handlePickItemFromBlock",
@@ -220,6 +236,17 @@ abstract class ServerGamePacketListenerImplMixin {
 	private void spacecraft$creativeShortcut(ServerboundSetCreativeModeSlotPacket packet, CallbackInfo ci) {
 		if (ConstructionShortcuts.rejectCreativeSlot(player, packet.slotNum(), packet.itemStack())) {
 			ci.cancel();
+		}
+	}
+
+	/** C3m : menu fermé par la fermeture de celui qu'il remplaçait : le client ferme aussi l'écran qu'il va recevoir. */
+	@WrapOperation(method = "handleContainerClose", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;doCloseContainer()V"))
+	private void spacecraft$closeTheReplacingMenu(ServerPlayer target, Operation<Void> original,
+		@Local(argsOnly = true) ServerboundContainerClosePacket packet) {
+		AbstractContainerMenu open = target.containerMenu;
+		original.call(target);
+		if (open != target.inventoryMenu && open.containerId != packet.getContainerId()) {
+			target.connection.send(new ClientboundContainerClosePacket(open.containerId));
 		}
 	}
 

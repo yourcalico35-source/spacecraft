@@ -31,7 +31,8 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>Le NBT du stockage n'est réécrit qu'à la sauvegarde et avant un désassemblage ({@link #saveTo}) : l'état vivant
  * est dans les block entities entre-temps. Les block entities vanilla embarquées (tonneau…) ne sont pas instanciées :
- * leur NBT reste tel quel dans le stockage (blocs inertes à bord, ARCHITECTURE §2.1).
+ * leur NBT reste tel quel dans le stockage (blocs inertes à bord, ARCHITECTURE §2.1). Seuls les fours de vanilla fonctionnent à
+ * bord ({@link ShipFurnace}) : tenus à part ({@link #furnace}), ils n'entrent ni dans les réseaux ni dans {@link #blockEntities()}.
  *
  * <p>Un NBT qui ne peut pas être relu laisse sa position sans block entity : le NBT d'origine est conservé (jamais
  * remplacé par un état vierge) et réécrit tel quel.
@@ -44,6 +45,9 @@ public final class ShipBlockEntityHost {
 	/** Positions dont le NBT n'a pas pu être relu : on n'y crée rien, pour ne pas écraser ce NBT. */
 	private final LongOpenHashSet unreadable = new LongOpenHashSet();
 	private final List<SEBlockEntity> tickList = new ArrayList<>();
+	private final Long2ObjectLinkedOpenHashMap<ShipFurnace> furnaces = new Long2ObjectLinkedOpenHashMap<>();
+	/** Fours qui brûlent, refroidissent ou dont le contenu vient de changer : les seuls à être tickés. */
+	private final List<ShipFurnace> awakeFurnaces = new ArrayList<>();
 	private boolean loaded;
 	private boolean networksDirty = true;
 	/** Reconstructions de la grille du vaisseau (tests : un état visible n'en déclenche aucune). */
@@ -99,7 +103,26 @@ public final class ShipBlockEntityHost {
 		return blockEntities.get(localKey);
 	}
 
-	/** Instancie les block entities de nos blocs depuis le stockage (une fois, côté serveur). */
+	/** Four de vanilla de cette position, ou null (autre bloc, ou NBT illisible laissé inerte). */
+	public @Nullable ShipFurnace furnace(BlockPos local) {
+		ensureLoaded();
+		return furnaces.get(local.asLong());
+	}
+
+	/** Fours tickés en ce moment : 0 si tous sont éteints (tests). */
+	public int awakeFurnaces() {
+		return awakeFurnaces.size();
+	}
+
+	/** Le contenu de ce four a changé : il est tické jusqu'à ce qu'il n'ait plus rien à faire. */
+	void wake(ShipFurnace furnace) {
+		if (!furnace.awake && !furnace.isRemoved()) {
+			furnace.awake = true;
+			awakeFurnaces.add(furnace);
+		}
+	}
+
+	/** Instancie les block entities de nos blocs et les fours depuis le stockage (une fois, côté serveur). */
 	public void ensureLoaded() {
 		if (loaded || !(ship.level() instanceof ServerLevel) || ship.isUnreadable()) {
 			return;
@@ -110,9 +133,23 @@ public final class ShipBlockEntityHost {
 			if (state.getBlock() instanceof SEEntityBlock) {
 				BlockPos pos = new BlockPos(x, y, z);
 				create(pos, state, storage.getBlockEntityData(pos));
+			} else if (ShipFurnace.supports(state)) {
+				BlockPos pos = new BlockPos(x, y, z);
+				createFurnace(pos, state, storage.getBlockEntityData(pos));
 			}
 		});
 		changed();
+	}
+
+	/** Four du bloc local, depuis son NBT s'il y en a un ; tické au moins une fois : il s'arrête seul s'il est éteint. */
+	private void createFurnace(BlockPos pos, BlockState state, @Nullable CompoundTag data) {
+		ShipFurnace furnace = ShipFurnace.load(ship, this, pos, state, data);
+		if (furnace == null) {
+			unreadable.add(pos.asLong());
+			return;
+		}
+		furnaces.put(pos.asLong(), furnace);
+		wake(furnace);
 	}
 
 	/**
@@ -174,11 +211,29 @@ public final class ShipBlockEntityHost {
 		if (!state.is(previous.getBlock())) {
 			unreadable.remove(key);
 		}
+		onFurnaceChanged(pos, previous, state);
 		// Changement d'état d'un bloc sans block entity (moitié haute d'une porte de 2 blocs : phase, palier) : rien à refaire,
 		// ni grille ni caches (revue de la porte de 2 blocs).
 		if (state.getBlock() instanceof SEEntityBlock && !blockEntities.containsKey(key) && !unreadable.contains(key)
 			&& create(pos, state, ship.getStorage().getBlockEntityData(pos))) {
 			changed();
+		}
+	}
+
+	/** Four allumé ou tourné : il reste ; bloc remplacé : il est retiré (menus fermés) ; nouveau four : créé depuis le stockage. */
+	private void onFurnaceChanged(BlockPos pos, BlockState previous, BlockState state) {
+		long key = pos.asLong();
+		ShipFurnace existing = furnaces.get(key);
+		if (existing != null) {
+			if (state.is(previous.getBlock())) {
+				existing.setBlockState(state);
+				return;
+			}
+			furnaces.remove(key);
+			existing.setRemoved();
+		}
+		if (ShipFurnace.supports(state) && !unreadable.contains(key)) {
+			createFurnace(pos, state, ship.getStorage().getBlockEntityData(pos));
 		}
 	}
 
@@ -200,6 +255,10 @@ public final class ShipBlockEntityHost {
 			if (existing != null) {
 				existing.setRemoved();
 				removed = true;
+			}
+			ShipFurnace furnace = furnaces.remove(key);
+			if (furnace != null) {
+				furnace.setRemoved();
 			}
 		}
 		if (removed) {
@@ -226,6 +285,8 @@ public final class ShipBlockEntityHost {
 			BlockState state = storage.getBlockState(pos);
 			if (state.getBlock() instanceof SEEntityBlock && !blockEntities.containsKey(key)) {
 				create(pos, state, storage.getBlockEntityData(pos));
+			} else if (ShipFurnace.supports(state) && !furnaces.containsKey(key)) {
+				createFurnace(pos, state, storage.getBlockEntityData(pos));
 			}
 		}
 		changed();
@@ -277,6 +338,20 @@ public final class ShipBlockEntityHost {
 				blockEntity.serverTick(context);
 			}
 		}
+		if (!awakeFurnaces.isEmpty() && ship.level() instanceof ServerLevel serverLevel) {
+			cook(serverLevel);
+		}
+	}
+
+	private void cook(ServerLevel level) {
+		// Du dernier au premier : un four qui s'arrête sort de la liste, un four réveillé entre-temps s'ajoute à la fin.
+		for (int i = awakeFurnaces.size() - 1; i >= 0; i--) {
+			ShipFurnace furnace = awakeFurnaces.get(i);
+			if (furnace.isRemoved() || !furnace.cook(level)) {
+				furnace.awake = false;
+				awakeFurnaces.remove(i);
+			}
+		}
 	}
 
 	/** Réécrit le NBT complet de chaque block entity hébergée dans le stockage (sauvegarde, désassemblage). */
@@ -287,17 +362,26 @@ public final class ShipBlockEntityHost {
 		for (SEBlockEntity blockEntity : blockEntities.values()) {
 			saveOne(blockEntity, storage);
 		}
+		for (ShipFurnace furnace : furnaces.values()) {
+			saveOne(furnace, storage);
+		}
 	}
 
 	/** Réécrit le NBT de la block entity d'une position, s'il y en a une. */
 	public void saveTo(ShipBlockStorage storage, BlockPos pos) {
-		SEBlockEntity blockEntity = loaded ? blockEntities.get(pos.asLong()) : null;
+		if (!loaded) {
+			return;
+		}
+		BlockEntity blockEntity = blockEntities.get(pos.asLong());
+		if (blockEntity == null) {
+			blockEntity = furnaces.get(pos.asLong());
+		}
 		if (blockEntity != null) {
 			saveOne(blockEntity, storage);
 		}
 	}
 
-	private void saveOne(SEBlockEntity blockEntity, ShipBlockStorage storage) {
+	private void saveOne(BlockEntity blockEntity, ShipBlockStorage storage) {
 		storage.setBlockEntityData(blockEntity.getBlockPos(), blockEntity.saveWithFullMetadata(ship.level().registryAccess()));
 	}
 
@@ -309,7 +393,12 @@ public final class ShipBlockEntityHost {
 		for (SEBlockEntity blockEntity : blockEntities.values()) {
 			blockEntity.setRemoved();
 		}
+		for (ShipFurnace furnace : furnaces.values()) {
+			furnace.setRemoved();
+		}
 		blockEntities.clear();
+		furnaces.clear();
+		awakeFurnaces.clear();
 		unreadable.clear();
 		tickList.clear();
 		loaded = false;

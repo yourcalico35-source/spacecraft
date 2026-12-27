@@ -22,6 +22,9 @@ import com.spacecraft.space.slice.SpaceSliceLevels;
 import com.spacecraft.space.slice.SpaceSlices;
 import com.spacecraft.space.slice.ghost.GhostSettings;
 import com.spacecraft.space.slice.ghost.SliceGhostService;
+import com.spacecraft.survival.SuitService;
+import com.spacecraft.survival.SuitState;
+import com.spacecraft.survival.look.SuitStatus;
 import com.spacecraft.survival.orientation.BodyOrientationState;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.embedded.EmbeddedChannel;
@@ -409,6 +412,18 @@ public class SliceGhostGameTests {
 				helper.assertTrue(sent != null && sent.equipment() != null
 					&& sent.equipment().get(GhostPlayerPayload.SLOTS.indexOf(EquipmentSlot.OFFHAND)).is(Items.SHIELD), "équipement changé : renvoyé");
 				SpaceCraft.LOGGER.info("[SliceGhostTest] joueur fantôme : {} ; {}", sent, SliceGhostService.stats(observer));
+				// Sans tenue, rien n'est parti ; son vol au jetpack, lui, s'annonce, puis sa fin.
+				helper.assertTrue(SliceGhostService.lastSentStatus(observer, players[0].getUUID()) == null, "état envoyé d'un joueur sans tenue qui ne vole pas");
+				SuitService.runtime(players[0]).set(SuitState.JETPACK_ON, true);
+			})
+			.thenExecuteAfter(3, () -> {
+				Byte status = SliceGhostService.lastSentStatus(observer, players[0].getUUID());
+				helper.assertTrue(status != null && status == SuitStatus.ONLY_FLYING, "vol d'un joueur sans tenue non transmis au fantôme : " + status);
+				SuitService.runtime(players[0]).set(SuitState.JETPACK_ON, false);
+			})
+			.thenExecuteAfter(3, () -> {
+				Byte status = SliceGhostService.lastSentStatus(observer, players[0].getUUID());
+				helper.assertTrue(status != null && status == SuitStatus.CALM, "fin du vol non transmise au fantôme : " + status);
 			})
 			.thenExecute(() -> removePlayers(helper, observer, players[0], players[1], players[2]))
 			.thenSucceed();
@@ -556,7 +571,7 @@ public class SliceGhostGameTests {
 	}
 
 	/** Ancre de vue déportée fixe (œil donné), comme celle d'un drone immobile : la sélection ne lit que son œil. */
-	private record FixedEye(Level level, Vec3 at) implements ViewAnchor {
+	record FixedEye(Level level, Vec3 at) implements ViewAnchor {
 		@Override
 		public Kind kind() {
 			return Kind.DRONE;

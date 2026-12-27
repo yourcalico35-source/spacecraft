@@ -28,8 +28,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * HUD des projections (P9_DESIGN §9.4, « blocs restants : n »), à droite du réticule (à la place du HUD de construction,
  * qui s'efface quand une case projetée est visée), soudeuse en main : projection visée (sinon {@link #focused}), blocs restants (bilan du client, mêmes règles que le serveur), couches montrées et ce
- * qu'il y reste si elles ne le sont pas toutes ({@link ProjectionLayers}), et pour une case
- * projetée visée, le bloc à poser et sa première unité (nombre en inventaire). Rien quand la soudeuse vise un bloc
+ * qu'il y reste si elles ne le sont pas toutes ({@link ProjectionLayers}), parties mobiles qui attendent leur tête (P9_DESIGN §9.12), et pour une
+ * case projetée visée, le bloc à poser et sa première unité (nombre en inventaire). Rien quand la soudeuse vise un bloc
  * constructible réel : le HUD de construction le décrit. Même famille visuelle que le HUD de construction (P4).
  */
 public final class ProjectionHud implements HudElement {
@@ -75,11 +75,11 @@ public final class ProjectionHud implements HudElement {
 		}
 		BlueprintData plan = projection.plan();
 		ProjectionCompare.Report report = projection.report();
-		BlockState planned = target == null ? null : projection.plannedAt(target.cell());
+		BlockState planned = target == null ? null : target.projection().plannedAt(target.cell());
 		ConstructionDefinition def = planned == null ? null : ConstructionDefinitions.get(planned);
 		ProjectionLayers layers = projection.layers();
 		boolean layered = layers.mode() != ProjectionLayers.Mode.ALL;
-		int height = HEADER + 4 + LINE * ((def != null ? 4 : 2) + (layered ? 1 : 0)) + 2;
+		int height = HEADER + 4 + LINE * ((def != null ? 4 : 2) + (layered ? 1 : 0) + (report.waitingParts() > 0 ? 1 : 0)) + 2;
 		int x0 = graphics.guiWidth() / 2 + ModUiScale.minecraftPixels(GAP);
 		int y0 = Math.max(4, Math.min(graphics.guiHeight() / 2 - height / 2,
 			graphics.guiHeight() - ModUiScale.minecraftPixels(BOTTOM_RESERVE) - height));
@@ -98,6 +98,10 @@ public final class ProjectionHud implements HudElement {
 			graphics.text(font, LogicUi.trim(font, line.getString(), WIDTH - 8), x0 + 4, y, projection.layerRemaining() == 0 ? GOOD : TEXT, false);
 			y += LINE;
 		}
+		if (report.waitingParts() > 0) {
+			graphics.text(font, LogicUi.trim(font, waiting(report.waitingParts()).getString(), WIDTH - 8), x0 + 4, y, AMBER, false);
+			y += LINE;
+		}
 		graphics.text(font, Component.translatable("hud.spacecraft.projection.detail", report.weld(), report.missing() + report.floating(),
 			report.conflicts() + report.unrotatable()), x0 + 4, y, LABEL, false);
 		if (def != null) {
@@ -113,16 +117,22 @@ public final class ProjectionHud implements HudElement {
 		}
 	}
 
+	/** « N parties attendent leur tête » (HUD et écran du projecteur). */
+	static Component waiting(int parts) {
+		return Component.translatable(parts == 1 ? "gui.spacecraft.projector.waiting_one" : "gui.spacecraft.projector.waiting", parts);
+	}
+
 	/**
-	 * Projection décrite par le HUD et réglée par les touches des couches, à moins de {@value #NEAR} blocs de l'hologramme ou de son
+	 * Projection principale décrite par le HUD et réglée par les touches des couches, à moins de {@value #NEAR} blocs de l'hologramme ou de son
 	 * projecteur : celle de la case visée ; sinon la dernière visée ou réglée si elle est montrée par couches (une couche achevée n'a
-	 * plus rien à viser, et c'est là qu'on veut la suivante) ; sinon la plus proche.
+	 * plus rien à viser, et c'est là qu'on veut la suivante) ; sinon la plus proche. Les parties mobiles comptent pour leur projecteur, où que
+	 * soit leur bras.
 	 */
 	static ClientProjections.@Nullable Projection focused(Minecraft minecraft, LocalPlayer player) {
 		ProjectionTargeting.Hit target = ProjectionTargeting.current();
 		if (target != null) {
 			follow(target.projection());
-			return target.projection();
+			return target.projection().main();
 		}
 		ClientProjections.Projection best = null;
 		double bestDistance = NEAR * NEAR;
@@ -131,30 +141,31 @@ public final class ProjectionHud implements HudElement {
 		Vec3 eye = ClientRemoteView.viewPoint(player.getEyePosition());
 		for (ClientProjections.Projection projection : ClientProjections.current()) {
 			ShipEntity ship = projection.ship(minecraft.level);
-			if (!projection.isWorld() && ship == null) {
+			Vec3 projector = projection.projectorCenter(minecraft.level);
+			if (!projection.isWorld() && ship == null || projector == null) {
 				continue;
 			}
 			Vec3 local = ship == null ? eye : ship.getTransform().toLocal(eye);
-			double toProjector = Vec3.atCenterOf(projection.key().projector()).distanceToSqr(local);
+			double toProjector = projector.distanceToSqr(eye);
 			double distance = Math.min(toProjector, AABB.of(projection.projected.gridBounds()).distanceToSqr(local));
 			if (distance > NEAR * NEAR) {
 				continue;
 			}
-			if (projection.key().equals(followed) && projection.layers().mode() != ProjectionLayers.Mode.ALL) {
-				return projection;
+			if (projection.main().key().equals(followed) && projection.layers().mode() != ProjectionLayers.Mode.ALL) {
+				return projection.main();
 			}
 			// Dans plusieurs hologrammes à la fois : le projecteur départage.
 			if (distance < bestDistance || distance == bestDistance && toProjector < bestToProjector) {
 				bestDistance = distance;
 				bestToProjector = toProjector;
-				best = projection;
+				best = projection.main();
 			}
 		}
 		return best;
 	}
 
 	static void follow(ClientProjections.Projection projection) {
-		followed = projection.key();
+		followed = projection.main().key();
 	}
 
 	private static void frame(GuiGraphicsExtractor graphics, Font font, int x0, int y0, int height, Component title) {

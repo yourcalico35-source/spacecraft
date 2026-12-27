@@ -1,19 +1,19 @@
 {
   "parent": "spacecraft:block/template_large_reactor_002",
   "textures": {
+    "belt": "spacecraft:block/large_reactor_belt_partial",
     "common": "spacecraft:block/machine_parts_partial",
-    "console": "spacecraft:block/large_reactor_console_partial",
-    "cradle": "spacecraft:block/large_reactor_cradle_partial",
+    "desk": "spacecraft:block/large_reactor_desk_partial",
     "frame": "spacecraft:block/machine_frame_partial",
     "panel": "spacecraft:block/machine_panel_partial",
     "panel_port": "spacecraft:block/machine_panel_port_partial",
-    "particle": "spacecraft:block/large_reactor_cradle_partial",
-    "se_chrome": "spacecraft:block/se_chrome_partial",
+    "particle": "spacecraft:block/se_plate_partial",
+    "se_copper": "spacecraft:block/se_copper_partial",
     "se_dark": "spacecraft:block/se_dark_partial",
     "se_grate": "spacecraft:block/se_grate_partial",
+    "se_hazard": "spacecraft:block/se_hazard_partial",
     "se_plate": "spacecraft:block/se_plate_partial",
     "se_port": "spacecraft:block/se_port_partial",
-    "sphere": "spacecraft:block/large_reactor_sphere_partial",
-    "uranium": "spacecraft:block/large_reactor_uranium_partial"
+    "shell": "spacecraft:block/large_reactor_shell_partial"
   }
 }

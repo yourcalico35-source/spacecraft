@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  *   <li>vaisseau : blocs du stockage ({@link ShipBlockStorage} du serveur, ou la copie du client) ; libre = air ; en trop =
  *       tout bloc ; recherche des blocs en trop par les sections du vaisseau ;</li>
  *   <li>monde : lecture <b>non chargeante</b> (règle R5 : chunk absent = case inconnue) ; libre = remplaçable (air, herbe
- *       haute, eau) ; en trop = nos blocs constructibles (le terrain n'est jamais « en trop ») ; sections vides sautées.</li>
+ *       haute, eau) ; en trop = nos blocs, sauf les blocs cachés (le terrain n'est jamais « en trop ») ; sections vides sautées.</li>
  * </ul>
  * Pas thread-safe (dernier chunk lu en cache) : un lecteur par comparaison.
  */
@@ -36,12 +36,25 @@ public final class GridCells {
 	}
 
 	/**
-	 * État constructible depuis une projection : il a une liste de construction et n'est pas un bloc « caché » (têtes
-	 * d'articulation du lot 1 : sans objet, créées et payées par leur base, jamais posées par une soudeuse ; une case de plan
-	 * qui en porte est indicative). Même règle au serveur et au client.
+	 * Bloc du mod qui se construit : il a une liste de construction et n'est pas un bloc « caché » (têtes d'articulation du lot 1 :
+	 * sans objet, créées et payées par leur base, jamais posées par une soudeuse ; une case de plan qui en porte est indicative).
+	 */
+	private static boolean built(BlockState state) {
+		return ConstructionDefinitions.get(state) != null && !ConstructionDefinitions.isHidden(state.getBlock());
+	}
+
+	/**
+	 * État constructible depuis une projection : bloc du mod qui se construit, ouvert aux joueurs
+	 * ({@link ConstructionDefinitions#isAvailable(Block)} : un plan modifié à la main ne fait pas souder un bloc de test ; sa case
+	 * reste indicative). Même règle au serveur et au client.
 	 */
 	public static boolean constructible(BlockState state) {
-		return ConstructionDefinitions.get(state) != null && !ConstructionDefinitions.isHidden(state.getBlock());
+		return built(state) && ConstructionDefinitions.isAvailable(state.getBlock());
+	}
+
+	/** Comme {@link #constructible(BlockState)}, dans un environnement de développement ou de test ({@code testing}) ou en jeu. */
+	public static boolean constructible(BlockState state, boolean testing) {
+		return built(state) && ConstructionDefinitions.isAvailable(state.getBlock(), testing);
 	}
 
 	/**
@@ -53,9 +66,12 @@ public final class GridCells {
 			Long.MAX_VALUE);
 	}
 
-	/** Règles du monde ({@code maxScanVolume} : volume de boîte au-delà duquel les blocs en trop ne sont pas cherchés). */
+	/**
+	 * Règles du monde ({@code maxScanVolume} : volume de boîte au-delà duquel les blocs en trop ne sont pas cherchés). Un bloc du mod posé
+	 * là est « en trop » même s'il ne serait pas constructible par projection (bloc de test).
+	 */
 	public static ProjectionCompare.Rules worldRules(Predicate<BlockState> constructible, long maxScanVolume) {
-		return new ProjectionCompare.Rules(GridCells::freeInWorld, constructible, constructible, maxScanVolume);
+		return new ProjectionCompare.Rules(GridCells::freeInWorld, constructible, GridCells::built, maxScanVolume);
 	}
 
 	/** Case libre du monde : remplaçable (air, plante, neige fine, liquide). */

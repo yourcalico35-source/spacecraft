@@ -42,6 +42,8 @@ public final class TestPlayers {
 	public static final class Probe extends ServerPlayer {
 		/** Mode de jeu (changé par {@link #switchMode}). */
 		GameType mode;
+		/** Endormi même de jour : vanilla ne le réveille pas (les dégâts, si). */
+		boolean soundAsleep;
 		final boolean operator;
 		final List<Component> overlays = new ArrayList<>();
 		/** Messages système (chat) reçus, hors barre d'action. */
@@ -64,6 +66,13 @@ public final class TestPlayers {
 		void switchMode(GameType next) {
 			mode = next;
 			setGameMode(next);
+		}
+
+		@Override
+		public void stopSleepInBed(boolean forcefulWakeUp, boolean updateLevelList) {
+			if (!soundAsleep) {
+				super.stopSleepInBed(forcefulWakeUp, updateLevelList);
+			}
 		}
 
 		@Override

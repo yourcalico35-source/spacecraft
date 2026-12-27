@@ -15,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Propulseur à hydrogène côté client (fiche 09 ; captures {@code h2_NN_*}) : modèles cuits des 24 × 4 états (gorge rouge-orangé au
- * fond de la cloche : 9 quads émissifs en case avant aux paliers complet et endommagé, aucun en case arrière ni au palier partiel),
+ * fond de la cloche : un quad émissif en case avant aux paliers complet et endommagé, aucun en case arrière ni au palier partiel),
  * budget, galerie commune ({@link ThrusterGallery}) et, en plus, un propulseur relié par un tube à chacun de ses cinq ports (dos
  * et quatre flancs). Avec {@code -PwithCompatMods=sodium,iris}, la même série.
  */
@@ -25,7 +25,7 @@ public class HydrogenThrusterClientGameTest implements FabricClientGameTest {
 		if (!ClientTestFilter.enabled(this)) {
 			return;
 		}
-		ThrusterGallery.Config config = new ThrusterGallery.Config(ModBlocks.HYDROGEN_THRUSTER, "propulseur à hydrogène", "h2", new int[] {9, 0},
+		ThrusterGallery.Config config = new ThrusterGallery.Config(ModBlocks.HYDROGEN_THRUSTER, "propulseur à hydrogène", "h2", new int[] {1, 0},
 			new Tubes());
 		ThrusterGallery.run(context, config, "hydrogen_thruster", "ion_thruster", "atmospheric_thruster");
 	}

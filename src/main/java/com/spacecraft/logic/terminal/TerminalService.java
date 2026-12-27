@@ -24,6 +24,7 @@ import com.spacecraft.logic.LogicSettings;
 import com.spacecraft.logic.RateLimits;
 import com.spacecraft.logic.TargetRights;
 import com.spacecraft.logic.config.BlockConfigService;
+import com.spacecraft.network.payload.TerminalActionPayload;
 import com.spacecraft.network.payload.TerminalEditPayload;
 import com.spacecraft.network.payload.TerminalGroupsPayload;
 import com.spacecraft.network.payload.TerminalOpenPayload;
@@ -64,6 +65,9 @@ import org.jspecify.annotations.Nullable;
  *       (comme une modification simple refusée) ;</li>
  *   <li>limite de puissance de propulseurs ({@link TerminalPowerPayload}) : la même valeur pour tous, ou un écart ajouté à celle de
  *       chacun. Mêmes contrôles et même débit que le lot de groupes ; un bloc qui n'est pas un propulseur est refusé ;</li>
+ *   <li>action de plusieurs blocs ({@link TerminalActionPayload}, 2026-12-25) : tout allumer, tout éteindre, ou une action sans argument.
+ *       Mêmes contrôles et même débit que le lot de groupes ; un bloc qui ne la déclare pas est passé, et l'exécution a les plafonds d'une
+ *       action de groupe ({@link ActionService#performBlocks}) ;</li>
  *   <li>« Configurer… » ouvre l'écran du bloc sans contrôle de portée (le terminal fait foi, {@link RemoteAccess}) : son
  *       menu s'il en a un (bloc fonctionnel), sinon l'écran générique. {@code useInGrid} n'est pas appelé, contrairement à la
  *       conception : il assoirait le joueur à un poste distant ou basculerait une porte. Depuis une ancre distante (session de
@@ -78,13 +82,14 @@ public final class TerminalService {
 	}
 
 	/**
-	 * Résultat d'un lot de groupes ou de limites de puissance reçu (tests). {@code outcome} : {@link Outcome#NO_MENU},
+	 * Résultat d'un lot de groupes, de limites de puissance ou d'actions reçu (tests). {@code outcome} : {@link Outcome#NO_MENU},
 	 * {@link Outcome#RATE_LIMITED} ou {@link Outcome#REFUSED} (nom vide après filtrage, valeur hors bornes, aucun bloc) pour un lot
 	 * écarté en entier, tous les comptes à zéro ; sinon {@link Outcome#CHANGED} si au moins un bloc a changé,
 	 * {@link Outcome#UNCHANGED} si aucun. Comptes par bloc demandé :
-	 * {@code changed} (groupe ajouté ou retiré, limite changée), {@code unchanged} (déjà dans le groupe, déjà hors de lui, déjà à cette
-	 * limite), {@code missing} (hors de la construction), {@code denied} (pas le droit de le commander), {@code refused} (ajout
-	 * refusé : le bloc est déjà dans {@link CommonFields#MAX_GROUPS} groupes ; limite : pas un propulseur).
+	 * {@code changed} (groupe ajouté ou retiré, limite changée, action exécutée ou mise en file), {@code unchanged} (déjà dans le groupe,
+	 * déjà hors de lui, déjà à cette limite, action sans effet), {@code missing} (hors de la construction), {@code denied} (pas le droit de
+	 * le commander), {@code refused} (ajout refusé : le bloc est déjà dans {@link CommonFields#MAX_GROUPS} groupes ; limite : pas un
+	 * propulseur ; action : pas déclarée, refusée par le bloc, ou plafond du tick atteint).
 	 */
 	public record BatchResult(Outcome outcome, int changed, int unchanged, int missing, int denied, int refused) {
 		/** Lot écarté en entier. */
@@ -100,6 +105,10 @@ public final class TerminalService {
 	 * absent. Des messages différents faisaient du terminal une sonde (où sont les grilles d'autrui, quelle forme a un vaisseau).
 	 */
 	public static final String UNAVAILABLE = "message.spacecraft.terminal.no_grid";
+	/** Blocs d'un lot d'actions non traités : plafond atteint (marche/arrêt, autre action), ou refus des blocs. */
+	public static final String BATCH_AGAIN = "message.spacecraft.terminal.batch.again";
+	public static final String BATCH_REST = "message.spacecraft.terminal.batch.rest";
+	public static final String BATCH_REFUSED = "message.spacecraft.terminal.batch.refused";
 	/** Marge de portée (blocs) au-delà de la portée d'interaction, celle des contextes de grille ({@code canInteract}). */
 	private static final double REACH_BUFFER = 4.0;
 
@@ -111,6 +120,7 @@ public final class TerminalService {
 		ServerPlayNetworking.registerGlobalReceiver(TerminalEditPayload.TYPE, (payload, context) -> onEdit(context.player(), payload));
 		ServerPlayNetworking.registerGlobalReceiver(TerminalGroupsPayload.TYPE, (payload, context) -> onGroups(context.player(), payload));
 		ServerPlayNetworking.registerGlobalReceiver(TerminalPowerPayload.TYPE, (payload, context) -> onPower(context.player(), payload));
+		ServerPlayNetworking.registerGlobalReceiver(TerminalActionPayload.TYPE, (payload, context) -> onAction(context.player(), payload));
 	}
 
 	// --- Ouverture -------------------------------------------------------------------------------------------
@@ -312,6 +322,85 @@ public final class TerminalService {
 			menu.view().refreshSoon();
 		}
 		return new BatchResult(changed > 0 ? Outcome.CHANGED : Outcome.UNCHANGED, changed, unchanged, missing, denied, refused);
+	}
+
+	/**
+	 * Action reçue d'un client pour plusieurs blocs choisis (public pour les GameTests, qui simulent le paquet) : « Tout allumer », « Tout
+	 * éteindre », ou une action sans argument. Mêmes contrôles que {@link #onGroups}, dans le même ordre, sur le même débit : un jeton pour
+	 * le lot, un identifiant en double compté une fois. Un bloc qui ne déclare pas l'action est passé, comme dans une action de groupe.
+	 *
+	 * <p>Exécution aux règles d'une action de groupe ({@link ActionService#performBlocks}) : plafonds d'actions et de visites par tick,
+	 * quotas de la file différée. Au plafond, le reste du lot est compté refusé et l'écran montre ce qui reste. Un bloc déjà en marche (ou
+	 * déjà arrêté) n'entame pas ce plafond : un second clic finit le travail au lieu de recommencer par les mêmes blocs. Le joueur apprend
+	 * combien de blocs n'ont pas été traités ({@link #tellRefused}).
+	 */
+	public static BatchResult onAction(ServerPlayer player, TerminalActionPayload payload) {
+		if (!(player.containerMenu instanceof GridTerminalMenu menu) || menu.containerId != payload.containerId() || !menu.stillValid(player)) {
+			return BatchResult.rejected(Outcome.NO_MENU);
+		}
+		GridContext source = menu.source();
+		if (source == null) {
+			return BatchResult.rejected(Outcome.NO_MENU);
+		}
+		if (!RateLimits.tryConsume(player, RateLimits.Channel.TERMINAL_EDIT, LogicSettings.configPerSecond)) {
+			return BatchResult.rejected(Outcome.RATE_LIMITED);
+		}
+		if (payload.blockIds().isEmpty()) {
+			return BatchResult.rejected(Outcome.REFUSED);
+		}
+		String action = payload.action();
+		boolean on = action.equals(TerminalBatch.ON);
+		boolean onOff = on || action.equals(TerminalBatch.OFF);
+		Construct construct = ConstructResolver.resolve(source);
+		TargetRights rights = new TargetRights(new Agent.PlayerAgent(player), player.level());
+		List<Long> targets = new ArrayList<>();
+		int changed = 0;
+		int unchanged = 0;
+		int missing = 0;
+		int denied = 0;
+		int refused = 0;
+		for (long blockId : new LongLinkedOpenHashSet(payload.blockIds())) {
+			Construct.Located located = construct.find(blockId);
+			if (located == null) {
+				missing++;
+			} else if (!rights.allows(located.context(), located.blockEntity())) {
+				denied++;
+			} else if (!TerminalBatch.accepts(located.blockEntity().getType(), action)) {
+				refused++;
+			} else if (onOff && located.blockEntity().isEnabled() == on) {
+				unchanged++;
+			} else {
+				targets.add(blockId);
+			}
+		}
+		long told = ActionService.refusalsTold;
+		List<ActionService.Result> results = ActionService.performBlocks(source, rights, targets, action);
+		for (ActionService.Result result : results) {
+			switch (result) {
+				case OK, DEFERRED -> changed++;
+				case NO_EFFECT -> unchanged++;
+				default -> refused++;
+			}
+		}
+		if (changed > 0) {
+			menu.view().refreshSoon();
+		}
+		BatchResult batch = new BatchResult(changed > 0 ? Outcome.CHANGED : Outcome.UNCHANGED, changed, unchanged, missing, denied, refused);
+		boolean limited = results.contains(ActionService.Result.THROTTLED);
+		if (limited || refused > 0 && ActionService.refusalsTold == told) {
+			tellRefused(player, batch, limited, onOff);
+		}
+		return batch;
+	}
+
+	/**
+	 * Dit au joueur combien de blocs du lot n'ont pas été traités : dans le chat, qui se relit une fois le menu fermé (la barre d'action est
+	 * cachée par l'écran). Plafond atteint ({@code limited}) : un second clic finit pour la marche/arrêt, les blocs déjà dans l'état voulu
+	 * étant passés ; pour une autre action, il reprendrait les mêmes blocs. Sinon les blocs ont refusé, sans avoir dit pourquoi eux-mêmes.
+	 */
+	private static void tellRefused(ServerPlayer player, BatchResult batch, boolean limited, boolean onOff) {
+		int total = batch.changed() + batch.unchanged() + batch.missing() + batch.denied() + batch.refused();
+		player.sendSystemMessage(Component.translatable(!limited ? BATCH_REFUSED : onOff ? BATCH_AGAIN : BATCH_REST, batch.refused(), total));
 	}
 
 	private static Outcome apply(ServerPlayer player, GridTerminalMenu menu, GridContext source, Construct.Located located, int op, String arg) {

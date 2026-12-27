@@ -2142,13 +2142,13 @@
     },
     "build_stage=complete,charge=2,orientation=down_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,charge=2,orientation=down_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90,
       "y": 90
     },
@@ -2166,13 +2166,13 @@
     },
     "build_stage=complete,charge=2,orientation=down_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,charge=2,orientation=down_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90,
       "y": 90
     },
@@ -2188,12 +2188,12 @@
     },
     "build_stage=complete,charge=2,orientation=down_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90
     },
     "build_stage=complete,charge=2,orientation=down_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90
     },
     "build_stage=complete,charge=2,orientation=down_north,part=4": {
@@ -2208,12 +2208,12 @@
     },
     "build_stage=complete,charge=2,orientation=down_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90
     },
     "build_stage=complete,charge=2,orientation=down_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90
     },
     "build_stage=complete,charge=2,orientation=down_south,part=0": {
@@ -2230,13 +2230,13 @@
     },
     "build_stage=complete,charge=2,orientation=down_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,charge=2,orientation=down_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90,
       "y": 180
     },
@@ -2254,13 +2254,13 @@
     },
     "build_stage=complete,charge=2,orientation=down_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,charge=2,orientation=down_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90,
       "y": 180
     },
@@ -2278,13 +2278,13 @@
     },
     "build_stage=complete,charge=2,orientation=down_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,charge=2,orientation=down_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90,
       "y": 270
     },
@@ -2302,13 +2302,13 @@
     },
     "build_stage=complete,charge=2,orientation=down_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,charge=2,orientation=down_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90,
       "y": 270
     },
@@ -2326,13 +2326,13 @@
     },
     "build_stage=complete,charge=2,orientation=east_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,charge=2,orientation=east_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 180,
       "y": 270
     },
@@ -2350,13 +2350,13 @@
     },
     "build_stage=complete,charge=2,orientation=east_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,charge=2,orientation=east_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 180,
       "y": 270
     },
@@ -2374,13 +2374,13 @@
     },
     "build_stage=complete,charge=2,orientation=east_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,charge=2,orientation=east_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90,
       "z": 270
     },
@@ -2398,13 +2398,13 @@
     },
     "build_stage=complete,charge=2,orientation=east_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,charge=2,orientation=east_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90,
       "z": 270
     },
@@ -2422,13 +2422,13 @@
     },
     "build_stage=complete,charge=2,orientation=east_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,charge=2,orientation=east_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270,
       "z": 90
     },
@@ -2446,13 +2446,13 @@
     },
     "build_stage=complete,charge=2,orientation=east_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,charge=2,orientation=east_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270,
       "z": 90
     },
@@ -2468,12 +2468,12 @@
     },
     "build_stage=complete,charge=2,orientation=east_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "y": 90
     },
     "build_stage=complete,charge=2,orientation=east_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "y": 90
     },
     "build_stage=complete,charge=2,orientation=east_up,part=4": {
@@ -2488,12 +2488,12 @@
     },
     "build_stage=complete,charge=2,orientation=east_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "y": 90
     },
     "build_stage=complete,charge=2,orientation=east_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "y": 90
     },
     "build_stage=complete,charge=2,orientation=north_down,part=0": {
@@ -2508,12 +2508,12 @@
     },
     "build_stage=complete,charge=2,orientation=north_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "z": 180
     },
     "build_stage=complete,charge=2,orientation=north_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "z": 180
     },
     "build_stage=complete,charge=2,orientation=north_down,part=4": {
@@ -2528,12 +2528,12 @@
     },
     "build_stage=complete,charge=2,orientation=north_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "z": 180
     },
     "build_stage=complete,charge=2,orientation=north_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "z": 180
     },
     "build_stage=complete,charge=2,orientation=north_east,part=0": {
@@ -2548,12 +2548,12 @@
     },
     "build_stage=complete,charge=2,orientation=north_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "z": 90
     },
     "build_stage=complete,charge=2,orientation=north_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "z": 90
     },
     "build_stage=complete,charge=2,orientation=north_east,part=4": {
@@ -2568,12 +2568,12 @@
     },
     "build_stage=complete,charge=2,orientation=north_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "z": 90
     },
     "build_stage=complete,charge=2,orientation=north_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "z": 90
     },
     "build_stage=complete,charge=2,orientation=north_up,part=0": {
@@ -2586,11 +2586,11 @@
     },
     "build_stage=complete,charge=2,orientation=north_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2"
+      "model": "spacecraft:block/advanced_battery_010"
     },
     "build_stage=complete,charge=2,orientation=north_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2"
+      "model": "spacecraft:block/advanced_battery_110"
     },
     "build_stage=complete,charge=2,orientation=north_up,part=4": {
       "fabric:type": "spacecraft:multicell_part",
@@ -2602,11 +2602,11 @@
     },
     "build_stage=complete,charge=2,orientation=north_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2"
+      "model": "spacecraft:block/advanced_battery_011"
     },
     "build_stage=complete,charge=2,orientation=north_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2"
+      "model": "spacecraft:block/advanced_battery_111"
     },
     "build_stage=complete,charge=2,orientation=north_west,part=0": {
       "fabric:type": "spacecraft:multicell_part",
@@ -2620,12 +2620,12 @@
     },
     "build_stage=complete,charge=2,orientation=north_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "z": 270
     },
     "build_stage=complete,charge=2,orientation=north_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "z": 270
     },
     "build_stage=complete,charge=2,orientation=north_west,part=4": {
@@ -2640,12 +2640,12 @@
     },
     "build_stage=complete,charge=2,orientation=north_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "z": 270
     },
     "build_stage=complete,charge=2,orientation=north_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "z": 270
     },
     "build_stage=complete,charge=2,orientation=south_down,part=0": {
@@ -2660,12 +2660,12 @@
     },
     "build_stage=complete,charge=2,orientation=south_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 180
     },
     "build_stage=complete,charge=2,orientation=south_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 180
     },
     "build_stage=complete,charge=2,orientation=south_down,part=4": {
@@ -2680,12 +2680,12 @@
     },
     "build_stage=complete,charge=2,orientation=south_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 180
     },
     "build_stage=complete,charge=2,orientation=south_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 180
     },
     "build_stage=complete,charge=2,orientation=south_east,part=0": {
@@ -2702,13 +2702,13 @@
     },
     "build_stage=complete,charge=2,orientation=south_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,charge=2,orientation=south_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "y": 180,
       "z": 90
     },
@@ -2726,13 +2726,13 @@
     },
     "build_stage=complete,charge=2,orientation=south_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,charge=2,orientation=south_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "y": 180,
       "z": 90
     },
@@ -2748,12 +2748,12 @@
     },
     "build_stage=complete,charge=2,orientation=south_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "y": 180
     },
     "build_stage=complete,charge=2,orientation=south_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "y": 180
     },
     "build_stage=complete,charge=2,orientation=south_up,part=4": {
@@ -2768,12 +2768,12 @@
     },
     "build_stage=complete,charge=2,orientation=south_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "y": 180
     },
     "build_stage=complete,charge=2,orientation=south_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "y": 180
     },
     "build_stage=complete,charge=2,orientation=south_west,part=0": {
@@ -2790,13 +2790,13 @@
     },
     "build_stage=complete,charge=2,orientation=south_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,charge=2,orientation=south_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "y": 180,
       "z": 270
     },
@@ -2814,13 +2814,13 @@
     },
     "build_stage=complete,charge=2,orientation=south_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,charge=2,orientation=south_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "y": 180,
       "z": 270
     },
@@ -2838,13 +2838,13 @@
     },
     "build_stage=complete,charge=2,orientation=up_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,charge=2,orientation=up_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270,
       "y": 270
     },
@@ -2862,13 +2862,13 @@
     },
     "build_stage=complete,charge=2,orientation=up_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,charge=2,orientation=up_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270,
       "y": 270
     },
@@ -2886,13 +2886,13 @@
     },
     "build_stage=complete,charge=2,orientation=up_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,charge=2,orientation=up_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270,
       "y": 180
     },
@@ -2910,13 +2910,13 @@
     },
     "build_stage=complete,charge=2,orientation=up_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,charge=2,orientation=up_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270,
       "y": 180
     },
@@ -2932,12 +2932,12 @@
     },
     "build_stage=complete,charge=2,orientation=up_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270
     },
     "build_stage=complete,charge=2,orientation=up_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270
     },
     "build_stage=complete,charge=2,orientation=up_south,part=4": {
@@ -2952,12 +2952,12 @@
     },
     "build_stage=complete,charge=2,orientation=up_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270
     },
     "build_stage=complete,charge=2,orientation=up_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270
     },
     "build_stage=complete,charge=2,orientation=up_west,part=0": {
@@ -2974,13 +2974,13 @@
     },
     "build_stage=complete,charge=2,orientation=up_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,charge=2,orientation=up_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270,
       "y": 90
     },
@@ -2998,13 +2998,13 @@
     },
     "build_stage=complete,charge=2,orientation=up_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,charge=2,orientation=up_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270,
       "y": 90
     },
@@ -3022,13 +3022,13 @@
     },
     "build_stage=complete,charge=2,orientation=west_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,charge=2,orientation=west_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 180,
       "y": 90
     },
@@ -3046,13 +3046,13 @@
     },
     "build_stage=complete,charge=2,orientation=west_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,charge=2,orientation=west_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 180,
       "y": 90
     },
@@ -3070,13 +3070,13 @@
     },
     "build_stage=complete,charge=2,orientation=west_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,charge=2,orientation=west_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90,
       "z": 90
     },
@@ -3094,13 +3094,13 @@
     },
     "build_stage=complete,charge=2,orientation=west_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,charge=2,orientation=west_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90,
       "z": 90
     },
@@ -3118,13 +3118,13 @@
     },
     "build_stage=complete,charge=2,orientation=west_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,charge=2,orientation=west_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270,
       "z": 270
     },
@@ -3142,13 +3142,13 @@
     },
     "build_stage=complete,charge=2,orientation=west_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,charge=2,orientation=west_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270,
       "z": 270
     },
@@ -3164,12 +3164,12 @@
     },
     "build_stage=complete,charge=2,orientation=west_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2",
+      "model": "spacecraft:block/advanced_battery_010",
       "y": 270
     },
     "build_stage=complete,charge=2,orientation=west_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2",
+      "model": "spacecraft:block/advanced_battery_110",
       "y": 270
     },
     "build_stage=complete,charge=2,orientation=west_up,part=4": {
@@ -3184,12 +3184,12 @@
     },
     "build_stage=complete,charge=2,orientation=west_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2",
+      "model": "spacecraft:block/advanced_battery_011",
       "y": 270
     },
     "build_stage=complete,charge=2,orientation=west_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2",
+      "model": "spacecraft:block/advanced_battery_111",
       "y": 270
     },
     "build_stage=complete,charge=3,orientation=down_east,part=0": {
@@ -3206,13 +3206,13 @@
     },
     "build_stage=complete,charge=3,orientation=down_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,charge=3,orientation=down_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90,
       "y": 90
     },
@@ -3230,13 +3230,13 @@
     },
     "build_stage=complete,charge=3,orientation=down_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,charge=3,orientation=down_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90,
       "y": 90
     },
@@ -3252,12 +3252,12 @@
     },
     "build_stage=complete,charge=3,orientation=down_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90
     },
     "build_stage=complete,charge=3,orientation=down_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90
     },
     "build_stage=complete,charge=3,orientation=down_north,part=4": {
@@ -3272,12 +3272,12 @@
     },
     "build_stage=complete,charge=3,orientation=down_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90
     },
     "build_stage=complete,charge=3,orientation=down_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90
     },
     "build_stage=complete,charge=3,orientation=down_south,part=0": {
@@ -3294,13 +3294,13 @@
     },
     "build_stage=complete,charge=3,orientation=down_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,charge=3,orientation=down_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90,
       "y": 180
     },
@@ -3318,13 +3318,13 @@
     },
     "build_stage=complete,charge=3,orientation=down_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,charge=3,orientation=down_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90,
       "y": 180
     },
@@ -3342,13 +3342,13 @@
     },
     "build_stage=complete,charge=3,orientation=down_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,charge=3,orientation=down_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90,
       "y": 270
     },
@@ -3366,13 +3366,13 @@
     },
     "build_stage=complete,charge=3,orientation=down_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,charge=3,orientation=down_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90,
       "y": 270
     },
@@ -3390,13 +3390,13 @@
     },
     "build_stage=complete,charge=3,orientation=east_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,charge=3,orientation=east_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 180,
       "y": 270
     },
@@ -3414,13 +3414,13 @@
     },
     "build_stage=complete,charge=3,orientation=east_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,charge=3,orientation=east_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 180,
       "y": 270
     },
@@ -3438,13 +3438,13 @@
     },
     "build_stage=complete,charge=3,orientation=east_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,charge=3,orientation=east_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90,
       "z": 270
     },
@@ -3462,13 +3462,13 @@
     },
     "build_stage=complete,charge=3,orientation=east_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,charge=3,orientation=east_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90,
       "z": 270
     },
@@ -3486,13 +3486,13 @@
     },
     "build_stage=complete,charge=3,orientation=east_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,charge=3,orientation=east_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270,
       "z": 90
     },
@@ -3510,13 +3510,13 @@
     },
     "build_stage=complete,charge=3,orientation=east_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,charge=3,orientation=east_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270,
       "z": 90
     },
@@ -3532,12 +3532,12 @@
     },
     "build_stage=complete,charge=3,orientation=east_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "y": 90
     },
     "build_stage=complete,charge=3,orientation=east_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "y": 90
     },
     "build_stage=complete,charge=3,orientation=east_up,part=4": {
@@ -3552,12 +3552,12 @@
     },
     "build_stage=complete,charge=3,orientation=east_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "y": 90
     },
     "build_stage=complete,charge=3,orientation=east_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "y": 90
     },
     "build_stage=complete,charge=3,orientation=north_down,part=0": {
@@ -3572,12 +3572,12 @@
     },
     "build_stage=complete,charge=3,orientation=north_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "z": 180
     },
     "build_stage=complete,charge=3,orientation=north_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "z": 180
     },
     "build_stage=complete,charge=3,orientation=north_down,part=4": {
@@ -3592,12 +3592,12 @@
     },
     "build_stage=complete,charge=3,orientation=north_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "z": 180
     },
     "build_stage=complete,charge=3,orientation=north_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "z": 180
     },
     "build_stage=complete,charge=3,orientation=north_east,part=0": {
@@ -3612,12 +3612,12 @@
     },
     "build_stage=complete,charge=3,orientation=north_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "z": 90
     },
     "build_stage=complete,charge=3,orientation=north_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "z": 90
     },
     "build_stage=complete,charge=3,orientation=north_east,part=4": {
@@ -3632,12 +3632,12 @@
     },
     "build_stage=complete,charge=3,orientation=north_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "z": 90
     },
     "build_stage=complete,charge=3,orientation=north_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "z": 90
     },
     "build_stage=complete,charge=3,orientation=north_up,part=0": {
@@ -3650,11 +3650,11 @@
     },
     "build_stage=complete,charge=3,orientation=north_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3"
+      "model": "spacecraft:block/advanced_battery_010"
     },
     "build_stage=complete,charge=3,orientation=north_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3"
+      "model": "spacecraft:block/advanced_battery_110"
     },
     "build_stage=complete,charge=3,orientation=north_up,part=4": {
       "fabric:type": "spacecraft:multicell_part",
@@ -3666,11 +3666,11 @@
     },
     "build_stage=complete,charge=3,orientation=north_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3"
+      "model": "spacecraft:block/advanced_battery_011"
     },
     "build_stage=complete,charge=3,orientation=north_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3"
+      "model": "spacecraft:block/advanced_battery_111"
     },
     "build_stage=complete,charge=3,orientation=north_west,part=0": {
       "fabric:type": "spacecraft:multicell_part",
@@ -3684,12 +3684,12 @@
     },
     "build_stage=complete,charge=3,orientation=north_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "z": 270
     },
     "build_stage=complete,charge=3,orientation=north_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "z": 270
     },
     "build_stage=complete,charge=3,orientation=north_west,part=4": {
@@ -3704,12 +3704,12 @@
     },
     "build_stage=complete,charge=3,orientation=north_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "z": 270
     },
     "build_stage=complete,charge=3,orientation=north_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "z": 270
     },
     "build_stage=complete,charge=3,orientation=south_down,part=0": {
@@ -3724,12 +3724,12 @@
     },
     "build_stage=complete,charge=3,orientation=south_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 180
     },
     "build_stage=complete,charge=3,orientation=south_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 180
     },
     "build_stage=complete,charge=3,orientation=south_down,part=4": {
@@ -3744,12 +3744,12 @@
     },
     "build_stage=complete,charge=3,orientation=south_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 180
     },
     "build_stage=complete,charge=3,orientation=south_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 180
     },
     "build_stage=complete,charge=3,orientation=south_east,part=0": {
@@ -3766,13 +3766,13 @@
     },
     "build_stage=complete,charge=3,orientation=south_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,charge=3,orientation=south_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "y": 180,
       "z": 90
     },
@@ -3790,13 +3790,13 @@
     },
     "build_stage=complete,charge=3,orientation=south_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,charge=3,orientation=south_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "y": 180,
       "z": 90
     },
@@ -3812,12 +3812,12 @@
     },
     "build_stage=complete,charge=3,orientation=south_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "y": 180
     },
     "build_stage=complete,charge=3,orientation=south_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "y": 180
     },
     "build_stage=complete,charge=3,orientation=south_up,part=4": {
@@ -3832,12 +3832,12 @@
     },
     "build_stage=complete,charge=3,orientation=south_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "y": 180
     },
     "build_stage=complete,charge=3,orientation=south_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "y": 180
     },
     "build_stage=complete,charge=3,orientation=south_west,part=0": {
@@ -3854,13 +3854,13 @@
     },
     "build_stage=complete,charge=3,orientation=south_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,charge=3,orientation=south_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "y": 180,
       "z": 270
     },
@@ -3878,13 +3878,13 @@
     },
     "build_stage=complete,charge=3,orientation=south_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,charge=3,orientation=south_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "y": 180,
       "z": 270
     },
@@ -3902,13 +3902,13 @@
     },
     "build_stage=complete,charge=3,orientation=up_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,charge=3,orientation=up_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270,
       "y": 270
     },
@@ -3926,13 +3926,13 @@
     },
     "build_stage=complete,charge=3,orientation=up_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,charge=3,orientation=up_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270,
       "y": 270
     },
@@ -3950,13 +3950,13 @@
     },
     "build_stage=complete,charge=3,orientation=up_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,charge=3,orientation=up_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270,
       "y": 180
     },
@@ -3974,13 +3974,13 @@
     },
     "build_stage=complete,charge=3,orientation=up_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,charge=3,orientation=up_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270,
       "y": 180
     },
@@ -3996,12 +3996,12 @@
     },
     "build_stage=complete,charge=3,orientation=up_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270
     },
     "build_stage=complete,charge=3,orientation=up_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270
     },
     "build_stage=complete,charge=3,orientation=up_south,part=4": {
@@ -4016,12 +4016,12 @@
     },
     "build_stage=complete,charge=3,orientation=up_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270
     },
     "build_stage=complete,charge=3,orientation=up_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270
     },
     "build_stage=complete,charge=3,orientation=up_west,part=0": {
@@ -4038,13 +4038,13 @@
     },
     "build_stage=complete,charge=3,orientation=up_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,charge=3,orientation=up_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270,
       "y": 90
     },
@@ -4062,13 +4062,13 @@
     },
     "build_stage=complete,charge=3,orientation=up_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,charge=3,orientation=up_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270,
       "y": 90
     },
@@ -4086,13 +4086,13 @@
     },
     "build_stage=complete,charge=3,orientation=west_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,charge=3,orientation=west_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 180,
       "y": 90
     },
@@ -4110,13 +4110,13 @@
     },
     "build_stage=complete,charge=3,orientation=west_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,charge=3,orientation=west_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 180,
       "y": 90
     },
@@ -4134,13 +4134,13 @@
     },
     "build_stage=complete,charge=3,orientation=west_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,charge=3,orientation=west_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 90,
       "z": 90
     },
@@ -4158,13 +4158,13 @@
     },
     "build_stage=complete,charge=3,orientation=west_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,charge=3,orientation=west_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 90,
       "z": 90
     },
@@ -4182,13 +4182,13 @@
     },
     "build_stage=complete,charge=3,orientation=west_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,charge=3,orientation=west_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "x": 270,
       "z": 270
     },
@@ -4206,13 +4206,13 @@
     },
     "build_stage=complete,charge=3,orientation=west_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,charge=3,orientation=west_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "x": 270,
       "z": 270
     },
@@ -4228,12 +4228,12 @@
     },
     "build_stage=complete,charge=3,orientation=west_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3",
+      "model": "spacecraft:block/advanced_battery_010",
       "y": 270
     },
     "build_stage=complete,charge=3,orientation=west_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3",
+      "model": "spacecraft:block/advanced_battery_110",
       "y": 270
     },
     "build_stage=complete,charge=3,orientation=west_up,part=4": {
@@ -4248,12 +4248,12 @@
     },
     "build_stage=complete,charge=3,orientation=west_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3",
+      "model": "spacecraft:block/advanced_battery_011",
       "y": 270
     },
     "build_stage=complete,charge=3,orientation=west_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3",
+      "model": "spacecraft:block/advanced_battery_111",
       "y": 270
     },
     "build_stage=damaged,charge=0,orientation=down_east,part=0": {
@@ -6398,13 +6398,13 @@
     },
     "build_stage=damaged,charge=2,orientation=down_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,charge=2,orientation=down_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90,
       "y": 90
     },
@@ -6422,13 +6422,13 @@
     },
     "build_stage=damaged,charge=2,orientation=down_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,charge=2,orientation=down_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90,
       "y": 90
     },
@@ -6444,12 +6444,12 @@
     },
     "build_stage=damaged,charge=2,orientation=down_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90
     },
     "build_stage=damaged,charge=2,orientation=down_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90
     },
     "build_stage=damaged,charge=2,orientation=down_north,part=4": {
@@ -6464,12 +6464,12 @@
     },
     "build_stage=damaged,charge=2,orientation=down_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90
     },
     "build_stage=damaged,charge=2,orientation=down_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90
     },
     "build_stage=damaged,charge=2,orientation=down_south,part=0": {
@@ -6486,13 +6486,13 @@
     },
     "build_stage=damaged,charge=2,orientation=down_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,charge=2,orientation=down_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90,
       "y": 180
     },
@@ -6510,13 +6510,13 @@
     },
     "build_stage=damaged,charge=2,orientation=down_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,charge=2,orientation=down_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90,
       "y": 180
     },
@@ -6534,13 +6534,13 @@
     },
     "build_stage=damaged,charge=2,orientation=down_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,charge=2,orientation=down_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90,
       "y": 270
     },
@@ -6558,13 +6558,13 @@
     },
     "build_stage=damaged,charge=2,orientation=down_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,charge=2,orientation=down_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90,
       "y": 270
     },
@@ -6582,13 +6582,13 @@
     },
     "build_stage=damaged,charge=2,orientation=east_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,charge=2,orientation=east_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 180,
       "y": 270
     },
@@ -6606,13 +6606,13 @@
     },
     "build_stage=damaged,charge=2,orientation=east_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,charge=2,orientation=east_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 180,
       "y": 270
     },
@@ -6630,13 +6630,13 @@
     },
     "build_stage=damaged,charge=2,orientation=east_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,charge=2,orientation=east_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90,
       "z": 270
     },
@@ -6654,13 +6654,13 @@
     },
     "build_stage=damaged,charge=2,orientation=east_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,charge=2,orientation=east_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90,
       "z": 270
     },
@@ -6678,13 +6678,13 @@
     },
     "build_stage=damaged,charge=2,orientation=east_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,charge=2,orientation=east_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270,
       "z": 90
     },
@@ -6702,13 +6702,13 @@
     },
     "build_stage=damaged,charge=2,orientation=east_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,charge=2,orientation=east_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270,
       "z": 90
     },
@@ -6724,12 +6724,12 @@
     },
     "build_stage=damaged,charge=2,orientation=east_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "y": 90
     },
     "build_stage=damaged,charge=2,orientation=east_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "y": 90
     },
     "build_stage=damaged,charge=2,orientation=east_up,part=4": {
@@ -6744,12 +6744,12 @@
     },
     "build_stage=damaged,charge=2,orientation=east_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "y": 90
     },
     "build_stage=damaged,charge=2,orientation=east_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "y": 90
     },
     "build_stage=damaged,charge=2,orientation=north_down,part=0": {
@@ -6764,12 +6764,12 @@
     },
     "build_stage=damaged,charge=2,orientation=north_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "z": 180
     },
     "build_stage=damaged,charge=2,orientation=north_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "z": 180
     },
     "build_stage=damaged,charge=2,orientation=north_down,part=4": {
@@ -6784,12 +6784,12 @@
     },
     "build_stage=damaged,charge=2,orientation=north_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "z": 180
     },
     "build_stage=damaged,charge=2,orientation=north_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "z": 180
     },
     "build_stage=damaged,charge=2,orientation=north_east,part=0": {
@@ -6804,12 +6804,12 @@
     },
     "build_stage=damaged,charge=2,orientation=north_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "z": 90
     },
     "build_stage=damaged,charge=2,orientation=north_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "z": 90
     },
     "build_stage=damaged,charge=2,orientation=north_east,part=4": {
@@ -6824,12 +6824,12 @@
     },
     "build_stage=damaged,charge=2,orientation=north_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "z": 90
     },
     "build_stage=damaged,charge=2,orientation=north_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "z": 90
     },
     "build_stage=damaged,charge=2,orientation=north_up,part=0": {
@@ -6842,11 +6842,11 @@
     },
     "build_stage=damaged,charge=2,orientation=north_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged"
+      "model": "spacecraft:block/advanced_battery_010_damaged"
     },
     "build_stage=damaged,charge=2,orientation=north_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged"
+      "model": "spacecraft:block/advanced_battery_110_damaged"
     },
     "build_stage=damaged,charge=2,orientation=north_up,part=4": {
       "fabric:type": "spacecraft:multicell_part",
@@ -6858,11 +6858,11 @@
     },
     "build_stage=damaged,charge=2,orientation=north_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged"
+      "model": "spacecraft:block/advanced_battery_011_damaged"
     },
     "build_stage=damaged,charge=2,orientation=north_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged"
+      "model": "spacecraft:block/advanced_battery_111_damaged"
     },
     "build_stage=damaged,charge=2,orientation=north_west,part=0": {
       "fabric:type": "spacecraft:multicell_part",
@@ -6876,12 +6876,12 @@
     },
     "build_stage=damaged,charge=2,orientation=north_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "z": 270
     },
     "build_stage=damaged,charge=2,orientation=north_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "z": 270
     },
     "build_stage=damaged,charge=2,orientation=north_west,part=4": {
@@ -6896,12 +6896,12 @@
     },
     "build_stage=damaged,charge=2,orientation=north_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "z": 270
     },
     "build_stage=damaged,charge=2,orientation=north_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "z": 270
     },
     "build_stage=damaged,charge=2,orientation=south_down,part=0": {
@@ -6916,12 +6916,12 @@
     },
     "build_stage=damaged,charge=2,orientation=south_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 180
     },
     "build_stage=damaged,charge=2,orientation=south_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 180
     },
     "build_stage=damaged,charge=2,orientation=south_down,part=4": {
@@ -6936,12 +6936,12 @@
     },
     "build_stage=damaged,charge=2,orientation=south_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 180
     },
     "build_stage=damaged,charge=2,orientation=south_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 180
     },
     "build_stage=damaged,charge=2,orientation=south_east,part=0": {
@@ -6958,13 +6958,13 @@
     },
     "build_stage=damaged,charge=2,orientation=south_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,charge=2,orientation=south_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "y": 180,
       "z": 90
     },
@@ -6982,13 +6982,13 @@
     },
     "build_stage=damaged,charge=2,orientation=south_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,charge=2,orientation=south_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "y": 180,
       "z": 90
     },
@@ -7004,12 +7004,12 @@
     },
     "build_stage=damaged,charge=2,orientation=south_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "y": 180
     },
     "build_stage=damaged,charge=2,orientation=south_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "y": 180
     },
     "build_stage=damaged,charge=2,orientation=south_up,part=4": {
@@ -7024,12 +7024,12 @@
     },
     "build_stage=damaged,charge=2,orientation=south_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "y": 180
     },
     "build_stage=damaged,charge=2,orientation=south_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "y": 180
     },
     "build_stage=damaged,charge=2,orientation=south_west,part=0": {
@@ -7046,13 +7046,13 @@
     },
     "build_stage=damaged,charge=2,orientation=south_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,charge=2,orientation=south_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "y": 180,
       "z": 270
     },
@@ -7070,13 +7070,13 @@
     },
     "build_stage=damaged,charge=2,orientation=south_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,charge=2,orientation=south_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "y": 180,
       "z": 270
     },
@@ -7094,13 +7094,13 @@
     },
     "build_stage=damaged,charge=2,orientation=up_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,charge=2,orientation=up_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270,
       "y": 270
     },
@@ -7118,13 +7118,13 @@
     },
     "build_stage=damaged,charge=2,orientation=up_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,charge=2,orientation=up_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270,
       "y": 270
     },
@@ -7142,13 +7142,13 @@
     },
     "build_stage=damaged,charge=2,orientation=up_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,charge=2,orientation=up_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270,
       "y": 180
     },
@@ -7166,13 +7166,13 @@
     },
     "build_stage=damaged,charge=2,orientation=up_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,charge=2,orientation=up_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270,
       "y": 180
     },
@@ -7188,12 +7188,12 @@
     },
     "build_stage=damaged,charge=2,orientation=up_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270
     },
     "build_stage=damaged,charge=2,orientation=up_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270
     },
     "build_stage=damaged,charge=2,orientation=up_south,part=4": {
@@ -7208,12 +7208,12 @@
     },
     "build_stage=damaged,charge=2,orientation=up_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270
     },
     "build_stage=damaged,charge=2,orientation=up_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270
     },
     "build_stage=damaged,charge=2,orientation=up_west,part=0": {
@@ -7230,13 +7230,13 @@
     },
     "build_stage=damaged,charge=2,orientation=up_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,charge=2,orientation=up_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270,
       "y": 90
     },
@@ -7254,13 +7254,13 @@
     },
     "build_stage=damaged,charge=2,orientation=up_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,charge=2,orientation=up_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270,
       "y": 90
     },
@@ -7278,13 +7278,13 @@
     },
     "build_stage=damaged,charge=2,orientation=west_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,charge=2,orientation=west_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 180,
       "y": 90
     },
@@ -7302,13 +7302,13 @@
     },
     "build_stage=damaged,charge=2,orientation=west_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,charge=2,orientation=west_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 180,
       "y": 90
     },
@@ -7326,13 +7326,13 @@
     },
     "build_stage=damaged,charge=2,orientation=west_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,charge=2,orientation=west_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90,
       "z": 90
     },
@@ -7350,13 +7350,13 @@
     },
     "build_stage=damaged,charge=2,orientation=west_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,charge=2,orientation=west_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90,
       "z": 90
     },
@@ -7374,13 +7374,13 @@
     },
     "build_stage=damaged,charge=2,orientation=west_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,charge=2,orientation=west_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270,
       "z": 270
     },
@@ -7398,13 +7398,13 @@
     },
     "build_stage=damaged,charge=2,orientation=west_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,charge=2,orientation=west_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270,
       "z": 270
     },
@@ -7420,12 +7420,12 @@
     },
     "build_stage=damaged,charge=2,orientation=west_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "y": 270
     },
     "build_stage=damaged,charge=2,orientation=west_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "y": 270
     },
     "build_stage=damaged,charge=2,orientation=west_up,part=4": {
@@ -7440,12 +7440,12 @@
     },
     "build_stage=damaged,charge=2,orientation=west_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "y": 270
     },
     "build_stage=damaged,charge=2,orientation=west_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_2_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "y": 270
     },
     "build_stage=damaged,charge=3,orientation=down_east,part=0": {
@@ -7462,13 +7462,13 @@
     },
     "build_stage=damaged,charge=3,orientation=down_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,charge=3,orientation=down_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90,
       "y": 90
     },
@@ -7486,13 +7486,13 @@
     },
     "build_stage=damaged,charge=3,orientation=down_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,charge=3,orientation=down_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90,
       "y": 90
     },
@@ -7508,12 +7508,12 @@
     },
     "build_stage=damaged,charge=3,orientation=down_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90
     },
     "build_stage=damaged,charge=3,orientation=down_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90
     },
     "build_stage=damaged,charge=3,orientation=down_north,part=4": {
@@ -7528,12 +7528,12 @@
     },
     "build_stage=damaged,charge=3,orientation=down_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90
     },
     "build_stage=damaged,charge=3,orientation=down_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90
     },
     "build_stage=damaged,charge=3,orientation=down_south,part=0": {
@@ -7550,13 +7550,13 @@
     },
     "build_stage=damaged,charge=3,orientation=down_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,charge=3,orientation=down_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90,
       "y": 180
     },
@@ -7574,13 +7574,13 @@
     },
     "build_stage=damaged,charge=3,orientation=down_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,charge=3,orientation=down_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90,
       "y": 180
     },
@@ -7598,13 +7598,13 @@
     },
     "build_stage=damaged,charge=3,orientation=down_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,charge=3,orientation=down_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90,
       "y": 270
     },
@@ -7622,13 +7622,13 @@
     },
     "build_stage=damaged,charge=3,orientation=down_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,charge=3,orientation=down_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90,
       "y": 270
     },
@@ -7646,13 +7646,13 @@
     },
     "build_stage=damaged,charge=3,orientation=east_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,charge=3,orientation=east_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 180,
       "y": 270
     },
@@ -7670,13 +7670,13 @@
     },
     "build_stage=damaged,charge=3,orientation=east_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,charge=3,orientation=east_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 180,
       "y": 270
     },
@@ -7694,13 +7694,13 @@
     },
     "build_stage=damaged,charge=3,orientation=east_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,charge=3,orientation=east_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90,
       "z": 270
     },
@@ -7718,13 +7718,13 @@
     },
     "build_stage=damaged,charge=3,orientation=east_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,charge=3,orientation=east_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90,
       "z": 270
     },
@@ -7742,13 +7742,13 @@
     },
     "build_stage=damaged,charge=3,orientation=east_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,charge=3,orientation=east_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270,
       "z": 90
     },
@@ -7766,13 +7766,13 @@
     },
     "build_stage=damaged,charge=3,orientation=east_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,charge=3,orientation=east_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270,
       "z": 90
     },
@@ -7788,12 +7788,12 @@
     },
     "build_stage=damaged,charge=3,orientation=east_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "y": 90
     },
     "build_stage=damaged,charge=3,orientation=east_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "y": 90
     },
     "build_stage=damaged,charge=3,orientation=east_up,part=4": {
@@ -7808,12 +7808,12 @@
     },
     "build_stage=damaged,charge=3,orientation=east_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "y": 90
     },
     "build_stage=damaged,charge=3,orientation=east_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "y": 90
     },
     "build_stage=damaged,charge=3,orientation=north_down,part=0": {
@@ -7828,12 +7828,12 @@
     },
     "build_stage=damaged,charge=3,orientation=north_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "z": 180
     },
     "build_stage=damaged,charge=3,orientation=north_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "z": 180
     },
     "build_stage=damaged,charge=3,orientation=north_down,part=4": {
@@ -7848,12 +7848,12 @@
     },
     "build_stage=damaged,charge=3,orientation=north_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "z": 180
     },
     "build_stage=damaged,charge=3,orientation=north_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "z": 180
     },
     "build_stage=damaged,charge=3,orientation=north_east,part=0": {
@@ -7868,12 +7868,12 @@
     },
     "build_stage=damaged,charge=3,orientation=north_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "z": 90
     },
     "build_stage=damaged,charge=3,orientation=north_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "z": 90
     },
     "build_stage=damaged,charge=3,orientation=north_east,part=4": {
@@ -7888,12 +7888,12 @@
     },
     "build_stage=damaged,charge=3,orientation=north_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "z": 90
     },
     "build_stage=damaged,charge=3,orientation=north_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "z": 90
     },
     "build_stage=damaged,charge=3,orientation=north_up,part=0": {
@@ -7906,11 +7906,11 @@
     },
     "build_stage=damaged,charge=3,orientation=north_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged"
+      "model": "spacecraft:block/advanced_battery_010_damaged"
     },
     "build_stage=damaged,charge=3,orientation=north_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged"
+      "model": "spacecraft:block/advanced_battery_110_damaged"
     },
     "build_stage=damaged,charge=3,orientation=north_up,part=4": {
       "fabric:type": "spacecraft:multicell_part",
@@ -7922,11 +7922,11 @@
     },
     "build_stage=damaged,charge=3,orientation=north_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged"
+      "model": "spacecraft:block/advanced_battery_011_damaged"
     },
     "build_stage=damaged,charge=3,orientation=north_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged"
+      "model": "spacecraft:block/advanced_battery_111_damaged"
     },
     "build_stage=damaged,charge=3,orientation=north_west,part=0": {
       "fabric:type": "spacecraft:multicell_part",
@@ -7940,12 +7940,12 @@
     },
     "build_stage=damaged,charge=3,orientation=north_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "z": 270
     },
     "build_stage=damaged,charge=3,orientation=north_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "z": 270
     },
     "build_stage=damaged,charge=3,orientation=north_west,part=4": {
@@ -7960,12 +7960,12 @@
     },
     "build_stage=damaged,charge=3,orientation=north_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "z": 270
     },
     "build_stage=damaged,charge=3,orientation=north_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "z": 270
     },
     "build_stage=damaged,charge=3,orientation=south_down,part=0": {
@@ -7980,12 +7980,12 @@
     },
     "build_stage=damaged,charge=3,orientation=south_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 180
     },
     "build_stage=damaged,charge=3,orientation=south_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 180
     },
     "build_stage=damaged,charge=3,orientation=south_down,part=4": {
@@ -8000,12 +8000,12 @@
     },
     "build_stage=damaged,charge=3,orientation=south_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 180
     },
     "build_stage=damaged,charge=3,orientation=south_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 180
     },
     "build_stage=damaged,charge=3,orientation=south_east,part=0": {
@@ -8022,13 +8022,13 @@
     },
     "build_stage=damaged,charge=3,orientation=south_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,charge=3,orientation=south_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "y": 180,
       "z": 90
     },
@@ -8046,13 +8046,13 @@
     },
     "build_stage=damaged,charge=3,orientation=south_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,charge=3,orientation=south_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "y": 180,
       "z": 90
     },
@@ -8068,12 +8068,12 @@
     },
     "build_stage=damaged,charge=3,orientation=south_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "y": 180
     },
     "build_stage=damaged,charge=3,orientation=south_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "y": 180
     },
     "build_stage=damaged,charge=3,orientation=south_up,part=4": {
@@ -8088,12 +8088,12 @@
     },
     "build_stage=damaged,charge=3,orientation=south_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "y": 180
     },
     "build_stage=damaged,charge=3,orientation=south_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "y": 180
     },
     "build_stage=damaged,charge=3,orientation=south_west,part=0": {
@@ -8110,13 +8110,13 @@
     },
     "build_stage=damaged,charge=3,orientation=south_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,charge=3,orientation=south_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "y": 180,
       "z": 270
     },
@@ -8134,13 +8134,13 @@
     },
     "build_stage=damaged,charge=3,orientation=south_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,charge=3,orientation=south_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "y": 180,
       "z": 270
     },
@@ -8158,13 +8158,13 @@
     },
     "build_stage=damaged,charge=3,orientation=up_east,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,charge=3,orientation=up_east,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270,
       "y": 270
     },
@@ -8182,13 +8182,13 @@
     },
     "build_stage=damaged,charge=3,orientation=up_east,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,charge=3,orientation=up_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270,
       "y": 270
     },
@@ -8206,13 +8206,13 @@
     },
     "build_stage=damaged,charge=3,orientation=up_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,charge=3,orientation=up_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270,
       "y": 180
     },
@@ -8230,13 +8230,13 @@
     },
     "build_stage=damaged,charge=3,orientation=up_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,charge=3,orientation=up_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270,
       "y": 180
     },
@@ -8252,12 +8252,12 @@
     },
     "build_stage=damaged,charge=3,orientation=up_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270
     },
     "build_stage=damaged,charge=3,orientation=up_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270
     },
     "build_stage=damaged,charge=3,orientation=up_south,part=4": {
@@ -8272,12 +8272,12 @@
     },
     "build_stage=damaged,charge=3,orientation=up_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270
     },
     "build_stage=damaged,charge=3,orientation=up_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270
     },
     "build_stage=damaged,charge=3,orientation=up_west,part=0": {
@@ -8294,13 +8294,13 @@
     },
     "build_stage=damaged,charge=3,orientation=up_west,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,charge=3,orientation=up_west,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270,
       "y": 90
     },
@@ -8318,13 +8318,13 @@
     },
     "build_stage=damaged,charge=3,orientation=up_west,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,charge=3,orientation=up_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270,
       "y": 90
     },
@@ -8342,13 +8342,13 @@
     },
     "build_stage=damaged,charge=3,orientation=west_down,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,charge=3,orientation=west_down,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 180,
       "y": 90
     },
@@ -8366,13 +8366,13 @@
     },
     "build_stage=damaged,charge=3,orientation=west_down,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,charge=3,orientation=west_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 180,
       "y": 90
     },
@@ -8390,13 +8390,13 @@
     },
     "build_stage=damaged,charge=3,orientation=west_north,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,charge=3,orientation=west_north,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 90,
       "z": 90
     },
@@ -8414,13 +8414,13 @@
     },
     "build_stage=damaged,charge=3,orientation=west_north,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,charge=3,orientation=west_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 90,
       "z": 90
     },
@@ -8438,13 +8438,13 @@
     },
     "build_stage=damaged,charge=3,orientation=west_south,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,charge=3,orientation=west_south,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "x": 270,
       "z": 270
     },
@@ -8462,13 +8462,13 @@
     },
     "build_stage=damaged,charge=3,orientation=west_south,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,charge=3,orientation=west_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "x": 270,
       "z": 270
     },
@@ -8484,12 +8484,12 @@
     },
     "build_stage=damaged,charge=3,orientation=west_up,part=2": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_010_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_010_damaged",
       "y": 270
     },
     "build_stage=damaged,charge=3,orientation=west_up,part=3": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_110_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_110_damaged",
       "y": 270
     },
     "build_stage=damaged,charge=3,orientation=west_up,part=4": {
@@ -8504,12 +8504,12 @@
     },
     "build_stage=damaged,charge=3,orientation=west_up,part=6": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_011_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_011_damaged",
       "y": 270
     },
     "build_stage=damaged,charge=3,orientation=west_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/advanced_battery_111_charge_3_damaged",
+      "model": "spacecraft:block/advanced_battery_111_damaged",
       "y": 270
     },
     "build_stage=frame,charge=0,orientation=down_east,part=0": {

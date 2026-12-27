@@ -13,6 +13,7 @@ import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.ConveyorComponentSource;
 import com.spacecraft.grid.conveyor.ConveyorNetwork;
 import com.spacecraft.logic.GridOwners;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.ship.ShipEntity;
 import it.unimi.dsi.fastutil.doubles.DoubleArrayList;
 import java.util.ArrayList;
@@ -32,7 +33,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -526,7 +526,6 @@ final class ShipDrill {
 			return;
 		}
 		level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), at.x, at.y, at.z, 14, 0.3, 0.3, 0.3, 0.15);
-		SoundType sound = state.getSoundType();
-		level.playSound(null, at.x, at.y, at.z, sound.getHitSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 3.0F, sound.getPitch() * 0.6F);
+		SESound.SHIP_DRILL.play(level, null, at, SoundSource.BLOCKS);
 	}
 }

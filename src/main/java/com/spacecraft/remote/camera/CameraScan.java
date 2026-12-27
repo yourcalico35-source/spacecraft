@@ -240,7 +240,8 @@ public final class CameraScan {
 			relation = relation(level, cameraContext, camera, ship.owner(), ship.ownerName());
 		}
 
-		EntityHit living = nearestLiving(level, from, dir, best, scanner, own.ships());
+		EntityHit living = nearestLiving(level, from, dir, best, scanner, own.ships(),
+			player -> !player.isInvisible() || relation(level, cameraContext, camera, player.getUUID(), player.getScoreboardName()) == ScanResult.CREW);
 		if (living != null && living.distance < best) {
 			LivingEntity entity = living.entity;
 			boolean player = entity instanceof Player;
@@ -345,13 +346,14 @@ public final class CameraScan {
 	/**
 	 * Entité vivante la plus proche sur le rayon, jusqu'à {@code limit} m : tranches de {@value #ENTITY_SLICE} m dans l'ordre, arrêt à
 	 * la première qui en touche une (une boîte coupée plus tôt l'aurait été dans une tranche précédente). Les passagers des vaisseaux
-	 * de la construction comptent (un intrus à bord se voit).
+	 * de la construction comptent (un intrus à bord se voit). Un joueur que {@code visible} refuse (invisible, hors de l'équipage de la
+	 * caméra) est traversé : ni message, ni résultat pour un programme.
 	 */
 	private static @Nullable EntityHit nearestLiving(ServerLevel level, Vec3 from, Vec3 dir, double limit, @Nullable Entity scanner,
-		Set<ShipEntity> ownShips) {
+		Set<ShipEntity> ownShips, Predicate<Player> visible) {
 		Vec3 to = from.add(dir.scale(limit));
 		Predicate<Entity> candidate = entity -> entity instanceof LivingEntity living && living.isAlive() && !living.isSpectator()
-			&& entity != scanner;
+			&& entity != scanner && (!(entity instanceof Player player) || visible.test(player));
 		EntityHit best = null;
 		for (double start = 0.0; start < limit; start += ENTITY_SLICE) {
 			double stop = Math.min(limit, start + ENTITY_SLICE);

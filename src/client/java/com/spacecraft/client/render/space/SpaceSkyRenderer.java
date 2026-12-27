@@ -15,14 +15,17 @@ import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.MeshData;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.render.RenderBackend;
 import com.spacecraft.client.space.ClientEarth;
 import com.spacecraft.space.earth.EarthFace;
 import com.spacecraft.space.earth.EarthLayout;
+import com.spacecraft.space.earth.EarthLight;
 import com.spacecraft.space.earth.EarthMapping;
 import com.spacecraft.space.earth.EarthShells;
+import com.spacecraft.space.sky.LavaSun;
 import com.spacecraft.space.slice.SpaceSlices;
 import com.spacecraft.space.solar.SunDirection;
 import java.nio.ByteBuffer;
@@ -31,18 +34,15 @@ import java.util.List;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.function.Consumer;
-import java.util.function.ToIntFunction;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.DynamicUniforms;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
 import org.joml.Matrix4fStack;
-import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.joml.Vector4f;
@@ -59,27 +59,28 @@ import org.lwjgl.system.MemoryStack;
  * annulé par M13b. Repli : {@link #renderAtStartMain} dessine au début de la passe principale ({@code START_MAIN}) ; il
  * s'active par la propriété système {@code -Dspacecraft.skyFallback=true}.
  *
- * <p><b>Ordre</b> : Voie lactée ({@link GalaxySky} : cube du fond centré sur l'œil, puis les étoiles), halo du Soleil, Soleil
- * cube, Terre, nuages, couches d'atmosphère, puis le masque de profondeur de la Terre ({@link EarthDepthMask} : le vrai cube, en
- * profondeur seulement, qui cache au pixel près ce qui est derrière l'imposteur). Sans test de profondeur, l'ordre fait tout :
- * le fond et les étoiles, dessinés en premier, sont cachés par le Soleil et la Terre.
- * Pipelines sans brouillard ni test de profondeur : {@code END_SKY} vanilla (position, UV, couleur ; mélange translucide) pour les
- * faces opaques et les nuages ; {@link #ADDITIVE} (mêmes shaders vanilla, mélange additif {@code OVERLAY}, sans élimination des
- * faces) pour le fond de la Voie lactée (ajouté au noir du ciel, il revient à un dessin opaque), les étoiles et le halo ;
+ * <p><b>Ordre</b> : Voie lactée ({@link GalaxySky} : cube du fond centré sur l'œil, puis les étoiles), Soleil, Terre, nuages,
+ * couches d'atmosphère, puis le masque de profondeur de la Terre ({@link EarthDepthMask} : le vrai cube, en profondeur seulement,
+ * qui cache au pixel près ce qui est derrière l'imposteur). Sans test de profondeur, l'ordre fait tout : le fond et les étoiles,
+ * dessinés en premier, sont cachés par le Soleil et la Terre.
+ * Pipelines sans brouillard ni test de profondeur : {@code END_SKY} vanilla (position, UV, couleur ; mélange translucide) pour le
+ * Soleil, la Terre et les nuages ; {@link #ADDITIVE} (mêmes shaders vanilla, mélange additif {@code OVERLAY}, sans élimination des
+ * faces) pour le fond de la Voie lactée (ajouté au noir du ciel, il revient à un dessin opaque) et les étoiles ;
  * {@link #ADDITIVE_CULLED} (le même, faces arrière éliminées) pour l'atmosphère ; pipeline dédié, en profondeur seulement, pour
  * le masque. Quatre changements de pipeline par image, comme avant la Voie lactée (chacun coûte sous Iris).
  *
- * <p><b>Sept dessins au plus, sept transformations écrites d'un coup</b> (19 et 19 avant le 2026-12-04) : sous Sodium, le pilote
+ * <p><b>Six dessins au plus, six transformations écrites d'un coup</b> (19 et 19 avant le 2026-12-04) : sous Sodium, le pilote
  * NVIDIA travaille sans son optimisation multithread et chaque appel OpenGL coûte sur le thread de rendu ; chaque dessin refait
  * aussi tout {@code GlCommandEncoder#trySetup} (texture, échantillonneur, {@code glDrawBuffers}, ciseau), et Sodium désactive
  * {@code GL_ARB_buffer_storage} : chaque {@code writeTransform} mappe, vide et démappe le tampon. Chaque objet est donc <b>un seul
- * dessin</b> de son tampon entier, placé par la matrice de modèle-vue : Voie lactée, halo, Soleil, Terre, nuages, les trois
- * couches d'atmosphère (un tampon de trois cubes déjà agrandis) et le masque. Les faces ne sont plus choisies sur le CPU :
+ * dessin</b> de son tampon entier, placé par la matrice de modèle-vue : Voie lactée, Soleil, Terre, nuages, les trois couches
+ * d'atmosphère (un tampon de trois cubes déjà agrandis) et le masque. Les faces ne sont plus choisies sur le CPU :
  * l'élimination des faces arrière par le pipeline garde exactement les faces dont l'œil est devant le plan, ce que le CPU testait
- * (et compte encore pour {@link SpaceSkyStats} ; {@code ImposterCullingTest}). L'éclairage par face (jour/nuit de la Terre et des
- * nuages, part jour de l'atmosphère), qui ne dépend que de la direction du soleil, est cuit dans les couleurs des sommets,
- * réécrites seulement quand l'angle du soleil change (jamais dans l'espace, où il est fixe), comme le placement du halo et du
- * Soleil ; ce qui dépend de la distance (effacement des nuages et de l'atmosphère à l'approche) reste dans le
+ * (et compte encore pour {@link SpaceSkyStats} ; {@code ImposterCullingTest}). La lumière du Soleil sur la Terre, les nuages et
+ * l'atmosphère ({@link EarthLight}), qui ne dépend que de sa direction, est cuite dans les couleurs des sommets, réécrites
+ * seulement quand l'angle du soleil change (il est fixe dans l'espace : une seule écriture, à la première image,
+ * {@link SpaceSkyState}), comme le quad du Soleil ; ce qui dépend de la
+ * distance (à l'approche : effacement des nuages et de l'atmosphère, lumière rendue neutre) reste dans le
  * {@code ColorModulator}. Toutes les transformations de l'image sont écrites en un seul mappage
  * ({@code DynamicUniforms#writeTransforms}), avant la passe. Ce qui reste (mesuré sous Sodium et Iris, P6C_DESIGN « Dessins du
  * ciel regroupés ») tient surtout à la passe elle-même : son premier dessin (~20 µs), chaque changement de pipeline (4 à 6 µs de
@@ -99,16 +100,19 @@ import org.lwjgl.system.MemoryStack;
  *       l'espace), texture de l'atlas du fond ; étoiles : quads statiques à {@value GalaxySky#STAR_DISTANCE} unités. Un seul
  *       dessin pour les deux (une texture, un tampon, la vue seule), en mélange additif. Les étoiles vanilla sont annulées (M13d)
  *       dès que les nôtres sont prêtes ; le fond apparaît quand il est entièrement envoyé au GPU.</li>
- *   <li><b>Soleil</b> : cube incliné de demi-arête {@value #SUN_HALF_SIZE} à {@value #SUN_DISTANCE} unités dans la direction
- *       du soleil, sans décalage (à l'infini), dégradé blanc-jaune au cœur, orange-rouge aux bords ; halo radial de
- *       demi-taille {@value #SUN_HALO_HALF_SIZE}. Direction : {@link SunDirection#ofAngle}, la même que le solaire.</li>
+ *   <li><b>Soleil</b> : cube de lave et sa couronne, dessinés d'avance ({@link LavaSun}, texture de {@link EarthTextures#sunView})
+ *       sur un seul quad de 15° de part et d'autre du centre, à {@value LavaSun#DISTANCE} unités dans la direction du soleil, sans
+ *       décalage (à l'infini). L'œil le voit toujours sous le même angle : l'image est exacte. Direction :
+ *       {@link SunDirection#ofAngle}, la même que le solaire. Tant que la texture n'est pas prête, le même cube, uni, tient sa place ;
+ *       elle apparaît ensuite en fondu par-dessus (sept dessins pendant une demi-seconde).</li>
  *   <li><b>Terre</b> : imposteur {@link EarthMapping#imposter} avec le décalage de tranche (la Terre est en tranche 0 ; vue
  *       de la tranche n, elle est décalée de −{@value SpaceSlices#PITCH}·n) : homothétie de centre l'œil, directions exactes,
- *       tout le cube à moins de D. Rien si l'œil est dans le cube. Faces éclairées en jour/nuit :
- *       {@code 0,12 + 0,88·max(0, (n·d + 0,35)/1,35)} (couleur des sommets).</li>
- *   <li><b>Atmosphère</b> : 3 couches additives (+1,5 %, +3,5 %, +6 %, {@code #6fb0ff}, intensités 0,35 / 0,2 / 0,1), plus
- *       vives côté jour (alpha des sommets : intensité × part jour), effacées à l'approche de la surface (sous 64 blocs,
- *       {@code ColorModulator}) ; nuages à +0,3 %, éclairés comme la face (couleur des sommets), effacés sous 48 blocs.</li>
+ *       tout le cube à moins de D. Rien si l'œil est dans le cube. Éclairée par le Soleil : lumière à peine chaude, qui garde les
+ *       couleurs de la carte, continue d'une face à l'autre, nuit à l'opposé (couleurs des sommets, chaque face découpée en cases),
+ *       rendue neutre à l'approche de la surface ({@code ColorModulator}).</li>
+ *   <li><b>Atmosphère</b> : 3 couches additives (+1,5 %, +3,5 %, +6 %), bleues, plus vives côté jour, la première avec un reflet
+ *       chaud face au Soleil, effacées à l'approche de la surface (sous 64 blocs, {@code ColorModulator}) ; nuages à +0,3 %, éclairés comme la
+ *       Terre, effacés sous 48 blocs.</li>
  * </ul>
  *
  * Coût mesuré par {@link SpaceSkyStats} (cible : moins de 0,1 ms CPU par image).
@@ -141,9 +145,9 @@ public final class SpaceSkyRenderer {
 	/**
 	 * Mélange additif du ciel ({@code OVERLAY}, comme le soleil vanilla) : texture × couleur du sommet × {@code ColorModulator},
 	 * sans profondeur ni élimination des faces (shaders vanilla {@code core/position_tex_color}). Fond de la Voie lactée (sur le
-	 * noir du ciel, vu de l'intérieur du cube), étoiles (couleur de l'étoile, intensité en alpha) et halo du Soleil. Précompilé
-	 * au chargement des ressources ({@link #registerPipelines}). Mêmes groupes de liaison que {@code END_SKY} en 26.2 (globales,
-	 * transformations et projection, {@code Sampler0}).
+	 * noir du ciel, vu de l'intérieur du cube) et étoiles (couleur de l'étoile, intensité en alpha). Précompilé au chargement des
+	 * ressources ({@link #registerPipelines}). Mêmes groupes de liaison que {@code END_SKY} en 26.2 (globales, transformations et
+	 * projection, {@code Sampler0}).
 	 */
 	public static final RenderPipeline ADDITIVE = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
 		.withBindGroupLayout(BindGroupLayouts.MATRICES_PROJECTION)
@@ -172,57 +176,48 @@ public final class SpaceSkyRenderer {
 		.withPrimitiveTopology(PrimitiveTopology.QUADS)
 		.build();
 
-	public static final float SUN_DISTANCE = 100.0F;
-	public static final float SUN_HALF_SIZE = 7.0F;
-	public static final float SUN_HALO_HALF_SIZE = 32.0F;
-	/** Intensité du halo du Soleil (alpha du mélange additif). */
-	private static final float SUN_HALO_INTENSITY = 1.0F;
-	/** Couches d'atmosphère (agrandissements : {@link EarthShells}) : intensité. */
-	private static final float[] ATMOSPHERE_INTENSITIES = {0.35F, 0.2F, 0.1F};
-	/** Couleur des couches d'atmosphère ({@code #6fb0ff}, RGB), exacte sur 8 bits dans les couleurs des sommets. */
-	private static final int ATMOSPHERE_RGB = 0x6FB0FF;
 	/** Nuages (agrandissement : {@link EarthShells#CLOUD_GROW}) : opacité. */
 	private static final float CLOUD_OPACITY = 0.75F;
 	/** Nuages effacés à l'approche : absents sous 48 blocs de la surface, entiers au-delà de 384. */
 	private static final double CLOUD_FADE_NEAR = 48.0;
 	private static final double CLOUD_FADE_FAR = 384.0;
-	/** Atmosphère effacée à l'approche : absente sous 64 blocs, entière au-delà de h/2. */
+	/** Atmosphère et teinte de la lumière effacées à l'approche : absentes sous 64 blocs, entières au-delà de h/2. */
 	private static final double ATMOSPHERE_FADE_NEAR = 64.0;
-	/**
-	 * Inclinaison du Soleil cube : la direction de l'œil, dans le repère du cube, est celle-ci (proche d'une diagonale) : trois
-	 * faces visibles, d'aires inégales, jamais une face de front.
-	 */
-	private static final Vector3f SUN_VIEW_IN_CUBE = new Vector3f(0.52F, 0.64F, 0.56F).normalize();
 	/** Décalage du motif des nuages par face (répétition) : les faces voisines ne montrent pas les mêmes nuages. */
 	private static final float[][] CLOUD_OFFSETS = {{0.0F, 0.0F}, {0.37F, 0.11F}, {0.71F, 0.53F}, {0.13F, 0.77F}, {0.53F, 0.29F}, {0.89F, 0.61F}};
 	/** Marge des UV de l'atlas de la Terre (demi-texel de la texture de repli, 256 px par case) : pas de fuite entre cases. */
 	private static final float ATLAS_INSET = 0.5F / 256.0F;
 
 	private static final EarthFace[] FACES = EarthFace.values();
-	/** Indices d'un cube entier (6 quads de 2 triangles). */
-	private static final int CUBE_INDICES = EarthDepthMask.INDEX_COUNT;
+	/** Quads de la Terre ou des nuages, chaque face découpée en {@value EarthLight#GRID}² cases, puis des trois couches d'atmosphère. */
+	private static final int CUBE_QUADS = 6 * EarthLight.GRID * EarthLight.GRID;
+	private static final int ATMOSPHERE_QUADS = EarthShells.ATMOSPHERE_LAYERS * 6 * EarthLight.ATMOSPHERE_GRID * EarthLight.ATMOSPHERE_GRID;
+	/** Durée du fondu du cube uni au Soleil dessiné (ns). */
+	private static final long SUN_FADE_NANOS = 500_000_000L;
+	/** Indices d'un quad (2 triangles). */
+	private static final int QUAD_INDICES = 6;
 	/** Ni décalage de modèle ni transformation de texture (constantes jamais modifiées, comme dans {@code DynamicUniforms}). */
 	private static final Vector3fc NO_OFFSET = new Vector3f();
 	private static final Matrix4fc NO_TEXTURE_TRANSFORM = new Matrix4f();
-	/** Dessins de l'image en cours, dans l'ordre : Voie lactée, halo, Soleil, Terre, nuages, atmosphère, masque. */
+	/** Dessins de l'image en cours, dans l'ordre : Voie lactée, Soleil, Terre, nuages, atmosphère, masque. */
 	private static final List<Draw> DRAWS = new ArrayList<>(8);
 	/** Transformations de l'image en cours (une par dessin), écrites d'un coup juste avant la passe. */
 	private static final List<DynamicUniforms.Transform> TRANSFORMS = new ArrayList<>(8);
 
-	/** Cubes éclairés (couleurs des sommets selon la direction du soleil) : réécrits quand l'angle du soleil change. */
+	/**
+	 * Quad du Soleil, puis les faces du cube uni qui le remplace en attendant sa texture ; axes du monde, l'œil à l'origine : réécrits,
+	 * comme les cubes éclairés, quand l'angle du soleil change.
+	 */
+	private static @Nullable GpuBuffer sunQuads;
+	/** Dernière image où le cube uni a été dessiné seul ({@code System.nanoTime}). */
+	private static long plainSunNanos = System.nanoTime() - SUN_FADE_NANOS;
+	/** Cubes éclairés (couleurs des sommets selon la direction du soleil). */
 	private static @Nullable GpuBuffer earthCube;
 	private static @Nullable GpuBuffer cloudCube;
 	/** Les trois couches d'atmosphère, cubes déjà agrandis de {@code 1 + grow}, l'une après l'autre. */
 	private static @Nullable GpuBuffer atmosphereCubes;
-	/** Angle du soleil (radians) des couleurs des cubes éclairés ; NaN tant qu'ils ne sont pas écrits. */
+	/** Angle du soleil (radians) du quad et des cubes éclairés ; NaN tant qu'ils ne sont pas écrits. */
 	private static float litSunAngle = Float.NaN;
-	private static @Nullable GpuBuffer sunCube;
-	private static @Nullable GpuBuffer haloQuad;
-	/** Placement du halo et du Soleil cube par rapport à l'œil, axes du monde ({@link #placeSun}, avec les cubes éclairés). */
-	private static final Matrix4f HALO_PLACEMENT = new Matrix4f();
-	private static final Matrix4f SUN_PLACEMENT = new Matrix4f();
-	/** Faces du Soleil cube tournées vers l'œil (1 à 3). */
-	private static int sunFacesTowardEye;
 
 	private SpaceSkyRenderer() {
 	}
@@ -242,7 +237,7 @@ public final class SpaceSkyRenderer {
 	}
 
 	/**
-	 * M13b : dans l'espace, le disque du soleil vanilla est remplacé par le Soleil cube, et la lune (nouvelle lune, dont le
+	 * M13b : dans l'espace, le disque du soleil vanilla est remplacé par le Soleil de lave, et la lune (nouvelle lune, dont le
 	 * contour restait visible) n'est pas dessinée : pas d'autre astre.
 	 */
 	public static boolean replacesVanillaSun() {
@@ -267,7 +262,7 @@ public final class SpaceSkyRenderer {
 		DRAWS.clear();
 		TRANSFORMS.clear();
 		collectGalaxy();
-		int sunFaces = collectSun();
+		boolean sunShown = collectSun();
 		EarthLayout layout = ClientEarth.layout();
 		int slice = SpaceSkyState.slice();
 		EarthMapping.Imposter imposter = EarthMapping.imposter(layout, slice, SpaceSkyState.cameraX(), SpaceSkyState.cameraY(),
@@ -278,40 +273,17 @@ public final class SpaceSkyRenderer {
 		boolean map = false;
 		if (imposter != null) {
 			map = EarthTextures.showsMap();
-			earthFaces = collectEarth(imposter);
 			double distance = EarthMapping.distanceToSurface(layout, SpaceSkyState.cameraX(), SpaceSlices.toGlobalY(slice, SpaceSkyState.cameraY()),
 				SpaceSkyState.cameraZ());
-			cloudFaces = collectClouds(imposter, approachFade(distance, CLOUD_FADE_NEAR, CLOUD_FADE_FAR));
-			atmosphereFaces = collectAtmosphere(imposter, approachFade(distance, ATMOSPHERE_FADE_NEAR, 0.5 * layout.halfSize()));
+			float fade = approachFade(distance, ATMOSPHERE_FADE_NEAR, 0.5 * layout.halfSize());
+			Vector3f tint = EarthLight.approachTint(imposter, sun, fade);
+			earthFaces = collectEarth(imposter, tint);
+			cloudFaces = collectClouds(imposter, tint, approachFade(distance, CLOUD_FADE_NEAR, CLOUD_FADE_FAR));
+			atmosphereFaces = collectAtmosphere(imposter, fade);
 		}
 		collectDepthMask(layout, slice);
 		submit();
-		SpaceSkyStats.frame(System.nanoTime() - start, slice, imposter, earthFaces, sunFaces, cloudFaces, atmosphereFaces, map);
-	}
-
-	// --- Éclairage -----------------------------------------------------------------------------------------------------
-
-	/** Éclairage jour/nuit d'une face de normale n : {@code 0,12 + 0,88·max(0, (n·d + 0,35)/1,35)}. */
-	public static float faceLight(Vec3 normal, Vec3 sun) {
-		return 0.12F + 0.88F * (float) daylight(normal, sun);
-	}
-
-	private static double daylight(Vec3 normal, Vec3 sun) {
-		return Math.max(0.0, (normal.dot(sun) + 0.35) / 1.35);
-	}
-
-	/**
-	 * Alpha d'une face de la couche d'atmosphère {@code layer} : intensité de la couche, plus vive côté jour (25 % dans la
-	 * nuit). Au plus 0,35 (intensité de la première couche, part jour ≤ 1 car {@code n·d ≤ 1}) : jamais saturé, même multiplié
-	 * par l'effacement à l'approche (≤ 1).
-	 */
-	private static float atmosphereAlpha(int layer, Vec3 normal, Vec3 sun) {
-		return ATMOSPHERE_INTENSITIES[layer] * (0.25F + 0.75F * (float) daylight(normal, sun));
-	}
-
-	/** Composante de couleur de sommet sur 8 bits, arrondie au plus près (écart d'au plus un demi-niveau). */
-	private static int channel(float value) {
-		return Math.clamp(Math.round(value * 255.0F), 0, 255);
+		SpaceSkyStats.frame(System.nanoTime() - start, slice, imposter, earthFaces, sunShown, cloudFaces, atmosphereFaces, map);
 	}
 
 	/**
@@ -343,48 +315,53 @@ public final class SpaceSkyRenderer {
 	// --- Soleil --------------------------------------------------------------------------------------------------------
 
 	/**
-	 * Halo et Soleil cube : leur placement par rapport à l'œil et le nombre de faces du Soleil tournées vers l'œil ne dépendent que
-	 * de la direction du soleil ({@link #placeSun}, recalculés avec les cubes éclairés) ; il ne reste par image que la vue à
-	 * composer.
+	 * Le Soleil et sa couronne en un seul quad, avec la seule rotation de la vue. Tant que sa texture n'est pas prête (ou si elle est
+	 * impossible à dessiner), le cube uni ; puis, une demi-seconde, les deux : la texture en fondu par-dessus. Vrai si le Soleil
+	 * dessiné est affiché.
 	 */
-	private static int collectSun() {
-		Matrix4fStack view = RenderSystem.getModelViewStack();
-		DRAWS.add(new Draw(ADDITIVE, EarthTextures.view(EarthTextures.SUN_HALO), EarthTextures.clampLinear(), haloQuad,
-			transform(new Matrix4f(view).mul(HALO_PLACEMENT), 1.0F, 1.0F, 1.0F, SUN_HALO_INTENSITY), 0, 6));
-		// Un seul dessin pour tout le cube (une transformation) : END_SKY élimine les faces arrière, il reste exactement les faces
-		// comptées par placeSun (l'œil devant leur plan). Chaque dessin de plus coûte sous Iris.
-		if (sunFacesTowardEye > 0) {
-			DRAWS.add(new Draw(RenderPipelines.END_SKY, EarthTextures.view(EarthTextures.SUN_FACE), EarthTextures.clampLinear(), sunCube,
-				transform(new Matrix4f(view).mul(SUN_PLACEMENT), 1.0F, 1.0F, 1.0F, 1.0F), 0, CUBE_INDICES));
+	private static boolean collectSun() {
+		GpuTextureView texture = EarthTextures.sunView();
+		long now = System.nanoTime();
+		if (texture == null) {
+			plainSunNanos = now;
 		}
-		return sunFacesTowardEye;
+		float shown = Math.min(1.0F, (float) (now - plainSunNanos) / SUN_FADE_NANOS);
+		if (shown < 1.0F) {
+			DRAWS.add(new Draw(RenderPipelines.END_SKY, EarthTextures.plainView(), EarthTextures.clampLinear(), sunQuads,
+				transform(RenderSystem.getModelViewStack(), 1.0F, 1.0F, 1.0F, 1.0F), 4, QUAD_INDICES * LavaSun.PLAIN_FACES));
+		}
+		if (texture != null) {
+			DRAWS.add(new Draw(RenderPipelines.END_SKY, texture, GalaxySky.sampler(), sunQuads,
+				transform(RenderSystem.getModelViewStack(), 1.0F, 1.0F, 1.0F, shown), 0, QUAD_INDICES));
+		}
+		return texture != null;
 	}
 
 	/**
-	 * Placement du halo (quad tourné vers l'œil) et du Soleil cube (incliné, {@link #SUN_VIEW_IN_CUBE}) à {@value #SUN_DISTANCE}
-	 * unités dans la direction {@code sun}, axes du monde, et faces du cube tournées vers l'œil.
+	 * Quad du Soleil, perpendiculaire à sa direction : le haut de l'image du côté du zénith, vu de l'œil dans le sens direct
+	 * ({@code END_SKY} élimine les faces arrière) ; puis les faces visibles du cube uni, à la même place que le cube de l'image.
 	 */
-	private static void placeSun(Vec3 sun) {
-		Quaternionf facing = new Quaternionf().rotationTo(0.0F, 0.0F, 1.0F, (float) -sun.x, (float) -sun.y, (float) -sun.z);
-		Quaternionf tilt = new Quaternionf().rotationTo(SUN_VIEW_IN_CUBE.x, SUN_VIEW_IN_CUBE.y, SUN_VIEW_IN_CUBE.z, (float) -sun.x, (float) -sun.y,
-			(float) -sun.z);
-		float x = (float) sun.x * SUN_DISTANCE;
-		float y = (float) sun.y * SUN_DISTANCE;
-		float z = (float) sun.z * SUN_DISTANCE;
-		HALO_PLACEMENT.translation(x, y, z).rotate(facing).scale(SUN_HALO_HALF_SIZE);
-		SUN_PLACEMENT.translation(x, y, z).rotate(tilt).scale(SUN_HALF_SIZE);
-		int toward = 0;
-		Vector3f normal = new Vector3f();
-		for (EarthFace face : FACES) {
-			Vec3 n = face.normal();
-			tilt.transform((float) n.x, (float) n.y, (float) n.z, normal);
-			// L'œil (origine) est devant la face : (0 − centre)·n > demi-arête.
-			double front = -(sun.x * normal.x + sun.y * normal.y + sun.z * normal.z) * SUN_DISTANCE;
-			if (front > SUN_HALF_SIZE) {
-				toward++;
+	private static void sunQuads(BufferBuilder builder, Vec3 sun) {
+		// Le soleil tourne autour de l'axe z (SunDirection) : cet axe est toujours perpendiculaire à sa direction.
+		Vec3 right = new Vec3(0.0, 0.0, 1.0);
+		Vec3 up = right.cross(sun);
+		for (int corner = 0; corner < 4; corner++) {
+			int x = corner == 1 || corner == 2 ? 1 : -1;
+			int y = corner >= 2 ? 1 : -1;
+			sunPoint(builder, sun, right, up, x * LavaSun.HALF_SIZE, y * LavaSun.HALF_SIZE, 0.0).setUv((1 + x) / 2.0F, (1 - y) / 2.0F).setColor(-1);
+		}
+		for (int face = 0; face < LavaSun.PLAIN_FACES; face++) {
+			for (int corner = 0; corner < 4; corner++) {
+				double[] point = LavaSun.plainCorner(face, corner);
+				sunPoint(builder, sun, right, up, point[0], point[1], point[2]).setUv(0.5F, 0.5F).setColor(LavaSun.plainColor(face));
 			}
 		}
-		sunFacesTowardEye = toward;
+	}
+
+	/** Sommet donné dans le repère de l'image du Soleil (droite, haut, vers l'œil), depuis le centre du Soleil. */
+	private static VertexConsumer sunPoint(BufferBuilder builder, Vec3 sun, Vec3 right, Vec3 up, double x, double y, double toEye) {
+		Vec3 point = sun.scale(LavaSun.DISTANCE - toEye).add(right.scale(x)).add(up.scale(y));
+		return builder.addVertex((float) point.x, (float) point.y, (float) point.z);
 	}
 
 	// --- Terre ---------------------------------------------------------------------------------------------------------
@@ -392,24 +369,24 @@ public final class SpaceSkyRenderer {
 	/**
 	 * La Terre en un seul dessin du cube entier : {@code END_SKY} élimine les faces arrière, il reste exactement les faces
 	 * visibles de l'imposteur (œil devant leur plan, {@link EarthMapping.Imposter#isVisible}, invariant par l'homothétie de
-	 * centre l'œil). Éclairage par face dans les couleurs des sommets ({@link #ensureBuffers}).
+	 * centre l'œil). Lumière du Soleil dans les couleurs des sommets ({@link #ensureBuffers}), {@code tint} à l'approche.
 	 */
-	private static int collectEarth(EarthMapping.Imposter imposter) {
+	private static int collectEarth(EarthMapping.Imposter imposter, Vector3f tint) {
 		Matrix4fStack stack = RenderSystem.getModelViewStack();
 		stack.pushMatrix();
 		stack.translate((float) imposter.offsetX(), (float) imposter.offsetY(), (float) imposter.offsetZ());
 		stack.scale((float) imposter.halfSize());
 		DRAWS.add(new Draw(RenderPipelines.END_SKY, EarthTextures.earthView(), EarthTextures.clampLinear(), earthCube,
-			transform(stack, 1.0F, 1.0F, 1.0F, 1.0F), 0, CUBE_INDICES));
+			transform(stack, tint.x, tint.y, tint.z, 1.0F), 0, QUAD_INDICES * CUBE_QUADS));
 		stack.popMatrix();
 		return Integer.bitCount(imposter.visibleFaces());
 	}
 
 	/**
-	 * Nuages en un seul dessin du cube entier ({@code END_SKY}, faces arrière éliminées) : éclairage par face dans les couleurs des
-	 * sommets, opacité et effacement à l'approche dans le {@code ColorModulator}. Rien si l'œil est dans la coque.
+	 * Nuages en un seul dessin du cube entier ({@code END_SKY}, faces arrière éliminées) : éclairés comme la Terre ; opacité et
+	 * effacement à l'approche dans le {@code ColorModulator}. Rien si l'œil est dans la coque.
 	 */
-	private static int collectClouds(EarthMapping.Imposter imposter, float fade) {
+	private static int collectClouds(EarthMapping.Imposter imposter, Vector3f tint, float fade) {
 		if (fade <= 0.0F) {
 			return 0;
 		}
@@ -423,15 +400,15 @@ public final class SpaceSkyRenderer {
 		stack.translate((float) imposter.offsetX(), (float) imposter.offsetY(), (float) imposter.offsetZ());
 		stack.scale((float) EarthShells.cloudHalfSize(imposter));
 		DRAWS.add(new Draw(RenderPipelines.END_SKY, EarthTextures.view(EarthTextures.CLOUDS), EarthTextures.repeatLinear(), cloudCube,
-			transform(stack, 1.0F, 1.0F, 1.0F, CLOUD_OPACITY * fade), 0, CUBE_INDICES));
+			transform(stack, tint.x, tint.y, tint.z, CLOUD_OPACITY * fade), 0, QUAD_INDICES * CUBE_QUADS));
 		stack.popMatrix();
 		return towardEye;
 	}
 
 	/**
 	 * Les trois couches d'atmosphère en un seul dessin ({@link #ADDITIVE_CULLED}, faces arrière éliminées) du tampon des trois
-	 * cubes déjà agrandis, dans l'ordre des couches : couleur et intensité × part jour dans les sommets, effacement à l'approche
-	 * dans le {@code ColorModulator}. Rien si l'œil est dans toutes les coques.
+	 * cubes déjà agrandis, dans l'ordre des couches : couleur et intensité dans les sommets, effacement à l'approche dans le
+	 * {@code ColorModulator}. Rien si l'œil est dans toutes les coques.
 	 */
 	private static int collectAtmosphere(EarthMapping.Imposter imposter, float fade) {
 		if (fade <= 0.0F) {
@@ -449,7 +426,7 @@ public final class SpaceSkyRenderer {
 		stack.translate((float) imposter.offsetX(), (float) imposter.offsetY(), (float) imposter.offsetZ());
 		stack.scale((float) imposter.halfSize());
 		DRAWS.add(new Draw(ADDITIVE_CULLED, EarthTextures.view(EarthTextures.ATMOSPHERE), EarthTextures.clampLinear(), atmosphereCubes,
-			transform(stack, 1.0F, 1.0F, 1.0F, fade), 0, EarthShells.ATMOSPHERE_LAYERS * CUBE_INDICES));
+			transform(stack, 1.0F, 1.0F, 1.0F, fade), 0, QUAD_INDICES * ATMOSPHERE_QUADS));
 		stack.popMatrix();
 		return towardEye;
 	}
@@ -479,8 +456,10 @@ public final class SpaceSkyRenderer {
 
 	/**
 	 * Un dessin : pipeline, texture (aucune pour le masque de profondeur), sommets, rang de sa transformation dans
-	 * {@link #TRANSFORMS}, premier sommet et nombre d'indices (6 pour le quad du halo, 36 pour un cube entier : Soleil, Terre,
-	 * nuages, masque ; 108 pour les trois couches d'atmosphère ; 36 pour le fond de la Voie lactée plus 6 par étoile et par halo).
+	 * {@link #TRANSFORMS}, premier sommet et nombre d'indices ({@value #QUAD_INDICES} par quad : un pour le Soleil, trois pour le
+	 * cube uni qui le remplace en attendant,
+	 * {@link #CUBE_QUADS} pour la Terre et pour les nuages, {@link #ATMOSPHERE_QUADS} pour l'atmosphère, 6 pour le masque et pour le
+	 * fond de la Voie lactée, plus un par étoile et par halo d'étoile).
 	 */
 	private record Draw(RenderPipeline pipeline, @Nullable GpuTextureView texture, @Nullable GpuSampler sampler, @Nullable GpuBuffer vertices,
 		int transform, int baseVertex, int indexCount) {
@@ -497,16 +476,11 @@ public final class SpaceSkyRenderer {
 	 * pile change ; et {@code DynamicUniformStorage} (26.2), qui écrit les données tout de suite, garde la dernière transformation
 	 * écrite telle quelle, par référence ({@code lastUniform} ; 26.1 copiait), jusqu'à l'écriture suivante ou {@code endFrame}, pour
 	 * la comparer à la suivante : une matrice modifiée ensuite ferait reprendre à tort son bloc (avec une écriture par dessin et la
-	 * pile elle-même, deux dessins de même couleur à la suite, halo puis Soleil, recevaient ainsi le même bloc). Vanilla copie de
-	 * même ({@code SkyRenderer}).
+	 * pile elle-même, deux dessins de même couleur à la suite recevaient ainsi le même bloc). Vanilla copie de même
+	 * ({@code SkyRenderer}).
 	 */
 	private static int transform(Matrix4fStack stack, float r, float g, float b, float a) {
-		return transform(new Matrix4f(stack), r, g, b, a);
-	}
-
-	/** Comme {@link #transform(Matrix4fStack, float, float, float, float)}, pour une matrice déjà copiée (gardée telle quelle). */
-	private static int transform(Matrix4f modelView, float r, float g, float b, float a) {
-		TRANSFORMS.add(new DynamicUniforms.Transform(modelView, new Vector4f(r, g, b, a), NO_OFFSET, NO_TEXTURE_TRANSFORM));
+		TRANSFORMS.add(new DynamicUniforms.Transform(new Matrix4f(stack), new Vector4f(r, g, b, a), NO_OFFSET, NO_TEXTURE_TRANSFORM));
 		return TRANSFORMS.size() - 1;
 	}
 
@@ -525,7 +499,7 @@ public final class SpaceSkyRenderer {
 		GpuTextureView color = Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTextureView();
 		GpuTextureView depth = Minecraft.getInstance().gameRenderer.mainRenderTarget().getDepthTextureView();
 		RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
-		int indexCount = CUBE_INDICES;
+		int indexCount = 0;
 		for (Draw draw : DRAWS) {
 			indexCount = Math.max(indexCount, draw.indexCount());
 		}
@@ -579,38 +553,28 @@ public final class SpaceSkyRenderer {
 	}
 
 	/**
-	 * Tampons de sommets : Soleil et halo, statiques ; Terre, nuages et atmosphère, éclairés selon la direction du soleil
-	 * {@code sun} (angle {@code sunAngle}, radians), écrits à la première image puis réécrits en place seulement quand l'angle change
-	 * (fixe dans l'espace : jamais en pratique).
+	 * Tampons de sommets, selon la direction du soleil {@code sun} (angle {@code sunAngle}, radians) : quad du Soleil, Terre, nuages
+	 * et atmosphère éclairés ({@link EarthLight}). Écrits à la première image, puis réécrits en place seulement si l'angle change (un
+	 * pack de données qui ferait tourner le soleil de l'espace ; il y est fixe).
 	 */
 	private static void ensureBuffers(float sunAngle, Vec3 sun) {
-		if (sunCube == null) {
-			sunCube = vertices(null, "Space sun cube", 6, builder -> cube(builder, 1.0F, (face, u, v) -> new float[] {u, v}, face -> -1));
-			haloQuad = halo();
-		}
 		if (Float.compare(litSunAngle, sunAngle) == 0) {
 			return;
 		}
-		placeSun(sun);
-		earthCube = vertices(earthCube, "Space earth cube", 6, builder -> cube(builder, 1.0F, (face, u, v) -> new float[] {
+		sunQuads = vertices(sunQuads, "Space sun", 1 + LavaSun.PLAIN_FACES, builder -> sunQuads(builder, sun));
+		earthCube = vertices(earthCube, "Space earth cube", CUBE_QUADS, builder -> cube(builder, 1.0F, EarthLight.GRID, (face, u, v) -> new float[] {
 			(EarthTextures.column(face) + inset(u)) / EarthTextures.ATLAS_COLUMNS, (EarthTextures.row(face) + inset(v)) / EarthTextures.ATLAS_ROWS},
-			face -> gray(faceLight(face.normal(), sun))));
-		cloudCube = vertices(cloudCube, "Space earth cloud cube", 6, builder -> cube(builder, 1.0F, (face, u, v) -> new float[] {
-			u + CLOUD_OFFSETS[face.ordinal()][0], v + CLOUD_OFFSETS[face.ordinal()][1]}, face -> gray(faceLight(face.normal(), sun))));
-		atmosphereCubes = vertices(atmosphereCubes, "Space earth atmosphere cubes", 6 * EarthShells.ATMOSPHERE_LAYERS, builder -> {
+			sun, EarthLight::surface));
+		cloudCube = vertices(cloudCube, "Space earth cloud cube", CUBE_QUADS, builder -> cube(builder, 1.0F, EarthLight.GRID, (face, u, v) ->
+			new float[] {u + CLOUD_OFFSETS[face.ordinal()][0], v + CLOUD_OFFSETS[face.ordinal()][1]}, sun, EarthLight::surface));
+		atmosphereCubes = vertices(atmosphereCubes, "Space earth atmosphere cubes", ATMOSPHERE_QUADS, builder -> {
 			for (int layer = 0; layer < EarthShells.ATMOSPHERE_LAYERS; layer++) {
 				int index = layer;
-				cube(builder, EarthShells.atmosphereVertexScale(layer), (face, u, v) -> new float[] {u, v},
-					face -> ARGB.color(channel(atmosphereAlpha(index, face.normal(), sun)), ATMOSPHERE_RGB));
+				cube(builder, EarthShells.atmosphereVertexScale(layer), EarthLight.ATMOSPHERE_GRID, (face, u, v) -> new float[] {u, v}, sun,
+					facing -> EarthLight.atmosphere(index, facing));
 			}
 		});
 		litSunAngle = sunAngle;
-	}
-
-	/** Gris opaque d'une lumière dans [0 ; 1] (couleur de sommet, arrondie au plus près). */
-	private static int gray(float light) {
-		int level = channel(light);
-		return ARGB.color(255, level, level, level);
 	}
 
 	private static float inset(float t) {
@@ -621,6 +585,12 @@ public final class SpaceSkyRenderer {
 	@FunctionalInterface
 	private interface FaceUv {
 		float[] at(EarthFace face, float u, float v);
+	}
+
+	/** Couleur de sommet (ARGB) d'un point, selon {@link EarthLight#facing}. */
+	@FunctionalInterface
+	private interface FacingColor {
+		int at(float facing);
 	}
 
 	/**
@@ -643,32 +613,28 @@ public final class SpaceSkyRenderer {
 	}
 
 	/**
-	 * Cube {@code [−scale ; scale]³}, 4 sommets par face dans l'ordre de {@link EarthFace} : coin {@code scale·(n + a·t_u + b·t_v)}
-	 * ({@link EarthFace#corner}), tournés dans le sens direct vu de l'extérieur : les faces arrière sont éliminées par le pipeline ;
-	 * couleur de sommet {@code color} (ARGB) par face.
+	 * Cube {@code [−scale ; scale]³}, faces dans l'ordre de {@link EarthFace}, chacune en {@code grid}² cases de 4 sommets tournés
+	 * comme {@link EarthFace#corner}, dans le sens direct vu de l'extérieur : les faces arrière sont éliminées par le pipeline.
+	 * Couleur {@code color} de chaque point selon la lumière du soleil {@code sun} qu'il reçoit.
 	 */
-	private static void cube(BufferBuilder builder, float scale, FaceUv uv, ToIntFunction<EarthFace> color) {
+	private static void cube(BufferBuilder builder, float scale, int grid, FaceUv uv, Vec3 sun, FacingColor color) {
+		int side = grid + 1;
+		Vector3f[] points = new Vector3f[side * side];
+		int[] colors = new int[side * side];
 		for (EarthFace face : FACES) {
-			int argb = color.applyAsInt(face);
-			for (int corner = 0; corner < EarthFace.CORNERS; corner++) {
-				Vector3fc position = face.corner(corner);
-				float[] texture = uv.at(face, (EarthFace.cornerA(corner) + 1) * 0.5F, (EarthFace.cornerB(corner) + 1) * 0.5F);
-				builder.addVertex(scale * position.x(), scale * position.y(), scale * position.z()).setUv(texture[0], texture[1]).setColor(argb);
+			for (int k = 0; k < points.length; k++) {
+				Vector3f point = face.point(2.0F * (k % side) / grid - 1.0F, 2.0F * (k / side) / grid - 1.0F);
+				colors[k] = color.at(EarthLight.facing(point.x, point.y, point.z, sun));
+				points[k] = point.mul(scale);
 			}
-		}
-	}
-
-	/** Quad du halo dans le plan z = 0, face vers +z (sens direct vu de +z), blanc (couleur du pipeline additif). */
-	private static GpuBuffer halo() {
-		VertexFormat format = DefaultVertexFormat.POSITION_TEX_COLOR;
-		try (ByteBufferBuilder bytes = ByteBufferBuilder.exactlySized(4 * format.getVertexSize())) {
-			BufferBuilder builder = new BufferBuilder(bytes, PrimitiveTopology.QUADS, format);
-			builder.addVertex(-1.0F, -1.0F, 0.0F).setUv(0.0F, 1.0F).setColor(-1);
-			builder.addVertex(1.0F, -1.0F, 0.0F).setUv(1.0F, 1.0F).setColor(-1);
-			builder.addVertex(1.0F, 1.0F, 0.0F).setUv(1.0F, 0.0F).setColor(-1);
-			builder.addVertex(-1.0F, 1.0F, 0.0F).setUv(0.0F, 0.0F).setColor(-1);
-			try (MeshData mesh = builder.buildOrThrow()) {
-				return RenderSystem.getDevice().createBuffer(() -> "Space sun halo quad", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer());
+			for (int cell = 0; cell < grid * grid; cell++) {
+				for (int corner = 0; corner < EarthFace.CORNERS; corner++) {
+					int i = cell % grid + (EarthFace.cornerA(corner) + 1) / 2;
+					int j = cell / grid + (EarthFace.cornerB(corner) + 1) / 2;
+					Vector3f point = points[j * side + i];
+					float[] texture = uv.at(face, (float) i / grid, (float) j / grid);
+					builder.addVertex(point.x, point.y, point.z).setUv(texture[0], texture[1]).setColor(colors[j * side + i]);
+				}
 			}
 		}
 	}

@@ -10,17 +10,16 @@ import com.spacecraft.content.item.WelderItem;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.paint.PaintGunSettings;
 import com.spacecraft.paint.Paintable;
+import com.spacecraft.registry.SESound;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -52,10 +51,7 @@ final class ToolEffects {
 				level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, aim.state()), at.x, at.y, at.z,
 					random.nextGaussian() * 0.1, 0.1, random.nextGaussian() * 0.1);
 			}
-			if (elapsedTicks % 4 == 0) {
-				SoundType sound = aim.state().getSoundType();
-				level.playLocalSound(at.x, at.y, at.z, sound.getHitSound(), SoundSource.PLAYERS, 0.5F, sound.getPitch() * 0.7F, false);
-			}
+			playTool(level, at, SESound.HAND_DRILL, elapsedTicks);
 			return;
 		}
 		if (!Constructible.is(aim.state())) {
@@ -69,10 +65,7 @@ final class ToolEffects {
 			if (elapsedTicks % 4 == 0) {
 				level.addParticle(ParticleTypes.SMALL_FLAME, at.x, at.y, at.z, 0.0, 0.01, 0.0);
 			}
-			if (elapsedTicks % 6 == 0) {
-				float pitch = 1.6F + random.nextFloat() * 0.3F;
-				level.playLocalSound(at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 0.15F, pitch, false);
-			}
+			playTool(level, at, SESound.HAND_WELDER, elapsedTicks);
 		} else if (tool instanceof GrinderItem) {
 			level.addParticle(ParticleTypes.SCRAPE, at.x, at.y, at.z, random.nextGaussian() * 0.5, random.nextDouble() * 0.5,
 				random.nextGaussian() * 0.5);
@@ -80,14 +73,18 @@ final class ToolEffects {
 				level.addParticle(ParticleTypes.CRIT, at.x, at.y, at.z, random.nextGaussian() * 0.2, random.nextDouble() * 0.2,
 					random.nextGaussian() * 0.2);
 			}
-			if (elapsedTicks % 6 == 0) {
-				float pitch = 1.2F + random.nextFloat() * 0.2F;
-				level.playLocalSound(at.x, at.y, at.z, SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 0.3F, pitch, false);
-			}
+			playTool(level, at, SESound.HAND_GRINDER, elapsedTicks);
 		} else if (tool instanceof PaintGunItem && Paintable.accepts(aim.state()) && !player.isSecondaryUseActive()) {
 			PaintGunSettings settings = PaintGunItem.settings(stack);
 			level.addParticle(new DustParticleOptions(settings.eraser() ? 0xC0C0C0 : settings.color(), 0.6F), at.x + random.nextGaussian() * 0.08,
 				at.y + random.nextGaussian() * 0.08, at.z + random.nextGaussian() * 0.08, 0.0, 0.0, 0.0);
+		}
+	}
+
+	/** Son de l'outil au travail, à hauteur fixe : les fichiers s'enchaînent sans creux au pas de {@link SESound#TOOL_INTERVAL} ticks. */
+	private static void playTool(Level level, Vec3 at, SESound sound, int elapsedTicks) {
+		if (elapsedTicks % SESound.TOOL_INTERVAL == 0) {
+			level.playLocalSound(at.x, at.y, at.z, sound.event(), SoundSource.PLAYERS, sound.volume(), sound.pitch(), false);
 		}
 	}
 

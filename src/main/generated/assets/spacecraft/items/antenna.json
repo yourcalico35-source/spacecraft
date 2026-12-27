@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/antenna"
+    "model": "spacecraft:block/antenna_1x6x2_item"
   }
 }

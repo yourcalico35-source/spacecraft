@@ -333,7 +333,7 @@ final class JetpackDamageScenario {
 	private static void drift(ClientGameTestContext context, TestServerContext server, String label, double x, double speed) {
 		server.runCommand(String.format(Locale.ROOT, "execute in spacecraft:space run tp @a %.2f %.2f -20.5 0 0", x, SPACE_Y));
 		context.waitTicks(20);
-		context.runOnClient(minecraft -> minecraft.player.setDeltaMovement(0.0, 0.0, speed));
+		DriftWitness.launch(context, server, new Vec3(0.0, 0.0, speed));
 		context.waitTicks(10);
 		heal(server);
 		float health = server.computeOnServer(s -> player(s).getHealth());

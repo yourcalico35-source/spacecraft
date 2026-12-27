@@ -1,10 +1,12 @@
 package com.spacecraft.test.client;
 
+import com.mojang.authlib.GameProfile;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.blueprint.BlueprintData;
 import com.spacecraft.blueprint.BlueprintLibrary;
 import com.spacecraft.blueprint.ProjectionCompare;
 import com.spacecraft.blueprint.ProjectionLayers;
+import com.spacecraft.blueprint.ProjectionLayersService;
 import com.spacecraft.blueprint.ProjectorBlockEntity;
 import com.spacecraft.client.input.ModKeyMappings;
 import com.spacecraft.client.projection.ClientProjections;
@@ -15,6 +17,9 @@ import com.spacecraft.content.blockentity.BatteryBlockEntity;
 import com.spacecraft.content.blockentity.CargoContainerBlockEntity;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.grid.construction.BuildStage;
+import com.spacecraft.logic.LogicSettings;
+import com.spacecraft.logic.RateLimits;
+import com.spacecraft.network.payload.ProjectionLayersRequestPayload;
 import com.spacecraft.network.payload.ProjectionPayload;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.registry.ModItems;
@@ -26,6 +31,8 @@ import com.spacecraft.ship.assembly.ShipOperationResult;
 import com.spacecraft.ship.storage.ShipBlockStorage;
 import com.spacecraft.test.AtmoThrusters;
 import com.spacecraft.test.Cockpits;
+import com.spacecraft.test.TestPlayers;
+import com.spacecraft.test.mixin.HudOverlayAccessor;
 import com.spacecraft.tools.ShipToolBlockEntity;
 import java.util.List;
 import java.util.Locale;
@@ -36,14 +43,17 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -66,6 +76,10 @@ import org.lwjgl.glfw.GLFW;
  *   <li>couches (P9_DESIGN §9.11), avant de souder : Page ↑ montre la couche 1 (case toujours visée), puis la 2 (case masquée, plus
  *       visée, {@code projector_09}), Début « jusqu'à » la 2 (de nouveau visée), puis tout ; après la soudure, vrai clic sur « + » dans
  *       l'écran du projecteur ({@code projector_10}) ;</li>
+ *   <li>couches communes à tous : rafale d'appuis sans retour en arrière, puis une couche changée par un équipier (joueur fictif du
+ *       serveur, {@code projector_11}), avec un mot seulement soudeuse en main ; demande refusée, retour aux couches du serveur ; demande
+ *       remise à plus tard (débit épuisé), choix gardé et renvoyé sans message, abandonné si le débit ne revient jamais ; case
+ *       masquée par une projection et montrée par une autre, visée par la seconde ;</li>
  *   <li>« imprimante » : quatre soudeuses du monde devant une projection de 16 armures, plaques par convoyeur depuis un cargo :
  *       construction progressive ({@code projector_06}), puis achevée, hologramme disparu ({@code projector_07}) ;</li>
  *   <li>budget (P9_DESIGN §19) : plan de 4 096 blocs en damier 3D (pire cas : aucune face cachée), sans projecteur au plan
@@ -312,6 +326,11 @@ public class ProjectorClientGameTest implements FabricClientGameTest {
 		context.waitTicks(5);
 		Shots.take(context, "projector_04_visee_soudeuse");
 		layerKeys(context, cell);
+		awaitServerLayers(context, server, ProjectionLayers.Mode.ALL, 2);
+		sharedLayers(context, server, cell);
+		refusedLayers(context, server, feet, cell);
+		postponedLayers(context, server);
+		overlappingProjections(context, server, cell);
 		context.getInput().holdKey(options -> options.keyUse);
 		context.waitFor(minecraft -> minecraft.level.getBlockState(cell).is(ModBlocks.LIGHT_ARMOR_BLOCK), 60);
 		context.waitTicks(20);
@@ -344,6 +363,223 @@ public class ProjectorClientGameTest implements FabricClientGameTest {
 		press(context, ModKeyMappings.PROJECTION_LAYER_MODE, projection, ProjectionLayers.Mode.UP_TO, 2);
 		awaitAim(context, cell, true);
 		press(context, ModKeyMappings.PROJECTION_LAYER_MODE, projection, ProjectionLayers.Mode.ALL, 2);
+		awaitAim(context, cell, true);
+	}
+
+	/** Attend que le projecteur de la navette, côté serveur, ait ces couches. */
+	private static void awaitServerLayers(ClientGameTestContext context, TestServerContext server, ProjectionLayers.Mode mode, int layer) {
+		ProjectionLayers wanted = new ProjectionLayers(mode, layer);
+		ProjectionLayers got = null;
+		for (int tick = 0; tick < 60; tick++) {
+			got = server.computeOnServer(s -> ((ProjectorBlockEntity) s.overworld().getBlockEntity(WORLD_PROJECTOR)).layers());
+			if (wanted.equals(got)) {
+				return;
+			}
+			context.waitTick();
+		}
+		throw new AssertionError("Couches du serveur attendues : " + wanted + ", obtenues : " + got);
+	}
+
+	/** Règle les couches comme le font les touches et l'écran ; elles doivent se montrer dans l'instant. */
+	private static void choose(ClientGameTestContext context, ClientProjections.Projection projection, ProjectionLayers.Mode mode, int layer) {
+		ProjectionLayers wanted = new ProjectionLayers(mode, layer);
+		context.runOnClient(minecraft -> {
+			ClientProjections.setLayers(projection, wanted);
+			if (!projection.layers().equals(wanted)) {
+				throw new AssertionError("Choix montré sans attendre : " + wanted + ", affiché : " + projection.layers());
+			}
+		});
+	}
+
+	private static void clearOverlay(ClientGameTestContext context) {
+		context.runOnClient(minecraft -> minecraft.gui.hud.setOverlayMessage(Component.empty(), false));
+	}
+
+	private static String overlayKey(Minecraft minecraft) {
+		Component message = ((HudOverlayAccessor) minecraft.gui.hud).spacecrafttest$overlayMessage();
+		return message != null && message.getContents() instanceof TranslatableContents contents ? contents.getKey() : "";
+	}
+
+	/**
+	 * Rafale de ce joueur : l'affichage garde chaque choix, le serveur finit sur le dernier. Puis Alice, joueur fictif du serveur, change
+	 * la couche : ce client la suit, la case masquée n'est plus visée, un mot le dit ; la projection du vaisseau ne bouge pas. Sans
+	 * soudeuse en main, pas de mot.
+	 */
+	private static void sharedLayers(ClientGameTestContext context, TestServerContext server, BlockPos cell) {
+		ClientProjections.Projection projection = awaitProjection(context, ProjectionPayload.WORLD, WORLD_PROJECTOR);
+		for (int i = 0; i < 24; i++) {
+			ProjectionLayers chosen = new ProjectionLayers(ProjectionLayers.Mode.SINGLE, 1 + i % 3);
+			choose(context, projection, chosen.mode(), chosen.layer());
+			context.waitTick();
+			ProjectionLayers shown = context.computeOnClient(minecraft -> projection.layers());
+			if (!shown.equals(chosen)) {
+				throw new AssertionError("Rafale, choix " + i + " : " + chosen + " attendu, " + shown + " affiché");
+			}
+		}
+		awaitServerLayers(context, server, ProjectionLayers.Mode.SINGLE, 3);
+		choose(context, projection, ProjectionLayers.Mode.SINGLE, 1);
+		awaitServerLayers(context, server, ProjectionLayers.Mode.SINGLE, 1);
+		awaitAim(context, cell, true);
+		context.waitTicks(10);
+
+		ServerPlayer alice = server.computeOnServer(s -> TestPlayers.online(s, s.overworld(), Vec3.atBottomCenterOf(WORLD_PROJECTOR.offset(6, 0, 6)),
+			new GameProfile(new UUID(0L, 9L), "Alice"), GameType.SURVIVAL));
+		try {
+			clearOverlay(context);
+			crewChange(server, alice, new ProjectionLayers(ProjectionLayers.Mode.SINGLE, 2));
+			context.waitFor(minecraft -> projection.layers().equals(new ProjectionLayers(ProjectionLayers.Mode.SINGLE, 2)), 20);
+			awaitAim(context, cell, false);
+			String key = context.computeOnClient(minecraft -> overlayKey(minecraft));
+			if (!key.equals("message.spacecraft.projection.by_crew")) {
+				throw new AssertionError("Changement de l'équipier non annoncé : « " + key + " »");
+			}
+			context.waitTicks(5);
+			Shots.take(context, "projector_11_couche_equipier");
+			if (context.computeOnClient(minecraft -> ClientProjections.current().stream()
+				.anyMatch(p -> p != projection && !p.layers().equals(ProjectionLayers.ALL)))) {
+				throw new AssertionError("Couches d'une autre projection changées");
+			}
+
+			context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(8));
+			context.waitTicks(3);
+			clearOverlay(context);
+			crewChange(server, alice, new ProjectionLayers(ProjectionLayers.Mode.ALL, 2));
+			context.waitFor(minecraft -> projection.layers().mode() == ProjectionLayers.Mode.ALL, 20);
+			context.waitTicks(3);
+			String silent = context.computeOnClient(minecraft -> overlayKey(minecraft));
+			if (!silent.isEmpty()) {
+				throw new AssertionError("Changement annoncé sans soudeuse en main : " + silent);
+			}
+		} finally {
+			server.runOnServer(s -> s.getPlayerList().remove(alice));
+		}
+		context.runOnClient(minecraft -> minecraft.player.getInventory().setSelectedSlot(0));
+		awaitAim(context, cell, true);
+	}
+
+	private static void crewChange(TestServerContext server, ServerPlayer player, ProjectionLayers layers) {
+		ProjectionLayersService.Answer answer = server.computeOnServer(s -> ProjectionLayersService.request(player,
+			new ProjectionLayersRequestPayload(ProjectionPayload.WORLD, WORLD_PROJECTOR,
+				((ProjectorBlockEntity) s.overworld().getBlockEntity(WORLD_PROJECTOR)).plan().id(), layers, 1)));
+		if (answer != ProjectionLayersService.Answer.ACCEPTED) {
+			throw new AssertionError("Demande de l'équipier : " + answer);
+		}
+	}
+
+	/** Spectateur : la couche choisie s'affiche, le serveur la refuse ; retour à celles du projecteur, avec un message. */
+	private static void refusedLayers(ClientGameTestContext context, TestServerContext server, Vec3 feet, BlockPos cell) {
+		ClientProjections.Projection projection = awaitProjection(context, ProjectionPayload.WORLD, WORLD_PROJECTOR);
+		server.runCommand("gamemode spectator @a");
+		context.waitFor(minecraft -> minecraft.player.isSpectator(), 40);
+		clearOverlay(context);
+		choose(context, projection, ProjectionLayers.Mode.SINGLE, 3);
+		context.waitFor(minecraft -> projection.layers().equals(new ProjectionLayers(ProjectionLayers.Mode.ALL, 2)), 40);
+		context.waitFor(minecraft -> overlayKey(minecraft).equals(ProjectionLayersService.REFUSED), 5);
+		awaitServerLayers(context, server, ProjectionLayers.Mode.ALL, 2);
+		server.runCommand("gamemode survival @a");
+		server.runCommand(String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f 180 30", feet.x, feet.y, feet.z));
+		context.waitTicks(5);
+		context.getInput().lookAt(cell);
+		awaitAim(context, cell, true);
+	}
+
+	/**
+	 * Débit épuisé, comme sous un serveur ralenti : le choix reste affiché, sans message, et aboutit seul. Débit qui ne revient jamais :
+	 * renvois bornés, puis retour aux couches du serveur avec un message, et plus aucune demande ensuite.
+	 */
+	private static void postponedLayers(ClientGameTestContext context, TestServerContext server) {
+		ClientProjections.Projection projection = awaitProjection(context, ProjectionPayload.WORLD, WORLD_PROJECTOR);
+		ProjectionLayers wanted = new ProjectionLayers(ProjectionLayers.Mode.SINGLE, 2);
+		context.waitTicks(10);
+		clearOverlay(context);
+		server.runOnServer(s -> {
+			ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+			RateLimits.forget(player);
+			for (int i = 0; i < LogicSettings.configPerSecond; i++) {
+				RateLimits.tryConsume(player, RateLimits.Channel.PROJECTION_LAYERS, LogicSettings.configPerSecond);
+			}
+		});
+		choose(context, projection, wanted.mode(), wanted.layer());
+		int waited = settle(context, server, projection, wanted, 100);
+		if (waited < 15 || !context.computeOnClient(minecraft -> overlayKey(minecraft)).isEmpty()) {
+			throw new AssertionError("Choix remis à plus tard : abouti en " + waited + " ticks, message « "
+				+ context.computeOnClient(minecraft -> overlayKey(minecraft)) + " »");
+		}
+
+		int perSecond = server.computeOnServer(s -> {
+			int before = LogicSettings.configPerSecond;
+			LogicSettings.configPerSecond = 0;
+			return before;
+		});
+		int tried = 0;
+		try {
+			ProjectionLayers hopeless = new ProjectionLayers(ProjectionLayers.Mode.SINGLE, 3);
+			choose(context, projection, hopeless.mode(), hopeless.layer());
+			while (tried < 400 && context.computeOnClient(minecraft -> projection.layers().equals(hopeless))) {
+				context.waitTick();
+				tried++;
+			}
+		} finally {
+			server.runOnServer(s -> LogicSettings.configPerSecond = perSecond);
+		}
+		String key = context.computeOnClient(minecraft -> overlayKey(minecraft));
+		if (tried < 200 || tried >= 400 || !key.equals(ProjectionLayersService.REFUSED)) {
+			throw new AssertionError("Renvois bornés : abandon après " + tried + " ticks, message « " + key + " »");
+		}
+		context.waitTicks(40);
+		settle(context, server, projection, wanted, 1);
+		SpaceCraft.LOGGER.info("[ProjectorTest] débit épuisé : choix abouti en {} ticks ; jamais rendu, abandonné en {} ticks", waited, tried);
+		choose(context, projection, ProjectionLayers.Mode.ALL, 2);
+		awaitServerLayers(context, server, ProjectionLayers.Mode.ALL, 2);
+	}
+
+	/** Ticks jusqu'à ce que le serveur ait {@code wanted}, que ce client doit montrer tout du long. */
+	private static int settle(ClientGameTestContext context, TestServerContext server, ClientProjections.Projection projection,
+		ProjectionLayers wanted, int limit) {
+		for (int tick = 0; tick < limit; tick++) {
+			ProjectionLayers displayed = context.computeOnClient(minecraft -> projection.layers());
+			if (!displayed.equals(wanted)) {
+				throw new AssertionError("Affichage attendu " + wanted + " au tick " + tick + ", obtenu " + displayed);
+			}
+			if (server.computeOnServer(s -> ((ProjectorBlockEntity) s.overworld().getBlockEntity(WORLD_PROJECTOR)).layers()).equals(wanted)) {
+				return tick;
+			}
+			context.waitTick();
+		}
+		throw new AssertionError("Le serveur n'a jamais reçu " + wanted);
+	}
+
+	/** Second projecteur dont le plan couvre la même case : visée par la projection qui la montre, plus du tout si aucune ne la montre. */
+	private static void overlappingProjections(ClientGameTestContext context, TestServerContext server, BlockPos cell) {
+		BlockPos other = cell.east(3);
+		BlockState ground = server.computeOnServer(s -> {
+			ServerLevel level = s.overworld();
+			BlockState below = level.getBlockState(other.below());
+			ShipBlockStorage plan = new ShipBlockStorage();
+			plan.setBlockState(BlockPos.ZERO, facing(ModBlocks.PROJECTOR, Direction.NORTH));
+			plan.setBlockState(new BlockPos(-3, 0, 0), ModBlocks.LIGHT_ARMOR_BLOCK.defaultBlockState());
+			plan.setBlockState(new BlockPos(-3, 1, 0), ModBlocks.LIGHT_ARMOR_BLOCK.defaultBlockState());
+			battery(level, other.below());
+			level.setBlock(other, facing(ModBlocks.PROJECTOR, Direction.NORTH), Block.UPDATE_ALL);
+			((ProjectorBlockEntity) level.getBlockEntity(other)).setPlan(save(s, "Chevauchement", plan));
+			return below;
+		});
+		ClientProjections.Projection first = awaitProjection(context, ProjectionPayload.WORLD, WORLD_PROJECTOR);
+		ClientProjections.Projection second = awaitProjection(context, ProjectionPayload.WORLD, other);
+		choose(context, first, ProjectionLayers.Mode.SINGLE, 2);
+		context.waitFor(minecraft -> ProjectionTargeting.current() != null && ProjectionTargeting.current().cell().equals(cell)
+			&& ProjectionTargeting.current().projection() == second, 40);
+		choose(context, second, ProjectionLayers.Mode.SINGLE, 2);
+		awaitAim(context, cell, false);
+		choose(context, first, ProjectionLayers.Mode.ALL, 2);
+		context.waitFor(minecraft -> ProjectionTargeting.current() != null && ProjectionTargeting.current().cell().equals(cell)
+			&& ProjectionTargeting.current().projection() == first, 40);
+		awaitServerLayers(context, server, ProjectionLayers.Mode.ALL, 2);
+		server.runOnServer(s -> {
+			s.overworld().setBlock(other, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+			s.overworld().setBlock(other.below(), ground, Block.UPDATE_ALL);
+		});
+		context.waitFor(minecraft -> !ClientProjections.current().contains(second), 60);
 		awaitAim(context, cell, true);
 	}
 
@@ -493,7 +729,9 @@ public class ProjectorClientGameTest implements FabricClientGameTest {
 		if (quads < 4096 * 5 || buildMs > 4_500.0 || emitMs > 3.0) {
 			throw new AssertionError("Budget de l'hologramme dépassé : " + quads + " quads, maillage " + buildMs + " ms, émission " + emitMs + " ms");
 		}
-		// Une couche du damier : 128 blocs sur 4 096, aucune face cachée.
+		// Une couche du damier : 128 blocs sur 4 096, aucune face cachée. En créatif : le serveur refuse les couches d'un spectateur.
+		server.runCommand("gamemode creative @a");
+		context.waitFor(minecraft -> minecraft.player.isCreative(), 40);
 		context.runOnClient(minecraft -> ClientProjections.setLayers(projection, new ProjectionLayers(ProjectionLayers.Mode.SINGLE, 16)));
 		context.waitFor(minecraft -> projection.meshQuads() != quads, 100);
 		int layerQuads = context.computeOnClient(minecraft -> projection.meshQuads());

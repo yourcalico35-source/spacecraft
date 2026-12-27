@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_magnetic_plate_item",
+  "textures": {
+    "coil": "spacecraft:block/magnetic_plate_coil",
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "rim": "spacecraft:block/magnetic_plate_rim",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate"
+  }
+}

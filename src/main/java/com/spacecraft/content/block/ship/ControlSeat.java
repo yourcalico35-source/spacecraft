@@ -6,6 +6,7 @@ import com.spacecraft.content.block.armor.shape.ShapeOrientation;
 import com.spacecraft.content.block.multicell.FootprintBlock;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.BuildStage;
+import com.spacecraft.seat.SeatSight;
 import com.spacecraft.seat.WorldSeats;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.control.SeatFrame;
@@ -21,6 +22,7 @@ import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import org.joml.Vector3d;
 import org.jspecify.annotations.Nullable;
 
@@ -180,9 +182,10 @@ public interface ControlSeat {
 	 * monde, si la tête a la place ({@link #hasHeadroom}). Accroupi à main vide, l'écran générique de configuration du bloc (nom,
 	 * groupes ; P9, lot S), comme les autres blocs : on ne s'assoit pas accroupi. Le faux joueur d'un bloc automatique ne s'assoit
 	 * jamais. Poste réservé à l'équipage et aux opérateurs ({@code SeatRights}, 2026-12-05), siège passager ouvert à tous : vérifié par
-	 * {@code ShipEntity#trySeat} et {@link WorldSeats#trySeat}.
+	 * {@code ShipEntity#trySeat} et {@link WorldSeats#trySeat}. Le joueur doit voir la case {@code clicked} qu'il a cliquée en {@code hit}
+	 * ({@link SeatSight}) : vérifié ici pour un siège du monde, par {@code ShipInteractionService} pour celui d'un vaisseau.
 	 */
-	static InteractionResult use(GridContext context, BlockState state, BlockPos seatPos, Player player) {
+	static InteractionResult use(GridContext context, BlockState state, BlockPos seatPos, BlockPos clicked, Player player, BlockHitResult hit) {
 		if (player instanceof FakePlayer) {
 			return InteractionResult.PASS;
 		}
@@ -202,6 +205,10 @@ public interface ControlSeat {
 		}
 		if (context.ship().orElse(null) instanceof ShipEntity ship) {
 			return ship.trySeat(serverPlayer, seatPos);
+		}
+		if (!SeatSight.ofWorldSeat(serverPlayer, seatPos, clicked, hit.getLocation())) {
+			player.sendOverlayMessage(Component.translatable("message.spacecraft.seat.cannot_sit"));
+			return InteractionResult.SUCCESS;
 		}
 		return WorldSeats.trySeat(serverPlayer, context, seatPos);
 	}

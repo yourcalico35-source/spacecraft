@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -27,6 +28,20 @@ public abstract class LogicBlock extends SEEntityBlock implements FacingRollBloc
 	protected LogicBlock(Properties properties) {
 		super(properties);
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(indicator(), false));
+	}
+
+	/**
+	 * Bloc à socle (bloc programmable, minuterie, contrôleur d'événements, panneau de boutons, projecteur) : posé debout, avant vers le
+	 * joueur, même s'il vise le sol ou le plafond (comme {@code AutoOrientation#UPRIGHT}). Les touches de rotation gardent les 24
+	 * orientations. Faux pour un bloc appliqué sur la face visée (capteur).
+	 */
+	protected boolean standsUpright() {
+		return true;
+	}
+
+	@Override
+	public Direction autoFront(BlockPlaceContext context) {
+		return standsUpright() ? context.getHorizontalDirection().getOpposite() : FacingRollBlock.super.autoFront(context);
 	}
 
 	/** État visuel de la face avant (constante statique de la sous-classe). */

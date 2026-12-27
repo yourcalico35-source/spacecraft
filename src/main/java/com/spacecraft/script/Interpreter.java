@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 import java.util.function.ToDoubleBiFunction;
 import java.util.regex.Pattern;
 
@@ -23,6 +24,10 @@ import java.util.regex.Pattern;
  * <p>Actions : {@code act} et {@code gridact} vérifient l'action ({@link ScriptHost#check}) et la mettent de côté (au plus
  * {@link ScriptLimits#actionsPerRun()}) ; l'hôte les exécute en fin de lancement réussi (tout ou rien). Variables
  * persistantes : relues au début, écrites seulement si le lancement réussit.
+ *
+ * <p>Écrans (SCREENS_DESIGN §1) : {@code write}, {@code bar}, {@code color}, {@code size} et {@code clear} remplissent une page par
+ * écran (au plus {@link ScriptLimits#screensPerRun()}), vide au premier appel du lancement sur cet écran ; pages mises de côté
+ * comme les actions.
  */
 public final class Interpreter implements ScriptHost.Meter {
 	private static final int NORMAL = 0;
@@ -42,6 +47,8 @@ public final class Interpreter implements ScriptHost.Meter {
 	private final Map<String, ScriptValue> persisted = new LinkedHashMap<>();
 	private final ArrayDeque<String> output = new ArrayDeque<>();
 	private final List<ScriptAction> actions = new ArrayList<>();
+	/** Pages en cours, par identifiant d'écran, dans l'ordre du premier appel. */
+	private final Map<Long, ScreenPage.Builder> pages = new LinkedHashMap<>();
 	/** Actions soumises, acceptées ou non (quota {@link ScriptLimits#actionsPerRun()}). */
 	private int submissions;
 	private int steps;
@@ -73,8 +80,10 @@ public final class Interpreter implements ScriptHost.Meter {
 		Interpreter interpreter = new Interpreter(script, host, limits, argument, persisted);
 		ScriptError error = null;
 		Throwable cause = null;
+		List<ScreenWrite> screens = new ArrayList<>();
 		try {
 			interpreter.execBlock(script.program());
+			interpreter.pages.forEach((screen, page) -> screens.add(new ScreenWrite(screen, page.build())));
 		} catch (ScriptError e) {
 			error = e;
 		} catch (StackOverflowError e) {
@@ -86,9 +95,9 @@ public final class Interpreter implements ScriptHost.Meter {
 		}
 		List<String> output = new ArrayList<>(interpreter.output);
 		if (error != null) {
-			return new RunResult(error, interpreter.steps, interpreter.memory, output, List.of(), persisted, cause);
+			return new RunResult(error, interpreter.steps, interpreter.memory, output, List.of(), List.of(), persisted, cause);
 		}
-		return new RunResult(null, interpreter.steps, interpreter.memory, output, interpreter.actions, interpreter.persisted, null);
+		return new RunResult(null, interpreter.steps, interpreter.memory, output, interpreter.actions, screens, interpreter.persisted, null);
 	}
 
 	// --- Compteurs -------------------------------------------------------------------------------------------------
@@ -439,13 +448,45 @@ public final class Interpreter implements ScriptHost.Meter {
 			case GET -> {
 				ScriptValue.Ref ref = ref(call, args, 0);
 				String property = str(call, args, 1);
-				yield ID.matcher(property).matches() ? host.property(ref, property) : ScriptValue.NIL;
+				yield ID.matcher(property).matches() ? host.property(ref, property, this) : ScriptValue.NIL;
 			}
-			case COUNT -> total(call, args, host::count);
+			case COUNT -> total(call, args, (ref, item) -> host.count(ref, item, this));
 			case QUEUED -> total(call, args, host::queued);
 			case FILTERED -> ScriptValue.of(host.filtered(ref(call, args, 0), str(call, args, 1)));
 			case CRAFT -> craft(call, args);
 			case ACT -> act(call, args);
+			case WRITE -> {
+				String text = join(args, 1, Integer.MAX_VALUE);
+				charge(text.length() / 32);
+				alloc(1 + text.length() / 8);
+				yield append(call, args, ScreenPage.textLines(text));
+			}
+			case BAR -> append(call, args, List.of(ScreenPage.Bar.of(num(call, args, 1))));
+			case COLOR -> {
+				String name = str(call, args, 1);
+				ScreenPage.Color color = ScreenPage.Color.byId(name);
+				if (color == null) {
+					throw error(call, ScriptError.UNKNOWN_COLOR, name, ScreenPage.Color.IDS);
+				}
+				yield onScreens(call, args, page -> {
+					page.color(color);
+					return true;
+				});
+			}
+			case SIZE -> {
+				int size = integer(call, args, 1);
+				if (size < 1 || size > ScreenPage.MAX_SIZE) {
+					throw badArgument(call, 1, "1.." + ScreenPage.MAX_SIZE, args[1]);
+				}
+				yield onScreens(call, args, page -> {
+					page.size(size);
+					return true;
+				});
+			}
+			case CLEAR -> onScreens(call, args, page -> {
+				page.clear();
+				return true;
+			});
 			case GRID -> {
 				String property = str(call, args, 0);
 				yield ID.matcher(property).matches() ? host.gridProperty(property) : ScriptValue.NIL;
@@ -458,18 +499,9 @@ public final class Interpreter implements ScriptHost.Meter {
 			case ARG -> string(argument, call);
 			case TICK -> new ScriptValue.Num(host.tick());
 			case ECHO -> {
-				StringBuilder text = new StringBuilder();
-				for (int i = 0; i < args.length; i++) {
-					if (i > 0) {
-						text.append(' ');
-					}
-					text.append(ScriptValue.display(args[i]));
-					if (text.length() > limits.outputLineLength() * 2) {
-						break;
-					}
-				}
+				String text = join(args, 0, limits.outputLineLength() * 2);
 				charge(text.length() / 32);
-				for (String part : text.toString().split("\n", -1)) {
+				for (String part : text.split("\n", -1)) {
 					String shown = part.length() > limits.outputLineLength() ? part.substring(0, limits.outputLineLength() - 1) + "…" : part;
 					output.addLast(shown);
 					if (output.size() > limits.outputLines()) {
@@ -582,6 +614,18 @@ public final class Interpreter implements ScriptHost.Meter {
 		};
 	}
 
+	/** Valeurs à partir de {@code from}, séparées par une espace ; les suivantes sont laissées au-delà de {@code max} caractères. */
+	private static String join(ScriptValue[] args, int from, int max) {
+		StringBuilder text = new StringBuilder();
+		for (int i = from; i < args.length && text.length() <= max; i++) {
+			if (i > from) {
+				text.append(' ');
+			}
+			text.append(ScriptValue.display(args[i]));
+		}
+		return text.toString();
+	}
+
 	private static ScriptValue parseNumber(String raw) {
 		String text = raw.trim();
 		if (text.isEmpty() || text.length() > 64 || !NUMBER.matcher(text).matches()) {
@@ -675,6 +719,56 @@ public final class Interpreter implements ScriptHost.Meter {
 			throw error(call, ScriptError.BAD_ACTION_ARG, "craft");
 		}
 		return submit(call, new ScriptAction(new ScriptAction.Block(machine.id(), machine.label()), "craft", new ScriptValue.Str(text)), machine.label());
+	}
+
+	/** Ajoute ces lignes à chaque écran visé ; vrai si un écran au moins les a toutes prises. */
+	private ScriptValue append(Ast.Call call, ScriptValue[] args, List<ScreenPage.Line> lines) {
+		return onScreens(call, args, page -> {
+			alloc(lines.size());
+			for (ScreenPage.Line line : lines) {
+				if (!page.add(line)) {
+					return false;
+				}
+			}
+			return true;
+		});
+	}
+
+	/**
+	 * Applique {@code change} à la page de chaque écran du premier argument (un bloc ou une liste) ; vrai s'il a réussi sur un écran au
+	 * moins. Dans une liste, les blocs qui ne sont pas des écrans sont ignorés, sauf si aucun n'en est un ; un écran absent ou une
+	 * liste vide rend faux, sans erreur. L'hôte n'est interrogé qu'une fois par écran et par lancement.
+	 */
+	private ScriptValue onScreens(Ast.Call call, ScriptValue[] args, Predicate<ScreenPage.Builder> change) {
+		if (args[0] instanceof ScriptValue.Nil) {
+			throw error(call, ScriptError.SCREEN_MISSING, call.function().id());
+		}
+		List<ScriptValue.Ref> targets = refs(call, args);
+		boolean onlyOthers = !targets.isEmpty();
+		boolean done = false;
+		for (ScriptValue.Ref target : targets) {
+			charge(Builtin.SCREEN_COST);
+			ScreenPage.Builder page = pages.get(target.id());
+			if (page == null) {
+				int rows = host.screenRows(target);
+				onlyOthers &= rows == 0;
+				if (rows <= 0) {
+					continue;
+				}
+				if (pages.size() >= limits.screensPerRun()) {
+					throw new ScriptError(ScriptError.Kind.QUOTA, call.line(), call.column(), ScriptError.TOO_MANY_SCREENS, limits.screensPerRun());
+				}
+				alloc(1);
+				page = new ScreenPage.Builder(rows);
+				pages.put(target.id(), page);
+			}
+			onlyOthers = false;
+			done |= change.test(page);
+		}
+		if (onlyOthers) {
+			throw error(call, ScriptError.NOT_A_SCREEN, targets.getFirst().label());
+		}
+		return ScriptValue.of(done);
 	}
 
 	private ScriptValue act(Ast.Call call, ScriptValue[] args) {

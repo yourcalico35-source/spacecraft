@@ -1,0 +1,174 @@
+{
+	"__comment": "Gabarit de la case 001 de antenna_1x6x2, découpé par tools/multicell_models.py split depuis tools/maquettes/antenna_1x6x2.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "dalle [001]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				3,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						13,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						13,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						13,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "coffre arrière [001]",
+			"from": [
+				1.5,
+				3,
+				0
+			],
+			"to": [
+				14.5,
+				10.5,
+				14.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						8,
+						13,
+						15.5
+					],
+					"texture": "#coffre"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						14.5,
+						7.5
+					],
+					"texture": "#coffre"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						14.5,
+						7.5
+					],
+					"texture": "#coffre"
+				},
+				"up": {
+					"uv": [
+						1.5,
+						0,
+						14.5,
+						14.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "massif du mât [001]",
+			"from": [
+				1.5,
+				10.5,
+				0
+			],
+			"to": [
+				14.5,
+				13.5,
+				6.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1.5,
+						2.5,
+						14.5,
+						5.5
+					],
+					"texture": "#se_hazard"
+				},
+				"east": {
+					"uv": [
+						9.5,
+						2.5,
+						16,
+						5.5
+					],
+					"texture": "#se_hazard"
+				},
+				"west": {
+					"uv": [
+						0,
+						2.5,
+						6.5,
+						5.5
+					],
+					"texture": "#se_hazard"
+				},
+				"up": {
+					"uv": [
+						1.5,
+						0,
+						14.5,
+						6.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		}
+	]
+}

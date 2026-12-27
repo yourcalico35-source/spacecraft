@@ -1,458 +1,384 @@
 {
 	"__comment": "Gabarit de la case 031 de refinery, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#vessel"
+		"particle": "#se_plate"
 	},
 	"elements": [
 		{
-			"name": "cuve A [031] [031]",
+			"name": "tête arrière 1 [031]",
 			"from": [
-				2,
 				0,
-				0
+				0,
+				10
 			],
 			"to": [
-				16,
-				7,
-				8
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						2,
-						9,
-						16,
-						16
-					],
-					"texture": "#vessel"
-				},
-				"up": {
-					"uv": [
-						2,
-						0,
-						16,
-						8
-					],
-					"texture": "#vessel"
-				}
-			}
-		},
-		{
-			"name": "cuve B [031] [031]",
-			"from": [
-				8,
-				0,
-				0
-			],
-			"to": [
-				16,
-				8,
-				14
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						8,
-						8,
-						16,
-						16
-					],
-					"texture": "#vessel"
-				},
-				"west": {
-					"uv": [
-						0,
-						8,
-						14,
-						16
-					],
-					"texture": "#vessel"
-				},
-				"up": {
-					"uv": [
-						8,
-						0,
-						16,
-						14
-					],
-					"texture": "#vessel"
-				}
-			}
-		},
-		{
-			"name": "cuve C [031] [031]",
-			"from": [
-				5,
-				0,
-				0
-			],
-			"to": [
-				16,
+				6,
 				9,
-				11
+				16
 			],
 			"faces": {
-				"south": {
+				"north": {
 					"uv": [
-						5,
+						10,
 						7,
 						16,
-						16
-					],
-					"texture": "#vessel"
-				},
-				"up": {
-					"uv": [
-						5,
-						0,
-						16,
-						11
-					],
-					"texture": "#vessel"
-				}
-			}
-		},
-		{
-			"name": "paroi ouest [031] [031]",
-			"from": [
-				1,
-				0,
-				0
-			],
-			"to": [
-				5,
-				9,
-				13
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						1,
-						7,
-						5,
 						16
 					],
 					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						7,
+						6,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
 				},
 				"east": {
 					"uv": [
-						3,
+						0,
 						7,
-						16,
+						6,
 						16
 					],
 					"texture": "#se_plate"
 				},
 				"west": {
 					"uv": [
-						0,
+						10,
 						7,
-						13,
+						16,
 						16
 					],
-					"texture": "#se_plate"
+					"texture": "#se_plate",
+					"cullface": "west"
 				},
 				"up": {
 					"uv": [
-						1,
 						0,
-						5,
-						13
+						10,
+						6,
+						16
 					],
 					"texture": "#se_plate"
 				}
 			}
 		},
 		{
-			"name": "cerclage y48 B [031] [031]",
+			"name": "lisse 2 [031]",
 			"from": [
+				6,
+				3,
+				12
+			],
+			"to": [
+				16,
 				7,
-				0,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						9,
+						10,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						6,
+						9,
+						16,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						6,
+						12,
+						16,
+						15.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						6,
+						0.5,
+						16,
+						4
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "lisse de flanc 1 [031]",
+			"from": [
+				0.5,
+				3,
+				0
+			],
+			"to": [
+				4,
+				7,
+				10
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						6,
+						9,
+						16,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						9,
+						10,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0.5,
+						0,
+						4,
+						10
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0.5,
+						6,
+						4,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "plateforme [031]",
+			"from": [
+				4,
+				4,
 				0
 			],
 			"to": [
 				16,
-				1,
-				15
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						7,
-						4,
-						16,
-						5
-					],
-					"texture": "#casing"
-				},
-				"west": {
-					"uv": [
-						0,
-						4,
-						15,
-						5
-					],
-					"texture": "#casing"
-				},
-				"up": {
-					"uv": [
-						7,
-						0,
-						16,
-						15
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "cerclage y48 C ouest [031] [031]",
-			"from": [
 				5,
-				0,
-				0
-			],
-			"to": [
-				7,
-				1,
 				12
 			],
 			"faces": {
-				"south": {
-					"uv": [
-						5,
-						4,
-						7,
-						5
-					],
-					"texture": "#casing"
-				},
 				"up": {
 					"uv": [
-						5,
+						4,
 						0,
-						7,
+						16,
 						12
+					],
+					"texture": "#se_grate"
+				},
+				"down": {
+					"uv": [
+						4,
+						4,
+						16,
+						16
 					],
 					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "conduite sud-ouest 4 [031]",
+			"name": "gorge, pan 0 1 [031]",
 			"from": [
-				1,
+				13.6554,
 				0,
-				13
-			],
-			"to": [
-				3,
-				6,
-				15
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						14,
-						6,
-						16
-					],
-					"texture": "#console",
-					"rotation": 90
-				},
-				"east": {
-					"uv": [
-						0,
-						14,
-						6,
-						16
-					],
-					"texture": "#console",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						0,
-						14,
-						6,
-						16
-					],
-					"texture": "#console",
-					"rotation": 90
-				}
-			}
-		},
-		{
-			"name": "chapeau sud-ouest [031]",
-			"from": [
-				0,
-				6,
-				13
-			],
-			"to": [
-				3,
-				11,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						13,
-						5,
-						16,
-						10
-					],
-					"texture": "#se_plate"
-				},
-				"south": {
-					"uv": [
-						0,
-						5,
-						3,
-						10
-					],
-					"texture": "#se_plate",
-					"cullface": "south"
-				},
-				"east": {
-					"uv": [
-						0,
-						5,
-						3,
-						10
-					],
-					"texture": "#se_plate"
-				},
-				"west": {
-					"uv": [
-						13,
-						5,
-						16,
-						10
-					],
-					"texture": "#se_plate",
-					"cullface": "west"
-				},
-				"up": {
-					"uv": [
-						0,
-						13,
-						3,
-						16
-					],
-					"texture": "#se_plate"
-				},
-				"down": {
-					"uv": [
-						0,
-						0,
-						3,
-						3
-					],
-					"texture": "#se_plate"
-				}
-			}
-		},
-		{
-			"name": "lisse sud [031] [031]",
-			"from": [
-				3,
-				7,
-				13
+				7.75
 			],
 			"to": [
 				16,
-				10,
-				16
+				4,
+				8.75
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						13.6554,
+						12,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "gorge, pan 9 10 [48] [031]",
+			"from": [
+				13.6554,
+				0,
+				7.75
+			],
+			"to": [
+				18.3446,
+				4,
+				8.75
+			],
+			"rotation": {
+				"origin": [
+					16,
+					-2,
+					0
+				],
+				"axis": "y",
+				"angle": 270
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11.3108,
+						12,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "gorge, pan 10 11 [48] [031]",
+			"from": [
+				13.6554,
+				0,
+				7.75
+			],
+			"to": [
+				18.3446,
+				4,
+				8.75
+			],
+			"rotation": {
+				"origin": [
+					16,
+					-2,
+					0
+				],
+				"axis": "y",
+				"angle": 300
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11.3108,
+						12,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "gorge, pan 11 12 [48] [031]",
+			"from": [
+				13.6554,
+				0,
+				7.75
+			],
+			"to": [
+				18.3446,
+				4,
+				8.75
+			],
+			"rotation": {
+				"origin": [
+					16,
+					-2,
+					0
+				],
+				"axis": "y",
+				"angle": 330
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11.3108,
+						12,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "trémie [031]",
+			"from": [
+				3,
+				5,
+				3
+			],
+			"to": [
+				13,
+				11,
+				13
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						0,
-						6,
+						3,
+						5,
 						13,
-						9
+						11
 					],
 					"texture": "#se_plate"
 				},
 				"south": {
 					"uv": [
 						3,
-						6,
-						16,
-						9
-					],
-					"texture": "#se_plate",
-					"cullface": "south"
-				},
-				"up": {
-					"uv": [
-						3,
+						5,
 						13,
-						16,
-						16
+						11
 					],
 					"texture": "#se_plate"
 				},
-				"down": {
-					"uv": [
-						3,
-						0,
-						16,
-						3
-					],
-					"texture": "#se_plate"
-				}
-			}
-		},
-		{
-			"name": "lisse ouest [031] [031]",
-			"from": [
-				0,
-				7,
-				0
-			],
-			"to": [
-				3,
-				10,
-				13
-			],
-			"faces": {
 				"east": {
 					"uv": [
 						3,
-						6,
-						16,
-						9
+						5,
+						13,
+						11
 					],
 					"texture": "#se_plate"
 				},
 				"west": {
 					"uv": [
-						0,
-						6,
-						13,
-						9
-					],
-					"texture": "#se_plate",
-					"cullface": "west"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
 						3,
-						13
+						5,
+						13,
+						11
 					],
 					"texture": "#se_plate"
 				},
-				"down": {
+				"up": {
 					"uv": [
-						0,
 						3,
 						3,
-						16
+						13,
+						13
 					],
 					"texture": "#se_plate"
 				}
@@ -461,118 +387,58 @@
 		{
 			"name": "col de trémie [031]",
 			"from": [
-				5,
-				9,
-				5
+				4,
+				11,
+				4
 			],
 			"to": [
-				11,
-				11,
-				11
+				12,
+				13.5,
+				12
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						5,
-						5,
-						11,
-						7
+						4,
+						2.5,
+						12,
+						5
 					],
 					"texture": "#se_dark"
 				},
 				"south": {
 					"uv": [
-						5,
-						5,
-						11,
-						7
+						4,
+						2.5,
+						12,
+						5
 					],
 					"texture": "#se_dark"
 				},
 				"east": {
 					"uv": [
-						5,
-						5,
-						11,
-						7
+						4,
+						2.5,
+						12,
+						5
 					],
 					"texture": "#se_dark"
 				},
 				"west": {
 					"uv": [
-						5,
-						5,
-						11,
-						7
+						4,
+						2.5,
+						12,
+						5
 					],
 					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "cuvette de trémie [031]",
-			"from": [
-				3,
-				11,
-				3
-			],
-			"to": [
-				13,
-				15,
-				13
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						3,
-						1,
-						13,
-						5
-					],
-					"texture": "#vessel"
-				},
-				"south": {
-					"uv": [
-						3,
-						1,
-						13,
-						5
-					],
-					"texture": "#vessel"
-				},
-				"east": {
-					"uv": [
-						3,
-						1,
-						13,
-						5
-					],
-					"texture": "#vessel"
-				},
-				"west": {
-					"uv": [
-						3,
-						1,
-						13,
-						5
-					],
-					"texture": "#vessel"
 				},
 				"up": {
 					"uv": [
-						3,
-						3,
-						13,
-						13
-					],
-					"texture": "#se_dark"
-				},
-				"down": {
-					"uv": [
-						3,
-						3,
-						13,
-						13
+						4,
+						4,
+						12,
+						12
 					],
 					"texture": "#se_dark"
 				}
@@ -582,7 +448,7 @@
 			"name": "port du dessus [031]",
 			"from": [
 				5,
-				15,
+				13.5,
 				5
 			],
 			"to": [
@@ -596,7 +462,7 @@
 						0,
 						6,
 						6,
-						7
+						8.5
 					],
 					"texture": "#se_port"
 				},
@@ -605,7 +471,7 @@
 						0,
 						6,
 						6,
-						7
+						8.5
 					],
 					"texture": "#se_port"
 				},
@@ -614,7 +480,7 @@
 						0,
 						6,
 						6,
-						7
+						8.5
 					],
 					"texture": "#se_port"
 				},
@@ -623,7 +489,7 @@
 						0,
 						6,
 						6,
-						7
+						8.5
 					],
 					"texture": "#se_port"
 				},
@@ -639,5 +505,6 @@
 				}
 			}
 		}
-	]
+	],
+	"ambientocclusion": false
 }

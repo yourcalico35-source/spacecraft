@@ -15,7 +15,8 @@ import net.minecraft.network.chat.Component;
 
 /**
  * {@code /spacecraft weapons} (P9_DESIGN §8.1) : règles serveur des armes. Sans argument (opérateurs, niveau 2) : mode, activité
- * sur ce serveur et interrupteurs. {@code mode auto|on|off}, {@code rule <nom> <vrai|faux>} et {@code reset} (administrateurs,
+ * sur ce serveur, ce que le mode couvre en plus des armes ({@code WeaponRules#sparesOthers}, « Attaquer » du pilote automatique) et
+ * interrupteurs. {@code mode auto|on|off}, {@code rule <nom> <vrai|faux>} et {@code reset} (administrateurs,
  * niveau 3) changent les règles et les gardent avec le monde ({@link WeaponSettingsData}).
  */
 public final class WeaponCommands {
@@ -77,6 +78,7 @@ public final class WeaponCommands {
 		boolean active = WeaponSettings.active(source.getServer());
 		source.sendSuccess(() -> Component.translatable("command.spacecraft.weapons.mode", rules.mode().getSerializedName(),
 			Component.translatable(active ? "command.spacecraft.weapons.active" : "command.spacecraft.weapons.inactive")), false);
+		source.sendSuccess(() -> Component.translatable("command.spacecraft.weapons.covers"), false);
 		for (String name : WeaponSettings.Rules.NAMES) {
 			Boolean value = rules.get(name);
 			source.sendSuccess(() -> Component.translatable("command.spacecraft.weapons.rule", name, String.valueOf(value)), false);

@@ -1,0 +1,326 @@
+{
+	"__comment": "Gabarit de la case 222 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "pièce de coin haute arrière 2 [222]",
+			"from": [
+				8,
+				8,
+				8
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#gear"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#gear",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#gear",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#gear"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						8,
+						8
+					],
+					"texture": "#gear",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						16,
+						8
+					],
+					"texture": "#gear"
+				}
+			}
+		},
+		{
+			"name": "cadre haut [222]",
+			"from": [
+				0,
+				9,
+				0
+			],
+			"to": [
+				15,
+				15,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						1,
+						15,
+						7
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						1,
+						1,
+						16,
+						7
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						15,
+						15
+					],
+					"texture": "#skin"
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "montant arrière 2 [222]",
+			"from": [
+				9,
+				0,
+				9
+			],
+			"to": [
+				15,
+				9,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						7,
+						7,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						9,
+						7,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						1,
+						7,
+						7,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						9,
+						7,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "coffre [222]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				12,
+				9,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						7,
+						12,
+						16
+					],
+					"texture": "#wall"
+				},
+				"east": {
+					"uv": [
+						4,
+						7,
+						16,
+						16
+					],
+					"texture": "#wall"
+				}
+			}
+		},
+		{
+			"name": "arceau 2, flanc 2 [222]",
+			"from": [
+				12,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				4
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						12,
+						0,
+						16,
+						4
+					],
+					"texture": "#se_dark",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "arceau 2, toit [222]",
+			"from": [
+				0,
+				15,
+				0
+			],
+			"to": [
+				12,
+				16,
+				4
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						12,
+						1
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						12,
+						4
+					],
+					"texture": "#se_dark",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "nervure du dos 2 [222]",
+			"from": [
+				0,
+				0,
+				12
+			],
+			"to": [
+				4,
+				9,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						7,
+						4,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						1,
+						7,
+						4,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

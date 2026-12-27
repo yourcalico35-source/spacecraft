@@ -18,8 +18,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Menu du trieur de convoyeurs : {@value SorterFilter#SIZE} emplacements <b>fantômes</b> (indices 0 à 17, deux rangées de neuf), puis
- * l'inventaire du joueur ; en données la marche et l'état ({@link SorterStatus}). Synchronisation par les emplacements vanilla : aucun
- * paquet propre.
+ * l'inventaire du joueur ; en données la marche, l'état ({@link SorterStatus}), les demandes et le sens de la liste. Synchronisation par
+ * les emplacements vanilla : aucun paquet propre.
  *
  * <p>Les fantômes ne sont jamais des objets réels : on n'y pose ni n'y prend rien ({@code mayPlace} et {@code mayPickup} faux), et
  * {@link #clicked} intercepte tous les clics qui les visent :
@@ -31,25 +31,31 @@ import org.jspecify.annotations.Nullable;
  * Clic majuscule sur l'inventaire : ajoute le fantôme de l'objet au premier emplacement libre, sans rien déplacer. Côté serveur,
  * chaque modification (fantôme, boutons) revérifie le droit de configurer ({@link ConveyorSorterBlockEntity#mayEditFilter}) : un refus
  * ne change rien et la synchronisation vanilla corrige le client. Boutons : {@value #BUTTON_TOGGLE} marche/arrêt,
- * {@value #BUTTON_CLEAR} vider le filtre, {@value #BUTTON_REQUESTS} laisser passer ou non les demandes des assembleurs.
+ * {@value #BUTTON_CLEAR} vider le filtre, {@value #BUTTON_REQUESTS} laisser passer ou non les demandes des assembleurs,
+ * {@value #BUTTON_ALLOW} et {@value #BUTTON_BLOCK} laisser passer ou bloquer les objets de la liste (chacun fixe le sens : un double
+ * clic ne l'inverse pas).
  */
-public class ConveyorSorterMenu extends SEMenu {
+public class ConveyorSorterMenu extends OwnBlockMenu {
 	public static final int DATA_ENABLED = 0;
 	/** État ({@link SorterStatus#ordinal}), calculé par la block entity. */
 	public static final int DATA_STATUS = 1;
 	/** Les demandes des assembleurs passent-elles ? */
 	public static final int DATA_REQUESTS = 2;
-	public static final int DATA_COUNT = 3;
+	/** Les objets de la liste sont-ils bloqués (liste noire) ? */
+	public static final int DATA_BLACKLIST = 3;
+	public static final int DATA_COUNT = 4;
 
 	public static final int BUTTON_TOGGLE = 0;
 	public static final int BUTTON_CLEAR = 1;
 	public static final int BUTTON_REQUESTS = 2;
+	public static final int BUTTON_ALLOW = 3;
+	public static final int BUTTON_BLOCK = 4;
 
 	public static final int WIDTH = 176;
-	public static final int HEIGHT = 225;
+	public static final int HEIGHT = 239;
 	public static final int FILTER_X = 8;
 	public static final int FILTER_Y = 52;
-	public static final int INVENTORY_Y = 143;
+	public static final int INVENTORY_Y = 157;
 	public static final int GHOST_SLOTS = SorterFilter.SIZE;
 
 	private final Container ghosts;
@@ -170,7 +176,7 @@ public class ConveyorSorterMenu extends SEMenu {
 		if (sorter == null || !(player instanceof ServerPlayer serverPlayer)) {
 			return false;
 		}
-		if (buttonId < BUTTON_TOGGLE || buttonId > BUTTON_REQUESTS) {
+		if (buttonId < BUTTON_TOGGLE || buttonId > BUTTON_BLOCK) {
 			return false;
 		}
 		if (!sorter.mayEditFilter(serverPlayer)) {
@@ -180,6 +186,8 @@ public class ConveyorSorterMenu extends SEMenu {
 			sorter.setEnabled(!sorter.isEnabled());
 		} else if (buttonId == BUTTON_REQUESTS) {
 			sorter.setRequests(!sorter.requests());
+		} else if (buttonId == BUTTON_ALLOW || buttonId == BUTTON_BLOCK) {
+			sorter.setBlacklist(buttonId == BUTTON_BLOCK);
 		} else {
 			sorter.clearFilter();
 		}
@@ -192,6 +200,11 @@ public class ConveyorSorterMenu extends SEMenu {
 
 	public boolean requests() {
 		return data.get(DATA_REQUESTS) != 0;
+	}
+
+	/** Les objets de la liste sont-ils bloqués (liste noire) ? */
+	public boolean blacklist() {
+		return data.get(DATA_BLACKLIST) != 0;
 	}
 
 	public SorterStatus status() {

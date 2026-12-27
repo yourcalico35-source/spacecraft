@@ -24,6 +24,7 @@ import com.spacecraft.content.block.logic.EventControllerBlock;
 import com.spacecraft.content.block.logic.InteriorLightBlock;
 import com.spacecraft.content.block.logic.ProgrammableBlock;
 import com.spacecraft.content.block.logic.SensorBlock;
+import com.spacecraft.content.block.logic.TextScreenBlock;
 import com.spacecraft.content.block.logic.TimerBlock;
 import com.spacecraft.content.block.logistics.ConveyorTubeBlock;
 import com.spacecraft.content.block.machine.RefineryBlock;
@@ -34,22 +35,30 @@ import com.spacecraft.content.block.power.SolarPanelBlock;
 import com.spacecraft.content.block.ship.ConnectorBlock;
 import com.spacecraft.content.block.ship.MergeBlock;
 import com.spacecraft.core.OreType;
+import com.spacecraft.forcefield.ForceFieldBlock;
+import com.spacecraft.forcefield.ForceFieldFrameBlock;
+import com.spacecraft.forcefield.ForceFieldPlane;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.registry.ModItems;
+import com.spacecraft.shield.ShieldGeneratorBlock;
 import com.spacecraft.ship.wheel.WheelSize;
+import java.util.ArrayList;
 import java.util.EnumMap;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
+import java.util.Set;
+import java.util.function.Supplier;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
+import net.minecraft.client.data.models.blockstates.ConditionBuilder;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
@@ -66,9 +75,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Half;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.StairsShape;
 import org.jspecify.annotations.Nullable;
 
@@ -80,8 +89,8 @@ import org.jspecify.annotations.Nullable;
  * <p>Construction (P4) : chaque bloc constructible a un modèle par palier ({@link BuildStage}) : complet (le modèle
  * habituel, aussi celui de l'objet), partiel et endommagé (même gabarit, textures {@code <nom>_partial} et
  * {@code <nom>_damaged} dérivées par {@code tools/gen_textures.py}), squelette (treillis {@code construction_frame}). Les
- * aides {@link #createOrientable}, {@link #createShipPart} et {@link #createStagedCube} le font d'office : un nouveau bloc
- * qui passe par elles a ses paliers sans rien de plus.
+ * aides {@link #createOrientable}, {@link #createShipPart} et {@link #createRelief} (blocs en relief : {@link MultiCellModels}) le font
+ * d'office : un nouveau bloc qui passe par elles a ses paliers sans rien de plus.
  */
 public class ModModelProvider extends FabricModelProvider {
 	private static final TextureSlot BASE = TextureSlot.create("base");
@@ -182,26 +191,22 @@ public class ModModelProvider extends FabricModelProvider {
 		}
 
 		// Blocs orientables : textures <nom>_front, _side, _top (le dessous reprend _top).
-		// Kit de survie (refonte M1, REFONTE_BLOCS_PLAN) : bloc d'une case en relief, source Blockbench, gabarit découpé depuis
-		// tools/maquettes/survival_kit.json ; rôles du peintre survival_kit de tools/block_art.py (livrée B, gris SE), matières se_*.
-		MultiCellModels.createWithParticle(generators, ModBlocks.SURVIVAL_KIT, "paint", "paint", "drum", "screen", "sign");
-		// Assembleur (MULTICELL_DESIGN, fiche 01) : gabarits par case en relief, textures communes et rôles head, cell.
-		MultiCellModels.create(generators, ModBlocks.ASSEMBLER, "head", "cell");
-		// Raffinerie (fiche 02, refonte M7) : 16 gabarits découpés depuis tools/maquettes/refinery.json (source Blockbench, silhouette et
-		// ports validés gardés), état visible active (four, fentes et voyant vert émissifs en marche seulement) ; rôles du peintre
-		// refinery de tools/block_art.py, matières se_*.
-		MultiCellModels.of(ModBlocks.REFINERY).particle("vessel").roles("vessel", "casing", "hearth", "console").state(RefineryBlock.ACTIVE)
-			.create(generators);
-		createOrientable(generators, ModBlocks.SMALL_CARGO_CONTAINER);
+		// Kit de survie : bloc d'une case en relief, deux dévidoirs (reel) et un pupitre éclairé (desk).
+		createRelief(generators, ModBlocks.SURVIVAL_KIT, "desk", "reel");
+		// Assembleur (MULTICELL_DESIGN, fiche 01) : 2 gabarits découpés depuis tools/maquettes/assembler.json (source Blockbench) ; rôles du
+		// peintre assembler de tools/block_art.py, matières se_*.
+		MultiCellModels.of(ModBlocks.ASSEMBLER).particle("se_plate").roles("arm", "bench", "console", "rack").create(generators);
+		// Raffinerie (fiche 02) : 16 gabarits ; le métal en fusion (melt) s'allume en marche.
+		relief(ModBlocks.REFINERY, "desk", "forge", "melt").state(RefineryBlock.ACTIVE).create(generators);
+		// Blocs d'une case en relief qui gardent leurs propriétés (face, face et roulis, montage, ou aucune) : gabarit découpé depuis
+		// tools/maquettes/<bloc>.json (source Blockbench tools/maquettes/blockbench/<bloc>.bbmodel), rôles des peintres
+		// tools/art_<famille>.py, matières se_*, particule de la tôle commune (createRelief).
+		createRelief(generators, ModBlocks.SMALL_CARGO_CONTAINER, "door", "hull");
 		createOrientable(generators, ModBlocks.LARGE_CARGO_CONTAINER);
-		// Batterie (refonte M2) : bloc d'une case en relief à état visible (charge 0–3 : segments allumés de la jauge, variantes de
-		// gabarit), source Blockbench ; rôles du peintre battery de tools/block_art.py, matières se_dark et se_vent.
-		MultiCellModels.of(ModBlocks.BATTERY).particle("flank").roles("casing", "flank", "gauge", "lid").state(BatteryBlock.CHARGE)
-			.create(generators);
-		// Batterie avancée (refonte M3) : 2×2×2, source Blockbench, deux jauges par flanc ; la charge s'allume sur les huit cases. Rôles
-		// du peintre advanced_battery de tools/block_art.py, matières se_dark et se_vent.
-		MultiCellModels.of(ModBlocks.ADVANCED_BATTERY).particle("flank").roles("casing", "flank", "gauge", "lid", "spine")
-			.state(BatteryBlock.CHARGE).create(generators);
+		// Batteries : la charge (0 à 3) allume les segments du compteur (meter), une variante de gabarit par valeur ; sur l'avancée, 2×2×2,
+		// les quatre cases du bas seulement.
+		relief(ModBlocks.BATTERY, "cell", "meter").state(BatteryBlock.CHARGE).create(generators);
+		relief(ModBlocks.ADVANCED_BATTERY, "cell", "meter", "top").state(BatteryBlock.CHARGE).create(generators);
 		// Panneau solaire : _top (cellules), _side, _bottom ; l'avancé reprend le dessous du panneau de base. 24 orientations, la face
 		// active étant l'image du dessus du modèle.
 		createSolarPanel(generators, ModBlocks.SOLAR_PANEL, TextureMapping.cubeBottomTop(ModBlocks.SOLAR_PANEL));
@@ -209,46 +214,52 @@ public class ModModelProvider extends FabricModelProvider {
 			.put(TextureSlot.TOP, blockMaterial("advanced_solar_panel_top"))
 			.put(TextureSlot.SIDE, blockMaterial("advanced_solar_panel_side"))
 			.put(TextureSlot.BOTTOM, blockMaterial("solar_panel_bottom")));
-		createStagedCube(generators, ModBlocks.CONVEYOR_JUNCTION, TextureMapping.cube(ModBlocks.CONVEYOR_JUNCTION));
-		// Trieur de convoyeurs (fiche 10) : bloc d'une case en relief, source Blockbench validée (tools/maquettes/conveyor_sorter.json),
-		// gabarit découpé ; rôles casing (caisson, particule), bay (baie de tri), ports (manchons avant et arrière).
-		MultiCellModels.createWithParticle(generators, ModBlocks.CONVEYOR_SORTER, "casing", "casing", "bay", "ports");
-		// Commande à distance et caméra (fiches 11 et 12) : gabarits en relief, palier partiel sur le gabarit _unlit (écran et voyant
-		// éteints). Aucun témoin dans l'état de bloc : les modèles validés peignent l'écran et le voyant allumés.
-		MultiCellModels.of(ModBlocks.REMOTE_CONTROL).particle("casing").roles("casing", "console", "dish").create(generators);
-		MultiCellModels.of(ModBlocks.CAMERA).particle("housing").roles("housing", "optics").create(generators);
+		createRelief(generators, ModBlocks.CONVEYOR_JUNCTION, "node");
+		// Trieur de convoyeurs (fiche 10) : sas de tri et manchons avant et arrière.
+		createRelief(generators, ModBlocks.CONVEYOR_SORTER, "manchon", "sas");
+		// Commande à distance et caméra (fiches 11 et 12) : palier partiel sur le gabarit _unlit (écran et voyant éteints). Aucun témoin
+		// dans l'état de bloc : les modèles validés peignent l'écran et le voyant allumés.
+		createRelief(generators, ModBlocks.REMOTE_CONTROL, "liaison");
+		createRelief(generators, ModBlocks.CAMERA, "viseur");
 		createConveyorTube(generators);
 		createLandingGear(generators);
 
-		// Vaisseaux : poste (verrière à l'avant), propulseurs (tuyère à l'avant), gyroscope (colonne).
-		// Poste de pilotage 1×2×3 (COCKPIT_L_DESIGN §6, refonte M8) : 6 gabarits découpés depuis tools/maquettes/cockpit.json (source
-		// Blockbench), feux du nez et écran du pupitre émissifs (_000_unlit, _010_unlit au palier partiel), vitrage teinté translucide
-		// (couche translucide déduite de la texture canopy). Icône composite. Rôles du peintre cockpit de tools/block_art.py, matières se_*.
-		MultiCellModels.of(ModBlocks.COCKPIT).particle("mass").roles("canopy", "mass", "console", "seat").create(generators);
-		// Cabine passager : gabarits, icône, vitrage et tôle du poste ; pupitre et capitonnage bleus à elle (peintre passenger_cabin).
-		MultiCellModels.of(ModBlocks.PASSENGER_CABIN).templatesOf(ModBlocks.COCKPIT).sharedRoles("canopy", "mass").particle("mass")
-			.roles("canopy", "mass", "console", "seat").create(generators);
-		createOpenSeats(generators);
-		// Propulseur atmosphérique (fiche 07, refonte en turbosoufflante) : source Blockbench, 2 gabarits, jeu de textures propre au bloc.
-		MultiCellModels.createWithParticle(generators, ModBlocks.ATMOSPHERIC_THRUSTER, "cowl", "lip", "cowl", "dark", "fan");
-		// Grand atmosphérique (fiche 07b) : même dessin que le petit (projet Blockbench à part, à garder identique), échelle 2, 16 gabarits, textures large_* en 64 × 64.
-		MultiCellModels.createWithParticle(generators, ModBlocks.LARGE_ATMOSPHERIC_THRUSTER, "cowl", "lip", "cowl", "dark", "fan");
-		// Gros ionique (fiche 08b, refonte d'après les images 2 et 3) : source Blockbench, jeu de textures propre au bloc.
-		MultiCellModels.createWithParticle(generators, ModBlocks.LARGE_ION_THRUSTER, "shell", "shell", "plate", "plate_side", "plate_dark",
-			"trim", "chrome", "chrome_in", "dark", "pipe", "detail", "light",
-			"glow_00", "glow_10", "glow_20", "glow_01", "glow_11", "glow_21");
-		// Propulseur ionique (fiche 08, refonte au style du gros ionique) : source Blockbench, 2 gabarits, jeu de textures propre au bloc.
-		MultiCellModels.createWithParticle(generators, ModBlocks.ION_THRUSTER, "shell", "shell", "plate", "plate_dark", "trim", "chrome",
-			"chrome_in", "dark", "pipe", "detail", "light", "glow");
-		createStaged(generators, ModBlocks.GYROSCOPE, ModelTemplates.CUBE_COLUMN,
-			TextureMapping.column(blockMaterial("gyroscope_side"), blockMaterial("gyroscope_top")), false);
+		createSized(generators);
 
-		// Pressurisation (P7) : bouche orientable (grille d'aération à l'avant, mode ignoré par le modèle), porte coulissante.
-		createOrientable(generators, ModBlocks.AIR_VENT);
+		// Vaisseaux : poste (verrière à l'avant), propulseurs (tuyère à l'avant), gyroscope (boule dans sa monture).
+		// Poste de pilotage 1×2×3 (COCKPIT_L_DESIGN §6) : 6 gabarits découpés depuis tools/maquettes/cockpit.json (source Blockbench),
+		// feux du nez et écran du pupitre émissifs (_000_unlit, _010_unlit au palier partiel), vitrage teinté translucide (couche
+		// translucide déduite de la texture verriere). Icône composite. Rôles du peintre cockpit de tools/art_pilotage.py, matières se_*.
+		createRelief(generators, ModBlocks.COCKPIT, "coque", "livree", "siege", "verriere");
+		// Cabine passager : gabarits, icône, vitrage et coque du poste ; livrée et siège bleus à elle.
+		MultiCellModels.of(ModBlocks.PASSENGER_CABIN).templatesOf(ModBlocks.COCKPIT).sharedRoles("coque", "verriere").particle("se_plate")
+			.roles("coque", "livree", "siege", "verriere").create(generators);
+		// Sièges ouverts : siège de pilotage (consoles et manches ; écrans éteints au palier partiel) et siège passager, le même sans
+		// commandes, au cuir bleu. Squelette au gabarit _frame, la même forme en treillis : la collision suit le siège à tous les paliers.
+		createRelief(generators, ModBlocks.PILOT_SEAT, "commandes", "cuir");
+		createRelief(generators, ModBlocks.PASSENGER_SEAT, "cuir");
+		// Propulseurs (fiches 07 à 09b) : particule de leur carénage, toujours chargée avec le bloc. Les pales des atmosphériques sont les
+		// éléments teintés 9 de leurs gabarits.
+		MultiCellModels.of(ModBlocks.ATMOSPHERIC_THRUSTER).particle("nacelle").roles("nacelle", "tuyere").create(generators);
+		MultiCellModels.of(ModBlocks.LARGE_ATMOSPHERIC_THRUSTER).particle("nacelle").roles("capot", "nacelle", "soufflante", "tuyere")
+			.create(generators);
+		MultiCellModels.of(ModBlocks.ION_THRUSTER).particle("coque").roles("buse", "coque", "queue").create(generators);
+		MultiCellModels.of(ModBlocks.LARGE_ION_THRUSTER).particle("coque").roles("buse", "coque", "dessus", "emission", "queue")
+			.create(generators);
+		createRelief(generators, ModBlocks.GYROSCOPE, "boule", "monture");
+
+		// Pressurisation (P7) : bouche orientable (sortie d'air à l'avant, mode ignoré par le modèle), porte coulissante.
+		createRelief(generators, ModBlocks.AIR_VENT, "flanc", "souffle");
 		createSlidingDoor(generators);
 		createHangarDoor(generators);
 		createHangarShutter(generators);
 		createHangarShutterCurtain(generators);
+
+		// Bouclier et champs de force (SHIELD_FIELD_DESIGN) : modèles écrits à la main de l'addon de Maxou, repris tels quels.
+		createShieldGenerator(generators);
+		createForceFieldFrame(generators);
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(ModBlocks.FORCE_FIELD).with(PropertyDispatch.initial(ForceFieldBlock.AXIS)
+			.generate(axis -> BlockModelGenerators.plainVariant(SpaceCraft.id("block/force_field/veil_" + axis.getSerializedName())))));
 
 		// Survie spatiale (P5) : blocs orientables <nom>_front/_side/_top ; propulseur H2 comme les autres propulseurs.
 		createOrientable(generators, ModBlocks.MEDICAL_ROOM);
@@ -256,76 +267,64 @@ public class ModModelProvider extends FabricModelProvider {
 		createOrientable(generators, ModBlocks.OXYGEN_TANK);
 		createOrientable(generators, ModBlocks.HYDROGEN_TANK);
 		createOrientable(generators, ModBlocks.HYDROGEN_ENGINE);
-		// Propulseurs à hydrogène (fiches 09 et 09b) : moteurs-fusées (cloche, chambre, turbopompes, platine) ; gabarits découpés
-		// depuis tools/maquettes/<bloc>.json (source Blockbench tools/maquettes/blockbench/<bloc>.bbmodel), textures 32 × 32 de
-		// tools/thruster_art.py, icône composite.
-		MultiCellModels.createWithParticle(generators, ModBlocks.HYDROGEN_THRUSTER, "steel",
-			"nozzle_hot", "nozzle", "nozzle_col", "engine", "steel", "copper", "hazard", "armor", "dark", "glow");
-		MultiCellModels.createWithParticle(generators, ModBlocks.LARGE_HYDROGEN_THRUSTER, "steel",
-			"nozzle_hot", "nozzle", "nozzle_col", "pump", "engine", "steel", "copper", "hazard", "armor", "dark",
-			"glow_10", "glow_20", "glow_11", "glow_21", "glow_12", "glow_22");
+		// Propulseurs à hydrogène (fiches 09 et 09b) : moteurs-fusées (cloche, chambre, turbopompes, platine).
+		MultiCellModels.of(ModBlocks.HYDROGEN_THRUSTER).particle("moteur").roles("cloche", "gorge", "moteur").create(generators);
+		MultiCellModels.of(ModBlocks.LARGE_HYDROGEN_THRUSTER).particle("corps").roles("cloche_avant", "cloche_col", "cloche_milieu", "corps",
+			"echine", "flanc", "gorge", "lueur", "pompe").create(generators);
 
 		// Espace II (P6b) : réacteurs (cœur allumé quand ils produisent), générateur de gravité, émetteurs GPS.
-		// Petit réacteur (refonte M4) : 2×2×2, source Blockbench, cuve d'uranium dans une cage ; les quatre fentes de lueur s'allument en
-		// marche sur ses huit cases. Rôles du peintre small_reactor de tools/block_art.py, matières se_*.
-		MultiCellModels.of(ModBlocks.SMALL_REACTOR).particle("casing").roles("casing", "vessel", "uranium", "console")
-			.state(ReactorBlock.ACTIVE).create(generators);
-		// Grand réacteur (refonte M5) : 3×3×3, source Blockbench, sphère sur un berceau, case centrale vide ; l'anneau de lueur de la
-		// frette (et le voyant vert du pupitre) s'allume en marche sur la ceinture du milieu. Icône au 1/2 (item --half). Rôles du
-		// peintre large_reactor de tools/block_art.py, matières se_*.
-		MultiCellModels.of(ModBlocks.LARGE_REACTOR).particle("cradle").roles("cradle", "sphere", "uranium", "console")
-			.state(ReactorBlock.ACTIVE).create(generators);
-		createOrientable(generators, ModBlocks.GRAVITY_GENERATOR);
+		// Petit réacteur : 2×2×2, le cœur (core) s'allume en marche sur les huit cases. Grand réacteur : 3×3×3, case centrale vide, la
+		// ceinture (belt) s'allume en marche sur la couche du milieu ; icône au 1/2 (item --half).
+		relief(ModBlocks.SMALL_REACTOR, "core", "desk", "gear").state(ReactorBlock.ACTIVE).create(generators);
+		relief(ModBlocks.LARGE_REACTOR, "belt", "desk", "shell").state(ReactorBlock.ACTIVE).create(generators);
+		// Générateur de gravité : la couronne est l'avant du modèle ; posé face vers le haut, elle regarde le ciel.
+		createRelief(generators, ModBlocks.GRAVITY_GENERATOR, "noyau", "plateau");
 		createOrientable(generators, ModBlocks.BEACON);
 		createOrientable(generators, ModBlocks.ANTENNA);
 
-		// Interactions entre grilles (P8, lot B) : connecteur (port ambre quand il est prêt, vert verrouillé), bloc de fusion
-		// (flèche allumée pendant l'alignement), plaque magnétique (gabarit écrit à la main : semelle et fût).
-		createOrientableStates(generators, ModBlocks.CONNECTOR, ConnectorBlock.LINK, true, state -> switch (state) {
-			case UNLINKED -> "";
-			case READY -> "_ready";
-			case LOCKED -> "_locked";
-		});
-		createOrientableStates(generators, ModBlocks.MERGE_BLOCK, MergeBlock.MERGE, false, state -> switch (state) {
-			case IDLE -> "";
-			case ALIGNING -> "_active";
-		});
-		createMagneticPlate(generators);
+		// Interactions entre grilles (P8, lot B) : connecteur (anneau ambre quand il est prêt, vert verrouillé), bloc de fusion (griffes
+		// allumées pendant l'alignement), plaque magnétique (collision réduite : squelette au gabarit _frame, semelle et fût en treillis).
+		relief(ModBlocks.CONNECTOR, "ring").state(ConnectorBlock.LINK).create(generators);
+		relief(ModBlocks.MERGE_BLOCK, "back", "claw").state(MergeBlock.MERGE).create(generators);
+		createRelief(generators, ModBlocks.MAGNETIC_PLATE, "coil", "rim");
 
-		// Logique (P9, lot 2) : face avant allumée selon l'état (en cours, actif, appuyé), lampe intérieure allumée.
-		createOrientableStates(generators, ModBlocks.TIMER_BLOCK, TimerBlock.RUNNING, false, running -> running ? "_on" : "");
-		createOrientableStates(generators, ModBlocks.SENSOR, SensorBlock.ACTIVE, false, active -> active ? "_active" : "");
-		createOrientableStates(generators, ModBlocks.EVENT_CONTROLLER, EventControllerBlock.ACTIVE, false, active -> active ? "_active" : "");
-		createButtonPanel(generators);
-		createInteriorLight(generators);
+		// Logique (P9, lot 2) : l'état (en cours, actif, appuyé, allumé) change une pièce du modèle.
+		relief(ModBlocks.TIMER_BLOCK, "bezel", "dial").state(TimerBlock.RUNNING).create(generators);
+		relief(ModBlocks.SENSOR, "disc", "eye").state(SensorBlock.ACTIVE).create(generators);
+		relief(ModBlocks.EVENT_CONTROLLER, "quadrant", "signal").state(EventControllerBlock.ACTIVE).create(generators);
+		// Panneau de boutons : appuyé, il n'allume que le dernier bouton (un gabarit par bouton) ; ButtonPanelLayout suit ses rotations.
+		relief(ModBlocks.BUTTON_PANEL, "glow", "keys").drawnState("lit", ButtonPanelBlock.PRESSED, ButtonPanelBlock.BUTTON,
+			(pressed, button) -> pressed ? Integer.toString(button) : "none").create(generators);
+		relief(ModBlocks.INTERIOR_LIGHT, "lentille", "lueur").state(InteriorLightBlock.LIT).create(generators);
 		// Outils de vaisseau (P9, lot 3) : tête de travail à l'avant (<nom>_front), platine de convoyeur à l'arrière (_back),
 		// carter symétrique sur les quatre autres faces (_side).
-		for (Block tool : ModBlocks.SHIP_TOOLS) {
+		for (Block tool : List.of(ModBlocks.SHIP_DRILL, ModBlocks.SHIP_WELDER, ModBlocks.SHIP_GRINDER)) {
 			String side = BuiltInRegistries.BLOCK.getKey(tool).getPath() + "_side";
 			createShipPart(generators, tool, side, side);
 		}
 		// Projecteur de plans (P9, lot 5) : lentille allumée pendant la projection.
-		createOrientableStates(generators, ModBlocks.PROJECTOR, ProjectorBlock.ACTIVE, false, active -> active ? "_active" : "");
+		relief(ModBlocks.PROJECTOR, "optic").state(ProjectorBlock.ACTIVE).create(generators);
 		// Bloc programmable (P9, lot 6) : écran de code allumé quand le programme est prêt.
-		createOrientableStates(generators, ModBlocks.PROGRAMMABLE_BLOCK, ProgrammableBlock.RUNNING, false, running -> running ? "_on" : "");
+		relief(ModBlocks.PROGRAMMABLE_BLOCK, "code", "rack").state(ProgrammableBlock.RUNNING).create(generators);
+		// Écrans des programmes (SCREENS_DESIGN) : dalle unie, allumée sur toutes les cases ; le client dessine la page devant elle.
+		for (Block screen : List.of(ModBlocks.SCREEN_1X1, ModBlocks.SCREEN_2X1, ModBlocks.SCREEN_3X2)) {
+			relief(screen, "cadre", "dalle", "eteinte").state(TextScreenBlock.LIT).create(generators);
+		}
 
-		// Sous-grilles mécaniques (P9, lot 1) : bases et têtes à six faces (<nom>_front, _back, _side), tube de piston (bloc
-		// interne, gabarit écrit à la main template_piston_tube, jamais posé : seul son modèle sert au rendu).
-		for (Block block : ModBlocks.MECHANICAL) {
-			String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
-			createShipPart(generators, block, name + "_side", name + "_side");
-		}
-		for (Block block : ModBlocks.JOINT_HEADS) {
-			String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
-			createShipPart(generators, block, name + "_side", name + "_side");
-		}
+		// Sous-grilles mécaniques (P9, lot 1) : bases et têtes en relief (piston : base encore à six faces, <nom>_front, _back, _side),
+		// tube de piston (bloc interne, gabarit écrit à la main template_piston_tube, jamais posé : seul son modèle sert au rendu).
+		createRelief(generators, ModBlocks.ROTOR, "crown");
+		createRelief(generators, ModBlocks.HINGE, "yoke");
+		createShipPart(generators, ModBlocks.PISTON, "piston_side", "piston_side");
+		createRelief(generators, ModBlocks.ROTOR_HEAD, "plate");
+		createRelief(generators, ModBlocks.HINGE_HEAD, "knuckle", "ring", "tongue");
+		createRelief(generators, ModBlocks.PISTON_HEAD, "pad");
 		createPistonTube(generators);
 
-		// Roues (WHEELS_DESIGN, lot R1) : carters à six faces (wheel_suspension_mount à la face de montage, _side, _top ; mêmes
-		// textures pour les trois tailles), pièces de rendu (blocs internes sans objet, gabarits écrits par tools/gen_wheel_models.py :
+		// Roues (WHEELS_DESIGN, lot R1) : carters en relief (moyeu à la face de montage), pièces de rendu (blocs internes sans objet, gabarits écrits par tools/gen_wheel_models.py :
 		// template_wheel_1x1/2x2/3x3 à flanc propre à la taille, corps et tige de la jambe ; textures de tools/wheel_textures.py).
 		for (WheelSize size : WheelSize.values()) {
-			createWheelSuspension(generators, size);
+			createRelief(generators, ModBlocks.wheelSuspension(size), "coil", "deck", "hub");
 			createRenderPart(generators, ModBlocks.wheelPart(size), "template_wheel_" + size.suffix(), new TextureMapping()
 				.put(TREAD, blockMaterial("wheel_tread"))
 				.put(FLANK, blockMaterial("wheel_side_" + size.suffix())), TREAD, FLANK);
@@ -339,7 +338,9 @@ public class ModModelProvider extends FabricModelProvider {
 		// les tourelles : couronne de la monture à l'avant (face de pose, haut par défaut). Têtes de tourelle et missile : blocs
 		// internes dessinés par le client, gabarits écrits à la main (template_turret_head, template_missile_turret_head : caisson
 		// à six tubes de la tourelle lance-missiles, 2026-10-22 ; template_missile).
-		for (Block weapon : ModBlocks.WEAPONS) {
+		// Gatling fixe : en relief.
+		createRelief(generators, ModBlocks.GATLING_GUN, "ammo", "barrel");
+		for (Block weapon : List.of(ModBlocks.MISSILE_LAUNCHER, ModBlocks.GATLING_TURRET, ModBlocks.MISSILE_TURRET)) {
 			String side = BuiltInRegistries.BLOCK.getKey(weapon).getPath() + "_side";
 			createShipPart(generators, weapon, side, side);
 		}
@@ -351,27 +352,41 @@ public class ModModelProvider extends FabricModelProvider {
 			.put(TextureSlot.FRONT, blockMaterial("missile_turret_head_front"))
 			.put(TextureSlot.SIDE, blockMaterial("missile_turret_head_side"))
 			.put(TextureSlot.BACK, blockMaterial("missile_turret_head_back")), TextureSlot.FRONT, TextureSlot.SIDE, TextureSlot.BACK);
+		// Têtes des tourelles de 3 × 3 × 3 cases, en deux pièces (blockbench_maquette.py pieces).
+		createTurretHead(generators, ModBlocks.GATLING_TURRET_YAW_PART, "gatling_turret_head", "yaw", GATLING_HEAD);
+		createTurretHead(generators, ModBlocks.GATLING_TURRET_PITCH_PART, "gatling_turret_head", "pitch", GATLING_HEAD);
+		createTurretHead(generators, ModBlocks.MISSILE_TURRET_YAW_PART, "missile_turret_head", "yaw", MISSILE_HEAD);
+		createTurretHead(generators, ModBlocks.MISSILE_TURRET_PITCH_PART, "missile_turret_head", "pitch", MISSILE_HEAD);
 		createRenderPart(generators, ModBlocks.MISSILE_PART, "template_missile", new TextureMapping().put(BODY, blockMaterial("missile_body")), BODY);
 	}
 
 	/**
-	 * Carter d'une suspension de roue, identique pour les trois tailles : cube dont la face nord est la face de montage (côté de la roue,
-	 * {@code wheel_suspension_mount}), les trois autres faces latérales {@code wheel_suspension_side} (l'arrière contre la coque aussi),
-	 * dessus et dessous {@code wheel_suspension_top} ; ses paliers (textures suffixées), tourné selon {@link WheelSuspensionBlock#MOUNT}.
+	 * Bloc d'une case en relief ({@code template_<bloc>_000}) : rôles propres {@code <bloc>_<rôle>}, particule de la tôle commune
+	 * {@code se_plate} ; l'état visible s'ajoute avant {@code create}.
 	 */
-	private static void createWheelSuspension(BlockModelGenerators generators, WheelSize size) {
-		Block block = ModBlocks.wheelSuspension(size);
-		Material side = blockMaterial("wheel_suspension_side");
-		TextureMapping textures = new TextureMapping()
-			.put(TextureSlot.PARTICLE, side)
-			.put(TextureSlot.NORTH, blockMaterial("wheel_suspension_mount"))
-			.put(TextureSlot.SOUTH, side)
-			.put(TextureSlot.EAST, side)
-			.put(TextureSlot.WEST, side)
-			.put(TextureSlot.UP, blockMaterial("wheel_suspension_top"))
-			.put(TextureSlot.DOWN, blockMaterial("wheel_suspension_top"));
-		Map<BuildStage, Identifier> models = stagedModels(generators, block, ModelTemplates.CUBE, textures);
-		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(stageDispatch(models)).with(MOUNT));
+	private static MultiCellModels.Builder relief(Block block, String... roles) {
+		return MultiCellModels.of(block).particle("se_plate").roles(roles);
+	}
+
+	/** {@link #relief} sans état visible. */
+	private static void createRelief(BlockModelGenerators generators, Block block, String... roles) {
+		relief(block, roles).create(generators);
+	}
+
+	/** Emplacements des têtes de tourelle de 3 × 3 × 3 cases : rôles propres {@code <tête>_<rôle>}, puis matières communes. */
+	private static final String[] GATLING_HEAD = {"yoke", "breech", "barrel", "se_plate", "se_dark", "se_chrome", "se_hazard"};
+	private static final String[] MISSILE_HEAD = {"basket", "tube", "sensor", "se_plate", "se_dark", "se_hazard"};
+
+	/** Pièce mobile d'une tête de tourelle : gabarit {@code template_<tête>_<pièce>}. */
+	private static void createTurretHead(BlockModelGenerators generators, Block block, String head, String piece, String[] roles) {
+		TextureMapping textures = new TextureMapping().put(TextureSlot.PARTICLE, blockMaterial("se_plate"));
+		List<TextureSlot> slots = new ArrayList<>(List.of(TextureSlot.PARTICLE));
+		for (String role : roles) {
+			TextureSlot slot = TextureSlot.create(role);
+			textures.put(slot, blockMaterial(MultiCellModels.SE_MATERIALS.contains(role) ? role : head + "_" + role));
+			slots.add(slot);
+		}
+		createRenderPart(generators, block, "template_" + head + "_" + piece, textures, slots.toArray(TextureSlot[]::new));
 	}
 
 	/** Tube de piston : modèle du gabarit {@code template_piston_tube} (colonne de 6/16) à la texture {@code piston_tube}. */
@@ -389,155 +404,6 @@ public class ModModelProvider extends FabricModelProvider {
 		Identifier model = new ModelTemplate(Optional.of(SpaceCraft.id("block/" + template)), Optional.empty(), slots)
 			.create(block, textures, generators.modelOutput);
 		generators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));
-	}
-
-	/**
-	 * Lampe intérieure, non orientable : cube {@code interior_light}, et {@code interior_light_on} allumée (palier complet) ;
-	 * paliers non complets communs aux deux états. L'objet montre la lampe éteinte.
-	 */
-	private static void createInteriorLight(BlockModelGenerators generators) {
-		Block block = ModBlocks.INTERIOR_LIGHT;
-		Map<BuildStage, Identifier> staged = stagedModels(generators, block, ModelTemplates.CUBE_ALL, TextureMapping.cube(block));
-		Identifier lit = ModelTemplates.CUBE_ALL.createWithSuffix(block, "_on", TextureMapping.cube(blockMaterial("interior_light_on")),
-			generators.modelOutput);
-		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
-			.with(PropertyDispatch.initial(BuildStage.PROPERTY, InteriorLightBlock.LIT).generate((stage, on) ->
-				BlockModelGenerators.plainVariant(stage == BuildStage.COMPLETE && on ? lit : staged.get(stage)))));
-	}
-
-	/**
-	 * Bloc orientable ({@code <nom>_front/_side/_top}) dont la face avant du palier complet dépend d'une propriété d'état :
-	 * texture {@code <nom>_front<suffixe>} (suffixe vide : la face avant habituelle), et aussi {@code <nom>_side<suffixe>} si
-	 * {@code sideVaries} (voyant visible quand la face avant est cachée). Paliers non complets communs à tous les états (comme
-	 * le réacteur). L'objet montre l'état de suffixe vide.
-	 */
-	private static <T extends Comparable<T>> void createOrientableStates(BlockModelGenerators generators, Block block, Property<T> property,
-		boolean sideVaries, Function<T, String> stateSuffix) {
-		TextureMapping textures = TextureMapping.orientableCubeOnlyTop(block);
-		Map<BuildStage, Identifier> staged = stagedModels(generators, block, ModelTemplates.CUBE_ORIENTABLE, textures);
-		String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
-		Map<T, Identifier> complete = new HashMap<>();
-		for (T value : property.getPossibleValues()) {
-			String suffix = stateSuffix.apply(value);
-			if (suffix.isEmpty()) {
-				complete.put(value, staged.get(BuildStage.COMPLETE));
-				continue;
-			}
-			TextureMapping variant = textures.copyAndUpdate(TextureSlot.FRONT, blockMaterial(name + "_front" + suffix));
-			if (sideVaries) {
-				variant = variant.copyAndUpdate(TextureSlot.SIDE, blockMaterial(name + "_side" + suffix));
-			}
-			complete.put(value, ModelTemplates.CUBE_ORIENTABLE.createWithSuffix(block, suffix, variant, generators.modelOutput));
-		}
-		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
-			.with(PropertyDispatch.initial(BuildStage.PROPERTY, property).generate((stage, value) ->
-				BlockModelGenerators.plainVariant(stage == BuildStage.COMPLETE ? complete.get(value) : staged.get(stage))))
-			.with(orientationDispatch(block)));
-	}
-
-	/**
-	 * Panneau de boutons : bloc orientable dont le palier complet appuyé n'allume que le bouton {@link ButtonPanelBlock#BUTTON}
-	 * (texture {@code button_panel_front_lit_N}, un modèle par bouton) ; au repos, et pour les autres paliers, un seul modèle
-	 * quel que soit le dernier bouton. Rotations {@link #FACING_ROLL} : la détection du bouton visé les suit
-	 * ({@code ButtonPanelLayout}, vérifié en JUnit contre ce blockstate).
-	 */
-	private static void createButtonPanel(BlockModelGenerators generators) {
-		Block block = ModBlocks.BUTTON_PANEL;
-		TextureMapping textures = TextureMapping.orientableCubeOnlyTop(block);
-		Map<BuildStage, Identifier> staged = stagedModels(generators, block, ModelTemplates.CUBE_ORIENTABLE, textures);
-		Map<Integer, Identifier> lit = new HashMap<>();
-		for (int button : ButtonPanelBlock.BUTTON.getPossibleValues()) {
-			lit.put(button, ModelTemplates.CUBE_ORIENTABLE.createWithSuffix(block, "_lit_" + button,
-				textures.copyAndUpdate(TextureSlot.FRONT, blockMaterial("button_panel_front_lit_" + button)), generators.modelOutput));
-		}
-		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
-			.with(PropertyDispatch.initial(BuildStage.PROPERTY, ButtonPanelBlock.PRESSED, ButtonPanelBlock.BUTTON).generate((stage, pressed, button) ->
-				BlockModelGenerators.plainVariant(stage == BuildStage.COMPLETE && pressed ? lit.get(button) : staged.get(stage))))
-			.with(orientationDispatch(block)));
-	}
-
-	/**
-	 * Plaque magnétique : gabarit écrit à la main {@code template_magnetic_plate} (semelle de 4/16 au nord, fût central ;
-	 * emplacements {@code front} et {@code side}), un modèle par palier (textures suffixées ; treillis pour le squelette, la
-	 * forme restant celle de la plaque), tourné selon {@code facing} et {@code roll}.
-	 */
-	private static void createMagneticPlate(BlockModelGenerators generators) {
-		Block block = ModBlocks.MAGNETIC_PLATE;
-		ModelTemplate template = new ModelTemplate(Optional.of(SpaceCraft.id("block/template_magnetic_plate")), Optional.empty(),
-			TextureSlot.FRONT, TextureSlot.SIDE);
-		TextureMapping base = new TextureMapping()
-			.put(TextureSlot.FRONT, blockMaterial("magnetic_plate_front"))
-			.put(TextureSlot.SIDE, blockMaterial("magnetic_plate_side"));
-		TextureMapping frame = new TextureMapping().put(TextureSlot.FRONT, FRAME_TEXTURE).put(TextureSlot.SIDE, FRAME_TEXTURE);
-		Map<BuildStage, Identifier> models = new EnumMap<>(BuildStage.class);
-		for (BuildStage stage : BuildStage.values()) {
-			String suffix = stage == BuildStage.COMPLETE ? "" : "_" + stage.getSerializedName();
-			TextureMapping textures = switch (stage) {
-				case COMPLETE -> base;
-				case FRAME -> frame;
-				default -> suffixed(base, suffix);
-			};
-			models.put(stage, template.createWithSuffix(block, suffix, textures, generators.modelOutput));
-		}
-		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(stageDispatch(models)).with(orientationDispatch(block)));
-		generators.registerSimpleItemModel(block, models.get(BuildStage.COMPLETE));
-	}
-
-	/** Emplacements du gabarit du siège de pilotage : socle, châssis, dossier, assise, commandes. */
-	private static final TextureSlot SEAT_BASE = TextureSlot.create("base");
-	private static final TextureSlot SEAT_FRAME = TextureSlot.create("frame");
-	private static final TextureSlot SEAT_BACK = TextureSlot.create("back");
-	private static final TextureSlot SEAT_CUSHION = TextureSlot.create("seat");
-	private static final TextureSlot SEAT_CONTROLS = TextureSlot.create("controls");
-	private static final TextureSlot SEAT_ARMS = TextureSlot.create("arms");
-
-	/**
-	 * Sièges ouverts. Siège de pilotage : gabarit écrit à la main {@code template_pilot_seat} (22 boîtes : plateau, fût, assise capitonnée,
-	 * accoudoirs à consoles et manches, dossier incliné de 12° et appui-tête ; orienté vers le nord). Ses cinq textures sont des
-	 * atlas ({@code tools/pilot_seat_textures.py}, avec leurs paliers {@code _partial} et {@code _damaged}). Squelette : la même
-	 * forme en treillis (comme la plaque magnétique, la collision suit le siège à tous les paliers). Tourné selon
-	 * {@code facing} ; l'objet montre le siège complet.
-	 *
-	 * <p>Siège passager : {@code template_passenger_seat}, le même sans consoles ni manches (16 boîtes) ; socle, structure et dossier
-	 * du siège de pilotage, cuir et dessus d'accoudoir bleus à lui.
-	 */
-	private static void createOpenSeats(BlockModelGenerators generators) {
-		Map<TextureSlot, String> structure = new LinkedHashMap<>();
-		structure.put(SEAT_BASE, "pilot_seat_base");
-		structure.put(SEAT_FRAME, "pilot_seat_frame");
-		structure.put(SEAT_BACK, "pilot_seat_back");
-		Map<TextureSlot, String> pilot = new LinkedHashMap<>(structure);
-		pilot.put(SEAT_CUSHION, "pilot_seat_cushion");
-		pilot.put(SEAT_CONTROLS, "pilot_seat_controls");
-		createOpenSeat(generators, ModBlocks.PILOT_SEAT, "template_pilot_seat", pilot);
-		Map<TextureSlot, String> passenger = new LinkedHashMap<>(structure);
-		passenger.put(SEAT_CUSHION, "passenger_seat_cushion");
-		passenger.put(SEAT_ARMS, "passenger_seat_arms");
-		createOpenSeat(generators, ModBlocks.PASSENGER_SEAT, "template_passenger_seat", passenger);
-	}
-
-	/** Un siège ouvert : gabarit {@code parent}, texture de chaque emplacement. */
-	private static void createOpenSeat(BlockModelGenerators generators, Block block, String parent, Map<TextureSlot, String> slots) {
-		ModelTemplate template = new ModelTemplate(Optional.of(SpaceCraft.id("block/" + parent)), Optional.empty(),
-			slots.keySet().toArray(TextureSlot[]::new));
-		TextureMapping base = new TextureMapping();
-		TextureMapping frame = new TextureMapping();
-		slots.forEach((slot, texture) -> {
-			base.put(slot, blockMaterial(texture));
-			frame.put(slot, FRAME_TEXTURE);
-		});
-		Map<BuildStage, Identifier> models = new EnumMap<>(BuildStage.class);
-		for (BuildStage stage : BuildStage.values()) {
-			String suffix = stage == BuildStage.COMPLETE ? "" : "_" + stage.getSerializedName();
-			TextureMapping textures = switch (stage) {
-				case COMPLETE -> base;
-				case FRAME -> frame;
-				default -> suffixed(base, suffix);
-			};
-			models.put(stage, template.createWithSuffix(block, suffix, textures, generators.modelOutput));
-		}
-		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(stageDispatch(models)).with(FACING));
-		generators.registerSimpleItemModel(block, models.get(BuildStage.COMPLETE));
 	}
 
 	/**
@@ -705,7 +571,7 @@ public class ModModelProvider extends FabricModelProvider {
 	 */
 	private static void createSolarPanel(BlockModelGenerators generators, Block block, TextureMapping textures) {
 		Map<BuildStage, Identifier> models = stagedModels(generators, block, ModelTemplates.CUBE_BOTTOM_TOP, textures);
-		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(stageDispatch(models))
+		acceptStaged(generators, models, MultiVariantGenerator.dispatch(block).with(stageDispatch(models))
 			.with(PropertyDispatch.modify(SolarPanelBlock.ORIENTATION).generate(orientation -> rotation(orientation.modelRotation()))));
 	}
 
@@ -741,24 +607,33 @@ public class ModModelProvider extends FabricModelProvider {
 
 	// --- Paliers de construction (P4) -------------------------------------------------------------
 
-	/** Cube à une texture ({@code cube_all}) avec ses paliers. */
-	private static void createStagedCube(BlockModelGenerators generators, Block block, TextureMapping textures) {
-		createStaged(generators, block, ModelTemplates.CUBE_ALL, textures, false);
+	/**
+	 * Bloc orienté d'un seul gabarit avec ses paliers, tourné selon {@code SEBlock#FACING} (et {@code SEBlock#ROLL} :
+	 * {@link #orientationDispatch}).
+	 */
+	private static void createStaged(BlockModelGenerators generators, Block block, ModelTemplate template, TextureMapping textures) {
+		Map<BuildStage, Identifier> models = stagedModels(generators, block, template, textures);
+		acceptStaged(generators, models, MultiVariantGenerator.dispatch(block).with(stageDispatch(models)).with(orientationDispatch(block)));
 	}
 
 	/**
-	 * Bloc d'un seul gabarit avec ses paliers ; {@code oriented} ajoute la rotation selon {@code SEBlock#FACING} (et
-	 * {@code SEBlock#ROLL} : {@link #orientationDispatch}).
+	 * États d'un cube tourné : levier L2 des blocs en relief ({@link MultiCellPartGenerator}), chaque palier cuit une fois et tourné à la
+	 * demande au lieu de 24 fois ; même rendu au bit près ({@code L2EquivalenceClientGameTest}). Le squelette commun reste vanilla.
 	 */
-	private static void createStaged(BlockModelGenerators generators, Block block, ModelTemplate template, TextureMapping textures, boolean oriented) {
-		Map<BuildStage, Identifier> models = stagedModels(generators, block, template, textures);
-		MultiVariantGenerator generator = MultiVariantGenerator.dispatch(block).with(stageDispatch(models));
-		generators.blockStateOutput.accept(oriented ? generator.with(orientationDispatch(block)) : generator);
+	private static void acceptStaged(BlockModelGenerators generators, Map<BuildStage, Identifier> models, BlockModelDefinitionGenerator states) {
+		Set<Identifier> lazy = new LinkedHashSet<>(models.values());
+		lazy.remove(FRAME_MODEL);
+		generators.blockStateOutput.accept(MultiCellModels.LAZY_ROTATION ? new MultiCellPartGenerator(states, lazy) : states);
 	}
 
-	/** Rotation d'un bloc orienté : 24 orientations ({@link #FACING_ROLL}) s'il porte le roulis, sinon les six faces ({@link #FACING}). */
-	private static PropertyDispatch<VariantMutator> orientationDispatch(Block block) {
-		return block.defaultBlockState().hasProperty(SEBlock.ROLL) ? FACING_ROLL : FACING;
+	/**
+	 * Rotation d'un bloc selon ses propriétés : 24 orientations ({@link #FACING_ROLL}) s'il porte le roulis, les six faces
+	 * ({@link #FACING}), ou les quatre faces de montage d'une suspension ({@link #MOUNT}) ; null s'il n'est pas orientable.
+	 */
+	static @Nullable PropertyDispatch<VariantMutator> orientationDispatch(Block block) {
+		BlockState state = block.defaultBlockState();
+		return state.hasProperty(SEBlock.ROLL) ? FACING_ROLL : state.hasProperty(SEBlock.FACING) ? FACING
+			: block instanceof WheelSuspensionBlock ? MOUNT : null;
 	}
 
 	/**
@@ -924,6 +799,43 @@ public class ModModelProvider extends FabricModelProvider {
 	}
 
 
+	/**
+	 * Successeurs à la vraie taille des anciens blocs d'une case (BLOCS_GRANDE_TAILLE_DESIGN) : gabarits au nouvel identifiant
+	 * ({@code template_oxygen_tank_1x2x1_<ijk>}, découpés depuis {@code tools/maquettes/<nouvel id>.json}), textures au nom de l'ancien.
+	 * Ceux dont le lot n'est pas fait gardent des gabarits de débogage ({@code multicell_models.py debug}).
+	 */
+	private static void createSized(BlockModelGenerators generators) {
+		Set<Block> done = new HashSet<>();
+		sized(done, ModBlocks.OXYGEN_TANK_1X2X1).particle("se_plate").roles("shell", "fittings").create(generators);
+		sized(done, ModBlocks.HYDROGEN_TANK_1X2X1).particle("se_plate").roles("shell", "gear").create(generators);
+		sized(done, ModBlocks.OXYGEN_HYDROGEN_GENERATOR_1X2X1).particle("se_plate").roles("ice", "hopper", "cell").create(generators);
+		sized(done, ModBlocks.HYDROGEN_ENGINE_1X1X2).particle("se_plate").roles("console", "block", "cooler").create(generators);
+		sized(done, ModBlocks.BEACON_1X2X1).particle("se_plate").roles("borne", "phare").create(generators);
+		sized(done, ModBlocks.ANTENNA_1X6X2).particle("se_plate").roles("coffre", "radio").create(generators);
+		sized(done, ModBlocks.MEDICAL_ROOM_2X1X2).particle("se_plate").roles("scan", "poste").create(generators);
+		sized(done, ModBlocks.SOLAR_PANEL_4X2X1).particle("cells").roles("cells", "rear").create(generators);
+		sized(done, ModBlocks.ADVANCED_SOLAR_PANEL_4X2X1).particle("cells").roles("cells", "rear").create(generators);
+		sized(done, ModBlocks.LARGE_CARGO_CONTAINER_3X3X3).particle("se_plate").roles("gear", "skin", "wall", "leaf").create(generators);
+		sized(done, ModBlocks.SHIP_DRILL_1X1X3).particle("se_plate").roles("bit", "motor").create(generators);
+		sized(done, ModBlocks.SHIP_WELDER_1X1X2).particle("se_plate").roles("torch", "bottle").create(generators);
+		sized(done, ModBlocks.SHIP_GRINDER_1X1X2).particle("se_plate").roles("disc", "guard").create(generators);
+		sized(done, ModBlocks.MISSILE_LAUNCHER_1X1X2).particle("se_plate").roles("pod", "tube").create(generators);
+		sized(done, ModBlocks.LANDING_GEAR_1X3X2).particle("se_plate").roles("sole", "leg", "strut").create(generators);
+		sized(done, ModBlocks.PISTON_1X1X2).particle("se_plate").roles("sleeve", "gland").create(generators);
+		sized(done, ModBlocks.GATLING_TURRET_3X3X3).particle("se_plate").roles("base").itemPieces("gatling_turret_head", GATLING_HEAD).create(generators);
+		sized(done, ModBlocks.MISSILE_TURRET_3X3X3).particle("se_plate").roles("base").itemPieces("missile_turret_head", MISSILE_HEAD).create(generators);
+		for (Block block : ModBlocks.SIZED) {
+			if (!done.contains(block)) {
+				MultiCellModels.createDebug(generators, block);
+			}
+		}
+	}
+
+	private static MultiCellModels.Builder sized(Set<Block> done, Block block) {
+		done.add(block);
+		return MultiCellModels.of(block);
+	}
+
 	/** Train d'atterrissage : patin (landing_gear_front) sur la face avant, landing_gear_side sur les autres faces. */
 	private static void createLandingGear(BlockModelGenerators generators) {
 		Block block = ModBlocks.LANDING_GEAR;
@@ -932,7 +844,7 @@ public class ModModelProvider extends FabricModelProvider {
 			.put(TextureSlot.FRONT, new Material(SpaceCraft.id("block/landing_gear_front")))
 			.put(TextureSlot.SIDE, side)
 			.put(TextureSlot.TOP, side);
-		createStaged(generators, block, ModelTemplates.CUBE_ORIENTABLE, textures, true);
+		createStaged(generators, block, ModelTemplates.CUBE_ORIENTABLE, textures);
 	}
 
 	/**
@@ -950,7 +862,7 @@ public class ModModelProvider extends FabricModelProvider {
 			.put(TextureSlot.WEST, side)
 			.put(TextureSlot.UP, blockMaterial(top))
 			.put(TextureSlot.DOWN, blockMaterial(bottom));
-		createStaged(generators, block, ModelTemplates.CUBE, textures, true);
+		createStaged(generators, block, ModelTemplates.CUBE, textures);
 	}
 
 	private static Material blockMaterial(String texture) {
@@ -959,7 +871,7 @@ public class ModModelProvider extends FabricModelProvider {
 
 	/** Bloc orientable {@code <nom>_front/_side/_top}, avec ses paliers. */
 	private static void createOrientable(BlockModelGenerators generators, Block block) {
-		createStaged(generators, block, ModelTemplates.CUBE_ORIENTABLE, TextureMapping.orientableCubeOnlyTop(block), true);
+		createStaged(generators, block, ModelTemplates.CUBE_ORIENTABLE, TextureMapping.orientableCubeOnlyTop(block));
 	}
 
 	/**
@@ -985,6 +897,86 @@ public class ModModelProvider extends FabricModelProvider {
 		}
 		generators.blockStateOutput.accept(multipart);
 		generators.registerSimpleItemModel(block, SpaceCraft.id("block/conveyor_tube_inventory"));
+	}
+
+	/** Générateur de bouclier : cage allumée ou éteinte, son cœur est dessiné par le client. */
+	private static void createShieldGenerator(BlockModelGenerators generators) {
+		Block block = ModBlocks.SHIELD_GENERATOR;
+		generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+			.with(PropertyDispatch.initial(BuildStage.PROPERTY, ShieldGeneratorBlock.LIT).generate((stage, lit) -> {
+				String state = lit ? "_on" : "_off";
+				return BlockModelGenerators.plainVariant(switch (stage) {
+					case FRAME -> SpaceCraft.id("block/construction_frame");
+					case PARTIAL -> SpaceCraft.id("block/shield_generator_partial");
+					case COMPLETE -> SpaceCraft.id("block/shield_generator" + state);
+					case DAMAGED -> SpaceCraft.id("block/shield_generator_damaged" + state);
+				});
+			})));
+		generators.registerSimpleItemModel(block, SpaceCraft.id("block/shield_generator_item"));
+	}
+
+	/**
+	 * Cadre de champ de force : une coque selon ses quatre raccords, puis son tube, d'une seule pièce entre deux cadres opposés, sinon un
+	 * nœud et un bras (ou une bande) par côté.
+	 */
+	private static void createForceFieldFrame(BlockModelGenerators generators) {
+		Block block = ModBlocks.FORCE_FIELD_FRAME;
+		BooleanProperty[] links = ForceFieldFrameBlock.LINKS;
+		MultiPartGenerator multipart = MultiPartGenerator.multiPart(block);
+		multipart.with(BlockModelGenerators.condition().term(BuildStage.PROPERTY, BuildStage.FRAME), forceField("../construction_frame"));
+		multipart.with(BlockModelGenerators.condition().term(BuildStage.PROPERTY, BuildStage.PARTIAL), forceField("../force_field_frame_partial"));
+		for (Direction.Axis axis : Direction.Axis.values()) {
+			Direction[] sides = ForceFieldPlane.sides(axis);
+			String name = axis.getSerializedName();
+			for (BuildStage stage : List.of(BuildStage.COMPLETE, BuildStage.DAMAGED)) {
+				String worn = stage == BuildStage.DAMAGED ? "_damaged" : "";
+				for (int n = 0; n < 16; n++) {
+					multipart.with(BlockModelGenerators.condition().term(BuildStage.PROPERTY, stage).term(ForceFieldFrameBlock.AXIS, axis)
+						.term(links[0], (n & 1) != 0).term(links[1], (n & 2) != 0).term(links[2], (n & 4) != 0).term(links[3], (n & 8) != 0),
+						forceField("frame_" + name + "_" + (n < 10 ? "0" : "") + n + worn));
+				}
+				for (int side = 0; side < 4; side++) {
+					// Chaque flanc ne dépend que des deux raccords qui le bordent.
+					int first = side < 2 ? 2 : 0;
+					for (int k = 0; k < 4; k++) {
+						multipart.with(BlockModelGenerators.condition().term(BuildStage.PROPERTY, stage).term(ForceFieldFrameBlock.AXIS, axis)
+							.term(links[first], (k & 1) != 0).term(links[first + 1], (k & 2) != 0),
+							forceField("frame_" + name + "_" + sides[side].getSerializedName() + "_" + k + worn));
+					}
+				}
+				for (boolean lit : new boolean[] {true, false}) {
+					String glow = !lit ? "_off" : stage == BuildStage.DAMAGED ? "_broken" : "";
+					for (int n = 0; n < 16; n++) {
+						Supplier<ConditionBuilder> joined = linked(stage, axis, lit, n);
+						if (n == 3 || n == 12) {
+							multipart.with(joined.get(), forceField("neon_" + name + "_line_" + sides[n == 3 ? 0 : 2].getAxis().getSerializedName() + glow));
+							continue;
+						}
+						multipart.with(joined.get(), forceField("neon_" + name + "_hub" + glow));
+						for (int side = 0; side < 4; side++) {
+							multipart.with(joined.get(), forceField("neon_" + name + ((n >> side & 1) != 0 ? "_arm_" : "_strip_") + sides[side].getSerializedName() + glow));
+						}
+					}
+				}
+			}
+		}
+		generators.blockStateOutput.accept(multipart);
+		generators.registerSimpleItemModel(block, SpaceCraft.id("block/force_field_frame_item"));
+	}
+
+	private static Supplier<ConditionBuilder> linked(BuildStage stage, Direction.Axis axis, boolean lit, int links) {
+		return () -> {
+			ConditionBuilder condition = BlockModelGenerators.condition().term(BuildStage.PROPERTY, stage).term(ForceFieldFrameBlock.AXIS, axis)
+				.term(ForceFieldFrameBlock.LIT, lit);
+			for (int i = 0; i < 4; i++) {
+				condition.term(ForceFieldFrameBlock.LINKS[i], (links >> i & 1) != 0);
+			}
+			return condition;
+		};
+	}
+
+	private static MultiVariant forceField(String model) {
+		return BlockModelGenerators.plainVariant(SpaceCraft.id(model.startsWith("../") ? "block/" + model.substring(3) : "block/force_field/" + model));
 	}
 
 	@Override

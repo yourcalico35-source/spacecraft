@@ -1,0 +1,630 @@
+{
+	"__comment": "Gabarit de la case 000 de piston_head, découpé par tools/multicell_models.py split depuis tools/maquettes/piston_head.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "plateau [000]",
+			"from": [
+				1,
+				1,
+				1
+			],
+			"to": [
+				15,
+				15,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						11,
+						1,
+						15,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1,
+						1,
+						5,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						1,
+						1,
+						15,
+						5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						1,
+						11,
+						15,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "cornière 1 [000]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				4,
+				4,
+				5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#pad",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						12,
+						4,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 270
+				},
+				"west": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 90,
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad"
+				},
+				"down": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 180,
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "cornière 2 [000]",
+			"from": [
+				12,
+				0,
+				0
+			],
+			"to": [
+				16,
+				4,
+				5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#pad",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						12,
+						12,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 270,
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad"
+				},
+				"down": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 180,
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "cornière 3 [000]",
+			"from": [
+				0,
+				12,
+				0
+			],
+			"to": [
+				4,
+				16,
+				5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#pad",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 270
+				},
+				"west": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 90,
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "cornière 4 [000]",
+			"from": [
+				12,
+				12,
+				0
+			],
+			"to": [
+				16,
+				16,
+				5.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						4,
+						4
+					],
+					"texture": "#pad",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						12,
+						0,
+						16,
+						4
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 270,
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						5,
+						4,
+						10.5
+					],
+					"texture": "#pad",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "port [000]",
+			"from": [
+				5,
+				5,
+				0
+			],
+			"to": [
+				11,
+				11,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						7,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						6,
+						7
+					],
+					"texture": "#se_port"
+				},
+				"down": {
+					"uv": [
+						0,
+						6,
+						6,
+						7
+					],
+					"texture": "#se_port"
+				}
+			}
+		},
+		{
+			"name": "collet [000]",
+			"from": [
+				3,
+				3,
+				5
+			],
+			"to": [
+				13,
+				13,
+				8.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						3,
+						3,
+						13,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						7.5,
+						3,
+						11,
+						13
+					],
+					"texture": "#se_hazard"
+				},
+				"west": {
+					"uv": [
+						5,
+						3,
+						8.5,
+						13
+					],
+					"texture": "#se_hazard"
+				},
+				"up": {
+					"uv": [
+						3,
+						5,
+						13,
+						8.5
+					],
+					"texture": "#se_hazard"
+				},
+				"down": {
+					"uv": [
+						3,
+						7.5,
+						13,
+						11
+					],
+					"texture": "#se_hazard"
+				}
+			}
+		},
+		{
+			"name": "tige [000]",
+			"from": [
+				5,
+				5,
+				8.5
+			],
+			"to": [
+				11,
+				11,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						5,
+						5,
+						11,
+						11
+					],
+					"texture": "#se_chrome",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						1,
+						7.5,
+						7
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						1,
+						7.5,
+						7
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						7.5,
+						7
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						0,
+						1,
+						7.5,
+						7
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "butée [000]",
+			"from": [
+				4,
+				4,
+				14
+			],
+			"to": [
+				12,
+				12,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						4,
+						4,
+						12,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0.5,
+						4,
+						2,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						14,
+						4,
+						15.5,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						4,
+						14,
+						12,
+						15.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						4,
+						0.5,
+						12,
+						2
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

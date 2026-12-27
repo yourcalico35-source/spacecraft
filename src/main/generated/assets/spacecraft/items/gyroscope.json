@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/gyroscope"
+    "model": "spacecraft:block/gyroscope_item"
   }
 }

@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Générateur O2/H2 (P5_DESIGN §7.4) : électrolyse de la glace, relié aux convoyeurs par toutes ses faces. Clic droit :
@@ -55,6 +56,15 @@ public class GasGeneratorBlock extends SEEntityBlock implements ConveyorConnecta
 
 	@Override
 	public InteractionResult useInGrid(GridContext context, BlockState state, BlockPos gridPos, Player player, BlockHitResult hitResult) {
+		InteractionResult result = useGenerator(context, state, gridPos, player);
+		return result != null ? result : super.useInGrid(context, state, gridPos, player, hitResult);
+	}
+
+	/**
+	 * Clic propre au générateur, à l'une ou l'autre taille ({@code gridPos} porte la block entity) : bouteille en main ; null pour
+	 * laisser le clic commun ouvrir le menu.
+	 */
+	static @Nullable InteractionResult useGenerator(GridContext context, BlockState state, BlockPos gridPos, Player player) {
 		if (openConfigOnSneak(context, gridPos, player)) {
 			return InteractionResult.SUCCESS;
 		}
@@ -70,12 +80,13 @@ public class GasGeneratorBlock extends SEEntityBlock implements ConveyorConnecta
 				return InteractionResult.SUCCESS;
 			}
 			ConveyorNetwork network = context.grid().conveyorNetwork(gridPos);
-			GasPool pool = network != null && !network.gas().isEmpty() ? network.gas() : new GasPool(List.of(generator));
-			GasBottleItem.fillFrom(held, pool, player);
+			// Au nom du générateur, comme un tirage d'objets : jamais le gaz d'un non-allié relié au même réseau.
+			GasPool shared = network != null ? network.gasFor(generator) : GasPool.empty();
+			GasBottleItem.fillFrom(held, shared.isEmpty() ? new GasPool(List.of(generator)) : shared, player);
 			player.sendOverlayMessage(Component.translatable("message.spacecraft.gas_bottle.filled",
 				Component.translatable("gas.spacecraft." + bottle.gas().id()), GasFormat.litresOf(GasBottleItem.litres(held), GasBottleItem.capacity())));
 			return InteractionResult.SUCCESS;
 		}
-		return super.useInGrid(context, state, gridPos, player, hitResult);
+		return null;
 	}
 }

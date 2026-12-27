@@ -1,6 +1,7 @@
 package com.spacecraft.client.suit.look.gui;
 
 import com.spacecraft.client.logic.LogicUi;
+import com.spacecraft.client.sound.UiSounds;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -8,6 +9,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -38,6 +40,11 @@ class FlatButton extends AbstractButton {
 	/** Survolé à la souris, ou désigné autrement (par exemple depuis l'aperçu). */
 	boolean isPointedAt() {
 		return isHoveredOrFocused();
+	}
+
+	@Override
+	public void playDownSound(SoundManager sounds) {
+		UiSounds.click(sounds);
 	}
 
 	@Override

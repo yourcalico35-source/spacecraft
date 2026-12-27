@@ -1,0 +1,145 @@
+{
+	"__comment": "Gabarit de la case 000 de missile_turret_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/missile_turret_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "dalle [000]",
+			"from": [
+				0,
+				0.3,
+				0
+			],
+			"to": [
+				16,
+				2.6,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13.4,
+						16,
+						15.7
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"west": {
+					"uv": [
+						0,
+						13.4,
+						16,
+						15.7
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "massif, gradin bas [000]",
+			"from": [
+				8,
+				2.6,
+				8
+			],
+			"to": [
+				16,
+				7,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						9,
+						8,
+						13.4
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						8,
+						9,
+						16,
+						13.4
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						8,
+						8,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "massif, gradin haut [000]",
+			"from": [
+				12,
+				7,
+				12
+			],
+			"to": [
+				16,
+				11,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5,
+						4,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						12,
+						5,
+						16,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						12,
+						12,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		}
+	]
+}

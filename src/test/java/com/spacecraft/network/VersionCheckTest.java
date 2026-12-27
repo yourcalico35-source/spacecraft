@@ -112,6 +112,20 @@ class VersionCheckTest {
 		assertTrue(VersionCheck.buildIdentity("9".repeat(200), "37fe7af3").length() <= VersionCheck.MAX_BUILD_LENGTH);
 	}
 
+	/** Ce qui est gardé d'un lancement à l'autre pour un build ne l'est que si ce build ne peut pas désigner deux jars différents. */
+	@Test
+	void onlyAKnownCommitAndItsChangesIdentifyAJar() {
+		for (String build : new String[] {"0.3.1 (c8c3d010)", "0.3.1 (c8c3d010+dirty.5c0f19ab)", "0.3.1-beta+a (c8c3)"}) {
+			assertTrue(VersionCheck.identifiesJar(build), build);
+		}
+		// Sans git, hors du jeu, modifications sans empreinte, identité tronquée ou sans commit.
+		for (String build : new String[] {"0.3.1 (unknown)", "? (unknown)", "0.3.1 (c8c3d010+dirty)", "0.3.1 (c8c3d010", "0.3.1", "?", "",
+			VersionCheck.buildIdentity("0.3.1", null), VersionCheck.buildIdentity("0.3.1", "c8c3d010+dirty"),
+			VersionCheck.buildIdentity("9".repeat(200), "c8c3d010")}) {
+			assertFalse(VersionCheck.identifiesJar(build), build);
+		}
+	}
+
 	@Test
 	void identicalBuildsWithDifferentFingerprintsAreTold() {
 		assertArrayEquals(new String[] {"0.1.0 (37fe7af3)", "0.1.0 (2e1ac6f0)"},

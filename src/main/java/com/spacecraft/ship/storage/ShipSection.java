@@ -1,5 +1,6 @@
 package com.spacecraft.ship.storage;
 
+import com.spacecraft.forcefield.ForceFieldBlock;
 import com.spacecraft.paint.Paint;
 import com.spacecraft.paint.PaintSection;
 import java.util.function.Predicate;
@@ -15,6 +16,8 @@ public final class ShipSection {
 
 	private final PalettedContainer<BlockState> states;
 	private int nonAirCount;
+	/** Cases de voile d'un champ de force, comprises dans {@link #nonAirCount}. */
+	private int veilCount;
 	/** Peintures des blocs, ou null si aucun n'est peint. */
 	private @Nullable PaintSection paint;
 
@@ -27,9 +30,10 @@ public final class ShipSection {
 		recount();
 	}
 
-	private ShipSection(PalettedContainer<BlockState> states, int nonAirCount, @Nullable PaintSection paint) {
+	private ShipSection(PalettedContainer<BlockState> states, int nonAirCount, int veilCount, @Nullable PaintSection paint) {
 		this.states = states;
 		this.nonAirCount = nonAirCount;
+		this.veilCount = veilCount;
 		this.paint = paint;
 	}
 
@@ -38,7 +42,7 @@ public final class ShipSection {
 	 * au maillage asynchrone du client (P8 lot F) : la copie est lue par un autre thread, jamais modifiée.
 	 */
 	public ShipSection copy() {
-		return new ShipSection(states.copy(), nonAirCount, paint == null ? null : paint.copy());
+		return new ShipSection(states.copy(), nonAirCount, veilCount, paint == null ? null : paint.copy());
 	}
 
 	/** Coordonnées dans la section (0..15). */
@@ -52,6 +56,7 @@ public final class ShipSection {
 		if (previous.isAir() != state.isAir()) {
 			nonAirCount += state.isAir() ? -1 : 1;
 		}
+		veilCount += (ForceFieldBlock.is(state) ? 1 : 0) - (ForceFieldBlock.is(previous) ? 1 : 0);
 		return previous;
 	}
 
@@ -95,6 +100,11 @@ public final class ShipSection {
 
 	public int nonAirCount() {
 		return nonAirCount;
+	}
+
+	/** Cases de voile d'un champ de force. */
+	int veilCount() {
+		return veilCount;
 	}
 
 	public boolean isEmpty() {
@@ -154,12 +164,16 @@ public final class ShipSection {
 	}
 
 	private void recount() {
-		int[] count = {0};
+		int[] count = {0, 0};
 		states.count((state, n) -> {
 			if (!state.isAir()) {
 				count[0] += n;
 			}
+			if (ForceFieldBlock.is(state)) {
+				count[1] += n;
+			}
 		});
 		nonAirCount = count[0];
+		veilCount = count[1];
 	}
 }

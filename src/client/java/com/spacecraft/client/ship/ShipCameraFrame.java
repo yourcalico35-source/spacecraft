@@ -44,7 +44,10 @@ public final class ShipCameraFrame {
 	private ShipCameraFrame() {
 	}
 
-	/** Orientation de la caméra, ou null si elle ne suit ni un pilote, ni un joueur attaché, ni un joueur en vol libre. */
+	/**
+	 * Orientation de la caméra, ou null si elle ne suit ni un pilote, ni un joueur attaché, ni un joueur en vol libre. {@code dest} :
+	 * orientation vanilla en entrée, gardée au roulis près juste après un détachement en vol créatif ({@link HorizonEase}).
+	 */
 	public static @Nullable Quaternionf rotation(@Nullable Entity cameraEntity, float partialTicks, Quaternionf dest) {
 		// Vue déportée : l'orientation libre du corps ne s'intègre pas (ni roulis par Q/E, qui roulent le drone, ni redressement).
 		boolean remote = RemoteFrame.isActive();
@@ -60,15 +63,17 @@ public final class ShipCameraFrame {
 			return seat;
 		}
 		Walk walk = walk(cameraEntity, partialTicks);
+		double ease = cameraEntity instanceof LocalPlayer player ? HorizonEase.at(player, player.tickCount + (double) partialTicks) : 0.0;
 		if (walk == null) {
-			return FreeOrientation.worldRotation(cameraEntity, dest);
+			Quaternionf free = FreeOrientation.worldRotation(cameraEntity, dest);
+			return free != null || ease == 0.0 ? free : dest.rotateZ((float) ease);
 		}
 		// Le regard monde vanilla (visée, paquet de rotation) suit la caméra, à chaque image.
 		ClientAttachment.applyWorldAngles(walk.player, walk.attachment, walk.pose.rotation());
 		// Orientation libre à bord : q_local (roulis compris) ; sinon le regard local (lacet, tangage).
 		Quaterniondc free = FreeOrientation.localRotation(walk.attachment.shipId);
 		Quaterniond rotation = free != null ? AttachFrames.cameraRotation(walk.pose.rotation(), free, new Quaterniond())
-			: AttachFrames.cameraRotation(walk.pose.rotation(), walk.attachment.yaw, walk.attachment.pitch, new Quaterniond());
+			: AttachFrames.cameraRotation(walk.pose.rotation(), walk.attachment.yaw, walk.attachment.pitch, new Quaterniond()).rotateZ(ease);
 		return dest.set((float) rotation.x, (float) rotation.y, (float) rotation.z, (float) rotation.w);
 	}
 
@@ -109,7 +114,8 @@ public final class ShipCameraFrame {
 	 */
 	public static boolean isActive() {
 		LocalPlayer player = Minecraft.getInstance().player;
-		return player != null && (RemoteFrame.isActive() || PilotView.isPiloting() || ShipAttachable.isAttached(player) || FreeOrientation.isActive());
+		return player != null && (RemoteFrame.isActive() || PilotView.isPiloting() || ShipAttachable.isAttached(player) || FreeOrientation.isActive()
+			|| HorizonEase.at(player, player.tickCount) != 0.0);
 	}
 
 	/**

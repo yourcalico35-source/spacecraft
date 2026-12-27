@@ -31,12 +31,15 @@ import com.spacecraft.content.blockentity.ship.MergeBlockEntity;
 import com.spacecraft.content.blockentity.ship.PassengerSeatBlockEntity;
 import com.spacecraft.content.blockentity.ship.RemoteControlBlockEntity;
 import com.spacecraft.content.blockentity.ship.ThrusterBlockEntity;
+import com.spacecraft.forcefield.ForceFieldFrameBlockEntity;
 import com.spacecraft.logic.program.ProgrammableBlockEntity;
 import com.spacecraft.logic.ButtonPanelBlockEntity;
 import com.spacecraft.logic.EventControllerBlockEntity;
 import com.spacecraft.logic.InteriorLightBlockEntity;
 import com.spacecraft.logic.SensorBlockEntity;
 import com.spacecraft.logic.TimerBlockEntity;
+import com.spacecraft.logic.screen.TextScreenBlockEntity;
+import com.spacecraft.shield.ShieldGeneratorBlockEntity;
 import com.spacecraft.tools.ShipToolBlockEntity;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.minecraft.core.Registry;
@@ -45,7 +48,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-/** Types de block entities (après {@link ModBlocks}, dont ils référencent les blocs). */
+/**
+ * Types de block entities (après {@link ModBlocks}, dont ils référencent les blocs). Un ancien bloc d'une case et son successeur
+ * ({@code BlockSuccessors}) partagent le même type : terminal, actions, groupes et programmes valent pour les deux.
+ */
 public final class ModBlockEntities {
 	public static final BlockEntityType<MachineBlockEntity> SURVIVAL_KIT = register("survival_kit",
 		(pos, state) -> new MachineBlockEntity(MachineKind.SURVIVAL_KIT, pos, state), ModBlocks.SURVIVAL_KIT);
@@ -58,10 +64,10 @@ public final class ModBlockEntities {
 		ModBlocks.BATTERY, ModBlocks.ADVANCED_BATTERY);
 	/** Commun aux panneaux solaires : la puissance crête se déduit du bloc. */
 	public static final BlockEntityType<SolarPanelBlockEntity> SOLAR_PANEL = register("solar_panel", SolarPanelBlockEntity::new,
-		ModBlocks.SOLAR_PANEL, ModBlocks.ADVANCED_SOLAR_PANEL);
+		ModBlocks.SOLAR_PANEL, ModBlocks.SOLAR_PANEL_4X2X1, ModBlocks.ADVANCED_SOLAR_PANEL, ModBlocks.ADVANCED_SOLAR_PANEL_4X2X1);
 	/** Commun aux deux tailles : la capacité se déduit du bloc. */
 	public static final BlockEntityType<CargoContainerBlockEntity> CARGO_CONTAINER = register("cargo_container",
-		CargoContainerBlockEntity::new, ModBlocks.SMALL_CARGO_CONTAINER, ModBlocks.LARGE_CARGO_CONTAINER);
+		CargoContainerBlockEntity::new, ModBlocks.SMALL_CARGO_CONTAINER, ModBlocks.LARGE_CARGO_CONTAINER, ModBlocks.LARGE_CARGO_CONTAINER_3X3X3);
 	/** Trieur de convoyeurs : identifiant du type de bloc des programmes ({@code blocks("conveyor_sorter")}). */
 	public static final BlockEntityType<ConveyorSorterBlockEntity> CONVEYOR_SORTER = register("conveyor_sorter",
 		ConveyorSorterBlockEntity::new, ModBlocks.CONVEYOR_SORTER);
@@ -81,14 +87,14 @@ public final class ModBlockEntities {
 
 	// Survie spatiale (P5).
 	public static final BlockEntityType<MedicalRoomBlockEntity> MEDICAL_ROOM = register("medical_room", MedicalRoomBlockEntity::new,
-		ModBlocks.MEDICAL_ROOM);
+		ModBlocks.MEDICAL_ROOM, ModBlocks.MEDICAL_ROOM_2X1X2);
 	public static final BlockEntityType<GasGeneratorBlockEntity> OXYGEN_HYDROGEN_GENERATOR = register("oxygen_hydrogen_generator",
-		GasGeneratorBlockEntity::new, ModBlocks.OXYGEN_HYDROGEN_GENERATOR);
+		GasGeneratorBlockEntity::new, ModBlocks.OXYGEN_HYDROGEN_GENERATOR, ModBlocks.OXYGEN_HYDROGEN_GENERATOR_1X2X1);
 	/** Commun aux deux réservoirs : le gaz et la capacité se déduisent du bloc. */
 	public static final BlockEntityType<GasTankBlockEntity> GAS_TANK = register("gas_tank", GasTankBlockEntity::new,
-		ModBlocks.OXYGEN_TANK, ModBlocks.HYDROGEN_TANK);
+		ModBlocks.OXYGEN_TANK, ModBlocks.OXYGEN_TANK_1X2X1, ModBlocks.HYDROGEN_TANK, ModBlocks.HYDROGEN_TANK_1X2X1);
 	public static final BlockEntityType<HydrogenEngineBlockEntity> HYDROGEN_ENGINE = register("hydrogen_engine", HydrogenEngineBlockEntity::new,
-		ModBlocks.HYDROGEN_ENGINE);
+		ModBlocks.HYDROGEN_ENGINE, ModBlocks.HYDROGEN_ENGINE_1X1X2);
 
 	// Espace II (P6b).
 	/** Commun aux deux réacteurs : sortie et emplacements se déduisent du bloc. */
@@ -98,7 +104,7 @@ public final class ModBlockEntities {
 		GravityGeneratorBlockEntity::new, ModBlocks.GRAVITY_GENERATOR);
 	/** Commun à la balise et à l'antenne : le type d'émetteur se déduit du bloc. */
 	public static final BlockEntityType<TransmitterBlockEntity> TRANSMITTER = register("transmitter", TransmitterBlockEntity::new,
-		ModBlocks.BEACON, ModBlocks.ANTENNA);
+		ModBlocks.BEACON, ModBlocks.BEACON_1X2X1, ModBlocks.ANTENNA, ModBlocks.ANTENNA_1X6X2);
 
 	// Interactions entre grilles (P8, lot B).
 	public static final BlockEntityType<ConnectorBlockEntity> CONNECTOR = register("connector", ConnectorBlockEntity::new, ModBlocks.CONNECTOR);
@@ -122,19 +128,20 @@ public final class ModBlockEntities {
 	// Outils de vaisseau (P9, lot 3).
 	/** Commun aux trois outils : le type (foreuse, soudeuse, meuleuse) se déduit du bloc. */
 	public static final BlockEntityType<ShipToolBlockEntity> SHIP_TOOL = register("ship_tool", ShipToolBlockEntity::new,
-		ModBlocks.SHIP_DRILL, ModBlocks.SHIP_WELDER, ModBlocks.SHIP_GRINDER);
+		ModBlocks.SHIP_DRILL, ModBlocks.SHIP_DRILL_1X1X3, ModBlocks.SHIP_WELDER, ModBlocks.SHIP_WELDER_1X1X2, ModBlocks.SHIP_GRINDER,
+		ModBlocks.SHIP_GRINDER_1X1X2);
 	// Projecteur de plans (P9, lot 5).
 	public static final BlockEntityType<ProjectorBlockEntity> PROJECTOR = register("projector", ProjectorBlockEntity::new, ModBlocks.PROJECTOR);
 	// Armes (P9, lot 4).
 	/** Commun aux armes fixes : le type (gatling, lance-missiles) se déduit du bloc. */
 	public static final BlockEntityType<WeaponBlockEntity> WEAPON = register("weapon", WeaponBlockEntity::new, ModBlocks.GATLING_GUN,
-		ModBlocks.MISSILE_LAUNCHER);
-	public static final BlockEntityType<TurretBlockEntity> TURRET = register("turret", TurretBlockEntity::new, ModBlocks.GATLING_TURRET,
-		ModBlocks.MISSILE_TURRET);
+		ModBlocks.MISSILE_LAUNCHER, ModBlocks.MISSILE_LAUNCHER_1X1X2);
+	public static final BlockEntityType<TurretBlockEntity> TURRET = register("turret", TurretBlockEntity::new,
+		ModBlocks.GATLING_TURRET, ModBlocks.GATLING_TURRET_3X3X3, ModBlocks.MISSILE_TURRET, ModBlocks.MISSILE_TURRET_3X3X3);
 
 	// Sous-grilles mécaniques (P9, lot 1) : une block entity commune aux trois bases (la nature se déduit du bloc).
 	public static final BlockEntityType<JointBaseBlockEntity> JOINT_BASE = register("joint_base", JointBaseBlockEntity::new,
-		ModBlocks.ROTOR, ModBlocks.HINGE, ModBlocks.PISTON);
+		ModBlocks.ROTOR, ModBlocks.HINGE, ModBlocks.PISTON, ModBlocks.PISTON_1X1X2);
 
 	// Roues (WHEELS_DESIGN, lot R1) : une block entity commune aux trois tailles (la taille se déduit du bloc).
 	public static final BlockEntityType<WheelSuspensionBlockEntity> WHEEL_SUSPENSION = register("wheel_suspension",
@@ -143,12 +150,21 @@ public final class ModBlockEntities {
 	// Bloc programmable (P9, lot 6).
 	public static final BlockEntityType<ProgrammableBlockEntity> PROGRAMMABLE_BLOCK = register("programmable_block", ProgrammableBlockEntity::new,
 		ModBlocks.PROGRAMMABLE_BLOCK);
+	/** Commun aux trois écrans : la taille se déduit du bloc, et {@code blocks("screen")} les trouve tous. */
+	public static final BlockEntityType<TextScreenBlockEntity> SCREEN = register("screen", TextScreenBlockEntity::new, ModBlocks.SCREEN_1X1,
+		ModBlocks.SCREEN_2X1, ModBlocks.SCREEN_3X2);
 
 	// Commande à distance et caméra (REMOTE_CONTROL_DESIGN, lot 1). La commande est un poste de pilotage (sous-classe de
 	// CockpitBlockEntity), d'un type à elle : elle garde la marche/arrêt que le type COCKPIT n'a pas.
 	public static final BlockEntityType<RemoteControlBlockEntity> REMOTE_CONTROL = register("remote_control", RemoteControlBlockEntity::new,
 		ModBlocks.REMOTE_CONTROL);
 	public static final BlockEntityType<CameraBlockEntity> CAMERA = register("camera", CameraBlockEntity::new, ModBlocks.CAMERA);
+
+	// Bouclier et champ de force (SHIELD_FIELD_DESIGN).
+	public static final BlockEntityType<ShieldGeneratorBlockEntity> SHIELD_GENERATOR = register("shield_generator",
+		ShieldGeneratorBlockEntity::new, ModBlocks.SHIELD_GENERATOR);
+	public static final BlockEntityType<ForceFieldFrameBlockEntity> FORCE_FIELD_FRAME = register("force_field_frame",
+		ForceFieldFrameBlockEntity::new, ModBlocks.FORCE_FIELD_FRAME);
 
 	private ModBlockEntities() {
 	}

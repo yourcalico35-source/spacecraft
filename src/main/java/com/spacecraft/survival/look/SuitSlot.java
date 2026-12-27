@@ -8,8 +8,8 @@ import net.minecraft.network.chat.Component;
  * du réseau : ajouter à la fin, ne jamais réordonner.
  */
 public enum SuitSlot {
-	/** L'addon SpaceCraft Suit avait un quinzième casque (numéro 14), non repris : une tenue qui le portait retrouve le numéro 0. */
-	HELMET(14, false),
+	/** Le quinzième (numéro 14, comme dans l'addon SpaceCraft Suit) se replie plaque par plaque au lieu de relever une visière. */
+	HELMET(15, false),
 	TORSO(12, false),
 	RIGHT_ARM(12, false),
 	LEFT_ARM(12, false),

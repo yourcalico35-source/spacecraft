@@ -33,7 +33,7 @@ public final class ShipMoveValidator {
 	 */
 	public static boolean claim(ShipBlockStorage storage, AABB localBounds, AABB box, Vec3 claimedEyeWorld, Vec3 serverEyeWorld,
 		double pointSpeedPerTick, boolean flying) {
-		if (!box.intersects(localBounds.inflate(1.0)) || !ShipLocalCollider.isFree(storage, box)) {
+		if (!box.intersects(localBounds.inflate(flying ? AttachSettings.flightClaimMargin : 1.0)) || !ShipLocalCollider.isFree(storage, box)) {
 			return false;
 		}
 		if (!flying && ShipLocalCollider.supportDistance(storage, box, 3.0) >= 3.0) {
@@ -41,6 +41,15 @@ public final class ShipMoveValidator {
 		}
 		double tolerance = AttachSettings.attachContinuity + 2.0 * pointSpeedPerTick;
 		return claimedEyeWorld.distanceToSqr(serverEyeWorld) <= tolerance * tolerance;
+	}
+
+	/**
+	 * Un pas annoncé de {@code from} à {@code to} peut-il suivre un report du mouvement du vaisseau ({@link TerrainBody#carry}) ? Plus loin
+	 * que ce report et le plus long des pas réunis, il sera refusé de toute façon : le report n'est pas calculé.
+	 */
+	public static boolean inReach(Vec3 from, Vec3 to) {
+		double max = AttachSettings.terrainCarryLimit + AttachSettings.terrainPush + 5.0 * AttachSettings.maxStepPerTick;
+		return from.distanceToSqr(to) <= max * max;
 	}
 
 	/** Pas local contre les seuls blocs du vaisseau (voir l'autre surcharge). */
@@ -66,8 +75,7 @@ public final class ShipMoveValidator {
 	 * Sans contrôle des déplacements (solo), comme avant l'audit : rejeu depuis une boîte libre à la pose du pas, rien depuis une
 	 * boîte enfoncée.
 	 *
-	 * @param world          formes des blocs du monde dans le repère local, à la pose que voyait le client
-	 *                       ({@link ShipWorldShapes}), ou null
+	 * @param world          blocs du monde autour du corps, à la pose que voyait le client ({@link ShipWorldShapes}), ou null
 	 * @param startWorld     les mêmes, à la pose du dernier pas accepté, ou null
 	 * @param contactHeight  hauteur de la boîte pour le test de nouveau contact (accroupi annoncé par le client : sa pose précède
 	 *                       d'un tick celle que connaît le serveur)

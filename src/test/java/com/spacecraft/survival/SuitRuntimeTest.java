@@ -39,6 +39,44 @@ class SuitRuntimeTest {
 		assertEquals(3750.0, hoverTicks, 1.0e-6);
 	}
 
+	/** Audit de la 0.3.0, fiche 50 : la poussée observée au-delà de la poussée annoncée est payée, jamais celle d'un client honnête. */
+	@Test
+	void observedThrustIsPaidOnlyBeyondTheTolerance() {
+		SuitRuntime honest = new SuitRuntime(SuitState.full());
+		for (int tick = 0; tick < 1000; tick++) {
+			// Trois paquets groupés puis deux ticks vides : l'annonce est payée à chaque tick du serveur.
+			for (int i = 0; tick % 3 == 0 && i < 3; i++) {
+				honest.oweThrust(0.97);
+			}
+			honest.burnJetpack(1.0);
+			honest.settleThrust(1.0);
+		}
+		assertEquals(100.0 - 40.0, honest.hydrogen(), 1.0e-9, "client honnête : rien de plus que son annonce");
+
+		SuitRuntime silent = new SuitRuntime(SuitState.full());
+		for (int tick = 0; tick < 1000; tick++) {
+			silent.oweThrust(1.0);
+			silent.settleThrust(0.0);
+		}
+		assertEquals(100.0 - 40.0, silent.hydrogen(), SuitSettings.driftThrustTolerance * SuitSettings.jetpackHydrogenPerTick + 1.0e-9,
+			"poussée tue : payée quand même");
+	}
+
+	@Test
+	void thrustOnAnEmptyTankIsOwedUntilTheNextRefill() {
+		SuitRuntime runtime = new SuitRuntime(SuitState.full());
+		runtime.setHydrogen(0.0);
+		for (int tick = 0; tick < 100; tick++) {
+			runtime.oweThrust(1.0);
+			runtime.settleThrust(0.0);
+		}
+		assertEquals(SuitSettings.driftThrustDebt, runtime.thrustOwed(), 1.0e-9, "dette bornée");
+		runtime.setHydrogen(10.0);
+		runtime.settleThrust(0.0);
+		assertEquals(10.0 - SuitSettings.driftThrustDebt * SuitSettings.jetpackHydrogenPerTick, runtime.hydrogen(), 1.0e-9);
+		assertEquals(0.0, runtime.thrustOwed(), 1.0e-9);
+	}
+
 	@Test
 	void chargesAreBoundedAndReportWhatWasAccepted() {
 		SuitRuntime runtime = new SuitRuntime(new SuitState(0.9F, 95.0F, 40.0F, (byte) 0, (byte) 0, 0));

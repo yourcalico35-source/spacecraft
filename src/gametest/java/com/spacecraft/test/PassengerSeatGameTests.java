@@ -491,7 +491,7 @@ public class PassengerSeatGameTests {
 		for (Vec3 kept : List.of(new Vec3(8, 6, 7), new Vec3(8, 9, 13), new Vec3(8, 14, 13), new Vec3(2, 9, 6), new Vec3(14, 9, 6))) {
 			helper.assertTrue(solid(northPilot, kept) && solid(northPassenger, kept), "pièce du siège absente en " + kept);
 		}
-		for (Vec3 control : List.of(new Vec3(3, 11, 5), new Vec3(13, 11, 5), new Vec3(2.5, 13, 9), new Vec3(13.5, 13, 9))) {
+		for (Vec3 control : List.of(new Vec3(3, 11, 5), new Vec3(13, 11, 5), new Vec3(2, 14, 3), new Vec3(14, 14, 3))) {
 			helper.assertTrue(solid(northPilot, control), "commande du siège de pilotage absente en " + control);
 			helper.assertTrue(!solid(northPassenger, control), "commande encore dans la forme du siège passager en " + control);
 		}

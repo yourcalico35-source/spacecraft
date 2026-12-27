@@ -2,9 +2,12 @@ package com.spacecraft.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.ArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.spacecraft.content.blockentity.life.GasTankBlockEntity;
+import com.spacecraft.core.GasFormat;
 import com.spacecraft.grid.gas.GasNode;
 import com.spacecraft.grid.gas.GasType;
 import com.spacecraft.ship.ShipEntity;
@@ -14,6 +17,7 @@ import com.spacecraft.survival.SuitRuntime;
 import com.spacecraft.survival.SuitService;
 import com.spacecraft.survival.SuitSettings;
 import com.spacecraft.survival.SuitState;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
@@ -25,7 +29,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -34,12 +41,17 @@ import org.jspecify.annotations.Nullable;
  * <ul>
  *   <li>{@code /spacecraft suit [cibles] info|fill|empty|set <energy|oxygen|hydrogen> <valeur>|toggle <helmet|jetpack|dampeners>}
  *       (énergie en fraction de 0 à 1, gaz en litres) ;</li>
- *   <li>{@code /spacecraft gas set <x y z> <litres>} : contenu d'un réservoir (ou d'un tampon) du monde ou d'un vaisseau.</li>
+ *   <li>{@code /spacecraft gas set <x y z> <litres>} : contenu d'un réservoir (ou d'un tampon) du monde ou d'un vaisseau ;</li>
+ *   <li>{@code /spacecraft gas fill <oxygen|hydrogen> [rayon]} : remplit les réservoirs de ce gaz autour de la source.</li>
  * </ul>
  * Le nœud {@code spacecraft} est partagé : la restriction porte sur les nœuds {@code suit} et {@code gas} (voir
  * {@link ShipCommands}).
  */
 public final class SurvivalCommands {
+	/** Rayon de {@code gas fill}, en blocs : par défaut et au plus. */
+	private static final int FILL_RADIUS = 16;
+	private static final int MAX_FILL_RADIUS = 128;
+
 	private SurvivalCommands() {
 	}
 
@@ -55,10 +67,17 @@ public final class SurvivalCommands {
 				.then(suitActions(Commands.argument("targets", EntityArgument.players()), context -> EntityArgument.getPlayers(context, "targets"))))
 			.then(Commands.literal("gas")
 				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.then(fillGas(GasType.OXYGEN, fillGas(GasType.HYDROGEN, Commands.literal("fill"))))
 				.then(Commands.literal("set")
 					.then(Commands.argument("pos", BlockPosArgument.blockPos())
 						.then(Commands.argument("litres", DoubleArgumentType.doubleArg(0.0))
 							.executes(c -> setGas(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "pos"), DoubleArgumentType.getDouble(c, "litres"))))))));
+	}
+
+	private static <T extends ArgumentBuilder<CommandSourceStack, T>> T fillGas(GasType type, T node) {
+		return node.then(Commands.literal(type.id()).executes(c -> fillTanks(c.getSource(), type, FILL_RADIUS))
+			.then(Commands.argument("radius", IntegerArgumentType.integer(1, MAX_FILL_RADIUS))
+				.executes(c -> fillTanks(c.getSource(), type, IntegerArgumentType.getInteger(c, "radius")))));
 	}
 
 	private static <T extends ArgumentBuilder<CommandSourceStack, T>> T suitActions(T node, Targets targets) {
@@ -141,6 +160,61 @@ public final class SurvivalCommands {
 		source.sendSuccess(() -> Component.translatable("command.spacecraft.gas.set", pos.getX(), pos.getY(), pos.getZ(),
 			String.format(Locale.ROOT, "%.0f", litres)), true);
 		return 1;
+	}
+
+	/**
+	 * Remplit les réservoirs de {@code type} dont le centre est à {@code radius} blocs au plus de la source : ceux du monde, dans
+	 * les chunks chargés, et ceux des vaisseaux. Un réservoir arrêté est rempli aussi ; un réservoir en construction est laissé.
+	 *
+	 * @return nombre de réservoirs pleins à la fin
+	 */
+	private static int fillTanks(CommandSourceStack source, GasType type, int radius) {
+		ServerLevel level = source.getLevel();
+		Vec3 center = source.getPosition();
+		double maxDistanceSqr = (double) radius * radius;
+		List<GasTankBlockEntity> tanks = new ArrayList<>();
+		ChunkPos.rangeClosed(ChunkPos.containing(BlockPos.containing(center)), (radius >> 4) + 1).forEach(pos -> {
+			LevelChunk chunk = level.getChunkSource().getChunkNow(pos.x(), pos.z());
+			if (chunk == null) {
+				return;
+			}
+			for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {
+				if (blockEntity instanceof GasTankBlockEntity tank
+					&& Vec3.atCenterOf(tank.getBlockPos()).distanceToSqr(center) <= maxDistanceSqr) {
+					tanks.add(tank);
+				}
+			}
+		});
+		for (ShipEntity ship : ShipManager.get(level).intersecting(AABB.ofSize(center, 2.0 * radius, 2.0 * radius, 2.0 * radius))) {
+			ShipBlockEntityHost host = ship.blockEntityHost();
+			if (ship.isRemoved() || host == null) {
+				continue;
+			}
+			for (BlockEntity blockEntity : host.blockEntities()) {
+				if (blockEntity instanceof GasTankBlockEntity tank
+					&& ship.getTransform().toWorld(Vec3.atCenterOf(tank.getBlockPos())).distanceToSqr(center) <= maxDistanceSqr) {
+					tanks.add(tank);
+				}
+			}
+		}
+		int filled = 0;
+		double added = 0.0;
+		for (GasTankBlockEntity tank : tanks) {
+			if (tank.gas() == type && tank.isFunctional()) {
+				added += tank.capacity() - tank.litres();
+				tank.setGasAmount(type, tank.capacity());
+				filled++;
+			}
+		}
+		Component gas = Component.translatable("gas.spacecraft." + type.id());
+		if (filled == 0) {
+			source.sendFailure(Component.translatable("command.spacecraft.gas.fill_none", gas, radius));
+			return 0;
+		}
+		int count = filled;
+		String litres = GasFormat.litres(added);
+		source.sendSuccess(() -> Component.translatable("command.spacecraft.gas.fill", gas, count, radius, litres), true);
+		return filled;
 	}
 
 	/** Nœud de gaz du monde à cette position, sinon celui du bloc de vaisseau qui l'occupe. */

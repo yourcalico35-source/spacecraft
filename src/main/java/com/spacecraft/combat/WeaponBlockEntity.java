@@ -47,7 +47,7 @@ public class WeaponBlockEntity extends AbstractWeaponBlockEntity implements Equi
 	private boolean pendingOnce;
 
 	public WeaponBlockEntity(BlockPos pos, BlockState state) {
-		this(pos, state, state.getBlock() instanceof WeaponBlock block ? block.kind() : WeaponKind.GATLING);
+		this(pos, state, state.getBlock() instanceof WeaponHolder block ? block.kind() : WeaponKind.GATLING);
 	}
 
 	private WeaponBlockEntity(BlockPos pos, BlockState state, WeaponKind kind) {

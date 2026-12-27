@@ -1,20 +1,19 @@
 {
   "parent": "spacecraft:block/template_small_reactor_111_active_true",
   "textures": {
-    "casing": "spacecraft:block/small_reactor_casing",
     "common": "spacecraft:block/machine_parts",
-    "console": "spacecraft:block/small_reactor_console",
+    "core": "spacecraft:block/small_reactor_core",
+    "desk": "spacecraft:block/small_reactor_desk",
     "frame": "spacecraft:block/machine_frame",
+    "gear": "spacecraft:block/small_reactor_gear",
     "panel": "spacecraft:block/machine_panel",
     "panel_port": "spacecraft:block/machine_panel_port",
-    "particle": "spacecraft:block/small_reactor_casing",
+    "particle": "spacecraft:block/se_plate",
     "se_chrome": "spacecraft:block/se_chrome",
     "se_copper": "spacecraft:block/se_copper",
     "se_dark": "spacecraft:block/se_dark",
     "se_plate": "spacecraft:block/se_plate",
     "se_port": "spacecraft:block/se_port",
-    "se_vent": "spacecraft:block/se_vent",
-    "uranium": "spacecraft:block/small_reactor_uranium",
-    "vessel": "spacecraft:block/small_reactor_vessel"
+    "se_vent": "spacecraft:block/se_vent"
   }
 }

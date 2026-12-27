@@ -11,6 +11,7 @@ import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
 import com.spacecraft.grid.power.PowerRatings;
 import com.spacecraft.network.payload.ConstructionShortcutPayload;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.ship.physics.BlockMass;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -30,7 +31,6 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
@@ -577,7 +577,7 @@ public final class ConstructionPaletteScreen extends Screen {
 
 	private void playClick() {
 		if (minecraft != null) {
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SESound.UI_CLICK.event(), 1.0F));
 		}
 	}
 

@@ -1,0 +1,265 @@
+{
+	"__comment": "Gabarit de la case 000 de advanced_solar_panel_4x2x1, découpé par tools/multicell_models.py split depuis tools/maquettes/advanced_solar_panel_4x2x1.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#cells"
+	},
+	"elements": [
+		{
+			"name": "envers [000]",
+			"from": [
+				0,
+				0,
+				1.5
+			],
+			"to": [
+				16,
+				16,
+				2.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "module 1 [000]",
+			"from": [
+				2,
+				2,
+				0.75
+			],
+			"to": [
+				16,
+				16,
+				1.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						14,
+						14
+					],
+					"texture": "#cells"
+				}
+			}
+		},
+		{
+			"name": "cadre, rive 1 [000]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				2,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						2.5,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						2.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						13.5,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "cadre, montant 1 [000]",
+			"from": [
+				0,
+				2,
+				0
+			],
+			"to": [
+				2,
+				16,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						0,
+						16,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						13.5,
+						0,
+						16,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						2.5,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "longeron 1 [000]",
+			"from": [
+				2,
+				6,
+				2.5
+			],
+			"to": [
+				16,
+				9,
+				5.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2,
+						7,
+						16,
+						10
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						2.5,
+						7,
+						5.5,
+						10
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						2,
+						2.5,
+						16,
+						5.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						2,
+						10.5,
+						16,
+						13.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "contrefiche [7.5] 1 [000]",
+			"from": [
+				3.8376,
+				6.75,
+				8.425
+			],
+			"to": [
+				19.3624,
+				8.25,
+				9.925
+			],
+			"rotation": {
+				"origin": [
+					11.6,
+					7.5,
+					9.175
+				],
+				"axis": "y",
+				"angle": -39.3803
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						7.75,
+						15.5248,
+						9.25
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						0.4752,
+						7.75,
+						16,
+						9.25
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						0.4752,
+						8.425,
+						16,
+						9.925
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						0.4752,
+						6.075,
+						16,
+						7.575
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		}
+	]
+}

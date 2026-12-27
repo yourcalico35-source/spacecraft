@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
  * Émetteur GPS (balise ou antenne, P6B_DESIGN §7.2) : orientable ; clic droit : son menu (nom, portée, marche). Un
  * émetteur alimenté s'affiche dans le HUD des joueurs dans sa portée, avec son nom et sa distance.
  */
-public class TransmitterBlock extends SEEntityBlock implements FacingRollBlock {
+public class TransmitterBlock extends SEEntityBlock implements FacingRollBlock, Transmitter {
 	private final TransmitterKind kind;
 	private final MapCodec<TransmitterBlock> codec;
 
@@ -27,6 +27,7 @@ public class TransmitterBlock extends SEEntityBlock implements FacingRollBlock {
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 
+	@Override
 	public TransmitterKind kind() {
 		return kind;
 	}

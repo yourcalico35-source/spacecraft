@@ -1,0 +1,13 @@
+{
+  "parent": "spacecraft:block/template_gatling_turret_head_yaw",
+  "textures": {
+    "barrel": "spacecraft:block/gatling_turret_head_barrel",
+    "breech": "spacecraft:block/gatling_turret_head_breech",
+    "particle": "spacecraft:block/se_plate",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_hazard": "spacecraft:block/se_hazard",
+    "se_plate": "spacecraft:block/se_plate",
+    "yoke": "spacecraft:block/gatling_turret_head_yoke"
+  }
+}

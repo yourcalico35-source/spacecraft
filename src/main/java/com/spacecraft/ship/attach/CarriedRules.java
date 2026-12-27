@@ -2,7 +2,6 @@ package com.spacecraft.ship.attach;
 
 import com.spacecraft.registry.ModTags;
 import com.spacecraft.ship.ShipEntity;
-import com.spacecraft.ship.dock.ConnectorEject;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -88,7 +87,7 @@ public final class CarriedRules {
 
 	/**
 	 * Règle d'état (pure) : une entité d'un genre embarquable l'est si elle est vivante, n'est ni passager ni monture
-	 * portant un passager, a une physique, et n'est pas exclue (tag {@code not_carriable}, objet tout juste éjecté par un connecteur).
+	 * portant un passager, a une physique, et n'est pas exclue (tag {@code not_carriable}).
 	 */
 	public static boolean eligible(Kind kind, boolean alive, boolean passenger, boolean carriesPassenger, boolean noPhysics, boolean tagged) {
 		return kind != Kind.NONE && alive && !passenger && !carriesPassenger && !noPhysics && !tagged;
@@ -101,8 +100,7 @@ public final class CarriedRules {
 			return kind;
 		}
 		boolean alive = entity.isAlive() && !(entity instanceof LivingEntity living && living.isDeadOrDying());
-		// Objet tout juste éjecté par un connecteur (mode Éjecter) : laissé derrière, comme une entité du tag not_carriable.
-		boolean excluded = entity.is(ModTags.NOT_CARRIABLE) || ConnectorEject.freshlyEjected(entity);
-		return eligible(kind, alive, entity.isPassenger(), entity.isVehicle(), entity.noPhysics, excluded) ? kind : Kind.NONE;
+		return eligible(kind, alive, entity.isPassenger(), entity.isVehicle(), entity.noPhysics, entity.is(ModTags.NOT_CARRIABLE)) ? kind
+			: Kind.NONE;
 	}
 }

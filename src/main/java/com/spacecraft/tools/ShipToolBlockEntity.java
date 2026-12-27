@@ -117,6 +117,14 @@ public class ShipToolBlockEntity extends SEBlockEntity implements PowerConsumer,
 	private final Set<BlockPos> refused = new HashSet<>();
 	/** Accords des protections : (tick << 1) | permis, valables {@value #APPROVAL_TICKS} ticks. */
 	private final Map<TargetKey, Long> approvals = new HashMap<>();
+	/** Case projetée refusée (place prise, tête refusée) : tick du prochain essai, et raison à montrer jusque-là. */
+	private record Refusal(long retry, ShipToolStatus reason) {
+	}
+
+	/** Soudeuse : cases projetées refusées, réessayées après {@link ShipToolSettings#obstructedRetryInterval} ticks. */
+	private final Map<TargetKey, Refusal> refusals = new HashMap<>();
+	/** Soudeuse : première case de partie mobile restée sans examen, faute de budget ({@link ShipToolSettings#maxObstructed}), ou null. */
+	@Nullable TargetKey resume;
 	private @Nullable FakePlayer agent;
 	private String agentGridName = "";
 	/**
@@ -131,7 +139,7 @@ public class ShipToolBlockEntity extends SEBlockEntity implements PowerConsumer,
 	}
 
 	public ShipToolKind kind() {
-		return getBlockState().getBlock() instanceof ShipToolBlock tool ? tool.kind() : ShipToolKind.DRILL;
+		return getBlockState().getBlock() instanceof ShipToolHolder tool ? tool.kind() : ShipToolKind.DRILL;
 	}
 
 	/** Face de travail, en coordonnées de grille. */
@@ -286,6 +294,8 @@ public class ShipToolBlockEntity extends SEBlockEntity implements PowerConsumer,
 		drillHeldState = null;
 		refused.clear();
 		approvals.clear();
+		refusals.clear();
+		resume = null;
 		agent = null;
 	}
 
@@ -357,6 +367,27 @@ public class ShipToolBlockEntity extends SEBlockEntity implements PowerConsumer,
 		}
 		long now = level == null ? 0L : level.getGameTime();
 		approvals.put(key, (now << 1) | (allowed ? 1L : 0L));
+	}
+
+	/** Raison pour laquelle cette case vient d'être refusée, à ne pas réessayer encore ; null : à essayer. */
+	@Nullable ShipToolStatus refusal(TargetKey key) {
+		Refusal refusal = refusals.get(key);
+		if (refusal == null || level == null) {
+			return null;
+		}
+		long wait = refusal.retry() - level.getGameTime();
+		if (wait <= 0 || wait > ShipToolSettings.obstructedRetryInterval) {
+			refusals.remove(key);
+			return null;
+		}
+		return refusal.reason();
+	}
+
+	void refuse(TargetKey key, ShipToolStatus reason) {
+		if (refusals.size() >= ShipToolSettings.maxRememberedTargets) {
+			refusals.clear();
+		}
+		refusals.put(key, new Refusal((level == null ? 0L : level.getGameTime()) + ShipToolSettings.obstructedRetryInterval, reason));
 	}
 
 	// --- Énergie ----------------------------------------------------------------------------------------------

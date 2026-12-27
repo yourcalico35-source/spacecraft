@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Sélection du terminal de grille ({@link TerminalSelection}) : clic simple (ce bloc seul), Ctrl+clic (ajoute ou retire),
  * Maj+clic (plage depuis l'ancre, qui remplace ; Ctrl+Maj l'ajoute), Maj sans ancre affichée, oubli des blocs disparus ou
- * filtrés (sans retour), borne de taille.
+ * filtrés (sans retour), borne de taille, groupe entier.
  */
 class TerminalSelectionTest {
 	/** Liste affichée : six lignes, identifiants 10 à 15 (jamais 0 : « aucune ancre »). */
@@ -161,5 +161,21 @@ class TerminalSelectionTest {
 		TerminalSelection tiny = new TerminalSelection(0);
 		tiny.click(SHOWN, 2, false, false);
 		assertEquals(List.of(12L), picked(tiny), "borne d'au moins un bloc");
+	}
+
+	@Test
+	void selectReplacesWithAWholeGroup() {
+		TerminalSelection selection = new TerminalSelection(3);
+		selection.click(SHOWN, 0, false, false);
+		selection.select(new long[] {11L, 13L, 14L});
+		assertEquals(List.of(11L, 13L, 14L), picked(selection), "le groupe remplace la sélection");
+		assertEquals(11L, selection.anchor(), "sa première ligne devient l'ancre");
+		selection.click(SHOWN, 2, false, true);
+		assertEquals(List.of(11L, 12L), picked(selection), "Maj+clic ensuite : la plage depuis cette ligne");
+		selection.select(SHOWN);
+		assertEquals(List.of(10L, 11L, 12L), picked(selection), "borne de taille");
+		selection.select(new long[0]);
+		assertTrue(selection.isEmpty());
+		assertEquals(0L, selection.anchor());
 	}
 }

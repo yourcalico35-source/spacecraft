@@ -122,8 +122,8 @@ public final class EquipService {
 	}
 
 	/**
-	 * Emplacement {@code equip} {@code slot} de la barre déclenché : équipe (ou range) si sa cible désigne au moins un bloc
-	 * équipable de la construction que l'auteur peut commander ; sinon {@link ActionService.Result#MISSING}.
+	 * Emplacement {@code equip} {@code slot} du poste ({@link CockpitBlockEntity#slotId}) déclenché : équipe (ou range) si sa cible
+	 * désigne au moins un bloc équipable de la construction que l'auteur peut commander ; sinon {@link ActionService.Result#MISSING}.
 	 */
 	public static ActionService.Result toggle(GridContext context, CockpitBlockEntity cockpit, int slot, ActionSlot action, TargetRights rights) {
 		boolean equipped = cockpit.seatControl().equipped() == slot;
@@ -192,14 +192,13 @@ public final class EquipService {
 		if (cockpit == null) {
 			return;
 		}
-		int equipped = cockpit.seatControl().equipped();
-		boolean fire = held && equipped >= 0;
+		boolean fire = held && cockpit.seatControl().equipped() >= 0;
 		if (!fire && cockpit.seatControl().held().isEmpty()) {
 			return;
 		}
 		List<SEBlockEntity> targets = List.of();
 		if (fire) {
-			ActionSlot slot = cockpit.toolbar().get(equipped).orElse(null);
+			ActionSlot slot = cockpit.equippedAction().orElse(null);
 			targets = slot == null || !(context.level() instanceof ServerLevel level) ? List.of()
 				: targets(ConstructResolver.resolve(context), slot.target(), new TargetRights(agent.get(), level));
 		}

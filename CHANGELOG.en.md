@@ -1,5 +1,161 @@
 # Changelog
 
+## SpaceCraft 0.4.0
+
+> **Required update on both sides.** The server and every player must run 0.4.0, otherwise the connection is refused. Remove the old `spacecraft-0.3.0.jar` from your `mods` folder.
+
+### New features
+
+**Eighteen blocks at their Space Engineers size**
+- Blocks you already placed do not change: same size, same contents. Your old blueprints still build the old models.
+- Conveyors connect to the ports drawn on these blocks, and only there. The beacon, the antenna, the solar panels and the landing gear have none.
+- **Large Cargo Container** (3 × 3 × 3): 729 slots instead of 54, in a window that scrolls with the wheel, the bar or the keyboard. More expensive and heavier.
+- **Oxygen and hydrogen tanks** (2 tall): capacity doubled, 40,000 and 100,000 L, for twice the components.
+- **Solar panels** (4 × 2, on legs): same price, and the same output as the old ones in full sun (see Changes). Half in the shade, a panel makes half as much. It faces the sky on the floor, and backs onto the wall on a wall.
+- **O2/H2 Generator** (2 tall), **Hydrogen Engine** and **Piston** (2 long): same price, and the same performance as the old ones. The piston connects to conveyors at the rear.
+- **Beacon** (2 tall), **Antenna** (6 tall, 2 deep) and **Medical Room** (2 × 2): same range and same services, but more expensive and heavier.
+- **Ship Drill** (3 long), **Ship Welder**, **Ship Grinder** and **Missile Launcher** (2 long): they work and fire as before. Conveyors connect to the rear block. The drill and the launcher cost more, and the drill weighs 5 t instead of 2.5 t.
+- **Landing Gear** (3 long, 2 tall): more expensive, and 2 t instead of 0.7 t. It still holds only one thing at a time. Between two ships, **P** picks yours first.
+- **Gatling Turret** and **Missile Turret** (3 × 3 × 3): same damage, fire rate, range and mass, but more expensive. They mount on a floor, a wall or a ceiling. Their head tilts down far enough to hit a monster at their foot. A block right in front of them blocks their fire.
+- Airtightness: the antenna and the turrets seal a hull only from below. The spot in front of the Medical Room's screen lets air through.
+- Programs: counting the items of the Large Cargo Container, or reading its fill level, costs more instructions than for a small one.
+
+**Screens for your programs**
+- Three thin screens (1×1, 2×1 and 3×2) for walls, floors and ceilings. A Programmable Block shows text and bars on them: ore stock, battery charge… Ready-to-copy examples in the README.
+- If the program stops or fails, its last page stays, greyed out, with a banner that says so.
+
+**New detailed models**
+- 24 single-cell blocks (container, connector, gyroscope, joints, suspensions, logic blocks…) and the Assembler get a detailed model. Doors and tubes are repainted.
+- The blocks that were already detailed are redrawn in the same style: cockpit, cabin, seats, Remote Control, Camera, Conveyor Sorter, batteries, Refinery, reactors, Survival Kit and thrusters.
+- The blocks you already placed take the new look. Size, price and connections stay the same.
+
+**Every container from one right-click**
+- **Linked containers:** right-click a cargo container, and a panel on the left shows every container on the same network: touching, joined by tubes, behind a sorter, or aboard a docked ship. Each row gives the name, the most common item and how full it is.
+- Click a row to open that container instead, even far away: no need for the K menu. The stack held on your cursor follows you from one to the next.
+- In multiplayer, containers you are not allowed to open do not appear.
+
+**Ship limit: delete your debris**
+- `/spacecraft ship limit` now shows the ID of every ship and base that counts for you.
+- **New command** `/spacecraft ship limit delete <ID>`: deletes one of your grids forever, even far away. Clicking the ID prepares the command, and you have to confirm.
+- The command first describes what will be lost. If the grid has grown in the meantime, it is described again instead of being deleted.
+- Everything inside is lost and nothing is refunded. Nobody may be aboard, and every functional block must belong to your crew.
+- Around a base, Minecraft blocks (walls, chests and their contents) stay in place.
+
+**Gravity angle**
+- **Gravity Generator:** tilt gravity forward, backward, left or right from its screen. 5° per click, 15° with Shift; at 90° or 180°, it switches to another face without turning the block.
+- An arrow in the world and a sentence on the screen tell where it pulls.
+- Aboard a ship, you stand and walk normally up to 45°. Beyond that, you slide, then fall. Rovers feel a slope.
+- In a station, only the downward share acts; the screen gives the percentage.
+- Generators you already placed do not change.
+
+**Six toolbars per seat**
+- **Ctrl + 1 to 6** switches toolbars whenever you are at the controls: cockpit, pilot seat or remote drone. That makes 54 slots instead of 9. Your current toolbar becomes toolbar 1.
+- Set them up in the K menu, "Toolbar" tab. An equipped weapon or tool stays in hand when you switch toolbars.
+
+**Copy and paste the settings of every block**
+- "Copy" and "Paste" now also work for the Rotor, Hinge, Piston, Timer Block, Sensor, Event Controller, Button Panel, Programmable Block, Projector, Remote Control, Gravity Generator, Beacon and Antenna. Action lists, a program's text and a sorter's item list are copied too.
+- Pasting never starts anything: a joint is locked, a program and a timer are stopped, until you start them again. A sorter or gravity generator that is switched on, or an engaged autopilot, follows its new settings at once; a sorter that was letting nothing through is switched off. A connector's Throw out mode, which destroys items, is not pasted.
+
+**Suits**
+- **Jetpack flight pose:** with or without a suit look, your body leans into its movement, banks in turns and stretches its legs before landing. Everyone sees it. In zero gravity, only the arms and legs move. Based on the SpaceCraft Suit addon by **Maxou**.
+- **Folding helmet**, the fifteenth suit helmet: it folds away plate by plate behind the ears when you open it. Based on the SpaceCraft Suit addon by **Maxou**.
+
+**Conveyor Sorter: blacklist**
+- Two buttons above the sorter's list: "Let through" (only these items pass, as before) or "Block" (everything passes except them). Switching keeps your 18 slots.
+- Assembler requests follow the same rule: a blocked item does not cross the sorter.
+- Sorters you have already placed do not change. Careful: with "Block", an empty list lets everything through.
+- Programs: actions `blacklist_on`, `blacklist_off`, `blacklist_toggle` and property `blacklist`.
+
+**Crafting table and furnaces aboard**
+- Minecraft's Crafting Table, Furnace, Blast Furnace and Smoker can be placed on a ship, open with a right-click there, and leave with it when you assemble.
+- Furnaces smelt as they do on the ground, in flight or parked: same recipes, fuels, times and experience. They do not connect to conveyors or power.
+- In multiplayer, only the ship's owner, their team and operators can open its furnaces. The Crafting Table is open to everyone.
+- A Crafting Table or furnace placed against a base, or against a ship about to be assembled, is now part of it, like planks or a barrel. Leave a block of air to keep it separate.
+- A lone machine with a Crafting Table or furnace against it therefore counts as a base towards the ship and base limit. In multiplayer, a furnace placed against the ship by a player outside your team makes assembly fail.
+- A tilted ship cannot be disassembled if the front of a furnace points up or down: level it first.
+
+**Shield and force fields**, based on the addon by **Maxou**
+- **Shield Generator:** place it on a ship and it takes shots, blasts and crashes instead of the hull. The bigger the ship, the larger its reserve and the more power it uses. It also covers whatever your rotors, hinges and pistons carry, but not a docked ship.
+- Above half of its reserve it stops everything; below that, less and less. Once drained, it breaks and comes back 20 seconds later. Its reserve is shown at the pilot seat.
+- **Force Field Frame:** place it all around an opening, and a veil holds the air and water in. Players, creatures, items, shots and ships go through: it is not a door. One click turns it on or off. Without power, it holds for 3 seconds.
+- **Sounds of their own**, heavy and dull, instead of the addon's: the shield rises, takes hits, breaks and hums; the veil turns on, turns off and answers whatever goes through it. Even in a big fight, they do not drown out the other sounds.
+- Did you use the addon? Remove its jar: your blocks are converted when the world loads. Back up your world first.
+
+**K menu: control several blocks**
+- With several blocks selected (Shift+click, Ctrl+click): **"Switch all on"** and **"Switch all off"**, with the number of blocks that are on. Handy to cut all your thrusters.
+- The actions they share are there too: lock connectors, open doors… One click applies to all of them.
+- **Select a whole group**: click its name when the menu opens, or Shift+click its tag.
+- Action names are shown in full, and blocks with many actions, such as suspensions, now show them all: scroll with the mouse wheel.
+- Very large builds: the list stops at 1,024 blocks, and an admin can now raise it up to 4,000: `/spacecraft config terminal.max_blocks 4000`.
+
+**Sounds and refining**
+- **New sounds:** placing, dismantling, hitting or walking on a block from the mod now sounds heavy and muted, depending on its material (ores are unchanged). Doors, buttons, tools, weapons, explosions, reactors and screens also have their own sounds instead of Minecraft's.
+- The refinery and the survival kit now refine raw ore blocks: the mod's own and Minecraft's Blocks of Raw Iron, Gold and Copper. A block gives as much as its 9 raw ores and takes 9 times as long. The machines also pull them from containers linked by conveyors, just like ores.
+
+### Changes
+
+- **Lower power output**, for blocks already placed too: Solar Panel 20 kW (was 40), Advanced Solar Panel 40 kW (was 100), Hydrogen Engine 500 kW (was 1 MW), Small Reactor 1 MW (was 1.5), Large Reactor 5 MW (was 12). At full power, a uranium ingot lasts 5 minutes in the Small Reactor and 1 minute in the Large one. Batteries do not change. Check your large ships before taking off.
+- The detailed blocks let light through: a base closed off by connectors or air vents is no longer pitch black inside. Its airtightness does not change.
+- The Programmable Block, Timer Block, Event Controller, Button Panel and Projector are placed upright, facing you, even when you aim at the floor or the ceiling. The construction tool still rotates them every way.
+- The solid shape of the two seats and the camera follows their new design: you no longer bump into them in quite the same places.
+- All turrets, old ones included, aim at the upper body of a monster too low to be aimed at in the middle. They leave a target out of reach as soon as another one can be hit.
+- **Turrets: "Target mobs" button**, in each turret's screen. Set to No, it stops shooting at monsters and only aims at the players or ships you allowed. Turrets you already placed keep targeting monsters until you change it. "Target ships" moves to the second page of the settings.
+- Guided missiles now lead a running player instead of aiming at where they stand.
+- **Programmable Block:** the mouse wheel scrolls the program, and Shift + wheel moves it sideways.
+- **Operators**: `/spacecraft gas fill hydrogen 20` fills every hydrogen tank within 20 blocks of you, on the ground and on ships (`oxygen` for oxygen).
+- **Space:** the Sun is now a cube of lava ringed with flames. It lights the Earth with a slightly warm light, stronger on the faces turned toward it, without changing the colors of the map; the far side stays in the night.
+- **Blueprints, rotors, hinges and pistons:** a blueprint now keeps what a ship's joints carry, and the projector builds it. The arm is first shown in grey. Weld the base, then the head, in blue in front of it: the arm's hologram moves onto it, follows it as it moves, and is built with the hand welder or ship welders. This also works for a joint mounted on another one. The projector screen tells you how many parts are waiting for their heads. Copy your old blueprints again to add the arms. In creative, `/blueprint print` places them with the ship.
+- **Blueprint preview:** the model now shows the arms too, and the block list counts them. Hover over the number of blocks to see the components needed to weld the whole blueprint.
+- **Projector, layers shared by everyone:** when a player changes the layer shown, it changes for everyone who sees the projection, and for those who arrive later. You need the right to build with that projector. The layer is kept in the save, and when the base becomes a ship.
+- **Connector in Throw out mode: what it throws out is now destroyed**, nothing can be recovered. The K menu and the settings screen say so. A few items come out of the port as an animation and nothing is left on the ground: the server has less to do, and there is no longer a limit on stacks in front of the port.
+- **Throw out is 20 times faster:** 1,280 items per second instead of 64. A full Large Cargo Container empties in under 40 seconds. The Conveyor Sorter keeps up with it towards a connector in Throw out mode, and keeps its own speed towards containers.
+- **Servers:** the `connectors.eject_items_per_second` setting now defaults to 1,280. A server that had 64, the old default, moves to 1,280; to keep 64, set it again after the update. Any other value you chose is kept.
+- **Throw out waits when in doubt**, and the K menu says why: for 3 seconds after the mode is chosen, while a linked cargo container is damaged or unfinished, and while part of the build is not loaded. It never destroys what a docked ship holds or pushes, nor the other way round. In multiplayer, a connector without an owner no longer throws out anything that belongs to a player.
+
+### Fixes
+
+- **F5 camera of a large ship:** it no longer goes through rock and stops in front of it. It also stays on the player's side when the ship's center is inside rock, and in front of the wall in the Nether. At altitude and in space, the camera distance is unchanged; near the ground, a large ship may get a shorter one, especially with a low render distance.
+- **Suffocating in your own ship:** coming back aboard with `/home`, reconnecting, respawning or being detached in a ship that has moved, turned or tilted a little no longer suffocates you. The server puts you back at the nearest free spot, aboard your ship or one of your crew's, or outside for a stranger's; in space or without air, it sends you back where you came from instead, if that spot is safe. If you are already pinned under your ship, a `/home` aboard gets you out. In singleplayer, teleporting inside a tilted ship no longer drops you through its floor, and a teleport just as you step aboard is no longer undone. A ship that lands on you still crushes you, except with weapons off (see Multiplayer). The server log now writes one line for each suffocation death, with its cause.
+- **You no longer pass through blocks near a ship:** next to or aboard a ship that is tilted, moving or turning, the ground and walls always stop you. Standing on the ground near a large ship, your view stays level. When your ship carries you against rock, even tilted, the rock holds you aboard and you slide back along the deck; with no room between the two, it still crushes you.
+- **Doors on a tilted ship:** in space, with the jetpack or in creative flight, you can enter and leave through a door, hatch or hole at any tilt. Before, you got stuck in front of the open door, or suffocated on the way out. In creative flight, your view now turns smoothly when you board a tilted ship, and brushing its hull no longer stops the flight.
+- **Ladders and ramps:** climbing down a ladder aboard a ship no longer hurts you. You can walk onto a tilted ship from its low edge, in multiplayer too, without losing health.
+- A ship travelling from Earth to space, or from one slice of space to another, no longer arrives inside another ship whose area had not finished loading: it waits a moment, then appears beside it.
+- **Airtightness:** two armor or window half-faces that complete each other now seal a room, like Minecraft slabs do. A half-block ledge against the edge of a half-block ceiling, or two slopes head to tail, no longer leak. Nothing to rebuild: a room that was airtight stays airtight, with its oxygen.
+- **Finding a leak:** `/spacecraft pressure debug on` shows the breach through walls, with its position, and `/spacecraft pressure info` names the block where the air escapes.
+- **Advanced Battery:** its screen finally shows its real power, 16 MW out and 8 MW in. It stopped at 3.28 MW, although the battery did supply 16 MW.
+- **K menu:** closing a screen just as a block opens from the list no longer leaves a frozen screen.
+- **Hinges:** a detached hinge head attaches to its base again, like a rotor or piston head. If it is bent, it keeps its angle, and a new head turns to the same side as the old one, even if turning back into blocks or a merge rotated the hinge. To detach a head without the base taking it back, turn off the base's automatic head first.
+- **Rotors, hinges and pistons:** if a head can't be added because the one in front belongs to another player, the message now says so instead of "the space is taken". The reason for a refusal no longer stays on the base's screen forever.
+- **Projector:** the hand welder and ship welders no longer start blocks in a hidden layer. Set the projector back to "All" to let them do the rest. A block already started can be finished and repaired anywhere.
+- **Blueprint preview:** clicking between the window and the preview, or releasing the button there, no longer throws the stack held on your cursor.
+
+**Multiplayer**
+- While weapons are off, crashes, flames and explosions spare non-allied players, their ships and their bases. The autopilot's "Attack" is then refused.
+- **With weapons off in multiplayer, being crushed under a hull now spares other players too:** pinned under the ship of a player who is not your ally, you no longer lose health, and after three seconds the server puts you beside it if there is a free spot on your side. Your own ship, an ally's, a wreck with no owner, singleplayer and servers with weapons on are unchanged.
+- Hydrogen and oxygen from a base or ship now only serve their owner and allies, docked ships included. To share, be on the same team; an unowned ship needs its own tanks.
+- You must be able to see a seat to sit in it, on ships and stations alike.
+- Cameras no longer name players outside your crew, nor see invisible ones outside it.
+- Disassembling a ship now respects areas protected by claim mods.
+- Ships, missiles and seats can no longer be created by vanilla items or blocks.
+- The server now checks zero-gravity movement; turn it off with the `spacecraft:zero_gravity_movement_check` game rule.
+
+**Blueprints**
+- The author of an uploaded blueprint is always the player who sent it.
+- When the blueprint storage is full, blueprints unused for 60 days make room. The message now says why one of your blueprints was removed from the server; send it again from your PC if needed.
+
+**Docking and merging**
+- A ship can no longer dock if one of its blocks would end up inside another, sloped edges included. A ladder, scaffolding, a trapdoor or two layers of snow also block it: remove them and docking is accepted right away. The message gives the position of the block in the way. Ships that are already docked stay docked.
+- A lock that takes long to check may need a few moments ("Lock pending…"); press again to cancel it.
+- After a refused merge, two ships wait one second before trying again with another block.
+
+### Performance
+
+- Smoother servers when ships fly close to the ground, land or run aground, large ones above all. They behave exactly as before.
+- Lighter server load when many ships are docked, or when many refineries and survival kits are waiting for ore on the same conveyor network. The only difference in game: a refinery or survival kit with nothing to refine takes up to one second, instead of half a second, to pick up incoming ore.
+- Smoother servers when ships carry many connectors or merge blocks.
+- Smoother flight in space: the picture no longer stutters every 16 blocks.
+- In space, the Milky Way shows up almost at once when you reopen a world or restart the game. It is computed the first time, then once after each mod update, and kept in your game's `spacecraft-cache` folder (about 10 MB, safe to delete).
+
 ## SpaceCraft 0.3.0
 
 > **Required update on both sides.** The server and every player must run 0.3.0, otherwise the connection is refused. Remove the old `spacecraft-0.2.0.jar` from your `mods` folder.

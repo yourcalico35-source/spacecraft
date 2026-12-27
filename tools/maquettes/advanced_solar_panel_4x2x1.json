@@ -1,0 +1,282 @@
+{
+	"__comment": "Panneau solaire avancé 4x2x1 : cellules violettes à collecteurs or, dissipateur au dos",
+	"block": "advanced_solar_panel_4x2x1",
+	"size": [4, 2, 1],
+	"particle": "cells",
+	"elements": [
+		{
+			"name": "envers",
+			"from": [0, 0, 1.5],
+			"to": [64, 32, 2.5],
+			"faces": {
+				"south": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "module 1",
+			"from": [2, 2, 0.75],
+			"to": [21.5, 30, 1.5],
+			"faces": {
+				"north": {"texture": "#cells", "uv": "proj"}
+			}
+		},
+		{
+			"name": "module 2",
+			"from": [22.5, 2, 0.75],
+			"to": [41.5, 30, 1.5],
+			"faces": {
+				"north": {"texture": "#cells", "uv": "proj"}
+			}
+		},
+		{
+			"name": "module 3",
+			"from": [42.5, 2, 0.75],
+			"to": [62, 30, 1.5],
+			"faces": {
+				"north": {"texture": "#cells", "uv": "proj"}
+			}
+		},
+		{
+			"name": "couvre-joint 1 [2]",
+			"from": [21.5, 2, 0.75],
+			"to": [22.5, 16, 1.5],
+			"faces": {
+				"north": {"texture": "#rear", "uv": [15, 0, 16, 14]}
+			}
+		},
+		{
+			"name": "couvre-joint 1 [16]",
+			"from": [21.5, 16, 0.75],
+			"to": [22.5, 30, 1.5],
+			"faces": {
+				"north": {"texture": "#rear", "uv": [15, 0, 16, 14]}
+			}
+		},
+		{
+			"name": "couvre-joint 2 [2]",
+			"from": [41.5, 2, 0.75],
+			"to": [42.5, 16, 1.5],
+			"faces": {
+				"north": {"texture": "#rear", "uv": [15, 0, 16, 14]}
+			}
+		},
+		{
+			"name": "couvre-joint 2 [16]",
+			"from": [41.5, 16, 0.75],
+			"to": [42.5, 30, 1.5],
+			"faces": {
+				"north": {"texture": "#rear", "uv": [15, 0, 16, 14]}
+			}
+		},
+		{
+			"name": "cadre, rive 1",
+			"from": [0, 0, 0],
+			"to": [64, 2, 2.5],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"},
+				"down": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "cadre, rive 2",
+			"from": [0, 30, 0],
+			"to": [64, 32, 2.5],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"},
+				"down": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "cadre, montant 1",
+			"from": [0, 2, 0],
+			"to": [2, 30, 2.5],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "cadre, montant 2",
+			"from": [62, 2, 0],
+			"to": [64, 30, 2.5],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "longeron 1",
+			"from": [2, 6, 2.5],
+			"to": [62, 9, 5.5],
+			"faces": {
+				"south": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"},
+				"down": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "longeron 2",
+			"from": [2, 23, 2.5],
+			"to": [62, 26, 5.5],
+			"faces": {
+				"south": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"},
+				"down": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "traverse d'embase 1",
+			"from": [17, 0, 14],
+			"to": [21, 28, 16],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"south": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"},
+				"down": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "traverse d'embase 2",
+			"from": [43, 0, 14],
+			"to": [47, 28, 16],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"south": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"},
+				"down": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "entretoise [6.5] 1",
+			"from": [18, 6.5, 5.5],
+			"to": [20, 8.5, 14],
+			"faces": {
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"},
+				"up": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "entretoise [6.5] 2",
+			"from": [44, 6.5, 5.5],
+			"to": [46, 8.5, 14],
+			"faces": {
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"},
+				"up": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "entretoise [23.5] 1",
+			"from": [18, 23.5, 5.5],
+			"to": [20, 25.5, 14],
+			"faces": {
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"},
+				"up": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "entretoise [23.5] 2",
+			"from": [44, 23.5, 5.5],
+			"to": [46, 25.5, 14],
+			"faces": {
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"},
+				"up": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "contrefiche [7.5] 1",
+			"from": [3.8376, 6.75, 8.425],
+			"to": [19.3624, 8.25, 9.925],
+			"rotation": {
+				"origin": [11.6, 7.5, 9.175],
+				"axis": "y",
+				"angle": -39.3803
+			},
+			"faces": {
+				"north": {"texture": "#se_chrome", "uv": [0, 7.75, 15.5248, 9.25]},
+				"south": {"texture": "#se_chrome", "uv": [0.4752, 7.75, 16, 9.25]},
+				"up": {"texture": "#se_chrome", "uv": [0.4752, 8.425, 16, 9.925]},
+				"down": {"texture": "#se_chrome", "uv": [0.4752, 6.075, 16, 7.575]}
+			}
+		},
+		{
+			"name": "contrefiche [7.5] 2",
+			"from": [44.6376, 6.75, 8.425],
+			"to": [60.1624, 8.25, 9.925],
+			"rotation": {
+				"origin": [52.4, 7.5, 9.175],
+				"axis": "y",
+				"angle": 39.3803
+			},
+			"faces": {
+				"north": {"texture": "#se_chrome", "uv": [0.4752, 7.75, 16, 9.25]},
+				"south": {"texture": "#se_chrome", "uv": [0, 7.75, 15.5248, 9.25]},
+				"up": {"texture": "#se_chrome", "uv": [0, 8.425, 15.5248, 9.925]},
+				"down": {"texture": "#se_chrome", "uv": [0, 6.075, 15.5248, 7.575]}
+			}
+		},
+		{
+			"name": "dissipateur 1, morceau 100",
+			"from": [23, 10.5, 2.5],
+			"to": [32, 16, 6.5],
+			"faces": {
+				"south": {"texture": "#rear", "uv": [0, 5.5, 9, 11]},
+				"west": {"texture": "#se_chrome", "uv": [2.5, 0, 6.5, 5.5]},
+				"down": {"texture": "#rear", "uv": [0, 11.5, 9, 15.5]}
+			}
+		},
+		{
+			"name": "dissipateur 1, morceau 110",
+			"from": [23, 16, 2.5],
+			"to": [32, 21.5, 6.5],
+			"faces": {
+				"south": {"texture": "#rear", "uv": [0, 0, 9, 5.5]},
+				"west": {"texture": "#se_chrome", "uv": [2.5, 10.5, 6.5, 16]},
+				"up": {"texture": "#rear", "uv": [0, 11.5, 9, 15.5]}
+			}
+		},
+		{
+			"name": "dissipateur 2, morceau 200",
+			"from": [32, 10.5, 2.5],
+			"to": [41, 16, 6.5],
+			"faces": {
+				"south": {"texture": "#rear", "uv": [0, 5.5, 9, 11]},
+				"east": {"texture": "#se_chrome", "uv": [9.5, 0, 13.5, 5.5]},
+				"down": {"texture": "#rear", "uv": [0, 11.5, 9, 15.5]}
+			}
+		},
+		{
+			"name": "dissipateur 2, morceau 210",
+			"from": [32, 16, 2.5],
+			"to": [41, 21.5, 6.5],
+			"faces": {
+				"south": {"texture": "#rear", "uv": [0, 0, 9, 5.5]},
+				"east": {"texture": "#se_chrome", "uv": [9.5, 10.5, 13.5, 16]},
+				"up": {"texture": "#rear", "uv": [0, 11.5, 9, 15.5]}
+			}
+		}
+	]
+}

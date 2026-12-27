@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_oxygen_tank_1x2x1_000",
+  "textures": {
+    "common": "spacecraft:block/machine_parts",
+    "fittings": "spacecraft:block/oxygen_tank_fittings",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_port": "spacecraft:block/se_port",
+    "shell": "spacecraft:block/oxygen_tank_shell"
+  }
+}

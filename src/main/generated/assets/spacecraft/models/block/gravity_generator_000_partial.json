@@ -1,0 +1,13 @@
+{
+  "parent": "spacecraft:block/template_gravity_generator_000_unlit",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "noyau": "spacecraft:block/gravity_generator_noyau_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/se_plate_partial",
+    "plateau": "spacecraft:block/gravity_generator_plateau_partial",
+    "se_plate": "spacecraft:block/se_plate_partial"
+  }
+}

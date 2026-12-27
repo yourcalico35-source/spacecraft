@@ -177,7 +177,7 @@ public final class CameraActions {
 		TargetLock target = CameraScan.seenTarget(level, result, level.getGameTime());
 		if (target == null) {
 			if (agent instanceof Agent.PlayerAgent player) {
-				RemoteMessages.tell(player.player(), CameraViews.nothingToLock(level, result));
+				RemoteMessages.tell(player.player(), CameraViews.nothingToLock(player.player(), level, result));
 			}
 			return null;
 		}

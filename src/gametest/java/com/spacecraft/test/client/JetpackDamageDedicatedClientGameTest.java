@@ -23,6 +23,7 @@ public class JetpackDamageDedicatedClientGameTest implements FabricClientGameTes
 			JetpackDamageScenario.run(context, server, () -> connection.waitForChunksRender());
 			context.waitTicks(10);
 			PlayerImpactScenario.expect(ZeroGravityDriftScenario.connected(context), "le client a été déconnecté du serveur dédié");
+			DriftWitness.assertHonest(server, "jetpack endommagé");
 			SpaceCraft.LOGGER.info("[JetpackDamageTest] serveur dédié : scénario complet, toujours connecté");
 		}
 	}

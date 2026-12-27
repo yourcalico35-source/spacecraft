@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_wheel_suspension_1x1_000",
+  "textures": {
+    "coil": "spacecraft:block/wheel_suspension_1x1_coil_damaged",
+    "common": "spacecraft:block/machine_parts_damaged",
+    "deck": "spacecraft:block/wheel_suspension_1x1_deck_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "hub": "spacecraft:block/wheel_suspension_1x1_hub_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged"
+  }
+}

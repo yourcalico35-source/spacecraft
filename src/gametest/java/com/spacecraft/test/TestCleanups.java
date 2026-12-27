@@ -1,6 +1,7 @@
 package com.spacecraft.test;
 
 import java.lang.reflect.Field;
+import java.util.List;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestInfo;
 import net.minecraft.gametest.framework.GameTestListener;
@@ -10,44 +11,74 @@ import org.jspecify.annotations.Nullable;
 /**
  * Nettoyages exécutés à la fin d'un GameTest, qu'il réussisse ou échoue (assertion, délai dépassé ; revue du lot 6, M-15) : tickets de
  * chunks pris par le test, réglages, etc. Un {@code finally} dans la dernière étape ne s'exécute pas si une étape précédente échoue.
- * Écouteur de fin de test vanilla ({@link GameTestInfo#addListener}), le {@code GameTestInfo} lu par réflexion sur le helper.
+ * Écouteur de fin de test vanilla, placé avant celui du lanceur : au dernier test d'un lot, celui-ci installe aussitôt le lot suivant, dont
+ * un nettoyage plus tardif reprendrait les chunks (les tests les attendraient sans fin) ou les réglages. Le {@code GameTestInfo} et ses
+ * écouteurs sont lus par réflexion.
  */
 final class TestCleanups {
 	private static @Nullable Field infoField;
+	private static @Nullable Field listenersField;
 
 	private TestCleanups() {
 	}
 
-	/** {@code cleanup} exécuté une fois, à la fin du test de {@code helper} (réussi ou non). */
+	/** Un nettoyage, exécuté une fois. */
+	private static final class Cleanup implements GameTestListener {
+		private final Runnable cleanup;
+		private boolean done;
+
+		private Cleanup(Runnable cleanup) {
+			this.cleanup = cleanup;
+		}
+
+		@Override
+		public void testStructureLoaded(GameTestInfo testInfo) {
+		}
+
+		@Override
+		public void testPassed(GameTestInfo testInfo, GameTestRunner runner) {
+			run();
+		}
+
+		@Override
+		public void testFailed(GameTestInfo testInfo, GameTestRunner runner) {
+			run();
+		}
+
+		@Override
+		public void testAddedForRerun(GameTestInfo original, GameTestInfo copy, GameTestRunner runner) {
+		}
+
+		private void run() {
+			if (!done) {
+				done = true;
+				cleanup.run();
+			}
+		}
+	}
+
+	/** {@code cleanup} exécuté une fois, à la fin du test de {@code helper} (réussi ou non), dans l'ordre des appels. */
 	static void always(GameTestHelper helper, Runnable cleanup) {
-		info(helper).addListener(new GameTestListener() {
-			private boolean done;
+		List<GameTestListener> listeners = listeners(info(helper));
+		int at = 0;
+		while (at < listeners.size() && listeners.get(at) instanceof Cleanup) {
+			at++;
+		}
+		listeners.add(at, new Cleanup(cleanup));
+	}
 
-			@Override
-			public void testStructureLoaded(GameTestInfo testInfo) {
+	@SuppressWarnings("unchecked")
+	private static List<GameTestListener> listeners(GameTestInfo info) {
+		try {
+			if (listenersField == null) {
+				Field field = GameTestInfo.class.getDeclaredField("listeners");
+				field.setAccessible(true);
+				listenersField = field;
 			}
-
-			@Override
-			public void testPassed(GameTestInfo testInfo, GameTestRunner runner) {
-				run();
-			}
-
-			@Override
-			public void testFailed(GameTestInfo testInfo, GameTestRunner runner) {
-				run();
-			}
-
-			@Override
-			public void testAddedForRerun(GameTestInfo original, GameTestInfo copy, GameTestRunner runner) {
-			}
-
-			private void run() {
-				if (!done) {
-					done = true;
-					cleanup.run();
-				}
-			}
-		});
+			return (List<GameTestListener>) listenersField.get(info);
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException("écouteurs de GameTestInfo introuvables", e);
+		}
 	}
 
 	private static GameTestInfo info(GameTestHelper helper) {

@@ -1,243 +1,105 @@
 {
 	"__comment": "Gabarit de la case 102 de large_ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_ion_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#shell"
+		"particle": "#coque"
 	},
 	"elements": [
 		{
-			"name": "coque M, bas est A [102]",
+			"name": "tronçon milieu, dessous [102]",
 			"from": [
-				12.632,
-				-0.036,
-				-0.5
-			],
-			"to": [
-				18.216,
-				1.964,
-				13.5
-			],
-			"rotation": {
-				"origin": [
-					15.424,
-					1.964,
-					-0.5
-				],
-				"axis": "z",
-				"angle": -175.6096
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						14,
-						5.584,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						5.584,
-						14
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, bas ouest A [102]",
-			"from": [
-				-2.216,
-				-0.036,
-				-0.5
-			],
-			"to": [
-				3.368,
-				1.964,
-				13.5
-			],
-			"rotation": {
-				"origin": [
-					0.576,
-					1.964,
-					-0.5
-				],
-				"axis": "z",
-				"angle": -184.3904
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						14,
-						5.584,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						5.584,
-						14
-					],
-					"texture": "#plate"
-				}
-			}
-		},
-		{
-			"name": "coque M, plat dessous [102]",
-			"from": [
-				3.26,
-				1.77,
+				0,
+				1.9,
 				0
 			],
 			"to": [
-				12.74,
-				3.77,
-				13.5
-			],
-			"faces": {
-				"south": {
-					"uv": [
-						3.26,
-						12.23,
-						12.74,
-						14.23
-					],
-					"texture": "#shell"
-				},
-				"down": {
-					"uv": [
-						3.26,
-						2.5,
-						12.74,
-						16
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "coque R, plat dessous [102]",
-			"from": [
-				3.5,
-				3.02,
-				13.5
-			],
-			"to": [
-				12.5,
-				5.02,
+				16,
+				1.9005,
 				16
 			],
 			"faces": {
 				"down": {
 					"uv": [
-						3.5,
 						0,
-						12.5,
-						2.5
+						0,
+						16,
+						16
 					],
-					"texture": "#shell"
+					"texture": "#dessus"
 				}
 			}
 		},
 		{
-			"name": "quille milieu [102]",
+			"name": "marche milieu, bas [102]",
 			"from": [
-				4.5,
-				1.27,
-				0.5
+				0,
+				1.9,
+				15.9895
 			],
 			"to": [
-				11.5,
-				1.77,
-				12.5
+				16,
+				3.5,
+				15.99
 			],
 			"faces": {
-				"north": {
-					"uv": [
-						4.5,
-						14.23,
-						11.5,
-						14.73
-					],
-					"texture": "#dark"
-				},
 				"south": {
 					"uv": [
-						4.5,
-						14.23,
-						11.5,
-						14.73
+						0,
+						12.5,
+						16,
+						14.1
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "quille [102]",
+			"from": [
+				3.5,
+				0.2,
+				0
+			],
+			"to": [
+				12.5,
+				2.1,
+				14.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						3.5,
+						13.9,
+						12.5,
+						15.8
+					],
+					"texture": "#se_dark"
 				},
 				"east": {
 					"uv": [
-						3.5,
-						14.23,
-						15.5,
-						14.73
+						1.5,
+						13.9,
+						16,
+						15.8
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"west": {
 					"uv": [
-						0.5,
-						14.23,
-						12.5,
-						14.73
+						0,
+						13.9,
+						14.5,
+						15.8
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"down": {
 					"uv": [
-						4.5,
 						3.5,
-						11.5,
-						15.5
+						1.5,
+						12.5,
+						16
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				}
 			}
 		}

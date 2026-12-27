@@ -3,6 +3,7 @@ package com.spacecraft.grid.construction;
 import com.spacecraft.combat.BlastJobs;
 import com.spacecraft.combat.CrashBlasts;
 import com.spacecraft.combat.Shooter;
+import com.spacecraft.content.blockentity.BulkDrops;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
@@ -69,11 +70,11 @@ public final class ConstructionService {
 	 * @param refused refus de la limite de vaisseaux et de bases (le bloc ferait une grille comptée de plus) ou de la taille
 	 *                maximale d'un vaisseau (à bord), sinon null
 	 */
-	public record PlaceResult(boolean placed, @Nullable Item missing, @Nullable Component refused, boolean limited) {
+	public record PlaceResult(boolean placed, @Nullable Item missing, @Nullable Component refused, boolean limited, boolean obstructed) {
 		static final PlaceResult FAILED = new PlaceResult(false, null);
 
 		public PlaceResult(boolean placed, @Nullable Item missing) {
-			this(placed, missing, null, false);
+			this(placed, missing, null, false, false);
 		}
 
 		/**
@@ -81,7 +82,12 @@ public final class ConstructionService {
 		 * prélevé ni posé.
 		 */
 		public static PlaceResult refused(Component message, boolean limited) {
-			return new PlaceResult(false, null, message, limited);
+			return new PlaceResult(false, null, message, limited, false);
+		}
+
+		/** Pose refusée parce que le bloc entrerait dans le terrain ou dans un autre vaisseau : rien n'a été prélevé ni posé. */
+		public static PlaceResult obstructed(Component message) {
+			return new PlaceResult(false, null, message, false, true);
 		}
 	}
 
@@ -164,7 +170,7 @@ public final class ConstructionService {
 				added++;
 			}
 		}
-		return ShipSettings.growthRefusal(ship.getStorage().blockCount(), added);
+		return ShipSettings.growthRefusal(ship.getStorage().builtCount(), added);
 	}
 
 	/**
@@ -255,7 +261,8 @@ public final class ConstructionService {
 	 * Comme {@link #grind(GridContext, BlockPos, ComponentSource, float, ItemSink)}, avec le responsable d'une explosion
 	 * ({@code responsible} ; null : le propriétaire de la grille du bloc). Démonter un réacteur allumé chargé d'uranium le fait
 	 * exploser (docs/REACTOR_EXPLOSION_DESIGN.md §E, D1) : armé juste avant son retrait, uranium consommé (rien n'est rendu ni lâché),
-	 * explosion en fin de tick ({@link BlastJobs}), vaisseau porteur toujours abîmé. Jamais en créatif ({@code source.infinite()},
+	 * explosion en fin de tick ({@link BlastJobs}), vaisseau porteur abîmé (armes coupées, pas celui d'un joueur que le responsable doit
+	 * épargner : {@code BlastJobs#spared}). Jamais en créatif ({@code source.infinite()},
 	 * commande {@code grind} comprise), ni pour un réservoir d'hydrogène ou un lance-missiles (D4).
 	 */
 	public static ConstructionRules.@Nullable GrindResult grind(GridContext context, BlockPos pos, ComponentSource source, float amount,
@@ -308,21 +315,19 @@ public final class ConstructionService {
 	public static void remove(GridContext context, BlockPos pos, ItemSink sink) {
 		pos = MultiCellBlock.owner(context, pos);
 		List<BlockPos> secondaries = MultiCellBlock.linkedSecondaries(pos, context.getBlockState(pos), context::getBlockState);
+		boolean whole = isBulk(context, pos);
 		List<ItemStack> contents = takeContents(context, pos);
 		context.setBlockState(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 		context.setConstructionState(pos, null);
 		removeSecondaries(context, secondaries);
-		for (ItemStack stack : contents) {
-			ItemStack rest = sink.accept(stack);
-			if (!rest.isEmpty()) {
-				context.dropOrGive(pos, rest.copy(), null);
-			}
+		for (ItemStack rest : sink.acceptAll(contents, whole)) {
+			drop(context, pos, rest.copy(), whole);
 		}
 	}
 
 	/**
 	 * Copie du contenu du conteneur du bloc, ou de celui qu'il garde sans être un conteneur ({@link HeldContents}), rien n'est retiré ;
-	 * vide s'il n'en a pas : place à prévoir avant un retrait.
+	 * vide s'il n'en a pas : place à prévoir avant un retrait. Mêmes piles que celles que rendra le retrait ({@link BulkDrops}).
 	 */
 	public static List<ItemStack> peekContents(GridContext context, BlockPos pos) {
 		List<ItemStack> contents = new ArrayList<>();
@@ -334,6 +339,7 @@ public final class ConstructionService {
 					contents.add(stack.copy());
 				}
 			}
+			return BulkDrops.of(container, contents);
 		} else if (blockEntity != null) {
 			contents.addAll(HeldContents.peek(blockEntity));
 		}
@@ -375,12 +381,13 @@ public final class ConstructionService {
 			return result;
 		}
 		List<BlockPos> secondaries = MultiCellBlock.linkedSecondaries(pos, state, context::getBlockState);
+		boolean whole = isBulk(context, pos);
 		List<ItemStack> contents = takeContents(context, pos);
 		context.setBlockState(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 		context.setConstructionState(pos, null);
 		removeSecondaries(context, secondaries);
 		for (ItemStack stack : contents) {
-			context.dropOrGive(pos, stack, null);
+			drop(context, pos, stack, whole);
 		}
 		if (context.getBlockState(pos).isAir()) {
 			for (ItemStack stack : stacks(result.salvage())) {
@@ -467,10 +474,24 @@ public final class ConstructionService {
 				}
 			}
 			container.setChanged();
+			return BulkDrops.of(container, contents);
 		} else if (blockEntity != null) {
 			contents.addAll(HeldContents.take(blockEntity));
 		}
 		return contents;
+	}
+
+	/** Le bloc est-il un très grand conteneur, dont le contenu tombe par piles entières ({@link BulkDrops}) ? */
+	private static boolean isBulk(GridContext context, BlockPos pos) {
+		return context.getBlockEntity(pos) instanceof Container container && BulkDrops.applies(container);
+	}
+
+	private static void drop(GridContext context, BlockPos pos, ItemStack stack, boolean whole) {
+		if (whole) {
+			context.dropWholeOrGive(pos, stack, null);
+		} else {
+			context.dropOrGive(pos, stack, null);
+		}
 	}
 
 	/** Regroupe des unités en piles. */

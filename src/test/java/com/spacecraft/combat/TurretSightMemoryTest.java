@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import net.minecraft.SharedConstants;
+import net.minecraft.server.Bootstrap;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -12,6 +15,13 @@ import org.junit.jupiter.api.Test;
  * taille bornée.
  */
 class TurretSightMemoryTest {
+	/** {@code TurretTargeting} lit les registres : sans amorçage, cette classe jouée la première les casse pour toutes les suivantes. */
+	@BeforeAll
+	static void bootstrap() {
+		SharedConstants.tryDetectVersion();
+		Bootstrap.bootStrap();
+	}
+
 	@Test
 	void recheckDelayGrowsWithDistance() {
 		int interval = WeaponSettings.turretSearchInterval;

@@ -4,9 +4,11 @@ import com.spacecraft.pressure.AirtightProfile;
 import com.spacecraft.pressure.Airtightness;
 import com.spacecraft.pressure.LeakReason;
 import com.spacecraft.pressure.RoomSpace;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.jspecify.annotations.Nullable;
@@ -23,6 +25,7 @@ import org.jspecify.annotations.Nullable;
  */
 public final class WorldRoomSpace implements RoomSpace {
 	private final ServerLevel level;
+	private final Function<BlockState, AirtightProfile> rule;
 	private final int minY;
 	private final int maxY;
 	private final BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
@@ -32,7 +35,13 @@ public final class WorldRoomSpace implements RoomSpace {
 	private @Nullable LeakReason reason;
 
 	public WorldRoomSpace(ServerLevel level) {
+		this(level, Airtightness::profile);
+	}
+
+	/** Vue avec une autre règle de profil ({@link Airtightness#oldProfile}). */
+	WorldRoomSpace(ServerLevel level, Function<BlockState, AirtightProfile> rule) {
 		this.level = level;
+		this.rule = rule;
 		this.minY = level.getMinY();
 		this.maxY = level.getMaxY();
 	}
@@ -56,7 +65,7 @@ public final class WorldRoomSpace implements RoomSpace {
 		if (chunk == null) {
 			return UNKNOWN;
 		}
-		profile = Airtightness.profile(chunk.getBlockState(cursor.set(x, y, z)));
+		profile = rule.apply(chunk.getBlockState(cursor.set(x, y, z)));
 		reason = y > chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) ? LeakReason.SKY : null;
 		return CELL;
 	}

@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_pilot_seat_item",
+  "textures": {
+    "commandes": "spacecraft:block/pilot_seat_commandes",
+    "common": "spacecraft:block/machine_parts",
+    "cuir": "spacecraft:block/pilot_seat_cuir",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_hazard": "spacecraft:block/se_hazard",
+    "se_plate": "spacecraft:block/se_plate"
+  }
+}

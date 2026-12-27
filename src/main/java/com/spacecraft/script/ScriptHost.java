@@ -14,7 +14,7 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>Côté serveur, un bloc que le propriétaire du bloc programmable n'a pas le droit de commander est <b>invisible</b>
  * (revue finale de P9, B1) : ni trouvé par nom, type ou groupe, ni lu ({@link #exists} faux, nom et type vides, propriété
- * {@code nil}, inventaire vide), et une action sur lui rend {@link Check#MISSING}.
+ * {@code nil}, inventaire vide, écran absent), et une action sur lui rend {@link Check#MISSING}.
  */
 public interface ScriptHost {
 	/** Compteur d'instructions du lancement en cours. */
@@ -63,20 +63,26 @@ public interface ScriptHost {
 	/** Type du bloc (identifiant sans espace de noms, ex. {@code ion_thruster}), vide s'il est absent. */
 	String kind(ScriptValue.Ref ref);
 
-	/** Propriété du bloc : nombre, booléen, ou {@code nil} (inconnue, bloc absent). */
-	ScriptValue property(ScriptValue.Ref ref, String property);
+	/**
+	 * Propriété du bloc : nombre, booléen, ou {@code nil} (inconnue, bloc absent). Celle qui parcourt un grand inventaire facture le
+	 * surplus avant de le lire ({@link Builtin#extraSlotCost}).
+	 */
+	ScriptValue property(ScriptValue.Ref ref, String property, Meter meter);
 
 	/** Propriété de la grille du programme : nombre, booléen ou {@code nil}. */
 	ScriptValue gridProperty(String property);
 
-	/** Objets {@code item} dans l'inventaire du bloc (0 sans inventaire). */
-	double count(ScriptValue.Ref ref, String item);
+	/** Objets {@code item} dans l'inventaire du bloc (0 sans inventaire) ; un grand inventaire facture le surplus, comme {@link #property}. */
+	double count(ScriptValue.Ref ref, String item, Meter meter);
 
 	/** Exemplaires de {@code item} encore à fabriquer dans la file du bloc (0 sans file). */
 	double queued(ScriptValue.Ref ref, String item);
 
 	/** Le bloc est-il un trieur dont le filtre contient {@code item} ? */
 	boolean filtered(ScriptValue.Ref ref, String item);
+
+	/** Rangées de l'écran (lignes de taille 1) ; 0 si le bloc n'est pas un écran, négatif s'il est absent. */
+	int screenRows(ScriptValue.Ref ref);
 
 	/** Vérifie une action sans l'exécuter ; un groupe facture une instruction par membre visité ({@code meter}). */
 	Check check(ScriptAction action, Meter meter);

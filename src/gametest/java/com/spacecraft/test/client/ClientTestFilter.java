@@ -14,7 +14,12 @@ final class ClientTestFilter {
 	}
 
 	static boolean enabled(Object test) {
+		return PREFIXES.length == 0 || named(test);
+	}
+
+	/** Le filtre le désigne : bancs de mesure, absents de la campagne complète. */
+	static boolean named(Object test) {
 		String name = test.getClass().getSimpleName();
-		return PREFIXES.length == 0 || Arrays.stream(PREFIXES).map(String::trim).anyMatch(name::startsWith);
+		return Arrays.stream(PREFIXES).map(String::trim).anyMatch(name::startsWith);
 	}
 }

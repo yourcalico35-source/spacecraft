@@ -109,6 +109,61 @@ public final class SuitSettings {
 	 * brèche, dériver dehors).
 	 */
 	public static int impactBlowoutGraceTicks = 200;
+	/**
+	 * Armes coupées, durée (ticks) au plus de l'excuse d'un joueur projeté par la coque d'un autre ({@code PlayerImpacts}) : 60 s, comme les
+	 * suites d'un éperonnage. En apesanteur rien ne le freine avant le mur ; son premier choc ou son premier arrêt y met fin.
+	 */
+	public static int impactThrownGraceTicks = 1200;
+
+	// --- Élan en apesanteur, contrôlé par le serveur (P5_DESIGN §15, R2 ; survival/drift) -----------------------
+
+	/**
+	 * Élan (blocs/tick) sans cause connue que le serveur passe à un joueur en apesanteur avant de refuser un déplacement : 10 m/s, rendus
+	 * en {@link #driftUnexplainedRefillTicks} ticks. Toutes les causes connues sont comptées à part : la réserve ne sert qu'aux oublis.
+	 */
+	public static double driftUnexplainedSpeed = 0.5;
+	public static int driftUnexplainedRefillTicks = 1200;
+	/** Marge (blocs/tick) sur l'élan gardé en quittant un vaisseau ou un siège : le client et le serveur ne le voient pas au même instant. */
+	public static double driftDetachMargin = 1.0;
+	/**
+	 * Durée (ticks) après laquelle une poussée à laquelle le client n'a pas répondu est oubliée : 30 s, le plus long silence que vanilla
+	 * tolère. Un client qui répond la fait oublier bien plus tôt ({@code DriftLedger#heard}).
+	 */
+	public static int driftCauseTicks = 600;
+	/** Durée (ticks), en plus du retard du client, où il peut encore se croire porté par le jetpack ou dans un champ de gravité. */
+	public static int driftGraceTicks = 10;
+	/**
+	 * Vitesse (blocs/tick) admise sans cause juste après une gravité ou un vol permis (marche, saut, vol créatif), et en élytres. Un élan plus
+	 * grand se garde, sans plus augmenter.
+	 */
+	public static double driftEntrySpeed = 1.2;
+	public static double driftGlideSpeed = 3.5;
+	/**
+	 * Vitesse (blocs/tick) gardée au plus à la sortie d'une gravité, d'une échelle, d'un liquide ou d'un vol plané sans cause connue : la chute
+	 * libre à la vitesse limite de vanilla (3,92). Le déplacement lui-même y reste jugé par vanilla, qui en admet bien plus.
+	 */
+	public static double driftHeldSpeed = 4.0;
+	/** Attente au plus comptée (ticks) quand une téléportation laisse au client sa vitesse : la poussée continue jusqu'à la confirmation. */
+	public static int driftWaitTicks = 60;
+	/** Vitesse (blocs/tick) admise pour un premier échantillon, quand la vitesse n'est pas connue : un vaisseau lancé, plus le jetpack. */
+	public static double driftUnknownSpeed = 6.5;
+	/** Distance (blocs) jusqu'à laquelle les amortisseurs suivent le vaisseau quitté (128 chez le client), marge comprise. */
+	public static double driftFrameRange = 160.0;
+	/**
+	 * Déplacements acceptés par tick en régime établi (un par tick chez un client honnête), et rafale après un réseau figé : 20 s, plus que
+	 * vanilla n'attend un client muet.
+	 */
+	public static double driftPacketsPerTick = 1.05;
+	public static double driftPacketBurst = 400.0;
+	/** Une ligne au journal par joueur au plus toutes les 30 s. */
+	public static int driftLogTicks = 600;
+	/**
+	 * Poussée observée au-delà de la poussée payée (axes·ticks) avant que la différence soit brûlée ; avance au plus qu'un joueur garde quand
+	 * il a payé plus que l'observé ; dette au plus quand le réservoir est vide.
+	 */
+	public static double driftThrustTolerance = 4.0;
+	public static double driftThrustCredit = 40.0;
+	public static double driftThrustDebt = 40.0;
 
 	// --- Seuils et alertes -----------------------------------------------------------------------------
 

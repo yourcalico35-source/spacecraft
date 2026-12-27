@@ -43,6 +43,8 @@ public final class ToolTargets {
 	static final double ACTION_RANGE_BUFFER = 1.0;
 	/** Écart maximal du point d'impact au centre du bloc visé, par axe, comme {@code handleUseItemOn}. */
 	private static final double MAX_HIT_OFFSET = 1.0000001;
+	/** Durée d'une réponse des protections sur la base d'une tête demandée ({@link #approveBase}). */
+	private static final int BASE_APPROVAL_TICKS = 10;
 
 	/** Bloc visé : position monde ({@code shipId} = {@link ConstructionInfoPayload#WORLD}) ou locale d'un vaisseau. */
 	public record Key(int shipId, BlockPos pos) {
@@ -65,6 +67,10 @@ public final class ToolTargets {
 		@Nullable Key approvedKey;
 		@Nullable Object approvedTool;
 		boolean approved;
+		/** Accord sur la base d'une tête demandée ({@link ToolTargets#approveBase}), à côté de celui de la cible, et tick de la réponse. */
+		@Nullable Key baseKey;
+		boolean baseApproved;
+		long baseTick;
 
 		/** Affiche un retour seulement quand il change (message de barre d'action « une fois par changement »). */
 		public boolean feedbackChanged(@Nullable Object next) {
@@ -299,5 +305,21 @@ public final class ToolTargets {
 			new BlockHitResult(target.worldHit(), target.face(), target.worldPos(), false));
 		session.approve(target.key(), tool, allowed);
 		return allowed;
+	}
+
+	/**
+	 * Accord des protections sur la base {@code cell} d'une tête demandée, dans la grille de la cible : elle est modifiée, mais n'est pas la case
+	 * visée, qui a son propre accord ({@link #approveUse}). Réponse gardée {@value #BASE_APPROVAL_TICKS} ticks, refus compris.
+	 */
+	public static boolean approveBase(ServerPlayer player, Resolved target, BlockPos cell, InteractionHand hand) {
+		Session session = session(player);
+		Key key = new Key(target.key().shipId(), cell);
+		long now = player.level().getGameTime();
+		if (!key.equals(session.baseKey) || now < session.baseTick || now - session.baseTick >= BASE_APPROVAL_TICKS) {
+			session.baseApproved = ShipProtection.allowUseOnCell(player, target.context(), cell, hand);
+			session.baseKey = key;
+			session.baseTick = now;
+		}
+		return session.baseApproved;
 	}
 }

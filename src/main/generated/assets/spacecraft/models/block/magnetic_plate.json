@@ -1,7 +1,0 @@
-{
-  "parent": "spacecraft:block/template_magnetic_plate",
-  "textures": {
-    "front": "spacecraft:block/magnetic_plate_front",
-    "side": "spacecraft:block/magnetic_plate_side"
-  }
-}

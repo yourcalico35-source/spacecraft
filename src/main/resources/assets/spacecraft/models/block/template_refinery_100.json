@@ -1,11 +1,11 @@
 {
 	"__comment": "Gabarit de la case 100 de refinery, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#vessel"
+		"particle": "#se_plate"
 	},
 	"elements": [
 		{
-			"name": "socle [100] [100]",
+			"name": "semelle [100]",
 			"from": [
 				0,
 				0,
@@ -13,28 +13,28 @@
 			],
 			"to": [
 				16,
-				4,
+				3,
 				16
 			],
 			"faces": {
 				"north": {
 					"uv": [
 						0,
-						0,
+						13,
 						16,
-						4
+						16
 					],
-					"texture": "#casing",
+					"texture": "#se_plate",
 					"cullface": "north"
 				},
 				"east": {
 					"uv": [
 						0,
-						0,
+						13,
 						16,
-						4
+						16
 					],
-					"texture": "#casing",
+					"texture": "#se_plate",
 					"cullface": "east"
 				},
 				"up": {
@@ -45,7 +45,22 @@
 						16
 					],
 					"texture": "#se_plate"
-				},
+				}
+			}
+		},
+		{
+			"name": "fond avant [100]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				0.5,
+				16
+			],
+			"faces": {
 				"down": {
 					"uv": [
 						0,
@@ -59,33 +74,33 @@
 			}
 		},
 		{
-			"name": "embase [100] [100]",
+			"name": "embase [100]",
 			"from": [
 				0,
-				4,
+				3,
 				1
 			],
 			"to": [
 				15,
-				14,
+				12,
 				16
 			],
 			"faces": {
 				"north": {
 					"uv": [
 						1,
-						2,
+						4,
 						16,
-						12
+						13
 					],
 					"texture": "#se_plate"
 				},
 				"east": {
 					"uv": [
 						0,
-						2,
+						4,
 						15,
-						12
+						13
 					],
 					"texture": "#se_plate"
 				},
@@ -101,43 +116,43 @@
 			}
 		},
 		{
-			"name": "pied nord-est [100]",
+			"name": "pied avant 2 [100]",
 			"from": [
-				13,
-				4,
+				11,
+				3,
 				0
 			],
 			"to": [
 				16,
-				15,
-				3
+				16,
+				5
 			],
 			"faces": {
 				"north": {
 					"uv": [
 						0,
-						1,
-						3,
-						12
+						0,
+						5,
+						13
 					],
 					"texture": "#se_dark",
 					"cullface": "north"
 				},
 				"south": {
 					"uv": [
-						13,
-						1,
+						11,
+						0,
 						16,
-						12
+						13
 					],
 					"texture": "#se_dark"
 				},
 				"east": {
 					"uv": [
-						13,
-						1,
+						11,
+						0,
 						16,
-						12
+						13
 					],
 					"texture": "#se_dark",
 					"cullface": "east"
@@ -145,78 +160,192 @@
 				"west": {
 					"uv": [
 						0,
-						1,
-						3,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						13,
 						0,
-						16,
-						3
+						5,
+						13
 					],
 					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "grille est nord [100]",
+			"name": "pied du foyer, pan 4 5 [100]",
 			"from": [
-				15,
-				5.5,
-				5
+				-3.2154,
+				12,
+				27
 			],
 			"to": [
-				15.5,
-				12.5,
-				12
+				3.2154,
+				16,
+				28
+			],
+			"rotation": {
+				"origin": [
+					0,
+					12,
+					16
+				],
+				"axis": "y",
+				"angle": 120
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						12,
+						6.4308,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "jambage 2 [100]",
+			"from": [
+				7,
+				12,
+				1
+			],
+			"to": [
+				10,
+				16,
+				10
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						0.5,
-						3.5,
+						6,
+						0,
+						9,
+						4
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						15,
+						4
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
 						1,
-						10.5
+						0,
+						10,
+						4
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "seuil [100]",
+			"from": [
+				0,
+				12,
+				1
+			],
+			"to": [
+				7,
+				14,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						2,
+						16,
+						4
+					],
+					"texture": "#se_hazard"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						7,
+						5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "fonte off [16] [100]",
+			"from": [
+				0,
+				14,
+				3.5
+			],
+			"to": [
+				7,
+				16,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						7,
+						16
+					],
+					"texture": "#melt"
+				}
+			}
+		},
+		{
+			"name": "barreau [18.75] [100]",
+			"from": [
+				2.75,
+				14,
+				2.25
+			],
+			"to": [
+				3.75,
+				16,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.25,
+						0,
+						13.25,
+						2
 					],
 					"texture": "#se_dark"
 				},
 				"south": {
 					"uv": [
-						15,
-						3.5,
-						15.5,
-						10.5
+						2.75,
+						0,
+						3.75,
+						2
 					],
 					"texture": "#se_dark"
 				},
 				"east": {
 					"uv": [
-						4,
-						3.5,
-						11,
-						10.5
-					],
-					"texture": "#se_vent"
-				},
-				"up": {
-					"uv": [
-						15,
-						5,
-						15.5,
-						12
+						13,
+						0,
+						13.75,
+						2
 					],
 					"texture": "#se_dark"
 				},
-				"down": {
+				"west": {
 					"uv": [
-						15,
-						4,
-						15.5,
-						11
+						2.25,
+						0,
+						3,
+						2
 					],
 					"texture": "#se_dark"
 				}
@@ -282,310 +411,7 @@
 					"texture": "#se_port"
 				}
 			}
-		},
-		{
-			"name": "manchon avant [100]",
-			"from": [
-				4,
-				4,
-				0.5
-			],
-			"to": [
-				12,
-				12,
-				1
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						4,
-						4,
-						12,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"east": {
-					"uv": [
-						15,
-						4,
-						15.5,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"west": {
-					"uv": [
-						0.5,
-						4,
-						1,
-						12
-					],
-					"texture": "#se_dark"
-				},
-				"up": {
-					"uv": [
-						4,
-						0.5,
-						12,
-						1
-					],
-					"texture": "#se_dark"
-				}
-			}
-		},
-		{
-			"name": "cuve A [100] [100]",
-			"from": [
-				0,
-				14,
-				8
-			],
-			"to": [
-				14,
-				16,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						2,
-						0,
-						16,
-						2
-					],
-					"texture": "#vessel"
-				},
-				"east": {
-					"uv": [
-						0,
-						0,
-						8,
-						2
-					],
-					"texture": "#vessel"
-				}
-			}
-		},
-		{
-			"name": "cuve B [100] [100]",
-			"from": [
-				0,
-				14,
-				2
-			],
-			"to": [
-				8,
-				16,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						16,
-						2
-					],
-					"texture": "#vessel"
-				},
-				"east": {
-					"uv": [
-						0,
-						0,
-						14,
-						2
-					],
-					"texture": "#vessel"
-				}
-			}
-		},
-		{
-			"name": "cuve C [100] [100]",
-			"from": [
-				0,
-				14,
-				5
-			],
-			"to": [
-				11,
-				16,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						5,
-						0,
-						16,
-						2
-					],
-					"texture": "#vessel"
-				},
-				"east": {
-					"uv": [
-						0,
-						0,
-						11,
-						2
-					],
-					"texture": "#vessel"
-				}
-			}
-		},
-		{
-			"name": "cerclage pied B [100] [100]",
-			"from": [
-				0,
-				14,
-				1
-			],
-			"to": [
-				9,
-				16,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						7,
-						5,
-						16,
-						7
-					],
-					"texture": "#casing"
-				},
-				"east": {
-					"uv": [
-						0,
-						5,
-						15,
-						7
-					],
-					"texture": "#casing"
-				}
-			}
-		},
-		{
-			"name": "cerclage pied C est [100] [100]",
-			"from": [
-				9,
-				14,
-				4
-			],
-			"to": [
-				12,
-				16,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						4,
-						5,
-						7,
-						7
-					],
-					"texture": "#casing"
-				},
-				"east": {
-					"uv": [
-						0,
-						5,
-						12,
-						7
-					],
-					"texture": "#casing"
-				}
-			}
-		},
-		{
-			"name": "cerclage pied A [100] [100]",
-			"from": [
-				12,
-				14,
-				7
-			],
-			"to": [
-				15,
-				16,
-				16
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						5,
-						4,
-						7
-					],
-					"texture": "#casing"
-				},
-				"east": {
-					"uv": [
-						0,
-						5,
-						9,
-						7
-					],
-					"texture": "#casing"
-				}
-			}
-		},
-		{
-			"name": "conduite nord-est 1 [100]",
-			"from": [
-				13,
-				15,
-				1
-			],
-			"to": [
-				15,
-				16,
-				3
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						1,
-						16
-					],
-					"texture": "#console",
-					"rotation": 90
-				},
-				"south": {
-					"uv": [
-						0,
-						14,
-						1,
-						16
-					],
-					"texture": "#console",
-					"rotation": 90
-				},
-				"east": {
-					"uv": [
-						0,
-						14,
-						1,
-						16
-					],
-					"texture": "#console",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						0,
-						14,
-						1,
-						16
-					],
-					"texture": "#console",
-					"rotation": 90
-				}
-			}
 		}
-	]
+	],
+	"ambientocclusion": false
 }

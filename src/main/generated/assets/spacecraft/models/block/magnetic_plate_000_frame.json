@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_magnetic_plate_000_frame",
+  "textures": {
+    "coil": "spacecraft:block/construction_frame",
+    "common": "spacecraft:block/construction_frame",
+    "frame": "spacecraft:block/construction_frame",
+    "panel": "spacecraft:block/construction_frame",
+    "panel_port": "spacecraft:block/construction_frame",
+    "particle": "spacecraft:block/construction_frame",
+    "rim": "spacecraft:block/construction_frame",
+    "se_chrome": "spacecraft:block/construction_frame",
+    "se_dark": "spacecraft:block/construction_frame",
+    "se_plate": "spacecraft:block/construction_frame"
+  }
+}

@@ -8,6 +8,7 @@ import com.spacecraft.blueprint.BlueprintLibrary;
 import com.spacecraft.blueprint.BlueprintRef;
 import com.spacecraft.blueprint.BlueprintSettings;
 import com.spacecraft.blueprint.BlueprintTransform;
+import com.spacecraft.blueprint.GridCells;
 import com.spacecraft.blueprint.ProjectedPlan;
 import com.spacecraft.blueprint.ProjectionCompare;
 import com.spacecraft.blueprint.ProjectionService;
@@ -22,6 +23,7 @@ import com.spacecraft.content.item.ToolTarget;
 import com.spacecraft.content.item.ToolTargets;
 import com.spacecraft.content.item.WelderItem;
 import com.spacecraft.core.TestHooks;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.grid.construction.ComponentSource;
@@ -720,6 +722,42 @@ public class BlueprintGameTests {
 			helper.assertTrue(turned.built() == 1, "seul le projecteur coïncide après rotation : " + turned);
 			helper.succeed();
 		});
+	}
+
+	/**
+	 * Plan modifié à la main : en jeu (hors développement et test), ni un bloc d'essai ni un successeur pas encore activé ne se construit
+	 * par projection, au serveur comme au client ({@link GridCells}) ; leur case reste indicative. Posés dans le monde, ils y sont
+	 * toujours « en trop », et les blocs activés comme les anciens restent constructibles.
+	 */
+	@GameTest
+	public void unreleasedBlocksAreNotBuildable(GameTestHelper helper) {
+		List<Block> closed = new ArrayList<>(List.of(ModBlocks.TEST_FOOTPRINT));
+		List<Block> open = new ArrayList<>(List.of(ModBlocks.LIGHT_ARMOR_BLOCK, ModBlocks.OXYGEN_TANK_1X2X1));
+		for (Block legacy : BlockSuccessors.legacyBlocks()) {
+			open.add(legacy);
+			(BlockSuccessors.current(legacy) == legacy ? closed : open).add(BlockSuccessors.successor(legacy));
+		}
+		ProjectionCompare.Rules played = GridCells.worldRules(state -> GridCells.constructible(state, false), 1_000_000L);
+		ProjectionCompare.Rules testing = GridCells.worldRules(GridCells::constructible, 1_000_000L);
+		ProjectionCompare.Reader reader = GridCells.level(helper.getLevel());
+		BlockPos gridPos = helper.absolutePos(new BlockPos(2, 1, 2));
+		helper.setBlock(new BlockPos(2, 0, 2), ModBlocks.LIGHT_ARMOR_BLOCK);
+		for (Block block : closed) {
+			assertProjected(helper, block, gridPos, reader, played, ProjectionCompare.Status.INDICATIVE);
+			assertProjected(helper, block, gridPos, reader, testing, ProjectionCompare.Status.MISSING);
+		}
+		for (Block block : open) {
+			assertProjected(helper, block, gridPos, reader, played, ProjectionCompare.Status.MISSING);
+		}
+		helper.succeed();
+	}
+
+	private static void assertProjected(GameTestHelper helper, Block block, BlockPos gridPos, ProjectionCompare.Reader reader,
+		ProjectionCompare.Rules rules, ProjectionCompare.Status expected) {
+		BlockState state = block.defaultBlockState();
+		helper.assertValueEqual(ProjectionCompare.status(new ProjectedPlan.Cell(state, state), gridPos, reader, rules), expected,
+			"case projetée de " + block);
+		helper.assertTrue(rules.extra().test(state), "posé hors du plan, pas en trop : " + block);
 	}
 
 	/**

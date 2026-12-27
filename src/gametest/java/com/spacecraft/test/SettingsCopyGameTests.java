@@ -2,22 +2,29 @@ package com.spacecraft.test;
 
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.combat.TurretBlockEntity;
+import com.spacecraft.combat.WeaponBlockEntity;
+import com.spacecraft.content.block.armor.shape.ShapeOrientation;
 import com.spacecraft.content.block.door.HangarShutterBlock;
 import com.spacecraft.content.block.mech.WheelSuspensionBlock;
 import com.spacecraft.content.blockentity.BatteryBlockEntity;
 import com.spacecraft.content.blockentity.BatteryBlockEntity.ChargeMode;
+import com.spacecraft.content.blockentity.CargoContainerBlockEntity;
+import com.spacecraft.content.blockentity.MachineBlockEntity;
 import com.spacecraft.content.blockentity.SEBlockEntity;
+import com.spacecraft.content.blockentity.TestFootprintBlockEntity;
 import com.spacecraft.content.blockentity.door.HangarShutterBlockEntity;
 import com.spacecraft.content.blockentity.door.SlidingDoorBlockEntity;
-import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
+import com.spacecraft.content.blockentity.life.GasGeneratorBlockEntity;
+import com.spacecraft.content.blockentity.life.MedicalRoomBlockEntity;
 import com.spacecraft.content.blockentity.mech.WheelSuspensionBlockEntity;
+import com.spacecraft.content.blockentity.power.ReactorBlockEntity;
+import com.spacecraft.content.blockentity.ship.CameraBlockEntity;
 import com.spacecraft.content.blockentity.ship.ConnectorBlockEntity;
 import com.spacecraft.content.blockentity.ship.ConnectorBlockEntity.TransferMode;
 import com.spacecraft.grid.BlockGrid;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.logic.LogicSettings;
 import com.spacecraft.logic.RateLimits;
-import com.spacecraft.logic.TimerBlockEntity;
 import com.spacecraft.logic.config.BlockConfigService;
 import com.spacecraft.logic.config.ConfigField;
 import com.spacecraft.logic.config.ConfigValue;
@@ -29,18 +36,21 @@ import com.spacecraft.logic.config.SettingsCopyService.Result;
 import com.spacecraft.network.payload.BlockSettingsPayload;
 import com.spacecraft.network.payload.BlockSettingsPayload.Op;
 import com.spacecraft.registry.ModBlocks;
+import com.spacecraft.shield.ShieldGeneratorBlockEntity;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.dock.DockingService;
 import com.spacecraft.ship.storage.ShipBlockStorage;
 import com.spacecraft.ship.wheel.WheelParams;
 import com.spacecraft.ship.wheel.WheelSet;
 import com.spacecraft.ship.wheel.WheelSize;
+import com.spacecraft.tools.ShipToolBlockEntity;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.UUID;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -50,9 +60,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3d;
 
@@ -143,7 +155,7 @@ public class SettingsCopyGameTests {
 	 * Séquence qui commence quand ces blocs du monde forment une seule grille. Une grille du monde se construit à la demande et peut
 	 * attendre quelques ticks avant d'en absorber une autre : sans cette attente, une cible manquerait par hasard.
 	 */
-	private static GameTestSequence whenJoined(GameTestHelper helper, List<BlockPos> positions) {
+	static GameTestSequence whenJoined(GameTestHelper helper, List<BlockPos> positions) {
 		return helper.startSequence().thenWaitUntil(() -> {
 			BlockGrid grid = null;
 			for (BlockPos pos : positions) {
@@ -156,7 +168,7 @@ public class SettingsCopyGameTests {
 	}
 
 	/** Joueur de survie, retiré à la fin du test avec son écran et ses réglages copiés. */
-	private static ServerPlayer player(GameTestHelper helper, BlockPos feet, String prefix) {
+	static ServerPlayer player(GameTestHelper helper, BlockPos feet, String prefix) {
 		ServerPlayer player = ConstructionTests.player(helper, GameType.SURVIVAL, feet, prefix + "-" + UUID.randomUUID().toString().substring(0, 6));
 		TestCleanups.always(helper, () -> {
 			SettingsCopyService.forget(player);
@@ -173,7 +185,7 @@ public class SettingsCopyGameTests {
 	}
 
 	/** Opération sur le bloc ouvert, débit remis à zéro. */
-	private static Result send(ServerPlayer player, Op op) {
+	static Result send(ServerPlayer player, Op op) {
 		RateLimits.forget(player);
 		return sendTo(player, player.containerMenu.containerId, op);
 	}
@@ -187,12 +199,12 @@ public class SettingsCopyGameTests {
 		return new Result(Op.APPLY_ALL, Outcome.DONE, changed, unchanged, denied, 0, skipped);
 	}
 
-	private static Result pasted(boolean changed) {
+	static Result pasted(boolean changed) {
 		return new Result(Op.PASTE, Outcome.DONE, changed ? 1 : 0, changed ? 0 : 1, 0, 0, 0);
 	}
 
 	/** Issue sans aucun bloc compté : refus, copie, grille sans autre bloc du type. */
-	private static Result nothing(Op op, Outcome outcome) {
+	static Result nothing(Op op, Outcome outcome) {
 		return new Result(op, outcome, 0, 0, 0, 0, 0);
 	}
 
@@ -203,7 +215,7 @@ public class SettingsCopyGameTests {
 	}
 
 	/** Nom, groupes et marche/arrêt : jamais reportés. */
-	private record Common(String name, List<String> groups, boolean enabled) {
+	record Common(String name, List<String> groups, boolean enabled) {
 		static Common of(SEBlockEntity blockEntity) {
 			return new Common(blockEntity.customName(), List.copyOf(blockEntity.groups()), blockEntity.isEnabled());
 		}
@@ -216,7 +228,7 @@ public class SettingsCopyGameTests {
 	}
 
 	/** Valeurs de tous les champs du bloc qui en ont une. */
-	private static Map<Integer, ConfigValue> values(Configurable configurable) {
+	static Map<Integer, ConfigValue> values(Configurable configurable) {
 		Map<Integer, ConfigValue> values = new TreeMap<>();
 		for (ConfigField field : configurable.schema().fields()) {
 			ConfigValue value = configurable.configValue(field.id());
@@ -225,6 +237,67 @@ public class SettingsCopyGameTests {
 			}
 		}
 		return values;
+	}
+
+	/**
+	 * Un ancien bloc et son successeur à la vraie taille : le même bloc pour un joueur. Copier et coller, puis appliquer à tous, vont de l'un
+	 * à l'autre dans les deux sens. Tourelles : seuls blocs agrandis à réglages copiables ; la tourelle lance-missiles, de même block entity,
+	 * reste d'un autre type. Un réservoir n'a rien à copier, ancien ou nouveau, mais les écrans lui voient bien un seul type.
+	 */
+	@GameTest(structure = TopologyTests.WIDE, maxTicks = 60)
+	public void oldAndSizedBlocksShareTheirSettings(GameTestHelper helper) {
+		for (int x = 0; x <= 14; x++) {
+			helper.setBlock(new BlockPos(x, 1, 7), DockingTests.armor());
+		}
+		BlockPos old = new BlockPos(1, 2, 7);
+		BlockPos sized = new BlockPos(4, 2, 7);
+		BlockPos other = new BlockPos(8, 2, 7);
+		BlockPos oldTank = new BlockPos(11, 2, 7);
+		BlockPos sizedTank = new BlockPos(13, 2, 7);
+		helper.setBlock(old, ModBlocks.GATLING_TURRET);
+		Footprints.place(helper, ModBlocks.GATLING_TURRET_3X3X3, sized, ShapeOrientation.NORTH_UP);
+		Footprints.place(helper, ModBlocks.MISSILE_TURRET_3X3X3, other, ShapeOrientation.NORTH_UP);
+		helper.setBlock(oldTank, ModBlocks.OXYGEN_TANK);
+		Footprints.place(helper, ModBlocks.OXYGEN_TANK_1X2X1, sizedTank, ShapeOrientation.NORTH_UP);
+		ServerPlayer player = player(helper, new BlockPos(6, 2, 10), "tailles");
+		whenJoined(helper, List.of(old, sized, other, oldTank, sizedTank)).thenExecute(() -> {
+			TurretBlockEntity before = helper.getBlockEntity(old, TurretBlockEntity.class);
+			TurretBlockEntity after = helper.getBlockEntity(sized, TurretBlockEntity.class);
+			TurretBlockEntity missiles = helper.getBlockEntity(other, TurretBlockEntity.class);
+			helper.assertTrue(before.gridContext().grid() == after.gridContext().grid() && missiles.gridContext().grid() == after.gridContext().grid(),
+				"une seule grille");
+			double untouched = missiles.range();
+			before.setRange(32.0);
+			copyFrom(helper, player, before);
+			open(helper, player, missiles);
+			helper.assertValueEqual(send(player, Op.PASTE), nothing(Op.PASTE, Outcome.OTHER_TYPE), "gatling sur lance-missiles");
+			open(helper, player, after);
+			helper.assertValueEqual(send(player, Op.PASTE), pasted(true), "de l'ancienne à la nouvelle");
+			helper.assertValueEqual(after.range(), 32.0, "portée collée");
+
+			after.setRange(48.0);
+			helper.assertValueEqual(send(player, Op.APPLY_ALL), applied(1, 0, 0, 0), "de la nouvelle à toutes");
+			helper.assertValueEqual(before.range(), 48.0, "ancienne réglée depuis la nouvelle");
+			before.setRange(64.0);
+			open(helper, player, before);
+			helper.assertValueEqual(send(player, Op.APPLY_ALL), applied(1, 0, 0, 0), "de l'ancienne à toutes");
+			helper.assertValueEqual(after.range(), 64.0, "nouvelle réglée depuis l'ancienne");
+			copyFrom(helper, player, after);
+			before.setRange(16.0);
+			open(helper, player, before);
+			helper.assertValueEqual(send(player, Op.PASTE), pasted(true), "de la nouvelle à l'ancienne");
+			helper.assertValueEqual(before.range(), 64.0, "portée collée sur l'ancienne");
+			helper.assertValueEqual(missiles.range(), untouched, "tourelle d'un autre type");
+
+			for (List<BlockPos> pair : List.of(List.of(old, sized), List.of(oldTank, sizedTank))) {
+				helper.assertValueEqual(shownType(helper, pair.getLast()), shownType(helper, pair.getFirst()), "type montré aux écrans (« Coller » proposé)");
+			}
+			helper.assertFalse(shownType(helper, other).equals(shownType(helper, sized)), "types différents confondus");
+		}).thenSucceed();
+	}
+
+	private static String shownType(GameTestHelper helper, BlockPos pos) {
+		return BlockConfigService.screenState(helper.getBlockEntity(pos, SEBlockEntity.class)).getStringOr(BlockConfigService.BLOCK, "");
 	}
 
 	// --- Appliquer à tous ----------------------------------------------------------------------------------------------
@@ -874,15 +947,18 @@ public class SettingsCopyGameTests {
 		TurretBlockEntity missiles = helper.getBlockEntity(otherType, TurretBlockEntity.class);
 		Map<Integer, ConfigValue> missilesBefore = values(missiles);
 		double range = TurretBlockEntity.MIN_RANGE + 4.0;
+		boolean mobs = !target.targetsMobs();
 		boolean players = !target.targetsPlayers();
 		boolean ships = !target.targetsShips();
 		source.setRange(range);
+		source.setTargetMobs(mobs);
 		source.setTargetPlayers(players);
 		source.setTargetShips(ships);
 		helper.assertTrue(target.range() != range, "portée de départ déjà égale");
 		open(helper, player, source);
 		helper.assertValueEqual(send(player, Op.APPLY_ALL), applied(1, 0, 0, 0), "tourelles");
 		helper.assertValueEqual(rounded(target.range()), range, "portée reportée");
+		helper.assertValueEqual(target.targetsMobs(), mobs, "visée des mobs reportée");
 		helper.assertValueEqual(target.targetsPlayers(), players, "visée des joueurs reportée");
 		helper.assertValueEqual(target.targetsShips(), ships, "visée des vaisseaux reportée");
 		helper.assertValueEqual(values(missiles), missilesBefore, "tourelle lance-missiles");
@@ -924,69 +1000,90 @@ public class SettingsCopyGameTests {
 		target.setReactsToRedstone(!redstone);
 		BlockPos absolute = helper.absolutePos(to);
 		helper.getLevel().setBlock(absolute, target.getBlockState().setValue(HangarShutterBlock.OPEN, false), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-		helper.assertValueEqual(send(player, Op.PASTE), new Result(Op.PASTE, Outcome.DONE, 0, 0, 0, 1, 0), "collage d'une longueur impossible");
+		helper.assertValueEqual(send(player, Op.PASTE), new Result(Op.PASTE, Outcome.DONE, 1, 0, 0, 1, 0), "collage d'une longueur impossible");
 		helper.assertValueEqual(target.length(), 1, "longueur gardée après le refus");
 		helper.assertValueEqual(target.reactsToRedstone(), redstone, "redstone collée malgré la longueur refusée");
 	}
 
 	/**
-	 * Articulation, puis minuterie : elles n'ont rien à reporter (vitesse, cible, « Démarrer » : la machine partirait). Un client forgé qui
+	 * Lampe, puis foreuse : elles n'ont que nom, groupes et marche/arrêt, jamais reportés ({@link #NOT_COPYABLE}). Un client forgé qui
 	 * envoie quand même les opérations n'obtient rien, et garde sa copie précédente.
 	 */
 	@GameTest(maxTicks = 60)
 	public void uncopyableBlockRefused(GameTestHelper helper) {
 		List<BlockPos> row = smallRow(helper, 1);
-		BlockPos rotor = new BlockPos(1, BEAM_Y, BEAM_Z - 1);
-		BlockPos timer = new BlockPos(4, BEAM_Y, BEAM_Z - 1);
-		for (BlockPos pos : List.of(rotor, rotor.east(2))) {
-			helper.setBlock(pos, ModBlocks.ROTOR);
-			// Pas de tête automatique : elle ferait naître un vaisseau dans la zone de test.
-			helper.getBlockEntity(pos, JointBaseBlockEntity.class).setAutoHead(false);
+		BlockPos lamp = new BlockPos(1, BEAM_Y, BEAM_Z - 1);
+		BlockPos drill = new BlockPos(4, BEAM_Y, BEAM_Z - 1);
+		for (BlockPos pos : List.of(lamp, lamp.east(2))) {
+			helper.setBlock(pos, ModBlocks.INTERIOR_LIGHT);
 		}
-		for (BlockPos pos : List.of(timer, timer.east(2))) {
-			helper.setBlock(pos, ModBlocks.TIMER_BLOCK);
+		for (BlockPos pos : List.of(drill, drill.east(2))) {
+			helper.setBlock(pos, ModBlocks.SHIP_DRILL);
 		}
 		ServerPlayer player = player(helper, PLAYER, "refus");
-		whenJoined(helper, List.of(row.getFirst(), rotor, rotor.east(2), timer, timer.east(2))).thenExecute(() -> {
+		whenJoined(helper, List.of(row.getFirst(), lamp, lamp.east(2), drill, drill.east(2))).thenExecute(() -> {
 			copyFrom(helper, player, wheelAt(helper, row.getFirst()));
-			helper.assertTrue(helper.getBlockEntity(rotor, JointBaseBlockEntity.class).setVelocity(0.5), "vitesse du rotor de départ");
-			helper.assertTrue(helper.getBlockEntity(timer, TimerBlockEntity.class).setDelayTicks(200), "délai de la minuterie de départ");
-			for (BlockPos pos : List.of(rotor, timer)) {
+			for (BlockPos pos : List.of(lamp, drill)) {
 				SEBlockEntity source = helper.getBlockEntity(pos, SEBlockEntity.class);
 				SEBlockEntity target = helper.getBlockEntity(pos.east(2), SEBlockEntity.class);
-				Map<Integer, ConfigValue> sourceBefore = values((Configurable) source);
-				Map<Integer, ConfigValue> targetBefore = values((Configurable) target);
-				helper.assertTrue(!sourceBefore.equals(targetBefore), "réglages de départ égaux : le test ne verrait rien");
+				identify(helper, source, "Modèle", "Groupe modèle", false);
+				identify(helper, target, "Voisin", "Groupe voisin", true);
 				open(helper, player, source);
 				for (Op op : Op.values()) {
 					helper.assertValueEqual(send(player, op), nothing(op, Outcome.NOT_COPYABLE), "bloc sans réglage à reporter");
 				}
-				helper.assertValueEqual(values((Configurable) source), sourceBefore, "bloc ouvert");
-				helper.assertValueEqual(values((Configurable) target), targetBefore, "bloc voisin du même type");
+				helper.assertValueEqual(Common.of(source), new Common("Modèle", List.of("Groupe modèle"), false), "bloc ouvert");
+				helper.assertValueEqual(Common.of(target), new Common("Voisin", List.of("Groupe voisin"), true), "bloc voisin du même type");
 				helper.assertTrue(SettingsCopyService.copiedBlock(player) == ModBlocks.WHEEL_SUSPENSION_1X1, "copie précédente perdue");
 			}
 		}).thenSucceed();
 	}
 
 	/**
-	 * Tous les blocs du mod réglables par l'écran générique : chaque champ déclaré reportable existe dans le schéma, une seule fois, et
-	 * a une valeur (un champ-commande n'en a pas). La liste des blocs qui en déclarent est fixée ici : en ajouter un est un choix, la
-	 * copie d'un réglage de trop peut mettre une machine en route.
+	 * Blocs réglables ou à écran propre qui ne se copient pas, et pourquoi. Un bloc réglable ajouté au mod est copiable
+	 * ({@link Configurable#copyable}) ou nommé ici : c'est un choix, écrit aussi dans P9_DESIGN §4.4.
+	 */
+	private static final Map<Class<?>, String> NOT_COPYABLE = Map.of(
+		WeaponBlockEntity.class, "seul champ : le tir continu, une mise en route",
+		ShipToolBlockEntity.class, "seul champ : la marche continue, une mise en route",
+		CameraBlockEntity.class, "aucun réglage : son écran montre l'image",
+		MachineBlockEntity.class, "la file est un travail en cours, avec ses objets",
+		GasGeneratorBlockEntity.class, "un contenu, aucun réglage",
+		ReactorBlockEntity.class, "un contenu, aucun réglage",
+		CargoContainerBlockEntity.class, "un contenu, aucun réglage",
+		MedicalRoomBlockEntity.class, "un point de réapparition : à qui il sert, pas comment il marche",
+		ShieldGeneratorBlockEntity.class, "aucun réglage : marche et arrêt seulement",
+		TestFootprintBlockEntity.class, "bloc de test, absent du jeu");
+
+	/**
+	 * Tous les blocs du mod à block entity : un bloc réglable, ou qui a son propre écran, est copiable ou expliqué dans
+	 * {@link #NOT_COPYABLE}. Chaque champ déclaré reportable existe dans le schéma, une seule fois, et a une valeur (un champ-commande
+	 * n'en a pas).
 	 */
 	@GameTest
-	public void copyableFieldsAreValid(GameTestHelper helper) {
-		Set<Block> declared = new HashSet<>();
+	public void everyConfigurableBlockIsCopyableOrExplained(GameTestHelper helper) {
+		Set<String> unexplained = new TreeSet<>();
+		Set<Class<?>> explained = new HashSet<>();
+		int copied = 0;
 		for (Block block : BuiltInRegistries.BLOCK) {
-			if (!BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(SpaceCraft.MOD_ID) || !(block instanceof EntityBlock entityBlock)
-				|| !(entityBlock.newBlockEntity(BlockPos.ZERO, block.defaultBlockState()) instanceof Configurable configurable)) {
+			if (!BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(SpaceCraft.MOD_ID) || !(block instanceof EntityBlock entityBlock)) {
 				continue;
 			}
-			CopyableSettings copyable = configurable.copyable();
+			BlockEntity blockEntity = entityBlock.newBlockEntity(BlockPos.ZERO, block.defaultBlockState());
+			CopyableSettings copyable = blockEntity instanceof Configurable configurable ? configurable.copyable() : CopyableSettings.NONE;
 			if (copyable.isEmpty()) {
+				if (blockEntity instanceof Configurable || blockEntity instanceof MenuProvider) {
+					explained.add(blockEntity.getClass());
+					if (!NOT_COPYABLE.containsKey(blockEntity.getClass())) {
+						unexplained.add(block + " (" + blockEntity.getClass().getSimpleName() + ")");
+					}
+				}
 				continue;
 			}
-			declared.add(block);
+			copied++;
+			Configurable configurable = (Configurable) blockEntity;
 			helper.assertValueEqual(new HashSet<>(copyable.all()).size(), copyable.shared().size() + copyable.own().size(), "doublon dans " + block);
+			helper.assertValueEqual(configurable.copyExtra() != null, !copyable.extra().isEmpty(), block + " : réglages hors du schéma annoncés à l'écran");
 			for (int fieldId : copyable.all()) {
 				helper.assertTrue(configurable.schema().field(fieldId) != null, block + " : champ " + fieldId + " absent du schéma");
 				helper.assertTrue(configurable.configValue(fieldId) != null, block + " : champ " + fieldId + " sans valeur");
@@ -1000,13 +1097,9 @@ public class SettingsCopyGameTests {
 				helper.assertValueEqual(copyable.all().size(), configurable.schema().fields().size() - 1, block + " : tous les réglages sauf l'état");
 			}
 		}
-		Set<Block> expected = new HashSet<>(ModBlocks.WHEELS);
-		expected.addAll(ModBlocks.BATTERIES);
-		expected.addAll(List.of(ModBlocks.SLIDING_DOOR, ModBlocks.HANGAR_DOOR, ModBlocks.HANGAR_SHUTTER, ModBlocks.CONNECTOR,
-			ModBlocks.CONVEYOR_SORTER, ModBlocks.GATLING_TURRET, ModBlocks.MISSILE_TURRET));
-		expected.addAll(List.of(ModBlocks.ATMOSPHERIC_THRUSTER, ModBlocks.LARGE_ATMOSPHERIC_THRUSTER, ModBlocks.ION_THRUSTER, ModBlocks.LARGE_ION_THRUSTER,
-			ModBlocks.HYDROGEN_THRUSTER, ModBlocks.LARGE_HYDROGEN_THRUSTER));
-		helper.assertValueEqual(declared, expected, "blocs aux réglages reportables");
+		helper.assertTrue(unexplained.isEmpty(), "ni copiables ni expliqués : " + unexplained);
+		helper.assertValueEqual(explained, NOT_COPYABLE.keySet(), "blocs expliqués qui n'existent plus, ou devenus copiables");
+		helper.assertTrue(copied > 0, "aucun bloc copiable");
 		helper.succeed();
 	}
 }

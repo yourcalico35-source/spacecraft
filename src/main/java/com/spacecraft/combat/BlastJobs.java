@@ -12,6 +12,8 @@ import com.spacecraft.grid.construction.ConstructionState;
 import com.spacecraft.grid.construction.ExplosionDamage;
 import com.spacecraft.grid.staticgrid.StaticGridManager;
 import com.spacecraft.logic.GridAgent;
+import com.spacecraft.registry.SESound;
+import com.spacecraft.shield.ShieldGuard;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.assembly.ShipTopologyHooks;
@@ -39,7 +41,6 @@ import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
@@ -85,8 +86,9 @@ import org.jspecify.annotations.Nullable;
  *       état sans y toucher ; effets ; cibles de grille de la sphère ({@link ExplosionDamage#reach}) et de terrain (règle
  *       {@link #VOLATILE_TERRAIN_DAMAGE}, responsable tenu de répondre de ses actes ; zones revendiquées comprises, D1,
  *       {@link TerrainClaims}) en une liste triée du plus proche au plus loin.
- *       Vaisseaux retenus : « soi » (accidenté, éperonneur, porteur) toujours ; un autre selon les règles des armes pour un réservoir,
- *       selon les seules règles physiques pour un réacteur ({@link #reactorMayDamageShip}, D3).</li>
+ *       Vaisseaux retenus : « soi » (accidenté, éperonneur, porteur) toujours, sauf armes coupées quand le responsable n'est pas un allié
+ *       de son propriétaire ({@link WeaponRules#sparesProperty} : réacteur d'un autre meulé) ; un autre selon les règles des armes pour un
+ *       réservoir, selon les seules règles physiques pour un réacteur ({@link #reactorMayDamageShip}, D3).</li>
  *   <li><b>Tranches</b> : les cibles reçoivent leurs dégâts dans l'ordre, dans un budget de travail par tick
  *       ({@link ConstructionSettings#blastWorkPerTick} : bloc de grille abîmé 2, détruit 8, terrain 1) et une garde de temps
  *       ({@link ConstructionSettings#blastSliceNanosPerTick}, détonations du tick comprises, au moins une cible par tick) ; chaque bloc
@@ -199,6 +201,11 @@ public final class BlastJobs {
 		@Override
 		public void push(CrashBlasts.Blast blast) {
 			state(level).pending.add(new Pending(this, blast));
+		}
+
+		@Override
+		public @Nullable Shooter answersForOrigin() {
+			return parent == null ? null : parent.answersForOrigin();
 		}
 	}
 
@@ -331,6 +338,8 @@ public final class BlastJobs {
 		 * nom.
 		 */
 		final @Nullable ServerPlayer attacker;
+		/** Celui qui répond de l'explosion envers les biens des autres joueurs ({@link BlastJobs#liable}). */
+		final Shooter liable;
 		/**
 		 * D1 ({@link TerrainClaims}) : règle {@code spacecraft:claims_protect_terrain} lue à la détonation ; fausse, les tranches de
 		 * terrain ne consultent pas les protections du monde.
@@ -343,10 +352,11 @@ public final class BlastJobs {
 		int remaining;
 		boolean gridTouched;
 
-		Job(Chain chain, CrashBlasts.Blast blast, double reach, @Nullable ServerPlayer attacker, boolean terrainClaims) {
+		Job(Chain chain, CrashBlasts.Blast blast, double reach, @Nullable ServerPlayer attacker, Shooter liable, boolean terrainClaims) {
 			this.chain = chain;
 			this.blast = blast;
 			this.attacker = attacker;
+			this.liable = liable;
 			this.terrainClaims = terrainClaims;
 			this.itemBox = new AABB(blast.center(), blast.center()).inflate(reach + 2.0);
 		}
@@ -555,12 +565,13 @@ public final class BlastJobs {
 		// capturent le terrain touché. Rayon ramené aux chunks chargés ; sous 1, effets seuls.
 		float loaded = (float) loadedRadius(level, center, radius);
 		if (loaded >= 1.0F) {
-			level.explode(null, level.damageSources().explosion(null, attacker), new Calculator(terrain, level, entityFilter(level, chain.shooter, blast)),
-				center.x, center.y, center.z, loaded, false, Level.ExplosionInteraction.NONE);
+			DamageSource damage = level.damageSources().explosion(null, attacker);
+			Calculator calculator = new Calculator(terrain, level, entityFilter(level, chain.shooter, blast));
+			ModExplosions.explode(level, null, damage, calculator, center, loaded, Level.ExplosionInteraction.NONE);
 		}
 		effects(level, fired);
 		double reach = ExplosionDamage.reach(radius);
-		Job job = new Job(chain, fired, reach, attacker, terrain != null && TerrainClaims.claimsProtect(level));
+		Job job = new Job(chain, fired, reach, attacker, liable(level, chain.shooter, blast), terrain != null && TerrainClaims.claimsProtect(level));
 		collectShips(level, job, center, radius, reach);
 		// Audit 4.B7 : les blocs de station suivent le réglage des armes comme les vaisseaux tiers, sauf pour un réacteur (règles
 		// « physiques », D3, sans réglage des armes).
@@ -592,8 +603,9 @@ public final class BlastJobs {
 	}
 
 	/**
-	 * Blocs de vaisseau de la sphère : vaisseaux « soi » (accidenté, éperonneur, porteur) toujours ; les autres selon les règles des
-	 * armes ({@link WeaponRules#mayDamageShip}) pour un réservoir, selon {@link #reactorMayDamageShip} pour un réacteur.
+	 * Blocs de vaisseau de la sphère : vaisseaux « soi » (accidenté, éperonneur, porteur) toujours, sauf celui que le responsable doit
+	 * épargner ({@link #spared}) ; les autres selon les règles des armes ({@link WeaponRules#mayDamageShip}) pour un réservoir, selon
+	 * {@link #reactorMayDamageShip} pour un réacteur.
 	 */
 	private static void collectShips(ServerLevel level, Job job, Vec3 center, float radius, double reach) {
 		Chain chain = job.chain;
@@ -605,8 +617,10 @@ public final class BlastJobs {
 			if (ship.isRemoved() || ship.isUnreadable() || ship.gridContext() == null) {
 				continue;
 			}
-			boolean own = ship == chain.origin || ship == chain.rammer || ship == job.blast.carrier();
-			if (!own && !(reactor ? reactorMayDamageShip(level, chain.shooter, job.attacker, ship) : WeaponRules.mayDamageShip(level, chain.shooter, ship))) {
+			Shooter answering = ship == chain.origin && chain.answersForOrigin() != null ? chain.answersForOrigin() : job.liable;
+			boolean own = (ship == chain.origin || ship == chain.rammer || ship == job.blast.carrier()) && !spared(level, answering, ship);
+			if (!own && !(reactor ? reactorMayDamageShip(level, chain.shooter, answering, job.attacker, ship)
+				: WeaponRules.mayDamageShip(level, chain.shooter, answering, ship))) {
 				continue;
 			}
 			cells.clear();
@@ -625,14 +639,28 @@ public final class BlastJobs {
 	}
 
 	/**
-	 * Règles « physiques » d'une explosion de réacteur sur un vaisseau qui n'est pas « soi » (D3) : ni alliance, ni tir ami, ni
-	 * épargne de la construction du responsable, ni réglage des armes ; seulement un responsable tenu de répondre de ses actes et,
-	 * sur un serveur coopératif ({@code spacecraft:break_others_property} fausse), la protection du vaisseau d'un autre
-	 * ({@link ShipExplosions#protectedFrom} avec le joueur responsable connecté), qui ne vaut pas contre son propre propriétaire. Les
-	 * protections du monde restent vérifiées bloc par bloc.
+	 * Armes coupées, le vaisseau {@code ship} est-il épargné par l'explosion dont {@code liable} répond, même s'il porte le bloc qui saute ?
+	 * Meuler le réacteur allumé d'un autre ne souffle pas son vaisseau, comme pour une station : le meulage, lui, reste permis.
 	 */
-	static boolean reactorMayDamageShip(ServerLevel level, Shooter shooter, @Nullable ServerPlayer attacker, ShipEntity ship) {
-		if (!WeaponRules.accountable(level, shooter)) {
+	static boolean spared(ServerLevel level, Shooter liable, ShipEntity ship) {
+		return WeaponRules.sparesProperty(level, liable, ship.owner(), ship.ownerName());
+	}
+
+	/**
+	 * Règles « physiques » d'une explosion de réacteur sur un vaisseau qui n'est pas « soi » (D3). Rien n'est épargné au titre de
+	 * l'alliance, du tir ami, de la construction du responsable ou du réglage des armes. Restent trois refus :
+	 * <ul>
+	 *   <li>un responsable qui n'a pas à répondre de ses actes ({@link WeaponRules#accountable}) ;</li>
+	 *   <li>armes coupées sur un serveur multijoueur, le vaisseau d'un joueur dont {@code liable} n'est ni l'allié ni un opérateur
+	 *       ({@link #spared}) ;</li>
+	 *   <li>sur un serveur coopératif ({@code spacecraft:break_others_property} fausse), le vaisseau protégé d'un autre
+	 *       ({@link ShipExplosions#protectedFrom}, avec le joueur responsable connecté) ; jamais celui du responsable lui-même.</li>
+	 * </ul>
+	 * Les protections du monde restent vérifiées bloc par bloc.
+	 */
+	static boolean reactorMayDamageShip(ServerLevel level, Shooter shooter, Shooter liable, @Nullable ServerPlayer attacker,
+			ShipEntity ship) {
+		if (!WeaponRules.accountable(level, shooter) || spared(level, liable, ship)) {
 			return false;
 		}
 		if (ship.owner() != null && ship.owner().equals(shooter.owner())) {
@@ -746,7 +774,8 @@ public final class BlastJobs {
 				return target.cost();
 			}
 		}
-		return gridCost(target, damage(level, job, context, pos, target.points(), false));
+		float points = ShieldGuard.blast(ship, job.blast.carrier(), Vec3.atCenterOf(pos), target.points());
+		return points <= 0.0F ? target.cost() : gridCost(target, damage(level, job, context, pos, points, false));
 	}
 
 	/**
@@ -759,7 +788,7 @@ public final class BlastJobs {
 		if (chunk == null || !Constructible.is(chunk.getBlockState(pos))) {
 			return absent;
 		}
-		if (!job.chain.shooter.mayBreakAt(level, pos)) {
+		if (!WeaponRules.mayDamageStation(level, job.liable, pos) || !job.chain.shooter.mayBreakAt(level, pos)) {
 			return target.cost();
 		}
 		// Stations : seuls les réacteurs s'arment (les réservoirs et les lance-missiles du monde n'y explosaient pas).
@@ -812,7 +841,7 @@ public final class BlastJobs {
 	// --- Effets ----------------------------------------------------------------------------------------------------------------
 
 	/**
-	 * Effets de la détonation, particules et sons vanilla seulement (le paquet de l'explosion vanilla est déjà parti) : grande gerbe
+	 * Effets de la détonation, particules vanilla seulement (le paquet de l'explosion vanilla est déjà parti) : grande gerbe
 	 * d'un réservoir ; gerbes, éclair blanc, colonne de fumée et grondement d'un réacteur.
 	 */
 	private static void effects(ServerLevel level, CrashBlasts.Blast blast) {
@@ -832,17 +861,16 @@ public final class BlastJobs {
 			0.0);
 		double smoke = radius / 4.0;
 		level.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, false, c.x, c.y, c.z, large ? 48 : 24, smoke, smoke, smoke, 0.02);
-		level.playSound(null, c.x, c.y, c.z, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, large ? 12.0F : 8.0F, large ? 0.5F : 0.6F);
-		if (large) {
-			level.playSound(null, c.x, c.y, c.z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 6.0F, 0.6F);
-		}
+		// Un grondement qui s'ajoute à l'explosion (son du paquet) et porte plus loin qu'elle.
+		SESound sound = SESound.REACTOR_EXPLOSION;
+		sound.play(level, null, c, SoundSource.BLOCKS, large ? SESound.LARGE_REACTOR_VOLUME : sound.volume(), sound.pitch());
 	}
 
 	/** « Pschitt » d'un réacteur au-delà du plafond de sa chaîne : uranium déjà consommé, fumée et grésillement seulement. */
 	static void fizzle(ServerLevel level, Vec3 at) {
 		fizzled++;
 		level.sendParticles(ParticleTypes.LARGE_SMOKE, true, false, at.x, at.y, at.z, 20, 0.6, 0.6, 0.6, 0.02);
-		level.playSound(null, at.x, at.y, at.z, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
+		SESound.REACTOR_FIZZLE.play(level, null, at, SoundSource.BLOCKS);
 	}
 
 	/**
@@ -867,10 +895,17 @@ public final class BlastJobs {
 		if (!GridAgent.ownerRequired(level.getServer())) {
 			return null;
 		}
-		if (WeaponRules.answersForEntities(shooter)) {
-			return shooter;
-		}
-		return blast.owner() == null ? null : Shooter.naturalOwnedBy(level, blast.owner(), blast.ownerName());
+		Shooter liable = liable(level, shooter, blast);
+		return WeaponRules.answersForEntities(liable) ? liable : null;
+	}
+
+	/**
+	 * Celui qui répond d'une explosion de volatil envers les autres joueurs ({@link #entityFilter}, {@link WeaponRules#sparesProperty}) :
+	 * le responsable {@code shooter} s'il a un propriétaire ou un joueur, sinon le propriétaire du bloc qui saute s'il en a un.
+	 */
+	static Shooter liable(ServerLevel level, Shooter shooter, CrashBlasts.Blast blast) {
+		return WeaponRules.answersForEntities(shooter) || blast.owner() == null ? shooter
+			: Shooter.naturalOwnedBy(level, blast.owner(), blast.ownerName());
 	}
 
 	/**

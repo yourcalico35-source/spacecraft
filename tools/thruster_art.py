@@ -14,6 +14,9 @@ Maquettes : les six propulseurs sont modélisés dans Blockbench (GUIDE_STYLE §
 tools/maquettes/blockbench/<bloc>.bbmodel, que ce script ne réécrit plus (premières passes archivées) ; il n'en fait que les
 textures.
 
+Depuis le 2026-12-24, les six propulseurs sont redessinés : leurs textures viennent de tools/art_propulsion.py (par block_art.py).
+Celles de ce script ne sont plus utilisées par aucun modèle ; elles restent livrées, dans la liste des textures orphelines.
+
 Usage    : python -I tools/thruster_art.py textures [bloc ...]
            (« maquettes » ne s'applique plus à aucun bloc : les maquettes viennent de Blockbench, GUIDE_STYLE §11)
 Dépend.  : Python 3.12, Pillow.

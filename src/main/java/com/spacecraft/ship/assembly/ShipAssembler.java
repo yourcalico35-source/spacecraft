@@ -5,8 +5,9 @@ import com.spacecraft.access.AccessRules;
 import com.spacecraft.access.BlockOwner;
 import com.spacecraft.access.ContainerOwnership;
 import com.spacecraft.combat.WorldVanillaWearStore;
-import com.spacecraft.content.block.comms.TransmitterBlock;
+import com.spacecraft.content.block.comms.Transmitter;
 import com.spacecraft.content.block.logistics.ConveyorTubeBlock;
+import com.spacecraft.forcefield.ForceFieldFrameBlockEntity;
 import com.spacecraft.gps.GpsEntry;
 import com.spacecraft.gps.GpsRegistry;
 import com.spacecraft.grid.GridMembership;
@@ -192,6 +193,12 @@ public final class ShipAssembler {
 			maxZ = Math.max(maxZ, pos.getZ());
 		}
 		BlockPos origin = new BlockPos(minX, minY, minZ);
+		// Voile d'un champ de force dont tout le tour part : il part aussi, et l'air qu'il retient avec lui.
+		for (BlockPos veil : ForceFieldFrameBlockEntity.veilsWithin(level, positions, visited)) {
+			if (visited.add(veil.asLong())) {
+				positions.add(veil);
+			}
+		}
 		JointConversion.Assembly joints = JointConversion.planAssembly(level, positions, actor);
 		if (joints.refusal() != null) {
 			return ShipOperationResult.failure(joints.refusal());
@@ -283,10 +290,10 @@ public final class ShipAssembler {
 		SpaceCraft.LOGGER.debug("Vaisseau assemblé : {} blocs, {} block entities, origine {}", storage.blockCount(), storage.blockEntityCount(), origin);
 		if (!joints.isEmpty()) {
 			return ShipOperationResult.success(Component.translatable("message.spacecraft.ship.assemble.success_joints",
-				storage.blockCount() + joints.totals().blocks(), Math.round(ship.getMass() + joints.totals().mass()), joints.totals().grids()), ship);
+				storage.builtCount() + joints.totals().blocks(), Math.round(ship.getMass() + joints.totals().mass()), joints.totals().grids()), ship);
 		}
 		return ShipOperationResult.success(Component.translatable("message.spacecraft.ship.assemble.success",
-			storage.blockCount(), Math.round(ship.getMass())), ship);
+			storage.builtCount(), Math.round(ship.getMass())), ship);
 	}
 
 	/**
@@ -297,7 +304,7 @@ public final class ShipAssembler {
 	private static void forgetWorldTransmitters(ServerLevel level, List<BlockPos> positions, List<BlockState> previousStates) {
 		GpsRegistry registry = null;
 		for (int i = 0; i < positions.size(); i++) {
-			if (previousStates.get(i).getBlock() instanceof TransmitterBlock) {
+			if (previousStates.get(i).getBlock() instanceof Transmitter) {
 				if (registry == null) {
 					registry = GpsRegistry.get(level.getServer());
 				}
@@ -328,7 +335,8 @@ public final class ShipAssembler {
 				WorldVanillaWearStore.put(level, pos, wear, level.getGameTime());
 			}
 			CompoundTag data = storage.getBlockEntityData(pos.subtract(origin));
-			if (data != null && !ShipDisassembler.loadBlockEntity(level, pos, state, data)) {
+			// Données du monde d'il y a un instant : remises telles quelles, blocs d'opérateur compris.
+			if (data != null && !ShipDisassembler.loadBlockEntity(level, pos, state, data, true)) {
 				failures++;
 			}
 		}
@@ -345,7 +353,7 @@ public final class ShipAssembler {
 	 * reprend enfin les bras de ses voisins du monde, ce que {@code onPlace} (sauté par {@link #SILENT_FLAGS}) aurait fait :
 	 * désassemblé contre un bloc du monde, il garderait sinon les bras qu'il avait à bord.
 	 */
-	static void notifyBlockChanged(ServerLevel level, BlockPos pos, BlockState oldState) {
+	public static void notifyBlockChanged(ServerLevel level, BlockPos pos, BlockState oldState) {
 		BlockState newState = level.getBlockState(pos);
 		level.updateNeighboursOnBlockSet(pos, oldState);
 		int shapeFlags = Block.UPDATE_ALL & ~(Block.UPDATE_NEIGHBORS | Block.UPDATE_SUPPRESS_DROPS);
@@ -363,7 +371,7 @@ public final class ShipAssembler {
 	 * Le chunk de la position est au moins {@link FullChunkStatus#BLOCK_TICKING} : c'est la condition pour que
 	 * {@code Level.setBlock} prévienne les clients (sinon : blocs fantômes). Ne charge jamais de chunk.
 	 */
-	static boolean isBlockTicking(ServerLevel level, BlockPos pos) {
+	public static boolean isBlockTicking(ServerLevel level, BlockPos pos) {
 		LevelChunk chunk = level.getChunkSource().getChunkNow(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()));
 		return chunk != null && chunk.getFullStatus().isOrAfter(FullChunkStatus.BLOCK_TICKING);
 	}

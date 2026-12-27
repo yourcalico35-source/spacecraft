@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_programmable_block_000_running_true",
+  "textures": {
+    "code": "spacecraft:block/programmable_block_code_damaged",
+    "common": "spacecraft:block/machine_parts_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "rack": "spacecraft:block/programmable_block_rack_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_grate": "spacecraft:block/se_grate_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_vent": "spacecraft:block/se_vent_damaged"
+  }
+}

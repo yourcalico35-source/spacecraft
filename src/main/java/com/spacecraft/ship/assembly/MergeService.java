@@ -17,6 +17,7 @@ import com.spacecraft.ship.ShipSaves;
 import com.spacecraft.ship.ShipSettings;
 import com.spacecraft.ship.attach.AttachFrames;
 import com.spacecraft.ship.attach.CarriedEntities;
+import com.spacecraft.ship.attach.SafeArrival;
 import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.attach.ShipAttachable;
 import com.spacecraft.ship.attach.ShipAttachment;
@@ -30,6 +31,7 @@ import com.spacecraft.ship.joint.JointBases;
 import com.spacecraft.ship.dock.ShipCluster;
 import com.spacecraft.ship.interact.ShipBreakTracker;
 import com.spacecraft.ship.math.AxisRotation;
+import com.spacecraft.ship.math.BoxNeighbors;
 import com.spacecraft.ship.math.ShipTransform;
 import com.spacecraft.ship.storage.ExtractedBlocks;
 import com.spacecraft.ship.storage.ImportedBlock;
@@ -73,7 +75,8 @@ import org.jspecify.annotations.Nullable;
  * du survivant par une application entière {@code p_S = M·(p_A − a) + (s + d)} (D10). Un décompte interrompu repart de zéro.
  *
  * <p>Survivant : le vaisseau ancré, sinon le plus grand, puis le plus petit UUID. Refus (message aux occupants, nouvel
- * essai de la paire après {@value #REFUSAL_COOLDOWN_TICKS} ticks) : blocs qui se chevauchent, état non tournable, plus de
+ * essai de ces deux blocs après {@value #REFUSAL_COOLDOWN_TICKS} ticks, de deux autres blocs des mêmes vaisseaux après
+ * {@value #SHIP_REFUSAL_COOLDOWN_TICKS}) : blocs qui se chevauchent, état non tournable, plus de
  * {@link ShipSettings#MAX_BLOCKS} blocs (réglage {@code ships.max_blocks} ; 0 : pas de limite), pose recalée trop loin de la
  * pose réelle, joueur ou entité à bord obstrué, vaisseaux de deux propriétaires non alliés (protection active,
  * {@link ShipOwnership#sameCrew}), ou déjà membres d'un même groupe amarré. Un seul des deux a un propriétaire (protection
@@ -87,8 +90,14 @@ public final class MergeService {
 	/** Écart toléré à la transaction entre la pose réelle de l'absorbé et sa pose recalée (blocs, degrés). */
 	public static final double MAX_SNAP_DISTANCE = 0.6;
 	public static final double MAX_SNAP_ANGLE_DEG = 10.0;
-	/** Délai (ticks) avant de retenter une paire refusée. */
+	/** Délai (ticks) avant de retenter une paire de blocs de fusion refusée. */
 	public static final int REFUSAL_COOLDOWN_TICKS = 100;
+	/**
+	 * Délai (ticks) après un refus avant d'essayer deux autres blocs de fusion des deux mêmes vaisseaux (audit de sécurité de la 0.3.0) :
+	 * un essai parcourt tout l'absorbé, et des vaisseaux aux nombreux blocs de fusion en tentaient un par tick. Court, et le décompte
+	 * d'alignement continue pendant ce temps : un pilote qui corrige par un autre bloc n'attend pas davantage qu'une seconde.
+	 */
+	public static final int SHIP_REFUSAL_COOLDOWN_TICKS = 20;
 
 	/** Issue d'une fusion. */
 	public enum Result {
@@ -133,11 +142,18 @@ public final class MergeService {
 		}
 	}
 
+	/** Mesure d'une détection (tests, débogage) : blocs de fusion parcourus, paires de faces comparées, durée. */
+	public record Detection(int visitedBlocks, int comparedPairs, long nanos) {
+	}
+
 	private static final class LevelState {
 		final MergeIndex index = new MergeIndex();
+		/** Paires de blocs de fusion refusées, et paires de vaisseaux dont une fusion vient d'être refusée : tick du prochain essai. */
 		final Map<Set<PartnerKey>, Long> refusedUntil = new HashMap<>();
+		final Map<Set<UUID>, Long> shipsRefusedUntil = new HashMap<>();
 		/** Vaisseaux dont un bloc de fusion compte un alignement (HUD). */
 		final Set<UUID> aligning = new HashSet<>();
+		Detection lastDetection = new Detection(0, 0, 0L);
 	}
 
 	private static final Map<ServerLevel, LevelState> LEVELS = new IdentityHashMap<>();
@@ -167,6 +183,12 @@ public final class MergeService {
 		return state != null && state.aligning.contains(ship.getUUID());
 	}
 
+	/** Mesure de la dernière détection du niveau, ou null s'il n'en a jamais fait (tests, débogage). */
+	public static @Nullable Detection lastDetection(ServerLevel level) {
+		LevelState state = LEVELS.get(level);
+		return state == null ? null : state.lastDetection;
+	}
+
 	private static boolean usable(ShipEntity ship, ServerLevel level) {
 		return !ship.isRemoved() && !ship.isStaleCopy() && !ship.isUnreadable() && ship.level() == level;
 	}
@@ -182,64 +204,9 @@ public final class MergeService {
 		state = state(level);
 		long now = level.getGameTime();
 		state.refusedUntil.values().removeIf(until -> until <= now);
-		List<End> ends = new ArrayList<>();
-		for (ShipEntity ship : ShipManager.get(level).ships()) {
-			if (!usable(ship, level)) {
-				continue;
-			}
-			for (MergeBlockEntity blockEntity : state.index.of(ship)) {
-				BlockState blockState = ship.getBlockState(blockEntity.getBlockPos());
-				if (!blockEntity.isRemoved() && blockState.getBlock() instanceof MergeBlock) {
-					ends.add(new End(ship, blockEntity.getBlockPos(), SEBlock.facing(blockState), blockEntity));
-				}
-			}
-		}
-		Set<MergeBlockEntity> counted = java.util.Collections.newSetFromMap(new IdentityHashMap<>());
-		List<End[]> ready = new ArrayList<>();
-		Vector3d centerA = new Vector3d();
-		Vector3d centerB = new Vector3d();
-		for (int i = 0; i < ends.size(); i++) {
-			End a = ends.get(i);
-			if (counted.contains(a.blockEntity()) || !a.blockEntity().isWorking()) {
-				continue;
-			}
-			for (int j = i + 1; j < ends.size(); j++) {
-				End b = ends.get(j);
-				if (a.ship() == b.ship() || counted.contains(b.blockEntity()) || !b.blockEntity().isWorking()
-					|| !a.ship().getWorldBounds().inflate(1.0).intersects(b.ship().getWorldBounds())) {
-					continue;
-				}
-				a.faceCenterWorld(centerA);
-				b.faceCenterWorld(centerB);
-				if (centerA.distance(centerB) > ShipSettings.mergeCaptureDistance
-					|| alignment(a.ship().getTransform().rotation(), a.facing(), b.ship().getTransform().rotation(), b.facing(),
-						Math.toRadians(ShipSettings.mergeCaptureAngleDeg)) == null
-					|| !slow(a.ship(), b.ship(), centerA)) {
-					continue;
-				}
-				counted.add(a.blockEntity());
-				counted.add(b.blockEntity());
-				int ticksA = a.blockEntity().countAligned(b.key());
-				int ticksB = b.blockEntity().countAligned(a.key());
-				setVisible(a, MergeBlock.MergeState.ALIGNING);
-				setVisible(b, MergeBlock.MergeState.ALIGNING);
-				if (Math.min(ticksA, ticksB) >= ShipSettings.mergeAlignTicks && !state.refusedUntil.containsKey(Set.of(a.key(), b.key()))) {
-					ready.add(new End[] {a, b});
-				}
-				break;
-			}
-		}
+		state.shipsRefusedUntil.values().removeIf(until -> until <= now);
 		state.aligning.clear();
-		for (End end : ends) {
-			if (!counted.contains(end.blockEntity())) {
-				if (end.blockEntity().alignedTicks() > 0) {
-					end.blockEntity().resetAlignment();
-				}
-				setVisible(end, MergeBlock.MergeState.IDLE);
-			} else {
-				state.aligning.add(end.ship().getUUID());
-			}
-		}
+		List<End[]> ready = detect(level, state);
 		Set<ShipEntity> done = java.util.Collections.newSetFromMap(new IdentityHashMap<>());
 		for (End[] pair : ready) {
 			if (done.contains(pair[0].ship()) || done.contains(pair[1].ship()) || !usable(pair[0].ship(), level) || !usable(pair[1].ship(), level)) {
@@ -256,10 +223,98 @@ public final class MergeService {
 			done.add(pair[1].ship());
 			if (result != Result.MERGED) {
 				state.refusedUntil.put(Set.of(pair[0].key(), pair[1].key()), now + REFUSAL_COOLDOWN_TICKS);
+				state.shipsRefusedUntil.put(ships(pair[0], pair[1]), now + SHIP_REFUSAL_COOLDOWN_TICKS);
 				pair[0].blockEntity().resetAlignment();
 				pair[1].blockEntity().resetAlignment();
 			}
 		}
+	}
+
+	/**
+	 * Décomptes d'alignement de ce tick et état visible des blocs de fusion ; rend les paires prêtes à fusionner. Coût proportionnel au
+	 * nombre de blocs de fusion des vaisseaux proches d'un autre ({@link MergePairs}) ; ceux d'un vaisseau à l'écart, une fois remis au
+	 * repos, ne sont plus parcourus tant que ses blocs ne changent pas ({@link MergeIndex#resting}).
+	 */
+	private static List<End[]> detect(ServerLevel level, LevelState state) {
+		long start = System.nanoTime();
+		List<ShipEntity> ships = new ArrayList<>();
+		List<AABB> bounds = new ArrayList<>();
+		for (ShipEntity ship : ShipManager.get(level).ships()) {
+			if (usable(ship, level) && !state.index.of(ship).isEmpty()) {
+				ships.add(ship);
+				bounds.add(ship.getWorldBounds());
+			}
+		}
+		boolean[] near = BoxNeighbors.anyClose(bounds);
+		List<MergePairs.Body> bodies = new ArrayList<>();
+		List<End> ends = new ArrayList<>();
+		List<MergePairs.Face> faces = new ArrayList<>();
+		int visited = 0;
+		for (int i = 0; i < ships.size(); i++) {
+			ShipEntity ship = ships.get(i);
+			if (!near[i] && state.index.resting(ship)) {
+				continue;
+			}
+			List<MergeBlockEntity> blocks = state.index.of(ship);
+			visited += blocks.size();
+			int body = bodies.size();
+			if (near[i]) {
+				ShipTransform pose = ship.getTransform();
+				bodies.add(new MergePairs.Body(bounds.get(i), pose.position(), pose.rotation(), ship.getVelocity(), ship.getAngularVelocity()));
+			}
+			for (MergeBlockEntity blockEntity : blocks) {
+				BlockState blockState = ship.getBlockState(blockEntity.getBlockPos());
+				if (blockEntity.isRemoved() || !(blockState.getBlock() instanceof MergeBlock)) {
+					continue;
+				}
+				End end = new End(ship, blockEntity.getBlockPos(), SEBlock.facing(blockState), blockEntity);
+				if (near[i] && blockEntity.isWorking()) {
+					ends.add(end);
+					faces.add(new MergePairs.Face(body, end.facing(), end.faceCenterWorld(new Vector3d())));
+				} else {
+					rest(end);
+				}
+			}
+			state.index.markResting(ship, !near[i]);
+		}
+		MergePairs.Match match = MergePairs.match(bodies, faces, ShipSettings.mergeCaptureDistance, Math.toRadians(ShipSettings.mergeCaptureAngleDeg));
+		List<End[]> ready = new ArrayList<>();
+		for (int i = 0; i < ends.size(); i++) {
+			End a = ends.get(i);
+			if (match.partner()[i] < 0) {
+				rest(a);
+				continue;
+			}
+			state.aligning.add(a.ship().getUUID());
+			if (match.partner()[i] < i) {
+				// Déjà comptée avec sa première face.
+				continue;
+			}
+			End b = ends.get(match.partner()[i]);
+			int ticksA = a.blockEntity().countAligned(b.key());
+			int ticksB = b.blockEntity().countAligned(a.key());
+			setVisible(a, MergeBlock.MergeState.ALIGNING);
+			setVisible(b, MergeBlock.MergeState.ALIGNING);
+			if (Math.min(ticksA, ticksB) >= ShipSettings.mergeAlignTicks && !state.shipsRefusedUntil.containsKey(ships(a, b))
+				&& !state.refusedUntil.containsKey(Set.of(a.key(), b.key()))) {
+				ready.add(new End[] {a, b});
+			}
+		}
+		state.lastDetection = new Detection(visited, match.compared(), System.nanoTime() - start);
+		return ready;
+	}
+
+	/** Les deux vaisseaux de ces blocs de fusion, dans n'importe quel ordre. */
+	private static Set<UUID> ships(End a, End b) {
+		return Set.of(a.ship().getUUID(), b.ship().getUUID());
+	}
+
+	/** Bloc de fusion sans partenaire : décompte remis à zéro, état visible au repos. */
+	private static void rest(End end) {
+		if (end.blockEntity().alignedTicks() > 0) {
+			end.blockEntity().resetAlignment();
+		}
+		setVisible(end, MergeBlock.MergeState.IDLE);
 	}
 
 	/**
@@ -283,18 +338,6 @@ public final class MergeService {
 		return 2.0 * Math.acos(Math.min(1.0, dot));
 	}
 
-	private static boolean slow(ShipEntity a, ShipEntity b, Vector3d point) {
-		Vector3d va = pointVelocity(a, point, new Vector3d());
-		Vector3d vb = pointVelocity(b, point, new Vector3d());
-		double angular = new Vector3d(a.getAngularVelocity()).sub(b.getAngularVelocity()).length();
-		return va.distance(vb) <= MAX_RELATIVE_SPEED && angular <= MAX_RELATIVE_ANGULAR;
-	}
-
-	private static Vector3d pointVelocity(ShipEntity ship, Vector3d point, Vector3d dest) {
-		Vector3d lever = new Vector3d(point).sub(ship.getTransform().position());
-		return dest.set(ship.getAngularVelocity()).cross(lever).add(ship.getVelocity());
-	}
-
 	/** État visible du bloc de fusion (écrit seulement s'il change : même bloc, même forme, ni réveil ni coque). */
 	private static void setVisible(End end, MergeBlock.MergeState wanted) {
 		BlockState current = end.ship().getBlockState(end.pos());
@@ -308,7 +351,7 @@ public final class MergeService {
 	private record Seated(ServerPlayer player, BlockPos seat, boolean controller) {
 	}
 
-	private record Attached(ServerPlayer player, Vec3 feet, float yaw, float pitch, Vec3 velocity, boolean onGround) {
+	private record Attached(ServerPlayer player, ShipAttachment attachment) {
 	}
 
 	/** Fusionne les vaisseaux de deux blocs de fusion alignés (survivant choisi ici). */
@@ -324,8 +367,8 @@ public final class MergeService {
 		if (a.isAnchored() != b.isAnchored()) {
 			return a.isAnchored();
 		}
-		int countA = a.getStorage().blockCount();
-		int countB = b.getStorage().blockCount();
+		int countA = a.getStorage().builtCount();
+		int countB = b.getStorage().builtCount();
 		if (countA != countB) {
 			return countA > countB;
 		}
@@ -391,7 +434,7 @@ public final class MergeService {
 		}
 		ShipBlockStorage storageS = survivor.getStorage();
 		ShipBlockStorage storageA = absorbed.getStorage();
-		if (!ShipSettings.fitsShipLimit((long) storageS.blockCount() + storageA.blockCount())) {
+		if (!ShipSettings.fitsShipLimit((long) storageS.builtCount() + storageA.builtCount())) {
 			return Result.TOO_LARGE;
 		}
 		LongOpenHashSet positionsA = ShipSplitter.allPositions(storageA);
@@ -417,13 +460,13 @@ public final class MergeService {
 		LocalMapping inverse = mapping.inverse();
 		for (ServerPlayer player : attachedA) {
 			ShipAttachment attachment = ShipAttachable.of(player);
-			if (attachment != null && !freeAfterMerge(storageS, storageA, rotation, inverse, AttachFrames.localBox(player, mapping.apply(attachment.feet)))) {
+			if (attachment != null && !freeAfterMerge(storageS, storageA, rotation, inverse, AttachFrames.localBox(player, mapping.apply(attachment.actualFeet())))) {
 				return Result.OBSTRUCTED;
 			}
 		}
 		for (ServerPlayer player : ServerShipAttachments.attachedTo(survivor)) {
 			ShipAttachment attachment = ShipAttachable.of(player);
-			if (attachment != null && !freeAfterMerge(storageS, storageA, rotation, inverse, AttachFrames.localBox(player, attachment.feet))) {
+			if (attachment != null && !freeAfterMerge(storageS, storageA, rotation, inverse, AttachFrames.localBox(player, attachment.actualFeet()))) {
 				return Result.OBSTRUCTED;
 			}
 		}
@@ -454,13 +497,18 @@ public final class MergeService {
 		for (ServerPlayer player : attachedA) {
 			ShipAttachment attachment = ShipAttachable.of(player);
 			if (attachment != null && player.isAlive()) {
-				attached.add(new Attached(player, attachment.feet, attachment.yaw, attachment.pitch, attachment.velocity, attachment.onGround));
+				attached.add(new Attached(player, attachment));
 			}
 		}
 		ShipRoomManager roomsA = absorbed.existingRooms();
 		RoomOxygenList oxygen = roomsA == null ? RoomOxygenList.EMPTY : ShipRoomManager.mapSeeds(roomsA.snapshot(), mapping);
 		PilotInput input = absorbed.control().inputAt(now);
 		List<ClusterMass.MemberMotion> motions = List.of(motion(survivor), motion(absorbed));
+
+		// Un joueur du survivant qu'un bloc du monde retient : ses pieds annoncés, ailleurs, ne sont pas contrôlés plus haut.
+		for (ServerPlayer player : ServerShipAttachments.attachedTo(survivor)) {
+			ServerShipAttachments.realign(player);
+		}
 
 		// 5. Import des blocs tournés dans le survivant (tout est validé avant d'écrire).
 		List<ImportedBlock> blocks = new ArrayList<>(extracted.blockCount());
@@ -515,11 +563,9 @@ public final class MergeService {
 			}
 		}
 		for (Attached entry : attached) {
-			float[] view = ShipRelocations.mapView(mapping, entry.yaw(), entry.pitch());
-			if (!ServerShipAttachments.serverAttach(entry.player(), survivor, mapping.apply(entry.feet()), view[0], view[1],
-				mapping.applyDirection(entry.velocity()), entry.onGround())) {
+			if (!SafeArrival.carryOver(entry.player(), absorbed, survivor, entry.attachment(), mapping)) {
 				SpaceCraft.LOGGER.warn("Fusion de {} dans {} : {} n'a pas pu être attaché en {}", absorbed.getId(), survivor.getId(),
-					entry.player().getScoreboardName(), mapping.apply(entry.feet()));
+					entry.player().getScoreboardName(), mapping.apply(entry.attachment().actualFeet()));
 			}
 		}
 		CarriedEntities.release(absorbed, carried);

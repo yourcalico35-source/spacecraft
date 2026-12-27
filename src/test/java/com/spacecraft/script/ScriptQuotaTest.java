@@ -23,6 +23,31 @@ class ScriptQuotaTest {
 		assertTrue(result.actions().isEmpty(), "aucune action après un quota dépassé");
 	}
 
+	/** {@code count} et {@code get} coûtent autant qu'avant jusqu'à 54 emplacements, puis une fois de plus par tranche de 54 entamée. */
+	@Test
+	void largeInventoriesArePaidByTheSlice() {
+		for (String[] line : new String[][] {{"count(c, \"minecraft:iron_ingot\")", "30"}, {"get(c, \"fill\")", "20"}}) {
+			int cost = Integer.parseInt(line[1]);
+			int small = steps(line[0], 27);
+			assertEquals(small, steps(line[0], 54), line[0] + " : 54 emplacements");
+			assertEquals(small + cost, steps(line[0], 55), line[0] + " : 55 emplacements");
+			assertEquals(small + 13 * cost, steps(line[0], 729), line[0] + " : 729 emplacements");
+		}
+		assertEquals(steps("get(c, \"charge\")", 27), steps("get(c, \"charge\")", 729), "propriété qui ne lit pas l'inventaire");
+		// Le surplus compte dans le quota du lancement : une boucle sur un grand conteneur s'arrête plus tôt.
+		FakeHost host = new FakeHost();
+		host.add(10, "C", "large_cargo_container").slots = 729;
+		assertQuota(run("var c = block(\"C\")\nfor i = 1, 30 do echo(count(c, \"dirt\")) end", host), ScriptError.TOO_MANY_STEPS);
+	}
+
+	private static int steps(String call, int slots) {
+		FakeHost host = new FakeHost();
+		host.add(10, "C", "cargo_container").property("fill", 0.5).property("charge", 0.5).slots = slots;
+		RunResult result = run("var c = block(\"C\")\nvar n = " + call, host);
+		assertTrue(result.ok(), "arrêté : " + result.error());
+		return result.steps();
+	}
+
 	@Test
 	void infiniteLoopStopsAtTheStepQuota() {
 		RunResult result = run("while true do end");

@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
  * convoyeur : il prend ses composants et range son butin dans les cargos de sa grille. Sans menu propre : un clic à main
  * vide ouvre l'écran générique (marche/arrêt, marche continue, état).
  */
-public class ShipToolBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock {
+public class ShipToolBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock, ShipToolHolder {
 	private final ShipToolKind kind;
 	private final MapCodec<ShipToolBlock> codec;
 
@@ -30,6 +30,7 @@ public class ShipToolBlock extends SEEntityBlock implements ConveyorConnectable,
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 
+	@Override
 	public ShipToolKind kind() {
 		return kind;
 	}

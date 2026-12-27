@@ -68,12 +68,17 @@ public final class ProgramService {
 			return Outcome.DENIED;
 		}
 		String source = payload.source();
-		if (source.length() > Math.min(ProgramSourcePayload.MAX_CHARS, ProgramSettings.sourceMaxChars)
-			|| ScriptCompiler.lineCount(source) > ProgramSettings.sourceMaxLines) {
+		if (tooLong(source)) {
 			return Outcome.TOO_LONG;
 		}
 		Outcome outcome = program.setSource(source) == null ? Outcome.COMPILED : Outcome.COMPILE_ERROR;
 		BlockConfigService.broadcastState(player, program);
 		return outcome;
+	}
+
+	/** Programme au-delà des limites du serveur (caractères, lignes). */
+	static boolean tooLong(String source) {
+		return source.length() > Math.min(ProgramSourcePayload.MAX_CHARS, ProgramSettings.sourceMaxChars)
+			|| ScriptCompiler.lineCount(source) > ProgramSettings.sourceMaxLines;
 	}
 }

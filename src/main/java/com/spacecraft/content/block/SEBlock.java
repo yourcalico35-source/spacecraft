@@ -90,12 +90,12 @@ public class SEBlock extends Block implements Constructible {
 		return state.getBlock() instanceof FootprintBlock ? FootprintBlock.front(state) : Direction.NORTH;
 	}
 
-	/** Face avant vers le joueur ; {@link FacingRollBlock} : haut droit dans sa vue ({@link FacingRoll#placement}). */
+	/** Face avant vers le joueur ; {@link FacingRollBlock} : sa face ({@link FacingRollBlock#autoFront}), haut droit dans la vue du joueur. */
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
 		BlockState state = defaultBlockState();
-		if (this instanceof FacingRollBlock) {
-			return FacingRollBlock.placed(state, context.getNearestLookingDirection().getOpposite(), context);
+		if (this instanceof FacingRollBlock rolled) {
+			return FacingRollBlock.placed(state, rolled.autoFront(context), context);
 		}
 		return state.hasProperty(FACING) ? state.setValue(FACING, context.getNearestLookingDirection().getOpposite()) : state;
 	}
@@ -104,6 +104,12 @@ public class SEBlock extends Block implements Constructible {
 	@Override
 	protected VoxelShape getOcclusionShape(BlockState state) {
 		return ConstructibleBehaviour.occlusionShape(state, () -> super.getOcclusionShape(state));
+	}
+
+	/** Cube en relief : la lumière entre dans sa case ({@link ConstructibleBehaviour#lightDampening}). */
+	@Override
+	protected int getLightDampening(BlockState state) {
+		return ConstructibleBehaviour.lightDampening(state, () -> super.getLightDampening(state));
 	}
 
 	@Override

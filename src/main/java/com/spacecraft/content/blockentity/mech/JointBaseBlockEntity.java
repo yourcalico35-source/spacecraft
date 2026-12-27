@@ -1,6 +1,8 @@
 package com.spacecraft.content.blockentity.mech;
 
-import com.spacecraft.content.block.mech.JointBaseBlock;
+import com.spacecraft.content.block.FacingRollBlock;
+import com.spacecraft.content.block.SEBlock;
+import com.spacecraft.content.block.mech.JointBase;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.grid.GridContext;
@@ -15,18 +17,22 @@ import com.spacecraft.logic.config.ConfigSchema;
 import com.spacecraft.logic.config.ConfigValue;
 import com.spacecraft.logic.config.Configurable;
 import com.spacecraft.logic.config.ConfigurableMenu;
+import com.spacecraft.logic.config.CopyableSettings;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.dock.DockLink;
+import com.spacecraft.ship.joint.JointAxis;
 import com.spacecraft.ship.joint.JointDrive;
 import com.spacecraft.ship.joint.JointHeads;
 import com.spacecraft.ship.joint.JointKind;
 import com.spacecraft.ship.joint.JointService;
 import com.spacecraft.ship.joint.JointSettings;
 import com.spacecraft.ship.joint.WorldJointLink;
+import com.spacecraft.ship.math.AxisRotation;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -57,6 +63,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class JointBaseBlockEntity extends SEBlockEntity implements PowerConsumer, Configurable, StatusDetail {
 	public static final String KEY = "joint";
+	private static final String AXIS_REVERSED = "axis_reversed";
 	/** Délai entre deux essais automatiques d'apparition ou d'attache d'une tête (ticks). */
 	public static final int HEAD_RETRY_TICKS = 100;
 	/** Valeur des limites d'un rotor affichée « sans limite » (comme ±361° dans SE). */
@@ -74,6 +81,14 @@ public class JointBaseBlockEntity extends SEBlockEntity implements PowerConsumer
 	public static final int FIELD_LOCKED = 24;
 	public static final int FIELD_AUTO_HEAD = 25;
 	public static final int FIELD_ATTACHED = 26;
+
+	/**
+	 * Réglages copiés d'une articulation à l'autre (« Coller » seulement : ils la font bouger). Jamais « Attaché » ni « Tête
+	 * automatique », qui créent ou détachent une tête. La cible avant le mode et la vitesse : la poser choisit le mode cible, et donne
+	 * une allure à une articulation qui n'en avait pas.
+	 */
+	private static final CopyableSettings COPYABLE = new CopyableSettings(List.of(),
+		List.of(FIELD_LOWER, FIELD_UPPER, FIELD_EFFORT, FIELD_TARGET, FIELD_MODE, FIELD_VELOCITY), List.of(), "gui.spacecraft.config.paste_joint");
 
 	/**
 	 * État affiché (écran, propriétés, terminal, messages) ; {@code LIMIT} : tête refusée, le groupe a déjà
@@ -114,8 +129,14 @@ public class JointBaseBlockEntity extends SEBlockEntity implements PowerConsumer
 	private double effort = 1.0;
 	private boolean locked;
 	private boolean autoHead = true;
+	/** Charnière : axe opposé à {@link JointAxis#hingeAxis(Direction, int)} (base tournée avec sa grille), voir {@link #axis()}. */
+	private boolean axisReversed;
+	/** {@link #adoptLinkedAxis} déjà fait depuis le chargement : tout lien posé ensuite l'est avec {@link #axis()}. */
+	private boolean axisAdopted;
 	private @Nullable WorldJointLink worldLink;
 	private long nextHeadAttempt = Long.MIN_VALUE;
+	/** Une tête refusée le reste à l'écran jusqu'à ce tick, sauf nouvelle demande refusée ({@link #noteHeadRequest}, tête automatique). */
+	private long refusalUntil = Long.MIN_VALUE;
 	private final SuppliedPower supplied = new SuppliedPower();
 	private Status status = Status.NO_HEAD;
 	private long lastScreenRefresh;
@@ -130,7 +151,7 @@ public class JointBaseBlockEntity extends SEBlockEntity implements PowerConsumer
 	// --- Nature et commande -------------------------------------------------------------------------------
 
 	public JointKind kind() {
-		return getBlockState().getBlock() instanceof JointBaseBlock block ? block.kind() : JointKind.ROTOR;
+		return getBlockState().getBlock() instanceof JointBase block ? block.kind() : JointKind.ROTOR;
 	}
 
 	public BlockDefinitions.JointDefinition definition() {
@@ -337,6 +358,59 @@ public class JointBaseBlockEntity extends SEBlockEntity implements PowerConsumer
 		return isHosted() ? shipLink() != null : worldLink != null;
 	}
 
+	/**
+	 * Géométrie de l'articulation pour une tête à créer ou à rattacher. Le sens de l'axe d'une charnière est celui d'avant une
+	 * conversion qui a tourné la base : angle, cible, limites et vitesse gardent leur signe.
+	 */
+	public JointAxis axis() {
+		JointAxis axis = defaultAxis();
+		return axisReversed ? axis.reversed() : axis;
+	}
+
+	private JointAxis defaultAxis() {
+		return JointAxis.spawn(kind(), gridPos(), SEBlock.facing(getBlockState()), FacingRollBlock.roll(getBlockState()));
+	}
+
+	/** Le lien fait foi : une base sauvegardée avant que le sens de l'axe ne soit noté le reprend de sa tête. */
+	private void adoptLinkedAxis() {
+		if (axisAdopted || kind() != JointKind.HINGE) {
+			return;
+		}
+		JointAxis linked = null;
+		if (!isHosted()) {
+			linked = worldLink == null ? null : worldLink.axis();
+		} else if (shipLink() instanceof DockLink link && link.joint() != null) {
+			linked = link.joint().axis();
+		}
+		if (linked == null) {
+			return;
+		}
+		axisAdopted = true;
+		double side = linked.axis().dot(defaultAxis().axis());
+		boolean reversed = side < 0.0;
+		if (Math.abs(side) > 0.5 && reversed != axisReversed) {
+			axisReversed = reversed;
+			setChanged();
+		}
+	}
+
+	/** Copie de réglages sauvegardés d'une base dans l'état {@code state}, tournée par {@code rotation} avec la grille : sens de l'axe. */
+	public static CompoundTag rotated(CompoundTag data, BlockState state, AxisRotation rotation) {
+		if (!(state.getBlock() instanceof JointBase block) || block.kind() != JointKind.HINGE) {
+			return data;
+		}
+		boolean before = data.getCompoundOrEmpty(KEY).getBooleanOr(AXIS_REVERSED, false);
+		boolean after = JointAxis.hingeReversedAfter(SEBlock.facing(state), FacingRollBlock.roll(state), before, rotation);
+		if (after == before) {
+			return data;
+		}
+		CompoundTag turned = data.copy();
+		CompoundTag joint = turned.getCompoundOrEmpty(KEY);
+		joint.putBoolean(AXIS_REVERSED, after);
+		turned.put(KEY, joint);
+		return turned;
+	}
+
 	// --- État -----------------------------------------------------------------------------------------------
 
 	public Status status() {
@@ -345,6 +419,25 @@ public class JointBaseBlockEntity extends SEBlockEntity implements PowerConsumer
 
 	public void setStatus(Status status) {
 		this.status = status;
+	}
+
+	/**
+	 * Note ce qu'a donné une demande de tête (joueur, soudeuse) : l'écran de la base dit pourquoi elle est refusée, {@value #HEAD_RETRY_TICKS}
+	 * ticks après la dernière demande au plus.
+	 */
+	public void noteHeadRequest(JointHeads.Result result) {
+		Status refusal = switch (result) {
+			case MISSING_ITEM -> Status.HEAD_MISSING;
+			case OBSTRUCTED, FOREIGN_HEAD -> Status.HEAD_OBSTRUCTED;
+			case LIMIT -> Status.LIMIT;
+			case LOOP -> Status.HEAD_LOOPED;
+			case SHIP_LIMIT -> Status.SHIP_LIMIT;
+			default -> null;
+		};
+		if (refusal != null && level != null) {
+			status = refusal;
+			refusalUntil = level.getGameTime() + HEAD_RETRY_TICKS;
+		}
 	}
 
 	/** État détaillé (terminal de grille, écran générique) : l'état de l'articulation, en alerte s'il l'empêche. */
@@ -417,22 +510,22 @@ public class JointBaseBlockEntity extends SEBlockEntity implements PowerConsumer
 			}
 			if (isWorking() && autoHead && JointSettings.autoHead && now >= nextHeadAttempt) {
 				nextHeadAttempt = now + HEAD_RETRY_TICKS;
-				JointHeads.Result result = JointHeads.autoHead(this, context);
-				status = switch (result) {
-					case MISSING_ITEM -> Status.HEAD_MISSING;
-					case OBSTRUCTED -> Status.HEAD_OBSTRUCTED;
-					case LIMIT -> Status.LIMIT;
-					case LOOP -> Status.HEAD_LOOPED;
-					case SHIP_LIMIT -> Status.SHIP_LIMIT;
-					default -> Status.NO_HEAD;
-				};
-			} else if (status == Status.HEAD_LOOPED && now >= nextHeadAttempt) {
+				status = Status.NO_HEAD;
+				noteHeadRequest(JointHeads.autoHead(this, context));
+			} else if (status == Status.HEAD_LOOPED) {
 				// Pas d'essai automatique (tête automatique coupée, base à l'arrêt) : l'alerte suit la tête bouclée, sans rattacher.
-				nextHeadAttempt = now + HEAD_RETRY_TICKS;
-				if (!JointHeads.hasLoopedHead(this, context)) {
-					status = Status.NO_HEAD;
+				if (now >= nextHeadAttempt) {
+					nextHeadAttempt = now + HEAD_RETRY_TICKS;
+					if (!JointHeads.hasLoopedHead(this, context)) {
+						status = Status.NO_HEAD;
+					}
 				}
+			} else if (now >= refusalUntil) {
+				// Plus personne ne demande cette tête : la raison du dernier refus ne dit plus rien.
+				status = Status.NO_HEAD;
 			}
+		} else {
+			adoptLinkedAxis();
 		}
 		if (now - lastScreenRefresh >= 10) {
 			lastScreenRefresh = now;
@@ -545,14 +638,7 @@ public class JointBaseBlockEntity extends SEBlockEntity implements PowerConsumer
 				}
 				if (flag) {
 					JointHeads.Result result = JointHeads.attachOrAdd(this, context, player);
-					status = switch (result) {
-						case MISSING_ITEM -> Status.HEAD_MISSING;
-						case OBSTRUCTED -> Status.HEAD_OBSTRUCTED;
-						case LIMIT -> Status.LIMIT;
-						case LOOP -> Status.HEAD_LOOPED;
-						case SHIP_LIMIT -> Status.SHIP_LIMIT;
-						default -> status;
-					};
+					noteHeadRequest(result);
 					yield result == JointHeads.Result.ATTACHED || result == JointHeads.Result.SPAWNED;
 				}
 				// Limite de vaisseaux : une sous-grille détachée deviendrait un vaisseau de plus (ShipLimits, règle « un groupe = une grille »).
@@ -565,6 +651,20 @@ public class JointBaseBlockEntity extends SEBlockEntity implements PowerConsumer
 			}
 			default -> false;
 		};
+	}
+
+	@Override
+	public CopyableSettings copyable() {
+		return COPYABLE;
+	}
+
+	/**
+	 * Articulation réglée par un collage : verrouillée, elle attend que le joueur la libère. Sinon elle partirait aussitôt vers la cible
+	 * ou à la vitesse d'une autre, dans ce qui l'entoure.
+	 */
+	@Override
+	public void settingsPasted() {
+		setLocked(true);
 	}
 
 	private double limitFromDisplay(double display, boolean low) {
@@ -620,6 +720,7 @@ public class JointBaseBlockEntity extends SEBlockEntity implements PowerConsumer
 		effort = Math.clamp(finite(joint.getDoubleOr("effort", 1.0), 1.0), 0.0, 1.0);
 		locked = joint.getBooleanOr("locked", false);
 		autoHead = joint.getBooleanOr("auto_head", true);
+		axisReversed = kind() == JointKind.HINGE && joint.getBooleanOr(AXIS_REVERSED, false);
 		worldLink = joint.read("link", WorldJointLink.CODEC).orElse(null);
 	}
 
@@ -642,6 +743,9 @@ public class JointBaseBlockEntity extends SEBlockEntity implements PowerConsumer
 		joint.putDouble("effort", effort);
 		joint.putBoolean("locked", locked);
 		joint.putBoolean("auto_head", autoHead);
+		if (axisReversed) {
+			joint.putBoolean(AXIS_REVERSED, true);
+		}
 		WorldJointLink link = worldLink();
 		if (link != null) {
 			joint.store("link", WorldJointLink.CODEC, link);

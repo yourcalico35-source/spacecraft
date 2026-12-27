@@ -38,14 +38,18 @@ public class PowerRatingsGameTests {
 			helper.assertTrue(produces == rating > 0.0, block + " : fournit de l'électricité " + produces + ", puissance affichée " + rating);
 			producers += produces ? 1 : 0;
 		}
-		Map<Block, Double> expected = Map.of(
-			ModBlocks.SOLAR_PANEL, BlockDefinitions.SOLAR_PANEL.maxOutputMW(),
-			ModBlocks.ADVANCED_SOLAR_PANEL, BlockDefinitions.ADVANCED_SOLAR_PANEL.maxOutputMW(),
-			ModBlocks.SMALL_REACTOR, BlockDefinitions.SMALL_REACTOR.maxOutputMW(),
-			ModBlocks.LARGE_REACTOR, BlockDefinitions.LARGE_REACTOR.maxOutputMW(),
-			ModBlocks.HYDROGEN_ENGINE, BlockDefinitions.HYDROGEN_ENGINE.maxOutputMW(),
-			ModBlocks.BATTERY, BlockDefinitions.BATTERY.maxOutputMW(),
-			ModBlocks.ADVANCED_BATTERY, BlockDefinitions.ADVANCED_BATTERY.maxOutputMW());
+		// Panneaux et moteur agrandis : la puissance de l'ancien bloc d'une case, sans valeur nouvelle.
+		Map<Block, Double> expected = Map.ofEntries(
+			Map.entry(ModBlocks.SOLAR_PANEL, BlockDefinitions.SOLAR_PANEL.maxOutputMW()),
+			Map.entry(ModBlocks.SOLAR_PANEL_4X2X1, BlockDefinitions.SOLAR_PANEL.maxOutputMW()),
+			Map.entry(ModBlocks.ADVANCED_SOLAR_PANEL, BlockDefinitions.ADVANCED_SOLAR_PANEL.maxOutputMW()),
+			Map.entry(ModBlocks.ADVANCED_SOLAR_PANEL_4X2X1, BlockDefinitions.ADVANCED_SOLAR_PANEL.maxOutputMW()),
+			Map.entry(ModBlocks.SMALL_REACTOR, BlockDefinitions.SMALL_REACTOR.maxOutputMW()),
+			Map.entry(ModBlocks.LARGE_REACTOR, BlockDefinitions.LARGE_REACTOR.maxOutputMW()),
+			Map.entry(ModBlocks.HYDROGEN_ENGINE, BlockDefinitions.HYDROGEN_ENGINE.maxOutputMW()),
+			Map.entry(ModBlocks.HYDROGEN_ENGINE_1X1X2, BlockDefinitions.HYDROGEN_ENGINE.maxOutputMW()),
+			Map.entry(ModBlocks.BATTERY, BlockDefinitions.BATTERY.maxOutputMW()),
+			Map.entry(ModBlocks.ADVANCED_BATTERY, BlockDefinitions.ADVANCED_BATTERY.maxOutputMW()));
 		helper.assertValueEqual(producers, expected.size(), "blocs qui fournissent de l'électricité");
 		expected.forEach((block, output) -> helper.assertValueEqual(PowerRatings.maxOutputMW(block), output, "puissance maximale de " + block));
 		helper.succeed();

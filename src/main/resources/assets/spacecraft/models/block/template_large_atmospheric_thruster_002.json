@@ -1,258 +1,138 @@
 {
 	"__comment": "Gabarit de la case 002 de large_atmospheric_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_atmospheric_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#cowl"
+		"particle": "#nacelle"
 	},
 	"elements": [
 		{
-			"name": "capot 13 [002]",
+			"name": "capot, virole avant 6 [002]",
 			"from": [
-				13.933,
-				29.7,
-				0.5
+				12.877,
+				31.6995,
+				-3.5
 			],
 			"to": [
-				18.067,
+				19.123,
 				31.7,
-				16.5
+				12
 			],
 			"rotation": {
 				"origin": [
 					16,
 					16,
-					16.5
-				],
-				"axis": "z",
-				"angle": 172.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
-				"up": {
-					"uv": [
-						4.317,
-						8,
-						2.25,
-						0
-					],
-					"texture": "#cowl"
-				}
-			}
-		},
-		{
-			"name": "capot 14 [002]",
-			"from": [
-				13.933,
-				29.7,
-				0.5
-			],
-			"to": [
-				18.067,
-				31.7,
-				16.5
-			],
-			"rotation": {
-				"origin": [
-					16,
-					16,
-					16.5
-				],
-				"axis": "z",
-				"angle": 157.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
-				"up": {
-					"uv": [
-						2.067,
-						13.25,
-						0,
-						5.25
-					],
-					"texture": "#cowl"
-				}
-			}
-		},
-		{
-			"name": "capot 16 [002]",
-			"from": [
-				13.933,
-				29.7,
-				0.5
-			],
-			"to": [
-				18.067,
-				31.7,
-				16.5
-			],
-			"rotation": {
-				"origin": [
-					16,
-					16,
-					16.5
-				],
-				"axis": "z",
-				"angle": 127.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
-				"up": {
-					"uv": [
-						2.067,
-						13.25,
-						0,
-						5.25
-					],
-					"texture": "#cowl"
-				}
-			}
-		},
-		{
-			"name": "capot 17 [002]",
-			"from": [
-				13.933,
-				29.7,
-				0.5
-			],
-			"to": [
-				18.067,
-				31.7,
-				16.5
-			],
-			"rotation": {
-				"origin": [
-					16,
-					16,
-					16.5
+					-32
 				],
 				"axis": "z",
 				"angle": 112.5
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
 				"up": {
 					"uv": [
-						2.067,
-						13.25,
+						0.127,
 						0,
-						5.25
+						6.373,
+						15.5
 					],
-					"texture": "#cowl"
+					"texture": "#nacelle"
 				}
 			}
 		},
 		{
-			"name": "capot 15 [002]",
+			"name": "capot, virole avant 7 [002]",
 			"from": [
-				13.933,
-				29.7,
-				0.5
+				12.877,
+				31.6995,
+				-3.5
 			],
 			"to": [
-				18.067,
+				19.123,
 				31.7,
-				16.5
+				12
 			],
 			"rotation": {
 				"origin": [
 					16,
 					16,
-					16.5
+					-32
 				],
 				"axis": "z",
-				"angle": 142.5
+				"angle": 135
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
 				"up": {
 					"uv": [
-						6.567,
-						8,
-						4.5,
-						0
+						0.127,
+						0,
+						6.373,
+						15.5
 					],
-					"texture": "#cowl"
+					"texture": "#nacelle"
 				}
 			}
 		},
 		{
-			"name": "capot 18 [002]",
+			"name": "capot, virole avant 8 [002]",
 			"from": [
-				13.933,
-				29.7,
-				0.5
+				12.877,
+				31.6995,
+				-3.5
 			],
 			"to": [
-				18.067,
+				19.123,
 				31.7,
-				16.5
+				12
 			],
 			"rotation": {
 				"origin": [
 					16,
 					16,
-					16.5
+					-32
 				],
 				"axis": "z",
-				"angle": 97.5
+				"angle": 157.5
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						6.75,
-						7.5,
-						8.817,
-						8.5
-					],
-					"texture": "#cowl"
-				},
 				"up": {
 					"uv": [
-						4.317,
-						16,
-						2.25,
-						8
+						0.127,
+						0,
+						6.373,
+						15.5
 					],
-					"texture": "#cowl"
+					"texture": "#nacelle"
+				}
+			}
+		},
+		{
+			"name": "capot, virole avant 9 [002]",
+			"from": [
+				12.877,
+				31.6995,
+				-3.5
+			],
+			"to": [
+				19.123,
+				31.7,
+				12
+			],
+			"rotation": {
+				"origin": [
+					16,
+					16,
+					-32
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						6.627,
+						0,
+						12.873,
+						15.5
+					],
+					"texture": "#nacelle"
 				}
 			}
 		}

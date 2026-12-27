@@ -7,6 +7,8 @@ import com.spacecraft.SpaceCraft;
 import com.spacecraft.content.block.armor.shape.ShapeOrientation;
 import com.spacecraft.content.block.multicell.Footprint;
 import com.spacecraft.content.block.multicell.FootprintBlock;
+import com.spacecraft.content.block.multicell.MultiCellSpec;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.grid.construction.BuildStage;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -14,6 +16,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.BiFunction;
+import java.util.function.Function;
 import java.util.regex.Pattern;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -29,13 +33,14 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Modèles des blocs à empreinte (MULTICELL_DESIGN, décision 6) à partir des <b>gabarits par case</b> écrits à la main
+ * Modèles des blocs en relief, à empreinte (MULTICELL_DESIGN, décision 6) ou d'une case, à partir des <b>gabarits par case</b>
  * ({@code models/block/template_<bloc>_<ijk>.json}, contrôlés par {@code tools/multicell_models.py check}).
  *
  * <ul>
@@ -44,8 +49,9 @@ import org.jspecify.annotations.Nullable;
  *       matières SE {@code #se_plate}, {@code #se_dark}, {@code #se_chrome}, {@code #se_copper}, {@code #se_hazard},
  *       {@code #se_grate}, {@code #se_vent}, {@code #se_port} → la texture de même nom ({@code tools/block_art.py} ; déclarés
  *       seulement pour les blocs dont un gabarit les utilise),
- *       {@code particle} → celle de {@code #panel}, ou d'un rôle propre : {@link #createWithParticle}) et rôles propres
- *       {@code #<rôle>} → {@code <bloc>_<rôle>}.</li>
+ *       {@code particle} → celle de {@code #panel}, ou d'un rôle propre : {@link Builder#particle}) et rôles propres
+ *       {@code #<rôle>} → {@code <bloc>_<rôle>} ; successeur d'un ancien bloc d'une case : {@code <ancien bloc>_<rôle>}
+ *       ({@link #textureOwner}).</li>
  *   <li>Par case : complet = gabarit et textures ; partiel = gabarit {@code _unlit} s'il existe (sinon le normal), textures
  *       {@code _partial} (communes comprises) ; endommagé = gabarit normal, textures {@code _damaged} ; squelette = gabarit
  *       {@code _frame} (collision réduite) en treillis, sinon une <b>cage</b> {@code construction_frame} qui ne garde que les faces
@@ -58,6 +64,10 @@ import org.jspecify.annotations.Nullable;
  *       {@code template_<bloc>_000} ; états {@code PropertyDispatch.initial(orientation, build_stage)}, paliers détaillés tournés
  *       de même ; squelette = le cube de treillis {@code block/construction_frame} des blocs d'une case (sauf gabarit
  *       {@code _frame}) ; objet : {@code template_<bloc>_item} s'il existe, sinon le modèle complet.</li>
+ *   <li><b>Bloc d'une case sans empreinte</b> (pas un {@link FootprintBlock} : conteneur, connecteur, articulations, logique…) : mêmes
+ *       gabarits {@code template_<bloc>_000}, mêmes paliers et même levier L2, mais les propriétés d'orientation du bloc restent les
+ *       siennes : le bloc est tourné par {@code ModModelProvider#orientationDispatch} (face et roulis, face seule, face de montage, ou
+ *       rien), squelette compris, comme avant son relief. Sans objet (têtes d'articulation) : pas de modèle d'objet.</li>
  *   <li>Le datagen échoue si un gabarit manque (case non intérieure sans gabarit, ou gabarit de case intérieure présent).</li>
  *   <li><b>Empreinte creuse</b> (COCKPIT_L_DESIGN §4.1) : seules les cases présentes ont des modèles et des états (la propriété
  *       {@code part} ne les numérote qu'elles) ; une face tournée vers une case absente est une face de l'enveloppe (cage du
@@ -71,8 +81,9 @@ import org.jspecify.annotations.Nullable;
  *       ({@code split} les écrit depuis les éléments à {@code when} de la maquette) ; une case sans variante garde son gabarit.
  *       Paliers complet et endommagé : la variante de la valeur ; partiel : le repos (gabarit {@code _unlit} de base s'il existe) ;
  *       squelette : inchangé. États : {@code PropertyDispatch.initial([part,] orientation, build_stage, <propriété>)}. Échec si une
- *       variante du repos existe, si une variante tombe sur une case hors de {@code visualCells}, ou si un bloc de plusieurs cases
- *       n'a pas déclaré {@code visualCells}.</li>
+ *       variante du repos existe, si une valeur n'a de variante dans aucune case (elle se verrait comme le repos), si une variante
+ *       tombe sur une case hors de {@code visualCells}, ou si un bloc de plusieurs cases n'a pas déclaré {@code visualCells}. Bloc d'une case sans empreinte : l'état dessiné peut aussi se déduire de deux propriétés
+ *       ({@link Builder#drawnState} ; panneau de boutons : {@code lit} de {@code pressed} et {@code button}).</li>
  *   <li><b>Variante de bloc</b> ({@link Builder#templatesOf}, ORDRE §3) : les gabarits (et l'icône) d'un autre bloc, ses propres
  *       rôles {@code #<rôle>} → {@code <variante>_<rôle>}, sauf ceux laissés à la texture de l'autre bloc
  *       ({@link Builder#sharedRoles}).</li>
@@ -101,6 +112,8 @@ public final class MultiCellModels {
 	/** Squelette des blocs d'une case : le cube de treillis ({@code ModModelProvider} le génère). */
 	private static final Identifier FRAME_CUBE = SpaceCraft.id("block/construction_frame");
 	private static final Material FRAME_TEXTURE = material("construction_frame");
+	/** Case seule d'un bloc sans empreinte. */
+	private static final Footprint SINGLE_CELL = Footprint.of(1, 1, 1);
 
 	private MultiCellModels() {
 	}
@@ -166,20 +179,7 @@ public final class MultiCellModels {
 		return model;
 	}
 
-	/** Bloc à empreinte à textures standard : communes implicites et rôles propres {@code <bloc>_<rôle>} ; particule du panneau. */
-	public static void create(BlockModelGenerators generators, Block block, String... roles) {
-		of(block).roles(roles).create(generators);
-	}
-
-	/**
-	 * Comme {@link #create(BlockModelGenerators, Block, String...)}, la particule (casse, pas) prise au rôle propre
-	 * {@code particleRole} (kit de survie : la tôle ambre du coffre) ; {@code null} : le panneau commun.
-	 */
-	public static void createWithParticle(BlockModelGenerators generators, Block block, @Nullable String particleRole, String... roles) {
-		of(block).particle(particleRole).roles(roles).create(generators);
-	}
-
-	/** Génération pas à pas d'un bloc à empreinte (rôles, particule, variante d'un autre bloc, état visible). */
+	/** Génération pas à pas d'un bloc à empreinte ou d'une case (rôles, particule, variante d'un autre bloc, état visible). */
 	public static Builder of(Block block) {
 		return new Builder(block);
 	}
@@ -190,8 +190,8 @@ public final class MultiCellModels {
 	}
 
 	/**
-	 * Options d'un bloc à empreinte : {@link #roles}, {@link #particle}, {@link #templatesOf}, {@link #state}, {@link #debug}, puis
-	 * {@link #create}.
+	 * Options d'un bloc à empreinte ou d'une case : {@link #roles}, {@link #particle}, {@link #templatesOf}, {@link #state},
+	 * {@link #drawnState}, {@link #debug}, puis {@link #create}.
 	 */
 	public static final class Builder {
 		private final Block block;
@@ -199,8 +199,10 @@ public final class MultiCellModels {
 		private @Nullable String particleRole;
 		private String[] roles = new String[0];
 		private Set<String> sharedRoles = Set.of();
-		private @Nullable Property<?> state;
+		private @Nullable VisibleState state;
 		private boolean debug;
+		/** Rôles que seule l'icône montre : pièces mobiles dessinées en jeu par un renderer. */
+		private final Map<TextureSlot, Material> itemTextures = new LinkedHashMap<>();
 
 		private Builder(Block block) {
 			this.block = block;
@@ -213,7 +215,7 @@ public final class MultiCellModels {
 			return this;
 		}
 
-		/** Particule (casse, pas) prise au rôle propre {@code role} ; {@code null} (défaut) : le panneau commun. */
+		/** Particule (casse, pas) prise au rôle propre ou à la matière SE {@code role} ; {@code null} (défaut) : le panneau commun. */
 		public Builder particle(@Nullable String role) {
 			this.particleRole = role;
 			return this;
@@ -238,11 +240,36 @@ public final class MultiCellModels {
 		}
 
 		/**
+		 * Pièces mobiles de {@code part} montrées par la seule icône (tête d'une tourelle, {@code multicell_models.py item --with}) : ses
+		 * rôles {@code #<rôle>} → {@code <part>_<rôle>}, matières SE à leur nom.
+		 */
+		public Builder itemPieces(String part, String... pieceRoles) {
+			for (String role : pieceRoles) {
+				itemTextures.put(TextureSlot.create(role), material(SE_MATERIALS.contains(role) ? role : part + "_" + role));
+			}
+			return this;
+		}
+
+		/**
 		 * État visible : propriété du bloc montrée par des variantes de gabarit ({@code template_<bloc>_<ijk>_<propriété>_<valeur>}),
 		 * repos = valeur de l'état par défaut (gabarit de base).
 		 */
 		public Builder state(Property<?> property) {
-			this.state = property;
+			if (!block.defaultBlockState().hasProperty(property)) {
+				throw new IllegalArgumentException("état visible " + property.getName() + " : pas une propriété de " + block);
+			}
+			this.state = VisibleState.of(block, property);
+			return this;
+		}
+
+		/**
+		 * État dessiné {@code name}, déduit de deux propriétés d'un bloc d'une case sans empreinte : {@code value} donne la valeur dessinée
+		 * de chaque couple, celle de l'état par défaut étant le repos (gabarit de base) ; les autres, les variantes de gabarit
+		 * {@code template_<bloc>_000_<name>_<valeur>}.
+		 */
+		public <A extends Comparable<A>, B extends Comparable<B>> Builder drawnState(String name, Property<A> first, Property<B> second,
+			BiFunction<A, B, String> value) {
+			this.state = VisibleState.of(block, name, first, second, value);
 			return this;
 		}
 
@@ -258,16 +285,13 @@ public final class MultiCellModels {
 
 		public void create(BlockModelGenerators generators) {
 			String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
-			if (state != null && !block.defaultBlockState().hasProperty(state)) {
-				throw new IllegalArgumentException("état visible " + state.getName() + " : pas une propriété de " + name);
-			}
 			if (debug) {
 				if (roles.length > 0 || particleRole != null) {
 					throw new IllegalArgumentException("gabarits de débogage de " + name + " : ni rôles propres ni particule de rôle");
 				}
 				Map<TextureSlot, Material> textures = new LinkedHashMap<>();
 				textures.put(DEBUG, material("multicell_debug"));
-				MultiCellModels.create(generators, block, templates, textures, DEBUG, false, state);
+				MultiCellModels.create(generators, block, templates, textures, textures.get(DEBUG), false, state, itemTextures);
 				return;
 			}
 			Map<TextureSlot, Material> textures = new LinkedHashMap<>();
@@ -284,20 +308,30 @@ public final class MultiCellModels {
 			if (!sharedRoles.isEmpty() && (templates == block || !List.of(roles).containsAll(sharedRoles))) {
 				throw new IllegalArgumentException("rôles partagés de " + name + " : " + sharedRoles + ", sans bloc modèle ou hors des rôles");
 			}
-			TextureSlot particle = PANEL;
+			Material particle = particleRole == null ? textures.get(PANEL) : SE_MATERIALS.contains(particleRole) ? material(particleRole) : null;
 			for (String role : roles) {
 				TextureSlot slot = TextureSlot.create(role);
-				String owner = sharedRoles.contains(role) ? BuiltInRegistries.BLOCK.getKey(templates).getPath() : name;
+				String owner = textureOwner(sharedRoles.contains(role) ? templates : block);
 				textures.put(slot, material(owner + "_" + role));
 				if (role.equals(particleRole)) {
-					particle = slot;
+					particle = textures.get(slot);
 				}
 			}
-			if (particleRole != null && particle == PANEL) {
+			if (particle == null) {
 				throw new IllegalArgumentException("rôle de particule inconnu : " + particleRole + " (" + name + ")");
 			}
-			MultiCellModels.create(generators, block, templates, textures, particle, true, state);
+			MultiCellModels.create(generators, block, templates, textures, particle, true, state, itemTextures);
 		}
+	}
+
+	/**
+	 * Préfixe des textures propres d'un bloc : son identifiant, ou celui de l'ancien bloc d'une case dont il est le successeur
+	 * ({@link BlockSuccessors} : {@code oxygen_tank_1x2x1} → {@code oxygen_tank_<rôle>}). Les projets Blockbench et les peintres
+	 * nomment ainsi les textures ; aucun rôle ne reprend le nom d'une texture de l'ancien cube ({@code _front}, {@code _side}…).
+	 */
+	private static String textureOwner(Block block) {
+		Block predecessor = BlockSuccessors.predecessor(block);
+		return BuiltInRegistries.BLOCK.getKey(predecessor != null ? predecessor : block).getPath();
 	}
 
 	/** Modèle d'une case et d'un palier, choisi par (case, orientation, palier, indice de la valeur de l'état visible). */
@@ -306,28 +340,74 @@ public final class MultiCellModels {
 		MultiVariant get(int part, ShapeOrientation orientation, BuildStage stage, int value);
 	}
 
-	private static void create(BlockModelGenerators generators, Block block, Block templates, Map<TextureSlot, Material> slots,
-		TextureSlot particle, boolean stageTextures, @Nullable Property<?> state) {
-		if (!(block instanceof FootprintBlock footprintBlock)) {
-			throw new IllegalArgumentException("pas un bloc à empreinte : " + block);
+	/** Modèle d'un bloc d'une case sans empreinte, choisi par (palier, indice de la valeur de l'état visible) ; non tourné. */
+	@FunctionalInterface
+	private interface StageVariant {
+		MultiVariant get(BuildStage stage, int value);
+	}
+
+	/**
+	 * État visible : {@code suffixes} de gabarit des valeurs dessinées ("" : le repos), {@code rest} le suffixe qu'aurait une variante du
+	 * repos (interdite : le repos est le gabarit de base), {@code property} la propriété montrée ({@code null} : état déduit de deux
+	 * propriétés, {@link Builder#drawnState}), {@code single} les états d'un bloc d'une case sans empreinte.
+	 */
+	private record VisibleState(String name, List<String> suffixes, String rest, @Nullable Property<?> property,
+		Function<StageVariant, PropertyDispatch<MultiVariant>> single) {
+		/** Valeurs de {@code property}, dans leur ordre. */
+		static <T extends Comparable<T>> VisibleState of(Block block, Property<T> property) {
+			T rest = block.defaultBlockState().getValue(property);
+			List<T> values = property.getPossibleValues();
+			List<String> suffixes = values.stream().map(value -> value.equals(rest) ? "" : suffix(property.getName(), property.getName(value))).toList();
+			return new VisibleState(property.getName(), suffixes, suffix(property.getName(), property.getName(rest)), property,
+				variant -> PropertyDispatch.initial(BuildStage.PROPERTY, property).generate((stage, value) -> variant.get(stage, values.indexOf(value))));
 		}
-		if (!(templates instanceof FootprintBlock model) || !model.spec().footprint().equals(footprintBlock.spec().footprint())) {
-			throw new IllegalArgumentException("gabarits de " + templates + " : pas un bloc à empreinte de même taille que " + block);
+
+		/** Valeurs distinctes de {@code value} sur tous les couples de {@code first} et {@code second}, le repos d'abord. */
+		static <A extends Comparable<A>, B extends Comparable<B>> VisibleState of(Block block, String name, Property<A> first, Property<B> second,
+			BiFunction<A, B, String> value) {
+			Set<String> values = new LinkedHashSet<>();
+			String rest = value.apply(block.defaultBlockState().getValue(first), block.defaultBlockState().getValue(second));
+			values.add(rest);
+			first.getPossibleValues().forEach(a -> second.getPossibleValues().forEach(b -> values.add(value.apply(a, b))));
+			List<String> order = List.copyOf(values);
+			return new VisibleState(name, order.stream().map(v -> v.equals(rest) ? "" : suffix(name, v)).toList(), suffix(name, rest), null,
+				variant -> PropertyDispatch.initial(BuildStage.PROPERTY, first, second)
+					.generate((stage, a, b) -> variant.get(stage, order.indexOf(value.apply(a, b)))));
+		}
+
+		private static String suffix(String name, String value) {
+			return "_" + name + "_" + value;
+		}
+	}
+
+	private static Footprint footprint(Block block) {
+		return block instanceof FootprintBlock footprint ? footprint.spec().footprint() : SINGLE_CELL;
+	}
+
+	private static void create(BlockModelGenerators generators, Block block, Block templates, Map<TextureSlot, Material> slots,
+		Material particle, boolean stageTextures, @Nullable VisibleState state, Map<TextureSlot, Material> itemTextures) {
+		// Null : bloc d'une case sans empreinte (ses propres propriétés d'orientation).
+		MultiCellSpec spec = block instanceof FootprintBlock footprintBlock ? footprintBlock.spec() : null;
+		Footprint footprint = footprint(block);
+		if (templates instanceof FootprintBlock != (spec != null) || !footprint(templates).equals(footprint)) {
+			throw new IllegalArgumentException("gabarits de " + templates + " : pas un bloc de même empreinte que " + block);
 		}
 		String name = BuiltInRegistries.BLOCK.getKey(block).getPath();
 		String source = BuiltInRegistries.BLOCK.getKey(templates).getPath();
-		Footprint footprint = footprintBlock.spec().footprint();
-		if (state != null && footprint.parts() > 1 && !footprintBlock.spec().visualCellsDeclared()) {
-			throw new IllegalStateException("bloc de plusieurs cases à état visible " + state.getName() + " sans visualCells déclaré (" + name
+		if (state != null && spec != null && state.property() == null) {
+			throw new IllegalArgumentException("état dessiné " + state.name() + " de " + name + " : réservé aux blocs d'une case sans empreinte");
+		}
+		if (state != null && footprint.parts() > 1 && !spec.visualCellsDeclared()) {
+			throw new IllegalStateException("bloc de plusieurs cases à état visible " + state.name() + " sans visualCells déclaré (" + name
 				+ ") : l'état serait écrit sur toute l'empreinte");
 		}
-		List<String> suffixes = stateSuffixes(block, state);
+		List<String> suffixes = state == null ? List.of() : state.suffixes();
 		rejectAbsentTemplates(footprint, source);
 		TextureSlot[] required = java.util.stream.Stream.concat(slots.keySet().stream(), java.util.stream.Stream.of(TextureSlot.PARTICLE))
 			.toArray(TextureSlot[]::new);
 		TextureMapping base = new TextureMapping();
 		slots.forEach(base::put);
-		base.put(TextureSlot.PARTICLE, slots.get(particle));
+		base.put(TextureSlot.PARTICLE, particle);
 		TextureMapping frame = new TextureMapping();
 		slots.keySet().forEach(slot -> frame.put(slot, FRAME_TEXTURE));
 		frame.put(TextureSlot.PARTICLE, FRAME_TEXTURE);
@@ -336,6 +416,9 @@ public final class MultiCellModels {
 		// [palier][case][indice de la valeur de l'état visible] ; sans état visible, une seule « valeur ».
 		Identifier[][][] models = new Identifier[BuildStage.values().length][parts][values];
 		boolean[] frameTemplate = new boolean[parts];
+		// Valeurs de l'état visible qui n'ont encore de gabarit dans aucune case.
+		Set<String> undrawn = new LinkedHashSet<>(suffixes);
+		undrawn.remove("");
 		for (int part = 0; part < parts; part++) {
 			String cell = "" + footprint.x(part) + footprint.y(part) + footprint.z(part);
 			String template = "template_" + source + "_" + cell;
@@ -351,8 +434,8 @@ public final class MultiCellModels {
 			if (!exists(template)) {
 				throw new IllegalStateException("gabarit manquant : models/block/" + template + ".json (" + name + ", case " + cell + ")");
 			}
-			if (state != null && exists(template + restSuffix(block, state))) {
-				throw new IllegalStateException("variante du repos " + template + restSuffix(block, state) + " : le repos est le gabarit de base");
+			if (state != null && exists(template + state.rest())) {
+				throw new IllegalStateException("variante du repos " + template + state.rest() + " : le repos est le gabarit de base");
 			}
 			Identifier cellModel = SpaceCraft.id("block/" + name + "_" + cell);
 			ModelTemplate normal = template(template, required);
@@ -372,9 +455,10 @@ public final class MultiCellModels {
 				Identifier stateComplete = complete;
 				Identifier stateDamaged = damaged;
 				if (!suffix.isEmpty() && exists(template + suffix)) {
-					if (!footprintBlock.spec().visualCell(part)) {
+					if (spec != null && !spec.visualCell(part)) {
 						throw new IllegalStateException("variante d'état " + template + suffix + " sur une case hors de visualCells (" + name + ")");
 					}
+					undrawn.remove(suffix);
 					ModelTemplate variant = template(template + suffix, required);
 					stateComplete = variant.create(cellModel.withSuffix(suffix), base, generators.modelOutput);
 					stateDamaged = variant.create(cellModel.withSuffix(suffix + "_damaged"), stageTextures ? suffixed(base, "_damaged") : base,
@@ -386,6 +470,38 @@ public final class MultiCellModels {
 				models[BuildStage.FRAME.ordinal()][part][value] = frameModel;
 			}
 		}
+		if (!undrawn.isEmpty()) {
+			throw new IllegalStateException("état visible " + state.name() + " de " + name + " : aucun gabarit template_" + source + "_<case> en "
+				+ undrawn + " (la valeur se verrait comme le repos)");
+		}
+		BlockModelDefinitionGenerator states = block instanceof FootprintBlock footprintBlock
+			? footprintStates(block, footprintBlock, models, frameTemplate, state) : singleStates(block, models, frameTemplate[0], state);
+		generators.blockStateOutput.accept(LAZY_ROTATION ? new MultiCellPartGenerator(states, lazyModels(models)) : states);
+		// Sans objet (tête d'articulation), ou objet qui pose encore l'ancien bloc du couple : pas de modèle d'objet.
+		if (!(block.asItem() instanceof BlockItem item) || item.getBlock() != block) {
+			return;
+		}
+		String itemTemplate = "template_" + source + "_item";
+		TextureMapping icon = base;
+		TextureSlot[] iconSlots = required;
+		if (!itemTextures.isEmpty()) {
+			Map<TextureSlot, Material> all = new LinkedHashMap<>(slots);
+			all.putAll(itemTextures);
+			icon = new TextureMapping();
+			all.forEach(icon::put);
+			icon.put(TextureSlot.PARTICLE, particle);
+			iconSlots = java.util.stream.Stream.concat(all.keySet().stream(), java.util.stream.Stream.of(TextureSlot.PARTICLE)).toArray(TextureSlot[]::new);
+		}
+		Identifier itemModel = exists(itemTemplate)
+			? template(itemTemplate, iconSlots).create(SpaceCraft.id("block/" + name + "_item"), icon, generators.modelOutput)
+			: models[BuildStage.COMPLETE.ordinal()][footprint.mainPart()][Math.max(0, suffixes.indexOf(""))];
+		generators.registerSimpleItemModel(block, itemModel);
+	}
+
+	/** États d'un bloc à empreinte : {@code [part,] orientation, build_stage[, état visible]}. */
+	private static BlockModelDefinitionGenerator footprintStates(Block block, FootprintBlock footprintBlock, Identifier[][][] models,
+		boolean[] frameTemplate, @Nullable VisibleState state) {
+		Footprint footprint = footprintBlock.spec().footprint();
 		IntegerProperty partProperty = footprintBlock.partProperty();
 		// Empreinte d'une case (bloc d'une case refait en relief) : 24 orientations × paliers ; squelette = cube de treillis de tous les
 		// blocs d'une case (le masque de cage d'une case seule a ses six faces), sauf gabarit _frame propre. Plusieurs cases : cage.
@@ -395,13 +511,21 @@ public final class MultiCellModels {
 			}
 			return rotated(BlockModelGenerators.plainVariant(models[stage.ordinal()][part][value]), orientation);
 		};
-		BlockModelDefinitionGenerator states = MultiVariantGenerator.dispatch(block).with(dispatch(partProperty, state, variant));
-		generators.blockStateOutput.accept(LAZY_ROTATION ? new MultiCellPartGenerator(states, lazyModels(models)) : states);
-		String itemTemplate = "template_" + source + "_item";
-		Identifier item = exists(itemTemplate)
-			? template(itemTemplate, required).create(SpaceCraft.id("block/" + name + "_item"), base, generators.modelOutput)
-			: models[BuildStage.COMPLETE.ordinal()][footprint.mainPart()][Math.max(0, suffixes.indexOf(""))];
-		generators.registerSimpleItemModel(block, item);
+		return MultiVariantGenerator.dispatch(block).with(dispatch(partProperty, state == null ? null : state.property(), variant));
+	}
+
+	/**
+	 * États d'un bloc d'une case sans empreinte : {@code build_stage[, état visible]}, puis la rotation de ses propres propriétés
+	 * d'orientation sur tous les paliers, squelette compris (cube de treillis, ou gabarit {@code _frame} d'une collision réduite).
+	 */
+	private static BlockModelDefinitionGenerator singleStates(Block block, Identifier[][][] models, boolean frameTemplate,
+		@Nullable VisibleState state) {
+		StageVariant variant = (stage, value) -> BlockModelGenerators.plainVariant(stage == BuildStage.FRAME && !frameTemplate ? FRAME_CUBE
+			: models[stage.ordinal()][0][value]);
+		MultiVariantGenerator states = MultiVariantGenerator.dispatch(block).with(state == null
+			? PropertyDispatch.initial(BuildStage.PROPERTY).generate(stage -> variant.get(stage, 0)) : state.single().apply(variant));
+		PropertyDispatch<VariantMutator> orientation = ModModelProvider.orientationDispatch(block);
+		return orientation == null ? states : states.with(orientation);
 	}
 
 	/**
@@ -449,28 +573,6 @@ public final class MultiCellModels {
 			}
 		}
 		return lazy;
-	}
-
-	/**
-	 * Suffixes des variantes d'état, dans l'ordre des valeurs de la propriété ({@code _<propriété>_<valeur>}, "" pour le repos) ; liste
-	 * vide sans état visible.
-	 */
-	private static List<String> stateSuffixes(Block block, @Nullable Property<?> state) {
-		return state == null ? List.of() : suffixes(state, block.defaultBlockState().getValue(state));
-	}
-
-	private static <T extends Comparable<T>> List<String> suffixes(Property<T> state, Comparable<?> rest) {
-		return state.getPossibleValues().stream().map(value -> value.equals(rest) ? "" : "_" + state.getName() + "_" + state.getName(value))
-			.toList();
-	}
-
-	/** Suffixe qu'aurait une variante du repos (interdite : le repos est le gabarit de base). */
-	private static String restSuffix(Block block, Property<?> state) {
-		return "_" + state.getName() + "_" + valueName(state, block.defaultBlockState().getValue(state));
-	}
-
-	private static <T extends Comparable<T>> String valueName(Property<T> state, Comparable<?> value) {
-		return state.getName(state.getValueClass().cast(value));
 	}
 
 	/** Dispatch des états : {@code [part,] orientation, build_stage[, état visible]}. */

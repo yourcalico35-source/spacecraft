@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Faux hôte des tests du langage : blocs nommés avec un type, des propriétés, un inventaire et des actions déclarées
- * (argument : {@code none}, {@code text}, {@code number}, {@code bool}) ; groupes ; propriétés de grille ; temps de jeu.
+ * (argument : {@code none}, {@code text}, {@code number}, {@code bool}) ; groupes ; écrans ; propriétés de grille ; temps de jeu.
  */
 final class FakeHost implements ScriptHost {
 	static final class Block {
@@ -20,6 +20,8 @@ final class FakeHost implements ScriptHost {
 		final String kind;
 		final Map<String, ScriptValue> properties = new HashMap<>();
 		final Map<String, Integer> items = new HashMap<>();
+		/** Emplacements de l'inventaire. */
+		int slots = 27;
 		/** Exemplaires à fabriquer par objet ({@code queued}). */
 		final Map<String, Integer> queue = new HashMap<>();
 		/** Objets du filtre ({@code filtered}). */
@@ -30,6 +32,8 @@ final class FakeHost implements ScriptHost {
 		/** Actions déclarées mais réservées aux joueurs ({@code add_head}) : erreur pour un programme. */
 		final Set<String> playerOnly = new java.util.HashSet<>();
 		final Set<String> groups = new java.util.HashSet<>();
+		/** Rangées de l'écran (0 : pas un écran). */
+		int rows;
 
 		Block(long id, String name, String kind) {
 			this.id = id;
@@ -62,6 +66,12 @@ final class FakeHost implements ScriptHost {
 
 		Block group(String name) {
 			groups.add(name);
+			return this;
+		}
+
+		/** Fait de ce bloc un écran de {@code rows} rangées, trouvé par {@code blocks("screen")}. */
+		Block screen(int rows) {
+			this.rows = rows;
 			return this;
 		}
 
@@ -101,6 +111,7 @@ final class FakeHost implements ScriptHost {
 	long tick = 1000;
 	long selfId = 1;
 	int nameLookups;
+	int screenLookups;
 
 	FakeHost() {
 		add(new Block(1, "Programme", "programmable_block"));
@@ -150,8 +161,11 @@ final class FakeHost implements ScriptHost {
 
 	@Override
 	public List<ScriptValue.Ref> blocks(String type, int limit, Meter meter) {
+		// Comme l'hôte du serveur : une instruction par bloc parcouru.
+		meter.charge(1 + blocks.size());
 		List<ScriptValue.Ref> result = new ArrayList<>();
-		blocks.values().stream().filter(block -> block.kind.equals(type) || block.kind.endsWith("_" + type)).limit(limit)
+		blocks.values().stream().filter(block -> block.kind.equals(type) || block.kind.endsWith("_" + type)
+			|| type.equals("screen") && block.rows > 0).limit(limit)
 			.forEach(block -> result.add(block.ref()));
 		return result;
 	}
@@ -174,11 +188,12 @@ final class FakeHost implements ScriptHost {
 	}
 
 	@Override
-	public ScriptValue property(ScriptValue.Ref ref, String property) {
+	public ScriptValue property(ScriptValue.Ref ref, String property, Meter meter) {
 		Block block = blocks.get(ref.id());
 		if (block == null) {
 			return ScriptValue.NIL;
 		}
+		meter.charge(Builtin.extraSlotCost(Builtin.PROPERTY_COST, property.equals("fill") ? block.slots : 0));
 		return block.properties.getOrDefault(property, ScriptValue.NIL);
 	}
 
@@ -188,8 +203,9 @@ final class FakeHost implements ScriptHost {
 	}
 
 	@Override
-	public double count(ScriptValue.Ref ref, String item) {
+	public double count(ScriptValue.Ref ref, String item, Meter meter) {
 		Block block = blocks.get(ref.id());
+		meter.charge(Builtin.extraSlotCost(Builtin.COUNT_COST, block == null ? 0 : block.slots));
 		return block == null ? 0 : block.items.getOrDefault(item, 0);
 	}
 
@@ -203,6 +219,13 @@ final class FakeHost implements ScriptHost {
 	public boolean filtered(ScriptValue.Ref ref, String item) {
 		Block block = blocks.get(ref.id());
 		return block != null && block.filter.contains(item);
+	}
+
+	@Override
+	public int screenRows(ScriptValue.Ref ref) {
+		screenLookups++;
+		Block block = blocks.get(ref.id());
+		return block == null ? -1 : block.rows;
 	}
 
 	@Override

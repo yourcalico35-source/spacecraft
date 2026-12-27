@@ -121,6 +121,11 @@ public final class SuitService {
 		return player.getAbilities().invulnerable || runtime(player).tryConsumeEnergy(fraction);
 	}
 
+	/** {@link #tryConsumeEnergy} réussirait-il ? Rien n'est consommé. */
+	public static boolean hasEnergy(ServerPlayer player, double fraction) {
+		return player.getAbilities().invulnerable || runtime(player).energy() >= fraction;
+	}
+
 	// --- Jetpack -------------------------------------------------------------------------------------
 
 	/**
@@ -134,6 +139,17 @@ public final class SuitService {
 	static boolean jetpackUsable(ServerPlayer player, SuitRuntime runtime) {
 		return runtime.has(SuitState.JETPACK_ON) && runtime.hydrogen > 0.0 && runtime.energy > 0.0 && player.isAlive() && !player.isPassenger()
 			&& !player.getAbilities().flying && !player.isSleeping() && !player.isSpectator() && !player.isInWater() && !player.isInLava();
+	}
+
+	/**
+	 * Le joueur vole au jetpack, pour la pose que voient les autres : porté en l'air au dernier tick, ou en orientation libre (en apesanteur,
+	 * toucher un bloc ne pose pas). « En l'air » est établi par {@link SuitTicker}, sans le drapeau « au sol » du client, qui change d'un tick
+	 * à l'autre chez un joueur posé avec le jetpack allumé : l'état partirait à tout le monde vingt fois par seconde.
+	 */
+	public static boolean jetpackFlying(ServerPlayer player) {
+		SuitRuntime runtime = existing(player);
+		return runtime != null && jetpackUsable(player, runtime)
+			&& (runtime.lastAirborneTick >= player.level().getGameTime() - 1 || player.hasAttached(ModAttachments.BODY_ORIENTATION));
 	}
 
 	/** Le jetpack a porté le joueur dans les {@code ticks} derniers ticks. */

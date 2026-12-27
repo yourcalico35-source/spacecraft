@@ -24,6 +24,17 @@ class JetpackMotionTest {
 		assertEquals(0.08 / 0.12, result.throttle(), 1.0e-6);
 	}
 
+	/** Sens des touches seules : ni amortisseurs, ni gravité, ni vitesse du repère ; dans la base du corps s'il en a une. */
+	@Test
+	void commandedIsTheKeysAlone() {
+		assertEquals(Vec3.ZERO, JetpackMotion.commanded(new JetpackMotion.Command(0, 0, 0, true, new Vec3(0.3, 0.0, -0.7)), 30.0F), "sans touche");
+		Vec3 east = JetpackMotion.commanded(new JetpackMotion.Command(1, 0, 1, true), -90.0F);
+		assertEquals(0.0, east.distanceTo(new Vec3(1.0, 1.0, 0.0)), 1.0e-6, "avant et haut, tourné vers l'est : " + east);
+		JetpackMotion.Basis body = new JetpackMotion.Basis(new Vec3(0.0, 1.0, 0.0), new Vec3(1.0, 0.0, 0.0), new Vec3(0.0, 0.0, 1.0));
+		Vec3 back = JetpackMotion.commanded(new JetpackMotion.Command(-1, 1, 0, false, Vec3.ZERO, body), 30.0F);
+		assertEquals(0.0, back.distanceTo(new Vec3(1.0, -1.0, 0.0)), 1.0e-9, "arrière et gauche du corps : " + back);
+	}
+
 	@Test
 	void dampenersBrakeAtFullThrustThenSettle() {
 		Vec3 v = new Vec3(0.0, 0.0, 1.0);

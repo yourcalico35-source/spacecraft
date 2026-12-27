@@ -37,11 +37,10 @@ import org.joml.Quaterniond;
 
 /**
  * Petit réacteur côté client (fiche 06, REFONTE_BLOCS_PLAN D3 : bloc à empreinte de 2×2×2 ; captures {@code rea_NN_*} dans
- * build/run/clientGameTest/screenshots). D'abord l'état visible lu sur les modèles cuits : petit réacteur refait (refonte M4,
- * {@link VisibleStateModels} : en marche, deux quads émissifs par case, la vitre de sa fente de lueur sur {@code small_reactor_uranium} ;
- * au repos et au palier partiel, aucun), grand réacteur refait (refonte M5 : l'anneau de lueur de la frette sur les huit cases de la
- * ceinture du milieu, deux quads par case, plus le voyant vert du pupitre dans la case (1,1,0), sur {@code large_reactor_uranium}) ;
- * puis le budget. Ensuite la galerie : face, biais, flanc est, dos, dessus, à 20 blocs, quatre paliers, marche et arrêt côte à côte,
+ * build/run/clientGameTest/screenshots). D'abord l'état visible lu sur les modèles cuits ({@link VisibleStateModels}) : petit
+ * réacteur, le cœur allumé en marche sur ses huit cases ({@code small_reactor_core}) ; au repos et au palier partiel, rien ; grand
+ * réacteur, l'anneau de lueur sur les huit cases de la ceinture du milieu, deux quads par case ({@code large_reactor_belt}) ; puis le
+ * budget. Ensuite la galerie : face, biais, flanc est, dos, dessus, à 20 blocs, quatre paliers, marche et arrêt côte à côte,
  * un tube sur chacun des deux ports et sur trois faces sans port, pièce sombre éclairée par le seul cœur allumé (et une torche hors
  * champ), pris dans un mur d'armure, vaisseau tourné de 20°, objet en main et dans l'inventaire. Avec
  * {@code -PwithCompatMods=sodium,iris}, la même série.
@@ -97,31 +96,26 @@ public class SmallReactorClientGameTest implements FabricClientGameTest {
 
 	/**
 	 * État visible sur les modèles cuits (toutes les cases, debout et basculées). Petit réacteur : en marche aux paliers complet et
-	 * endommagé, {@link #SMALL_GLOW_QUADS} quads émissifs par case (la vitre de sa fente de lueur : les quatre fentes, à cheval sur les
-	 * joints, couvrent les huit cases), tous sur {@code small_reactor_uranium} ; au repos, aucun ; au palier partiel, le modèle du repos
-	 * quelle que soit la marche. Grand réacteur : en marche, {@link #LARGE_RING_QUADS} quads émissifs sur chaque case visuelle (la
-	 * ceinture du milieu, deux pans de l'anneau de lueur), plus {@link #LARGE_LAMP_QUADS} pour le voyant vert de la case (1,1,0) ; rien
-	 * ailleurs (berceau, calotte, case principale), tous sur {@code large_reactor_uranium}.
+	 * endommagé, {@link #SMALL_GLOW_QUADS} quads émissifs par case (le cœur, {@link #SMALL_CORNER_QUADS} dans les deux cases du coin
+	 * sud-est), tous sur {@code small_reactor_core} ; au repos, aucun ; au palier partiel, le modèle du repos quelle que soit la marche.
+	 * Grand réacteur : en marche, {@link #LARGE_RING_QUADS} quads émissifs sur chaque case visuelle (la ceinture du milieu) ; rien ailleurs
+	 * (berceau, calotte, case principale), tous sur {@code large_reactor_belt}.
 	 */
 	static void modelsFollowTheCore(Minecraft minecraft) {
 		VisibleStateModels.check(minecraft, ModBlocks.SMALL_REACTOR, ReactorBlock.ACTIVE, List.of(false, true),
-			List.of("block/small_reactor_uranium"), (spec, part, rank) -> rank == 0 ? 0 : SMALL_GLOW_QUADS);
-		Footprint large = MultiCellSpecs.LARGE_REACTOR.footprint();
-		int lamp = large.part(1, 1, 0);
+			List.of("block/small_reactor_core"), (spec, part, rank) -> rank == 0 ? 0
+				: spec.footprint().x(part) == 1 && spec.footprint().z(part) == 1 ? SMALL_CORNER_QUADS : SMALL_GLOW_QUADS);
 		VisibleStateModels.check(minecraft, ModBlocks.LARGE_REACTOR, ReactorBlock.ACTIVE, List.of(false, true),
-			List.of("block/large_reactor_uranium"),
-			(spec, part, rank) -> rank == 0 || !spec.visualCell(part) ? 0 : LARGE_RING_QUADS + (part == lamp ? LARGE_LAMP_QUADS : 0));
-		SpaceCraft.LOGGER.info("[PetitRéacteur] modèles cuits : fentes de lueur du petit réacteur allumées en marche sur ses huit cases, anneau et"
-			+ " voyant du grand réacteur sur sa ceinture, repos au palier partiel");
+			List.of("block/large_reactor_belt"), (spec, part, rank) -> rank == 0 || !spec.visualCell(part) ? 0 : LARGE_RING_QUADS);
+		SpaceCraft.LOGGER.info("[PetitRéacteur] modèles cuits : cœur du petit réacteur allumé en marche sur ses huit cases, anneau du grand"
+			+ " réacteur sur sa ceinture, repos au palier partiel");
 	}
 
 	/** Quads émissifs d'une case de la ceinture du grand réacteur en marche : deux pans de l'anneau de lueur (seize pour la ceinture). */
 	private static final int LARGE_RING_QUADS = 2;
-	/** Quads émissifs du voyant vert du pupitre du grand réacteur (case (1,1,0)), allumé en marche. */
-	private static final int LARGE_LAMP_QUADS = 5;
-
-	/** Quads émissifs d'une case du petit réacteur en marche : la vitre de sa fente de lueur (une fente par face, sur deux cases). */
-	private static final int SMALL_GLOW_QUADS = 2;
+	/** Quads émissifs d'une case du petit réacteur en marche, et de ses deux cases du coin sud-est. */
+	private static final int SMALL_GLOW_QUADS = 3;
+	private static final int SMALL_CORNER_QUADS = 4;
 
 	static String reactor(String orientation, String stage) {
 		return "spacecraft:small_reactor[orientation=" + orientation + ",build_stage=" + stage + "]";

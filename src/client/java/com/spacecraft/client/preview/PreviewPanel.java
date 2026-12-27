@@ -27,14 +27,15 @@ import org.lwjgl.glfw.GLFW;
  *
  * <p><b>Dessin.</b> Fenêtre au style des conteneurs du jeu (gris, bord noir aux coins coupés, relief), qui prolonge celle de
  * l'hôtel des ventes : en-tête avec le nom du plan (tronqué) et le nombre de blocs ; vue 3D en creux sur fond sombre, rendue en
- * « picture in picture » ({@link BlueprintPreviewPipRenderer}) ; pied avec les dimensions, remplacées par l'astuce des gestes quand
- * la souris survole la vue. À la place de la maquette : « Chargement… » (plan pas encore reçu), « Préparation… » (maillage en
+ * « picture in picture » ({@link BlueprintPreviewPipRenderer}), avec le nombre de parties mobiles s'il y en a (P9_DESIGN §9.12) ; pied
+ * avec les dimensions du tout, remplacées par l'astuce des gestes quand la souris survole la vue. À la place de la maquette : « Chargement… » (plan pas encore reçu), « Préparation… » (maillage en
  * construction), « Trop détaillé » (plus de {@value PreviewMesh#MAX_QUADS} quads) ou le statut envoyé par le serveur
  * (introuvable, trop grand, occupé). « Occupé » garde la maquette si le plan est déjà gardé par le client.
  *
  * <p><b>Composition</b> ({@link CompositionView}). Dès que le plan est là (et que le serveur ne le refuse pas) : bande des rôles
  * de ses blocs sous la vue, et bouton bascule à droite de l'en-tête, qui remplace la vue 3D par la grille des blocs du plan
- * (et inversement). La grille se referme quand un autre plan s'affiche.
+ * (et inversement). La grille se referme quand un autre plan s'affiche. Le nombre de blocs de l'en-tête, survolé, donne les composants
+ * à souder pour tout le plan.
  *
  * <p><b>Souris.</b> Un appui dans le panneau est avalé, et le relâchement du même bouton aussi, où qu'il ait lieu, même si
  * l'aperçu disparaît entre-temps : le jeu ne voit ni l'un ni l'autre. Sans cela, un relâchement hors de la fenêtre, objet porté,
@@ -140,6 +141,11 @@ public final class PreviewPanel {
 		return button >= 0 && button < Integer.SIZE ? 1 << button : 0;
 	}
 
+	/** Le point est-il sur le panneau de cet écran, ou entre lui et la fenêtre ? Le jeu n'y jette rien ({@code AbstractContainerScreenMixin}). */
+	public static boolean shields(AbstractContainerScreen<?> screen, double mouseX, double mouseY) {
+		return layout(screen).filter(layout -> layout.shields(mouseX, mouseY)).isPresent();
+	}
+
 	/** Un appui du panneau attend son relâchement (tests). */
 	public static boolean holding() {
 		return held != 0;
@@ -191,6 +197,9 @@ public final class PreviewPanel {
 		if (composition != null) {
 			CompositionView.button(graphics, font, layout, grid, mouseX, mouseY);
 			CompositionView.band(graphics, font, layout, composition, mouseX, mouseY);
+			if (mouseX >= left && mouseX < left + headerWidth && mouseY >= layout.y() + 13 && mouseY < layout.y() + PreviewLayout.HEADER) {
+				CompositionView.components(composition);
+			}
 		}
 
 		// Attente (chargement, préparation) en texte clair ; refus et limites en couleur d'alerte.
@@ -219,6 +228,9 @@ public final class PreviewPanel {
 				int y0 = layout.viewY();
 				graphics.guiRenderState.addPicturesInPictureState(new BlueprintPreviewRenderState(mesh, camera.view(now, mesh.quadCount()), x0, y0,
 					x0 + layout.viewSize(), y0 + layout.viewSize(), graphics.scissorStack.peek()));
+				if (!plan.parts().isEmpty()) {
+					graphics.text(font, ellipsize(font, parts(plan.parts().size()).getString(), layout.viewSize() - 6), x0 + 3, y0 + 3, VIEW_TEXT, true);
+				}
 			}
 		}
 		if (status != null) {
@@ -241,12 +253,10 @@ public final class PreviewPanel {
 		CompositionView.drawTooltip(graphics, font, mouseX, mouseY);
 	}
 
-	/** Fenêtre au style des conteneurs du jeu et creux de la vue. */
-	static void frame(GuiGraphicsExtractor graphics, PreviewLayout layout) {
-		int x0 = layout.x();
-		int y0 = layout.y();
-		int x1 = x0 + layout.width();
-		int y1 = y0 + layout.height();
+	/** Fenêtre vide au style des conteneurs du jeu (aussi celle des conteneurs reliés, {@code client/linked}). */
+	public static void window(GuiGraphicsExtractor graphics, int x0, int y0, int width, int height) {
+		int x1 = x0 + width;
+		int y1 = y0 + height;
 		// Bord noir aux coins coupés, fond, relief (clair en haut à gauche, sombre en bas à droite).
 		graphics.fill(x0 + 1, y0, x1 - 1, y0 + 1, BORDER);
 		graphics.fill(x0 + 1, y1 - 1, x1 - 1, y1, BORDER);
@@ -257,6 +267,11 @@ public final class PreviewPanel {
 		graphics.fill(x0 + 1, y0 + 2, x0 + 2, y1 - 2, HIGHLIGHT);
 		graphics.fill(x0 + 2, y1 - 2, x1 - 1, y1 - 1, SHADOW);
 		graphics.fill(x1 - 2, y0 + 2, x1 - 1, y1 - 2, SHADOW);
+	}
+
+	/** Fenêtre au style des conteneurs du jeu et creux de la vue. */
+	static void frame(GuiGraphicsExtractor graphics, PreviewLayout layout) {
+		window(graphics, layout.x(), layout.y(), layout.width(), layout.height());
 		// Creux de la vue, comme une case : ombre en haut à gauche, lumière en bas à droite, fond sombre en dégradé.
 		int vx0 = layout.viewX();
 		int vy0 = layout.viewY();
@@ -288,9 +303,15 @@ public final class PreviewPanel {
 		return font.width(full) <= width ? full : Component.translatable("gui.spacecraft.blueprint_preview.hint_short");
 	}
 
-	/** « L × H × P » du plan (boîte des blocs). */
+	/** « dont n parties mobiles » : elles sont dans le nombre de blocs de l'en-tête. */
+	static Component parts(int count) {
+		return count == 1 ? Component.translatable("gui.spacecraft.blueprint_preview.moving_parts_one")
+			: Component.translatable("gui.spacecraft.blueprint_preview.moving_parts", count);
+	}
+
+	/** « L × H × P » du plan (boîte des blocs, parties mobiles au repos comprises). */
 	static Component dimensions(BlueprintData plan) {
-		BoundingBox box = plan.bounds();
+		BoundingBox box = plan.restBounds();
 		return Component.translatable("gui.spacecraft.blueprint_preview.dimensions", box.getXSpan(), box.getYSpan(), box.getZSpan());
 	}
 

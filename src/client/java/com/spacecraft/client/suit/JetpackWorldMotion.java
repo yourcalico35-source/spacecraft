@@ -32,14 +32,7 @@ public final class JetpackWorldMotion {
 			ClientSuit.recordThrottle(0.0F, false);
 			return false;
 		}
-		Vec3 velocity = local.getDeltaMovement();
-		Vec3 gravity = EntityGravity.felt(local);
-		if (local.hasEffect(MobEffects.SLOW_FALLING)) {
-			gravity = FieldFallMotion.slowed(gravity, velocity);
-		}
-		// Vol libre en apesanteur (P6, point 7) : axes du corps ; sinon base du lacet.
-		JetpackMotion.Command command = ClientSuit.command(local, ClientSuit.reference(local), FreeOrientation.basis(-1));
-		JetpackMotion.Result result = JetpackMotion.step(velocity, gravity, command, local.getYRot(), SuitSettings.jetpack());
+		JetpackMotion.Result result = step(local);
 		if (local.isFallFlying()) {
 			local.stopFallFlying();
 		}
@@ -47,5 +40,22 @@ public final class JetpackWorldMotion {
 		local.move(MoverType.SELF, result.velocity());
 		ClientSuit.recordThrottle(result.throttle(), true);
 		return true;
+	}
+
+	/** Sens (monde) où le poussent ses touches, sans amortisseurs ni gravité ; nul sans touche. */
+	public static Vec3 commanded(LocalPlayer local) {
+		return JetpackMotion.commanded(ClientSuit.command(local, Vec3.ZERO, FreeOrientation.basis(-1)), local.getYRot());
+	}
+
+	/** Vitesse et poussée du tick, avant collisions. */
+	public static JetpackMotion.Result step(LocalPlayer local) {
+		Vec3 velocity = local.getDeltaMovement();
+		Vec3 gravity = EntityGravity.felt(local);
+		if (local.hasEffect(MobEffects.SLOW_FALLING)) {
+			gravity = FieldFallMotion.slowed(gravity, velocity);
+		}
+		// Vol libre en apesanteur (P6, point 7) : axes du corps ; sinon base du lacet.
+		JetpackMotion.Command command = ClientSuit.command(local, ClientSuit.reference(local), FreeOrientation.basis(-1));
+		return JetpackMotion.step(velocity, gravity, command, local.getYRot(), SuitSettings.jetpack());
 	}
 }

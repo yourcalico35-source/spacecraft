@@ -38,7 +38,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * <p>Compatibilité : un état d'avant l'orientation (propriété absente : chunk, vaisseau, plan) est relu à l'état par défaut,
  * {@code north_up}, dont la variante est le modèle d'avant sans rotation : même rendu, même production.
  */
-public class SolarPanelBlock extends SEEntityBlock implements OrientedBlock {
+public class SolarPanelBlock extends SEEntityBlock implements OrientedBlock, SolarPanel {
 	/**
 	 * Orientation du panneau (24 valeurs, {@code north_up} = modèle tel quel, cellules vers le haut). Statique :
 	 * {@code createBlockStateDefinition} est appelé par le constructeur de {@code Block}, avant les champs. Toujours lire cette
@@ -64,6 +64,7 @@ public class SolarPanelBlock extends SEEntityBlock implements OrientedBlock {
 	}
 
 	/** Puissance crête de ce panneau. */
+	@Override
 	public BlockDefinitions.PowerSourceDefinition definition() {
 		return definition;
 	}
@@ -83,6 +84,11 @@ public class SolarPanelBlock extends SEEntityBlock implements OrientedBlock {
 	/** Face active (cellules) : image du dessus du modèle ; vers le haut pour un état sans orientation. */
 	public static Direction activeFace(BlockState state) {
 		return orientation(state).up();
+	}
+
+	@Override
+	public Direction cellFace(BlockState state) {
+		return activeFace(state);
 	}
 
 	@Override
@@ -137,6 +143,11 @@ public class SolarPanelBlock extends SEEntityBlock implements OrientedBlock {
 
 	@Override
 	public InteractionResult useInGrid(GridContext context, BlockState state, BlockPos gridPos, Player player, BlockHitResult hitResult) {
+		return usePanel(context, state, gridPos, player);
+	}
+
+	/** Clic sur un panneau de l'une ou l'autre taille ; {@code gridPos} porte la block entity. */
+	static InteractionResult usePanel(GridContext context, BlockState state, BlockPos gridPos, Player player) {
 		if (openConfigOnSneak(context, gridPos, player)) {
 			return InteractionResult.SUCCESS;
 		}
@@ -149,7 +160,7 @@ public class SolarPanelBlock extends SEEntityBlock implements OrientedBlock {
 			if (!AccessRules.checkAccess(player, context, gridPos)) {
 				return InteractionResult.SUCCESS;
 			}
-			double max = definition.maxOutputMW();
+			double max = panel.maxOutput();
 			player.sendOverlayMessage(Component.translatable("message.spacecraft.solar_panel",
 				PowerFormat.megawatts(panel.availableOutput()), PowerFormat.megawatts(max), PowerFormat.percent(panel.availableOutput() / max)));
 			return InteractionResult.SUCCESS;

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "spacecraft:block/air_vent_front",
-    "side": "spacecraft:block/air_vent_side",
-    "top": "spacecraft:block/air_vent_top"
-  }
-}

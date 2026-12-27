@@ -9,7 +9,8 @@ import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
  *   <li>Ctrl+clic : ajoute ou retire la ligne, qui devient l'ancre ;</li>
  *   <li>Maj+clic : plage de l'ancre à la ligne dans la liste affichée, bornes comprises ; elle remplace la sélection (Ctrl+Maj
  *       l'ajoute) et l'ancre ne bouge pas. Sans ancre affichée, la plage se réduit à la ligne, qui devient l'ancre : un clic
- *       simple (avec Ctrl : la ligne s'ajoute).</li>
+ *       simple (avec Ctrl : la ligne s'ajoute) ;</li>
+ *   <li>groupe entier ({@link #select}) : ses lignes affichées remplacent la sélection, la première devient l'ancre.</li>
  * </ul>
  * La sélection reste un sous-ensemble de la liste affichée : {@link #retain} oublie, à chaque recalcul de la liste, les blocs
  * disparus ou filtrés, qui ne reviennent pas d'eux-mêmes. Au plus {@code max} blocs : au-delà, une plage s'arrête aux lignes
@@ -61,6 +62,15 @@ public final class TerminalSelection {
 			return;
 		}
 		anchor = id;
+	}
+
+	/** Choisit les blocs {@code ids} et eux seuls (lignes affichées d'un groupe, dans l'ordre) ; le premier devient l'ancre. */
+	public void select(long[] ids) {
+		selected.clear();
+		for (long id : ids) {
+			add(id);
+		}
+		anchor = ids.length == 0 ? NONE : ids[0];
 	}
 
 	/**

@@ -1,4448 +1,4454 @@
 {
 	"__comment": "Gabarit de la case 000 de hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/hydrogen_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#steel"
+		"particle": "#moteur"
 	},
 	"elements": [
 		{
-			"name": "échappement [000]",
+			"name": "cloche, lèvre 1 [000]",
 			"from": [
-				13.25,
-				13.25,
-				9
+				5.8965,
+				15.05,
+				0
 			],
 			"to": [
-				14.25,
-				14.25,
-				16
+				10.1035,
+				15.85,
+				0.0005
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						1.75,
-						1.75,
-						2.75,
-						2.75
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
 					],
-					"texture": "#steel"
-				},
-				"east": {
-					"uv": [
-						0,
-						1.75,
-						7,
-						2.75
-					],
-					"texture": "#steel"
-				},
-				"west": {
-					"uv": [
-						9,
-						1.75,
-						16,
-						2.75
-					],
-					"texture": "#steel"
-				},
-				"up": {
-					"uv": [
-						13.25,
-						9,
-						14.25,
-						16
-					],
-					"texture": "#steel"
-				},
-				"down": {
-					"uv": [
-						13.25,
-						0,
-						14.25,
-						7
-					],
-					"texture": "#steel"
+					"texture": "#cloche",
+					"cullface": "north"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 1 [000]",
+			"name": "cloche, lèvre 2 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.05,
+				0.01
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.85,
+				0.0105
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
+				],
+				"axis": "z",
+				"angle": 30
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, lèvre 3 [000]",
+			"from": [
+				5.8965,
+				15.05,
+				0
+			],
+			"to": [
+				10.1035,
+				15.85,
+				0.0005
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 60
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, lèvre 4 [000]",
+			"from": [
+				5.8965,
+				15.05,
+				0.01
+			],
+			"to": [
+				10.1035,
+				15.85,
+				0.0105
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, lèvre 5 [000]",
+			"from": [
+				5.8965,
+				15.05,
+				0
+			],
+			"to": [
+				10.1035,
+				15.85,
+				0.0005
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, lèvre 6 [000]",
+			"from": [
+				5.8965,
+				15.05,
+				0.01
+			],
+			"to": [
+				10.1035,
+				15.85,
+				0.0105
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, lèvre 7 [000]",
+			"from": [
+				5.8965,
+				15.05,
+				0
+			],
+			"to": [
+				10.1035,
+				15.85,
+				0.0005
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, lèvre 8 [000]",
+			"from": [
+				5.8965,
+				15.05,
+				0.01
+			],
+			"to": [
+				10.1035,
+				15.85,
+				0.0105
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 210
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, lèvre 9 [000]",
+			"from": [
+				5.8965,
+				15.05,
+				0
+			],
+			"to": [
+				10.1035,
+				15.85,
+				0.0005
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 240
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, lèvre 10 [000]",
+			"from": [
+				5.8965,
+				15.05,
+				0.01
+			],
+			"to": [
+				10.1035,
+				15.85,
+				0.0105
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, lèvre 11 [000]",
+			"from": [
+				5.8965,
+				15.05,
+				0
+			],
+			"to": [
+				10.1035,
+				15.85,
+				0.0005
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 300
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, lèvre 12 [000]",
+			"from": [
+				5.8965,
+				15.05,
+				0.01
+			],
+			"to": [
+				10.1035,
+				15.85,
+				0.0105
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 330
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.1465,
+						7.5,
+						4.3535,
+						8.3
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet 1 [000]",
+			"from": [
+				5.8965,
+				15.8459,
+				-0.2367
+			],
+			"to": [
+				10.1035,
+				15.8464,
+				1.354
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
 				],
 				"axis": "x",
-				"angle": 2.946
+				"angle": 1.8012
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 2 [000]",
+			"name": "cloche, bourrelet 2 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.8459,
+				-0.2367
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.8464,
+				1.354
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
+				"x": 1.8012,
 				"y": 0,
-				"z": 22.5
+				"z": 30
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 3 [000]",
+			"name": "cloche, bourrelet 3 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.8459,
+				-0.2367
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.8464,
+				1.354
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
+				"x": 1.8012,
 				"y": 0,
-				"z": 45
+				"z": 60
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 4 [000]",
+			"name": "cloche, bourrelet 4 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.8459,
+				-0.2367
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.8464,
+				1.354
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
-				"y": 0,
-				"z": 67.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				}
-			}
-		},
-		{
-			"name": "cloche, sortie 5 [000]",
-			"from": [
-				6.438,
-				14.71,
-				-0.195
-			],
-			"to": [
-				9.562,
-				15.51,
-				6.614
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					6.614
-				],
-				"x": 2.946,
+				"x": 1.8012,
 				"y": 0,
 				"z": 90
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 6 [000]",
+			"name": "cloche, bourrelet 5 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.8459,
+				-0.2367
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.8464,
+				1.354
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
+				"x": 1.8012,
 				"y": 0,
-				"z": 112.5
+				"z": 120
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 7 [000]",
+			"name": "cloche, bourrelet 6 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.8459,
+				-0.2367
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.8464,
+				1.354
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
+				"x": 1.8012,
 				"y": 0,
-				"z": 135
+				"z": 150
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 8 [000]",
+			"name": "cloche, bourrelet 7 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.8459,
+				-0.2367
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.8464,
+				1.354
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
-				"y": 0,
-				"z": 157.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				}
-			}
-		},
-		{
-			"name": "cloche, sortie 9 [000]",
-			"from": [
-				6.438,
-				14.71,
-				-0.195
-			],
-			"to": [
-				9.562,
-				15.51,
-				6.614
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					6.614
-				],
-				"x": 2.946,
+				"x": 1.8012,
 				"y": 0,
 				"z": 180
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 10 [000]",
+			"name": "cloche, bourrelet 8 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.8459,
+				-0.2367
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.8464,
+				1.354
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
+				"x": 1.8012,
 				"y": 0,
-				"z": 202.5
+				"z": 210
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 11 [000]",
+			"name": "cloche, bourrelet 9 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.8459,
+				-0.2367
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.8464,
+				1.354
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
+				"x": 1.8012,
 				"y": 0,
-				"z": 225
+				"z": 240
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 12 [000]",
+			"name": "cloche, bourrelet 10 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.8459,
+				-0.2367
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.8464,
+				1.354
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
-				"y": 0,
-				"z": 247.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				}
-			}
-		},
-		{
-			"name": "cloche, sortie 13 [000]",
-			"from": [
-				6.438,
-				14.71,
-				-0.195
-			],
-			"to": [
-				9.562,
-				15.51,
-				6.614
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					6.614
-				],
-				"x": 2.946,
+				"x": 1.8012,
 				"y": 0,
 				"z": 270
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 14 [000]",
+			"name": "cloche, bourrelet 11 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.8459,
+				-0.2367
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.8464,
+				1.354
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
+				"x": 1.8012,
 				"y": 0,
-				"z": 292.5
+				"z": 300
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 15 [000]",
+			"name": "cloche, bourrelet 12 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.8965,
+				15.8459,
+				-0.2367
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.1035,
+				15.8464,
+				1.354
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
+				"x": 1.8012,
 				"y": 0,
-				"z": 315
+				"z": 330
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
-				"south": {
-					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
-					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1465,
 						0,
-						0,
-						3.124,
-						6.809
+						4.3535,
+						1.5908
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
-					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
-					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, sortie 16 [000]",
+			"name": "cloche, bourrelet, dos 1 [000]",
 			"from": [
-				6.438,
-				14.71,
-				-0.195
+				5.9099,
+				15.3,
+				1.5995
 			],
 			"to": [
-				9.562,
-				15.51,
-				6.614
+				10.0901,
+				15.8,
+				1.6
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0.1599,
+						9,
+						4.3401,
+						9.5
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet, dos 2 [000]",
+			"from": [
+				5.9099,
+				15.3,
+				1.5895
+			],
+			"to": [
+				10.0901,
+				15.8,
+				1.59
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					6.614
+					0
 				],
-				"x": 2.946,
-				"y": 0,
-				"z": 337.5
+				"axis": "z",
+				"angle": 30
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						3.2,
-						14.8
-					],
-					"texture": "#nozzle_hot"
-				},
 				"south": {
 					"uv": [
-						0,
-						6.309,
-						3.124,
-						6.809
+						0.1599,
+						9,
+						4.3401,
+						9.5
 					],
-					"texture": "#nozzle_hot"
-				},
-				"east": {
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet, dos 3 [000]",
+			"from": [
+				5.9099,
+				15.3,
+				1.5995
+			],
+			"to": [
+				10.0901,
+				15.8,
+				1.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 60
+			},
+			"faces": {
+				"south": {
 					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
+						0.1599,
+						9,
+						4.3401,
+						9.5
 					],
-					"texture": "#nozzle_hot",
-					"rotation": 90
-				},
-				"west": {
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet, dos 4 [000]",
+			"from": [
+				5.9099,
+				15.3,
+				1.5895
+			],
+			"to": [
+				10.0901,
+				15.8,
+				1.59
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"south": {
 					"uv": [
-						1.5,
-						0,
-						2,
-						6.809
+						0.1599,
+						9,
+						4.3401,
+						9.5
 					],
-					"texture": "#nozzle_hot",
-					"rotation": 270
-				},
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet, dos 5 [000]",
+			"from": [
+				5.9099,
+				15.3,
+				1.5995
+			],
+			"to": [
+				10.0901,
+				15.8,
+				1.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 120
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0.1599,
+						9,
+						4.3401,
+						9.5
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet, dos 6 [000]",
+			"from": [
+				5.9099,
+				15.3,
+				1.5895
+			],
+			"to": [
+				10.0901,
+				15.8,
+				1.59
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 150
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0.1599,
+						9,
+						4.3401,
+						9.5
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet, dos 7 [000]",
+			"from": [
+				5.9099,
+				15.3,
+				1.5995
+			],
+			"to": [
+				10.0901,
+				15.8,
+				1.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0.1599,
+						9,
+						4.3401,
+						9.5
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet, dos 8 [000]",
+			"from": [
+				5.9099,
+				15.3,
+				1.5895
+			],
+			"to": [
+				10.0901,
+				15.8,
+				1.59
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 210
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0.1599,
+						9,
+						4.3401,
+						9.5
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet, dos 9 [000]",
+			"from": [
+				5.9099,
+				15.3,
+				1.5995
+			],
+			"to": [
+				10.0901,
+				15.8,
+				1.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 240
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0.1599,
+						9,
+						4.3401,
+						9.5
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet, dos 10 [000]",
+			"from": [
+				5.9099,
+				15.3,
+				1.5895
+			],
+			"to": [
+				10.0901,
+				15.8,
+				1.59
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0.1599,
+						9,
+						4.3401,
+						9.5
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet, dos 11 [000]",
+			"from": [
+				5.9099,
+				15.3,
+				1.5995
+			],
+			"to": [
+				10.0901,
+				15.8,
+				1.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 300
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0.1599,
+						9,
+						4.3401,
+						9.5
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, bourrelet, dos 12 [000]",
+			"from": [
+				5.9099,
+				15.3,
+				1.5895
+			],
+			"to": [
+				10.0901,
+				15.8,
+				1.59
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 330
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0.1599,
+						9,
+						4.3401,
+						9.5
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 1 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "x",
+				"angle": 5.1428
+			},
+			"faces": {
 				"up": {
 					"uv": [
-						0,
-						0,
-						3.124,
-						6.809
+						0.2537,
+						2,
+						4.2463,
+						7.0202
 					],
-					"texture": "#nozzle_hot"
-				},
-				"down": {
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 2 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 5.1428,
+				"y": 0,
+				"z": 30
+			},
+			"faces": {
+				"up": {
 					"uv": [
-						8,
-						0,
-						11.124,
-						6.809
+						0.2537,
+						2,
+						4.2463,
+						7.0202
 					],
-					"texture": "#nozzle_hot"
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 3 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 5.1428,
+				"y": 0,
+				"z": 60
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.2537,
+						2,
+						4.2463,
+						7.0202
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 4 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 5.1428,
+				"y": 0,
+				"z": 90
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.2537,
+						2,
+						4.2463,
+						7.0202
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 5 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 5.1428,
+				"y": 0,
+				"z": 120
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.2537,
+						2,
+						4.2463,
+						7.0202
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 6 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 5.1428,
+				"y": 0,
+				"z": 150
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.2537,
+						2,
+						4.2463,
+						7.0202
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 7 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 5.1428,
+				"y": 0,
+				"z": 180
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.2537,
+						2,
+						4.2463,
+						7.0202
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 8 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 5.1428,
+				"y": 0,
+				"z": 210
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.2537,
+						2,
+						4.2463,
+						7.0202
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 9 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 5.1428,
+				"y": 0,
+				"z": 240
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.2537,
+						2,
+						4.2463,
+						7.0202
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 10 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 5.1428,
+				"y": 0,
+				"z": 270
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.2537,
+						2,
+						4.2463,
+						7.0202
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 11 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 5.1428,
+				"y": 0,
+				"z": 300
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.2537,
+						2,
+						4.2463,
+						7.0202
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "cloche, avant 12 [000]",
+			"from": [
+				6.0037,
+				15.5629,
+				0.9258
+			],
+			"to": [
+				9.9963,
+				15.5634,
+				5.946
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 5.1428,
+				"y": 0,
+				"z": 330
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.2537,
+						2,
+						4.2463,
+						7.0202
+					],
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 1 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
 				"axis": "x",
-				"angle": 8.219
+				"angle": 17.6501
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 2 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
-				"x": 8.219,
+				"x": 17.6501,
 				"y": 0,
-				"z": 22.5
+				"z": 30
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 3 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
-				"x": 8.219,
+				"x": 17.6501,
 				"y": 0,
-				"z": 45
+				"z": 60
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 4 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
-				"x": 8.219,
+				"x": 17.6501,
 				"y": 0,
-				"z": 67.5
+				"z": 90
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 5 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
-				"x": 8.219,
+				"x": 17.6501,
 				"y": 0,
-				"z": 90
+				"z": 120
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 6 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
-				"x": 8.219,
+				"x": 17.6501,
 				"y": 0,
-				"z": 112.5
+				"z": 150
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 7 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
-				"x": 8.219,
+				"x": 17.6501,
 				"y": 0,
-				"z": 135
+				"z": 180
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 8 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
-				"x": 8.219,
+				"x": 17.6501,
 				"y": 0,
-				"z": 157.5
+				"z": 210
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 9 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
-				"x": 8.219,
+				"x": 17.6501,
 				"y": 0,
-				"z": 180
+				"z": 240
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 10 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
-				"x": 8.219,
+				"x": 17.6501,
 				"y": 0,
-				"z": 202.5
+				"z": 270
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 11 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
-				"x": 8.219,
+				"x": 17.6501,
 				"y": 0,
-				"z": 225
+				"z": 300
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "cloche, milieu 12 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.1243,
+				16.6711,
+				4.1669
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.8757,
+				16.6716,
+				8.7842
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
+					0
 				],
-				"x": 8.219,
+				"x": 17.6501,
 				"y": 0,
-				"z": 247.5
+				"z": 330
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						4.6243,
 						0,
-						0,
-						2.984,
-						4.547
+						8.3757,
+						4.6174
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, milieu 13 [000]",
+			"name": "cloche, col 1 [000]",
 			"from": [
-				6.508,
-				14.171,
-				5.964
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.492,
-				14.921,
-				10.511
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					10.511
-				],
-				"x": 8.219,
-				"y": 0,
-				"z": 270
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				}
-			}
-		},
-		{
-			"name": "cloche, milieu 14 [000]",
-			"from": [
-				6.508,
-				14.171,
-				5.964
-			],
-			"to": [
-				9.492,
-				14.921,
-				10.511
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					10.511
-				],
-				"x": 8.219,
-				"y": 0,
-				"z": 292.5
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				}
-			}
-		},
-		{
-			"name": "cloche, milieu 15 [000]",
-			"from": [
-				6.508,
-				14.171,
-				5.964
-			],
-			"to": [
-				9.492,
-				14.921,
-				10.511
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					10.511
-				],
-				"x": 8.219,
-				"y": 0,
-				"z": 315
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				}
-			}
-		},
-		{
-			"name": "cloche, milieu 16 [000]",
-			"from": [
-				6.508,
-				14.171,
-				5.964
-			],
-			"to": [
-				9.492,
-				14.921,
-				10.511
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					10.511
-				],
-				"x": 8.219,
-				"y": 0,
-				"z": 337.5
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						4.047,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						1,
-						0,
-						1.5,
-						4.547
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						2.984,
-						4.547
-					],
-					"texture": "#nozzle"
-				}
-			}
-		},
-		{
-			"name": "cloche, arrière 1 [000]",
-			"from": [
-				6.637,
-				13.167,
-				9.559
-			],
-			"to": [
-				9.363,
-				13.867,
-				13.75
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					13.75
+					0
 				],
 				"axis": "x",
-				"angle": 17.354
+				"angle": 26.5651
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 2 [000]",
+			"name": "cloche, col 2 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
+				"x": 26.5651,
 				"y": 0,
-				"z": 22.5
+				"z": 30
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 3 [000]",
+			"name": "cloche, col 3 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
+				"x": 26.5651,
 				"y": 0,
-				"z": 45
+				"z": 60
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 4 [000]",
+			"name": "cloche, col 4 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
-				"y": 0,
-				"z": 67.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						4.191
-					],
-					"texture": "#nozzle"
-				}
-			}
-		},
-		{
-			"name": "cloche, arrière 5 [000]",
-			"from": [
-				6.637,
-				13.167,
-				9.559
-			],
-			"to": [
-				9.363,
-				13.867,
-				13.75
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					13.75
-				],
-				"x": 17.354,
+				"x": 26.5651,
 				"y": 0,
 				"z": 90
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 6 [000]",
+			"name": "cloche, col 5 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
+				"x": 26.5651,
 				"y": 0,
-				"z": 112.5
+				"z": 120
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 7 [000]",
+			"name": "cloche, col 6 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
+				"x": 26.5651,
 				"y": 0,
-				"z": 135
+				"z": 150
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 8 [000]",
+			"name": "cloche, col 7 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
-				"y": 0,
-				"z": 157.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						4.191
-					],
-					"texture": "#nozzle"
-				}
-			}
-		},
-		{
-			"name": "cloche, arrière 9 [000]",
-			"from": [
-				6.637,
-				13.167,
-				9.559
-			],
-			"to": [
-				9.363,
-				13.867,
-				13.75
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					13.75
-				],
-				"x": 17.354,
+				"x": 26.5651,
 				"y": 0,
 				"z": 180
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 10 [000]",
+			"name": "cloche, col 8 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
+				"x": 26.5651,
 				"y": 0,
-				"z": 202.5
+				"z": 210
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 11 [000]",
+			"name": "cloche, col 9 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
+				"x": 26.5651,
 				"y": 0,
-				"z": 225
+				"z": 240
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 12 [000]",
+			"name": "cloche, col 10 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
-				"y": 0,
-				"z": 247.5
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						4.191
-					],
-					"texture": "#nozzle"
-				}
-			}
-		},
-		{
-			"name": "cloche, arrière 13 [000]",
-			"from": [
-				6.637,
-				13.167,
-				9.559
-			],
-			"to": [
-				9.363,
-				13.867,
-				13.75
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					13.75
-				],
-				"x": 17.354,
+				"x": 26.5651,
 				"y": 0,
 				"z": 270
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 14 [000]",
+			"name": "cloche, col 11 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
+				"x": 26.5651,
 				"y": 0,
-				"z": 292.5
+				"z": 300
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 15 [000]",
+			"name": "cloche, col 12 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.4994,
+				17.9276,
+				7.3343
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.5006,
+				17.9281,
+				12.03
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
+				"x": 26.5651,
 				"y": 0,
-				"z": 315
+				"z": 330
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
-						8,
+						8.6244,
 						0,
-						10.726,
-						4.191
+						11.6256,
+						4.6957
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "cloche, arrière 16 [000]",
+			"name": "cloche, paroi 1 [000]",
 			"from": [
-				6.637,
-				13.167,
-				9.559
+				6.1109,
+				15.0403,
+				-0.3697
 			],
 			"to": [
-				9.363,
-				13.867,
-				13.75
+				9.8891,
+				15.0408,
+				6.1298
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					13.75
+					0
 				],
-				"x": 17.354,
+				"axis": "x",
+				"angle": 3.0869
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "cloche, paroi 2 [000]",
+			"from": [
+				6.1109,
+				15.0403,
+				-0.3697
+			],
+			"to": [
+				9.8891,
+				15.0408,
+				6.1298
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 3.0869,
 				"y": 0,
-				"z": 337.5
+				"z": 30
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "cloche, paroi 3 [000]",
+			"from": [
+				6.1109,
+				15.0403,
+				-0.3697
+			],
+			"to": [
+				9.8891,
+				15.0408,
+				6.1298
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 3.0869,
+				"y": 0,
+				"z": 60
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "cloche, paroi 4 [000]",
+			"from": [
+				6.1109,
+				15.0403,
+				-0.3697
+			],
+			"to": [
+				9.8891,
+				15.0408,
+				6.1298
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 3.0869,
+				"y": 0,
+				"z": 90
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "cloche, paroi 5 [000]",
+			"from": [
+				6.1109,
+				15.0403,
+				-0.3697
+			],
+			"to": [
+				9.8891,
+				15.0408,
+				6.1298
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 3.0869,
+				"y": 0,
+				"z": 120
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "cloche, paroi 6 [000]",
+			"from": [
+				6.1109,
+				15.0403,
+				-0.3697
+			],
+			"to": [
+				9.8891,
+				15.0408,
+				6.1298
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 3.0869,
+				"y": 0,
+				"z": 150
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "cloche, paroi 7 [000]",
+			"from": [
+				6.1109,
+				15.0403,
+				-0.3697
+			],
+			"to": [
+				9.8891,
+				15.0408,
+				6.1298
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 3.0869,
+				"y": 0,
+				"z": 180
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "cloche, paroi 8 [000]",
+			"from": [
+				6.1109,
+				15.0403,
+				-0.3697
+			],
+			"to": [
+				9.8891,
+				15.0408,
+				6.1298
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 3.0869,
+				"y": 0,
+				"z": 210
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "cloche, paroi 9 [000]",
+			"from": [
+				6.1109,
+				15.0403,
+				-0.3697
+			],
+			"to": [
+				9.8891,
+				15.0408,
+				6.1298
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 3.0869,
+				"y": 0,
+				"z": 240
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "cloche, paroi 10 [000]",
+			"from": [
+				6.1109,
+				15.0403,
+				-0.3697
+			],
+			"to": [
+				9.8891,
+				15.0408,
+				6.1298
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 3.0869,
+				"y": 0,
+				"z": 270
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "cloche, paroi 11 [000]",
+			"from": [
+				6.1109,
+				15.0403,
+				-0.3697
+			],
+			"to": [
+				9.8891,
+				15.0408,
+				6.1298
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 3.0869,
+				"y": 0,
+				"z": 300
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "cloche, paroi 12 [000]",
+			"from": [
+				6.1109,
+				15.0403,
+				-0.3697
+			],
+			"to": [
+				9.8891,
+				15.0408,
+				6.1298
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 3.0869,
+				"y": 0,
+				"z": 330
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						0.1109,
+						0,
+						3.8891,
+						6.4994
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 1 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "x",
+				"angle": 48.4682
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 2 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 48.4682,
+				"y": 0,
+				"z": 30
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 3 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 48.4682,
+				"y": 0,
+				"z": 60
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 4 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 48.4682,
+				"y": 0,
+				"z": 90
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 5 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 48.4682,
+				"y": 0,
+				"z": 120
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 6 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 48.4682,
+				"y": 0,
+				"z": 150
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 7 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 48.4682,
+				"y": 0,
+				"z": 180
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 8 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 48.4682,
+				"y": 0,
+				"z": 210
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 9 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 48.4682,
+				"y": 0,
+				"z": 240
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 10 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 48.4682,
+				"y": 0,
+				"z": 270
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 11 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 48.4682,
+				"y": 0,
+				"z": 300
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, fond 12 [000]",
+			"from": [
+				6.2047,
+				17.3082,
+				-0.7058
+			],
+			"to": [
+				9.7953,
+				17.3087,
+				3.9697
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"x": 48.4682,
+				"y": 0,
+				"z": 330
+			},
+			"faces": {
+				"down": {
+					"uv": [
+						4.5797,
+						0,
+						8.1703,
+						4.6755
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "gorge, lueur [000]",
+			"from": [
+				4.5,
+				4.5,
+				9.6
+			],
+			"to": [
+				11.5,
+				11.5,
+				9.6005
+			],
+			"light_emission": 13,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						8.5,
+						0,
+						15.5,
+						7
+					],
+					"texture": "#gorge"
+				}
+			}
+		},
+		{
+			"name": "collecteur, avant 1 [000]",
+			"from": [
+				6.5262,
+				11.9,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				14.0005
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						6.6
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, avant 2 [000]",
+			"from": [
+				6.5262,
+				11.9,
+				14.01
+			],
+			"to": [
+				9.4738,
+				13.5,
+				14.0105
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 30
 			},
 			"faces": {
 				"north": {
 					"uv": [
-						8,
-						0,
-						10.726,
-						0.5
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						9,
-						0,
-						9.5,
-						4.191
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						8,
-						0,
-						10.726,
-						4.191
-					],
-					"texture": "#nozzle"
-				}
-			}
-		},
-		{
-			"name": "gorge [000]",
-			"from": [
-				6.5,
-				4.5,
-				6.5
-			],
-			"to": [
-				9.5,
-				5,
-				7
-			],
-			"light_emission": 9,
-			"shade": false,
-			"faces": {
-				"north": {
-					"uv": [
-						6.5,
-						11,
-						9.5,
-						11.5
-					],
-					"texture": "#glow"
-				}
-			}
-		},
-		{
-			"name": "gorge [000]",
-			"from": [
-				6,
-				5,
-				6.5
-			],
-			"to": [
-				10,
-				5.5,
-				7
-			],
-			"light_emission": 9,
-			"shade": false,
-			"faces": {
-				"north": {
-					"uv": [
-						6,
-						10.5,
-						10,
-						11
-					],
-					"texture": "#glow"
-				}
-			}
-		},
-		{
-			"name": "gorge [000]",
-			"from": [
-				5.5,
-				5.5,
-				6.5
-			],
-			"to": [
-				10.5,
-				6,
-				7
-			],
-			"light_emission": 9,
-			"shade": false,
-			"faces": {
-				"north": {
-					"uv": [
-						5.5,
-						10,
-						10.5,
-						10.5
-					],
-					"texture": "#glow"
-				}
-			}
-		},
-		{
-			"name": "gorge [000]",
-			"from": [
-				5,
-				6,
-				6.5
-			],
-			"to": [
-				11,
-				6.5,
-				7
-			],
-			"light_emission": 9,
-			"shade": false,
-			"faces": {
-				"north": {
-					"uv": [
+						4.7762,
 						5,
-						9.5,
-						11,
-						10
+						7.7238,
+						6.6
 					],
-					"texture": "#glow"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "gorge [000]",
+			"name": "collecteur, avant 3 [000]",
 			"from": [
-				4.5,
-				6.5,
-				6.5
+				6.5262,
+				11.9,
+				14
 			],
 			"to": [
-				11.5,
-				9.5,
-				7
-			],
-			"light_emission": 9,
-			"shade": false,
-			"faces": {
-				"north": {
-					"uv": [
-						4.5,
-						6.5,
-						11.5,
-						9.5
-					],
-					"texture": "#glow"
-				}
-			}
-		},
-		{
-			"name": "gorge [000]",
-			"from": [
-				5,
-				9.5,
-				6.5
-			],
-			"to": [
-				11,
-				10,
-				7
-			],
-			"light_emission": 9,
-			"shade": false,
-			"faces": {
-				"north": {
-					"uv": [
-						5,
-						6,
-						11,
-						6.5
-					],
-					"texture": "#glow"
-				}
-			}
-		},
-		{
-			"name": "gorge [000]",
-			"from": [
-				5.5,
-				10,
-				6.5
-			],
-			"to": [
-				10.5,
-				10.5,
-				7
-			],
-			"light_emission": 9,
-			"shade": false,
-			"faces": {
-				"north": {
-					"uv": [
-						5.5,
-						5.5,
-						10.5,
-						6
-					],
-					"texture": "#glow"
-				}
-			}
-		},
-		{
-			"name": "gorge [000]",
-			"from": [
-				6,
-				10.5,
-				6.5
-			],
-			"to": [
-				10,
-				11,
-				7
-			],
-			"light_emission": 9,
-			"shade": false,
-			"faces": {
-				"north": {
-					"uv": [
-						6,
-						5,
-						10,
-						5.5
-					],
-					"texture": "#glow"
-				}
-			}
-		},
-		{
-			"name": "gorge [000]",
-			"from": [
-				6.5,
-				11,
-				6.5
-			],
-			"to": [
-				9.5,
-				11.5,
-				7
-			],
-			"light_emission": 9,
-			"shade": false,
-			"faces": {
-				"north": {
-					"uv": [
-						6.5,
-						4.5,
-						9.5,
-						5
-					],
-					"texture": "#glow"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				6,
-				1,
-				6.5
-			],
-			"to": [
-				10,
-				1.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						6,
-						14.5,
-						10,
-						15
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				5,
-				1.5,
-				6.5
-			],
-			"to": [
-				11,
-				2,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						5,
-						14,
-						11,
-						14.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				4,
-				2,
-				6.5
-			],
-			"to": [
-				12,
-				2.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						4,
-						13.5,
-						12,
-						14
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				3.5,
-				2.5,
-				6.5
-			],
-			"to": [
-				12.5,
-				3,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						3.5,
-						13,
-						12.5,
-						13.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				3,
-				3,
-				6.5
-			],
-			"to": [
-				13,
-				3.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						3,
-						12.5,
-						13,
-						13
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				2.5,
-				3.5,
-				6.5
-			],
-			"to": [
+				9.4738,
 				13.5,
-				4,
-				7
+				14.0005
 			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 60
+			},
 			"faces": {
 				"north": {
 					"uv": [
-						2.5,
-						12,
-						13.5,
-						12.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				2,
-				4,
-				6.5
-			],
-			"to": [
-				14,
-				4.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						2,
-						11.5,
-						14,
-						12
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				2,
-				4.5,
-				6.5
-			],
-			"to": [
-				6.5,
-				5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						9.5,
-						11,
-						14,
-						11.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				9.5,
-				4.5,
-				6.5
-			],
-			"to": [
-				14,
-				5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						2,
-						11,
-						6.5,
-						11.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				1.5,
-				5,
-				6.5
-			],
-			"to": [
-				6,
-				5.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						10,
-						10.5,
-						14.5,
-						11
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				10,
-				5,
-				6.5
-			],
-			"to": [
-				14.5,
-				5.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1.5,
-						10.5,
-						6,
-						11
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				1.5,
-				5.5,
-				6.5
-			],
-			"to": [
-				5.5,
-				6,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						10.5,
-						10,
-						14.5,
-						10.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				10.5,
-				5.5,
-				6.5
-			],
-			"to": [
-				14.5,
-				6,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1.5,
-						10,
-						5.5,
-						10.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				1,
-				6,
-				6.5
-			],
-			"to": [
-				5,
-				6.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						11,
-						9.5,
-						15,
-						10
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				11,
-				6,
-				6.5
-			],
-			"to": [
-				15,
-				6.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						9.5,
+						4.7762,
 						5,
-						10
+						7.7238,
+						6.6
 					],
-					"texture": "#dark"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "fond de cloche [000]",
+			"name": "collecteur, avant 4 [000]",
 			"from": [
-				1,
-				6.5,
-				6.5
+				6.5262,
+				11.9,
+				14.01
 			],
 			"to": [
-				4.5,
-				9.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						11.5,
-						6.5,
-						15,
-						9.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				11.5,
-				6.5,
-				6.5
-			],
-			"to": [
-				15,
-				9.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						6.5,
-						4.5,
-						9.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				1,
-				9.5,
-				6.5
-			],
-			"to": [
-				5,
-				10,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						11,
-						6,
-						15,
-						6.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				11,
-				9.5,
-				6.5
-			],
-			"to": [
-				15,
-				10,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						6,
-						5,
-						6.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				1.5,
-				10,
-				6.5
-			],
-			"to": [
-				5.5,
-				10.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						10.5,
-						5.5,
-						14.5,
-						6
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				10.5,
-				10,
-				6.5
-			],
-			"to": [
-				14.5,
-				10.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1.5,
-						5.5,
-						5.5,
-						6
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				1.5,
-				10.5,
-				6.5
-			],
-			"to": [
-				6,
-				11,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						10,
-						5,
-						14.5,
-						5.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				10,
-				10.5,
-				6.5
-			],
-			"to": [
-				14.5,
-				11,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1.5,
-						5,
-						6,
-						5.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				2,
-				11,
-				6.5
-			],
-			"to": [
-				6.5,
-				11.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						9.5,
-						4.5,
-						14,
-						5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				9.5,
-				11,
-				6.5
-			],
-			"to": [
-				14,
-				11.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						2,
-						4.5,
-						6.5,
-						5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				2,
-				11.5,
-				6.5
-			],
-			"to": [
-				14,
-				12,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						2,
-						4,
-						14,
-						4.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				2.5,
-				12,
-				6.5
-			],
-			"to": [
+				9.4738,
 				13.5,
-				12.5,
-				7
+				14.0105
 			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 90
+			},
 			"faces": {
 				"north": {
 					"uv": [
-						2.5,
-						3.5,
-						13.5,
-						4
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				3,
-				12.5,
-				6.5
-			],
-			"to": [
-				13,
-				13,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						3,
-						3,
-						13,
-						3.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				3.5,
-				13,
-				6.5
-			],
-			"to": [
-				12.5,
-				13.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						3.5,
-						2.5,
-						12.5,
-						3
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				4,
-				13.5,
-				6.5
-			],
-			"to": [
-				12,
-				14,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						4,
-						2,
-						12,
-						2.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "fond de cloche [000]",
-			"from": [
-				5,
-				14,
-				6.5
-			],
-			"to": [
-				11,
-				14.5,
-				7
-			],
-			"faces": {
-				"north": {
-					"uv": [
+						4.7762,
 						5,
-						1.5,
-						11,
-						2
+						7.7238,
+						6.6
 					],
-					"texture": "#dark"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
-			"name": "fond de cloche [000]",
+			"name": "collecteur, avant 5 [000]",
 			"from": [
-				6,
-				14.5,
-				6.5
+				6.5262,
+				11.9,
+				14
 			],
 			"to": [
-				10,
-				15,
-				7
+				9.4738,
+				13.5,
+				14.0005
 			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 120
+			},
 			"faces": {
 				"north": {
 					"uv": [
-						6,
-						1,
-						10,
-						1.5
+						4.7762,
+						5,
+						7.7238,
+						6.6
 					],
-					"texture": "#dark"
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, avant 6 [000]",
+			"from": [
+				6.5262,
+				11.9,
+				14.01
+			],
+			"to": [
+				9.4738,
+				13.5,
+				14.0105
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						6.6
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, avant 7 [000]",
+			"from": [
+				6.5262,
+				11.9,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				14.0005
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						6.6
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, avant 8 [000]",
+			"from": [
+				6.5262,
+				11.9,
+				14.01
+			],
+			"to": [
+				9.4738,
+				13.5,
+				14.0105
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 210
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						6.6
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, avant 9 [000]",
+			"from": [
+				6.5262,
+				11.9,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				14.0005
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 240
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						6.6
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, avant 10 [000]",
+			"from": [
+				6.5262,
+				11.9,
+				14.01
+			],
+			"to": [
+				9.4738,
+				13.5,
+				14.0105
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						6.6
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, avant 11 [000]",
+			"from": [
+				6.5262,
+				11.9,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				14.0005
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 300
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						6.6
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, avant 12 [000]",
+			"from": [
+				6.5262,
+				11.9,
+				14.01
+			],
+			"to": [
+				9.4738,
+				13.5,
+				14.0105
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 330
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						6.6
+					],
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "collecteur 1 [000]",
 			"from": [
-				6.258,
-				12.8,
-				15
+				6.5262,
+				13.4995,
+				14
 			],
 			"to": [
-				9.742,
-				14.5,
-				16.5
+				9.4738,
+				13.5,
+				15.8
 			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					15
-				],
-				"axis": "z",
-				"angle": 15
-			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"south": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
 				"up": {
 					"uv": [
+						12.2762,
 						0,
-						0,
-						3.484,
-						1.5
+						15.2238,
+						1.8
 					],
-					"texture": "#copper"
+					"texture": "#cloche"
 				}
 			}
 		},
 		{
 			"name": "collecteur 2 [000]",
 			"from": [
-				6.258,
-				12.8,
-				15
+				6.5262,
+				13.4995,
+				14
 			],
 			"to": [
-				9.742,
-				14.5,
-				16.5
+				9.4738,
+				13.5,
+				15.8
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					15
+					0
+				],
+				"axis": "z",
+				"angle": 30
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						12.2762,
+						0,
+						15.2238,
+						1.8
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur 3 [000]",
+			"from": [
+				6.5262,
+				13.4995,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 60
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						12.2762,
+						0,
+						15.2238,
+						1.8
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur 4 [000]",
+			"from": [
+				6.5262,
+				13.4995,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						12.2762,
+						0,
+						15.2238,
+						1.8
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur 5 [000]",
+			"from": [
+				6.5262,
+				13.4995,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 120
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						12.2762,
+						0,
+						15.2238,
+						1.8
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur 6 [000]",
+			"from": [
+				6.5262,
+				13.4995,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 150
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						12.2762,
+						0,
+						15.2238,
+						1.8
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur 7 [000]",
+			"from": [
+				6.5262,
+				13.4995,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						12.2762,
+						0,
+						15.2238,
+						1.8
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur 8 [000]",
+			"from": [
+				6.5262,
+				13.4995,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 210
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						12.2762,
+						0,
+						15.2238,
+						1.8
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur 9 [000]",
+			"from": [
+				6.5262,
+				13.4995,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 240
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						12.2762,
+						0,
+						15.2238,
+						1.8
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur 10 [000]",
+			"from": [
+				6.5262,
+				13.4995,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						12.2762,
+						0,
+						15.2238,
+						1.8
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur 11 [000]",
+			"from": [
+				6.5262,
+				13.4995,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 300
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						12.2762,
+						0,
+						15.2238,
+						1.8
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur 12 [000]",
+			"from": [
+				6.5262,
+				13.4995,
+				14
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 330
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						12.2762,
+						0,
+						15.2238,
+						1.8
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 1 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7995
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 2 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7895
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.79
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 30
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 3 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7995
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 60
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 4 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7895
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.79
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 5 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7995
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 120
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 6 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7895
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.79
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 150
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 7 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7995
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 8 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7895
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.79
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 210
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 9 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7995
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 240
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 10 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7895
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.79
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 11 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7995
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.8
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 300
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "collecteur, dos 12 [000]",
+			"from": [
+				6.5262,
+				11.4,
+				15.7895
+			],
+			"to": [
+				9.4738,
+				13.5,
+				15.79
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 330
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						4.7762,
+						5,
+						7.7238,
+						7.1
+					],
+					"texture": "#cloche"
+				}
+			}
+		},
+		{
+			"name": "col 1 [000]",
+			"from": [
+				6.5088,
+				11.5995,
+				15.8
+			],
+			"to": [
+				9.4912,
+				11.6,
+				16
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0.1338,
+						0,
+						3.1162,
+						0.2
+					],
+					"texture": "#moteur"
+				}
+			}
+		},
+		{
+			"name": "conduite 1, coude [000]",
+			"from": [
+				7.25,
+				13.3,
+				14.2
+			],
+			"to": [
+				8.75,
+				15.7,
+				15.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					0
 				],
 				"axis": "z",
 				"angle": 45
@@ -4450,152 +4456,68 @@
 			"faces": {
 				"north": {
 					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
+						7.25,
+						0.3,
+						8.75,
+						2.7
 					],
-					"texture": "#copper"
+					"texture": "#se_copper"
 				},
 				"south": {
 					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
+						7.25,
+						0.3,
+						8.75,
+						2.7
 					],
-					"texture": "#copper"
+					"texture": "#se_copper"
+				},
+				"east": {
+					"uv": [
+						0.4,
+						0.3,
+						1.8,
+						2.7
+					],
+					"texture": "#se_copper"
+				},
+				"west": {
+					"uv": [
+						14.2,
+						0.3,
+						15.6,
+						2.7
+					],
+					"texture": "#se_copper"
 				},
 				"up": {
 					"uv": [
-						0,
-						0,
-						3.484,
-						1.5
+						7.25,
+						14.2,
+						8.75,
+						15.6
 					],
-					"texture": "#copper"
+					"texture": "#se_copper"
 				}
 			}
 		},
 		{
-			"name": "collecteur 3 [000]",
+			"name": "conduite 2, coude [000]",
 			"from": [
-				6.258,
-				12.8,
-				15
+				7.25,
+				13.3,
+				14.2
 			],
 			"to": [
-				9.742,
-				14.5,
-				16.5
+				8.75,
+				15.7,
+				15.6
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					15
-				],
-				"axis": "z",
-				"angle": 75
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"south": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.484,
-						1.5
-					],
-					"texture": "#copper"
-				}
-			}
-		},
-		{
-			"name": "collecteur 4 [000]",
-			"from": [
-				6.258,
-				12.8,
-				15
-			],
-			"to": [
-				9.742,
-				14.5,
-				16.5
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					15
-				],
-				"axis": "z",
-				"angle": 105
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"south": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.484,
-						1.5
-					],
-					"texture": "#copper"
-				}
-			}
-		},
-		{
-			"name": "collecteur 5 [000]",
-			"from": [
-				6.258,
-				12.8,
-				15
-			],
-			"to": [
-				9.742,
-				14.5,
-				16.5
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					15
+					0
 				],
 				"axis": "z",
 				"angle": 135
@@ -4603,152 +4525,68 @@
 			"faces": {
 				"north": {
 					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
+						7.25,
+						0.3,
+						8.75,
+						2.7
 					],
-					"texture": "#copper"
+					"texture": "#se_copper"
 				},
 				"south": {
 					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
+						7.25,
+						0.3,
+						8.75,
+						2.7
 					],
-					"texture": "#copper"
+					"texture": "#se_copper"
+				},
+				"east": {
+					"uv": [
+						0.4,
+						0.3,
+						1.8,
+						2.7
+					],
+					"texture": "#se_copper"
+				},
+				"west": {
+					"uv": [
+						14.2,
+						0.3,
+						15.6,
+						2.7
+					],
+					"texture": "#se_copper"
 				},
 				"up": {
 					"uv": [
-						0,
-						0,
-						3.484,
-						1.5
+						7.25,
+						14.2,
+						8.75,
+						15.6
 					],
-					"texture": "#copper"
+					"texture": "#se_copper"
 				}
 			}
 		},
 		{
-			"name": "collecteur 6 [000]",
+			"name": "conduite 3, coude [000]",
 			"from": [
-				6.258,
-				12.8,
-				15
+				7.25,
+				13.3,
+				14.2
 			],
 			"to": [
-				9.742,
-				14.5,
-				16.5
+				8.75,
+				15.7,
+				15.6
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					15
-				],
-				"axis": "z",
-				"angle": 165
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"south": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.484,
-						1.5
-					],
-					"texture": "#copper"
-				}
-			}
-		},
-		{
-			"name": "collecteur 7 [000]",
-			"from": [
-				6.258,
-				12.8,
-				15
-			],
-			"to": [
-				9.742,
-				14.5,
-				16.5
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					15
-				],
-				"axis": "z",
-				"angle": 195
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"south": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.484,
-						1.5
-					],
-					"texture": "#copper"
-				}
-			}
-		},
-		{
-			"name": "collecteur 8 [000]",
-			"from": [
-				6.258,
-				12.8,
-				15
-			],
-			"to": [
-				9.742,
-				14.5,
-				16.5
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					15
+					0
 				],
 				"axis": "z",
 				"angle": 225
@@ -4756,152 +4594,68 @@
 			"faces": {
 				"north": {
 					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
+						7.25,
+						0.3,
+						8.75,
+						2.7
 					],
-					"texture": "#copper"
+					"texture": "#se_copper"
 				},
 				"south": {
 					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
+						7.25,
+						0.3,
+						8.75,
+						2.7
 					],
-					"texture": "#copper"
+					"texture": "#se_copper"
+				},
+				"east": {
+					"uv": [
+						0.4,
+						0.3,
+						1.8,
+						2.7
+					],
+					"texture": "#se_copper"
+				},
+				"west": {
+					"uv": [
+						14.2,
+						0.3,
+						15.6,
+						2.7
+					],
+					"texture": "#se_copper"
 				},
 				"up": {
 					"uv": [
-						0,
-						0,
-						3.484,
-						1.5
+						7.25,
+						14.2,
+						8.75,
+						15.6
 					],
-					"texture": "#copper"
+					"texture": "#se_copper"
 				}
 			}
 		},
 		{
-			"name": "collecteur 9 [000]",
+			"name": "conduite 4, coude [000]",
 			"from": [
-				6.258,
-				12.8,
-				15
+				7.25,
+				13.3,
+				14.2
 			],
 			"to": [
-				9.742,
-				14.5,
-				16.5
+				8.75,
+				15.7,
+				15.6
 			],
 			"rotation": {
 				"origin": [
 					8,
 					8,
-					15
-				],
-				"axis": "z",
-				"angle": 255
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"south": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.484,
-						1.5
-					],
-					"texture": "#copper"
-				}
-			}
-		},
-		{
-			"name": "collecteur 10 [000]",
-			"from": [
-				6.258,
-				12.8,
-				15
-			],
-			"to": [
-				9.742,
-				14.5,
-				16.5
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					15
-				],
-				"axis": "z",
-				"angle": 285
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"south": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.484,
-						1.5
-					],
-					"texture": "#copper"
-				}
-			}
-		},
-		{
-			"name": "collecteur 11 [000]",
-			"from": [
-				6.258,
-				12.8,
-				15
-			],
-			"to": [
-				9.742,
-				14.5,
-				16.5
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					15
+					0
 				],
 				"axis": "z",
 				"angle": 315
@@ -4909,83 +4663,51 @@
 			"faces": {
 				"north": {
 					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
+						7.25,
+						0.3,
+						8.75,
+						2.7
 					],
-					"texture": "#copper"
+					"texture": "#se_copper"
 				},
 				"south": {
 					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
+						7.25,
+						0.3,
+						8.75,
+						2.7
 					],
-					"texture": "#copper"
+					"texture": "#se_copper"
+				},
+				"east": {
+					"uv": [
+						0.4,
+						0.3,
+						1.8,
+						2.7
+					],
+					"texture": "#se_copper"
+				},
+				"west": {
+					"uv": [
+						14.2,
+						0.3,
+						15.6,
+						2.7
+					],
+					"texture": "#se_copper"
 				},
 				"up": {
 					"uv": [
-						0,
-						0,
-						3.484,
-						1.5
+						7.25,
+						14.2,
+						8.75,
+						15.6
 					],
-					"texture": "#copper"
-				}
-			}
-		},
-		{
-			"name": "collecteur 12 [000]",
-			"from": [
-				6.258,
-				12.8,
-				15
-			],
-			"to": [
-				9.742,
-				14.5,
-				16.5
-			],
-			"rotation": {
-				"origin": [
-					8,
-					8,
-					15
-				],
-				"axis": "z",
-				"angle": 345
-			},
-			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"south": {
-					"uv": [
-						8,
-						8,
-						11.484,
-						9.7
-					],
-					"texture": "#copper"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.484,
-						1.5
-					],
-					"texture": "#copper"
+					"texture": "#se_copper"
 				}
 			}
 		}
-	]
+	],
+	"ambientocclusion": false
 }

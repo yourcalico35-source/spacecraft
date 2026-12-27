@@ -29,6 +29,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
 import org.jspecify.annotations.Nullable;
@@ -207,6 +208,23 @@ public final class JointConversion {
 		/** Vaisseaux des bras, tous déplacés avec la grille convertie (à écrire sur disque avec elle). */
 		public List<ShipEntity> ships() {
 			return moved.stream().map(Moved::ship).toList();
+		}
+
+		/**
+		 * Cases du monde où tombera le bloc de tête de chaque base posée, bras recalés : elles sont jugées avec les blocs posés par les
+		 * mods de protection, comme les cases de tête d'un plan imprimé. Le reste des bras est fait de vaisseaux avant comme après.
+		 */
+		public List<BlockPos> headCells() {
+			List<BlockPos> cells = new ArrayList<>(heads.size());
+			for (FreedHead head : heads) {
+				for (Moved member : moved) {
+					if (member.ship() == head.head()) {
+						cells.add(BlockPos.containing(member.pose().toWorld(Vec3.atCenterOf(head.link().selfPos()))));
+						break;
+					}
+				}
+			}
+			return cells;
 		}
 
 		/** {@code player} est à bord d'un bras, debout ou assis : il le suivra, sans changer de place par rapport à la grille. */
@@ -394,7 +412,7 @@ public final class JointConversion {
 			int blocks = 0;
 			double mass = 0.0;
 			for (ShipEntity ship : ships) {
-				blocks += ship.getStorage().blockCount();
+				blocks += ship.getStorage().builtCount();
 				mass += ship.getMass();
 			}
 			return new Totals(ships.size(), blocks, mass);

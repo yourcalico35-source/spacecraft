@@ -52,7 +52,12 @@ class SolarPanelBlockstateTest {
 			for (String stage : List.of("complete", "partial", "damaged", "frame")) {
 				JsonObject variant = variants.getAsJsonObject("build_stage=" + stage + ",orientation=north_up");
 				assertNotNull(variant, name + " " + stage + " : variante north_up");
-				assertEquals(Set.of("model"), variant.keySet(), name + " " + stage + " : ni rotation ni uvlock");
+				// Modèles propres au panneau : cuits à la demande (levier L2) ; le squelette, commun à tous les blocs, reste vanilla.
+				boolean lazy = !stage.equals("frame");
+				assertEquals(lazy ? Set.of("fabric:type", "model") : Set.of("model"), variant.keySet(), name + " " + stage + " : ni rotation ni uvlock");
+				if (lazy) {
+					assertEquals("spacecraft:multicell_part", variant.get("fabric:type").getAsString(), name + " " + stage + " : type du modèle");
+				}
 				assertEquals(modelBefore(name, stage), variant.get("model").getAsString(), name + " " + stage + " : modèle d'avant");
 				checked++;
 			}

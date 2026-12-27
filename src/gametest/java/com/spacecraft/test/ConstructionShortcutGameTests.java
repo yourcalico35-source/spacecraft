@@ -15,6 +15,7 @@ import com.spacecraft.network.payload.ConstructionSelectPayload;
 import com.spacecraft.network.payload.ConstructionShortcutPayload;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.registry.ModItems;
+import com.spacecraft.registry.SESound;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -806,7 +807,7 @@ public class ConstructionShortcutGameTests {
 	/** Sons d'édition reçus par la sonde : clics ({@code accepted}) ou notes graves. */
 	private static int sounds(PacketProbe probe, boolean accepted) {
 		return (int) probe.received().stream().filter(r -> r.packet() instanceof ClientboundSoundPacket sound
-			&& sound.getSound().value() == (accepted ? SoundEvents.UI_BUTTON_CLICK : SoundEvents.NOTE_BLOCK_BASS).value()).count();
+			&& sound.getSound().value() == (accepted ? SESound.UI_CLICK.event() : SoundEvents.NOTE_BLOCK_BASS.value())).count();
 	}
 
 	/** Clic droit sur la face avant d'une étagère tournée vers le nord, par le vrai paquet du serveur. */

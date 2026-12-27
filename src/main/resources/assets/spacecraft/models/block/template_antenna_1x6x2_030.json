@@ -1,0 +1,253 @@
+{
+	"__comment": "Gabarit de la case 030 de antenna_1x6x2, découpé par tools/multicell_models.py split depuis tools/maquettes/antenna_1x6x2.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "membrure 3 on [030]",
+			"from": [
+				4.475,
+				-2.98,
+				12.475
+			],
+			"to": [
+				6.275,
+				12.98,
+				14.275
+			],
+			"rotation": {
+				"origin": [
+					5.375,
+					5,
+					13.375
+				],
+				"x": 2.6838,
+				"y": 0,
+				"z": -2.6838
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9.725,
+						0.04,
+						11.525,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						4.475,
+						0.04,
+						6.275,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						1.725,
+						0.04,
+						3.525,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						12.475,
+						0.04,
+						14.275,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "membrure 3 en [030]",
+			"from": [
+				9.725,
+				-2.98,
+				12.475
+			],
+			"to": [
+				11.525,
+				12.98,
+				14.275
+			],
+			"rotation": {
+				"origin": [
+					10.625,
+					5,
+					13.375
+				],
+				"x": 2.6838,
+				"y": 0,
+				"z": 2.6838
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.475,
+						0.04,
+						6.275,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						9.725,
+						0.04,
+						11.525,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						1.725,
+						0.04,
+						3.525,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						12.475,
+						0.04,
+						14.275,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "diagonale 3 n [030]",
+			"from": [
+				7.45,
+				-2.995,
+				12.825
+			],
+			"to": [
+				8.55,
+				12.995,
+				13.925
+			],
+			"rotation": {
+				"origin": [
+					8,
+					5,
+					13.375
+				],
+				"axis": "z",
+				"angle": 19.1675
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.45,
+						0.01,
+						8.55,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						7.45,
+						0.01,
+						8.55,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						2.075,
+						0.01,
+						3.175,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						12.825,
+						0.01,
+						13.925,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "dipôle 1 avant [030]",
+			"from": [
+				7.25,
+				5.5,
+				3
+			],
+			"to": [
+				8.75,
+				7,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						1.5,
+						1.5
+					],
+					"texture": "#radio"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						13,
+						1.5
+					],
+					"texture": "#radio",
+					"rotation": 180
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						13,
+						1.5
+					],
+					"texture": "#radio"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						13,
+						1.5
+					],
+					"texture": "#radio",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						13,
+						1.5
+					],
+					"texture": "#radio",
+					"rotation": 270
+				}
+			}
+		}
+	]
+}

@@ -1,6 +1,6 @@
 package com.spacecraft.ship.joint;
 
-import com.spacecraft.content.block.mech.JointBaseBlock;
+import com.spacecraft.content.block.mech.JointBase;
 import com.spacecraft.content.block.mech.JointHeadBlock;
 import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
 import com.spacecraft.ship.ShipEntity;
@@ -22,7 +22,7 @@ public final class JointBases {
 	/** Le bloc est une base ({@code base}) ou une tête de cette nature, à n'importe quel palier de construction. */
 	public static boolean blockPresent(BlockState state, boolean base, JointKind kind) {
 		if (base) {
-			return state.getBlock() instanceof JointBaseBlock block && block.kind() == kind;
+			return state.getBlock() instanceof JointBase block && block.kind() == kind;
 		}
 		return state.getBlock() instanceof JointHeadBlock block && block.kind() == kind;
 	}

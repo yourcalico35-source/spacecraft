@@ -120,13 +120,13 @@ class BlueprintCompositionTest {
 	@Test
 	void sortsByRoleThenCountThenId() {
 		Map<Block, int[]> counts = new IdentityHashMap<>();
-		counts.put(Blocks.STONE, new int[] {4});
-		counts.put(Blocks.DIRT, new int[] {9});
-		counts.put(Blocks.GLASS, new int[] {4});
-		counts.put(Blocks.IRON_BLOCK, new int[] {2});
-		counts.put(Blocks.GOLD_BLOCK, new int[] {7});
-		counts.put(Blocks.TNT, new int[] {1});
-		counts.put(Blocks.SAND, new int[] {0});
+		counts.put(Blocks.STONE, new int[] {4, 0});
+		counts.put(Blocks.DIRT, new int[] {9, 0});
+		counts.put(Blocks.GLASS, new int[] {4, 0});
+		counts.put(Blocks.IRON_BLOCK, new int[] {2, 0});
+		counts.put(Blocks.GOLD_BLOCK, new int[] {7, 0});
+		counts.put(Blocks.TNT, new int[] {1, 0});
+		counts.put(Blocks.SAND, new int[] {0, 0});
 		Map<Block, BlockRole> roles = Map.of(Blocks.IRON_BLOCK, BlockRole.ARMOR, Blocks.GOLD_BLOCK, BlockRole.ARMOR, Blocks.TNT, BlockRole.WEAPONS);
 		BlueprintComposition composition = BlueprintComposition.from(counts, block -> roles.getOrDefault(block, BlockRole.OTHER),
 			block -> BuiltInRegistries.BLOCK.getKey(block).toString(), block -> true);
@@ -145,9 +145,9 @@ class BlueprintCompositionTest {
 	@Test
 	void roleIconPrefersABlockWithAnItem() {
 		Map<Block, int[]> counts = new IdentityHashMap<>();
-		counts.put(Blocks.WATER, new int[] {50});
-		counts.put(Blocks.FIRE, new int[] {20});
-		counts.put(Blocks.STONE, new int[] {3});
+		counts.put(Blocks.WATER, new int[] {50, 0});
+		counts.put(Blocks.FIRE, new int[] {20, 0});
+		counts.put(Blocks.STONE, new int[] {3, 0});
 		BlueprintComposition composition = BlueprintComposition.from(counts, block -> BlockRole.OTHER,
 			block -> BuiltInRegistries.BLOCK.getKey(block).toString(), block -> block.asItem() != Items.AIR);
 		assertSame(Blocks.WATER, composition.entries().getFirst().block(), "le plus nombreux en tête de la grille");

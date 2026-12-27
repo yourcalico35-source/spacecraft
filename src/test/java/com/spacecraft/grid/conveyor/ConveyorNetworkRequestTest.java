@@ -44,7 +44,12 @@ class ConveyorNetworkRequestTest {
 		@Override
 		public @Nullable ConveyorNetwork across(ConveyorNetwork from, Item item) {
 			asked++;
-			return !items.contains(item) ? null : from == first ? second : from == second ? first : null;
+			return !items.contains(item) ? null : otherSide(from);
+		}
+
+		@Override
+		public @Nullable ConveyorNetwork otherSide(ConveyorNetwork from) {
+			return from == first ? second : from == second ? first : null;
 		}
 	}
 
@@ -158,7 +163,37 @@ class ConveyorNetworkRequestTest {
 	void combinedNetworksShareTheirGatesOnce() {
 		Gate shared = new Gate(Items.IRON_INGOT);
 		Gate other = new Gate(Items.IRON_INGOT);
-		ConveyorNetwork combined = ConveyorNetwork.combine(List.of(network(List.of(new Cargo(1)), shared), network(List.of(new Cargo(1)), shared, other)));
+		ConveyorNetwork combined = ConveyorNetwork.combine(List.of(List.of(network(List.of(new Cargo(1)), shared),
+			network(List.of(new Cargo(1)), shared, other)))).getFirst();
 		assertEquals(List.of(shared, other), combined.gates(), "sans doublon, dans l'ordre");
+	}
+
+	/** Réseaux physiquement reliés (panneau des conteneurs) : quel que soit le filtre, du plus près au plus loin, chacun une fois, borné. */
+	@Test
+	void linkedNetworksIgnoreFilters() {
+		Gate a = new Gate();
+		Gate b = new Gate(Items.DIRT);
+		Gate c = new Gate();
+		ConveyorNetwork own = network(List.of(new Cargo(1)), a, c);
+		ConveyorNetwork second = network(List.of(new Cargo(1)), a, b);
+		ConveyorNetwork third = network(List.of(new Cargo(1)), b, c);
+		ConveyorNetwork alone = network(List.of(new Cargo(1)));
+		a.between(own, second);
+		b.between(second, third);
+		c.between(third, own);
+		assertEquals(List.of(own, second, third), own.linkedNetworks(), "boucle de trois réseaux");
+		assertEquals(List.of(second, own, third), second.linkedNetworks(), "vue du deuxième");
+		assertEquals(List.of(alone), alone.linkedNetworks(), "sans trieur");
+		assertEquals(0, a.asked + b.asked + c.asked, "aucun objet demandé");
+
+		List<Gate> gates = new ArrayList<>();
+		for (int i = 0; i < ConveyorNetwork.MAX_REQUEST_NETWORKS + 10; i++) {
+			gates.add(new Gate());
+		}
+		ConveyorNetwork hub = network(List.of(new Cargo(1)), gates.toArray(Gate[]::new));
+		for (Gate gate : gates) {
+			gate.between(hub, network(List.of(new Cargo(1)), gate));
+		}
+		assertEquals(ConveyorNetwork.MAX_REQUEST_NETWORKS + 1, hub.linkedNetworks().size(), "le réseau et ses voisins, au plus");
 	}
 }

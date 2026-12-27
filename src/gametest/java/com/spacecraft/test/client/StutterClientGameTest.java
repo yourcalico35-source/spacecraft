@@ -69,6 +69,9 @@ import org.joml.Vector3d;
  *       l'ancienne densité, et sans la Voie lactée ; l'entrée par la Terre sans la Voie lactée ; témoin de la hauteur des colonnes
  *       (joueur téléporté à 65 m/s dans l'espace puis dans l'Overworld plat).</li>
  * </ul>
+ * Avant/après des deux allègements du 2026-12-25 : {@code -Dspacecraft.vanillaSectionReposition=true} (recentrage vanilla des sections)
+ * et {@code -Dspacecraft.stutterGalaxyCache=true} (Voie lactée gardée dans {@code build/stutter/galaxy_cache}, d'un lancement à
+ * l'autre ; sans elle, elle est calculée à chaque entrée).
  * Bilans dans le journal ({@code [StutterTest]}), CSV par image, ticks du serveur et pauses dans {@code build/stutter/}.
  * Non-régression (hors campagne avec le chemin vanilla de M15) : {@link #checkNonRegression}. Avec le tas du joueur :
  * {@code -PclientJvmArgs=-Xmx20000m,-Xms256m} ; campagne : {@code ...,-Dspacecraft.stutterFull=true}.
@@ -76,13 +79,16 @@ import org.joml.Vector3d;
 public class StutterClientGameTest implements FabricClientGameTest {
 	private static final boolean FULL = Boolean.getBoolean("spacecraft.stutterFull");
 	/**
-	 * Mise au point : parties à jouer ({@code -Dspacecraft.stutterOnly=entry,still,regen,dh,flight,compare,control} ; {@code dh},
+	 * Mise au point : parties à jouer ({@code -Dspacecraft.stutterOnly=entry:still:regen:dh:flight:compare:control}, ou séparées par
+	 * des virgules, mais {@code -PclientJvmArgs} coupe à chaque virgule ; {@code dh},
 	 * {@code compare} (vols sans astéroïdes, à l'ancienne densité, sans Voie lactée) et {@code control} en campagne complète
 	 * seulement) ; toutes par défaut.
 	 */
 	private static final String ONLY = System.getProperty("spacecraft.stutterOnly", "");
 	/** Mise au point : histogrammes des objets vivants avant et après le vol ({@code -Dspacecraft.stutterHisto=true}). */
 	private static final boolean HISTOGRAMS = Boolean.getBoolean("spacecraft.stutterHisto");
+	/** Mise au point : Voie lactée gardée sur le disque d'un lancement à l'autre ({@code -Dspacecraft.stutterGalaxyCache=true}). */
+	private static final boolean GALAXY_CACHE = Boolean.getBoolean("spacecraft.stutterGalaxyCache");
 	private static final double EYE = 1.62;
 	private static final int VIEW_DISTANCE = 13;
 	private static final int SIMULATION_DISTANCE = 12;
@@ -146,6 +152,10 @@ public class StutterClientGameTest implements FabricClientGameTest {
 			// Sans entrée, le jeu se limite à 30 images/s au bout d'une minute (« afk ») : pas pendant les mesures.
 			minecraft.options.inactivityFpsLimit().set(InactivityFpsLimit.MINIMIZED);
 		});
+		Path savedCache = context.computeOnClient(minecraft -> GalaxySky.cacheFolder());
+		if (GALAXY_CACHE) {
+			context.runOnClient(minecraft -> GalaxySky.keepIn(outputFolder().resolve("galaxy_cache")));
+		}
 		List<FrameProbe.Report> reports = new ArrayList<>();
 		try {
 			run(context, reports);
@@ -157,6 +167,7 @@ public class StutterClientGameTest implements FabricClientGameTest {
 			context.runOnClient(minecraft -> {
 				GalaxySky.enabled = true;
 				GalaxySky.select(GalaxySky.DEFAULT_PALETTE);
+				GalaxySky.keepIn(savedCache);
 				minecraft.options.renderDistance().set(savedInts[0]);
 				minecraft.options.simulationDistance().set(savedInts[1]);
 				minecraft.options.framerateLimit().set(savedInts[2]);
@@ -246,7 +257,7 @@ public class StutterClientGameTest implements FabricClientGameTest {
 	}
 
 	private static boolean only(String part) {
-		return ONLY.isBlank() || List.of(ONLY.split(",")).contains(part);
+		return ONLY.isBlank() || List.of(ONLY.split("[,:]")).contains(part);
 	}
 
 	/** Entrée directe dans l'espace (commande), sur l'astéroïde de départ ; attend la Voie lactée. */
@@ -647,6 +658,10 @@ public class StutterClientGameTest implements FabricClientGameTest {
 		context.waitTicks(20);
 	}
 
+	private static Path outputFolder() {
+		return FabricLoader.getInstance().getGameDir().toAbsolutePath().getParent().getParent().resolve("stutter");
+	}
+
 	/** Bilan de toutes les mesures, une ligne par fenêtre, dans le journal et dans {@code build/stutter/bilan.txt}. */
 	private static void writeSummary(List<FrameProbe.Report> reports) {
 		StringBuilder text = new StringBuilder();
@@ -659,7 +674,7 @@ public class StutterClientGameTest implements FabricClientGameTest {
 			}
 		}
 		try {
-			Path dir = FabricLoader.getInstance().getGameDir().toAbsolutePath().getParent().getParent().resolve("stutter");
+			Path dir = outputFolder();
 			Files.createDirectories(dir);
 			String name = (FabricLoader.getInstance().isModLoaded("sodium") ? "compat_" : "") + "bilan.txt";
 			Files.writeString(dir.resolve(name), text.toString(), StandardCharsets.UTF_8);

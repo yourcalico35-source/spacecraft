@@ -1,5 +1,6 @@
 package com.spacecraft.grid.staticgrid;
 
+import com.spacecraft.content.blockentity.BulkDrops;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.grid.BlockGrid;
 import com.spacecraft.grid.GridContext;
@@ -137,8 +138,9 @@ public final class WorldGridContext implements GridContext {
 	 * Part du calcul P1 (lumière du ciel) hors incidence : exposition au ciel de la case juste devant la face, puis météo, pour
 	 * toutes les faces. {@code pos} est cette case, lue telle quelle (règle P1) : dans le monde, la voisine du bloc par sa face ; à
 	 * bord, la case du monde qui contient le centre de la case voisine locale ({@link SolarExposure#exposure}). Plein ciel (verre
-	 * compris) : 1 ; un bloc plein posé contre la face : 0 (lumière du ciel nulle dans un bloc opaque) ; à l'ombre d'un toit ou d'un
-	 * feuillage, il reste un peu de diffus, {@code (lumière du ciel − 10) / 10}.
+	 * compris) : 1 ; un bloc opaque posé contre la face : 0 (lumière du ciel nulle dans sa case) ; à l'ombre d'un toit ou d'un feuillage,
+	 * il reste un peu de diffus, {@code (lumière du ciel − 10) / 10}. Les blocs en relief du mod, où la lumière entre, couvrent la face
+	 * par une autre règle ({@link SolarExposure#closesFace}).
 	 */
 	public static float skyAndWeather(ServerLevel level, BlockPos pos) {
 		int skyLight = level.getBrightness(LightLayer.SKY, pos);
@@ -181,6 +183,15 @@ public final class WorldGridContext implements GridContext {
 
 	@Override
 	public void dropOrGive(BlockPos gridPos, ItemStack stack, @Nullable Player to) {
+		dropOrGive(gridPos, stack, to, false);
+	}
+
+	@Override
+	public void dropWholeOrGive(BlockPos gridPos, ItemStack stack, @Nullable Player to) {
+		dropOrGive(gridPos, stack, to, true);
+	}
+
+	private void dropOrGive(BlockPos gridPos, ItemStack stack, @Nullable Player to, boolean whole) {
 		if (stack.isEmpty()) {
 			return;
 		}
@@ -193,7 +204,11 @@ public final class WorldGridContext implements GridContext {
 			}
 		}
 		Vec3 center = Vec3.atCenterOf(gridPos);
-		Containers.dropItemStack(level, center.x, center.y, center.z, rest);
+		if (whole) {
+			BulkDrops.drop(level, center, rest);
+		} else {
+			Containers.dropItemStack(level, center.x, center.y, center.z, rest);
+		}
 	}
 
 	@Override

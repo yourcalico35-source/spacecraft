@@ -1,8 +1,11 @@
 package com.spacecraft.client.logic;
 
 import com.spacecraft.client.remote.RemoteControlListScreen;
+import com.spacecraft.content.blockentity.ship.CockpitBlockEntity;
+import com.spacecraft.content.blockentity.ship.ConnectorBlockEntity;
 import com.spacecraft.content.blockentity.ship.ThrusterBlockEntity;
 import com.spacecraft.core.PowerFormat;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.logic.ActionArg;
 import com.spacecraft.logic.ActionDef;
 import com.spacecraft.logic.ActionList;
@@ -13,13 +16,16 @@ import com.spacecraft.logic.terminal.GridPalette;
 import com.spacecraft.logic.terminal.GridSlots;
 import com.spacecraft.logic.terminal.GridTerminalMenu;
 import com.spacecraft.logic.terminal.GroupChoice;
+import com.spacecraft.logic.terminal.TerminalBatch;
 import com.spacecraft.logic.terminal.TerminalEntry;
 import com.spacecraft.logic.terminal.TerminalHeader;
 import com.spacecraft.logic.terminal.TerminalSelection;
 import com.spacecraft.logic.terminal.TerminalUsage;
+import com.spacecraft.network.payload.TerminalActionPayload;
 import com.spacecraft.network.payload.TerminalEditPayload;
 import com.spacecraft.network.payload.TerminalGroupsPayload;
 import com.spacecraft.network.payload.TerminalPowerPayload;
+import com.spacecraft.registry.SESound;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -27,6 +33,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.IntPredicate;
@@ -39,12 +46,11 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -69,8 +75,16 @@ import org.jspecify.annotations.Nullable;
  * « × » rouge quand tous les blocs choisis y sont (un clic les en retire), « + » ambre quand certains y sont, « + » vert quand
  * aucun n'y est (un clic les y ajoute tous). Le champ de groupe filtre les pastilles et nomme un groupe à ajouter
  * (« Ajouter », Entrée) : un nom égal à la casse près à celui d'un groupe de la construction reprend ce groupe. Les pastilles
- * qui ne tiennent pas sont comptées par un repère « +N ». Plusieurs blocs choisis : le détail ne montre que leur nombre et les
- * groupes, et la modification part en un seul {@code TerminalGroupsPayload}.
+ * qui ne tiennent pas sont comptées par un repère « +N ». Plusieurs blocs choisis : la modification part en un seul
+ * {@code TerminalGroupsPayload}. Maj+clic sur une pastille choisit tous les blocs du groupe (2026-12-25) ; sans bloc choisi, les
+ * pastilles sont là aussi, sans signe, et un clic simple suffit. Un groupe choisi change le panneau sous le curseur : les clics
+ * suivants au même endroit sont sans effet ({@link #heldClick}), sinon un double-clic viderait le groupe.
+ *
+ * <p>Commandes de plusieurs blocs (2026-12-25, {@link TerminalBatch}) : sous leur nombre, combien sont allumés, puis « Tout allumer » et
+ * « Tout éteindre » (deux boutons et pas une bascule : un état mélangé donne toujours le même résultat ; celui qui ne changerait rien est
+ * inactif). Les blocs sans marche/arrêt sont ignorés ; s'il n'y a qu'eux, pas de boutons. Dessous, au même endroit que pour un bloc, les
+ * actions sans argument que tous déclarent, leur nom toujours entier. Un clic part en un seul {@code TerminalActionPayload}. Liste coupée
+ * à sa limite : le panneau dit qu'un groupe peut avoir d'autres blocs.
  *
  * <p>Puissance des propulseurs (2026-12-22) : quand tous les blocs choisis sont des propulseurs, un seul ou plusieurs, une ligne
  * donne leur limite de puissance (l'intervalle si elles diffèrent) entre « − » et « + », qui décalent chacun de
@@ -107,19 +121,49 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 	private static final int CHIP_ROWS = 3;
 	private static final int CHIP_ROWS_MULTI = 8;
 	/**
+	 * Section des groupes de plusieurs blocs : décalage vers le haut (deux boutons au-dessus, au lieu du nom et de l'état d'un bloc seul), qui
+	 * laisse un rang d'actions de plus ; de plusieurs propulseurs, sous leur ligne de puissance : vers le bas.
+	 */
+	private static final int GROUPS_MULTI_SHIFT = -13;
+	private static final int GROUPS_POWER_SHIFT = 7;
+	/** Plusieurs blocs choisis : ligne de leur marche/arrêt d'ensemble, puis les deux boutons, de même largeur. */
+	private static final int ON_OFF_STATE_Y = TOP + 8;
+	private static final int ON_OFF_Y = 53;
+	private static final int HALF_W = DETAIL_W / 2 - 2;
+	private static final int HALF_X = DETAIL_W / 2 + 1;
+	/**
+	 * Liste coupée à sa limite : ligne qui le dit, sous les boutons de plusieurs blocs (la puissance et les groupes de propulseurs descendent
+	 * d'autant) ou au-dessus des groupes à choisir.
+	 */
+	private static final int CUT_Y = 68;
+	private static final int CUT_Y_NONE = 77;
+	private static final int CUT_SHIFT = 11;
+	/**
+	 * Actions d'un bloc seul : libellé de la section, premier rang ; elle suit celle des groupes pour plusieurs blocs. Hauteur d'un bouton, pas
+	 * d'un rang (deux boutons voisins partagent leur bord), rangs visibles pour un bloc et pour plusieurs (au-delà, la molette défile), rangs
+	 * défilés par cran.
+	 */
+	private static final int ACTIONS_Y = 147;
+	private static final int ACTIONS_ROW_Y = 158;
+	private static final int ACTION_H = 12;
+	private static final int ACTIONS_PITCH = 13;
+	private static final int ACTIONS_ROWS = 5;
+	private static final int ACTIONS_ROWS_MULTI = 6;
+	private static final int ACTIONS_SCROLL = 2;
+	/** Déplacement du curseur (pixels d'interface) qui rend leur effet aux clics après un clic qui a changé le panneau. */
+	private static final int HELD_CLICK_RANGE = 4;
+	/**
 	 * Puissance des propulseurs choisis : ligne d'un seul propulseur (sous les groupes, à la place des actions) et de plusieurs
 	 * (au-dessus des groupes) ; largeur des boutons « − » et « + » et de la valeur entre eux ; jauge sous la ligne.
 	 */
 	private static final int POWER_Y = 150;
-	private static final int POWER_Y_MULTI = 56;
+	private static final int POWER_Y_MULTI = 71;
 	private static final int POWER_BUTTON_W = 14;
 	private static final int POWER_VALUE_W = 60;
 	private static final int POWER_LESS_X = DETAIL_W - 2 * POWER_BUTTON_W - POWER_VALUE_W;
 	private static final int POWER_MORE_X = DETAIL_W - POWER_BUTTON_W;
 	private static final int GAUGE_DY = 16;
 	private static final int GAUGE_H = 8;
-	/** Actions communes, déjà proposées par le bouton de marche/arrêt. */
-	private static final Set<String> ON_OFF_ACTIONS = Set.of("onoff", "on", "off");
 	/** Légende des grilles : pas d'une ligne, lignes au plus, largeur minimale d'une pastille coupée. */
 	private static final int LEGEND_LINE = 13;
 	private static final int LEGEND_LINES = 2;
@@ -152,6 +196,11 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 	private static final int ENERGY_SHARE_W = 34;
 	private static final int ENERGY_POWER_END = ENERGY_W - 8;
 
+	/** Onglet « Barre d'outils » : largeur et pas des six onglets de barre, haut de l'éditeur dessous. */
+	private static final int BAR_TAB_W = 22;
+	private static final int BAR_TAB_PITCH = BAR_TAB_W + TAB_GAP;
+	private static final int BAR_EDITOR_Y = TOP + LogicUi.TAB_HEIGHT + 6;
+
 	private enum Sort {
 		NAME, TYPE, STATE
 	}
@@ -171,6 +220,8 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 	private @Nullable EditBox rename;
 	private @Nullable EditBox group;
 	private @Nullable ActionListEditor toolbarEditor;
+	/** Barre réglée (0 à 5) : à l'ouverture, celle qui est affichée au poste. */
+	private int editedBar = ClientToolbar.bar();
 	private List<TerminalEntry> shown = List.of();
 	/** Identifiants des blocs de {@link #shown}, dans le même ordre : les lignes de la sélection. */
 	private long[] shownIds = new long[0];
@@ -180,6 +231,11 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 	private int scroll;
 	/** Blocs choisis : toujours un sous-ensemble de la liste affichée ({@link #shown()}). */
 	private final TerminalSelection selection = new TerminalSelection(TerminalGroupsPayload.MAX_BLOCKS);
+	/** Premier rang d'actions affiché, et les actions proposées : d'autres repartent du premier rang. */
+	private int actionScroll;
+	private List<ActionDef> scrolledActions = List.of();
+	/** Endroit du clic qui vient de choisir un groupe ou de changer d'onglet, ou null : voir {@link #holdsClick}. */
+	private double @Nullable [] heldClick;
 	/** Bloc dont le champ de nom porte le nom (0 : aucun) : le champ est rempli quand le bloc seul choisi change. */
 	private long renameTarget;
 	/** Emplacement de la seule grille affichée (clic sur la légende), ou −1 : toutes. */
@@ -266,8 +322,8 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		group.setHint(Component.translatable("gui.spacecraft.terminal.group_hint"));
 		addRenderableWidget(group);
 		toolbarEditor = new ActionListEditor(font, () -> menu.containerId, this::view, this::toolbar);
-		toolbarEditor.layout(leftPos + PAD, topPos + TOP, WIDTH - 2 * PAD, HEIGHT - TOP - 6);
-		toolbarEditor.setList(0, Component.translatable("gui.spacecraft.toolbar.title"), true);
+		toolbarEditor.layout(leftPos + PAD, topPos + BAR_EDITOR_Y, WIDTH - 2 * PAD, HEIGHT - BAR_EDITOR_Y - 6);
+		editBar(editedBar);
 		for (EditBox box : toolbarEditor.widgets()) {
 			addRenderableWidget(box);
 		}
@@ -291,8 +347,22 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		minecraft.gui.setScreen(new RemoteControlListScreen(tab));
 	}
 
+	/** Barre réglée, telle que le serveur l'a envoyée. */
 	private ActionList toolbar() {
-		return view().header().toolbar().orElse(ActionList.EMPTY);
+		return toolbar(editedBar);
+	}
+
+	private ActionList toolbar(int bar) {
+		List<ActionList> toolbars = view().header().toolbars();
+		return bar < toolbars.size() ? toolbars.get(bar) : ActionList.EMPTY;
+	}
+
+	/** Règle la barre {@code bar} (0 à 5) ; un choix de cible ou d'action en cours pour une autre barre est abandonné. */
+	private void editBar(int bar) {
+		editedBar = bar;
+		if (toolbarEditor != null) {
+			toolbarEditor.setList(bar, Component.translatable("gui.spacecraft.toolbar.title", bar + 1), true);
+		}
 	}
 
 	private void setTab(Tab next) {
@@ -326,6 +396,9 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		TerminalEntry single = picked.size() == 1 ? picked.getFirst() : null;
 		show(rename, blocks && single != null);
 		show(group, blocks && !picked.isEmpty());
+		if (group != null) {
+			group.setY(topPos + groupsY(picked));
+		}
 		long target = single == null ? 0L : single.blockId();
 		if (target != renameTarget) {
 			renameTarget = target;
@@ -358,28 +431,35 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 
 	// --- Liste -----------------------------------------------------------------------------------------------
 
+	/** Ligne à trier : nom affiché, en minuscules, lu une fois par bloc et non à chaque comparaison (jusqu'à 4 000 blocs, deux fois par seconde). */
+	private record NamedEntry(TerminalEntry entry, String name) {
+	}
+
 	private List<TerminalEntry> shown() {
 		ClientTerminal.View view = view();
 		legend();
 		String needle = filter == null ? "" : filter.getValue().toLowerCase(Locale.ROOT).trim();
 		if (view.version() != shownVersion || !needle.equals(shownFilter) || sort != shownSort || gridFilter != shownGridFilter) {
-			List<TerminalEntry> list = new ArrayList<>();
+			List<NamedEntry> named = new ArrayList<>(view.size());
 			TerminalHeader header = view.header();
 			for (TerminalEntry entry : view.entries()) {
 				if (gridFilter >= 0 && header.slot(entry.member()) != gridFilter) {
 					continue;
 				}
-				if (needle.isEmpty() || TerminalText.name(entry).getString().toLowerCase(Locale.ROOT).contains(needle)
-					|| groupsOf(entry, header).stream().anyMatch(name -> name.toLowerCase(Locale.ROOT).contains(needle))) {
-					list.add(entry);
+				String name = TerminalText.name(entry).getString().toLowerCase(Locale.ROOT);
+				if (needle.isEmpty() || name.contains(needle)
+					|| groupsOf(entry, header).stream().anyMatch(group -> group.toLowerCase(Locale.ROOT).contains(needle))) {
+					named.add(new NamedEntry(entry, name));
 				}
 			}
-			Comparator<TerminalEntry> byName = Comparator.comparing(entry -> TerminalText.name(entry).getString().toLowerCase(Locale.ROOT));
-			list.sort(switch (sort) {
+			Comparator<NamedEntry> byName = Comparator.comparing(NamedEntry::name);
+			named.sort(switch (sort) {
 				case NAME -> byName;
-				case TYPE -> Comparator.<TerminalEntry, String>comparing(entry -> BuiltInRegistries.BLOCK.getKey(entry.block()).getPath()).thenComparing(byName);
-				case STATE -> Comparator.comparingInt(TerminalScreen::stateRank).thenComparing(byName);
+				case TYPE -> Comparator.<NamedEntry, String>comparing(line -> BlockSuccessors.typeId(line.entry().block()).getPath()).thenComparing(byName);
+				case STATE -> Comparator.<NamedEntry>comparingInt(line -> stateRank(line.entry())).thenComparing(byName);
 			});
+			List<TerminalEntry> list = new ArrayList<>(named.size());
+			named.forEach(line -> list.add(line.entry()));
 			shown = list;
 			// La sélection suit la liste affichée : un bloc disparu ou filtré est oublié, et ne revient pas.
 			shownIds = new long[list.size()];
@@ -676,6 +756,16 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		return slots;
 	}
 
+	/** Centre de l'onglet de la barre d'outils {@code bar} (0 à 5), en coordonnées de l'interface (tests). */
+	public int[] barTabCenter(int bar) {
+		return new int[] {leftPos + PAD + bar * BAR_TAB_PITCH + BAR_TAB_W / 2, topPos + TOP + LogicUi.TAB_HEIGHT / 2};
+	}
+
+	/** Barre d'outils réglée, 0 à 5 (tests). */
+	public int editedBar() {
+		return editedBar;
+	}
+
 	/** Onglet affiché (tests). */
 	public Tab tab() {
 		return tab;
@@ -707,6 +797,14 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		graphics.fill(x + PAD, y + TABS_Y + 12, x + WIDTH - PAD, y + TABS_Y + 13, LogicUi.AMBER_DIM);
 		extractForeign(graphics, header, mouseX, mouseY);
 		if (tab == Tab.TOOLBAR && toolbarEditor != null) {
+			for (int bar = 0; bar < CockpitBlockEntity.BARS; bar++) {
+				int barX = x + PAD + bar * BAR_TAB_PITCH;
+				LogicUi.tab(graphics, font, barX, y + TOP, BAR_TAB_W, Component.literal(Integer.toString(bar + 1)), bar == editedBar, mouseX, mouseY);
+				if (!toolbar(bar).isEmpty()) {
+					// Trait sous le numéro d'une barre réglée : les barres vides se voient sans les ouvrir.
+					graphics.fill(barX + 6, y + TOP + 10, barX + BAR_TAB_W - 6, y + TOP + 11, bar == editedBar ? LogicUi.AMBER : LogicUi.TEXT_DIM);
+				}
+			}
 			toolbarEditor.extract(graphics, mouseX, mouseY);
 			return;
 		}
@@ -804,7 +902,10 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		extractLegend(graphics, mouseX, mouseY);
 	}
 
-	/** Détail : aide sans bloc choisi ; un bloc : son état et ses commandes ; plusieurs : leur nombre. Puis la section des groupes. */
+	/**
+	 * Détail : aide sans bloc choisi ; un bloc : son état et ses commandes ; plusieurs : leur nombre et leur marche/arrêt. Puis la section des
+	 * groupes, et la puissance (propulseurs) ou les actions.
+	 */
 	private void extractDetail(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		int x = leftPos + DETAIL_X;
 		int y = topPos;
@@ -815,6 +916,11 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 				LogicUi.TEXT_DIM, false);
 			graphics.text(font, LogicUi.trim(font, Component.translatable("gui.spacecraft.terminal.select.shift").getString(), DETAIL_W), x, y + 59,
 				LogicUi.TEXT_DIM, false);
+			if (extractChips(graphics, picked, mouseX, mouseY)) {
+				graphics.text(font, LogicUi.trim(font, Component.translatable("gui.spacecraft.terminal.select.group").getString(), DETAIL_W), x,
+					y + GROUPS_Y + 2, LogicUi.TEXT_DIM, false);
+				extractCut(graphics, y + CUT_Y_NONE, mouseX, mouseY);
+			}
 			return;
 		}
 		if (picked.size() == 1) {
@@ -826,20 +932,19 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 			if (usage != null) {
 				extractUsage(graphics, usage, font.width(count), y + TOP - 1, count, mouseX, mouseY);
 			}
-			graphics.text(font, LogicUi.trim(font, Component.translatable("gui.spacecraft.terminal.selection.hint").getString(), DETAIL_W), x,
-				y + TOP + 8, LogicUi.TEXT_DIM, false);
+			extractOnOff(graphics, picked, mouseX, mouseY);
+			extractCut(graphics, y + CUT_Y, mouseX, mouseY);
 		}
 		extractGroups(graphics, picked, mouseX, mouseY);
 		PowerRange power = powerRange(picked);
 		if (power != null) {
 			extractPower(graphics, power, powerY(picked), mouseX, mouseY);
+		} else {
+			extractActions(graphics, picked, mouseX, mouseY);
 		}
 	}
 
-	/**
-	 * Le seul bloc choisi : nom, type et grille, état, « Renommer », marche/arrêt, « Configurer… », actions. Un propulseur n'a pas la
-	 * section des actions : les siennes ({@code thrust_limit_inc}, {@code thrust_limit_dec}) sont les boutons de sa ligne de puissance.
-	 */
+	/** Le seul bloc choisi : nom, type et grille, état, « Renommer », marche/arrêt, « Configurer… ». */
 	private void extractBlock(GuiGraphicsExtractor graphics, TerminalEntry entry, int mouseX, int mouseY) {
 		int x = leftPos + DETAIL_X;
 		int y = topPos;
@@ -861,11 +966,13 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		graphics.fill(x, y + TOP + 19, x + 4, y + TOP + 22, stateColor(entry));
 		Component state = TerminalText.state(entry);
 		TerminalUsage.BlockUsage usage = view.usageBlocks().get(entry.blockId());
-		int stateWidth = DETAIL_W - 7;
 		if (usage != null) {
-			stateWidth -= extractUsage(graphics, usage, 7 + font.width(state), y + TOP + 17, state, mouseX, mouseY) + USAGE_GAP;
+			// Son infobulle redit l'état entier.
+			int stateWidth = DETAIL_W - 7 - extractUsage(graphics, usage, 7 + font.width(state), y + TOP + 17, state, mouseX, mouseY) - USAGE_GAP;
+			graphics.text(font, LogicUi.trim(font, state.getString(), stateWidth), x + 7, y + TOP + 17, stateTextColor(entry), false);
+		} else {
+			LogicUi.text(graphics, font, state.getString(), x + 7, y + TOP + 17, DETAIL_W - 7, stateTextColor(entry), false, mouseX, mouseY);
 		}
-		graphics.text(font, LogicUi.trim(font, state.getString(), stateWidth), x + 7, y + TOP + 17, stateTextColor(entry), false);
 		LogicUi.button(graphics, font, x + DETAIL_W - 58, y + RENAME_Y, 58, 12, Component.translatable("gui.spacecraft.terminal.rename"), mouseX, mouseY,
 			false, true);
 		boolean onOff = entry.has(TerminalEntry.ON_OFF);
@@ -874,19 +981,233 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 			: enabled ? "gui.spacecraft.config.turn_off" : "gui.spacecraft.config.turn_on"), mouseX, mouseY, onOff && enabled, onOff);
 		LogicUi.button(graphics, font, x + DETAIL_W - 90, y + 76, 90, 12, Component.translatable("gui.spacecraft.terminal.configure"), mouseX, mouseY,
 			false, true);
-		if (entry.hasPowerLimit()) {
+	}
+
+	// --- Marche/arrêt et actions des blocs choisis -----------------------------------------------------------
+
+	/** Liste coupée à sa limite : une ligne le dit ; au survol, ce que cela change pour un groupe. */
+	private void extractCut(GuiGraphicsExtractor graphics, int y, int mouseX, int mouseY) {
+		if (!view().header().truncated()) {
 			return;
 		}
-		graphics.text(font, Component.translatable("gui.spacecraft.terminal.actions"), x, y + 148, LogicUi.TEXT_DIM, false);
-		List<ActionDef> actions = actions(entry);
+		int x = leftPos + DETAIL_X;
+		graphics.text(font, LogicUi.trim(font, Component.translatable("gui.spacecraft.terminal.cut").getString(), DETAIL_W), x, y, LogicUi.AMBER, false);
+		if (LogicUi.inside(x, y - 1, DETAIL_W, 10, mouseX, mouseY)) {
+			graphics.setTooltipForNextFrame(font, List.of(Component.translatable("gui.spacecraft.terminal.cut.list", view().size()),
+				Component.translatable("gui.spacecraft.terminal.cut.group").withStyle(ChatFormatting.GRAY)), Optional.empty(), mouseX, mouseY);
+		}
+	}
+
+	/** « Tous allumés », « Tous éteints » ou « 7 sur 8 allumés » : les interrupteurs, pas le fonctionnement réel ({@link #onOffColor}). */
+	private static Component onOffLabel(TerminalBatch.OnOff state) {
+		return state.allOn() ? Component.translatable("gui.spacecraft.terminal.selection.all_on")
+			: state.allOff() ? Component.translatable("gui.spacecraft.terminal.selection.all_off")
+			: Component.translatable("gui.spacecraft.terminal.selection.some_on", state.on(), state.total());
+	}
+
+	/**
+	 * Voyant de l'état d'ensemble, d'après ceux de la liste : gris si tous sont éteints, rouge si un bloc allumé ne fonctionne pas, vert si
+	 * tous sont allumés et fonctionnent, ambre sinon.
+	 */
+	private static int onOffColor(TerminalBatch.OnOff state, List<TerminalEntry> picked) {
+		if (state.allOff()) {
+			return LogicUi.TEXT_DIM;
+		}
+		boolean good = state.allOn();
+		for (TerminalEntry entry : picked) {
+			if (entry.has(TerminalEntry.ON_OFF) && entry.has(TerminalEntry.ENABLED)) {
+				int color = stateColor(entry);
+				if (color == LogicUi.BAD) {
+					return LogicUi.BAD;
+				}
+				good &= color == LogicUi.GOOD;
+			}
+		}
+		return good ? LogicUi.GOOD : LogicUi.AMBER;
+	}
+
+	/** Plusieurs blocs choisis : leur marche/arrêt d'ensemble et ses deux boutons, ou une ligne d'aide si aucun n'en a. */
+	private void extractOnOff(GuiGraphicsExtractor graphics, List<TerminalEntry> picked, int mouseX, int mouseY) {
+		int x = leftPos + DETAIL_X;
+		int y = topPos;
+		TerminalBatch.OnOff state = TerminalBatch.onOff(picked);
+		if (state == null) {
+			graphics.text(font, LogicUi.trim(font, Component.translatable("gui.spacecraft.terminal.selection.hint").getString(), DETAIL_W), x,
+				y + ON_OFF_STATE_Y, LogicUi.TEXT_DIM, false);
+			return;
+		}
+		graphics.fill(x, y + ON_OFF_STATE_Y + 2, x + 4, y + ON_OFF_STATE_Y + 5, onOffColor(state, picked));
+		graphics.text(font, onOffLabel(state), x + 7, y + ON_OFF_STATE_Y, state.allOn() ? LogicUi.TEXT : state.allOff() ? LogicUi.TEXT_DIM : LogicUi.AMBER,
+			false);
+		LogicUi.button(graphics, font, x, y + ON_OFF_Y, HALF_W, 12, Component.translatable("gui.spacecraft.terminal.selection.turn_on"), mouseX, mouseY,
+			false, !state.allOn());
+		LogicUi.button(graphics, font, x + HALF_X, y + ON_OFF_Y, HALF_W, 12, Component.translatable("gui.spacecraft.terminal.selection.turn_off"), mouseX,
+			mouseY, false, !state.allOff());
+	}
+
+	/**
+	 * Actions sans argument proposées pour les blocs choisis, hors marche/arrêt : toutes celles d'un bloc seul, celles que plusieurs ont en
+	 * commun ({@link TerminalBatch#commonActions}). Aucune pour des propulseurs : les leurs ({@code thrust_limit_inc},
+	 * {@code thrust_limit_dec}) sont les boutons de leur ligne de puissance.
+	 */
+	private static List<ActionDef> actions(List<TerminalEntry> picked) {
+		if (picked.isEmpty() || powerRange(picked) != null) {
+			return List.of();
+		}
+		if (picked.size() > 1) {
+			return TerminalBatch.commonActions(picked.stream().<BlockEntityType<?>>map(TerminalEntry::type).toList());
+		}
+		return BlockActions.of(picked.getFirst().type()).stream()
+			.filter(def -> def.arg().kind() == ActionArg.Kind.NONE && !TerminalBatch.ON_OFF_ACTIONS.contains(def.id())).toList();
+	}
+
+	/** Bouton d'action placé (relatif au panneau). */
+	private record ActionButton(ActionDef action, int x, int y, int width) {
+	}
+
+	/** Rangs d'actions visibles pour ces blocs : un de moins quand l'avertissement du mode Éjecter prend la place du dernier. */
+	private static int visibleActionRows(List<TerminalEntry> picked) {
+		return (picked.size() == 1 ? ACTIONS_ROWS : ACTIONS_ROWS_MULTI) - (ejects(picked) ? 1 : 0);
+	}
+
+	/** Un connecteur choisi est-il en mode Éjecter ? Ce qu'il reçoit est détruit : une ligne le dit sous les actions. */
+	private static boolean ejects(List<TerminalEntry> picked) {
+		return picked.stream().anyMatch(entry -> entry.status().key().startsWith(ConnectorBlockEntity.STATUS_EJECT));
+	}
+
+	/** Boutons des actions {@code actions} des blocs choisis {@code picked} : les rangs visibles, depuis le rang défilé. */
+	private List<ActionButton> actionButtons(List<TerminalEntry> picked, List<ActionDef> actions) {
+		if (!actions.equals(scrolledActions)) {
+			scrolledActions = actions;
+			actionScroll = 0;
+		}
+		List<List<ActionDef>> rows = actionRows(actions);
+		int visible = visibleActionRows(picked);
+		int top = ACTIONS_ROW_Y + groupsY(picked) - GROUPS_Y;
+		actionScroll = Math.clamp(actionScroll, 0, Math.max(0, rows.size() - visible));
+		List<ActionButton> buttons = new ArrayList<>();
+		for (int i = 0; i < Math.min(visible, rows.size()); i++) {
+			List<ActionDef> row = rows.get(actionScroll + i);
+			for (int j = 0; j < row.size(); j++) {
+				buttons.add(new ActionButton(row.get(j), DETAIL_X + j * HALF_X, top + i * ACTIONS_PITCH, row.size() == 1 ? DETAIL_W : HALF_W));
+			}
+		}
+		return buttons;
+	}
+
+	/** Rangs d'actions, dans l'ordre : deux côte à côte si leurs noms y tiennent en entier, sinon une seule sur toute la largeur. */
+	private List<List<ActionDef>> actionRows(List<ActionDef> actions) {
+		List<List<ActionDef>> rows = new ArrayList<>();
+		for (int i = 0; i < actions.size(); i += rows.getLast().size()) {
+			boolean pair = i + 1 < actions.size() && fitsHalf(actions.get(i)) && fitsHalf(actions.get(i + 1));
+			rows.add(actions.subList(i, i + (pair ? 2 : 1)));
+		}
+		return rows;
+	}
+
+	private boolean fitsHalf(ActionDef action) {
+		return font.width(Component.translatable(action.labelKey())) <= HALF_W - 4;
+	}
+
+	/** Section « Actions » ; plusieurs blocs sans action commune : rien (les pastilles de groupe prennent la place). */
+	private void extractActions(GuiGraphicsExtractor graphics, List<TerminalEntry> picked, int mouseX, int mouseY) {
+		int x = leftPos + DETAIL_X;
+		int y = topPos + groupsY(picked) - GROUPS_Y;
+		List<ActionDef> actions = actions(picked);
+		if (actions.isEmpty() && picked.size() > 1) {
+			return;
+		}
+		graphics.text(font, Component.translatable(picked.size() > 1 ? "gui.spacecraft.terminal.actions.common" : "gui.spacecraft.terminal.actions"), x,
+			y + ACTIONS_Y, LogicUi.TEXT_DIM, false);
 		if (actions.isEmpty()) {
 			graphics.text(font, Component.translatable("gui.spacecraft.terminal.no_actions"), x, y + 160, LogicUi.TEXT_DIM, false);
+			return;
 		}
-		for (int i = 0; i < actions.size(); i++) {
-			int bx = x + (i % 2) * (DETAIL_W / 2 + 1);
-			int by = y + 159 + (i / 2) * 15;
-			LogicUi.button(graphics, font, bx, by, DETAIL_W / 2 - 2, 12, Component.translatable(actions.get(i).labelKey()), mouseX, mouseY, false, true);
+		List<ActionButton> buttons = actionButtons(picked, actions);
+		ActionButton hovered = null;
+		for (ActionButton button : buttons) {
+			if (inArea(button.x(), button.y(), button.width(), ACTION_H, mouseX, mouseY)) {
+				hovered = button;
+			} else {
+				extractAction(graphics, button, mouseX, mouseY);
+			}
 		}
+		if (hovered != null) {
+			// En dernier : son bord, partagé avec ses voisins, est entier.
+			extractAction(graphics, hovered, mouseX, mouseY);
+			LogicUi.explain(graphics, font, hovered.action().labelKey(), hovered.width() - 4, mouseX, mouseY);
+		}
+		if (ejects(picked)) {
+			LogicUi.text(graphics, font, Component.translatable("gui.spacecraft.config.connector.transfer.eject.note").getString(), x,
+				y + ACTIONS_ROW_Y + visibleActionRows(picked) * ACTIONS_PITCH + 3, DETAIL_W, LogicUi.AMBER, false, mouseX, mouseY);
+		}
+		if (buttons.size() < actions.size()) {
+			// « 1–5 / 13 » : les actions montrées, sur leur nombre.
+			int first = actions.indexOf(buttons.getFirst().action()) + 1;
+			String part = first + "–" + (first + buttons.size() - 1) + " / " + actions.size();
+			graphics.text(font, part, x + DETAIL_W - font.width(part), y + ACTIONS_Y, LogicUi.AMBER, false);
+			int visible = visibleActionRows(picked);
+			LogicUi.scrollbar(graphics, x + DETAIL_W + 3, y + ACTIONS_ROW_Y, 3, (visible - 1) * ACTIONS_PITCH + ACTION_H, actionScroll, visible,
+				actionRows(actions).size(), LogicUi.AMBER);
+		}
+	}
+
+	private void extractAction(GuiGraphicsExtractor graphics, ActionButton button, int mouseX, int mouseY) {
+		LogicUi.button(graphics, font, leftPos + button.x(), topPos + button.y(), button.width(), ACTION_H,
+			Component.translatable(button.action().labelKey()), mouseX, mouseY, false, true);
+	}
+
+	/** Clic sur « Tout allumer », « Tout éteindre » ou une action ; vrai si un bouton actif est touché. */
+	private boolean clickActions(List<TerminalEntry> picked, double mouseX, double mouseY) {
+		TerminalBatch.OnOff state = picked.size() > 1 ? TerminalBatch.onOff(picked) : null;
+		if (state != null) {
+			boolean on = !state.allOn() && inArea(DETAIL_X, ON_OFF_Y, HALF_W, 12, mouseX, mouseY);
+			if (on || !state.allOff() && inArea(DETAIL_X + HALF_X, ON_OFF_Y, HALF_W, 12, mouseX, mouseY)) {
+				act(picked.stream().filter(entry -> entry.has(TerminalEntry.ON_OFF)).toList(), on ? TerminalBatch.ON : TerminalBatch.OFF);
+				return true;
+			}
+		}
+		for (ActionButton button : actionButtons(picked, actions(picked))) {
+			if (inArea(button.x(), button.y(), button.width(), ACTION_H, mouseX, mouseY)) {
+				act(picked, button.action().id());
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Marche/arrêt d'ensemble affichée, ou null si elle ne l'est pas (tests). */
+	public @Nullable String onOffText() {
+		List<TerminalEntry> picked = selectedEntries();
+		TerminalBatch.OnOff state = picked.size() > 1 ? TerminalBatch.onOff(picked) : null;
+		return state == null ? null : onOffLabel(state).getString();
+	}
+
+	/** Couleur du voyant de l'état d'ensemble des blocs choisis (tests). */
+	public int onOffColor() {
+		List<TerminalEntry> picked = selectedEntries();
+		return onOffColor(Objects.requireNonNull(TerminalBatch.onOff(picked)), picked);
+	}
+
+	/** Centre de « Tout allumer » ({@code on}) ou de « Tout éteindre », en coordonnées de l'interface (tests). */
+	public int[] onOffButtonCenter(boolean on) {
+		return new int[] {leftPos + DETAIL_X + (on ? 0 : HALF_X) + HALF_W / 2, topPos + ON_OFF_Y + 6};
+	}
+
+	/** Actions proposées, dans l'ordre, défilées ou non (tests). */
+	public List<String> actionIds() {
+		return actions(selectedEntries()).stream().map(ActionDef::id).toList();
+	}
+
+	/** Centre du bouton de l'action {@code id}, en coordonnées de l'interface, ou null s'il n'est pas à l'écran (tests). */
+	public int @Nullable [] actionCenter(String id) {
+		List<TerminalEntry> picked = selectedEntries();
+		for (ActionButton button : actionButtons(picked, actions(picked))) {
+			if (button.action().id().equals(id)) {
+				return new int[] {leftPos + button.x() + button.width() / 2, topPos + button.y() + ACTION_H / 2};
+			}
+		}
+		return null;
 	}
 
 	/**
@@ -941,17 +1262,6 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 			return LogicUi.TEXT;
 		}
 		return stateColor(entry);
-	}
-
-	/** Actions sans argument proposées (hors marche/arrêt, déjà au bouton), 8 au plus. */
-	private static List<ActionDef> actions(TerminalEntry entry) {
-		List<ActionDef> result = new ArrayList<>();
-		for (ActionDef def : BlockActions.of(entry.type())) {
-			if (def.arg().kind() == ActionArg.Kind.NONE && !ON_OFF_ACTIONS.contains(def.id()) && result.size() < 8) {
-				result.add(def);
-			}
-		}
-		return result;
 	}
 
 	// --- Énergie ---------------------------------------------------------------------------------------------
@@ -1167,12 +1477,17 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		}
 		if (index >= 0) {
 			selection.click(shownIds, index, false, false);
-			int rows = rows(LIST_Y);
-			if (index < scroll || index >= scroll + rows) {
-				scroll = Math.clamp(index - rows / 2, 0, Math.max(0, shownIds.length - rows));
-			}
+			scrollTo(index);
 		}
 		setTab(Tab.BLOCKS);
+	}
+
+	/** Amène la ligne {@code index} de la liste à l'écran, si elle n'y est pas. */
+	private void scrollTo(int index) {
+		int rows = rows(LIST_Y);
+		if (index < scroll || index >= scroll + rows) {
+			scroll = Math.clamp(index - rows / 2, 0, Math.max(0, shownIds.length - rows));
+		}
 	}
 
 	/** Rang du bloc dans la liste affichée, ou −1. */
@@ -1233,8 +1548,13 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		return picked.isEmpty() ? null : new PowerRange(min, max);
 	}
 
-	private static int powerY(List<TerminalEntry> picked) {
-		return picked.size() == 1 ? POWER_Y : POWER_Y_MULTI;
+	private int powerY(List<TerminalEntry> picked) {
+		return picked.size() == 1 ? POWER_Y : POWER_Y_MULTI + cutShift();
+	}
+
+	/** Place de la ligne « liste coupée », au-dessus de la puissance de plusieurs propulseurs. */
+	private int cutShift() {
+		return view().header().truncated() ? CUT_SHIFT : 0;
 	}
 
 	/**
@@ -1324,37 +1644,46 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 	/**
 	 * Pastilles des groupes pour les blocs choisis {@code picked} : tous les groupes de la construction, dans l'ordre
 	 * alphabétique ({@link GroupChoice} : une pastille garde sa place quand son état change), filtrés par le texte du champ de
-	 * groupe ; 3 rangs pour un bloc (les actions sont dessous), 8 pour plusieurs.
+	 * groupe ; 3 rangs au-dessus des actions (ou de la puissance d'un seul propulseur), 8 sinon, tant que le panneau les contient.
+	 * Aucun bloc choisi : les groupes à choisir en entier, filtrés par le champ de la liste (celui de groupe est caché).
 	 */
 	private GroupLayout groupLayout(List<TerminalEntry> picked) {
-		if (picked.isEmpty()) {
-			return new GroupLayout(List.of(), 0);
-		}
-		int[] masks = new int[picked.size()];
-		for (int i = 0; i < masks.length; i++) {
+		int[] masks = new int[Math.max(1, picked.size())];
+		for (int i = 0; i < picked.size(); i++) {
 			masks[i] = picked.get(i).groups();
 		}
-		List<GroupChoice> choices = GroupChoice.of(view().header().groups(), masks, group == null ? "" : group.getValue());
-		int rows = picked.size() == 1 ? CHIP_ROWS : CHIP_ROWS_MULTI;
-		List<GroupChip> all = placeGroups(choices, rows, 0);
+		EditBox needle = picked.isEmpty() ? filter : group;
+		List<GroupChoice> choices = GroupChoice.of(view().header().groups(), masks, needle == null ? "" : needle.getValue());
+		int sign = picked.isEmpty() ? 5 : 14;
+		int top = groupsY(picked) + CHIPS_Y - GROUPS_Y;
+		int rows = picked.size() == 1 || !actions(picked).isEmpty() ? CHIP_ROWS : Math.min(CHIP_ROWS_MULTI, (HEIGHT - PAD + 2 - top) / CHIP_PITCH);
+		List<GroupChip> all = placeGroups(choices, top, rows, sign, 0);
 		if (all.size() == choices.size()) {
 			return new GroupLayout(all, 0);
 		}
 		// Tout ne tient pas : le dernier rang garde la place du repère « +N » (comme la légende des grilles).
-		List<GroupChip> chips = placeGroups(choices, rows, font.width("+" + choices.size()) + 4);
+		List<GroupChip> chips = placeGroups(choices, top, rows, sign, font.width("+" + choices.size()) + 4);
 		return new GroupLayout(chips, choices.size() - chips.size());
 	}
 
+	/** Haut de la section des groupes : plus haut pour plusieurs blocs, plus bas pour plusieurs propulseurs, sous leur ligne de puissance. */
+	private int groupsY(List<TerminalEntry> picked) {
+		if (picked.size() <= 1) {
+			return GROUPS_Y;
+		}
+		return GROUPS_Y + (powerRange(picked) != null ? GROUPS_POWER_SHIFT + cutShift() : GROUPS_MULTI_SHIFT);
+	}
+
 	/**
-	 * Pastilles qui tiennent sur {@code rows} rangs, à leur largeur naturelle (nom entier), le dernier rang raccourci de
-	 * {@code reserve} pixels ; un nom n'est coupé que s'il ne tient pas seul sur son rang.
+	 * Pastilles qui tiennent sur {@code rows} rangs depuis {@code top}, à leur largeur naturelle (nom entier, puis {@code sign} pixels pour
+	 * les bords et le signe), le dernier rang raccourci de {@code reserve} pixels ; un nom n'est coupé que s'il ne tient pas seul sur son rang.
 	 */
-	private List<GroupChip> placeGroups(List<GroupChoice> choices, int rows, int reserve) {
+	private List<GroupChip> placeGroups(List<GroupChoice> choices, int top, int rows, int sign, int reserve) {
 		List<GroupChip> chips = new ArrayList<>();
 		int x = 0;
 		int row = 0;
 		for (GroupChoice choice : choices) {
-			int width = Math.min(DETAIL_W, font.width(choice.name()) + 14);
+			int width = Math.min(DETAIL_W, font.width(choice.name()) + sign);
 			if (x > 0 && x + width > groupLimit(row, rows, reserve)) {
 				row++;
 				x = 0;
@@ -1363,7 +1692,7 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 				break;
 			}
 			width = Math.min(width, groupLimit(row, rows, reserve));
-			chips.add(new GroupChip(choice.name(), choice.members(), x, CHIPS_Y + row * CHIP_PITCH, width));
+			chips.add(new GroupChip(choice.name(), choice.members(), x, top + row * CHIP_PITCH, width));
 			x += width + 3;
 		}
 		return chips;
@@ -1380,31 +1709,40 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 	 */
 	private void extractGroups(GuiGraphicsExtractor graphics, List<TerminalEntry> picked, int mouseX, int mouseY) {
 		int x = leftPos + DETAIL_X;
+		int y = topPos + groupsY(picked);
+		graphics.text(font, Component.translatable("gui.spacecraft.config.groups"), x, y + 2, LogicUi.TEXT_DIM, false);
+		LogicUi.button(graphics, font, x + DETAIL_W - ADD_W, y, ADD_W, 12, Component.translatable("gui.spacecraft.config.add"), mouseX, mouseY, false, true);
+		if (!extractChips(graphics, picked, mouseX, mouseY) && (group == null || group.getValue().isBlank())) {
+			graphics.text(font, Component.translatable("gui.spacecraft.config.no_groups"), x, y + CHIPS_Y - GROUPS_Y + 2, LogicUi.TEXT_DIM, false);
+		}
+	}
+
+	/** Pastilles des groupes et repère « +N » ; sans bloc choisi, sans signe. Faux s'il n'y en a aucune. */
+	private boolean extractChips(GuiGraphicsExtractor graphics, List<TerminalEntry> picked, int mouseX, int mouseY) {
+		int x = leftPos + DETAIL_X;
 		int y = topPos;
-		graphics.text(font, Component.translatable("gui.spacecraft.config.groups"), x, y + GROUPS_Y + 2, LogicUi.TEXT_DIM, false);
-		LogicUi.button(graphics, font, x + DETAIL_W - ADD_W, y + GROUPS_Y, ADD_W, 12, Component.translatable("gui.spacecraft.config.add"), mouseX, mouseY,
-			false, true);
 		GroupLayout layout = groupLayout(picked);
 		if (layout.chips().isEmpty()) {
-			if (group == null || group.getValue().isBlank()) {
-				graphics.text(font, Component.translatable("gui.spacecraft.config.no_groups"), x, y + CHIPS_Y + 2, LogicUi.TEXT_DIM, false);
-			}
-			return;
+			return false;
 		}
 		int total = picked.size();
 		GroupChip hovered = null;
 		for (GroupChip chip : layout.chips()) {
 			int cx = x + chip.x();
 			int cy = y + chip.y();
+			if (LogicUi.inside(cx, cy, chip.width(), 11, mouseX, mouseY)) {
+				hovered = chip;
+			}
+			if (total == 0) {
+				LogicUi.chip(graphics, font, cx, cy, chip.width(), chip.name(), LogicUi.EDGE_LIGHT, LogicUi.TEXT, mouseX, mouseY);
+				continue;
+			}
 			boolean all = chip.members() == total;
 			boolean some = chip.members() > 0;
 			// Le nom laisse la place du signe (comme la largeur naturelle : nom + 14).
 			LogicUi.chip(graphics, font, cx, cy, chip.width(), LogicUi.trim(font, chip.name(), chip.width() - 14), some ? LogicUi.AMBER_DIM
 				: LogicUi.EDGE_LIGHT, some ? LogicUi.TEXT : LogicUi.TEXT_DIM, mouseX, mouseY);
 			graphics.text(font, all ? "×" : "+", cx + chip.width() - 7, cy + 2, all ? LogicUi.BAD : some ? LogicUi.AMBER : LogicUi.GOOD, false);
-			if (LogicUi.inside(cx, cy, chip.width(), 11, mouseX, mouseY)) {
-				hovered = chip;
-			}
 		}
 		if (hovered != null) {
 			graphics.setTooltipForNextFrame(font, groupTooltip(hovered, total), Optional.empty(), mouseX, mouseY);
@@ -1419,18 +1757,47 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 				graphics.setTooltipForNextFrame(font, Component.translatable("gui.spacecraft.terminal.group.more", layout.hidden()), mouseX, mouseY);
 			}
 		}
+		return true;
 	}
 
-	/** Infobulle d'une pastille : nom, blocs choisis qui y sont (s'il y en a plusieurs), effet du clic. */
+	/** Infobulle d'une pastille : nom, blocs choisis qui y sont (s'il y en a plusieurs), effet du clic et du Maj+clic. */
 	private static List<Component> groupTooltip(GroupChip chip, int total) {
 		List<Component> lines = new ArrayList<>();
 		lines.add(Component.literal(chip.name()));
 		if (total >= 2) {
 			lines.add(Component.translatable("gui.spacecraft.terminal.group.members", chip.members(), total).withStyle(ChatFormatting.GRAY));
 		}
-		lines.add(Component.translatable(chip.members() < total ? "gui.spacecraft.terminal.group.add" : "gui.spacecraft.terminal.group.remove")
-			.withStyle(ChatFormatting.DARK_GRAY));
+		if (total > 0) {
+			lines.add(Component.translatable(chip.members() < total ? "gui.spacecraft.terminal.group.add" : "gui.spacecraft.terminal.group.remove")
+				.withStyle(ChatFormatting.GRAY));
+		}
+		lines.add(Component.translatable(total > 0 ? "gui.spacecraft.terminal.group.select.shift" : "gui.spacecraft.terminal.group.select")
+			.withStyle(ChatFormatting.GRAY));
 		return lines;
+	}
+
+	/**
+	 * Choisit tous les blocs du groupe {@code name}, et eux seuls, et amène le premier à l'écran. Un filtre par nom qui en cachait est vidé
+	 * (comme {@link #reveal}) ; la grille choisie dans la légende, elle, reste : seuls ses blocs sont pris.
+	 */
+	private void selectGroup(String name) {
+		int bit = view().header().groups().indexOf(name);
+		long members = view().entries().stream().filter(entry -> entry.inGroup(bit) && shownMembers().test(entry.member())).count();
+		long[] ids = shownInGroup(bit);
+		if (ids.length < members && filter != null) {
+			filter.setValue("");
+			ids = shownInGroup(bit);
+		}
+		if (ids.length > 0) {
+			selection.select(ids);
+			scrollTo(indexOf(ids[0]));
+			setTab(Tab.BLOCKS);
+		}
+	}
+
+	/** Blocs de la liste affichée dans le groupe de rang {@code bit}, dans l'ordre. */
+	private long[] shownInGroup(int bit) {
+		return shown().stream().filter(entry -> entry.inGroup(bit)).mapToLong(TerminalEntry::blockId).toArray();
 	}
 
 	/** Identifiants des blocs choisis, dans l'ordre affiché (tests). */
@@ -1464,6 +1831,11 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		return null;
 	}
 
+	/** Point du champ de groupe, ou d'« Ajouter » ({@code add}), en coordonnées de l'interface (tests). */
+	public int[] groupLinePoint(boolean add) {
+		return new int[] {leftPos + DETAIL_X + (add ? DETAIL_W - ADD_W / 2 : GROUP_FIELD_X + 30), topPos + groupsY(selectedEntries()) + 6};
+	}
+
 	/** Groupes qui n'ont pas tenu dans la section, comptés par le repère « +N » (tests). */
 	public int hiddenGroups() {
 		return groupLayout(selectedEntries()).hidden();
@@ -1475,8 +1847,8 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		if (tab == Tab.TOOLBAR) {
 			int equipped = view().header().equipped();
 			if (equipped >= 0) {
-				Component line = Component.translatable("gui.spacecraft.toolbar.equipped", equipped + 1);
-				graphics.text(font, line, WIDTH - PAD - font.width(line), TOP + 1, LogicUi.AMBER, false);
+				Component line = Component.translatable("gui.spacecraft.toolbar.equipped", equipped / ActionList.SIZE + 1, equipped % ActionList.SIZE + 1);
+				graphics.text(font, line, WIDTH - PAD - font.width(line), TOP + 2, LogicUi.AMBER, false);
 			}
 		}
 	}
@@ -1485,20 +1857,39 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (holdsClick(event.x(), event.y())) {
+			return true;
+		}
 		Tab before = tab;
 		if (event.button() == 0 && handleClick(event)) {
 			if (minecraft != null) {
-				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+				minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SESound.UI_CLICK.event(), 1.0F));
 			}
-			if (tab == before) {
+			if (tab != before) {
+				heldClick = new double[] {event.x(), event.y()};
+			}
+			if (heldClick == null) {
 				super.mouseClicked(event, doubleClick);
 			} else {
-				// Ce clic a changé d'onglet : un champ qui vient d'apparaître sous le curseur ne le reçoit pas, un champ caché rend le clavier.
+				// Ce clic a changé d'onglet ou choisi un groupe : un champ qui vient d'apparaître sous le curseur ne le reçoit pas, un champ
+				// caché rend le clavier.
 				setFocused(null);
 			}
 			return true;
 		}
 		return super.mouseClicked(event, doubleClick);
+	}
+
+	/**
+	 * Le curseur est-il resté où un clic vient de choisir un groupe ou de changer d'onglet ? Ce qui est maintenant dessous (une pastille qui
+	 * retire le groupe, une action) n'est pas ce que le joueur visait : un second clic, même après le délai d'un double-clic, y est sans effet
+	 * jusqu'à ce que le curseur bouge de plus de {@value #HELD_CLICK_RANGE} pixels.
+	 */
+	private boolean holdsClick(double mouseX, double mouseY) {
+		if (heldClick != null && Math.hypot(mouseX - heldClick[0], mouseY - heldClick[1]) > HELD_CLICK_RANGE) {
+			heldClick = null;
+		}
+		return heldClick != null;
 	}
 
 	private boolean inArea(int x, int y, int width, int height, double mouseX, double mouseY) {
@@ -1515,6 +1906,12 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 			}
 		}
 		if (tab == Tab.TOOLBAR) {
+			for (int bar = 0; bar < CockpitBlockEntity.BARS; bar++) {
+				if (inArea(PAD + bar * BAR_TAB_PITCH, TOP, BAR_TAB_W, LogicUi.TAB_HEIGHT, mx, my)) {
+					editBar(bar);
+					return true;
+				}
+			}
 			return toolbarEditor != null && toolbarEditor.mouseClicked(event);
 		}
 		if (tab == Tab.ENERGY) {
@@ -1541,21 +1938,27 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		// « Renommer » lit le champ de nom.
 		syncFields();
 		List<TerminalEntry> picked = selectedEntries();
-		if (picked.isEmpty()) {
-			return false;
-		}
-		// Groupes, pour un bloc comme pour plusieurs : une pastille ajoute son groupe à tous, ou le retire quand tous y sont.
+		// Groupes, pour un bloc comme pour plusieurs : une pastille ajoute son groupe à tous, ou le retire quand tous y sont. Maj+clic, ou
+		// aucun bloc choisi : tous les blocs du groupe sont choisis.
 		for (GroupChip chip : groupLayout(picked).chips()) {
 			if (inArea(DETAIL_X + chip.x(), chip.y(), chip.width(), 11, mx, my)) {
-				setGroup(picked, chip.members() < picked.size(), chip.name());
+				if (picked.isEmpty() || shiftDown(event)) {
+					selectGroup(chip.name());
+					heldClick = new double[] {mx, my};
+				} else {
+					setGroup(picked, chip.members() < picked.size(), chip.name());
+				}
 				return true;
 			}
 		}
-		if (inArea(DETAIL_X + DETAIL_W - ADD_W, GROUPS_Y, ADD_W, 12, mx, my)) {
+		if (picked.isEmpty()) {
+			return false;
+		}
+		if (inArea(DETAIL_X + DETAIL_W - ADD_W, groupsY(picked), ADD_W, 12, mx, my)) {
 			addGroup(picked);
 			return true;
 		}
-		if (clickPower(picked, mx, my)) {
+		if (clickPower(picked, mx, my) || clickActions(picked, mx, my)) {
 			return true;
 		}
 		if (picked.size() != 1) {
@@ -1573,16 +1976,6 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		if (inArea(DETAIL_X + DETAIL_W - 90, 76, 90, 12, mx, my)) {
 			edit(entry, TerminalEditPayload.OPEN_SCREEN, "");
 			return true;
-		}
-		if (entry.hasPowerLimit()) {
-			return false;
-		}
-		List<ActionDef> actions = actions(entry);
-		for (int i = 0; i < actions.size(); i++) {
-			if (inArea(DETAIL_X + (i % 2) * (DETAIL_W / 2 + 1), 159 + (i / 2) * 15, DETAIL_W / 2 - 2, 12, mx, my)) {
-				edit(entry, TerminalEditPayload.ACTION, actions.get(i).id());
-				return true;
-			}
 		}
 		return false;
 	}
@@ -1656,6 +2049,15 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		}
 	}
 
+	/** Action sans argument sur les blocs choisis : un seul par {@code TerminalEditPayload}, plusieurs en un lot. Rien n'est appliqué ici. */
+	private void act(List<TerminalEntry> picked, String action) {
+		if (picked.size() == 1) {
+			edit(picked.getFirst(), TerminalEditPayload.ACTION, action);
+		} else if (ClientPlayNetworking.canSend(TerminalActionPayload.TYPE)) {
+			ClientPlayNetworking.send(new TerminalActionPayload(menu.containerId, blockIds(picked), action));
+		}
+	}
+
 	private static List<Long> blockIds(List<TerminalEntry> picked) {
 		return picked.stream().map(TerminalEntry::blockId).toList();
 	}
@@ -1682,6 +2084,13 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 		if (inArea(PAD, LIST_Y, LIST_W, rows(LIST_Y) * ROW, mouseX, mouseY)) {
 			int max = Math.max(0, shown().size() - rows(LIST_Y));
 			scroll = Math.max(0, Math.min(max, scroll - (int) Math.signum(scrollY) * 3));
+			return true;
+		}
+		List<TerminalEntry> picked = selectedEntries();
+		int visible = visibleActionRows(picked);
+		int hiddenRows = actionRows(actions(picked)).size() - visible;
+		if (hiddenRows > 0 && inArea(DETAIL_X, ACTIONS_ROW_Y + groupsY(picked) - GROUPS_Y, DETAIL_W + PAD, visible * ACTIONS_PITCH, mouseX, mouseY)) {
+			actionScroll = Math.clamp(actionScroll - (int) Math.signum(scrollY) * ACTIONS_SCROLL, 0, hiddenRows);
 			return true;
 		}
 		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
@@ -1719,6 +2128,7 @@ public class TerminalScreen extends AbstractContainerScreen<GridTerminalMenu> im
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 		// Un filtre ou une réception a pu changer la sélection depuis la dernière image : les champs du détail la suivent.
 		syncFields();
+		holdsClick(mouseX, mouseY);
 		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 	}
 }

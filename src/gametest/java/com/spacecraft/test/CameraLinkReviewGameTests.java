@@ -659,7 +659,7 @@ public final class CameraLinkReviewGameTests {
 		Probe spy = viewer(helper, "lkOpSpy");
 		Station station = station(helper, new BlockPos(3, 1, 2), owner, true);
 		tune(helper, station, "Secrète", 2000);
-		CameraGameTests.Rig ship = CameraLinkGameTests.shipWithAntenna(helper, new BlockPos(8, 2, 2), owner);
+		CameraGameTests.Rig ship = CameraLinkGameTests.shipWithAntenna(helper, CameraLinkGameTests.BESIDE_STATION, owner);
 		TestCleanups.always(helper, () -> cleanup(helper, List.of(owner, operator, spy), ship.ship()));
 		helper.startSequence()
 			.thenWaitUntil(() -> helper.assertTrue(station.ready(helper) && ship.camera(helper).isPowered() && antenna(helper, ship).isActive(),

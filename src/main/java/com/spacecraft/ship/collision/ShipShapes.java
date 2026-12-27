@@ -30,6 +30,12 @@ public final class ShipShapes implements ShapeSource {
 
 	@Override
 	public BlockBoxes boxesAt(int x, int y, int z) {
+		BlockState state = stateAt(x, y, z);
+		return state.isAir() ? BlockBoxes.EMPTY : BlockBoxes.of(state, cursor.set(x, y, z));
+	}
+
+	/** Bloc de la case, air compris. */
+	public BlockState stateAt(int x, int y, int z) {
 		long modification = storage.modificationCount();
 		if (modification != cachedModification) {
 			java.util.Arrays.fill(cachedValid, false);
@@ -46,7 +52,6 @@ public final class ShipShapes implements ShapeSource {
 			cachedSections[slot] = section;
 			cachedValid[slot] = true;
 		}
-		BlockState state = section == null ? AIR : section.get(x & 15, y & 15, z & 15);
-		return state.isAir() ? BlockBoxes.EMPTY : BlockBoxes.of(state, cursor.set(x, y, z));
+		return section == null ? AIR : section.get(x & 15, y & 15, z & 15);
 	}
 }

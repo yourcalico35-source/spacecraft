@@ -2,12 +2,12 @@ package com.spacecraft.client.screen;
 
 import com.spacecraft.client.network.ClientGridInfo;
 import com.spacecraft.content.menu.SEMenu;
+import com.spacecraft.registry.SESound;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -58,7 +58,9 @@ public abstract class SEScreen<M extends SEMenu> extends AbstractContainerScreen
 		graphics.fill(leftPos + 4, topPos + 4, leftPos + imageWidth - 4, topPos + 14, PANEL_INSET);
 		graphics.fill(leftPos + 4, topPos + 14, leftPos + imageWidth - 4, topPos + 15, AMBER_DIM);
 		for (Slot slot : menu.slots) {
-			slotFrame(graphics, leftPos + slot.x, topPos + slot.y);
+			if (slot.isActive()) {
+				slotFrame(graphics, leftPos + slot.x, topPos + slot.y);
+			}
 		}
 		extractPanelContents(graphics, mouseX, mouseY);
 	}
@@ -126,7 +128,7 @@ public abstract class SEScreen<M extends SEMenu> extends AbstractContainerScreen
 		if (event.button() != 0 || !inArea(x, y, width, height, event.x(), event.y()) || minecraft == null || minecraft.gameMode == null) {
 			return false;
 		}
-		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SESound.UI_CLICK.event(), 1.0F));
 		minecraft.gameMode.handleInventoryButtonClick(menu.containerId, buttonId);
 		return true;
 	}

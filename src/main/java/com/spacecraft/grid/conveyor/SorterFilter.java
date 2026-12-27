@@ -10,30 +10,60 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 /**
- * Filtre d'un trieur de convoyeurs : liste blanche de {@value #SIZE} objets <em>fantômes</em> (un exemplaire, sans composants), comme
- * dans Space Engineers. Un objet passe si son objet est dans la liste ({@code stack.is(item)} : composants ignorés) ; filtre vide :
- * rien ne passe. Les fantômes ne sont jamais des objets réels : on les copie depuis un objet tenu sans le consommer, on les efface sans
- * rien rendre. Sauvegarde sous {@value #KEY}, nettoyée à la relecture (un exemplaire, sans composants, emplacements valides).
+ * Filtre d'un trieur de convoyeurs : liste de {@value #SIZE} objets <em>fantômes</em> (un exemplaire, sans composants) et son sens,
+ * comme dans Space Engineers. <b>Liste blanche</b> (défaut) : seuls passent les objets de la liste ; vide, rien ne passe. <b>Liste
+ * noire</b> ({@link #blacklist}) : tout passe, sauf eux ; vide, tout passe. Changer de sens ne touche pas à la liste. L'objet seul compte
+ * ({@code stack.is(item)} : composants ignorés). Les fantômes ne sont jamais des objets réels : on les copie depuis un objet tenu sans
+ * le consommer, on les efface sans rien rendre. Sauvegarde sous {@value #KEY}, nettoyée à la relecture (un exemplaire, sans composants,
+ * emplacements valides), et {@value #BLACKLIST_KEY} (absent, trieur d'avant : liste blanche).
  * Test d'appartenance par un ensemble d'objets comparés par référence, refait à chaque modification.
  */
 public final class SorterFilter {
-	/** Emplacements de la liste blanche (deux rangées de neuf). */
+	/** Emplacements de la liste (deux rangées de neuf). */
 	public static final int SIZE = 18;
 	/** Clé de sauvegarde (liste d'objets avec leur emplacement). */
 	public static final String KEY = "Filter";
+	/** Clé de sauvegarde du sens de la liste (vrai : liste noire). */
+	public static final String BLACKLIST_KEY = "blacklist";
 
 	private final NonNullList<ItemStack> ghosts = NonNullList.withSize(SIZE, ItemStack.EMPTY);
 	/** Objets des fantômes (par référence) : {@link #contains} sans parcourir la liste. */
 	private final Set<Item> items = new ReferenceOpenHashSet<>();
+	/** Liste noire : les objets de la liste sont bloqués, les autres passent. */
+	private boolean blacklist;
 
 	/** Fantôme d'un objet : un exemplaire du même objet, sans composants ; vide pour un objet vide. */
 	public static ItemStack ghost(ItemStack stack) {
 		return stack.isEmpty() ? ItemStack.EMPTY : new ItemStack(stack.getItem());
 	}
 
-	/** L'objet passe-t-il le filtre (objet seul, composants ignorés) ? Faux pour un filtre vide ou un objet vide. */
+	/** La pile passe-t-elle le filtre (objet seul, composants ignorés) ? Faux pour une pile vide. */
 	public boolean matches(ItemStack stack) {
-		return !stack.isEmpty() && contains(stack.getItem());
+		return !stack.isEmpty() && allows(stack.getItem());
+	}
+
+	/** L'objet passe-t-il le filtre : dans la liste blanche, ou hors de la liste noire ? */
+	public boolean allows(Item item) {
+		return items.contains(item) != blacklist;
+	}
+
+	/** Rien ne peut passer : liste blanche vide. Une liste noire vide laisse tout passer. */
+	public boolean blocksAll() {
+		return !blacklist && items.isEmpty();
+	}
+
+	/** Liste noire (tout passe, sauf les objets de la liste) ; faux : liste blanche. */
+	public boolean blacklist() {
+		return blacklist;
+	}
+
+	/** Change le sens de la liste, sans toucher à ses objets ; vrai s'il a changé. */
+	public boolean setBlacklist(boolean blacklist) {
+		if (this.blacklist == blacklist) {
+			return false;
+		}
+		this.blacklist = blacklist;
+		return true;
 	}
 
 	/** Le filtre contient-il un fantôme de cet objet ? */
@@ -106,7 +136,7 @@ public final class SorterFilter {
 		return changed;
 	}
 
-	/** Vide le filtre ; vrai s'il contenait quelque chose. */
+	/** Vide la liste, sans changer son sens ; vrai si elle contenait quelque chose. */
 	public boolean clear() {
 		boolean changed = false;
 		for (int slot = 0; slot < SIZE; slot++) {
@@ -127,6 +157,7 @@ public final class SorterFilter {
 				list.add(new ItemStackWithSlot(slot, ghost));
 			}
 		}
+		output.putBoolean(BLACKLIST_KEY, blacklist);
 	}
 
 	/** Relit le filtre (l'ancien contenu est oublié) ; chaque entrée est ramenée à un fantôme, les emplacements invalides ignorés. */
@@ -139,6 +170,7 @@ public final class SorterFilter {
 				ghosts.set(entry.slot(), ghost(entry.stack()));
 			}
 		}
+		blacklist = input.getBooleanOr(BLACKLIST_KEY, false);
 		reindex();
 	}
 

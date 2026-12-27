@@ -10,15 +10,18 @@ import com.spacecraft.combat.VanillaBlockDamage;
 import com.spacecraft.content.block.SEEntityBlock;
 import com.spacecraft.content.block.logistics.ConveyorTubeBlock;
 import com.spacecraft.content.block.ship.ControlSeat;
-import com.spacecraft.content.block.ship.LandingGearBlock;
+import com.spacecraft.content.block.ship.LandingPad;
 import com.spacecraft.content.block.ship.RemoteControlBlock;
 import com.spacecraft.content.blockentity.SEBlockEntity;
+import com.spacecraft.forcefield.ForceFieldBlock;
 import com.spacecraft.gps.GpsRegistry;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.grid.construction.ConstructionState;
+import com.spacecraft.grid.construction.GridDamage;
 import com.spacecraft.grid.conveyor.ConveyorConnectable;
 import com.spacecraft.logic.EquipService;
+import com.spacecraft.logic.ToolbarService;
 import com.spacecraft.network.ShipSync;
 import com.spacecraft.network.payload.PilotInputPayload;
 import com.spacecraft.paint.LegacyPainter;
@@ -34,6 +37,7 @@ import com.spacecraft.remote.autopilot.AutopilotTickets;
 import com.spacecraft.seat.SeatExits;
 import com.spacecraft.seat.SeatRights;
 import com.spacecraft.seat.WorldSeats;
+import com.spacecraft.shield.ShipShield;
 import com.spacecraft.ship.assembly.ShipSplitter;
 import com.spacecraft.ship.assembly.ShipTopologyHooks;
 import com.spacecraft.ship.attach.AttachFrames;
@@ -56,6 +60,7 @@ import com.spacecraft.ship.control.ShipThrust;
 import com.spacecraft.ship.dock.DockingService;
 import com.spacecraft.ship.dock.ShipDockState;
 import com.spacecraft.ship.grid.ShipBlockEntityHost;
+import com.spacecraft.ship.grid.ShipFurnace;
 import com.spacecraft.ship.grid.ShipGravityFields;
 import com.spacecraft.ship.grid.ShipSuitSupport;
 import com.spacecraft.ship.interact.ShipBlockGetter;
@@ -318,6 +323,8 @@ public class ShipEntity extends Entity {
 	private @Nullable String ownerName;
 	/** Liens d'amarrage et groupe (P8, lot B ; vide au lot 0), sauvegardés sous la clé {@code dock}. Serveur. */
 	private final ShipDockState dock = new ShipDockState();
+	/** Bouclier de la construction que porte ce vaisseau (docs/SHIELD_FIELD_DESIGN.md). Serveur. */
+	private final ShipShield shield = new ShipShield();
 	/** Occupé (joueur assis ou attaché) au pré-tick de ce tick : tickets de chunks du post-tick. Serveur. */
 	private boolean tickOccupied;
 	/** Physique de ce tick commandée par le pilote sous le monde : la descente est bornée après l'intégration. */
@@ -560,6 +567,11 @@ public class ShipEntity extends Entity {
 		return dock;
 	}
 
+	/** Bouclier de la construction que porte ce vaisseau. */
+	public ShipShield shield() {
+		return shield;
+	}
+
 	/**
 	 * Pose et vitesses imposées par le corps qui porte ce vaisseau (membre d'un groupe amarré, lot B :
 	 * {@code ClusterBody#writeBack}) : recopiées dans l'état physique <em>sans</em> passer par {@link #setPos} (pas de
@@ -796,8 +808,8 @@ public class ShipEntity extends Entity {
 			reconnectTubesAround(local);
 		}
 		invalidatePose();
-		if (server && !previous.isAir() && state.isAir()) {
-			// Bloc retiré : le vaisseau a pu être coupé en morceaux (scission, P8 lot C).
+		if (server && !previous.isAir() && state.isAir() && !(ForceFieldBlock.is(previous) && ForceFieldBlock.isInner(this::getBlockState, local, previous))) {
+			// Bloc retiré : le vaisseau a pu être coupé en morceaux (scission, P8 lot C). Le milieu d'un voile ne tient que du voile.
 			ShipTopologyHooks.onBlockRemoved(this, local.immutable());
 		}
 		return previous;
@@ -1083,7 +1095,11 @@ public class ShipEntity extends Entity {
 	 * du monde ({@code LevelChunkMixin}) : une jauge de batterie posée contre un vaisseau garé ne le réveille pas.
 	 */
 	public static boolean changesCollisions(BlockPos local, BlockState previous, BlockState state) {
-		if (previous.getBlock() != state.getBlock() || state.getBlock() instanceof LandingGearBlock) {
+		if (ForceFieldBlock.is(previous) && state.isAir() || previous.isAir() && ForceFieldBlock.is(state)) {
+			// Voile d'un champ de force : sans masse ni collision, il ne réveille pas un vaisseau garé.
+			return false;
+		}
+		if (previous.getBlock() != state.getBlock() || LandingPad.at(state)) {
 			return true;
 		}
 		return previous.getCollisionShape(EmptyBlockGetter.INSTANCE, local) != state.getCollisionShape(EmptyBlockGetter.INSTANCE, local);
@@ -1477,6 +1493,9 @@ public class ShipEntity extends Entity {
 			// Pilote mort encore assis (avant sa réapparition), ou pilote distant mort avant la fin de sa session : plus aucune
 			// commande, dès la physique de ce tick.
 			control.setInput(PilotInput.ZERO, gameTime);
+		}
+		if (owner() == null && commander() instanceof ServerPlayer pilot) {
+			GridDamage.notePilot(this, pilot);
 		}
 		if (!unreadable) {
 			// Pilote automatique (REMOTE_CONTROL_DESIGN, lot 5) : coupures (entrée du commandant comprise), arrivée, but du tick.
@@ -2259,7 +2278,7 @@ public class ShipEntity extends Entity {
 
 	/**
 	 * Serveur : block entity de la position locale, pour le butin et les composants d'objet (casse et pose à bord) : celle
-	 * de nos blocs, hébergée ; pour un bloc vanilla inerte (tonneau…), une instance temporaire relue de son NBT (ou neuve
+	 * de nos blocs et des fours, hébergée ; pour un bloc vanilla inerte (tonneau…), une instance temporaire relue de son NBT (ou neuve
 	 * s'il n'en a pas), jamais rattachée au monde (sans niveau : ses {@code setChanged} ne touchent aucun chunk). Null sans
 	 * block entity, côté client ou pour un vaisseau illisible.
 	 */
@@ -2275,6 +2294,11 @@ public class ShipEntity extends Entity {
 		if (!(state.getBlock() instanceof EntityBlock entityBlock)) {
 			return null;
 		}
+		ShipBlockEntityHost furnaces = ShipFurnace.supports(state) ? blockEntityHost() : null;
+		ShipFurnace furnace = furnaces == null ? null : furnaces.furnace(local);
+		if (furnace != null) {
+			return furnace;
+		}
 		BlockPos pos = local.immutable();
 		CompoundTag data = storage.getBlockEntityData(pos);
 		return data != null ? BlockEntity.loadStatic(pos, state, data, level().registryAccess()) : entityBlock.newBlockEntity(pos, state);
@@ -2282,10 +2306,10 @@ public class ShipEntity extends Entity {
 
 	/**
 	 * Serveur : réécrit dans le stockage le NBT d'une block entity vanilla inerte obtenue par {@link #blockEntityAt} et
-	 * modifiée (composants d'un objet posé). Sans effet pour nos blocs, dont l'état vivant est hébergé.
+	 * modifiée (composants d'un objet posé). Sans effet pour nos blocs et les fours, dont l'état vivant est hébergé.
 	 */
 	public void storeInertBlockEntity(BlockEntity blockEntity) {
-		if (unreadable || level().isClientSide() || blockEntity instanceof SEBlockEntity) {
+		if (unreadable || level().isClientSide() || blockEntity instanceof SEBlockEntity || blockEntity instanceof ShipFurnace) {
 			return;
 		}
 		BlockPos local = blockEntity.getBlockPos();
@@ -2578,7 +2602,7 @@ public class ShipEntity extends Entity {
 		Vec3 eye;
 		double range = player.blockInteractionRange() + buffer;
 		if (attachment != null && attachment.shipId == getId()) {
-			eye = attachment.feet.add(0.0, player.getEyeHeight(), 0.0);
+			eye = attachment.reachFeet().add(0.0, player.getEyeHeight(), 0.0);
 		} else {
 			eye = getTransform().toLocal(player.getEyePosition());
 			range += body.velocity.length() * INTERACTION_LAG_SECONDS;
@@ -2872,9 +2896,10 @@ public class ShipEntity extends Entity {
 	}
 
 	/**
-	 * Serveur : rassoit au poste {@code seat} un joueur déjà téléporté dans le niveau de ce vaisseau (transition orbitale).
-	 * Montée forcée (pas de délai d'embarquement) ; le poste est imposé par {@link #pendingSeat}. Faux si le poste n'existe
-	 * plus ou est pris.
+	 * Serveur : rassoit au poste {@code seat} un joueur déjà téléporté dans le niveau de ce vaisseau (transition orbitale, scission,
+	 * fusion). Montée forcée (pas de délai d'embarquement) ; le poste est imposé par {@link #pendingSeat}. Le joueur n'a pas quitté
+	 * son poste : sa barre d'outils affichée reste la même ({@link ToolbarService#onReseated}). Faux si le poste n'existe plus ou est
+	 * pris.
 	 */
 	public boolean reseatAfterTransit(ServerPlayer player, BlockPos seat) {
 		if (unreadable || isRemoved() || !seats.isFree(seat) || player.level() != level()) {
@@ -2882,10 +2907,14 @@ public class ShipEntity extends Entity {
 		}
 		pendingSeat = seat.immutable();
 		try {
-			return player.startRiding(this, true, false);
+			if (!player.startRiding(this, true, false)) {
+				return false;
+			}
 		} finally {
 			pendingSeat = null;
 		}
+		ToolbarService.onReseated(player, getId(), seat);
+		return true;
 	}
 
 	/** Remet l'entrée pilote à zéro si {@code entity} est le commandant, assis ou à distance (serveur). */

@@ -201,6 +201,33 @@ class BlueprintDataTest {
 		assertEquals("Plan", BlueprintData.sanitizeName("  \n "));
 		assertEquals("abc", BlueprintData.sanitizeName("a\u0007bc"));
 		assertEquals(BlueprintData.NAME_MAX, BlueprintData.sanitizeName("x".repeat(100)).length());
+		// Mise en forme de Minecraft, séparateurs de ligne Unicode, sens d'écriture forcé (audit de sécurité de la 0.3.0).
+		assertEquals("cAdminfaux", BlueprintData.sanitizeName("§cAdmin\u2028\u2029\u202Efaux\u0085"));
+		assertEquals("Plan", BlueprintData.sanitizeName("§\u2028"));
+		assertEquals("Vaisseau d'Élodie n° 3 (été)", BlueprintData.sanitizeName("Vaisseau d'Élodie n° 3 (été)"), "nom honnête inchangé");
+	}
+
+	/** L'auteur est filtré comme le nom, vide permis, et coupé sans casser un caractère double. */
+	@Test
+	void authorIsSanitizedAndReplaced() {
+		ShipBlockStorage storage = new ShipBlockStorage();
+		storage.setBlockState(0, 0, 0, Blocks.IRON_BLOCK.defaultBlockState());
+		UUID declared = UUID.randomUUID();
+		BlueprintData plan = BlueprintData.capture(UUID.randomUUID(), "Plan", declared, "§kNotch\n\u2028", 5L, storage, state -> false);
+		assertEquals("kNotch", plan.authorName());
+		assertEquals("", BlueprintData.capture(UUID.randomUUID(), "Plan", null, "", 5L, storage, state -> false).authorName(), "sans auteur");
+		String wide = BlueprintData.capture(UUID.randomUUID(), "Plan", null, "\uD83D\uDE80".repeat(80), 5L, storage, state -> false).authorName();
+		assertEquals(64, wide.codePointCount(0, wide.length()));
+		assertEquals("\uD83D\uDE80".repeat(64), wide);
+
+		UUID sender = UUID.randomUUID();
+		BlueprintData signed = plan.withAuthor(sender, "Envoyeur");
+		assertEquals(sender, signed.author());
+		assertEquals("Envoyeur", signed.authorName());
+		assertEquals(plan.id(), signed.id());
+		assertEquals(plan.name(), signed.name());
+		assertEquals(plan.created(), signed.created());
+		assertEquals(declared, plan.author(), "le plan d'origine ne change pas");
 	}
 
 	private static void assertSame(BlueprintData expected, BlueprintData actual) {

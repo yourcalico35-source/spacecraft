@@ -3,6 +3,7 @@ package com.spacecraft.content.blockentity.door;
 import com.spacecraft.content.block.door.DoorGroups;
 import com.spacecraft.content.block.door.DoorHalf;
 import com.spacecraft.content.block.door.DoorObstruction;
+import com.spacecraft.content.block.door.DoorVoice;
 import com.spacecraft.content.block.door.HangarDoorBlock;
 import com.spacecraft.content.block.door.SlidingDoorBlock;
 import com.spacecraft.content.blockentity.SEBlockEntity;
@@ -19,7 +20,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -37,15 +37,18 @@ import org.jspecify.annotations.Nullable;
  * les {@value #HOUSING_CHECK_TICKS} ticks (à bord, les voisins ne sont pas prévenus).
  *
  * <p>Porte de 2 blocs (P7_DESIGN §9.6) : seule la moitié basse a une block entity ; elle anime tout le panneau (phase et cible
- * écrites sur les deux moitiés, sons joués une fois) et teste l'obstruction sur les deux cases avant chaque phase de
+ * écrites sur les deux moitiés) et teste l'obstruction sur les deux cases avant chaque phase de
  * fermeture. Une moitié haute en retard sur la basse (cible posée sur une seule moitié) est remise d'accord à chaque tick.
+ *
+ * <p>Sons (docs/BLOCK_SOUNDS_DESIGN.md §7) : un seul par groupe ({@link DoorVoice}), lancé dès l'ordre et non au premier changement de
+ * phase, pour que le choc de la butée tombe quand le panneau s'arrête. Une fermeture qu'un obstacle va inverser reste muette.
  *
  * <p>Redstone (monde, §9.6) : réglage « Réagit à la redstone » ({@value #REDSTONE_KEY}, sauvegardé, <b>désactivé par
  * défaut</b>), à l'écran de configuration générique et au terminal ; sans lui, la redstone n'a aucun effet. Le signal est relu
  * au premier tick dans le monde (pose, chargement, désassemblage, réglage changé). Une fermeture due à la perte du signal
  * qu'une obstruction a inversée reprend d'elle-même quand le passage se libère (la porte ne reste pas ouverte sans signal).
  */
-public class SlidingDoorBlockEntity extends SEBlockEntity implements Configurable {
+public class SlidingDoorBlockEntity extends SEBlockEntity implements Configurable, DoorVoice {
 	/** Cadence de revérification du caisson d'une porte de hangar (ticks). */
 	static final int HOUSING_CHECK_TICKS = 20;
 	public static final String REDSTONE_KEY = "redstone";
@@ -61,6 +64,12 @@ public class SlidingDoorBlockEntity extends SEBlockEntity implements Configurabl
 	private boolean redstoneClose;
 	/** Signal relu depuis le chargement ou le dernier changement de réglage (monde). */
 	private boolean redstoneChecked;
+	/** Ce bloc joue-t-il les sons de son groupe ? */
+	private boolean voice;
+	/** Le groupe a-t-il élu son bloc depuis la création de cette block entity ? */
+	private boolean elected;
+	/** Le son de la course en cours a-t-il été joué ? */
+	private boolean announced;
 
 	public SlidingDoorBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlockEntities.SLIDING_DOOR, pos, state);
@@ -91,6 +100,32 @@ public class SlidingDoorBlockEntity extends SEBlockEntity implements Configurabl
 	/** Fermeture due à la perte du signal (gardée si une obstruction l'inverse) ; effacée par toute autre commande de la porte. */
 	public void setRedstoneClose(boolean redstoneClose) {
 		this.redstoneClose = redstoneClose;
+	}
+
+	@Override
+	public void setVoice(boolean voice) {
+		this.voice = voice;
+		elected = true;
+	}
+
+	@Override
+	public boolean speaking() {
+		return announced;
+	}
+
+	@Override
+	public boolean moving(GridContext context) {
+		BlockState state = context.getBlockState(gridPos());
+		return state.getBlock() instanceof SlidingDoorBlock
+			&& state.getValue(SlidingDoorBlock.PHASE) != (state.getValue(SlidingDoorBlock.OPEN) ? SlidingDoorBlock.OPEN_PHASE : 0);
+	}
+
+	/** Ce bloc joue-t-il les sons de son groupe ? Élu ici s'il ne l'a pas été : rechargé, assemblé ou désassemblé en pleine course. */
+	private boolean speaks(GridContext context, BlockPos pos) {
+		if (!elected) {
+			DoorGroups.electVoice(context, pos);
+		}
+		return voice;
 	}
 
 	@Override
@@ -139,10 +174,19 @@ public class SlidingDoorBlockEntity extends SEBlockEntity implements Configurabl
 		}
 		if (phase == target || !isWorking()) {
 			timer = 0;
+			announced = false;
 			if (phase == 0) {
 				redstoneClose = false;
 			}
 			return;
+		}
+		// Départ d'une course entière (une inversion en chemin reste muette) : son dès l'ordre, ou au premier pas si un obstacle a gêné
+		// la fermeture entre-temps.
+		boolean leaving = phase == (open ? 0 : SlidingDoorBlock.OPEN_PHASE);
+		boolean due = timer == 0 || timer + 1 >= door.phaseTicks();
+		if (leaving && !announced && due && speaks(context, pos) && (open || !groupObstructed(context, pos))) {
+			announced = true;
+			door.moveSound(open).play(context, pos);
 		}
 		if (++timer < door.phaseTicks()) {
 			return;
@@ -163,11 +207,23 @@ public class SlidingDoorBlockEntity extends SEBlockEntity implements Configurabl
 				context.setBlockState(upperPos, current.setValue(SlidingDoorBlock.PHASE, next), Block.UPDATE_ALL);
 			}
 		}
-		if (phase == 0) {
-			context.playSound(pos, SoundEvents.IRON_DOOR_OPEN, 0.6F, door.soundPitch());
-		} else if (phase == SlidingDoorBlock.OPEN_PHASE) {
-			context.playSound(pos, SoundEvents.IRON_DOOR_CLOSE, 0.6F, door.soundPitch());
+	}
+
+	/** La première phase de fermeture d'un bloc du groupe serait-elle obstruée (la porte entière se rouvrirait) ? */
+	private static boolean groupObstructed(GridContext context, BlockPos start) {
+		for (BlockPos pos : DoorGroups.collect(context, start)) {
+			if (!(context.getBlockEntity(pos) instanceof SlidingDoorBlockEntity) || !(context.getBlockState(pos).getBlock() instanceof SlidingDoorBlock door)) {
+				continue;
+			}
+			BlockState state = context.getBlockState(pos);
+			BlockPos upperPos = SlidingDoorBlock.half(state) == DoorHalf.LOWER ? pos.above() : null;
+			BlockState upper = upperPos == null ? null : context.getBlockState(upperPos);
+			if (obstructed(context, door, pos, state, upperPos, upper != null && door.isOtherHalf(state, upper) ? upper : null,
+				SlidingDoorBlock.OPEN_PHASE - 1)) {
+				return true;
+			}
 		}
+		return false;
 	}
 
 	/** La porte (et sa moitié haute) serait-elle obstruée à la phase {@code phase} ? */

@@ -157,7 +157,7 @@ final class ThrusterGallery {
 					if (stage == BuildStage.FRAME) {
 						continue;
 					}
-					check(sprites.stream().allMatch(name -> name.startsWith(own) || name.startsWith("block/machine_")), what + " : textures " + sprites);
+					check(sprites.stream().allMatch(name -> name.startsWith(own) || name.startsWith("block/se_")), what + " : textures " + sprites);
 					long emissive = quads.stream().filter(quad -> quad.materialInfo().lightEmission() > 0).count();
 					long expected = stage == BuildStage.PARTIAL ? 0 : config.emissive()[part];
 					check(config.emissive()[part] < 0 || emissive == expected, what + " : " + emissive + " quads émissifs, attendu " + expected);

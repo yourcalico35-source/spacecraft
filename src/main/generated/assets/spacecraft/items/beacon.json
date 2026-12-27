@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/beacon"
+    "model": "spacecraft:block/beacon_1x2x1_item"
   }
 }

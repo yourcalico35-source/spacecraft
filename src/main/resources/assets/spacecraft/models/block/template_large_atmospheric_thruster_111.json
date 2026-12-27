@@ -1,456 +1,500 @@
 {
 	"__comment": "Gabarit de la case 111 de large_atmospheric_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_atmospheric_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#cowl"
+		"particle": "#nacelle"
 	},
 	"elements": [
 		{
-			"name": "grilles d'inverseur 1 [111]",
+			"name": "grille d'inverseur 1 [111]",
 			"from": [
-				-1.936,
-				13.7,
-				4.5
+				0,
+				12.9995,
+				0
 			],
 			"to": [
-				1.936,
-				14.7,
-				16.5
+				2.5859,
+				13,
+				12.5
 			],
-			"rotation": {
-				"origin": [
-					0,
-					0,
-					16.5
-				],
-				"axis": "z",
-				"angle": -7.5
-			},
 			"faces": {
 				"up": {
 					"uv": [
-						1.936,
-						6,
-						0,
-						0
+						2.75,
+						0.5,
+						5.3359,
+						13
 					],
-					"texture": "#dark"
+					"texture": "#soufflante"
 				}
 			}
 		},
 		{
-			"name": "grilles d'inverseur 2 [111]",
+			"name": "grille d'inverseur 13 [111]",
 			"from": [
-				-1.936,
-				13.7,
-				4.5
+				-2.5859,
+				12.9995,
+				-0.5
 			],
 			"to": [
-				1.936,
-				14.7,
-				16.5
+				2.5859,
+				13,
+				12.5
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					16.5
+					-16
 				],
 				"axis": "z",
-				"angle": -22.5
+				"angle": 270
 			},
 			"faces": {
 				"up": {
 					"uv": [
-						1.936,
-						6,
+						0.1641,
 						0,
-						0
+						5.3359,
+						13
 					],
-					"texture": "#dark"
+					"texture": "#soufflante"
 				}
 			}
 		},
 		{
-			"name": "grilles d'inverseur 3 [111]",
+			"name": "grille d'inverseur 14 [111]",
 			"from": [
-				-1.936,
-				13.7,
-				4.5
+				-2.5859,
+				12.9995,
+				-0.5
 			],
 			"to": [
-				1.936,
-				14.7,
-				16.5
+				2.5859,
+				13,
+				12.5
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					16.5
+					-16
 				],
 				"axis": "z",
-				"angle": -37.5
+				"angle": 292.5
 			},
 			"faces": {
 				"up": {
 					"uv": [
-						1.936,
-						6,
+						0.1641,
 						0,
-						0
+						5.3359,
+						13
 					],
-					"texture": "#dark"
+					"texture": "#soufflante"
 				}
 			}
 		},
 		{
-			"name": "grilles d'inverseur 4 [111]",
+			"name": "grille d'inverseur 15 [111]",
 			"from": [
-				-1.936,
-				13.7,
-				4.5
+				-2.5859,
+				12.9995,
+				-0.5
 			],
 			"to": [
-				1.936,
-				14.7,
-				16.5
+				2.5859,
+				13,
+				12.5
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					16.5
+					-16
 				],
 				"axis": "z",
-				"angle": -52.5
+				"angle": 315
 			},
 			"faces": {
 				"up": {
 					"uv": [
-						1.936,
-						6,
+						0.1641,
 						0,
-						0
+						5.3359,
+						13
 					],
-					"texture": "#dark"
+					"texture": "#soufflante"
 				}
 			}
 		},
 		{
-			"name": "grilles d'inverseur 5 [111]",
+			"name": "grille d'inverseur 16 [111]",
 			"from": [
-				-1.936,
-				13.7,
-				4.5
+				-2.5859,
+				12.9995,
+				-0.5
 			],
 			"to": [
-				1.936,
-				14.7,
-				16.5
+				2.5859,
+				13,
+				12.5
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					16.5
+					-16
 				],
 				"axis": "z",
-				"angle": -67.5
+				"angle": 337.5
 			},
 			"faces": {
 				"up": {
 					"uv": [
-						1.936,
-						6,
+						0.1641,
 						0,
-						0
+						5.3359,
+						13
 					],
-					"texture": "#dark"
+					"texture": "#soufflante"
 				}
 			}
 		},
 		{
-			"name": "grilles d'inverseur 6 [111]",
+			"name": "longeron 1 [111]",
 			"from": [
-				-1.936,
-				13.7,
-				4.5
+				0,
+				12.9,
+				0
 			],
 			"to": [
-				1.936,
-				14.7,
-				16.5
+				1.5,
+				15.3,
+				12.5
 			],
-			"rotation": {
-				"origin": [
-					0,
-					0,
-					16.5
-				],
-				"axis": "z",
-				"angle": -82.5
-			},
 			"faces": {
-				"up": {
+				"east": {
 					"uv": [
-						1.936,
-						6,
-						0,
-						0
+						13,
+						0.5,
+						15.4,
+						13
 					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "capot mobile 1 [111]",
-			"from": [
-				-2.041,
-				13.7,
-				-2.5
-			],
-			"to": [
-				2.041,
-				15.5,
-				4.5
-			],
-			"rotation": {
-				"origin": [
-					0,
-					0,
-					4.5
-				],
-				"axis": "z",
-				"angle": -7.5
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						6.75,
-						7.5,
-						8.791,
-						8.4
-					],
-					"texture": "#cowl"
+					"texture": "#capot",
+					"rotation": 90
 				},
 				"up": {
 					"uv": [
-						8.791,
-						3.5,
-						6.75,
-						0
+						14.5,
+						0.5,
+						16,
+						13
 					],
-					"texture": "#cowl"
+					"texture": "#nacelle"
 				}
 			}
 		},
 		{
-			"name": "capot mobile 2 [111]",
+			"name": "vérin 7 [111]",
 			"from": [
-				-2.041,
-				13.7,
-				-2.5
+				-0.8,
+				12.9,
+				-0.5
 			],
 			"to": [
-				2.041,
-				15.5,
-				4.5
+				0.8,
+				14.3,
+				12.5
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					4.5
+					-16
 				],
 				"axis": "z",
-				"angle": -22.5
+				"angle": 292.5
 			},
 			"faces": {
-				"south": {
+				"east": {
 					"uv": [
-						6.75,
-						7.5,
-						8.791,
-						8.4
+						0,
+						0,
+						13,
+						1.4
 					],
-					"texture": "#cowl"
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						16,
+						1.4
+					],
+					"texture": "#se_dark"
 				},
 				"up": {
 					"uv": [
-						8.791,
-						3.5,
-						6.75,
-						0
+						0,
+						1,
+						13,
+						2.6
 					],
-					"texture": "#cowl"
+					"texture": "#se_chrome",
+					"rotation": 90
 				}
 			}
 		},
 		{
-			"name": "capot mobile 3 [111]",
+			"name": "longeron 8 [111]",
 			"from": [
-				-2.041,
-				13.7,
-				-2.5
+				-1.5,
+				12.9,
+				-0.5
 			],
 			"to": [
-				2.041,
-				15.5,
-				4.5
+				1.5,
+				15.3,
+				12.5
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					4.5
+					-16
 				],
 				"axis": "z",
-				"angle": -37.5
+				"angle": 315
 			},
 			"faces": {
-				"south": {
+				"east": {
 					"uv": [
-						6.75,
-						7.5,
-						8.791,
-						8.4
+						13,
+						0,
+						15.4,
+						13
 					],
-					"texture": "#cowl"
+					"texture": "#capot",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						13,
+						0,
+						15.4,
+						13
+					],
+					"texture": "#capot",
+					"rotation": 90
 				},
 				"up": {
 					"uv": [
-						8.791,
-						3.5,
-						6.75,
-						0
+						13,
+						0,
+						16,
+						13
 					],
-					"texture": "#cowl"
+					"texture": "#nacelle"
 				}
 			}
 		},
 		{
-			"name": "capot mobile 4 [111]",
+			"name": "vérin 8 [111]",
 			"from": [
-				-2.041,
-				13.7,
-				-2.5
+				-0.8,
+				12.9,
+				-0.5
 			],
 			"to": [
-				2.041,
-				15.5,
-				4.5
+				0.8,
+				14.3,
+				12.5
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					4.5
+					-16
 				],
 				"axis": "z",
-				"angle": -52.5
+				"angle": 337.5
 			},
 			"faces": {
-				"south": {
+				"east": {
 					"uv": [
-						6.75,
-						7.5,
-						8.791,
-						8.4
+						0,
+						0,
+						13,
+						1.4
 					],
-					"texture": "#cowl"
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						3,
+						0,
+						16,
+						1.4
+					],
+					"texture": "#se_dark"
 				},
 				"up": {
 					"uv": [
-						8.791,
-						3.5,
-						6.75,
-						0
+						0,
+						1,
+						13,
+						2.6
 					],
-					"texture": "#cowl"
+					"texture": "#se_chrome",
+					"rotation": 90
 				}
 			}
 		},
 		{
-			"name": "capot mobile 5 [111]",
+			"name": "capot, avant 1 [111]",
 			"from": [
-				-2.041,
-				13.7,
-				-2.5
+				0,
+				12.8,
+				12.5
 			],
 			"to": [
-				2.041,
-				15.5,
-				4.5
+				3.123,
+				15.7,
+				12.5005
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.877,
+						0.3,
+						16,
+						3.2
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "capot, avant 14 [111]",
+			"from": [
+				-3.123,
+				12.8,
+				12.51
+			],
+			"to": [
+				3.123,
+				15.7,
+				12.5105
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					4.5
+					-16
 				],
 				"axis": "z",
-				"angle": -67.5
+				"angle": 292.5
 			},
 			"faces": {
-				"south": {
+				"north": {
 					"uv": [
-						6.75,
-						7.5,
-						8.791,
-						8.4
+						0,
+						0,
+						6.246,
+						2.9
 					],
-					"texture": "#cowl"
-				},
-				"up": {
-					"uv": [
-						8.791,
-						3.5,
-						6.75,
-						0
-					],
-					"texture": "#cowl"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "capot mobile 6 [111]",
+			"name": "capot, avant 15 [111]",
 			"from": [
-				-2.041,
-				13.7,
-				-2.5
+				-3.123,
+				12.8,
+				12.5
 			],
 			"to": [
-				2.041,
-				15.5,
-				4.5
+				3.123,
+				15.7,
+				12.5005
 			],
 			"rotation": {
 				"origin": [
 					0,
 					0,
-					4.5
+					-16
 				],
 				"axis": "z",
-				"angle": -82.5
+				"angle": 315
 			},
 			"faces": {
-				"south": {
+				"north": {
 					"uv": [
-						6.75,
-						7.5,
-						8.791,
-						8.4
+						0,
+						0,
+						6.246,
+						2.9
 					],
-					"texture": "#cowl"
-				},
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "capot, avant 16 [111]",
+			"from": [
+				-3.123,
+				12.8,
+				12.51
+			],
+			"to": [
+				3.123,
+				15.7,
+				12.5105
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					-16
+				],
+				"axis": "z",
+				"angle": 337.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6.246,
+						2.9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "capot, virole avant 1 [111]",
+			"from": [
+				0,
+				15.6995,
+				12.5
+			],
+			"to": [
+				3.123,
+				15.7,
+				16
+			],
+			"faces": {
 				"up": {
 					"uv": [
-						8.791,
-						7.25,
-						6.75,
-						3.75
+						9.75,
+						0,
+						12.873,
+						3.5
 					],
-					"texture": "#cowl"
+					"texture": "#nacelle"
 				}
 			}
 		}

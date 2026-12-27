@@ -8,6 +8,7 @@ import com.spacecraft.SpaceCraft;
 import com.spacecraft.content.block.armor.shape.ShapeOrientation;
 import com.spacecraft.content.block.multicell.Footprint;
 import com.spacecraft.content.block.multicell.FootprintBlock;
+import com.spacecraft.content.block.multicell.FootprintEntityBlock;
 import com.spacecraft.content.block.multicell.MultiCellSpecs;
 import com.spacecraft.content.block.power.BatteryBlock;
 import com.spacecraft.grid.construction.BuildStage;
@@ -18,6 +19,7 @@ import com.spacecraft.ship.ShipSettings;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -46,11 +48,9 @@ import org.joml.Quaterniond;
 /**
  * Batterie et batterie avancée côté client (fiches 04 et 05 ; la batterie avancée est un bloc à empreinte de 2×2×2, REFONTE_BLOCS_PLAN
  * D2 ; captures {@code bat_NN_*} dans build/run/clientGameTest/screenshots). D'abord la convention des états visibles, lue sur les
- * modèles cuits. Batterie (refonte M2) : paliers complet et endommagé, quatre modèles distincts (un par niveau de charge) dont les
- * quads émissifs sont les segments allumés de la jauge (un segment de 5 faces par flanc et par niveau, sur la texture de jauge
- * propre) ; palier partiel, un seul modèle (le repos, sans émission).
- * Batterie avancée (refonte M3) : la charge sur ses huit cases ({@link VisibleStateModels}), segments allumés des deux jauges de chaque
- * flanc, à cheval sur le joint horizontal. Puis le budget. Ensuite la
+ * modèles cuits. Batterie : paliers complet et endommagé, quatre modèles distincts (un par niveau de charge) dont les quads émissifs sont
+ * la part allumée du compteur, plus haute à chaque niveau ; palier partiel, un seul modèle (le repos, sans émission). Batterie avancée :
+ * la charge sur ses quatre cases du bas ({@link VisibleStateModels}). Puis le budget. Ensuite la
  * galerie : face, biais, flanc est, dos, dessus, à 20 blocs, la batterie avancée de face et de biais, quatre paliers, les quatre
  * niveaux côte à côte (batteries en bas, avancées au-dessus), pièce sombre éclairée par une torche, prises dans un mur d'armure,
  * vaisseau tourné de 20°, objets en main et dans l'inventaire. Avec {@code -PwithCompatMods=sodium,iris}, la même série sous Sodium
@@ -120,16 +120,14 @@ public class BatteryClientGameTest implements FabricClientGameTest {
 
 	/**
 	 * Convention des états visibles, sur les modèles que le jeu a cuits. Batterie, deux orientations (debout, basculée) : paliers
-	 * complet et endommagé, quatre modèles distincts, dont les quads émissifs (segments allumés : un segment de 5 quads sur chacun des
-	 * quatre flancs par niveau) valent 20 × charge, tous sur la texture de jauge {@code battery_gauge} ; palier partiel, le même modèle
-	 * quelle que soit la charge, sans quad émissif (repos). Batterie
-	 * avancée : la charge sur ses huit cases ({@link VisibleStateModels}), quads émissifs de chaque case par niveau
-	 * ({@link #ADVANCED_LOWER} en bas, {@link #ADVANCED_UPPER} en haut), sur {@code advanced_battery_gauge}.
+	 * complet et endommagé, quatre modèles distincts, avec {@link #METER_QUADS} quads émissifs dès la première charge, tous sur la texture
+	 * {@code battery_meter}, qui montrent un voyant allumé par niveau et par flanc ({@link LitSegments}) ; palier partiel, le même modèle quelle que soit la charge, sans quad émissif (repos). Batterie avancée : quads
+	 * émissifs des cases du bas par niveau ({@link #ADVANCED_LOWER}), aucun en haut, sur {@code advanced_battery_meter} ; un voyant par niveau et par flanc de même.
 	 */
 	static void modelsFollowTheCharge(Minecraft minecraft) {
 		BlockStateModelSet models = minecraft.getModelManager().getBlockStateModelSet();
 		Block block = ModBlocks.BATTERY;
-		String gauge = "block/" + BuiltInRegistries.BLOCK.getKey(block).getPath() + "_gauge";
+		String meter = "block/" + BuiltInRegistries.BLOCK.getKey(block).getPath() + "_meter";
 		for (ShapeOrientation orientation : new ShapeOrientation[] {ShapeOrientation.NORTH_UP, ShapeOrientation.UP_SOUTH}) {
 			BlockState base = block.defaultBlockState().setValue(FootprintBlock.ORIENTATION, orientation);
 			for (BuildStage stage : new BuildStage[] {BuildStage.COMPLETE, BuildStage.DAMAGED}) {
@@ -139,12 +137,14 @@ public class BatteryClientGameTest implements FabricClientGameTest {
 					List<BakedQuad> quads = quads(model);
 					distinct.add(signature(quads));
 					List<BakedQuad> emissive = quads.stream().filter(quad -> quad.materialInfo().lightEmission() > 0).toList();
-					check(emissive.size() == SEGMENT_QUADS * charge, block + " " + orientation + " " + stage + " charge " + charge + " : "
-						+ emissive.size() + " quads émissifs, attendu " + SEGMENT_QUADS * charge);
-					check(emissive.stream().allMatch(quad -> quad.materialInfo().sprite().contents().name().getPath().startsWith(gauge)),
-						block + " charge " + charge + " : quad émissif hors de la texture " + gauge);
-					check(quads.stream().anyMatch(quad -> quad.materialInfo().sprite().contents().name().getPath().startsWith(gauge)),
-						block + " : texture " + gauge + " absente");
+					int expected = charge == 0 ? 0 : METER_QUADS;
+					check(emissive.size() == expected, block + " " + orientation + " " + stage + " charge " + charge + " : "
+						+ emissive.size() + " quads émissifs, attendu " + expected);
+					check(emissive.stream().allMatch(quad -> quad.materialInfo().sprite().contents().name().getPath().startsWith(meter)),
+						block + " charge " + charge + " : quad émissif hors de la texture " + meter);
+					checkSegments(minecraft, emissive, true, charge, block + " " + orientation + " " + stage);
+					check(quads.stream().anyMatch(quad -> quad.materialInfo().sprite().contents().name().getPath().startsWith(meter)),
+						block + " : texture " + meter + " absente");
 				}
 				check(distinct.size() == BatteryBlock.MAX_CHARGE_LEVEL + 1, block + " " + stage + " : " + distinct.size() + " modèles distincts");
 			}
@@ -157,19 +157,35 @@ public class BatteryClientGameTest implements FabricClientGameTest {
 			check(rest.stream().noneMatch(quad -> quad.materialInfo().lightEmission() > 0), block + " partiel : quad émissif");
 		}
 		VisibleStateModels.check(minecraft, ModBlocks.ADVANCED_BATTERY, BatteryBlock.CHARGE, List.copyOf(BatteryBlock.CHARGE.getPossibleValues()),
-			List.of("block/advanced_battery_gauge"), (spec, part, rank) -> spec.footprint().y(part) == 0 ? ADVANCED_LOWER[rank] : ADVANCED_UPPER[rank]);
-		SpaceCraft.LOGGER.info("[Batterie] modèles cuits : un par niveau de charge (complet, endommagé), repos au palier partiel ; batterie avancée"
-			+ " : la charge sur ses huit cases");
+			List.of("block/advanced_battery_meter"), (spec, part, rank) -> spec.footprint().y(part) == 0 ? ADVANCED_LOWER[rank] : 0);
+		FootprintEntityBlock advanced = (FootprintEntityBlock) ModBlocks.ADVANCED_BATTERY;
+		for (ShapeOrientation orientation : new ShapeOrientation[] {ShapeOrientation.NORTH_UP, ShapeOrientation.UP_SOUTH}) {
+			for (BuildStage stage : new BuildStage[] {BuildStage.COMPLETE, BuildStage.DAMAGED}) {
+				for (int charge = 0; charge <= BatteryBlock.MAX_CHARGE_LEVEL; charge++) {
+					List<BakedQuad> emissive = new ArrayList<>();
+					for (int part = 0; part < ADVANCED_FOOTPRINT.parts(); part++) {
+						BlockState cell = advanced.cellState(advanced.mainState(orientation), part).setValue(BuildStage.PROPERTY, stage).setValue(BatteryBlock.CHARGE, charge);
+						quads(models.get(cell)).stream().filter(quad -> quad.materialInfo().lightEmission() > 0).forEach(emissive::add);
+					}
+					checkSegments(minecraft, emissive, false, charge, ModBlocks.ADVANCED_BATTERY + " " + orientation + " " + stage);
+				}
+			}
+		}
+		SpaceCraft.LOGGER.info("[Batterie] modèles cuits : un par niveau de charge (complet, endommagé), autant de voyants allumés par flanc, repos au"
+			+ " palier partiel ; batterie avancée : la charge sur ses quatre cases du bas");
 	}
 
-	/** Quads émissifs par niveau de charge de la batterie : un segment allumé (5 faces) sur chacun des quatre flancs. */
-	private static final int SEGMENT_QUADS = 4 * 5;
-	/**
-	 * Batterie avancée : quads émissifs d'une case de la couche du bas (indice : charge 0 à 3), puis du haut. Les trois segments de
-	 * chaque jauge sont à cheval sur le joint horizontal : le premier est en bas, le deuxième de part et d'autre, le troisième en haut.
-	 */
-	private static final int[] ADVANCED_LOWER = {0, 10, 18, 18};
-	private static final int[] ADVANCED_UPPER = {0, 0, 8, 18};
+	/** Charge {@code charge} : autant de voyants allumés, sur chacun des quatre flancs. */
+	private static void checkSegments(Minecraft minecraft, List<BakedQuad> emissive, boolean vertical, int charge, String where) {
+		Map<Direction, Integer> lit = LitSegments.perSide(minecraft, emissive, vertical);
+		check(lit.size() == (charge == 0 ? 0 : 4) && lit.values().stream().allMatch(count -> count == charge),
+			where + " charge " + charge + " : voyants allumés par flanc " + lit);
+	}
+
+	/** Quads émissifs de la batterie chargée, quel que soit le niveau : la part allumée du compteur grandit, son nombre de faces non. */
+	private static final int METER_QUADS = 20;
+	/** Batterie avancée : quads émissifs d'une case de la couche du bas (indice : charge 0 à 3). */
+	private static final int[] ADVANCED_LOWER = {0, 5, 8, 8};
 
 	private static List<BakedQuad> quads(BlockStateModel model) {
 		List<BlockStateModelPart> parts = new ArrayList<>();

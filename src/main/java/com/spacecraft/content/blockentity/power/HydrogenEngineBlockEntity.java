@@ -45,7 +45,7 @@ public class HydrogenEngineBlockEntity extends SEBlockEntity implements PowerPro
 		double space = definition().bufferLitres() - buffer;
 		ConveyorNetwork network = context.grid().conveyorNetwork(gridPos());
 		if (space > 1.0E-9 && network != null) {
-			double taken = network.gas().extract(GasType.HYDROGEN, Math.min(space, definition().fillPerTick()));
+			double taken = network.gasFor(this).extract(GasType.HYDROGEN, Math.min(space, definition().fillPerTick()));
 			if (taken > 0.0) {
 				buffer += taken;
 				setChanged();

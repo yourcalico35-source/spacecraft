@@ -11,8 +11,10 @@ import java.util.List;
 import java.util.Random;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.component.DataComponentInitializers;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.registries.VanillaRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -205,10 +207,31 @@ class ConveyorComponentSourceTest {
 
 	/**
 	 * {@link ConveyorNetwork#simulatePush} laisse exactement ce que {@link ConveyorNetwork#push} laisse, pile après pile, sur
-	 * des réseaux tirés au hasard (piles partielles, cases filtrées, objets mélangés) ; la simulation ne modifie rien.
+	 * des réseaux tirés au hasard (piles partielles, cases filtrées, objets mélangés) ; la simulation ne modifie rien. Le dépôt groupé
+	 * ({@link ConveyorNetwork#pushAll}) laisse les mêmes restes et le même contenu, emplacement par emplacement.
 	 */
 	@Test
 	void simulatedPushMatchesRealPush() {
+		simulatedPushMatchesRealPush(1, 4, 3);
+	}
+
+	/** La même égalité pour de longues listes, sur des cargos plus grands et avec des sortes qui ne diffèrent que par leurs composants. */
+	@Test
+	void simulatedPushOfALongListMatchesRealPush() {
+		simulatedPushMatchesRealPush(16, 80, 12);
+	}
+
+	private static ItemStack randomStack(Random random, Item[] items) {
+		Item item = items[random.nextInt(items.length)];
+		ItemStack stack = new ItemStack(item, 1 + random.nextInt(item.getDefaultMaxStackSize()));
+		if (random.nextInt(4) == 0) {
+			stack.set(DataComponents.CUSTOM_NAME, Component.literal("Lot " + random.nextInt(3)));
+		}
+		return stack;
+	}
+
+	/** Listes de {@code min} à {@code max} piles, cargos de {@code size} emplacements au plus. */
+	private static void simulatedPushMatchesRealPush(int min, int max, int size) {
 		Random random = new Random(42L);
 		Item[] items = {Items.IRON_INGOT, Items.STONE, Items.ENDER_PEARL, Items.DIAMOND, Items.SNOWBALL};
 		for (int round = 0; round < 200; round++) {
@@ -222,31 +245,45 @@ class ConveyorComponentSourceTest {
 					}
 					endpoints.add(machine);
 				} else {
-					Cargo cargo = new Cargo(1 + random.nextInt(3));
+					Cargo cargo = new Cargo(1 + random.nextInt(size));
 					for (int slot = 0; slot < cargo.inventory.getContainerSize(); slot++) {
 						if (random.nextInt(3) > 0) {
-							Item item = items[random.nextInt(items.length)];
-							cargo.inventory.setItem(slot, new ItemStack(item, 1 + random.nextInt(item.getDefaultMaxStackSize())));
+							cargo.inventory.setItem(slot, randomStack(random, items));
 						}
 					}
 					endpoints.add(cargo);
 				}
 			}
 			List<ItemStack> stacks = new ArrayList<>();
-			for (int i = 0, n = 1 + random.nextInt(4); i < n; i++) {
-				Item item = items[random.nextInt(items.length)];
-				stacks.add(new ItemStack(item, 1 + random.nextInt(item.getDefaultMaxStackSize())));
+			for (int i = 0, n = min + random.nextInt(max - min + 1); i < n; i++) {
+				stacks.add(randomStack(random, items));
 			}
 			ConveyorNetwork network = new ConveyorNetwork(endpoints);
 			List<ItemStack> before = snapshot(endpoints);
+			List<ConveyorEndpoint> twins = endpoints.stream().map(ConveyorComponentSourceTest::twin).toList();
+			List<ItemStack> given = stacks.stream().map(ItemStack::copy).toList();
+			List<ItemStack> grouped = new ConveyorNetwork(twins).pushAll(stacks, null, null);
+			assertTrue(sameStacks(given, stacks), "les piles données ne changent pas (tour " + round + ")");
 			List<ItemStack> simulated = network.simulatePush(stacks, null);
 			assertTrue(sameStacks(before, snapshot(endpoints)), "la simulation ne modifie rien (tour " + round + ")");
 			for (int i = 0; i < stacks.size(); i++) {
 				ItemStack rest = network.push(stacks.get(i), null);
 				assertEquals(rest.getCount(), simulated.get(i).getCount(), "tour " + round + ", pile " + i + " : " + stacks.get(i));
 				assertTrue(rest.isEmpty() || ItemStack.isSameItemSameComponents(rest, simulated.get(i)));
+				assertTrue(ItemStack.matches(rest, grouped.get(i)), "dépôt groupé, tour " + round + ", pile " + i + " : " + grouped.get(i));
 			}
+			assertTrue(sameStacks(snapshot(endpoints), snapshot(twins)), "contenu après un dépôt groupé (tour " + round + ")");
 		}
+	}
+
+	/** Inventaire de même sorte et de même contenu. */
+	private static ConveyorEndpoint twin(ConveyorEndpoint endpoint) {
+		Container from = endpoint.conveyorInventory();
+		ConveyorEndpoint twin = endpoint instanceof IronOnly ? new IronOnly() : new Cargo(from.getContainerSize());
+		for (int slot = 0; slot < from.getContainerSize(); slot++) {
+			twin.conveyorInventory().setItem(slot, from.getItem(slot).copy());
+		}
+		return twin;
 	}
 
 	private static List<ItemStack> snapshot(List<ConveyorEndpoint> endpoints) {

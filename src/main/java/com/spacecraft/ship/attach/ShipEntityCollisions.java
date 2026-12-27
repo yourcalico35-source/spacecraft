@@ -5,8 +5,11 @@ import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.math.ShipTransform;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.UnaryOperator;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -28,13 +31,20 @@ public final class ShipEntityCollisions {
 	/** Inclinaison maximale (cosinus, ~10°) d'un vaisseau sur lequel on monte une marche depuis le monde. */
 	private static final double STEP_MAX_TILT_COS = Math.cos(Math.toRadians(10.0));
 
+	/** Allers-retours entre les coques et le monde d'un déplacement dévié ({@link #keepOutOfWorld}). */
+	private static final int MAX_DEFLECTIONS = 4;
+
 	private ShipEntityCollisions() {
 	}
 
 	/** Déplacement {@code resolved} (déjà résolu contre le monde) rogné contre les vaisseaux. Appelé par M1. */
 	public static Vec3 collide(Entity entity, Vec3 resolved) {
-		ShipManager ships = ShipManager.get(entity.level());
 		AABB box = entity.getBoundingBox();
+		return keepOutOfWorld(resolved, move -> collideWithShips(entity, box, move), move -> collideWithWorld(entity, box, move));
+	}
+
+	private static Vec3 collideWithShips(Entity entity, AABB box, Vec3 resolved) {
+		ShipManager ships = ShipManager.get(entity.level());
 		AABB swept = box.expandTowards(resolved).inflate(1.0E-7);
 		if (!ships.anyIntersecting(swept)) {
 			return resolved;
@@ -57,6 +67,60 @@ public final class ShipEntityCollisions {
 	 * sur la boîte des blocs à cette pose ; parcourt tous les vaisseaux du niveau.
 	 */
 	public static Vec3 collide(Entity entity, AABB box, Vec3 resolved, Function<ShipEntity, @Nullable ShipTransform> poses, boolean includeMoving) {
+		return keepOutOfWorld(resolved, move -> collideWithShips(entity, box, move, poses, includeMoving), move -> collideWithWorld(entity, box, move));
+	}
+
+	/**
+	 * Déplacement rogné par les coques ({@code ships}) ; dévié par l'une d'elles, il est encore jugé contre les blocs du monde
+	 * ({@code world}, docs/TRAVERSEE_DESIGN.md) : résolu contre le monde avant la coque, il en ressort tourné le long d'une coque penchée,
+	 * vers un mur que rien n'avait vérifié. Monde et coques à tour de rôle, jusqu'à ce que l'un laisse passer ce que l'autre a permis.
+	 *
+	 * <p>À tour de rôle seulement, une entité au sol contre une coque en surplomb n'y arriverait pas : la coque la rabat vers le sol, qui la
+	 * renvoie vers la coque, un peu moins à chaque fois. Chaque tour va donc droit au point qui touche les deux ({@link #edge}). Sans accord
+	 * au bout de {@link #MAX_DEFLECTIONS} tours (coincée de tous côtés), l'entité reste sur place.
+	 */
+	static Vec3 keepOutOfWorld(Vec3 resolved, UnaryOperator<Vec3> ships, UnaryOperator<Vec3> world) {
+		Vec3 allowed = resolved;
+		for (int i = 0; i < MAX_DEFLECTIONS; i++) {
+			Vec3 movement = ships.apply(allowed);
+			if (movement.equals(allowed)) {
+				return movement;
+			}
+			Vec3 byHull = movement.subtract(allowed);
+			allowed = world.apply(movement);
+			if (allowed.equals(movement)) {
+				return movement;
+			}
+			Vec3 edge = edge(movement, allowed, byHull, allowed.subtract(movement));
+			if (edge != null && edge.lengthSqr() <= resolved.lengthSqr()) {
+				allowed = world.apply(edge);
+			}
+		}
+		return Vec3.ZERO;
+	}
+
+	/**
+	 * Dévié de {@code byHull} par une coque, puis de {@code byWorld} par un bloc du monde jusqu'en {@code inWorld} : le point le plus proche
+	 * qui touche les deux faces à la fois ({@code onHull} est sur celle de la coque). Null si elles sont parallèles.
+	 */
+	private static @Nullable Vec3 edge(Vec3 onHull, Vec3 inWorld, Vec3 byHull, Vec3 byWorld) {
+		Vec3 hull = byHull.normalize();
+		Vec3 world = byWorld.normalize();
+		double facing = hull.dot(world);
+		double open = 1.0 - facing * facing;
+		if (open < 1.0E-6) {
+			return null;
+		}
+		// Le long de la face du monde, jusqu'à celle de la coque.
+		return inWorld.add(hull.subtract(world.scale(facing)).scale(onHull.subtract(inWorld).dot(hull) / open));
+	}
+
+	private static Vec3 collideWithWorld(Entity entity, AABB box, Vec3 movement) {
+		return Entity.collideBoundingBox(entity, movement, box, entity.level(), List.of());
+	}
+
+	private static Vec3 collideWithShips(Entity entity, AABB box, Vec3 resolved, Function<ShipEntity, @Nullable ShipTransform> poses,
+		boolean includeMoving) {
 		ShipManager ships = ShipManager.get(entity.level());
 		AABB swept = box.expandTowards(resolved).inflate(1.0E-7);
 		Vec3 movement = resolved;
@@ -90,8 +154,15 @@ public final class ShipEntityCollisions {
 	 * une coque basse en mouvement (Maj relâchée, coque qui part, descente de monture), il y était écrasé. Côté serveur, depuis le
 	 * treizième passage (M-12.1), aussi les vaisseaux en mouvement dont la boîte courante a quitté la sienne mais que son client voit
 	 * encore sur lui ({@link HullGuard#shipsAround}, la phase large de l'écrasement).
+	 *
+	 * <p>Debout, il flotte (vol, apesanteur) et n'est pas coincé : jamais, une coque qui le touche le pousse. Baissé devant la porte d'un
+	 * vaisseau penché qui avance à peine, il ne se relevait plus et n'y entrait pas (P3_DESIGN §21).
 	 */
 	public static boolean poseBlocked(Player player, float width, float height) {
+		return hullsBlock(player, width, height) && !(player.getPose() == Pose.STANDING && floats(player));
+	}
+
+	private static boolean hullsBlock(Player player, float width, float height) {
 		AABB box = AttachFrames.box(width, height, player.position()).deflate(AttachSettings.contactSlack);
 		ShipManager ships = ShipManager.get(player.level());
 		if (ships.size() == 0) {
@@ -119,6 +190,14 @@ public final class ShipEntityCollisions {
 		return false;
 	}
 
+	private static boolean floats(Player player) {
+		if (player instanceof ServerPlayer server) {
+			return HullGuard.floats(server);
+		}
+		Predicate<Player> client = AttachmentHooks.clientFloats;
+		return client != null && client.test(player);
+	}
+
 	private static Vec3 collideWithShip(Entity entity, ShipEntity ship, ShipTransform pose, AABB box, Vec3 movement) {
 		AABB localBox = pose.toLocalAabb(box);
 		Vec3 localMove = pose.toLocalDir(movement);
@@ -139,10 +218,16 @@ public final class ShipEntityCollisions {
 				listener.onShipContact(entity, ship);
 			}
 		}
-		if (result.movement().equals(localMove)) {
+		return inWorld(pose, movement, localMove, result.movement());
+	}
+
+	/** Déplacement monde d'un pas voulu {@code movement} ({@code localMove} dans le repère du vaisseau), rogné par lui en {@code allowed}. */
+	static Vec3 inWorld(ShipTransform pose, Vec3 movement, Vec3 localMove, Vec3 allowed) {
+		if (allowed.equals(localMove)) {
 			// Aucune collision : on rend le déplacement d'origine tel quel (pas d'arrondi des rotations).
 			return movement;
 		}
+		Vec3 world = pose.toWorldDir(allowed);
 		// Les composantes non rognées gardent leur valeur exacte : vanilla compare au bit près (collision verticale).
 		return new Vec3(snap(world.x, movement.x), snap(world.y, movement.y), snap(world.z, movement.z));
 	}

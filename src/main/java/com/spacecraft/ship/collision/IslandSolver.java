@@ -627,9 +627,18 @@ public final class IslandSolver {
 		for (int i = 0; i < pair.count && !overlapping; i++) {
 			overlapping = pair.contact(i).separation < -ContactSolver.OVERLAP_DEPTH;
 		}
+		boolean pushes = ShipPushes.wanted();
+		double px = 0.0;
+		double py = 0.0;
+		double pz = 0.0;
 		for (int i = 0; i < pair.count; i++) {
 			PairContact c = pair.contact(i);
 			if (c.lambdaN > 0.0) {
+				if (pushes) {
+					px += c.lambdaN * c.nx + c.lambdaT1 * c.t1x + c.lambdaT2 * c.t2x;
+					py += c.lambdaN * c.ny + c.lambdaT1 * c.t1y + c.lambdaT2 * c.t2y;
+					pz += c.lambdaN * c.nz + c.lambdaT1 * c.t1z + c.lambdaT2 * c.t2z;
+				}
 				a.pairSupported = true;
 				b.pairSupported = true;
 				a.shipContact = true;
@@ -662,6 +671,14 @@ public final class IslandSolver {
 				if (impact || b.collision.impacts.containsKey(keyB)) {
 					b.collision.addShipImpulse(a.uuid, c.lambdaN);
 				}
+			}
+		}
+		if (px != 0.0 || py != 0.0 || pz != 0.0) {
+			if (a.dynamic && b.uuid != null) {
+				a.collision.addPush(b.uuid, px, py, pz);
+			}
+			if (b.dynamic && a.uuid != null) {
+				b.collision.addPush(a.uuid, -px, -py, -pz);
 			}
 		}
 		pair.cache.finishSubstep(pair.count, h);

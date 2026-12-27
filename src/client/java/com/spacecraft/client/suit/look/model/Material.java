@@ -11,6 +11,8 @@ public enum Material {
 	METAL(0xA4ACB5),
 	/** Voyants et lampes : couleur choisie, visibles dans le noir. */
 	GLOW(0),
+	/** Yeux du casque repliable : la couleur de la visière, ou rouges si elle est transparente ; visibles dans le noir. */
+	EYES(0),
 	/** Flamme de propulseur : couleur des voyants, s'efface vers le bas. */
 	FLAME(0),
 	/** Vitre du casque. */
@@ -29,6 +31,11 @@ public enum Material {
 
 	/** Une seule teinte unie : toutes ses faces partagent le même carreau de l'atlas. */
 	boolean plain() {
-		return this == GLOW || this == FLAME;
+		return this == GLOW || this == EYES || this == FLAME;
+	}
+
+	/** Éclaire d'elle-même : la lumière du monde n'y change rien. */
+	public boolean shines() {
+		return this == GLOW || this == EYES;
 	}
 }

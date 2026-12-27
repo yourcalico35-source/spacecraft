@@ -1,5 +1,6 @@
 package com.spacecraft.client;
 
+import com.spacecraft.client.screen.LargeCargoScreen;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.camera.CameraHalo;
 import com.spacecraft.client.camera.OrbitCamera;
@@ -9,6 +10,7 @@ import com.spacecraft.client.construction.ConstructionClient;
 import com.spacecraft.client.construction.ConstructionGhostRenderer;
 import com.spacecraft.client.construction.ConstructionHud;
 import com.spacecraft.client.construction.ConstructionShortcutItemModel;
+import com.spacecraft.client.forcefield.ForceFieldClient;
 import com.spacecraft.client.gps.ClientGps;
 import com.spacecraft.client.gps.ClientPersonalGps;
 import com.spacecraft.client.group.ClientGroup;
@@ -26,6 +28,7 @@ import com.spacecraft.client.logic.BlockConfigScreen;
 import com.spacecraft.client.logic.ClientBlockScreens;
 import com.spacecraft.client.logic.ClientLogic;
 import com.spacecraft.client.logic.ClientPrograms;
+import com.spacecraft.client.logic.screen.ClientScreens;
 import com.spacecraft.client.network.ClientGridInfo;
 import com.spacecraft.client.network.ClientLatencySimulator;
 import com.spacecraft.client.network.ClientShipNetworking;
@@ -67,6 +70,7 @@ import com.spacecraft.client.screen.MachineScreen;
 import com.spacecraft.client.screen.MedicalRoomScreen;
 import com.spacecraft.client.screen.ReactorScreen;
 import com.spacecraft.client.screen.TransmitterScreen;
+import com.spacecraft.client.shield.ShieldClient;
 import com.spacecraft.client.ship.ClientAttachment;
 import com.spacecraft.client.ship.ClientDocking;
 import com.spacecraft.client.ship.ClientJoints;
@@ -76,15 +80,18 @@ import com.spacecraft.client.ship.ClientThrust;
 import com.spacecraft.client.render.ship.ThrusterEffects;
 import com.spacecraft.client.ship.ClientShipState;
 import com.spacecraft.client.ship.ClientShipTopology;
+import com.spacecraft.client.ship.EjectedItems;
 import com.spacecraft.client.ship.RemoteAttachments;
 import com.spacecraft.client.ship.ShipBreakController;
 import com.spacecraft.client.sound.JetpackSoundInstance;
+import com.spacecraft.client.sound.ShutterSounds;
 import com.spacecraft.client.sound.ThrusterSounds;
 import com.spacecraft.client.space.ClientEarth;
 import com.spacecraft.client.space.ghost.ClientGhosts;
 import com.spacecraft.client.suit.ClientMotion;
 import com.spacecraft.client.suit.ClientSuit;
 import com.spacecraft.client.suit.FreeOrientation;
+import com.spacecraft.client.suit.JetpackPose;
 import com.spacecraft.client.suit.RemoteBodyOrientations;
 import com.spacecraft.client.suit.ZeroGravityDrift;
 import com.spacecraft.client.suit.look.ClientSuitLooks;
@@ -96,6 +103,7 @@ import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.registry.ModEntities;
 import com.spacecraft.registry.ModMenus;
 import com.spacecraft.space.gravity.ArtificialGravityIndex;
+import com.spacecraft.space.orbit.OrbitSettings;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.model.loading.v1.UnbakedModelDeserializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
@@ -130,6 +138,7 @@ public class SpaceCraftClient implements ClientModInitializer {
 		MenuScreens.register(ModMenus.SURVIVAL_KIT, MachineScreen::new);
 		MenuScreens.register(ModMenus.REFINERY, MachineScreen::new);
 		MenuScreens.register(ModMenus.ASSEMBLER, MachineScreen::new);
+		MenuScreens.register(ModMenus.LARGE_CARGO, LargeCargoScreen::new);
 		MenuScreens.register(ModMenus.BATTERY, BatteryScreen::new);
 		MenuScreens.register(ModMenus.CONVEYOR_SORTER, ConveyorSorterScreen::new);
 		MenuScreens.register(ModMenus.OXYGEN_HYDROGEN_GENERATOR, GasGeneratorScreen::new);
@@ -226,6 +235,8 @@ public class SpaceCraftClient implements ClientModInitializer {
 		FreeOrientation.initialize();
 		ClientTickEvents.END_CLIENT_TICK.register(FreeOrientation::tick);
 		RemoteBodyOrientations.initialize();
+		// Pose de vol au jetpack, avec ou sans tenue (SUIT_LOOK_DESIGN §5) : oubli des joueurs partis.
+		JetpackPose.initialize();
 		// Données de rendu du monde (vaisseau porteur, orientation libre) réservées à l'extraction du niveau (pas la poupée
 		// de l'inventaire) ; la touche I ferme aussi les écrans de conteneur.
 		LevelEntityExtraction.initialize();
@@ -234,6 +245,8 @@ public class SpaceCraftClient implements ClientModInitializer {
 		InventoryTabs.initialize();
 		// Plans à l'hôtel des ventes (P9_DESIGN §9.9) : aperçu 3D d'un plan dans un panneau à droite des écrans de conteneur.
 		com.spacecraft.client.preview.BlueprintPreviewClient.initialize();
+		// Conteneurs cargo du même réseau, dans un panneau à gauche de l'écran de l'un d'eux.
+		com.spacecraft.client.linked.LinkedContainersClient.initialize();
 		net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry.register(
 			context -> new com.spacecraft.client.preview.BlueprintPreviewPipRenderer());
 		ClientGroup.initialize();
@@ -266,6 +279,10 @@ public class SpaceCraftClient implements ClientModInitializer {
 		ClientThrust.initialize();
 		// Sons des propulseurs (THRUSTER_SOUNDS_DESIGN) : nettoyage aux connexions et changements de niveau ; tick après ClientThrust.
 		ThrusterSounds.initialize();
+		// Porte de hangar à caisson : départ, course et arrivée enchaînés d'après l'annonce du serveur.
+		ShutterSounds.initialize();
+		// Connecteur en mode Éjecter : quelques objets sortent du port, chez le client seulement.
+		EjectedItems.initialize();
 		// Panaches (ionique, hydrogène), hélices tournantes (atmosphérique), masque de profondeur rendu après la passe translucide.
 		ThrusterEffects.initialize();
 		// Logique (P9, lot 2) : écrans des blocs logiques, terminal de grille (K), barre d'outils des postes (HUD, chiffres).
@@ -281,8 +298,13 @@ public class SpaceCraftClient implements ClientModInitializer {
 		ShipPartRenderers.register(new WheelPartRenderer());
 		// Bloc programmable (P9, lot 6) : éditeur de programme, source reçue du serveur.
 		ClientPrograms.initialize();
+		// Écrans des programmes (SCREENS_DESIGN) : pages reçues, texte dessiné dans le monde et à bord.
+		ClientScreens.initialize();
 		// Armes (P9, lot 4) : traceurs, têtes de tourelle (monde et à bord), missiles.
 		ClientWeapons.initialize();
+		// Bouclier et champs de force (SHIELD_FIELD_DESIGN) : coque et cœur des générateurs, voiles et passages.
+		ShieldClient.initialize();
+		ForceFieldClient.initialize();
 		// Pluie et neige sous les vaisseaux (M19, M20) : listes oubliées à la déconnexion et au changement de niveau.
 		ClientRainShelter.initialize();
 		// Espace III (P6c, étapes 7 à 9) : Terre reçue du serveur (disposition, carte), ciel de l'espace (Soleil et Terre : relevé
@@ -297,6 +319,9 @@ public class SpaceCraftClient implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (client.level == null) {
 				GalaxySky.release();
+			} else if (client.player != null && client.player.getY() > OrbitSettings.toSpaceY() - EarthTextures.SUN_LEAD) {
+				// Soleil dessiné d'avance (fil de fond) pendant la montée ; à une arrivée soudaine, le ciel de l'espace le demande lui-même.
+				EarthTextures.prepareSun();
 			}
 		});
 		ClientLifecycleEvents.CLIENT_STOPPING.register(client -> GalaxySky.release());

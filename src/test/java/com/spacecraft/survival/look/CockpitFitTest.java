@@ -23,7 +23,7 @@ class CockpitFitTest {
 	private static List<Quad> quads(SuitSlot slot, int model) {
 		PieceModel piece = SuitModels.get(slot, model);
 		List<Quad> quads = new ArrayList<>();
-		for (PieceModel.Part part : List.of(piece.fixed(), piece.moving())) {
+		for (PieceModel.Part part : List.of(piece.fixed(), piece.moving(), piece.folding().formed())) {
 			quads.addAll(part.solid());
 			quads.addAll(part.glass());
 		}

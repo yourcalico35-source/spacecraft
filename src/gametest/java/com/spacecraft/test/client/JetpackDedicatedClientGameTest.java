@@ -96,6 +96,7 @@ public class JetpackDedicatedClientGameTest implements FabricClientGameTest {
 				JetpackShipScenario.run(context, server, () -> connection.waitForChunksRender(), "jetpack_dedie");
 				context.waitTicks(20);
 				assertConnected(context);
+				DriftWitness.assertHonest(server, "jetpack");
 				// Une seule téléportation attendue : celle du scénario (devant le hangar).
 				int shipTeleports = teleports(server) - teleports;
 				int shipCorrections = server.computeOnServer(s -> ServerShipAttachments.session(player(s)).corrections) - corrections;

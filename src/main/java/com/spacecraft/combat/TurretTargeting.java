@@ -1,5 +1,6 @@
 package com.spacecraft.combat;
 
+import com.spacecraft.grid.GridContext;
 import com.spacecraft.registry.ModTags;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
@@ -9,10 +10,12 @@ import java.util.Comparator;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiPredicate;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -22,30 +25,35 @@ import org.jspecify.annotations.Nullable;
  * <ul>
  *   <li><b>Candidats</b> : entités vivantes dans la boîte de portée de la tourelle (requête spatiale par recherche, étalée
  *       toutes les {@link WeaponSettings#turretSearchInterval} ticks ; revue finale : plus de parcours de toutes les entités
- *       du niveau ; vanilla ne visite que les sections d'entités existantes de la boîte), filtrées dès la requête (monstres, et
- *       joueurs seulement si la tourelle et le serveur le permettent : les animaux d'un élevage ne sont même pas gardés), hors
- *       tag {@code spacecraft:turret_ignores} ; vaisseaux du niveau.</li>
- *   <li><b>Filtres</b> : monstres ({@link Enemy}) toujours ; joueurs si le serveur le permet
+ *       du niveau ; vanilla ne visite que les sections d'entités existantes de la boîte), filtrées dès la requête (monstres si la
+ *       tourelle les vise, et joueurs seulement si la tourelle et le serveur le permettent : les animaux d'un élevage ne sont même pas
+ *       gardés ; monstres coupés, aucune créature n'est parcourue), hors tag {@code spacecraft:turret_ignores} ; vaisseaux du niveau.</li>
+ *   <li><b>Filtres</b> : monstres ({@link Enemy}) si la tourelle les vise (« Viser les mobs », par défaut) ; joueurs si le serveur le permet
  *       ({@link WeaponSettings#turretsTargetPlayers}) et la tourelle aussi, hors équipage, en survie ou aventure, et blessables
  *       ({@link WeaponRules#mayHurt} : règle {@code pvp}) ; vaisseaux de même, avec un propriétaire non allié et des blocs
  *       que les règles laissent abîmer ({@link WeaponRules#mayDamageShip}).</li>
  *   <li><b>Ligne de vue</b> ({@link #lineOfSight}) : monde sans chargement, et aucun bloc de vaisseau entre la bouche et la
  *       cible, ceux de sa propre construction compris (une tourelle ne tire pas à travers sa coque).</li>
- *   <li><b>Tangage</b> ({@link #reachable}) : une cible plus basse que la butée de la tête ({@link TurretAim#MIN_PITCH}, moins la
- *       tolérance de tir) n'est ni retenue ni gardée, et ne coûte pas de ligne de vue : sinon, un monstre au sol sous une
- *       tourelle perchée, visible mais hors d'atteinte, la tenait en visée à jamais sans tir, devant toute autre cible. Jugé sur
- *       la position de la cible, pas sur le point visé : une forte anticipation vers le bas peut encore laisser la tête en butée
- *       le temps que dure la géométrie.</li>
- *   <li>La plus proche visible l'emporte, dans l'ordre d'un balayage : candidats triés par distance (puis identifiant d'entité,
- *       pour un ordre total), règles évaluées dans cet ordre jusqu'à la cible retenue, au plus {@value #MAX_SIGHT_CHECKS} lignes
- *       de vue par recherche.</li>
+ *   <li><b>Point visé et tangage</b> ({@link #aimPoint}) : le centre de la cible ; s'il est sous le tir le plus bas de la tourelle
+ *       ({@link TurretBlockEntity#lowestPitch} : butée basse moins la tolérance de tir), le point où ce tir traverse la boîte de
+ *       l'entité (petit monstre collé au socle). Une cible qu'il manque n'est pas retenue, et ne coûte pas de ligne de vue : sinon, un
+ *       monstre au sol sous une tourelle perchée, visible mais hors d'atteinte, la tenait en visée à jamais sans tir, devant toute autre
+ *       cible. Jugé là où est la cible, puis là où le tir la rejoindrait ({@link TurretBlockEntity#drift}), le corps entier déplacé : un
+ *       monstre qui approche se vise plus haut, tant que son corps dépasse.</li>
+ *   <li><b>Rang</b> ({@link Reach}) : une cible dont le centre est au-dessus de la butée passe toujours devant celle dont seul le haut du
+ *       corps dépasse, et toutes deux devant celle que le tir manquerait. Suivie, la première n'est jamais quittée pour une autre ; les
+ *       suivantes le sont à la recherche qui trouve mieux. Seule, une cible trop basse reste suivie, la tête prête à tirer.</li>
+ *   <li>À rang égal, la plus proche visible l'emporte, dans l'ordre d'un balayage : candidats triés par distance (puis identifiant d'entité,
+ *       pour un ordre total), règles évaluées dans cet ordre jusqu'à la cible retenue ; au plus {@value #MAX_SIGHT_CHECKS} cibles
+ *       dont la vue est vérifiée par recherche. Chacune coûte une ligne de vue ; pour la tourelle lance-missiles de 3 × 3 × 3 cases,
+ *       deux d'ordinaire (l'axe, un tube) et sept au plus, quand l'axe voit la cible et que ses tubes sont bouchés.</li>
  *   <li><b>Cibles masquées</b> ({@link SightMemory}, une par tourelle) : une cible trouvée masquée n'a plus de ligne de vue avant
  *       {@code turretSearchInterval · max(1, d / }{@value #SIGHT_RECHECK_DISTANCE}{@code )} ticks (une ligne de vue coûte en
  *       proportion de sa longueur : le coût amorti d'une cible masquée ne dépend plus de sa distance). Jusqu'à 200 m, rien ne
  *       change (revérifiée à chaque recherche) ; à 900 m, toutes les 45 ticks, le temps de vol d'une balle ; à 2 000 m (tourelle
  *       lance-missiles), toutes les 100 ticks, la moitié du temps de vol d'un missile. Une cible ainsi
- *       écartée ne compte pas dans les {@value #MAX_SIGHT_CHECKS} lignes de vue : la recherche suivante regarde plus loin.</li>
- *   <li><b>Reprise</b> : une recherche à court de lignes de vue retient la dernière vérifiée (distance, identifiant), et la
+ *       écartée ne compte pas dans les {@value #MAX_SIGHT_CHECKS} cibles vérifiées : la recherche suivante regarde plus loin.</li>
+ *   <li><b>Reprise</b> : une recherche qui a vérifié toutes les cibles permises retient la dernière vérifiée (distance, identifiant), et la
  *       suivante reprend juste après (puis revient au début) : une cible visible derrière n'importe quel nombre de cibles
  *       masquées plus proches est trouvée en au plus {@code ⌈masquées / }{@value #MAX_SIGHT_CHECKS}{@code ⌉ + 1} recherches.
  *       Sans elle, les premières masquées redevenaient vérifiables avant que les recherches n'aient dépassé les quelques
@@ -54,8 +62,8 @@ import org.jspecify.annotations.Nullable;
  *       recherches). Une reprise plus vieille que deux intervalles de recherche (tourelle arrêtée, sans énergie) est oubliée.</li>
  *   <li><b>Coût</b> (tourelle réglée à 1 000 m, GameTest {@code TurretRangeGameTests#searchCostAt1000m}, 302 entités vivantes
  *       et 6 vaisseaux chargés jusqu'à 900 m, toutes les cibles masquées ; P9_DESIGN §8.12) : une ligne de vue de 900 m à travers
- *       des chunks chargés coûte 0,04 à 0,06 ms ; une recherche sans mémoire, de 0,01 ms (aucune cible admise) à 0,1 à 0,2 ms
- *       (6 lignes de vue de 900 m) ; 20 tourelles à 1 000 m dans ce pire cas, 0,02 à 0,14 ms par tick (médiane ; 0,41 ms sans la
+ *       des chunks chargés coûte 0,02 à 0,04 ms ; une recherche sans mémoire, de 0,01 ms (aucune cible admise) à 0,1 à 0,2 ms
+ *       (6 lignes de vue de 900 m) ; 20 tourelles à 1 000 m dans ce pire cas, 0,04 à 0,19 ms par tick (médiane ; 0,41 ms sans la
  *       mémoire des cibles masquées). La recherche garde sa cadence : la mémoire suffit.</li>
  *   <li><b>Limite</b> : rien n'est chargé, ni pour la recherche ni pour la ligne de vue. Une cible hors des chunks chargés côté
  *       serveur (distance de vue autour des joueurs, tickets des vaisseaux en vol) est introuvable, et une cible dont la ligne de
@@ -124,6 +132,8 @@ public final class TurretTargeting {
 
 		boolean alive();
 
+		Level level();
+
 		/** Vaisseau visé (ligne de vue : ses blocs ne masquent pas la cible), ou null. */
 		@Nullable ShipEntity ship();
 	}
@@ -142,6 +152,11 @@ public final class TurretTargeting {
 		@Override
 		public boolean alive() {
 			return entity.isAlive() && !entity.isRemoved();
+		}
+
+		@Override
+		public Level level() {
+			return entity.level();
 		}
 
 		@Override
@@ -165,6 +180,11 @@ public final class TurretTargeting {
 		public boolean alive() {
 			return !ship.isRemoved() && !ship.getStorage().isEmpty();
 		}
+
+		@Override
+		public Level level() {
+			return ship.level();
+		}
 	}
 
 	private TurretTargeting() {
@@ -185,37 +205,75 @@ public final class TurretTargeting {
 
 	/**
 	 * Entités vivantes qu'une tourelle peut viser dans la boîte de portée du pivot : requête spatiale bornée à cette boîte
-	 * (revue finale : jamais toutes les entités du niveau), filtrée dès la requête (monstres ; joueurs si {@code players}),
-	 * hors tag {@code spacecraft:turret_ignores}.
+	 * (revue finale : jamais toutes les entités du niveau), filtrée dès la requête (monstres si {@code mobs} ; joueurs si
+	 * {@code players}), hors tag {@code spacecraft:turret_ignores}. Sans les monstres, les sections d'entités ne donnent que leurs joueurs ;
+	 * sans les uns ni les autres, aucune requête.
 	 */
-	private static List<LivingEntity> candidates(ServerLevel level, Vec3 pivot, double range, boolean players) {
-		return level.getEntitiesOfClass(LivingEntity.class, new AABB(pivot, pivot).inflate(range),
-			living -> (living instanceof Enemy || players && living instanceof Player) && living.isAlive() && !living.isSpectator()
+	private static List<? extends LivingEntity> candidates(ServerLevel level, Vec3 pivot, double range, boolean mobs, boolean players) {
+		if (!mobs && !players) {
+			return List.of();
+		}
+		Class<? extends LivingEntity> searched = mobs ? LivingEntity.class : Player.class;
+		return level.getEntitiesOfClass(searched, new AABB(pivot, pivot).inflate(range),
+			living -> (mobs && living instanceof Enemy || players && living instanceof Player) && living.isAlive() && !living.isSpectator()
 				&& !living.is(ModTags.TURRET_IGNORES));
 	}
 
 	/**
-	 * La tête peut-elle viser {@code position} depuis le pivot {@code pivot} ({@code up} : haut de la monture, monde, unitaire) ?
-	 * Tangage d'au moins {@link TurretAim#MIN_PITCH} moins la tolérance de tir (canon en butée, l'écart reste sous la
-	 * tolérance : elle tire encore, comme avant ce filtre) ; le lacet est libre.
+	 * Point (monde) que la tourelle peut viser sur {@code target} depuis le pivot {@code pivot} ({@code up} : haut de la monture, monde,
+	 * unitaire), ou null : son centre, ou ce que le tir le plus bas ({@link TurretBlockEntity#lowestPitch}) traverse de la boîte de
+	 * l'entité, à la marge d'impact près ({@link TurretAim#aimPoint}). Un vaisseau n'est visé qu'en son centre. Le lacet est libre.
+	 * {@code drift} : déplacement de la cible d'ici là ({@link TurretBlockEntity#drift} : où le tir la rejoint ; nul : où elle est).
 	 */
-	static boolean reachable(TurretBlockEntity turret, Vec3 pivot, Vec3 up, Vec3 position) {
-		Vec3 dir = position.subtract(pivot);
-		double length = dir.length();
-		if (length < 1.0e-6) {
-			return true;
-		}
-		double lowest = TurretAim.MIN_PITCH - Math.toRadians(turret.profile().fireToleranceDegrees());
-		return dir.dot(up) >= Math.sin(lowest) * length;
+	static @Nullable Vec3 aimPoint(TurretBlockEntity turret, Vec3 pivot, Vec3 up, Target target, Vec3 drift) {
+		AABB box = target instanceof EntityTarget entity ? entity.entity().getBoundingBox().inflate(BulletSystem.HIT_MARGIN).move(drift) : null;
+		return TurretAim.aimPoint(pivot, up, turret.lowestPitch(), target.position().add(drift), box);
+	}
+
+	/** Ce que le tir peut d'une cible, du mieux au pire. */
+	enum Reach {
+		/** La toucher, son centre au-dessus de la butée. */
+		CENTER,
+		/** Toucher le haut de son corps : son centre est sous la butée. */
+		BODY,
+		/** Rien : il la rejoindrait trop bas. La tête la suit. */
+		NONE
 	}
 
 	/**
-	 * La cible est-elle encore admise par les filtres (vivante, à portée, tangage atteignable, règles) ? Sans ligne de vue.
+	 * {@code own}, {@code velocity} : vitesses de la cible et de la tourelle (monde, m/s). La vitesse verticale d'une entité soumise à la
+	 * gravité n'est pas prolongée : sa chute s'arrête au sol, et un monstre qui saute ou descend une marche ne passe pas sous la butée pour
+	 * autant.
+	 */
+	static Reach reach(TurretBlockEntity turret, Vec3 pivot, Vec3 up, Target target, Vec3 own, Vec3 velocity) {
+		if (target instanceof EntityTarget entity && !entity.entity().isNoGravity()) {
+			own = new Vec3(own.x, 0.0, own.z);
+		}
+		if (aimPoint(turret, pivot, up, target, turret.drift(pivot, own.subtract(velocity), target)) == null) {
+			return Reach.NONE;
+		}
+		return TurretAim.aimPoint(pivot, up, turret.lowestPitch(), target.position(), null) == null ? Reach.BODY : Reach.CENTER;
+	}
+
+	/**
+	 * La cible est-elle admise ({@link #allowed}), et assez haute là où elle est pour que la tourelle la vise ? Sans ligne de vue.
 	 * {@code up} : haut de la monture (monde, unitaire).
 	 */
 	public static boolean stillValid(ServerLevel level, TurretBlockEntity turret, Shooter shooter, Vec3 pivot, Vec3 up, Target target) {
-		if (!target.alive() || target.position().distanceToSqr(pivot) > turret.range() * turret.range()
-			|| !reachable(turret, pivot, up, target.position())) {
+		return aimPoint(turret, pivot, up, target, Vec3.ZERO) != null && allowed(level, turret, shooter, pivot, target);
+	}
+
+	/**
+	 * Carré de la distance qui compte pour la portée, la même pour prendre une cible et pour la garder : au centre d'une entité, à la coque
+	 * d'un vaisseau.
+	 */
+	private static double distanceSqr(Target target, Vec3 pivot) {
+		return target instanceof ShipTarget ship ? ship.ship().getWorldBounds().distanceToSqr(pivot) : target.position().distanceToSqr(pivot);
+	}
+
+	/** Vivante, dans le niveau de la tourelle, à portée, admise par les filtres et les règles. */
+	static boolean allowed(ServerLevel level, TurretBlockEntity turret, Shooter shooter, Vec3 pivot, Target target) {
+		if (!target.alive() || target.level() != level || distanceSqr(target, pivot) > turret.range() * turret.range()) {
 			return false;
 		}
 		return switch (target) {
@@ -230,7 +288,7 @@ public final class TurretTargeting {
 			return WeaponSettings.turretsTargetPlayers && turret.targetsPlayers() && !player.isCreative() && !player.isSpectator()
 				&& !shooter.isCrew(player) && WeaponRules.mayHurt(level, shooter, player);
 		}
-		return entity instanceof Enemy && WeaponRules.mayHurt(level, shooter, entity);
+		return entity instanceof Enemy && turret.targetsMobs() && WeaponRules.mayHurt(level, shooter, entity);
 	}
 
 	private static boolean admitsShip(ServerLevel level, TurretBlockEntity turret, Shooter shooter, ShipEntity ship) {
@@ -241,10 +299,24 @@ public final class TurretTargeting {
 	/**
 	 * Cible la plus proche visible depuis la bouche {@code muzzle} (pivot {@code pivot}, haut de la monture {@code up} : monde,
 	 * unitaire), ou null : candidats à portée triés par distance, puis tangage, règles (filtres, équipage, protections) et ligne
-	 * de vue dans cet ordre, au plus {@value #MAX_SIGHT_CHECKS} lignes de vue, à partir de la reprise laissée par la recherche
-	 * précédente quand elle en a manqué (la plus proche visible après la reprise, puis depuis le début).
+	 * de vue dans cet ordre, au plus {@value #MAX_SIGHT_CHECKS} cibles vérifiées, à partir de la reprise laissée par la recherche
+	 * précédente quand elle s'est arrêtée là (la plus proche visible après la reprise, puis depuis le début). Une cible dont le
+	 * centre est sous la butée passe après toutes les autres, une que le tir manquerait en dernier ({@link Reach}).
 	 */
 	public static @Nullable Target find(ServerLevel level, TurretBlockEntity turret, Shooter shooter, Vec3 pivot, Vec3 up, Vec3 muzzle) {
+		GridContext context = turret.gridContext();
+		Vec3 velocity = context == null ? Vec3.ZERO : WeaponGeometry.pointVelocity(context, turret.pivot());
+		return find(level, turret, shooter, pivot, up, velocity, (target, point) -> lineOfSight(level, muzzle, point, target.ship()), null, Reach.NONE);
+	}
+
+	/**
+	 * Comme {@link #find(ServerLevel, TurretBlockEntity, Shooter, Vec3, Vec3, Vec3)}, la tourelle allant à {@code velocity} (monde, m/s) et la
+	 * vue d'une cible, au point d'elle que le tir viserait, étant jugée par {@code sight}. {@code except} : cible déjà suivie, laissée de
+	 * côté. {@code worst} : le pire qu'une cible rendue puisse être ; {@link Reach#NONE}, à défaut d'une cible à tirer, la plus proche en
+	 * vue que la tête peut suivre en attendant.
+	 */
+	static @Nullable Target find(ServerLevel level, TurretBlockEntity turret, Shooter shooter, Vec3 pivot, Vec3 up, Vec3 velocity,
+		BiPredicate<Target, Vec3> sight, @Nullable Target except, Reach worst) {
 		long now = level.getGameTime();
 		SightMemory memory = turret.sightMemory();
 		memory.prune(now);
@@ -252,18 +324,20 @@ public final class TurretTargeting {
 		double range2 = range * range;
 		boolean players = WeaponSettings.turretsTargetPlayers && turret.targetsPlayers();
 		List<Candidate> found = new ArrayList<>();
-		for (LivingEntity entity : candidates(level, pivot, range, players)) {
-			double d2 = entity.getBoundingBox().getCenter().distanceToSqr(pivot);
+		for (LivingEntity entity : candidates(level, pivot, range, turret.targetsMobs(), players)) {
+			Target target = new EntityTarget(entity);
+			double d2 = distanceSqr(target, pivot);
 			if (d2 <= range2) {
-				found.add(new Candidate(new EntityTarget(entity), d2, entity.getId()));
+				found.add(new Candidate(target, d2, entity.getId()));
 			}
 		}
 		if (WeaponSettings.turretsTargetShips && turret.targetsShips()) {
 			for (ShipEntity ship : ShipManager.get(level).ships()) {
 				if (!ship.isRemoved()) {
-					double d2 = ship.getWorldBounds().distanceToSqr(pivot);
+					Target target = new ShipTarget(ship);
+					double d2 = distanceSqr(target, pivot);
 					if (d2 <= range2) {
-						found.add(new Candidate(new ShipTarget(ship), d2, ship.getId()));
+						found.add(new Candidate(target, d2, ship.getId()));
 					}
 				}
 			}
@@ -287,31 +361,55 @@ public final class TurretTargeting {
 		}
 		int checks = 0;
 		Candidate lastChecked = null;
+		Target body = null;
+		Candidate waiting = null;
 		for (int i = 0; i < found.size(); i++) {
 			Candidate candidate = found.get((start + i) % found.size());
 			Target target = candidate.target();
+			Object key = key(target);
+			if (target.equals(except) || memory.masked(key, now)) {
+				continue;
+			}
 			// Tangage d'abord (calcul seul), puis règles, évaluées seulement jusqu'à la cible retenue (souvent l'une des premières).
-			if (!reachable(turret, pivot, up, target.position())) {
+			Vec3 at = aimPoint(turret, pivot, up, target, Vec3.ZERO);
+			if (at == null) {
+				continue;
+			}
+			Reach reach = reach(turret, pivot, up, target, target.velocity(), velocity);
+			if (reach.compareTo(worst) > 0 || reach != Reach.CENTER && body != null || reach == Reach.NONE && waiting != null) {
 				continue;
 			}
 			boolean admitted = switch (target) {
 				case EntityTarget entity -> admits(level, turret, shooter, entity.entity());
 				case ShipTarget ship -> admitsShip(level, turret, shooter, ship.ship());
 			};
-			Object key = key(target);
-			if (!admitted || memory.masked(key, now)) {
+			if (!admitted) {
+				continue;
+			}
+			if (reach == Reach.NONE) {
+				waiting = candidate;
 				continue;
 			}
 			if (checks++ >= MAX_SIGHT_CHECKS) {
 				memory.resume = new Resume(lastChecked.distanceSqr(), lastChecked.id(), now);
-				return null;
+				break;
 			}
-			if (lineOfSight(level, muzzle, target.position(), target.ship())) {
-				return target;
-			}
-			memory.remember(key, now + recheckDelay(Math.sqrt(candidate.distanceSqr())));
 			lastChecked = candidate;
+			if (!sight.test(target, at)) {
+				memory.remember(key, now + recheckDelay(Math.sqrt(candidate.distanceSqr())));
+			} else if (reach == Reach.CENTER) {
+				return target;
+			} else {
+				body = target;
+			}
 		}
+		if (body != null || waiting == null) {
+			return body;
+		}
+		if (sight.test(waiting.target(), aimPoint(turret, pivot, up, waiting.target(), Vec3.ZERO))) {
+			return waiting.target();
+		}
+		memory.remember(key(waiting.target()), now + recheckDelay(Math.sqrt(waiting.distanceSqr())));
 		return null;
 	}
 

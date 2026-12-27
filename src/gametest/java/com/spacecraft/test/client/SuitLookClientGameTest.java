@@ -28,6 +28,7 @@ import com.spacecraft.survival.look.PieceLook;
 import com.spacecraft.survival.look.SuitLook;
 import com.spacecraft.survival.look.SuitSlot;
 import com.spacecraft.survival.look.VisorLook;
+import com.spacecraft.test.mixin.ChatMessagesAccessor;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.lang.reflect.Proxy;
 import java.util.List;
@@ -37,6 +38,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -84,6 +86,9 @@ public class SuitLookClientGameTest implements FabricClientGameTest {
 	private static final Vec3 ROW = new Vec3(0.5, GROUND, 30.5);
 	private static final BlockPos COCKPIT = new BlockPos(24, GROUND, 1);
 	private static final String MATE = "tenue-";
+	/** Le serveur répond comme la 0.3.0 au casque repliable. */
+	private static volatile boolean olderServer;
+	private static boolean hooked;
 
 	private static final SuitLook PIONEER = SuitLook.DEFAULT.withEnabled(true);
 	private static final SuitLook MINER = PIONEER
@@ -186,6 +191,7 @@ public class SuitLookClientGameTest implements FabricClientGameTest {
 
 		expect(server.computeOnServer(s -> self(s).getHealth()) > 8.0F, "le soin s'est arrêté pendant la personnalisation");
 		invisible(context, server);
+		olderServer(context, server, true);
 		refusal(context, server);
 
 		context.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
@@ -195,6 +201,7 @@ public class SuitLookClientGameTest implements FabricClientGameTest {
 		context.waitTicks(3);
 		Shots.take(context, "tenue_08_station_a_l_arret");
 		setRoom(context, server, true);
+		olderServer(context, server, false);
 		expect(server.computeOnServer(s -> self(s).containerMenu instanceof MedicalRoomMenu), "menu de la salle fermé côté serveur");
 		context.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
 		context.waitTicks(3);
@@ -227,6 +234,44 @@ public class SuitLookClientGameTest implements FabricClientGameTest {
 		context.waitTicks(10);
 		expect(context.computeOnClient(minecraft -> minecraft.player.containerMenu instanceof MedicalRoomMenu menu
 			&& menu.has(MedicalRoomMenu.FLAG_POWERED) && menu.has(MedicalRoomMenu.FLAG_WORKING) == enabled), "état de la salle mal annoncé à l'écran");
+	}
+
+	/**
+	 * Serveur en 0.3.0, qui ne connaît pas le casque repliable : il met le premier casque à la place, sans refuser. Le délai passé, le joueur
+	 * lit que son choix n'est pas pris, dans l'écran de tenue ou, s'il est fermé, dans la discussion.
+	 */
+	private static void olderServer(ClientGameTestContext context, TestServerContext server, boolean inScreen) {
+		SuitLook folding = MINER.withPiece(SuitSlot.HELMET, MINER.piece(SuitSlot.HELMET).withChoice(SuitSlot.HELMET.models() - 1));
+		SuitLook older = MINER.withPiece(SuitSlot.HELMET, MINER.piece(SuitSlot.HELMET).withChoice(0));
+		if (!hooked) {
+			hooked = true;
+			ServerTickEvents.END_SERVER_TICK.register(s -> {
+				if (olderServer) {
+					s.getPlayerList().getPlayers().stream().filter(player -> folding.equals(player.getAttached(ModAttachments.SUIT_LOOK)))
+						.forEach(player -> player.setAttached(ModAttachments.SUIT_LOOK, older));
+				}
+			});
+		}
+		context.waitFor(minecraft -> !ClientSuitLooks.recentlyRefused(), 60);
+		olderServer = true;
+		context.runOnClient(minecraft -> {
+			minecraft.gui.hud.getChat().clearMessages(false);
+			ClientSuitLooks.edit(folding);
+		});
+		context.waitTicks(20);
+		expect(older.equals(lookOnServer(server)), "ancien serveur mal imité : " + lookOnServer(server));
+		expect(context.computeOnClient(minecraft -> ClientSuitLooks.own().equals(folding) && !ClientSuitLooks.recentlyRefused()), "retouche abandonnée trop tôt");
+		context.waitFor(minecraft -> ClientSuitLooks.recentlyRefused(), 120);
+		context.waitTick();
+		expect(context.computeOnClient(minecraft -> ClientSuitLooks.own().equals(older)), "casque inconnu du serveur encore affiché");
+		String refused = Component.translatable("gui.spacecraft.look.refused").getString();
+		List<String> chat = context.computeOnClient(minecraft -> ((ChatMessagesAccessor) minecraft.gui.hud.getChat()).spacecrafttest$messages()
+			.stream().map(message -> message.content().getString()).toList());
+		expect(chat.stream().filter(refused::equals).count() == (inScreen ? 0 : 1), "avis dans la discussion : " + chat);
+		Shots.take(context, inScreen ? "tenue_19_casque_inconnu_du_serveur" : "tenue_19_casque_inconnu_ecran_ferme");
+		olderServer = false;
+		server.runOnServer(s -> self(s).setAttached(ModAttachments.SUIT_LOOK, MINER));
+		context.waitTicks(60);
 	}
 
 	/** Salle éteinte mais alimentée : l'écran le dit ; une retouche envoyée quand même est refusée et disparaît. */

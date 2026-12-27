@@ -15,8 +15,8 @@ import org.jspecify.annotations.Nullable;
  * allumages et coupures, chacun en variante normale et étouffée ({@code _vacuum}, transmise par la coque). Noms dans
  * {@link ThrusterSoundIds} ; {@code sounds.json} généré par {@code ModSoundsProvider} ; joués côté client par le mixeur des
  * propulseurs. Dans {@code main}, car le registre des sons est synchronisé entre serveur et client ({@code /playsound}).
- * Portée variable : le mixeur joue sans atténuation OpenAL et applique sa propre loi de distance. S'y ajoutent les deux sons de
- * visière des tenues.
+ * Portée variable : le mixeur joue sans atténuation OpenAL et applique sa propre loi de distance. S'y ajoutent les sons de casque
+ * des tenues, puis les sons des blocs, des outils, des armes et des écrans ({@link SESound}).
  */
 public final class ModSounds {
 	private static final @Nullable SoundEvent[] THRUSTERS = new SoundEvent[ThrusterSoundIds.SLOTS];
@@ -30,6 +30,19 @@ public final class ModSounds {
 	/** Visière d'une tenue qui se relève ou se rabat (docs/SUIT_LOOK_DESIGN.md) : souffle d'air de Minecraft, joué par le client. */
 	public static final SoundEvent VISOR_OPEN = register("suit.visor_open");
 	public static final SoundEvent VISOR_CLOSE = register("suit.visor_close");
+
+	/**
+	 * Casque repliable des tenues qui se replie ou se forme : cliquetis de trappe de Minecraft, joué par le client seul, donc hors du
+	 * registre synchronisé.
+	 */
+	public static final SoundEvent HELMET_FOLD = SoundEvent.createVariableRangeEvent(SpaceCraft.id("suit.helmet_fold"));
+	public static final SoundEvent HELMET_UNFOLD = SoundEvent.createVariableRangeEvent(SpaceCraft.id("suit.helmet_unfold"));
+
+	static {
+		for (SESound sound : SESound.values()) {
+			Registry.register(BuiltInRegistries.SOUND_EVENT, sound.event().location(), sound.event());
+		}
+	}
 
 	private ModSounds() {
 	}

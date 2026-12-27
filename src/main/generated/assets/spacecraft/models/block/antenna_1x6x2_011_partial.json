@@ -1,0 +1,17 @@
+{
+  "parent": "spacecraft:block/template_antenna_1x6x2_011",
+  "textures": {
+    "coffre": "spacecraft:block/antenna_coffre_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/se_plate_partial",
+    "radio": "spacecraft:block/antenna_radio_partial",
+    "se_chrome": "spacecraft:block/se_chrome_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_grate": "spacecraft:block/se_grate_partial",
+    "se_hazard": "spacecraft:block/se_hazard_partial",
+    "se_plate": "spacecraft:block/se_plate_partial"
+  }
+}

@@ -5,6 +5,7 @@ import com.spacecraft.access.FabricPermissions;
 import com.spacecraft.content.block.SEEntityBlock;
 import com.spacecraft.core.TestHooks;
 import com.spacecraft.grid.GridMembership;
+import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.grid.staticgrid.StaticGridBases;
 import com.spacecraft.grid.staticgrid.StaticGridManager;
 import com.spacecraft.logic.GridAgent;
@@ -112,7 +113,6 @@ public final class ShipLimits {
 	static final String KEY_BASES_ONE = "message.spacecraft.ship.limit.bases_one";
 	static final String KEY_BASES_MANY = "message.spacecraft.ship.limit.bases_many";
 	static final String KEY_LIST_BASE = "message.spacecraft.ship.limit.list_base";
-	static final String KEY_LIST_BASE_ID = "message.spacecraft.ship.limit.list_base_id";
 	static final String KEY_REACHED_GROW = "message.spacecraft.ship.limit.reached_grow";
 	static final String KEY_REACHED_DISASSEMBLE_BASE = "message.spacecraft.ship.limit.reached_disassemble_base";
 
@@ -205,12 +205,12 @@ public final class ShipLimits {
 			return blocks >= 0;
 		}
 
-		/** Ligne de la liste : « - vaisseau dimension (x y z) : N blocs » ou « … : déchargé ». */
-		Component line() {
+		/** Ligne de la liste : « - vaisseau dimension (x y z) : N blocs, n° id » ou « … : déchargé, n° id ». */
+		Component line(Object id) {
 			Component state = loaded() ? Component.translatableWithFallback(KEY_LIST_BLOCKS, "%s blocs", blocks)
 				: Component.translatableWithFallback(KEY_LIST_UNLOADED, "déchargé");
-			return Component.translatableWithFallback(KEY_LIST_ENTRY, "- vaisseau %1$s (%2$s %3$s %4$s) : %5$s", dimension.identifier().toString(),
-				Math.round(position.x), Math.round(position.y), Math.round(position.z), state);
+			return Component.translatableWithFallback(KEY_LIST_ENTRY, "- vaisseau %1$s (%2$s %3$s %4$s) : %5$s, n° %6$s",
+				dimension.identifier().toString(), Math.round(position.x), Math.round(position.y), Math.round(position.z), state, id);
 		}
 	}
 
@@ -219,17 +219,10 @@ public final class ShipLimits {
 	 * fonctionnels à la dernière observation.
 	 */
 	public record LocatedBase(long id, ResourceKey<Level> dimension, BlockPos anchor, int functional) {
-		/**
-		 * Ligne de la liste : « - base dimension (x y z) : N blocs fonctionnels », suivie de son identifiant pour un opérateur
-		 * ({@code ids} : de quoi l'oublier, {@code /spacecraft ship limit forget_base <id>}).
-		 */
-		Component line(boolean ids) {
-			if (ids) {
-				return Component.translatableWithFallback(KEY_LIST_BASE_ID, "- base %1$s (%2$s %3$s %4$s) : %5$s blocs fonctionnels, n° %6$s",
-					dimension.identifier().toString(), anchor.getX(), anchor.getY(), anchor.getZ(), functional, id);
-			}
-			return Component.translatableWithFallback(KEY_LIST_BASE, "- base %1$s (%2$s %3$s %4$s) : %5$s blocs fonctionnels",
-				dimension.identifier().toString(), anchor.getX(), anchor.getY(), anchor.getZ(), functional);
+		/** Ligne de la liste : « - base dimension (x y z) : N blocs fonctionnels, n° id ». */
+		Component line(Object id) {
+			return Component.translatableWithFallback(KEY_LIST_BASE, "- base %1$s (%2$s %3$s %4$s) : %5$s blocs fonctionnels, n° %6$s",
+				dimension.identifier().toString(), anchor.getX(), anchor.getY(), anchor.getZ(), functional, id);
 		}
 	}
 
@@ -279,19 +272,40 @@ public final class ShipLimits {
 			return Component.translatableWithFallback(KEY_PART, "%s : %s", label, count);
 		}
 
+		/** Identifiant montré de chaque vaisseau compté ({@link GridIds}). */
+		public Map<UUID, String> shipIds() {
+			return GridIds.ofShips(ships.stream().map(Located::ship).toList(), bases.stream().map(LocatedBase::id).toList());
+		}
+
+		/** Identifiants de toutes les grilles comptées dans le monde, vaisseaux puis bases (complétion de la commande de suppression). */
+		public List<String> ids() {
+			List<String> ids = new ArrayList<>(shipIds().values());
+			for (LocatedBase base : bases) {
+				ids.add(Long.toString(base.id()));
+			}
+			return ids;
+		}
+
+		/** Grille comptée que désigne {@code text} ({@link GridIds#find}). */
+		public GridIds.Match find(String text) {
+			return GridIds.find(text, ships.stream().map(Located::ship).toList(), bases.stream().map(LocatedBase::id).toList());
+		}
+
 		/**
 		 * Liste de {@code /spacecraft ship limit}, pour retrouver ce qui compte (débris d'une scission compris) : une ligne par
 		 * vaisseau du monde (par dimension, puis position), {@value ShipLimits#MAX_LISTED} au plus puis « … et N autres », de même
-		 * une ligne par base (avec son identifiant si {@code ids} : opérateur), puis une ligne par fournisseur externe qui compte au
-		 * moins un vaisseau.
+		 * une ligne par base, chacune avec son identifiant, puis une ligne par fournisseur externe qui compte au moins un vaisseau.
+		 * {@code own} : le joueur regarde ses propres grilles, chaque identifiant se clique et prépare sa suppression.
 		 */
-		public List<Component> listing(boolean ids) {
+		public List<Component> listing(boolean own) {
+			Map<UUID, String> shipIds = shipIds();
 			List<Located> sorted = new ArrayList<>(ships);
 			sorted.sort(Comparator.comparing((Located located) -> located.dimension().identifier().toString())
 				.thenComparingDouble(located -> located.position().x).thenComparingDouble(located -> located.position().z));
 			List<Component> lines = new ArrayList<>();
 			for (int i = 0; i < Math.min(MAX_LISTED, sorted.size()); i++) {
-				lines.add(sorted.get(i).line());
+				String id = shipIds.get(sorted.get(i).ship());
+				lines.add(sorted.get(i).line(own ? GridDeletion.link(id) : id));
 			}
 			if (sorted.size() > MAX_LISTED) {
 				lines.add(Component.translatableWithFallback(KEY_LIST_MORE, "… et %s autres", sorted.size() - MAX_LISTED));
@@ -300,7 +314,8 @@ public final class ShipLimits {
 			sortedBases.sort(Comparator.comparing((LocatedBase base) -> base.dimension().identifier().toString())
 				.thenComparingInt(base -> base.anchor().getX()).thenComparingInt(base -> base.anchor().getZ()));
 			for (int i = 0; i < Math.min(MAX_LISTED, sortedBases.size()); i++) {
-				lines.add(sortedBases.get(i).line(ids));
+				LocatedBase base = sortedBases.get(i);
+				lines.add(base.line(own ? GridDeletion.link(Long.toString(base.id())) : base.id()));
 			}
 			if (sortedBases.size() > MAX_LISTED) {
 				lines.add(Component.translatableWithFallback(KEY_LIST_MORE, "… et %s autres", sortedBases.size() - MAX_LISTED));
@@ -324,16 +339,16 @@ public final class ShipLimits {
 			notes = List.copyOf(notes);
 		}
 
-		/** Comme {@link #message(boolean)}, sans les identifiants des bases. */
+		/** Comme {@link #message(boolean)}, sans lien de suppression (joueur regardé par un opérateur). */
 		public Component message() {
 			return message(false);
 		}
 
 		/**
 		 * Ligne d'état et ses notes, puis la liste des vaisseaux et des bases comptés ({@link Count#listing}), une ligne chacun ;
-		 * {@code ids} : avec l'identifiant de chaque base (consultation par un opérateur).
+		 * {@code own} : le joueur regarde ses propres grilles, leurs identifiants se cliquent.
 		 */
-		public Component message(boolean ids) {
+		public Component message(boolean own) {
 			MutableComponent line;
 			if (exempt) {
 				line = Component.translatableWithFallback(KEY_STATUS_EXEMPT, "%1$s : %2$s vaisseaux et bases, exempté de la limite%3$s", name,
@@ -351,7 +366,7 @@ public final class ShipLimits {
 			for (Component note : notes) {
 				line.append(" ").append(note);
 			}
-			for (Component entry : count.listing(ids)) {
+			for (Component entry : count.listing(own)) {
 				line.append("\n").append(entry);
 			}
 			return line;
@@ -461,7 +476,7 @@ public final class ShipLimits {
 				if (owner.equals(ship.owner()) && !ship.dock().isSubgrid() && !SingleBlockGrids.isSingle(ship)) {
 					Vector3dc position = ship.getTransform().position();
 					owned.putIfAbsent(ship.getUUID(), new Located(ship.getUUID(), level.dimension(), new Vec3(position.x(), position.y(), position.z()),
-						ship.getStorage().blockCount()));
+						ship.getStorage().builtCount()));
 				}
 			}
 		}
@@ -477,7 +492,8 @@ public final class ShipLimits {
 	/**
 	 * Compte complet de {@code owner} : vaisseaux du monde, chaque fournisseur externe (une erreur compte pour 0), puis ses bases
 	 * de plus d'un bloc si une limite est en usage (registre mis à jour d'abord : passage des grilles statiques, sans effet si
-	 * rien n'a changé). Fil du serveur.
+	 * rien n'a changé). Une base que son propriétaire est en train de supprimer ({@link BaseRemoval}) ne compte déjà plus, ni les
+	 * morceaux qu'il en reste. Fil du serveur.
 	 */
 	public static Count count(MinecraftServer server, UUID owner) {
 		List<Located> located = locatedInWorld(server, owner);
@@ -496,7 +512,7 @@ public final class ShipLimits {
 		if (StaticGridBases.ensureActive(server)) {
 			StaticGridBases.refresh(server);
 			for (BaseRegistry.Base base : BaseRegistry.get(server).ownedBy(owner)) {
-				if (!base.single()) {
+				if (!base.single() && !BaseRemoval.covers(base.dimension(), base.anchor())) {
 					bases.add(new LocatedBase(base.id(), base.dimension(), base.anchor(), base.functional()));
 				}
 			}
@@ -595,7 +611,13 @@ public final class ShipLimits {
 	 * #BASE_REFUSAL_MEMO_TICKS} ticks par propriétaire. À appeler avant tout prélèvement. Fil du serveur.
 	 */
 	public static @Nullable Component baseRefusal(ServerLevel level, BlockPos pos, BlockState state, @Nullable Player placer) {
-		boolean functional = state.getBlock() instanceof SEEntityBlock;
+		// Bloc de plusieurs cases posé par une case secondaire : jugé en entier, depuis sa case principale.
+		MultiCellBlock.Cell main = MultiCellBlock.main(pos, state);
+		if (main != null) {
+			pos = main.pos();
+			state = main.state();
+		}
+		boolean functional = SEEntityBlock.isFunctional(state);
 		if (placer == null || !functional && !GridMembership.isMember(state) || !GridAgent.mayOwnPlaced(placer)) {
 			return null;
 		}

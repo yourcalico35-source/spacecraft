@@ -1,0 +1,3017 @@
+{
+	"__comment": "Pièce mobile « tangage » de missile_turret_head, tirée de tools/maquettes/missile_turret_head.json par tools/blockbench_maquette.py pieces (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "tangage, tête de visée",
+			"from": [
+				0.01,
+				16.8,
+				0.6
+			],
+			"to": [
+				15.99,
+				28.2,
+				14.5
+			],
+			"faces": {
+				"north": {
+					"texture": "#sensor",
+					"uv": [
+						0,
+						0,
+						15.98,
+						11.4
+					]
+				},
+				"south": {
+					"texture": "#se_dark",
+					"uv": [
+						0.01,
+						3.8,
+						15.99,
+						15.2
+					]
+				},
+				"east": {
+					"texture": "#se_dark",
+					"uv": [
+						1.5,
+						3.8,
+						15.4,
+						15.2
+					]
+				},
+				"west": {
+					"texture": "#se_dark",
+					"uv": [
+						0.6,
+						3.8,
+						14.5,
+						15.2
+					]
+				},
+				"up": {
+					"texture": "#se_dark",
+					"uv": [
+						0.01,
+						0.6,
+						15.99,
+						14.5
+					]
+				},
+				"down": {
+					"texture": "#se_dark",
+					"uv": [
+						0.01,
+						1.5,
+						15.99,
+						15.4
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, panier est, haut",
+			"from": [
+				22.43,
+				16,
+				0.02
+			],
+			"to": [
+				30.43,
+				31.7,
+				15.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_dark",
+					"uv": [
+						1.57,
+						0.3,
+						9.57,
+						16
+					]
+				},
+				"south": {
+					"texture": "#basket",
+					"uv": [
+						0,
+						0,
+						8,
+						15.7
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						0.1,
+						0.3,
+						15.98,
+						16
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						0.02,
+						0.3,
+						15.9,
+						16
+					]
+				},
+				"up": {
+					"texture": "#se_plate",
+					"uv": [
+						6.43,
+						0.02,
+						14.43,
+						15.9
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, panier est, bas",
+			"from": [
+				22.43,
+				12.3,
+				0.02
+			],
+			"to": [
+				30.43,
+				16,
+				15.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_dark",
+					"uv": [
+						1.57,
+						0,
+						9.57,
+						3.7
+					]
+				},
+				"south": {
+					"texture": "#basket",
+					"uv": [
+						8,
+						0,
+						16,
+						3.7
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						0.1,
+						0,
+						15.98,
+						3.7
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						0.02,
+						0,
+						15.9,
+						3.7
+					]
+				},
+				"down": {
+					"texture": "#se_plate",
+					"uv": [
+						6.43,
+						0.1,
+						14.43,
+						15.98
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 1 1",
+			"from": [
+				25.1045,
+				18.2,
+				-11
+			],
+			"to": [
+				27.7555,
+				18.8,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 1 2",
+			"from": [
+				25.1045,
+				18.2,
+				-11
+			],
+			"to": [
+				27.7555,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 1 3",
+			"from": [
+				25.1045,
+				18.2,
+				-11
+			],
+			"to": [
+				27.7555,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 1 4",
+			"from": [
+				25.1045,
+				18.2,
+				-11
+			],
+			"to": [
+				27.7555,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 1 5",
+			"from": [
+				25.1045,
+				18.2,
+				-11
+			],
+			"to": [
+				27.7555,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 1 6",
+			"from": [
+				25.1045,
+				18.2,
+				-11
+			],
+			"to": [
+				27.7555,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 225
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 1 7",
+			"from": [
+				25.1045,
+				18.2,
+				-11
+			],
+			"to": [
+				27.7555,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 1 8",
+			"from": [
+				25.1045,
+				18.2,
+				-11
+			],
+			"to": [
+				27.7555,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 315
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, missile 1",
+			"from": [
+				24.93,
+				14.1,
+				-8.8
+			],
+			"to": [
+				27.93,
+				17.1,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11.5,
+						0.5,
+						14.5,
+						3.5
+					]
+				},
+				"east": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 90
+				},
+				"west": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 270
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 2 1",
+			"from": [
+				25.1045,
+				24.6,
+				-11
+			],
+			"to": [
+				27.7555,
+				25.2,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 2 2",
+			"from": [
+				25.1045,
+				24.6,
+				-11
+			],
+			"to": [
+				27.7555,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 2 3",
+			"from": [
+				25.1045,
+				24.6,
+				-11
+			],
+			"to": [
+				27.7555,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 2 4",
+			"from": [
+				25.1045,
+				24.6,
+				-11
+			],
+			"to": [
+				27.7555,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 2 5",
+			"from": [
+				25.1045,
+				24.6,
+				-11
+			],
+			"to": [
+				27.7555,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 2 6",
+			"from": [
+				25.1045,
+				24.6,
+				-11
+			],
+			"to": [
+				27.7555,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 225
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 2 7",
+			"from": [
+				25.1045,
+				24.6,
+				-11
+			],
+			"to": [
+				27.7555,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 2 8",
+			"from": [
+				25.1045,
+				24.6,
+				-11
+			],
+			"to": [
+				27.7555,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 315
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, missile 2",
+			"from": [
+				24.93,
+				20.5,
+				-8.8
+			],
+			"to": [
+				27.93,
+				23.5,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11.5,
+						0.5,
+						14.5,
+						3.5
+					]
+				},
+				"east": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 90
+				},
+				"west": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 270
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 3 1",
+			"from": [
+				25.1045,
+				31,
+				-11
+			],
+			"to": [
+				27.7555,
+				31.6,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 3 2",
+			"from": [
+				25.1045,
+				31,
+				-11
+			],
+			"to": [
+				27.7555,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 3 3",
+			"from": [
+				25.1045,
+				31,
+				-11
+			],
+			"to": [
+				27.7555,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 3 4",
+			"from": [
+				25.1045,
+				31,
+				-11
+			],
+			"to": [
+				27.7555,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 3 5",
+			"from": [
+				25.1045,
+				31,
+				-11
+			],
+			"to": [
+				27.7555,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 3 6",
+			"from": [
+				25.1045,
+				31,
+				-11
+			],
+			"to": [
+				27.7555,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 225
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 3 7",
+			"from": [
+				25.1045,
+				31,
+				-11
+			],
+			"to": [
+				27.7555,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, tube 3 8",
+			"from": [
+				25.1045,
+				31,
+				-11
+			],
+			"to": [
+				27.7555,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					26.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 315
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, est, missile 3",
+			"from": [
+				24.93,
+				26.9,
+				-8.8
+			],
+			"to": [
+				27.93,
+				29.9,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11.5,
+						0.5,
+						14.5,
+						3.5
+					]
+				},
+				"east": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 90
+				},
+				"west": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 270
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "tangage, panier ouest, haut",
+			"from": [
+				-14.43,
+				16,
+				0.02
+			],
+			"to": [
+				-6.43,
+				31.7,
+				15.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_dark",
+					"uv": [
+						6.43,
+						0.3,
+						14.43,
+						16
+					]
+				},
+				"south": {
+					"texture": "#basket",
+					"uv": [
+						0,
+						0,
+						8,
+						15.7
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						0.1,
+						0.3,
+						15.98,
+						16
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						0.02,
+						0.3,
+						15.9,
+						16
+					]
+				},
+				"up": {
+					"texture": "#se_plate",
+					"uv": [
+						1.57,
+						0.02,
+						9.57,
+						15.9
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, panier ouest, bas",
+			"from": [
+				-14.43,
+				12.3,
+				0.02
+			],
+			"to": [
+				-6.43,
+				16,
+				15.9
+			],
+			"faces": {
+				"north": {
+					"texture": "#se_dark",
+					"uv": [
+						6.43,
+						0,
+						14.43,
+						3.7
+					]
+				},
+				"south": {
+					"texture": "#basket",
+					"uv": [
+						8,
+						0,
+						16,
+						3.7
+					]
+				},
+				"east": {
+					"texture": "#se_plate",
+					"uv": [
+						0.1,
+						0,
+						15.98,
+						3.7
+					]
+				},
+				"west": {
+					"texture": "#se_plate",
+					"uv": [
+						0.02,
+						0,
+						15.9,
+						3.7
+					]
+				},
+				"down": {
+					"texture": "#se_plate",
+					"uv": [
+						1.57,
+						0.1,
+						9.57,
+						15.98
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 1 1",
+			"from": [
+				-11.7555,
+				18.2,
+				-11
+			],
+			"to": [
+				-9.1045,
+				18.8,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 1 2",
+			"from": [
+				-11.7555,
+				18.2,
+				-11
+			],
+			"to": [
+				-9.1045,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 1 3",
+			"from": [
+				-11.7555,
+				18.2,
+				-11
+			],
+			"to": [
+				-9.1045,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 1 4",
+			"from": [
+				-11.7555,
+				18.2,
+				-11
+			],
+			"to": [
+				-9.1045,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 1 5",
+			"from": [
+				-11.7555,
+				18.2,
+				-11
+			],
+			"to": [
+				-9.1045,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 1 6",
+			"from": [
+				-11.7555,
+				18.2,
+				-11
+			],
+			"to": [
+				-9.1045,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 225
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 1 7",
+			"from": [
+				-11.7555,
+				18.2,
+				-11
+			],
+			"to": [
+				-9.1045,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 1 8",
+			"from": [
+				-11.7555,
+				18.2,
+				-11
+			],
+			"to": [
+				-9.1045,
+				18.8,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					15.6,
+					-11
+				],
+				"axis": "z",
+				"angle": 315
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, missile 1",
+			"from": [
+				-11.93,
+				14.1,
+				-8.8
+			],
+			"to": [
+				-8.93,
+				17.1,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11.5,
+						0.5,
+						14.5,
+						3.5
+					]
+				},
+				"east": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 90
+				},
+				"west": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 270
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 2 1",
+			"from": [
+				-11.7555,
+				24.6,
+				-11
+			],
+			"to": [
+				-9.1045,
+				25.2,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 2 2",
+			"from": [
+				-11.7555,
+				24.6,
+				-11
+			],
+			"to": [
+				-9.1045,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 2 3",
+			"from": [
+				-11.7555,
+				24.6,
+				-11
+			],
+			"to": [
+				-9.1045,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 2 4",
+			"from": [
+				-11.7555,
+				24.6,
+				-11
+			],
+			"to": [
+				-9.1045,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 2 5",
+			"from": [
+				-11.7555,
+				24.6,
+				-11
+			],
+			"to": [
+				-9.1045,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 2 6",
+			"from": [
+				-11.7555,
+				24.6,
+				-11
+			],
+			"to": [
+				-9.1045,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 225
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 2 7",
+			"from": [
+				-11.7555,
+				24.6,
+				-11
+			],
+			"to": [
+				-9.1045,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 2 8",
+			"from": [
+				-11.7555,
+				24.6,
+				-11
+			],
+			"to": [
+				-9.1045,
+				25.2,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					22,
+					-11
+				],
+				"axis": "z",
+				"angle": 315
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, missile 2",
+			"from": [
+				-11.93,
+				20.5,
+				-8.8
+			],
+			"to": [
+				-8.93,
+				23.5,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11.5,
+						0.5,
+						14.5,
+						3.5
+					]
+				},
+				"east": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 90
+				},
+				"west": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 270
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 3 1",
+			"from": [
+				-11.7555,
+				31,
+				-11
+			],
+			"to": [
+				-9.1045,
+				31.6,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 3 2",
+			"from": [
+				-11.7555,
+				31,
+				-11
+			],
+			"to": [
+				-9.1045,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 3 3",
+			"from": [
+				-11.7555,
+				31,
+				-11
+			],
+			"to": [
+				-9.1045,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 3 4",
+			"from": [
+				-11.7555,
+				31,
+				-11
+			],
+			"to": [
+				-9.1045,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 3 5",
+			"from": [
+				-11.7555,
+				31,
+				-11
+			],
+			"to": [
+				-9.1045,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 3 6",
+			"from": [
+				-11.7555,
+				31,
+				-11
+			],
+			"to": [
+				-9.1045,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 225
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 3 7",
+			"from": [
+				-11.7555,
+				31,
+				-11
+			],
+			"to": [
+				-9.1045,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, tube 3 8",
+			"from": [
+				-11.7555,
+				31,
+				-11
+			],
+			"to": [
+				-9.1045,
+				31.6,
+				-0.01
+			],
+			"rotation": {
+				"origin": [
+					-10.43,
+					28.4,
+					-11
+				],
+				"axis": "z",
+				"angle": 315
+			},
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11,
+						5,
+						13.651,
+						5.6
+					]
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						0,
+						0,
+						2.651,
+						10.99
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						3.5,
+						0,
+						6.151,
+						10.99
+					]
+				}
+			}
+		},
+		{
+			"name": "tangage, ouest, missile 3",
+			"from": [
+				-11.93,
+				26.9,
+				-8.8
+			],
+			"to": [
+				-8.93,
+				29.9,
+				-0.01
+			],
+			"faces": {
+				"north": {
+					"texture": "#tube",
+					"uv": [
+						11.5,
+						0.5,
+						14.5,
+						3.5
+					]
+				},
+				"east": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 90
+				},
+				"west": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 270
+				},
+				"up": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					]
+				},
+				"down": {
+					"texture": "#tube",
+					"uv": [
+						7,
+						0,
+						10,
+						8.79
+					],
+					"rotation": 180
+				}
+			}
+		}
+	]
+}

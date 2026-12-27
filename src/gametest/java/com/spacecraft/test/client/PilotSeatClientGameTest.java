@@ -15,6 +15,7 @@ import com.spacecraft.logic.ActionSlot;
 import com.spacecraft.logic.ActionTarget;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.seat.WorldSeatEntity;
+import com.spacecraft.seat.WorldSeats;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipSettings;
@@ -269,6 +270,18 @@ public class PilotSeatClientGameTest implements FabricClientGameTest {
 			minecraft.gui.hud.getChat().clearMessages(false);
 		});
 		shot(context, world, "siege_10_monde_premiere_personne");
+		// Six barres (0.4.0) : Ctrl + 4 montre la barre 4 du siège, vide ; un chiffre n'y déclenche rien.
+		int triggers = context.computeOnClient(minecraft -> ClientToolbar.triggers);
+		context.getInput().holdControl();
+		context.getInput().pressKey(options -> options.keyHotbarSlots[3]);
+		context.getInput().releaseControl();
+		context.getInput().pressKey(options -> options.keyHotbarSlots[0]);
+		context.waitTicks(2);
+		int bar = context.computeOnClient(minecraft -> ClientToolbar.bar());
+		if (bar != 3 || context.computeOnClient(minecraft -> ClientToolbar.triggers) != triggers) {
+			throw new AssertionError("Ctrl + 4 puis 1 au siège du monde : barre " + (bar + 1) + " affichée, ou une action est partie");
+		}
+		shot(context, world, "siege_10a_monde_barre_4");
 		context.runOnClient(minecraft -> minecraft.player.setXRot(40.0F));
 		shot(context, world, "siege_10b_monde_regard_bas");
 		context.runOnClient(minecraft -> minecraft.player.setXRot(0.0F));
@@ -285,18 +298,17 @@ public class PilotSeatClientGameTest implements FabricClientGameTest {
 		server.runCommand("gamemode spectator @a");
 	}
 
-	/** Joueur assis au siège du monde (clic droit validé côté serveur), barre d'outils : lampe et minuterie. */
+	/** Joueur assis au siège du monde, barre d'outils : lampe et minuterie. */
 	private static String sitInWorld(MinecraftServer server) {
 		ServerLevel level = server.overworld();
 		ServerPlayer player = server.getPlayerList().getPlayers().getFirst();
-		BlockState state = level.getBlockState(BASE_SEAT);
 		SEBlockEntity light = (SEBlockEntity) level.getBlockEntity(BASE_SEAT.east());
 		SEBlockEntity timer = (SEBlockEntity) level.getBlockEntity(BASE_SEAT.offset(0, 0, -2));
 		CockpitBlockEntity cockpit = (CockpitBlockEntity) level.getBlockEntity(BASE_SEAT);
 		cockpit.setToolbar(ActionList.EMPTY.with(0, Optional.of(new ActionSlot(new ActionTarget.BlockRef(light.blockId()), "onoff")))
 			.with(1, Optional.of(new ActionSlot(new ActionTarget.BlockRef(timer.blockId()), "start"))));
-		InteractionResult result = ((SEBlock) state.getBlock()).useInGrid(StaticGridManager.get(level).contextAt(BASE_SEAT), state, BASE_SEAT,
-			player, new BlockHitResult(Vec3.atCenterOf(BASE_SEAT), Direction.UP, BASE_SEAT, false));
+		// Assis sans clic : le joueur, dehors pour la photo, ne voit pas le siège (SeatSight).
+		InteractionResult result = WorldSeats.trySeat(player, StaticGridManager.get(level).contextAt(BASE_SEAT), BASE_SEAT);
 		if (!(player.getVehicle() instanceof WorldSeatEntity)) {
 			throw new AssertionError("Pas assis au siège du monde : " + result + ", monture " + player.getVehicle());
 		}

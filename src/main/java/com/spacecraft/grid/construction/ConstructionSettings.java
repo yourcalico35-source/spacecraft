@@ -77,6 +77,12 @@ public final class ConstructionSettings {
 	 */
 	public static int rammingBlameMaxTicks = 1200;
 	/**
+	 * Armes coupées sur un serveur multijoueur : durée (ticks) après son dernier éperonnage pendant laquelle le vaisseau d'un joueur est
+	 * épargné par les chocs qui en sont la suite ({@code WeaponRules#sparesProperty}). 10 s : projeté à 40 m/s, il a parcouru 400 m.
+	 * Au-delà, il s'abîme comme s'il s'écrasait seul ; sinon un éperonnage le rendrait indestructible tant que durent les suites.
+	 */
+	public static int rammingSpareTicks = 200;
+	/**
 	 * Repos qui met fin au vol sur sa lancée d'un vaisseau éperonné (audit 4.H3, revue du lot A) : moins de
 	 * {@code rammingBlameRestSpeed} m/s pendant {@link #rammingBlameRestTicks} ticks d'affilée. Un ralentissement passager (rebond,
 	 * sommet d'une trajectoire) ne suffit pas.

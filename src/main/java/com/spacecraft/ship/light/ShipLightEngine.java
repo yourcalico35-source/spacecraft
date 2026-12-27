@@ -307,7 +307,7 @@ public final class ShipLightEngine {
 	}
 
 	/** Règle vanilla ({@code LightEngine#shapeOccludes}) : faces en contact dont les formes d'occlusion se recouvrent. */
-	private static boolean shapeOccludes(BlockState from, BlockState to, Direction direction) {
+	public static boolean shapeOccludes(BlockState from, BlockState to, Direction direction) {
 		if (from.isAir() && to.isAir()) {
 			return false;
 		}

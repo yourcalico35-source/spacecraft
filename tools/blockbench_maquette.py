@@ -29,8 +29,22 @@ Commandes
         spacecraft:block/<bloc>_<rôle> (communes : machine_*),
         faces d'un élément tout « proj » sans uv (UV auto relative), uv explicites ailleurs (une face « proj » d'un élément mixte
         reçoit sa projection locale : l'élément doit tenir dans une case).
-  maquette <bloc> --export JAVA [--bbmodel PROJET] [--out FICHIER]
+  maquette <bloc> --export JAVA [--bbmodel PROJET] [--as NOUVEL_ID] [--out FICHIER]
         export Java de Blockbench -> maquette (défauts : tools/maquettes/blockbench/<bloc>.bbmodel, tools/maquettes/<bloc>.json).
+        --as : maquette du successeur à la vraie taille d'un ancien bloc d'une case (BLOCS_GRANDE_TAILLE_DESIGN), d'identifiant
+        <bloc>_<L>x<H>x<P> où les nombres sont la taille du projet ; ses gabarits vont sous cet identifiant, ses textures gardent
+        le nom de l'ancien. Le projet n'est pas touché.
+  projet <bloc> [--maquette FICHIER] [--bbmodel PROJET] [--export JAVA] [--scale S] [--offset X Y Z]
+        maquette dessinée hors de Blockbench (atelier) -> projet .bbmodel, textures en service embarquées, et l'export Java que son codec
+        en rendrait (défaut : build/blockbench/<bloc>.export.json) ; « maquette » suit, comme après un export à la main. Sans --scale ni
+        --offset : ceux qui font tenir le bloc dans l'espace de travail.
+  recharger <bloc> ...
+        remet dans les projets les textures en service (après une régénération) ; rien d'autre ne change.
+  pieces <bloc> PIÈCE=PRÉFIXE [PIÈCE=PRÉFIXE ...] [--maquettes DOSSIER] [--models DOSSIER]
+        pièces mobiles d'une maquette que le client dessine lui-même (tête d'une tourelle de 3 × 3 × 3 cases : yaw=lacet
+        pitch=tangage) : un modèle d'un tenant par pièce, models/block/template_<bloc>_<pièce>.json, des éléments dont le nom
+        commence par « PRÉFIXE, ». Repère de la case centrale de la maquette (from/to dans [−16, 32], limite du moteur). Erreur si
+        un élément n'est dans aucune pièce ou dans deux.
   compare-java A B
         compare deux modèles Java champ par champ (le modèle importé dans Blockbench et son export par le codec Java).
   compare A B
@@ -40,11 +54,14 @@ Commandes
 Usage : python -I -X utf8 tools/blockbench_maquette.py <commande> ...   Tests : python -I tools/test_blockbench_maquette.py
 """
 import argparse
+import base64
 import json
 import math
 import os
 import re
+import struct
 import sys
+import uuid
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -138,16 +155,17 @@ def cut_at_joints(el):
     return pieces
 
 
-def to_java(maquette, scale=1.0, offset=(0.0, 0.0, 0.0)):
+def to_java(maquette, scale=1.0, offset=(0.0, 0.0, 0.0), digits=4):
     """Modèle Java (dict) d'une maquette, à ouvrir dans Blockbench. Un élément mixte (uv « proj » et explicites) qui franchit un
     joint est coupé au joint (cut_at_joints : mêmes gabarits après split). Erreur (ValueError) pour ce que Blockbench ne peut pas
-    porter : clé de face inconnue (item_uv, cullface…)."""
+    porter : clé de face inconnue (item_uv, cullface…). {@code digits} : décimales des coordonnées (4 dans les fichiers de Blockbench)."""
     block = maquette["block"]
     roles = []
     elements = []
 
     def bb(p):
-        return [_clean((p[a] - offset[a]) / scale) for a in range(3)]
+        values = [round((p[a] - offset[a]) / scale, digits) for a in range(3)]
+        return [int(v) if v == int(v) else v for v in values]
 
     source = []
     for el in maquette["elements"]:
@@ -202,6 +220,159 @@ def to_java(maquette, scale=1.0, offset=(0.0, 0.0, 0.0)):
         model["blockbench"] = {"scale": _clean(scale), "offset": [_clean(v) for v in offset]}
     model["elements"] = elements
     return model
+
+
+# --------------------------------------------------------------------------------------
+# Maquette -> projet .bbmodel et export du codec Java, sans ouvrir Blockbench
+# --------------------------------------------------------------------------------------
+JAVA_VERSION = "1.21.11"
+TEXTURE_FOLDER = "../../../src/main/resources/assets/spacecraft/textures/block/"      # vu depuis tools/maquettes/blockbench
+
+
+def workspace(maquette):
+    """(échelle, décalage) qui font tenir le bloc entier dans l'espace de travail du format (−16..32 px par axe)."""
+    size = maquette["size"]
+    scale = 2.0 if max(size) > 3 else 1.0
+    return scale, tuple(max(0.0, 16 * n - 32 * scale) for n in size)
+
+
+def auto_uv(frm, to, d):
+    """UV auto relative de Blockbench (autouv 2) : la projection, ramenée dans la texture si elle en sort."""
+    uv = mm.face_uv_proj(frm, to, d)
+    for i in (0, 1):
+        over = max(uv[i], uv[i + 2]) - 16
+        if over > 0:
+            uv[i], uv[i + 2] = uv[i] - over, uv[i + 2] - over
+        under = min(uv[i], uv[i + 2])
+        if under < 0:
+            uv[i], uv[i + 2] = uv[i] - under, uv[i + 2] - under
+        uv[i + 2] = min(uv[i + 2], 16)
+    return [_clean(v) for v in uv]
+
+
+def _uuid(*key):
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "/".join(("spacecraft",) + tuple(str(k) for k in key))))
+
+
+def embedded_texture(name, folder=mm.TEXTURES):
+    """(largeur, hauteur, source) du PNG en service {@code name}, comme un projet l'embarque."""
+    with open(os.path.join(folder, name + ".png"), "rb") as fh:
+        data = fh.read()
+    width, height = struct.unpack(">II", data[16:24])
+    return width, height, "data:image/png;base64," + base64.b64encode(data).decode("ascii")
+
+
+def to_project(maquette, scale=None, offset=None, textures=mm.TEXTURES):
+    """(projet .bbmodel, export Java) d'une maquette : ce que Blockbench enregistre et exporte après avoir ouvert {@code to_java}. Un
+    élément tout « proj » est un cube en UV auto relative ; les autres gardent leurs uv saisies."""
+    if scale is None or offset is None:
+        fit = workspace(maquette)
+        scale, offset = fit[0] if scale is None else scale, fit[1] if offset is None else offset
+    java = to_java(maquette, scale, offset, digits=6)      # à l'échelle 2, quatre décimales décaleraient les pièces de 0,0001 px
+    block = maquette["block"]
+    roles = list(java["textures"])
+    images = []
+    for role in roles:
+        name = java["textures"][role].rsplit("/", 1)[1]
+        width, height, source = embedded_texture(name, textures)
+        images.append({"name": name + ".png", "relative_path": TEXTURE_FOLDER + name + ".png", "folder": "", "namespace": NAMESPACE, "id": role,
+                       "group": "", "scope": 0, "width": width, "height": height, "uv_width": 16, "uv_height": 16, "particle": False,
+                       "use_as_default": False, "layers_enabled": False, "sync_to_project": "", "file_format": "png",
+                       "render_mode": "default", "render_sides": "auto", "wrap_mode": "limited", "pbr_channel": "color", "fps": 7,
+                       "force_translucent": False, "frame_time": 1, "frame_order_type": "loop", "frame_order": "", "frame_interpolate": False,
+                       "visible": True, "internal": True, "saved": True, "uuid": _uuid(block, "texture", role), "source": source})
+    cubes, elements = [], []
+    for index, el in enumerate(java["elements"]):
+        auto = all("uv" not in f for f in el["faces"].values())
+        rot = el.get("rotation")
+        cube = {"name": el["name"], "box_uv": False, "render_order": "default", "rescale": bool(rot and rot.get("rescale")), "locked": False,
+                "shade": el.get("shade", True), "light_emission": el.get("light_emission", 0), "export": True, "scope": 0,
+                "allow_mirror_modeling": True, "from": el["from"], "to": el["to"], "autouv": 2 if auto else 0, "color": index % 8}
+        out = {"name": el["name"], "from": el["from"], "to": el["to"]}
+        out.update({key: el[key] for key in ("shade", "light_emission") if key in el})
+        if rot:
+            angles = {k: rot.get(k, 0) for k in mm.EULER_AXES} if "axis" not in rot else {k: rot["angle"] if k == rot["axis"] else 0
+                                                                                         for k in mm.EULER_AXES}
+            cube["rotation"], cube["origin"] = [angles[k] for k in mm.EULER_AXES], rot["origin"]
+            out["rotation"] = dict(rot) if "axis" in rot and abs(rot["angle"]) <= 45 else dict(angles, origin=rot["origin"])
+            if rot.get("rescale"):
+                out["rotation"]["rescale"] = True
+        else:
+            cube["origin"] = [0, 0, 0]
+        cube["faces"], out["faces"] = {}, {}
+        for d in DIRS:
+            spec = el["faces"].get(d)
+            if spec is None:
+                cube["faces"][d] = {"uv": [0, 0, 0, 0], "texture": None}
+                continue
+            face = {"uv": auto_uv(el["from"], el["to"], d) if auto else spec["uv"]}
+            face.update({key: spec[key] for key in ("rotation", "tintindex") if key in spec})
+            cube["faces"][d] = dict(({"tint": face["tintindex"]} if "tintindex" in face else {}),
+                                    **{k: v for k, v in face.items() if k != "tintindex"}, texture=roles.index(spec["texture"].lstrip("#")))
+            out["faces"][d] = dict(face, texture=spec["texture"])
+        cube.update(type="cube", uuid=_uuid(block, "cube", index))
+        cubes.append(cube)
+        elements.append(out)
+    root = {key: java[key] for key in ROOT_KEYS + ("blockbench",) if key in java and key != "ambientocclusion"}
+    credit = maquette.get("__comment") or DEFAULT_CREDIT
+    project = {"meta": {"format_version": "5.0", "model_format": "java_block", "box_uv": False}, "name": block, "parent": "",
+               "java_block_version": JAVA_VERSION, "credit": credit, "ambientocclusion": maquette.get("ambientocclusion") is not False,
+               "front_gui_light": False, "visible_box": [1, 1, 0], "variable_placeholders": "", "multi_file_ruleset": "",
+               "variable_placeholder_buttons": [], "unhandled_root_fields": root, "resolution": {"width": 16, "height": 16}, "elements": cubes,
+               "groups": [], "outliner": [c["uuid"] for c in cubes], "textures": images}
+    export = {"format_version": JAVA_VERSION, "credit": credit, "textures": java["textures"], "elements": elements, **root}
+    if maquette.get("ambientocclusion") is False:
+        export["ambientocclusion"] = False
+    return project, export
+
+
+def reload_textures(project, textures=mm.TEXTURES):
+    """Textures en service remises dans un projet ; rend les noms de celles qui ont changé."""
+    changed = []
+    for image in project["textures"]:
+        width, height, source = embedded_texture(image["name"][:-len(".png")], textures)
+        if image.get("source") != source:
+            image.update(width=width, height=height, source=source)
+            changed.append(image["name"])
+    return changed
+
+
+# --------------------------------------------------------------------------------------
+# Maquette -> pièces mobiles
+# --------------------------------------------------------------------------------------
+def mobile_pieces(maquette, prefixes):
+    """Modèles {pièce: modèle} des pièces mobiles d'une maquette de 3 × 3 × 3 cases ({@code prefixes} : {pièce: préfixe de nom}),
+    dans le repère de sa case centrale. Aucun joint à respecter (une pièce est un seul modèle) : un élément n'est coupé que pour ses
+    uv « proj », calculées comme celles de split."""
+    if list(maquette["size"]) != [3, 3, 3]:
+        raise ValueError("pièces mobiles : maquette de 3 × 3 × 3 cases attendue, pas %s" % maquette["size"])
+    pieces = {piece: [] for piece in prefixes}
+    for index, el in enumerate(maquette["elements"]):
+        name = el.get("name", "#%d" % index)
+        owners = [piece for piece, prefix in prefixes.items() if name.startswith(prefix + ",")]
+        if len(owners) != 1:
+            raise ValueError("%s : dans %s pièce(s) mobile(s), une seule attendue" % (name, len(owners)))
+        proj = any(f.get("uv", "proj") == "proj" for f in el.get("faces", {}).values())
+        for part in cut_at_joints(el) if proj else [el]:
+            out = {"name": part.get("name", name)}
+            out["from"], out["to"] = ([_clean(part[key][a] - 16) for a in range(3)] for key in ("from", "to"))
+            if mm.out_of_game_bounds(out["from"] + out["to"]):
+                raise ValueError("%s : from/to hors de [−16, 32] (limite du moteur)" % name)
+            if part.get("rotation"):
+                out["rotation"] = dict(part["rotation"], origin=[_clean(v - 16) for v in part["rotation"]["origin"]])
+            out.update({key: part[key] for key in ("light_emission", "shade") if key in part})
+            out["faces"] = {}
+            for d, spec in part["faces"].items():
+                face = dict(spec, uv=_local_proj(part, d) if spec.get("uv", "proj") == "proj" else list(spec["uv"]))
+                if any(v < -EPS or v > 16 + EPS for v in face["uv"]):
+                    raise ValueError("%s/%s : uv hors de [0, 16]" % (name, d))
+                out["faces"][d] = face
+            pieces[owners[0]].append(out)
+    block = maquette["block"]
+    return {piece: {"__comment": "Pièce mobile « %s » de %s, tirée de tools/maquettes/%s.json par tools/blockbench_maquette.py pieces "
+                                 "(ne pas modifier à la main)." % (prefixes[piece], block, block),
+                    "textures": {"particle": "#" + maquette.get("particle", "panel")}, "elements": elements}
+            for piece, elements in pieces.items()}
 
 
 # --------------------------------------------------------------------------------------
@@ -347,6 +518,11 @@ def from_java(model, project=None):
     return maquette
 
 
+def successor_id(maquette):
+    """Identifiant du successeur à la vraie taille : {@code <bloc>_<L>x<H>x<P>}."""
+    return "%s_%dx%dx%d" % ((maquette["block"],) + tuple(maquette["size"]))
+
+
 def _compact(m):
     return re.sub(r"\s+", " ", m.group(0)).replace("[ ", "[").replace(" ]", "]").replace("{ ", "{").replace(" }", "}")
 
@@ -478,6 +654,12 @@ def _load(path):
         return json.load(fh)
 
 
+def _dump_project(path, data):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Chaîne Blockbench des maquettes (SpaceCraft).")
     sub = ap.add_subparsers(dest="command", required=True)
@@ -490,7 +672,22 @@ def main(argv=None):
     p.add_argument("block")
     p.add_argument("--export", required=True, help="modèle exporté par le codec Java de Blockbench")
     p.add_argument("--bbmodel", default=None, help="projet du même état (défaut : tools/maquettes/blockbench/<bloc>.bbmodel)")
+    p.add_argument("--as", dest="successor", default=None, metavar="NOUVEL_ID", help="maquette du successeur <bloc>_<L>x<H>x<P>")
     p.add_argument("--out", default=None, help="défaut : tools/maquettes/<bloc>.json")
+    p = sub.add_parser("projet")
+    p.add_argument("block")
+    p.add_argument("--maquette", default=None, help="défaut : tools/maquettes/<bloc>.json")
+    p.add_argument("--bbmodel", default=None, help="défaut : tools/maquettes/blockbench/<bloc>.bbmodel")
+    p.add_argument("--export", default=None, help="défaut : build/blockbench/<bloc>.export.json")
+    p.add_argument("--scale", type=float, default=None)
+    p.add_argument("--offset", type=float, nargs=3, default=None)
+    p = sub.add_parser("recharger")
+    p.add_argument("blocks", nargs="+")
+    p = sub.add_parser("pieces")
+    p.add_argument("block")
+    p.add_argument("pieces", nargs="+", metavar="PIÈCE=PRÉFIXE")
+    p.add_argument("--maquettes", default=MAQUETTES)
+    p.add_argument("--models", default=mm.MODELS)
     for name in ("compare", "compare-java"):
         p = sub.add_parser(name)
         p.add_argument("a")
@@ -511,11 +708,42 @@ def main(argv=None):
             maquette = from_java(_load(args.export), project)
             if maquette["block"] != args.block:
                 raise ValueError("l'export décrit « %s », pas « %s »" % (maquette["block"], args.block))
-            out = args.out or os.path.join(MAQUETTES, args.block + ".json")
+            name = args.successor or args.block
+            if args.successor and args.successor != successor_id(maquette):
+                raise ValueError("--as %s : le successeur de ce projet s'appelle « %s »" % (args.successor, successor_id(maquette)))
+            maquette["block"] = name
+            out = args.out or os.path.join(MAQUETTES, name + ".json")
             with open(out, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(dumps_maquette(maquette))
             proj = sum(1 for e in maquette["elements"] if any(f["uv"] == "proj" for f in e["faces"].values()))
             print("%s : maquette de %d éléments (%d en uv projetées) -> %s" % (args.block, len(maquette["elements"]), proj, out))
+            return 0
+        if args.command == "projet":
+            maquette = _load(args.maquette or os.path.join(MAQUETTES, args.block + ".json"))
+            if maquette["block"] != args.block:
+                raise ValueError("la maquette décrit « %s », pas « %s »" % (maquette["block"], args.block))
+            project, export = to_project(maquette, args.scale, args.offset)
+            paths = (args.bbmodel or os.path.join(BLOCKBENCH, args.block + ".bbmodel"), args.export or os.path.join(BUILD, args.block + ".export.json"))
+            for path, data in zip(paths, (project, export)):
+                _dump_project(path, data)
+            print("%s : projet de %d cubes et %d textures -> %s, export -> %s" % (args.block, len(project["elements"]), len(project["textures"]), *paths))
+            return 0
+        if args.command == "recharger":
+            for block in args.blocks:
+                path = os.path.join(BLOCKBENCH, block + ".bbmodel")
+                project = _load(path)
+                changed = reload_textures(project)
+                if changed:
+                    _dump_project(path, project)
+                print("%s : %s" % (block, ", ".join(changed) or "textures déjà à jour"))
+            return 0
+        if args.command == "pieces":
+            models = mobile_pieces(_load(os.path.join(args.maquettes, args.block + ".json")), dict(p.split("=", 1) for p in args.pieces))
+            for piece, model in models.items():
+                path = os.path.join(args.models, "template_%s_%s.json" % (args.block, piece))
+                mm.write_json(path, model)
+                print("%s, pièce %s : %d éléments, %d faces -> %s" % (args.block, piece, len(model["elements"]),
+                                                                     sum(len(el["faces"]) for el in model["elements"]), path))
             return 0
         if args.command == "compare-java":
             diffs = compare_java(_load(args.a), _load(args.b))

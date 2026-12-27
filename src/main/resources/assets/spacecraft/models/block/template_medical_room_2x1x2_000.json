@@ -1,0 +1,1860 @@
+{
+	"__comment": "Gabarit de la case 000 de medical_room_2x1x2, découpé par tools/multicell_models.py split depuis tools/maquettes/medical_room_2x1x2.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "dalle [000]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				1,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"west": {
+					"uv": [
+						0,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "socle couchette [000]",
+			"from": [
+				0,
+				1,
+				0
+			],
+			"to": [
+				16,
+				3,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13,
+						16,
+						15
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"west": {
+					"uv": [
+						0,
+						13,
+						16,
+						15
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "glissière [000]",
+			"from": [
+				6,
+				3,
+				1.5
+			],
+			"to": [
+				14,
+				4,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						12,
+						10,
+						13
+					],
+					"texture": "#se_hazard"
+				},
+				"east": {
+					"uv": [
+						0,
+						12,
+						14.5,
+						13
+					],
+					"texture": "#se_hazard"
+				},
+				"west": {
+					"uv": [
+						1.5,
+						12,
+						16,
+						13
+					],
+					"texture": "#se_hazard"
+				},
+				"up": {
+					"uv": [
+						6,
+						1.5,
+						14,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "berceau [000]",
+			"from": [
+				7,
+				4,
+				2
+			],
+			"to": [
+				13,
+				5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						11,
+						9,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0,
+						11,
+						14,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						2,
+						11,
+						16,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "plateau [000]",
+			"from": [
+				5.5,
+				5,
+				1
+			],
+			"to": [
+				14.5,
+				6,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.5,
+						10,
+						10.5,
+						11
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						0,
+						10,
+						15,
+						11
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						1,
+						10,
+						16,
+						11
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						1,
+						14.5,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						5.5,
+						0,
+						14.5,
+						15
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "matelas jambes [000]",
+			"from": [
+				6,
+				6,
+				1.5
+			],
+			"to": [
+				14,
+				7,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2,
+						9,
+						10,
+						10
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						9,
+						14.5,
+						10
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						1.5,
+						9,
+						11.5,
+						10
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						8,
+						16
+					],
+					"texture": "#scan"
+				}
+			}
+		},
+		{
+			"name": "matelas buste, morceau 000 [000]",
+			"from": [
+				6,
+				6,
+				11.5
+			],
+			"to": [
+				14,
+				7,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						9,
+						4.5,
+						10
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						11.5,
+						9,
+						16,
+						10
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						8,
+						10.5
+					],
+					"texture": "#scan"
+				}
+			}
+		},
+		{
+			"name": "poignée [000]",
+			"from": [
+				8,
+				5,
+				0
+			],
+			"to": [
+				12,
+				6,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						3,
+						4,
+						4
+					],
+					"texture": "#scan",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						0,
+						3,
+						1,
+						4
+					],
+					"texture": "#scan"
+				},
+				"west": {
+					"uv": [
+						0,
+						3,
+						1,
+						4
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						0,
+						3,
+						4,
+						4
+					],
+					"texture": "#scan"
+				},
+				"down": {
+					"uv": [
+						0,
+						3,
+						4,
+						4
+					],
+					"texture": "#scan"
+				}
+			}
+		},
+		{
+			"name": "coque avant -2 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				7
+			],
+			"to": [
+				11.4919,
+				15.9,
+				9.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					7
+				],
+				"axis": "z",
+				"angle": 292.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						7,
+						11.4919,
+						9.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						6.5,
+						11.4919,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque avant -1 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				7
+			],
+			"to": [
+				11.4919,
+				15.9,
+				9.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					7
+				],
+				"axis": "z",
+				"angle": 315
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						7,
+						11.4919,
+						9.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						6.5,
+						11.4919,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque avant 0 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				7
+			],
+			"to": [
+				11.4919,
+				15.9,
+				9.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					7
+				],
+				"axis": "z",
+				"angle": 337.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						7,
+						11.4919,
+						9.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						6.5,
+						11.4919,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque avant 1 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				7
+			],
+			"to": [
+				11.4919,
+				15.9,
+				9.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						7,
+						11.4919,
+						9.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						6.5,
+						11.4919,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque avant 2 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				7
+			],
+			"to": [
+				11.4919,
+				15.9,
+				9.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					7
+				],
+				"axis": "z",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						7,
+						11.4919,
+						9.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						6.5,
+						11.4919,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque avant 3 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				7
+			],
+			"to": [
+				11.4919,
+				15.9,
+				9.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					7
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						7,
+						11.4919,
+						9.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						6.5,
+						11.4919,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque avant 4 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				7
+			],
+			"to": [
+				11.4919,
+				15.9,
+				9.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					7
+				],
+				"axis": "z",
+				"angle": 67.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						7,
+						11.4919,
+						9.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						6.5,
+						11.4919,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque avant 5 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				7
+			],
+			"to": [
+				11.4919,
+				15.9,
+				9.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					7
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						7,
+						11.4919,
+						9.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						6.5,
+						11.4919,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque arrière -2 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				12
+			],
+			"to": [
+				11.4919,
+				15.9,
+				14.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					12
+				],
+				"axis": "z",
+				"angle": 292.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						12,
+						11.4919,
+						14.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						1.5,
+						11.4919,
+						4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque arrière -1 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				12
+			],
+			"to": [
+				11.4919,
+				15.9,
+				14.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					12
+				],
+				"axis": "z",
+				"angle": 315
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						12,
+						11.4919,
+						14.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						1.5,
+						11.4919,
+						4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque arrière 0 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				12
+			],
+			"to": [
+				11.4919,
+				15.9,
+				14.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					12
+				],
+				"axis": "z",
+				"angle": 337.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						12,
+						11.4919,
+						14.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						1.5,
+						11.4919,
+						4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque arrière 1 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				12
+			],
+			"to": [
+				11.4919,
+				15.9,
+				14.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						12,
+						11.4919,
+						14.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						1.5,
+						11.4919,
+						4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque arrière 2 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				12
+			],
+			"to": [
+				11.4919,
+				15.9,
+				14.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					12
+				],
+				"axis": "z",
+				"angle": 22.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						12,
+						11.4919,
+						14.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						1.5,
+						11.4919,
+						4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque arrière 3 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				12
+			],
+			"to": [
+				11.4919,
+				15.9,
+				14.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					12
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						12,
+						11.4919,
+						14.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						1.5,
+						11.4919,
+						4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque arrière 4 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				12
+			],
+			"to": [
+				11.4919,
+				15.9,
+				14.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					12
+				],
+				"axis": "z",
+				"angle": 67.5
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						12,
+						11.4919,
+						14.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						1.5,
+						11.4919,
+						4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "coque arrière 5 [000]",
+			"from": [
+				8.5081,
+				13.65,
+				12
+			],
+			"to": [
+				11.4919,
+				15.9,
+				14.5
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					12
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"south": {
+					"uv": [
+						9,
+						11,
+						11.9838,
+						13.25
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						8.5081,
+						12,
+						11.4919,
+						14.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						8.5081,
+						1.5,
+						11.4919,
+						4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "anneau de scan -2 [000]",
+			"from": [
+				8.6573,
+				13.9,
+				9.5
+			],
+			"to": [
+				11.3427,
+				15.15,
+				12
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					9.5
+				],
+				"axis": "z",
+				"angle": 292.5
+			},
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				}
+			}
+		},
+		{
+			"name": "anneau de scan -1 [000]",
+			"from": [
+				8.6573,
+				13.9,
+				9.5
+			],
+			"to": [
+				11.3427,
+				15.15,
+				12
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					9.5
+				],
+				"axis": "z",
+				"angle": 315
+			},
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				}
+			}
+		},
+		{
+			"name": "anneau de scan 0 [000]",
+			"from": [
+				8.6573,
+				13.9,
+				9.5
+			],
+			"to": [
+				11.3427,
+				15.15,
+				12
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					9.5
+				],
+				"axis": "z",
+				"angle": 337.5
+			},
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				}
+			}
+		},
+		{
+			"name": "anneau de scan 1 [000]",
+			"from": [
+				8.6573,
+				13.9,
+				9.5
+			],
+			"to": [
+				11.3427,
+				15.15,
+				12
+			],
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				}
+			}
+		},
+		{
+			"name": "anneau de scan 2 [000]",
+			"from": [
+				8.6573,
+				13.9,
+				9.5
+			],
+			"to": [
+				11.3427,
+				15.15,
+				12
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					9.5
+				],
+				"axis": "z",
+				"angle": 22.5
+			},
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				}
+			}
+		},
+		{
+			"name": "anneau de scan 3 [000]",
+			"from": [
+				8.6573,
+				13.9,
+				9.5
+			],
+			"to": [
+				11.3427,
+				15.15,
+				12
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					9.5
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				}
+			}
+		},
+		{
+			"name": "anneau de scan 4 [000]",
+			"from": [
+				8.6573,
+				13.9,
+				9.5
+			],
+			"to": [
+				11.3427,
+				15.15,
+				12
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					9.5
+				],
+				"axis": "z",
+				"angle": 67.5
+			},
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				}
+			}
+		},
+		{
+			"name": "anneau de scan 5 [000]",
+			"from": [
+				8.6573,
+				13.9,
+				9.5
+			],
+			"to": [
+				11.3427,
+				15.15,
+				12
+			],
+			"rotation": {
+				"origin": [
+					10,
+					8.4,
+					9.5
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						2.6854,
+						2.5
+					],
+					"texture": "#scan"
+				}
+			}
+		},
+		{
+			"name": "pied d'arche ouest [000]",
+			"from": [
+				1.5,
+				3,
+				6
+			],
+			"to": [
+				5.1,
+				8,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10.9,
+						8,
+						14.5,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						1.5,
+						8,
+						5.1,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0.5,
+						8,
+						10,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						6,
+						8,
+						15.5,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						1.5,
+						6,
+						5.1,
+						15.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "pied d'arche est [000]",
+			"from": [
+				14.9,
+				3,
+				6
+			],
+			"to": [
+				16,
+				8,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						1.1,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						14.9,
+						8,
+						16,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						6,
+						8,
+						15.5,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						14.9,
+						6,
+						16,
+						15.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "plaque à croix ouest [000]",
+			"from": [
+				1,
+				3,
+				8.25
+			],
+			"to": [
+				1.5,
+				8,
+				13.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14.5,
+						8,
+						15,
+						13
+					],
+					"texture": "#se_chrome"
+				},
+				"south": {
+					"uv": [
+						1,
+						8,
+						1.5,
+						13
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						5,
+						0,
+						10,
+						5
+					],
+					"texture": "#scan"
+				},
+				"up": {
+					"uv": [
+						1,
+						8.25,
+						1.5,
+						13.25
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		}
+	]
+}

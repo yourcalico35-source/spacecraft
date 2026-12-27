@@ -37,7 +37,8 @@ public record BlueprintPreviewShowPayload(int containerId, UUID planId, String n
 	}
 
 	public static final int MAX_SIZE = 8 << 20;
-	public static final Type<BlueprintPreviewShowPayload> TYPE = new Type<>(SpaceCraft.id("blueprint_preview_show"));
+	/** Canal renommé avec celui de {@link BlueprintContentsPayload} : les octets du plan sont les mêmes. */
+	public static final Type<BlueprintPreviewShowPayload> TYPE = new Type<>(SpaceCraft.id("blueprint_preview_show_v2"));
 	public static final StreamCodec<RegistryFriendlyByteBuf, BlueprintPreviewShowPayload> CODEC = CustomPacketPayload.codec(
 		BlueprintPreviewShowPayload::write, BlueprintPreviewShowPayload::read);
 
@@ -58,7 +59,7 @@ public record BlueprintPreviewShowPayload(int containerId, UUID planId, String n
 
 	/** Aperçu du plan {@code data} : statut {@link Status#OK}, contenu joint. */
 	public static BlueprintPreviewShowPayload ok(int containerId, BlueprintData data) {
-		return new BlueprintPreviewShowPayload(containerId, data.id(), data.name(), data.blockCount(), Status.OK, data);
+		return new BlueprintPreviewShowPayload(containerId, data.id(), data.name(), data.totalBlockCount(), Status.OK, data);
 	}
 
 	/** Aperçu indisponible (statut autre que {@link Status#OK}), sans contenu. */

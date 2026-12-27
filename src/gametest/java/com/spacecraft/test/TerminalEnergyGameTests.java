@@ -44,6 +44,7 @@ import com.spacecraft.logic.TimerBlockEntity;
 import com.spacecraft.logic.terminal.ConstructView;
 import com.spacecraft.logic.terminal.GridTerminalMenu;
 import com.spacecraft.logic.terminal.TerminalService;
+import com.spacecraft.logic.terminal.TerminalSettings;
 import com.spacecraft.logic.terminal.TerminalUsage;
 import com.spacecraft.logic.terminal.UsageReader;
 import com.spacecraft.pressure.PressureSettings;
@@ -511,7 +512,7 @@ public class TerminalEnergyGameTests {
 		ReactorBlockEntity reactor = helper.getBlockEntity(reactorPos, ReactorBlockEntity.class);
 		reactor.setItem(0, new ItemStack(ModItems.refined(OreType.URANIUM), 2));
 		TestCleanups.always(helper, () -> helper.setBlock(reactorPos, Blocks.AIR));
-		// Batteries à moitié vides, en ligne derrière le réacteur : le surplus les recharge toutes les deux à plein débit.
+		// Batteries à moitié vides, en ligne derrière le réacteur : son surplus les recharge toutes les deux à parts égales.
 		BatteryBlockEntity batteryB = battery(helper, reactorPos.offset(0, 0, 2));
 		BatteryBlockEntity batteryA = battery(helper, reactorPos.offset(0, 0, 3));
 		batteryA.setStored(batteryA.capacity() / 4.0);
@@ -534,6 +535,8 @@ public class TerminalEnergyGameTests {
 		helper.startSequence()
 			.thenExecuteAfter(ConstructView.INTERVAL * 2 + 2, () -> {
 				helper.assertTrue(lampA.gridContext().grid() == lampB.gridContext().grid(), "une seule grille");
+				long output = watts(BlockDefinitions.SMALL_REACTOR.maxOutputMW());
+				long charge = (output - 2 * LAMP_W) / 2;
 				TerminalUsage a = terminalA.usage();
 				TerminalUsage b = terminalB.usage();
 				TerminalUsage.MemberPower ofA = a.members().getFirst();
@@ -544,14 +547,14 @@ public class TerminalEnergyGameTests {
 					assertType(helper, usage, 0, ModBlocks.INTERIOR_LIGHT, 1, 1, LAMP_W, LAMP_W);
 					helper.assertValueEqual(usage.types().size(), 1, "un type chacun");
 					helper.assertValueEqual(usage.blocks().size(), 1, "un bloc chacun");
-					helper.assertValueEqual(usage.members().getFirst().chargeW(), BATTERY_CHARGE_W, "recharge de sa seule batterie");
+					helper.assertValueEqual(usage.members().getFirst().chargeW(), charge, "recharge de sa seule batterie");
 					helper.assertValueEqual(usage.members().getFirst().capacityWh(), watts(batteryA.capacity()), "capacité de sa seule batterie");
 				}
 				helper.assertTrue(block(a, lampA) != null && block(a, lampB) == null, "A : sa lampe, pas celle de B");
 				helper.assertTrue(block(b, lampB) != null && block(b, lampA) == null, "B : sa lampe, pas celle de A");
 				helper.assertTrue(ofB.storedWh() > ofA.storedWh(), "à chacun son stock : " + ofA + " " + ofB);
-				helper.assertValueEqual(ofB.producedW(), 2 * BATTERY_CHARGE_W + 2 * LAMP_W, "B : toute la sortie de son réacteur");
-				helper.assertTrue(Math.abs(ofB.availableW() - watts(BlockDefinitions.SMALL_REACTOR.maxOutputMW())) <= 1, "disponible du réacteur : " + ofB);
+				helper.assertValueEqual(ofB.producedW(), output, "B : toute la sortie de son réacteur");
+				helper.assertTrue(Math.abs(ofB.availableW() - output) <= 1, "disponible du réacteur : " + ofB);
 				ConstructionTests.remove(helper, playerA);
 				ConstructionTests.remove(helper, playerB);
 			})
@@ -574,15 +577,15 @@ public class TerminalEnergyGameTests {
 		Terminal cut = new Terminal(player, first::gridContext);
 		Terminal checked = new Terminal(player, first::gridContext);
 		helper.onEachTick(() -> {
-			int entries = LogicSettings.terminalMaxEntries;
+			int entries = TerminalSettings.MAX_BLOCKS.get();
 			int checks = LogicSettings.terminalPowerChecks;
 			try {
-				LogicSettings.terminalMaxEntries = 2;
+				TerminalSettings.MAX_BLOCKS.set(2);
 				cut.tick();
 				LogicSettings.terminalPowerChecks = 1;
 				checked.tick();
 			} finally {
-				LogicSettings.terminalMaxEntries = entries;
+				TerminalSettings.MAX_BLOCKS.set(entries);
 				LogicSettings.terminalPowerChecks = checks;
 			}
 		});

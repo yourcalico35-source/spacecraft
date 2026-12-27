@@ -68,7 +68,7 @@ final class ConnectorIndex {
 		return connectors;
 	}
 
-	/** Connecteurs de ces vaisseaux et du monde, pour ce tick. */
+	/** Connecteurs de ces vaisseaux, vaisseau par vaisseau, puis du monde, pour ce tick. */
 	List<ConnectorEnd> ends(Collection<ShipEntity> loadedShips) {
 		List<ConnectorEnd> ends = new ArrayList<>();
 		for (ShipEntity ship : loadedShips) {

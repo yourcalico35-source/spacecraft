@@ -1,0 +1,1366 @@
+{
+	"__comment": "Gabarit de la case 000 de timer_block, état running=true, découpé par tools/multicell_models.py split depuis tools/maquettes/timer_block.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "socle [000]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				2,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "berceau 1 [000]",
+			"from": [
+				11,
+				2,
+				4
+			],
+			"to": [
+				16,
+				6.5,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						9.5,
+						5,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						11,
+						9.5,
+						16,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						4,
+						9.5,
+						12,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						11,
+						4,
+						16,
+						12
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "berceau 2 [000]",
+			"from": [
+				0,
+				2,
+				4
+			],
+			"to": [
+				5,
+				6.5,
+				12
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11,
+						9.5,
+						16,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						9.5,
+						5,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						4,
+						9.5,
+						12,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						4,
+						5,
+						12
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "boîtier 1 [000]",
+			"from": [
+				6.2583,
+				1.25,
+				3.5
+			],
+			"to": [
+				9.7417,
+				14.25,
+				13
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						13
+					],
+					"texture": "#dial"
+				},
+				"up": {
+					"uv": [
+						9,
+						3,
+						12.4834,
+						12.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "boîtier 2 [000]",
+			"from": [
+				6.2583,
+				1.25,
+				3.5
+			],
+			"to": [
+				9.7417,
+				14.25,
+				13
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					8
+				],
+				"axis": "z",
+				"angle": 30
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						13
+					],
+					"texture": "#dial"
+				},
+				"up": {
+					"uv": [
+						1,
+						3,
+						4.4834,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						1,
+						3,
+						4.4834,
+						12.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "boîtier 3 [000]",
+			"from": [
+				6.2583,
+				1.25,
+				3.5
+			],
+			"to": [
+				9.7417,
+				14.25,
+				13
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					8
+				],
+				"axis": "z",
+				"angle": 60
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						13
+					],
+					"texture": "#dial"
+				},
+				"up": {
+					"uv": [
+						9,
+						3,
+						12.4834,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						9,
+						3,
+						12.4834,
+						12.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "boîtier 4 [000]",
+			"from": [
+				6.2583,
+				1.25,
+				3.5
+			],
+			"to": [
+				9.7417,
+				14.25,
+				13
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					8
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						13
+					],
+					"texture": "#dial"
+				},
+				"up": {
+					"uv": [
+						1,
+						3,
+						4.4834,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						1,
+						3,
+						4.4834,
+						12.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "boîtier 5 [000]",
+			"from": [
+				6.2583,
+				1.25,
+				3.5
+			],
+			"to": [
+				9.7417,
+				14.25,
+				13
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					8
+				],
+				"axis": "z",
+				"angle": 120
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						13
+					],
+					"texture": "#dial"
+				},
+				"up": {
+					"uv": [
+						9,
+						3,
+						12.4834,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						9,
+						3,
+						12.4834,
+						12.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "boîtier 6 [000]",
+			"from": [
+				6.2583,
+				1.25,
+				3.5
+			],
+			"to": [
+				9.7417,
+				14.25,
+				13
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					8
+				],
+				"axis": "z",
+				"angle": 150
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						13
+					],
+					"texture": "#dial"
+				},
+				"up": {
+					"uv": [
+						1,
+						3,
+						4.4834,
+						12.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						1,
+						3,
+						4.4834,
+						12.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "lunette 1 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "lunette 2 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					1
+				],
+				"axis": "z",
+				"angle": 30
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "lunette 3 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					1
+				],
+				"axis": "z",
+				"angle": 60
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "lunette 4 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					1
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "lunette 5 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					1
+				],
+				"axis": "z",
+				"angle": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "lunette 6 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					1
+				],
+				"axis": "z",
+				"angle": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "lunette 7 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					1
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "lunette 8 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					1
+				],
+				"axis": "z",
+				"angle": 210
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "lunette 9 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					1
+				],
+				"axis": "z",
+				"angle": 240
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "lunette 10 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					1
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "lunette 11 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					1
+				],
+				"axis": "z",
+				"angle": 300
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "lunette 12 [000]",
+			"from": [
+				6.2583,
+				12.25,
+				1
+			],
+			"to": [
+				9.7417,
+				14.25,
+				3.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					1
+				],
+				"axis": "z",
+				"angle": 330
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						0,
+						13.4834,
+						2
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						2.5,
+						13.4834,
+						5
+					],
+					"texture": "#bezel"
+				},
+				"down": {
+					"uv": [
+						10,
+						5.5,
+						13.4834,
+						8
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "trappe de pile [000]",
+			"from": [
+				5,
+				5.25,
+				13
+			],
+			"to": [
+				11,
+				10.25,
+				13.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						10,
+						6,
+						15
+					],
+					"texture": "#dial"
+				},
+				"east": {
+					"uv": [
+						6.5,
+						10,
+						7,
+						15
+					],
+					"texture": "#dial"
+				},
+				"west": {
+					"uv": [
+						6.5,
+						10,
+						7,
+						15
+					],
+					"texture": "#dial"
+				},
+				"up": {
+					"uv": [
+						6.5,
+						10,
+						7,
+						16
+					],
+					"texture": "#dial",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						6.5,
+						10,
+						7,
+						16
+					],
+					"texture": "#dial",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "remontoir [000]",
+			"from": [
+				6,
+				13.5,
+				6
+			],
+			"to": [
+				10,
+				16,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						10,
+						4,
+						12.5
+					],
+					"texture": "#bezel"
+				},
+				"south": {
+					"uv": [
+						0,
+						10,
+						4,
+						12.5
+					],
+					"texture": "#bezel"
+				},
+				"east": {
+					"uv": [
+						0,
+						10,
+						4,
+						12.5
+					],
+					"texture": "#bezel"
+				},
+				"west": {
+					"uv": [
+						0,
+						10,
+						4,
+						12.5
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						5,
+						10,
+						9,
+						14
+					],
+					"texture": "#bezel",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "poussoir [000]",
+			"from": [
+				6.5,
+				13.75,
+				6.5
+			],
+			"to": [
+				9.5,
+				16.25,
+				9.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					8
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						10,
+						13,
+						12.5
+					],
+					"texture": "#bezel"
+				},
+				"south": {
+					"uv": [
+						10,
+						10,
+						13,
+						12.5
+					],
+					"texture": "#bezel"
+				},
+				"east": {
+					"uv": [
+						10,
+						10,
+						13,
+						12.5
+					],
+					"texture": "#bezel"
+				},
+				"west": {
+					"uv": [
+						10,
+						10,
+						13,
+						12.5
+					],
+					"texture": "#bezel"
+				},
+				"up": {
+					"uv": [
+						10,
+						13,
+						13,
+						16
+					],
+					"texture": "#bezel"
+				}
+			}
+		},
+		{
+			"name": "cadran allumé [000]",
+			"from": [
+				3.3,
+				3.05,
+				2.5
+			],
+			"to": [
+				12.7,
+				12.45,
+				3
+			],
+			"light_emission": 12,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						9.4,
+						9.4
+					],
+					"texture": "#dial"
+				}
+			}
+		},
+		{
+			"name": "aiguille en marche [000]",
+			"from": [
+				7.5,
+				6.25,
+				1.75
+			],
+			"to": [
+				8.5,
+				11.75,
+				2.5
+			],
+			"rotation": {
+				"origin": [
+					8,
+					7.75,
+					2
+				],
+				"axis": "z",
+				"angle": -120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.5,
+						10,
+						8.5,
+						15.5
+					],
+					"texture": "#dial"
+				},
+				"east": {
+					"uv": [
+						9,
+						10,
+						9.75,
+						15.5
+					],
+					"texture": "#dial"
+				},
+				"west": {
+					"uv": [
+						9,
+						10,
+						9.75,
+						15.5
+					],
+					"texture": "#dial"
+				},
+				"up": {
+					"uv": [
+						9,
+						10,
+						9.75,
+						11
+					],
+					"texture": "#dial",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						9,
+						10,
+						9.75,
+						11
+					],
+					"texture": "#dial",
+					"rotation": 90
+				}
+			}
+		}
+	]
+}

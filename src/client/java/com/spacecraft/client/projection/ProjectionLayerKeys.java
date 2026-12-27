@@ -12,7 +12,8 @@ import net.minecraft.network.chat.Component;
 
 /**
  * Touches des couches de projection (P9_DESIGN §9.11), soudeuse à main tenue : couche du dessus, couche du dessous, affichage
- * suivant (tout, une couche, jusqu'à). Elles règlent la projection que décrit le HUD ({@link ProjectionHud#focused}). La rotation
+ * suivant (tout, une couche, jusqu'à). Elles règlent, pour tous, la projection que décrit le HUD ({@link ProjectionHud#focused}) ; un
+ * équipier qui la change est annoncé de même à celui qui la regarde ({@link #changedByCrew}). La rotation
  * de l'outil de construction prend les mêmes touches par défaut : un seul des deux objets est en main.
  */
 final class ProjectionLayerKeys {
@@ -50,6 +51,16 @@ final class ProjectionLayerKeys {
 		ClientProjections.setLayers(projection, layers);
 		ProjectionHud.follow(projection);
 		player.sendOverlayMessage(message(projection));
+	}
+
+	/** Couches changées par un autre joueur : un mot, seulement à qui tient la soudeuse devant cette projection, sans écran ouvert. */
+	static void changedByCrew(ClientProjections.Projection projection) {
+		Minecraft minecraft = Minecraft.getInstance();
+		LocalPlayer player = minecraft.player;
+		if (player != null && minecraft.level != null && minecraft.gui.screen() == null && !ClientRemoteView.isViewing()
+			&& player.getMainHandItem().getItem() instanceof WelderItem && ProjectionHud.focused(minecraft, player) == projection) {
+			player.sendOverlayMessage(Component.translatable("message.spacecraft.projection.by_crew", message(projection)));
+		}
 	}
 
 	private static int presses(KeyMapping key) {

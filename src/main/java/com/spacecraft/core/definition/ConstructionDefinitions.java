@@ -2,6 +2,7 @@ package com.spacecraft.core.definition;
 
 import com.spacecraft.content.block.armor.ArmorMaterial;
 import com.spacecraft.content.block.armor.shape.ArmorShape;
+import com.spacecraft.core.TestHooks;
 import com.spacecraft.core.definition.ConstructionDefinition.ComponentGroup;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.registry.ModBlocks;
@@ -110,12 +111,14 @@ public final class ConstructionDefinitions {
 
 	/**
 	 * Blocs déclarés de la palette (sans les blocs cachés ni les anciens), dans l'ordre de la palette (catégorie, puis ordre de
-	 * déclaration) ; les variantes y figurent ({@link Entry#variantLeader()}), l'écran ne montre que les têtes repliées.
+	 * déclaration) ; les variantes y figurent ({@link Entry#variantLeader()}), l'écran ne montre que les têtes repliées. Le successeur
+	 * d'un ancien bloc remplacé ({@link BlockSuccessors}) prend sa place.
 	 */
 	public static List<Entry> declared() {
 		List<Entry> entries = new ArrayList<>();
-		for (Entry entry : Holder.DECLARED.values()) {
-			if (!entry.hidden() && !entry.legacy()) {
+		for (Entry declared : Holder.DECLARED.values()) {
+			Entry entry = Holder.DECLARED.get(BlockSuccessors.current(declared.block()));
+			if (!entry.hidden() && !entry.legacy() && BlockSuccessors.predecessor(declared.block()) == null) {
 				entries.add(entry);
 			}
 		}
@@ -157,11 +160,24 @@ public final class ConstructionDefinitions {
 	}
 
 	/**
-	 * L'outil de construction de {@code player} peut-il sélectionner {@code block} (pipette ou paquet de sélection) ? Oui, sauf pour un
-	 * bloc de test hors environnement de développement, à qui n'est pas opérateur.
+	 * {@code block} est-il ouvert aux joueurs dans ce jeu ? Oui, sauf pour un bloc de test (bloc d'essai, successeur dont le couple n'est
+	 * pas activé : {@link BlockSuccessors}) hors d'un environnement de développement ou de test.
+	 */
+	public static boolean isAvailable(Block block) {
+		return isAvailable(block, FabricLoader.getInstance().isDevelopmentEnvironment() || TestHooks.available());
+	}
+
+	/** Comme {@link #isAvailable(Block)}, dans un environnement de développement ou de test ({@code testing}) ou en jeu. */
+	public static boolean isAvailable(Block block, boolean testing) {
+		return testing || !isTestOnly(block);
+	}
+
+	/**
+	 * L'outil de construction de {@code player} peut-il sélectionner {@code block} (pipette ou paquet de sélection) ? Oui s'il est ouvert
+	 * aux joueurs ({@link #isAvailable(Block)}) ; un opérateur les sélectionne tous.
 	 */
 	public static boolean mayToolSelect(Block block, Player player) {
-		return !isTestOnly(block) || FabricLoader.getInstance().isDevelopmentEnvironment() || player.canUseGameMasterBlocks();
+		return isAvailable(block) || player.canUseGameMasterBlocks();
 	}
 
 	/** Bloc déclaré mais caché : ni palette, ni outil de construction (têtes d'articulation, P9). */
@@ -176,9 +192,12 @@ public final class ConstructionDefinitions {
 		return entry != null && !entry.hidden() && !entry.legacy();
 	}
 
-	/** Clé de la description d'un bloc (infobulle de la palette) : {@code block.spacecraft.<id>.desc}. */
+	/**
+	 * Clé de la description d'un bloc (infobulle de la palette) : {@code block.spacecraft.<id>.desc} ; un ancien bloc remplacé partage
+	 * celle de son successeur.
+	 */
 	public static String descriptionKey(Block block) {
-		return block.getDescriptionId() + ".desc";
+		return BlockSuccessors.current(block).getDescriptionId() + ".desc";
 	}
 
 	private static ConstructionDefinition fallback(Block block) {
@@ -368,6 +387,13 @@ public final class ConstructionDefinitions {
 		define(ModBlocks.GRAVITY_GENERATOR, Category.UTILITY, 15)
 			.with(steel, 3).with(construction, 3).with(largeTube, 1).with(motor, 2).with(computer, 1)
 			.critical(ModItems.GRAVITY_COMPONENT, 2).with(steel, 1); // 1831, seuil 1731 (95 %)
+		// Bouclier et champ de force (SHIELD_FIELD_DESIGN, listes de l'addon d'origine) : le bouclier est le bloc le plus cher du mod ; un
+		// tour de cadre complet revient un peu plus cher que la porte de hangar du même passage.
+		define(ModBlocks.SHIELD_GENERATOR, Category.SHIP, 30)
+			.with(steel, 8).with(construction, 10).with(motor, 4).with(ModItems.POWER_CELL, 12).with(ModItems.SUPERCONDUCTOR, 16)
+			.with(ModItems.THRUSTER_COMPONENT, 4).with(computer, 8).critical(ModItems.GRAVITY_COMPONENT, 8).with(glass, 4).with(steel, 4);
+		define(ModBlocks.FORCE_FIELD_FRAME, Category.ARMOR, 6)
+			.with(steel, 1).with(construction, 1).with(smallTube, 1).with(ModItems.SUPERCONDUCTOR, 1).critical(computer, 1).with(steel, 1);
 		define(ModBlocks.ANTENNA, Category.UTILITY, 10)
 			.with(steel, 2).with(largeTube, 2).with(smallTube, 3).with(construction, 2).with(computer, 1)
 			.critical(ModItems.RADIO_COMPONENT, 3).with(steel, 1); // 616, seuil 516 (84 %)
@@ -436,6 +462,13 @@ public final class ConstructionDefinitions {
 		define(ModBlocks.PROGRAMMABLE_BLOCK, Category.LOGIC, 6)
 			.with(steel, 2).with(construction, 2).with(largeTube, 1).with(motor, 1).with(display, 1).critical(computer, 2)
 			.with(steel, 1); // 467, seuil 367
+		// Écrans des programmes (SCREENS_DESIGN §6, listes proposées).
+		define(ModBlocks.SCREEN_1X1, Category.LOGIC, 3)
+			.with(interior, 2).with(construction, 1).with(glass, 1).with(computer, 1).critical(display, 2).with(interior, 1); // 146, seuil 131
+		define(ModBlocks.SCREEN_2X1, Category.LOGIC, 5)
+			.with(interior, 2).with(construction, 2).with(glass, 2).with(computer, 1).critical(display, 4).with(interior, 1); // 246, seuil 231
+		define(ModBlocks.SCREEN_3X2, Category.LOGIC, 10)
+			.with(interior, 4).with(construction, 5).with(glass, 6).with(computer, 2).critical(display, 12).with(interior, 2); // 662, seuil 632
 
 		// Armes (P9, lot 4, P9_DESIGN §14, listes proposées).
 		define(ModBlocks.GATLING_GUN, Category.WEAPONS, 8)
@@ -450,12 +483,44 @@ public final class ConstructionDefinitions {
 		define(ModBlocks.MISSILE_TURRET, Category.WEAPONS, 15)
 			.with(steel, 3).with(construction, 3).with(grid, 1).with(largeTube, 2).with(motor, 3).critical(computer, 2)
 			.with(steel, 1); // 762, seuil 662
+
+		// Successeurs à la vraie taille des anciens blocs d'une case (BLOCS_GRANDE_TAILLE_DESIGN).
+		LargeBlockDefinitions.declare();
 	}
 
-	private static Builder define(Block block, Category category, float buildSeconds) {
+	/**
+	 * Déclare un bloc. Couple ancien bloc et successeur ({@link BlockSuccessors}) : l'ancien d'un couple activé est un ancien bloc
+	 * ({@code legacy}), le successeur d'un couple qui ne l'est pas encore un bloc de test.
+	 */
+	static Builder define(Block block, Category category, float buildSeconds) {
 		Builder builder = new Builder(block, category, buildSeconds);
 		PENDING.add(builder);
+		if (BlockSuccessors.current(block) != block) {
+			builder.legacy();
+		}
+		Block predecessor = BlockSuccessors.predecessor(block);
+		if (predecessor != null && BlockSuccessors.current(predecessor) == predecessor) {
+			builder.testOnly();
+		}
 		return builder;
+	}
+
+	/**
+	 * Déclare {@code block} avec la liste de {@code old}, déjà déclaré : même catégorie, même ordre de montage, même composant critique,
+	 * quantités et temps × {@code factor}.
+	 */
+	static Builder defineLike(Block block, Block old, int factor) {
+		for (Builder source : PENDING) {
+			if (source.block == old) {
+				Builder builder = define(block, source.category, source.buildSeconds * factor);
+				for (ComponentGroup group : source.groups) {
+					builder.with(group.item(), group.count() * factor);
+				}
+				builder.criticalUnit = source.criticalUnit < 0 ? -1 : (source.criticalUnit + 1) * factor - 1;
+				return builder;
+			}
+		}
+		throw new IllegalStateException("Liste pas encore déclarée : " + BuiltInRegistries.BLOCK.getKey(old));
 	}
 
 	/** Déclaration en cours d'un bloc. */

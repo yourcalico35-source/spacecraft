@@ -1,258 +1,74 @@
 {
 	"__comment": "Gabarit de la case 011 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#steel"
+		"particle": "#corps"
 	},
 	"elements": [
 		{
-			"name": "cloche, milieu 7 [011]",
+			"name": "cloche, milieu 4 [011]",
 			"from": [
-				9.2935,
-				13.449,
-				-2.1463
+				7.2927,
+				12.0478,
+				-0.2844
 			],
 			"to": [
-				13.8355,
-				14.949,
-				13.7677
+				16.0051,
+				12.0483,
+				15.4842
 			],
 			"rotation": {
 				"origin": [
-					11.5645,
-					14.199,
-					5.8107
+					11.6489,
+					12.0481,
+					7.5999
 				],
-				"x": 6.857,
+				"x": 8.387,
 				"y": 0,
-				"z": 73.125
+				"z": 78.75
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15.414,
-						4.542,
-						15.914
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						2,
-						0,
-						2.5,
-						15.914
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						2,
-						0,
-						2.5,
-						15.914
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1438,
 						0,
-						0,
-						4.542,
-						15.914
+						8.8562,
+						15.7686
 					],
-					"texture": "#nozzle"
+					"texture": "#cloche_milieu"
 				}
 			}
 		},
 		{
-			"name": "cloche, milieu 8 [011]",
+			"name": "cloche, milieu 5 [011]",
 			"from": [
-				8.4768,
-				9.3432,
-				-2.1463
+				7.2927,
+				3.9517,
+				-0.2844
 			],
 			"to": [
-				13.0188,
-				10.8432,
-				13.7677
+				16.0051,
+				3.9522,
+				15.4842
 			],
 			"rotation": {
 				"origin": [
-					10.7478,
-					10.0932,
-					5.8107
+					11.6489,
+					3.9519,
+					7.5999
 				],
-				"x": 6.857,
+				"x": 8.387,
 				"y": 0,
-				"z": 84.375
+				"z": 101.25
 			},
 			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15.414,
-						4.542,
-						15.914
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						2,
-						0,
-						2.5,
-						15.914
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						2,
-						0,
-						2.5,
-						15.914
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
 				"up": {
 					"uv": [
+						0.1438,
 						0,
-						0,
-						4.542,
-						15.914
+						8.8562,
+						15.7686
 					],
-					"texture": "#nozzle"
-				}
-			}
-		},
-		{
-			"name": "cloche, milieu 9 [011]",
-			"from": [
-				8.4768,
-				5.1568,
-				-2.1463
-			],
-			"to": [
-				13.0188,
-				6.6568,
-				13.7677
-			],
-			"rotation": {
-				"origin": [
-					10.7478,
-					5.9068,
-					5.8107
-				],
-				"x": 6.857,
-				"y": 0,
-				"z": 95.625
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15.414,
-						4.542,
-						15.914
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						2,
-						0,
-						2.5,
-						15.914
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						2,
-						0,
-						2.5,
-						15.914
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						4.542,
-						15.914
-					],
-					"texture": "#nozzle"
-				}
-			}
-		},
-		{
-			"name": "cloche, milieu 10 [011]",
-			"from": [
-				9.2935,
-				1.051,
-				-2.1463
-			],
-			"to": [
-				13.8355,
-				2.551,
-				13.7677
-			],
-			"rotation": {
-				"origin": [
-					11.5645,
-					1.801,
-					5.8107
-				],
-				"x": 6.857,
-				"y": 0,
-				"z": 106.875
-			},
-			"faces": {
-				"south": {
-					"uv": [
-						0,
-						15.414,
-						4.542,
-						15.914
-					],
-					"texture": "#nozzle"
-				},
-				"east": {
-					"uv": [
-						2,
-						0,
-						2.5,
-						15.914
-					],
-					"texture": "#nozzle",
-					"rotation": 90
-				},
-				"west": {
-					"uv": [
-						2,
-						0,
-						2.5,
-						15.914
-					],
-					"texture": "#nozzle",
-					"rotation": 270
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						4.542,
-						15.914
-					],
-					"texture": "#nozzle"
+					"texture": "#cloche_milieu"
 				}
 			}
 		}

@@ -6,11 +6,13 @@ import com.spacecraft.client.hud.HudPalette;
 import com.spacecraft.client.render.LevelEntityExtraction;
 import com.spacecraft.client.ship.AttachedRendering;
 import com.spacecraft.client.suit.BodyRendering;
+import com.spacecraft.client.suit.JetpackPose;
 import com.spacecraft.client.suit.SeatedRendering;
 import com.spacecraft.ship.attach.ShipAttachable;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -35,6 +37,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  * corps rendu dans le repère du poste ({@link SeatedRendering}), par la même donnée que l'orientation libre, qu'il remplace ; sa
  * boîte de culling est élargie de même. Garde : joueur dont la monture est un poste.
  *
+ * <p>Vol au jetpack (SUIT_LOOK_DESIGN §5), même injection, en dernier : un joueur debout qui vole reçoit sa pose de vol
+ * ({@link JetpackPose}), appliquée au corps entier par K10 et aux membres par K9. Garde : joueur en vol, ou qui vient de se poser.
+ *
  * <p>Caméra (lot 5), même cible : la cible du halo ({@link CameraHalo}, rendue brillante par M16) prend la couleur ambre
  * {@link HudPalette#AMBER} au lieu de la couleur d'équipe, seulement pendant l'extraction du niveau.
  */
@@ -57,6 +62,9 @@ abstract class EntityRendererMixin {
 			SeatedRendering.apply(entity, cir.getReturnValue(), partialTicks);
 		} else if (BodyRendering.has(entity)) {
 			BodyRendering.apply(entity, cir.getReturnValue(), partialTicks);
+		}
+		if (entity instanceof Player player) {
+			JetpackPose.apply(player, cir.getReturnValue());
 		}
 	}
 

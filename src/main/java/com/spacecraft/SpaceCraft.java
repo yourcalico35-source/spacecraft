@@ -21,8 +21,10 @@ import com.spacecraft.command.SpaceCraftCommands;
 import com.spacecraft.command.SurvivalCommands;
 import com.spacecraft.config.ServerConfigData;
 import com.spacecraft.content.VanillaBlastResistance;
+import com.spacecraft.content.block.ReliefLight;
 import com.spacecraft.content.item.HandDrill;
 import com.spacecraft.content.menu.CarriedStacks;
+import com.spacecraft.content.menu.linked.LinkedContainers;
 import com.spacecraft.gps.GpsService;
 import com.spacecraft.gps.personal.GpsShares;
 import com.spacecraft.gps.personal.PersonalGpsService;
@@ -61,6 +63,8 @@ import com.spacecraft.remote.camera.CameraScan;
 import com.spacecraft.remote.camera.CameraViewTicket;
 import com.spacecraft.remote.camera.CameraViews;
 import com.spacecraft.seat.WorldSeatEntity;
+import com.spacecraft.shield.LegacyShieldAddon;
+import com.spacecraft.shield.ShieldSound;
 import com.spacecraft.ship.Occupancy;
 import com.spacecraft.ship.ShipChunkTicket;
 import com.spacecraft.ship.ShipEntity;
@@ -74,6 +78,7 @@ import com.spacecraft.ship.collision.ShipImpactListener;
 import com.spacecraft.ship.control.ShipController;
 import com.spacecraft.ship.dock.DockingService;
 import com.spacecraft.ship.joint.JointActions;
+import com.spacecraft.ship.limit.GridDeletion;
 import com.spacecraft.ship.limit.ShipLimits;
 import com.spacecraft.ship.wheel.WheelActions;
 import com.spacecraft.ship.wheel.WheelService;
@@ -91,6 +96,7 @@ import com.spacecraft.space.orbit.OrbitTransitions;
 import com.spacecraft.space.slice.ghost.SliceGhostService;
 import com.spacecraft.survival.SuitService;
 import com.spacecraft.survival.SuitTicker;
+import com.spacecraft.survival.drift.DriftGuard;
 import com.spacecraft.survival.impact.PlayerImpacts;
 import com.spacecraft.survival.look.SuitLookService;
 import com.spacecraft.survival.orientation.ServerBodyOrientation;
@@ -142,6 +148,8 @@ public class SpaceCraft implements ModInitializer {
 		ModWorldgen.initialize();
 		SpaceDimensions.initialize();
 		ModNetworking.initialize();
+		// Blocs en relief posés quand ils étaient des cubes pleins : lumière de leur case refaite au chargement du chunk.
+		ReliefLight.initialize();
 		StaticGridManager.init();
 		// Pressurisation (P7) : après les grilles statiques, pour que les pièces soient refaites avant le tick des bouches.
 		PressureService.init();
@@ -191,11 +199,15 @@ public class SpaceCraft implements ModInitializer {
 		SuitLookService.initialize();
 		// Chocs du personnage (COLLISION_DAMAGE.md §8) : après la combinaison (état du jetpack du tick).
 		PlayerImpacts.initialize();
+		// Élan en apesanteur (P5_DESIGN §15, R2) : oubli au départ et à l'arrêt ; ses contrôles viennent des mixins C3 et C32.
+		DriftGuard.initialize();
 		// Orientation libre en jetpack (P6, point 7) : réception, validation et diffusion, en fin de tick après la combinaison.
 		ServerBodyOrientation.initialize();
 		RespawnService.initialize();
 		// Pile au curseur d'un joueur qui meurt : elle tombe avec le reste.
 		CarriedStacks.initialize();
+		// Conteneurs cargo du même réseau, montrés et ouverts depuis l'écran de l'un d'eux.
+		LinkedContainers.initialize();
 		// Fonctions avancées (P9, lot S) : actions et propriétés des blocs, file différée, configuration générique, constructions.
 		LogicBootstrap.initialize();
 		// Outils de vaisseau (P9, lot 3) : actions et propriétés de la foreuse, de la soudeuse et de la meuleuse.
@@ -220,10 +232,15 @@ public class SpaceCraft implements ModInitializer {
 		ConfigCommands.initialize();
 		// Limite de vaisseaux par joueur (méta LuckPerms, réglage ships.default_limit) : journal du démarrage, /spacecraft ship limit.
 		ShipLimits.initialize();
+		// Suppression, par un joueur, d'une grille de son compte : recherche des grilles déchargées, retrait étalé des bases.
+		GridDeletion.initialize();
 		ShipLimitCommands.initialize();
 		// Peinture des blocs du monde (docs/PAINT_DESIGN.md) : changements diffusés en fin de tick.
 		WorldPaintStore.initialize();
 		LegacyPainter.initialize();
+		// Bouclier et champ de force (docs/SHIELD_FIELD_DESIGN.md) : blocs des mondes faits avec l'ancien addon.
+		LegacyShieldAddon.initialize();
+		ShieldSound.initialize();
 		PaintCommands.initialize();
 		// Armes (P9, lot 4) : armes armées et projectiles en fin de tick du niveau, actions et propriétés, règles serveur.
 		WeaponService.initialize();

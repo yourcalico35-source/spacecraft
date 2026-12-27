@@ -29,21 +29,40 @@ import org.jspecify.annotations.Nullable;
  * qui se redresse sur un pont penché bouge de 1,44 bloc au plus.
  */
 public final class ShipLocalGravity {
+	/** Somme de champs (g, au carré) sous laquelle ils s'annulent, aux arrondis près. */
+	private static final double NO_FIELD_SQ = 1.0E-12;
+
 	private ShipLocalGravity() {
+	}
+
+	/**
+	 * Gravité locale, et part du champ d'un vaisseau : 0 sans champ (ou si les champs s'annulent), sinon leur atténuation par la gravité
+	 * naturelle, 1 dans l'espace.
+	 */
+	public record Felt(Vec3 gravity, double field) {
+		/** Adhérence statique au sol : plus grande dans le champ d'un vaisseau, où un générateur penché tire de biais. */
+		public double grip() {
+			return AttachSettings.grip(field);
+		}
 	}
 
 	/** Gravité locale de l'entité dont les pieds locaux sont {@code local}. */
 	public static Vec3 at(ShipEntity ship, ShipTransform pose, Entity entity, Vec3 local) {
+		return felt(ship, pose, entity, local).gravity();
+	}
+
+	/** Comme {@link #at}, avec la part du champ : pour déplacer l'entité. */
+	public static Felt felt(ShipEntity ship, ShipTransform pose, Entity entity, Vec3 local) {
 		double natural = EntityGravity.natural(entity);
-		return at(ship, pose, entity, local, natural, otherFields(ship, pose, entity, local, natural));
+		return felt(ship, pose, entity, local, natural, otherFields(ship, pose, entity, local, natural));
 	}
 
 	/** Comme {@link #at}, sans les champs des autres vaisseaux : ce que l'entité pèserait à bord si le sien était seul. */
 	public static Vec3 withoutOtherShips(ShipEntity ship, ShipTransform pose, Entity entity, Vec3 local) {
-		return at(ship, pose, entity, local, EntityGravity.natural(entity), null);
+		return felt(ship, pose, entity, local, EntityGravity.natural(entity), null).gravity();
 	}
 
-	private static Vec3 at(ShipEntity ship, ShipTransform pose, Entity entity, Vec3 local, double natural, @Nullable ShipFieldSum others) {
+	private static Felt felt(ShipEntity ship, ShipTransform pose, Entity entity, Vec3 local, double natural, @Nullable ShipFieldSum others) {
 		double base = EntityGravity.base(entity);
 		double world = EntityGravity.worldFactor(entity, natural);
 		Vector3d sum = new Vector3d();
@@ -52,13 +71,14 @@ public final class ShipLocalGravity {
 			sum.add(pose.rotation().transformInverse(others.vector()));
 			fields = true;
 		}
-		if (!fields) {
+		// Générateur à 0 g, ou champs opposés : aucun champ, comme au dehors (ShipManager#fieldsAt).
+		if (!fields || sum.lengthSquared() < NO_FIELD_SQ) {
 			double gravity = base * world;
-			return gravity == 0.0 ? Vec3.ZERO : pose.toLocalDir(new Vec3(0.0, -gravity, 0.0));
+			return new Felt(gravity == 0.0 ? Vec3.ZERO : pose.toLocalDir(new Vec3(0.0, -gravity, 0.0)), 0.0);
 		}
 		Vector3d up = pose.rotation().transformInverse(new Vector3d(0.0, 1.0, 0.0));
 		ArtificialGravity.combine(sum, up, natural, world - natural);
-		return new Vec3(base * sum.x, base * sum.y, base * sum.z);
+		return new Felt(new Vec3(base * sum.x, base * sum.y, base * sum.z), ArtificialGravity.attenuation(natural));
 	}
 
 	/** Champs des autres vaisseaux au centre de l'entité, là où son corps se trouve vraiment à bord, ou null. */

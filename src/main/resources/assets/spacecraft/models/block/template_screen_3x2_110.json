@@ -1,0 +1,171 @@
+{
+	"__comment": "Gabarit de la case 110 de screen_3x2, découpé par tools/multicell_models.py split depuis tools/maquettes/screen_3x2.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "dalle éteinte 11 [110]",
+			"from": [
+				0,
+				0,
+				12.5
+			],
+			"to": [
+				16,
+				15,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						15
+					],
+					"texture": "#eteinte"
+				}
+			}
+		},
+		{
+			"name": "dos du cadre 11 [110]",
+			"from": [
+				0,
+				0,
+				12.5
+			],
+			"to": [
+				16,
+				16,
+				13.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "dos 11 0 [110]",
+			"from": [
+				0,
+				0,
+				14
+			],
+			"to": [
+				8,
+				15,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						16,
+						0,
+						8,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "dos 11 1 [110]",
+			"from": [
+				8,
+				0,
+				14
+			],
+			"to": [
+				16,
+				15,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						8,
+						15.5,
+						16,
+						0.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "lisière haute 1 [110]",
+			"from": [
+				0,
+				15,
+				12
+			],
+			"to": [
+				16,
+				16,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						6,
+						0,
+						7
+					],
+					"texture": "#cadre"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						16,
+						7.5
+					],
+					"texture": "#cadre",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						14,
+						16,
+						15.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "gorge haute 1 [110]",
+			"from": [
+				0,
+				14,
+				13.5
+			],
+			"to": [
+				16,
+				15,
+				15
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						7.5,
+						16,
+						9
+					],
+					"texture": "#cadre"
+				}
+			}
+		}
+	]
+}

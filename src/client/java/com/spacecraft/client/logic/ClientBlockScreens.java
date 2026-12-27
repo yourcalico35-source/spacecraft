@@ -64,7 +64,7 @@ public final class ClientBlockScreens {
 		}
 	}
 
-	/** Identifiant du bloc dont les réglages sont copiés ({@code BlockConfigService#BLOCK}), vide sans copie. */
+	/** Type du bloc dont les réglages sont copiés ({@code BlockConfigService#BLOCK}), vide sans copie. */
 	public static String copiedBlock() {
 		return copiedBlock;
 	}

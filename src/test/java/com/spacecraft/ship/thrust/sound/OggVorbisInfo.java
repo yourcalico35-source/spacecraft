@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * En-têtes d'un fichier Ogg Vorbis, lus sans décoder l'audio (test des sons des propulseurs, THRUSTER_SOUNDS_DESIGN §7.1). Toutes
+ * En-têtes d'un fichier Ogg Vorbis, lus sans décoder l'audio (tests des sons du mod, THRUSTER_SOUNDS_DESIGN §7.1). Toutes
  * les pages sont parcourues :
  * <ul>
  *   <li>chaque page : motif {@code OggS}, version 0, somme de contrôle (CRC-32 de l'Ogg), un seul flux logique, numéros de page
@@ -24,7 +24,7 @@ import java.util.List;
  * </ul>
  * Toute non-conformité lève {@link IllegalArgumentException}, avec l'octet de la page en cause.
  */
-record OggVorbisInfo(int channels, long sampleRate, long samples) {
+public record OggVorbisInfo(int channels, long sampleRate, long samples) {
 	/** Taille fixe de l'en-tête d'une page, avant la table des segments. */
 	private static final int PAGE_HEADER = 27;
 	/** Taille du paquet d'identification de Vorbis I. */
@@ -35,11 +35,11 @@ record OggVorbisInfo(int channels, long sampleRate, long samples) {
 	private static final int[] CRC_TABLE = crcTable();
 
 	/** Durée en secondes. */
-	double seconds() {
+	public double seconds() {
 		return (double) samples / sampleRate;
 	}
 
-	static OggVorbisInfo read(Path file) throws IOException {
+	public static OggVorbisInfo read(Path file) throws IOException {
 		return parse(Files.readAllBytes(file));
 	}
 

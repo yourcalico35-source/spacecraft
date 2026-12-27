@@ -1,0 +1,12 @@
+{
+  "parent": "spacecraft:block/template_missile_turret_head_yaw",
+  "textures": {
+    "basket": "spacecraft:block/missile_turret_head_basket",
+    "particle": "spacecraft:block/se_plate",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_hazard": "spacecraft:block/se_hazard",
+    "se_plate": "spacecraft:block/se_plate",
+    "sensor": "spacecraft:block/missile_turret_head_sensor",
+    "tube": "spacecraft:block/missile_turret_head_tube"
+  }
+}

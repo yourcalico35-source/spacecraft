@@ -5,6 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.menu.BlockConfigMenu;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.logic.Construct;
 import com.spacecraft.logic.ConstructResolver;
@@ -24,7 +25,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
@@ -55,6 +55,7 @@ public final class BlockConfigService {
 	/** Clés de l'état d'écran. */
 	public static final String NAME = "name";
 	public static final String DEFAULT_NAME = "default_name";
+	/** Type du bloc ({@link BlockSuccessors#typeId}) : le même pour un ancien bloc et son successeur, dont les réglages se copient de l'un à l'autre. */
 	public static final String BLOCK = "block";
 	public static final String ENABLED = "enabled";
 	public static final String ON_OFF = "on_off";
@@ -84,9 +85,12 @@ public final class BlockConfigService {
 	/**
 	 * Clés facultatives : champs que l'écran générique propose de reporter sur d'autres blocs du même type
 	 * ({@link Configurable#copyable}) : réglages communs, et rôle propre à la place du bloc. Tableaux d'entiers, absents si vides.
+	 * {@code own_extra} : libellés des réglages copiés hors du schéma ; {@code paste_note} : ce qu'un collage fait de plus.
 	 */
 	public static final String SHARED_FIELDS = "shared_fields";
 	public static final String OWN_FIELDS = "own_fields";
+	public static final String OWN_EXTRA = "own_extra";
+	public static final String PASTE_NOTE = "paste_note";
 
 	/** Valeur d'un champ dans l'état d'écran. */
 	public record FieldValue(int id, ConfigValue value) {
@@ -211,7 +215,7 @@ public final class BlockConfigService {
 		CompoundTag state = new CompoundTag();
 		state.putString(NAME, blockEntity.customName());
 		state.putString(DEFAULT_NAME, blockEntity.getBlockState().getBlock().getDescriptionId());
-		state.putString(BLOCK, BuiltInRegistries.BLOCK.getKey(blockEntity.getBlockState().getBlock()).toString());
+		state.putString(BLOCK, BlockSuccessors.typeId(blockEntity.getBlockState().getBlock()).toString());
 		state.putBoolean(ENABLED, blockEntity.isEnabled());
 		state.putBoolean(ON_OFF, blockEntity.hasOnOff());
 		state.putBoolean(FUNCTIONAL, blockEntity.isFunctional());
@@ -246,6 +250,12 @@ public final class BlockConfigService {
 			CopyableSettings copyable = configurable.copyable();
 			putFields(state, SHARED_FIELDS, copyable.shared());
 			putFields(state, OWN_FIELDS, copyable.own());
+			if (!copyable.extra().isEmpty()) {
+				state.store(OWN_EXTRA, Codec.STRING.listOf(), copyable.extra());
+			}
+			if (!copyable.pasteNote().isEmpty()) {
+				state.putString(PASTE_NOTE, copyable.pasteNote());
+			}
 			if (configurable.ownScreen() != null) {
 				state.putBoolean(OWN_SCREEN, true);
 			}

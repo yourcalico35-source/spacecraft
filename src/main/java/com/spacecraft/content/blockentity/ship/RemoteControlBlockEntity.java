@@ -18,6 +18,7 @@ import com.spacecraft.logic.config.ConfigField;
 import com.spacecraft.logic.config.ConfigSchema;
 import com.spacecraft.logic.config.ConfigValue;
 import com.spacecraft.logic.config.Configurable;
+import com.spacecraft.logic.config.CopyableSettings;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.registry.ModMenus;
 import com.spacecraft.remote.RemoteMessages;
@@ -62,8 +63,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Commande à distance (REMOTE_CONTROL_DESIGN, D3) : un poste de pilotage sans siège. Elle hérite de {@link CockpitBlockEntity}
- * sa barre d'outils (NBT {@code toolbar}) et son état transitoire {@code SeatControl}, donc tout ce qui sert un poste
- * ({@code ToolbarService}, {@code EquipService}, onglet « Barre d'outils » du terminal). En plus du poste : consommateur
+ * ses barres d'outils (NBT {@code toolbar}, {@code toolbar2}…) et son état transitoire {@code SeatControl}, donc tout ce qui sert un
+ * poste ({@code ToolbarService}, {@code EquipService}, onglet « Barre d'outils » du terminal). En plus du poste : consommateur
  * {@link PowerPriority#UTILITY} de {@link BlockDefinitions#REMOTE_CONTROL} en service, marche/arrêt commun (une commande éteinte
  * refuse la prise en main) et écran propre au clic ({@link ModMenus#REMOTE_CONTROL}).
  *
@@ -108,6 +109,8 @@ public class RemoteControlBlockEntity extends CockpitBlockEntity implements Powe
 	public static final int OP_CLEAR = 3;
 	/** « Attaquer » (lot 7) : vrai engage le mode cible sur la cible verrouillée, faux le coupe. */
 	public static final int FIELD_ATTACK = 22;
+	/** Mode de parcours et vitesse ; jamais la mise en route, l'attaque ni les points, qui sont des lieux. */
+	private static final CopyableSettings COPYABLE = CopyableSettings.own(List.of(FIELD_MODE, FIELD_SPEED));
 	/** Marge (blocs) sous le plafond et au-dessus du plancher du niveau pour un point tapé. */
 	public static final int Y_MARGIN = 8;
 	/** Message d'un point tapé illisible (revue finale, M-4). */
@@ -544,6 +547,11 @@ public class RemoteControlBlockEntity extends CockpitBlockEntity implements Powe
 	@Override
 	public int[] hiddenFields() {
 		return new int[] {FIELD_ADD_GPS, FIELD_POINTS};
+	}
+
+	@Override
+	public CopyableSettings copyable() {
+		return COPYABLE;
 	}
 
 	@Override

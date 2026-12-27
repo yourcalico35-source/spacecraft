@@ -20,6 +20,7 @@ import com.spacecraft.logic.ItemOrder;
 import com.spacecraft.survival.SuitStation;
 import com.spacecraft.survival.respawn.RespawnPoint;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -78,6 +79,8 @@ public class MachineBlockEntity extends SEContainerBlockEntity implements PowerC
 	private final SuppliedPower supplied = new SuppliedPower();
 	private long lastWorkTick = Long.MIN_VALUE;
 	private int conveyorCooldown;
+	/** Le prochain tour de convoyeur ne demande pas de minerai ({@link #pullRefiningInput}). */
+	private boolean skipOreRequest;
 	/** Un joueur a l'écran ouvert : mis à l'ouverture, relu à chaque tour de convoyeur tant qu'il est vrai. */
 	private boolean viewed;
 	/** Soin et recharge de la combinaison (kit de survie seulement). */
@@ -223,9 +226,18 @@ public class MachineBlockEntity extends SEContainerBlockEntity implements PowerC
 		}
 	}
 
-	/** Remplit l'emplacement de minerai depuis le réseau (même objet, ou tout objet raffinable s'il est vide). */
+	/**
+	 * Remplit l'emplacement de minerai depuis le réseau (même objet, ou tout objet raffinable s'il est vide).
+	 *
+	 * <p>Machine qui ne raffine pas ({@link #refiningActive}) et rien de trouvé dans tout le réseau : la demande suivante saute un tour. Le
+	 * minerai qui arrive attend donc au plus deux tours (une seconde) ; une machine qui raffine demande à chaque tour.
+	 */
 	private void pullRefiningInput(Level level, ConveyorNetwork network) {
 		if (refining == null) {
+			return;
+		}
+		if (skipOreRequest) {
+			skipOreRequest = false;
 			return;
 		}
 		int slot = layout.refineInput();
@@ -234,11 +246,8 @@ public class MachineBlockEntity extends SEContainerBlockEntity implements PowerC
 		if (space <= 0) {
 			return;
 		}
-		if (current.isEmpty()) {
-			network.pull(stack -> MachineRecipes.isRefinable(level, stack), space, this, this, slot, slot + 1);
-		} else {
-			network.pull(stack -> ItemStack.isSameItemSameComponents(stack, current), space, this, this, slot, slot + 1);
-		}
+		Predicate<ItemStack> wanted = current.isEmpty() ? MachineRecipes.refinable(level) : stack -> ItemStack.isSameItemSameComponents(stack, current);
+		skipOreRequest = network.pull(wanted, space, this, this, slot, slot + 1) == 0 && !refiningActive();
 	}
 
 	// --- Énergie ----------------------------------------------------------------------------
@@ -523,6 +532,11 @@ public class MachineBlockEntity extends SEContainerBlockEntity implements PowerC
 
 	@Override
 	public boolean canConveyorInsert(int slot, ItemStack stack) {
+		return false;
+	}
+
+	@Override
+	public boolean takesDeposits() {
 		return false;
 	}
 

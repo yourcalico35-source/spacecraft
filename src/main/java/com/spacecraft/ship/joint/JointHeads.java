@@ -10,6 +10,7 @@ import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.BuildStage;
+import com.spacecraft.grid.construction.ComponentSource;
 import com.spacecraft.grid.construction.ConstructionRules;
 import com.spacecraft.grid.construction.PlayerComponentSource;
 import com.spacecraft.grid.conveyor.ConveyorNetwork;
@@ -63,9 +64,11 @@ import org.jspecify.annotations.Nullable;
  *
  * <p><b>Rattachement</b> : une tête libre de même nature dont la face arrière est opposée à la face avant de la base (à
  * {@link JointSettings#attachAngleDeg} près), à {@link JointSettings#attachDistance} de l'axe (piston : écart transverse, et
- * extension dans la course), vitesse relative ≤ 0,5 m/s. Le côté de la tête est recalé (rotation la plus courte qui aligne
- * les axes, translation sur l'axe), sans arrondir le roulis d'un rotor ; la valeur articulaire est gardée (piston : son
- * extension). Droits (revue finale, B2) : l'auteur — joueur de l'écran ou de l'action « ajouter la tête », faux joueur du
+ * extension dans la course), vitesse relative ≤ 0,5 m/s. Une tête de charnière est aussi reconnue pliée, sur
+ * toute la course de la charnière : c'est l'écart à son plan de rotation qui compte, au même angle près. Le côté de la tête est
+ * recalé (rotation la plus courte qui aligne sa face avant sur celle de la base, tournée de θ pour une charnière ; translation sur
+ * l'axe), sans arrondir le roulis de la tête ; la valeur articulaire est gardée (piston : son extension ; charnière : son angle).
+ * Droits (revue finale, B2) : l'auteur — joueur de l'écran ou de l'action « ajouter la tête », faux joueur du
  * propriétaire de la base pour le rattachement automatique et l'action {@code attach} (dont l'auteur a déjà le droit de
  * commander la base) — doit pouvoir modifier chaque membre du groupe de la tête ; une tête d'autrui n'est jamais capturée
  * ({@link Result#DENIED}). Boucle (2026-12-02) : une tête libre déjà reliée à la grille de la base n'est pas rattachée
@@ -107,10 +110,11 @@ public final class JointHeads {
 	/**
 	 * Résultat d'une demande ({@code LIMIT} : le groupe a déjà {@link JointSettings#maxJointsPerCluster} articulations ;
 	 * {@code LOOP} : une tête alignée est déjà reliée à la grille de la base, voir {@link #attachAlignedResult} ;
-	 * {@code SHIP_LIMIT} : base seule de sa grille, et propriétaire à sa limite de vaisseaux, voir {@link #headRefusal}).
+	 * {@code SHIP_LIMIT} : base seule de sa grille, et propriétaire à sa limite de vaisseaux, voir {@link #headRefusal} ;
+	 * {@code FOREIGN_HEAD} : place prise, et la tête alignée ne se rattache pas : à un autre joueur, ou base prise en remorque).
 	 */
 	public enum Result {
-		SPAWNED, ATTACHED, ALREADY, MISSING_ITEM, OBSTRUCTED, NOT_FUNCTIONAL, DENIED, FAILED, LIMIT, LOOP, SHIP_LIMIT
+		SPAWNED, ATTACHED, ALREADY, MISSING_ITEM, OBSTRUCTED, NOT_FUNCTIONAL, DENIED, FAILED, LIMIT, LOOP, SHIP_LIMIT, FOREIGN_HEAD
 	}
 
 	/**
@@ -148,25 +152,49 @@ public final class JointHeads {
 			}
 			return Result.DENIED;
 		}
-		Result attached = attachAlignedResult(base, context, player);
-		Result result = refusesSpawn(attached) ? attached : spawn(base, context, player);
-		if (result == Result.LIMIT) {
-			player.sendOverlayMessage(Component.translatable("message.spacecraft.joint.limit", JointSettings.maxJointsPerCluster));
-		} else if (result == Result.LOOP) {
-			player.sendOverlayMessage(Component.translatable("message.spacecraft.joint.head_looped"));
-		} else if (result == Result.MISSING_ITEM) {
-			ConstructionDefinition def = ConstructionDefinitions.get(ModBlocks.jointHead(base.kind()));
-			player.sendOverlayMessage(Component.translatable("message.spacecraft.joint.head_missing", def == null ? Component.empty()
-				: new ItemStack(def.unit(0)).getHoverName()));
-		} else if (result == Result.OBSTRUCTED) {
-			player.sendOverlayMessage(Component.translatable("message.spacecraft.joint.head_obstructed"));
-		} else if (result == Result.SHIP_LIMIT && context.level() instanceof ServerLevel level) {
-			Component refusal = headRefusal(level, context, base);
-			if (refusal != null) {
-				player.sendOverlayMessage(refusal);
-			}
+		Result result = attachOrSpawn(base, context, player, new PlayerComponentSource(player));
+		Component refusal = refusalMessage(result, base, context);
+		if (refusal != null) {
+			player.sendOverlayMessage(refusal);
 		}
 		return result;
+	}
+
+	/**
+	 * Tête demandée par une soudeuse sur la case que prévoit un plan (P9_DESIGN §9.12), sans message : rattacher une tête libre alignée au nom de
+	 * {@code agent}, sinon en ajouter une dont la première unité vient de {@code source} (inventaire du joueur, réseau de la soudeuse). L'appelant
+	 * a déjà vérifié que {@code agent} peut agir sur la base et sur la projection. Une base qui vient de recevoir sa tête répond {@link
+	 * Result#ALREADY} : deux demandes du même tick n'en font et n'en paient qu'une.
+	 */
+	public static Result weldHead(JointBaseBlockEntity base, @Nullable GridContext context, ServerPlayer agent, ComponentSource source) {
+		return context == null ? Result.FAILED : base.hasHead() ? Result.ALREADY : attachOrSpawn(base, context, agent, source);
+	}
+
+	private static Result attachOrSpawn(JointBaseBlockEntity base, GridContext context, ServerPlayer agent, ComponentSource source) {
+		Result attached = attachAlignedResult(base, context, agent);
+		if (refusesSpawn(attached)) {
+			return attached;
+		}
+		Result spawned = spawn(base, context, source, false, "par " + agent.getScoreboardName());
+		return attached == Result.DENIED && spawned == Result.OBSTRUCTED ? Result.FOREIGN_HEAD : spawned;
+	}
+
+	/** Ce qu'il faut dire au joueur dont la demande de tête a donné {@code result} ; null : rien à dire. */
+	public static @Nullable Component refusalMessage(Result result, JointBaseBlockEntity base, GridContext context) {
+		return switch (result) {
+			case LIMIT -> Component.translatable("message.spacecraft.joint.limit", JointSettings.maxJointsPerCluster);
+			case LOOP -> Component.translatable("message.spacecraft.joint.head_looped");
+			case MISSING_ITEM -> {
+				ConstructionDefinition def = ConstructionDefinitions.get(ModBlocks.jointHead(base.kind()));
+				yield Component.translatable("message.spacecraft.joint.head_missing", def == null ? Component.empty() : new ItemStack(def.unit(0)).getHoverName());
+			}
+			case OBSTRUCTED -> Component.translatable("message.spacecraft.joint.head_obstructed");
+			case NOT_FUNCTIONAL -> Component.translatable("message.spacecraft.joint.head_base_damaged");
+			case SHIP_LIMIT -> context.level() instanceof ServerLevel level ? headRefusal(level, context, base) : null;
+			case FOREIGN_HEAD -> Component.translatable("message.spacecraft.joint.head_foreign");
+			case FAILED -> Component.translatable("message.spacecraft.joint.head_failed");
+			default -> null;
+		};
 	}
 
 	// --- Apparition ---------------------------------------------------------------------------------------------
@@ -180,13 +208,67 @@ public final class JointHeads {
 	 * Crée une tête offerte : complète d'emblée, rien n'est prélevé (ni joueur, ni réseau) ni remboursé. Mêmes refus que
 	 * {@link #spawn(JointBaseBlockEntity, GridContext, ServerPlayer)} (case prise, base non fonctionnelle, limite d'articulations,
 	 * limite de vaisseaux d'une base seule de sa grille). Réservé à l'impression d'un plan en créatif ({@code BlueprintPrinter},
-	 * P9_DESIGN §9.10) : les plans ne contiennent jamais les têtes.
+	 * P9_DESIGN §9.10), pour une base dont le plan ne garde pas la partie mobile.
 	 */
 	public static Result spawnFree(JointBaseBlockEntity base, GridContext context) {
 		return spawn(base, context, null, true);
 	}
 
+	/**
+	 * Comme {@link #spawnFree(JointBaseBlockEntity, GridContext)}, avec tout ce que porte la tête (partie mobile d'un plan imprimé) :
+	 * {@code blocks} devient tel quel le vaisseau de la tête, sa case {@code headPos} devant la base, articulation au repos. Base à bord
+	 * seulement ; {@link Result#FAILED} si {@code headPos} n'est pas une tête de la nature et à l'orientation de la base. Seule la case de la
+	 * tête est vérifiée ici : la place des autres blocs l'est par l'appelant. Aucun vaisseau ne reste si la tête n'est pas reliée, même par
+	 * une exception d'un autre mod à son ajout. Pas de ligne au journal : l'appelant en écrit une pour toute l'impression.
+	 */
+	public static Result spawnFree(JointBaseBlockEntity base, GridContext context, ShipBlockStorage blocks, BlockPos headPos) {
+		if (base.hasHead()) {
+			return Result.ALREADY;
+		}
+		BlockState baseState = base.getBlockState();
+		BlockState headState = blocks.getBlockState(headPos);
+		if (!(context.level() instanceof ServerLevel level) || !(context.ship().orElse(null) instanceof ShipEntity baseShip)
+			|| !(headState.getBlock() instanceof JointHeadBlock block) || block.kind() != base.kind()
+			|| FacingRollBlock.orientation(headState) != FacingRollBlock.orientation(baseState)) {
+			return Result.FAILED;
+		}
+		if (!base.isFunctional()) {
+			return Result.NOT_FUNCTIONAL;
+		}
+		Direction facing = SEBlock.facing(baseState);
+		BlockPos headCell = base.gridPos().relative(facing);
+		if (!cellFree(level, baseShip, headCell)) {
+			return Result.OBSTRUCTED;
+		}
+		if (!withinLimit(level, baseShip, null)) {
+			return Result.LIMIT;
+		}
+		if (headRefusal(level, context, base) != null) {
+			return Result.SHIP_LIMIT;
+		}
+		ShipEntity head = createAboard(level, baseShip, blocks, headCell, headPos);
+		boolean linked = false;
+		try {
+			if (level.addFreshEntity(head)) {
+				link(level, base, baseShip, head, headPos, base.axis(),
+					JointKinematics.spawnZero(headCell, headPos), 0.0);
+				linked = true;
+			}
+		} finally {
+			if (!linked) {
+				head.discard();
+			}
+		}
+		return linked ? Result.SPAWNED : Result.FAILED;
+	}
+
 	private static Result spawn(JointBaseBlockEntity base, @Nullable GridContext context, @Nullable ServerPlayer payer, boolean free) {
+		return spawn(base, context, payer == null ? null : new PlayerComponentSource(payer), free,
+			free ? "offerte (impression d'un plan)" : payer == null ? "payée par le réseau" : "par " + payer.getScoreboardName());
+	}
+
+	/** @param source inventaire qui paie ; null : réseau de convoyeurs de la base */
+	private static Result spawn(JointBaseBlockEntity base, @Nullable GridContext context, @Nullable ComponentSource source, boolean free, String how) {
 		if (context == null || !(context.level() instanceof ServerLevel level) || base.hasHead()) {
 			return base.hasHead() ? Result.ALREADY : Result.FAILED;
 		}
@@ -198,7 +280,7 @@ public final class JointHeads {
 		BlockPos headCell = basePos.relative(facing);
 		JointKind kind = base.kind();
 		ShipEntity baseShip = context.ship().orElse(null) instanceof ShipEntity ship ? ship : null;
-		if (!cellFree(level, context, baseShip, headCell)) {
+		if (!cellFree(level, baseShip, headCell)) {
 			return Result.OBSTRUCTED;
 		}
 		if (!withinLimit(level, baseShip, null)) {
@@ -220,8 +302,7 @@ public final class JointHeads {
 		ConveyorNetwork network = null;
 		if (free) {
 			complete = true;
-		} else if (payer != null) {
-			PlayerComponentSource source = new PlayerComponentSource(payer);
+		} else if (source != null) {
 			complete = source.infinite();
 			if (!source.tryTake(first)) {
 				return Result.MISSING_ITEM;
@@ -239,31 +320,18 @@ public final class JointHeads {
 		if (!complete) {
 			storage.setConstructionState(BlockPos.ZERO, ConstructionRules.frame(def));
 		}
-		JointAxis axis = JointAxis.spawn(kind, basePos, facing, FacingRollBlock.roll(base.getBlockState()));
+		JointAxis axis = base.axis();
 		LocalTransform zero = JointKinematics.spawnZero(headCell, BlockPos.ZERO);
 		ShipEntity head;
 		if (baseShip != null) {
-			Vector3d cellWorld = baseShip.getTransform().localToWorld(headCell.getX() + 0.5, headCell.getY() + 0.5, headCell.getZ() + 0.5, new Vector3d());
-			head = ShipEntity.create(level, storage, BlockPos.containing(cellWorld.x, cellWorld.y, cellWorld.z));
-			// Pose : celle de la base composée avec T(0) (mêmes axes, bloc de tête dans la case H) ; vitesse du point.
-			ShipTransform pose = baseShip.getTransform();
-			Vector3d center = pose.localToWorld(new Vector3d(head.getCenterOfMass()).add(headCell.getX(), headCell.getY(), headCell.getZ()),
-				new Vector3d());
-			head.setPose(center, new Quaterniond(pose.rotation()));
-			Vector3d lever = new Vector3d(center).sub(pose.position());
-			Vector3d velocity = new Vector3d(baseShip.getAngularVelocity()).cross(lever).add(baseShip.getVelocity());
-			if (velocity.lengthSquared() > 0.0 || baseShip.getAngularVelocity().lengthSquared() > 0.0) {
-				head.setVelocity(velocity);
-				head.setAngularVelocity(baseShip.getAngularVelocity());
-			}
-			head.setOwner(baseShip.owner(), baseShip.ownerName());
+			head = createAboard(level, baseShip, storage, headCell, BlockPos.ZERO);
 		} else {
 			head = ShipEntity.create(level, storage, headCell);
 			head.setOwner(GridOwners.ownerOf(context, base), GridOwners.ownerNameOf(context, base));
 		}
 		if (!level.addFreshEntity(head)) {
 			if (!free) {
-				refund(context, basePos, first, payer, network, complete, base);
+				refund(context, basePos, first, source, network, complete, base);
 			}
 			SpaceCraft.LOGGER.warn("Base d'articulation {} : vaisseau de la tête refusé par le niveau", basePos.toShortString());
 			return Result.FAILED;
@@ -271,9 +339,29 @@ public final class JointHeads {
 		link(level, base, baseShip, head, BlockPos.ZERO, axis, zero, 0.0);
 		SPAWN_LOG.info(SpaceCraft.LOGGER, level.getServer().getTickCount(), "Base d'articulation {} ({}{}) : tête créée (vaisseau {}){}",
 			basePos.toShortString(), kind.getSerializedName(),
-			baseShip == null ? ", monde" : ", vaisseau " + baseShip.getId(), head.getId(), free ? ", offerte (impression d'un plan)"
-				: payer == null ? ", payée par le réseau" : ", par " + payer.getScoreboardName());
+			baseShip == null ? ", monde" : ", vaisseau " + baseShip.getId(), head.getId(), ", " + how);
 		return Result.SPAWNED;
+	}
+
+	/**
+	 * Vaisseau de blocs {@code storage}, pas encore ajouté au niveau : sa case {@code headPos} dans la case {@code headCell} de
+	 * {@code baseShip}, à la pose de ce vaisseau composée avec T(0) (mêmes axes), avec la vitesse du point et le même propriétaire.
+	 */
+	private static ShipEntity createAboard(ServerLevel level, ShipEntity baseShip, ShipBlockStorage storage, BlockPos headCell, BlockPos headPos) {
+		BlockPos offset = headCell.subtract(headPos);
+		ShipTransform pose = baseShip.getTransform();
+		Vector3d originWorld = pose.localToWorld(offset.getX() + 0.5, offset.getY() + 0.5, offset.getZ() + 0.5, new Vector3d());
+		ShipEntity head = ShipEntity.create(level, storage, BlockPos.containing(originWorld.x, originWorld.y, originWorld.z));
+		Vector3d center = pose.localToWorld(new Vector3d(head.getCenterOfMass()).add(offset.getX(), offset.getY(), offset.getZ()), new Vector3d());
+		head.setPose(center, new Quaterniond(pose.rotation()));
+		Vector3d lever = new Vector3d(center).sub(pose.position());
+		Vector3d velocity = new Vector3d(baseShip.getAngularVelocity()).cross(lever).add(baseShip.getVelocity());
+		if (velocity.lengthSquared() > 0.0 || baseShip.getAngularVelocity().lengthSquared() > 0.0) {
+			head.setVelocity(velocity);
+			head.setAngularVelocity(baseShip.getAngularVelocity());
+		}
+		head.setOwner(baseShip.owner(), baseShip.ownerName());
+		return head;
 	}
 
 	/**
@@ -289,43 +377,19 @@ public final class JointHeads {
 	}
 
 	/** Case de la tête libre : monde (air ou remplaçable, sans créature) ou stockage de la base (air), et aucun autre vaisseau. */
-	private static boolean cellFree(ServerLevel level, GridContext context, @Nullable ShipEntity baseShip, BlockPos cell) {
-		AABB box;
+	private static boolean cellFree(ServerLevel level, @Nullable ShipEntity baseShip, BlockPos cell) {
 		if (baseShip != null) {
 			if (!baseShip.getBlockState(cell).isAir()) {
 				return false;
 			}
-			box = baseShip.getTransform().toWorldAabb(cell.getX(), cell.getY(), cell.getZ(), cell.getX() + 1, cell.getY() + 1, cell.getZ() + 1);
 		} else {
 			BlockState state = level.getBlockState(cell);
-			if (!state.isAir() && !state.canBeReplaced()) {
-				return false;
-			}
-			box = new AABB(cell);
-			if (!level.getEntitiesOfClass(LivingEntity.class, box.deflate(0.01), LivingEntity::isAlive).isEmpty()) {
+			if (!state.isAir() && !state.canBeReplaced()
+				|| !level.getEntitiesOfClass(LivingEntity.class, new AABB(cell).deflate(0.01), LivingEntity::isAlive).isEmpty()) {
 				return false;
 			}
 		}
-		Vector3d center = baseShip == null ? new Vector3d(cell.getX() + 0.5, cell.getY() + 0.5, cell.getZ() + 0.5)
-			: baseShip.getTransform().localToWorld(cell.getX() + 0.5, cell.getY() + 0.5, cell.getZ() + 0.5, new Vector3d());
-		Vector3d local = new Vector3d();
-		for (ShipEntity other : ShipManager.get(level).intersecting(box.deflate(0.05))) {
-			if (other == baseShip || other.isRemoved()) {
-				continue;
-			}
-			// Un bloc de l'autre vaisseau sous le centre de la case ou près de ses coins (rétrécis de 0,1) : occupée.
-			for (int i = 0; i < 9; i++) {
-				double dx = i == 8 ? 0.0 : ((i & 1) == 0 ? -0.4 : 0.4);
-				double dy = i == 8 ? 0.0 : ((i & 2) == 0 ? -0.4 : 0.4);
-				double dz = i == 8 ? 0.0 : ((i & 4) == 0 ? -0.4 : 0.4);
-				Vector3d point = new Vector3d(center).add(dx, dy, dz);
-				other.getTransform().worldToLocal(point, local);
-				if (!other.getBlockState(BlockPos.containing(local.x, local.y, local.z)).isAir()) {
-					return false;
-				}
-			}
-		}
-		return true;
+		return CellClearance.freeOfShips(level, baseShip, cell);
 	}
 
 	/**
@@ -338,16 +402,17 @@ public final class JointHeads {
 	}
 
 	/** Rend l'unité prélevée (création refusée par le niveau). */
-	private static void refund(GridContext context, BlockPos basePos, Item item, @Nullable ServerPlayer payer, @Nullable ConveyorNetwork network,
+	private static void refund(GridContext context, BlockPos basePos, Item item, @Nullable ComponentSource source, @Nullable ConveyorNetwork network,
 			boolean creative, JointBaseBlockEntity base) {
 		if (creative) {
 			return;
 		}
-		ItemStack stack = new ItemStack(item);
-		if (payer != null) {
-			PlayerComponentSource.give(payer, stack);
+		if (source != null) {
+			source.reserve(item);
+			source.commit();
 			return;
 		}
+		ItemStack stack = new ItemStack(item);
 		ItemStack rest = network == null ? stack : network.push(stack, null, base);
 		if (!rest.isEmpty()) {
 			context.dropOrGive(basePos, rest, null);
@@ -430,7 +495,7 @@ public final class JointHeads {
 		}
 		ShipEntity baseShip = context.ship().orElse(null) instanceof ShipEntity ship ? ship : null;
 		Direction facing = SEBlock.facing(base.getBlockState());
-		JointAxis axis = JointAxis.spawn(base.kind(), base.gridPos(), facing, FacingRollBlock.roll(base.getBlockState()));
+		JointAxis axis = base.axis();
 		Scan scan = scan(level, base, baseShip, axis, facing, agent);
 		Candidate best = scan.best();
 		if (best == null) {
@@ -463,7 +528,7 @@ public final class JointHeads {
 		}
 		ShipEntity baseShip = context.ship().orElse(null) instanceof ShipEntity ship ? ship : null;
 		Direction facing = SEBlock.facing(base.getBlockState());
-		JointAxis axis = JointAxis.spawn(base.kind(), base.gridPos(), facing, FacingRollBlock.roll(base.getBlockState()));
+		JointAxis axis = base.axis();
 		return scan(level, base, baseShip, axis, facing, GridAgent.of(context, base)).looped();
 	}
 
@@ -475,24 +540,24 @@ public final class JointHeads {
 	}
 
 	/**
-	 * Têtes libres de même nature alignées sur l'axe de la base (voir la classe), au nom de {@code agent} : écartées si l'agent
+	 * Têtes libres de même nature alignées devant la base (voir la classe), au nom de {@code agent} : écartées si l'agent
 	 * ne peut pas modifier tout leur groupe, puis si elles sont déjà reliées à la grille de la base ; la meilleure est la plus
-	 * proche de l'axe (piston : écart transverse).
+	 * proche du point attendu (piston : écart transverse). Rotor et piston : l'avant de la tête suit la face avant de la base, qui
+	 * est leur axe. Charnière : son axe est perpendiculaire à la face avant ; l'avant de la tête doit rester dans le plan de
+	 * rotation, à un angle que la charnière peut prendre.
 	 */
 	private static Scan scan(ServerLevel level, JointBaseBlockEntity base, @Nullable ShipEntity baseShip, JointAxis axis, Direction facing,
 			ServerPlayer agent) {
 		JointKind kind = base.kind();
 		LocalTransform baseWorld = baseShip == null ? LocalTransform.IDENTITY : JointService.worldOf(baseShip);
-		Vector3d originWorld = baseWorld.apply(axis.origin(), new Vector3d());
 		Vector3d axisWorld = baseWorld.applyDirection(axis.axis(), new Vector3d());
-		// Point de rattachement attendu de la face arrière de la tête (charnière : centre de sa case, à 0,5 de la face).
-		Vector3d expectedBack = kind == JointKind.HINGE
-			? new Vector3d(originWorld).sub(baseWorld.applyDirection(new Vector3d(facing.getStepX(), facing.getStepY(), facing.getStepZ()), new Vector3d())
-				.mul(0.5))
-			: new Vector3d(originWorld);
+		Vector3d facingWorld = baseWorld.applyDirection(new Vector3d(facing.getStepX(), facing.getStepY(), facing.getStepZ()), new Vector3d());
+		// Point d'articulation attendu : centre de la face arrière de la tête, ou centre de sa case pour une charnière (à tout angle).
+		Vector3d expected = baseWorld.apply(axis.origin(), new Vector3d());
+		double toCenter = kind == JointKind.HINGE ? 0.0 : 0.5;
 		double reach = kind == JointKind.PISTON ? base.definition().maxValue() + 2.0 : 2.0;
-		AABB search = new AABB(expectedBack.x - reach, expectedBack.y - reach, expectedBack.z - reach, expectedBack.x + reach, expectedBack.y + reach,
-			expectedBack.z + reach);
+		AABB search = new AABB(expected.x - reach, expected.y - reach, expected.z - reach, expected.x + reach, expected.y + reach,
+			expected.z + reach);
 		Candidate best = null;
 		boolean denied = false;
 		boolean looped = false;
@@ -500,10 +565,10 @@ public final class JointHeads {
 		// premier candidat aligné seulement.
 		Boolean grabbed = null;
 		LoopCheck loops = new LoopCheck(level, baseShip);
-		double cosLimit = Math.cos(Math.toRadians(JointSettings.attachAngleDeg));
+		double angleLimit = Math.toRadians(JointSettings.attachAngleDeg);
 		Vector3d local = new Vector3d();
 		Vector3d frontWorld = new Vector3d();
-		Vector3d back = new Vector3d();
+		Vector3d anchor = new Vector3d();
 		for (ShipEntity candidate : ShipManager.get(level).intersecting(search)) {
 			if (candidate == baseShip || candidate.isRemoved() || candidate.isUnreadable()) {
 				continue;
@@ -513,7 +578,7 @@ public final class JointHeads {
 			ShipTransform pose = candidate.getTransform();
 			int steps = kind == JointKind.PISTON ? (int) Math.ceil(base.definition().maxValue()) + 1 : 1;
 			for (int step = 0; step <= steps; step++) {
-				Vector3d probe = new Vector3d(expectedBack).fma(step + 0.5, axisWorld);
+				Vector3d probe = new Vector3d(expected).fma(step + toCenter, facingWorld);
 				pose.worldToLocal(probe, local);
 				BlockPos cell = BlockPos.containing(local.x, local.y, local.z);
 				BlockState state = candidate.getBlockState(cell);
@@ -522,18 +587,19 @@ public final class JointHeads {
 				}
 				Direction headFacing = SEBlock.facing(state);
 				pose.localDirToWorld(new Vector3d(headFacing.getStepX(), headFacing.getStepY(), headFacing.getStepZ()), frontWorld);
-				if (frontWorld.dot(axisWorld) < cosLimit) {
+				if (kind == JointKind.HINGE ? !onHingeCourse(base, facingWorld, axisWorld, frontWorld, angleLimit)
+					: frontWorld.dot(facingWorld) < Math.cos(angleLimit)) {
 					continue;
 				}
-				pose.localToWorld(cell.getX() + 0.5 - 0.5 * headFacing.getStepX(), cell.getY() + 0.5 - 0.5 * headFacing.getStepY(),
-					cell.getZ() + 0.5 - 0.5 * headFacing.getStepZ(), back);
-				Vector3d offset = new Vector3d(back).sub(expectedBack);
-				double along = offset.dot(axisWorld);
+				pose.localToWorld(cell.getX() + 0.5 - toCenter * headFacing.getStepX(), cell.getY() + 0.5 - toCenter * headFacing.getStepY(),
+					cell.getZ() + 0.5 - toCenter * headFacing.getStepZ(), anchor);
+				Vector3d offset = new Vector3d(anchor).sub(expected);
+				double along = offset.dot(facingWorld);
 				double transverse = Math.sqrt(Math.max(0.0, offset.lengthSquared() - along * along));
 				boolean aligned = kind == JointKind.PISTON
 					? transverse <= JointSettings.attachDistance && along >= -JointSettings.attachDistance && along <= base.definition().maxValue() + JointSettings.attachDistance
 					: offset.length() <= JointSettings.attachDistance;
-				if (!aligned || relativeSpeed(baseShip, candidate, back) > ATTACH_MAX_SPEED) {
+				if (!aligned || relativeSpeed(baseShip, candidate, anchor) > ATTACH_MAX_SPEED) {
 					continue;
 				}
 				if (allowed == null) {
@@ -563,6 +629,16 @@ public final class JointHeads {
 			}
 		}
 		return new Scan(best, denied, looped);
+	}
+
+	/**
+	 * L'avant {@code front} d'une tête (monde) est-il dans le plan de rotation de la charnière et à un angle de sa course
+	 * ({@code JointDefinition}, pas les limites réglées : comme une charnière dont on resserre les limites), à {@code tolerance} près ?
+	 */
+	private static boolean onHingeCourse(JointBaseBlockEntity base, Vector3d facing, Vector3d axis, Vector3d front, double tolerance) {
+		double angle = facing.angleSigned(front, axis);
+		return Math.abs(front.dot(axis)) <= Math.sin(tolerance) && angle >= base.definition().minValue() - tolerance
+			&& angle <= base.definition().maxValue() + tolerance;
 	}
 
 	/** Ce vaisseau chargé compte-t-il dans la limite de {@code owner} ({@link ShipLimits#locatedInWorld}) ? */
@@ -699,7 +775,8 @@ public final class JointHeads {
 
 	/**
 	 * Recalage du côté de la tête (son groupe s'il en a un, jamais un groupe statique ou ancré : sinon rattachement refusé
-	 * au-delà de 0,02 bloc) puis liens. La valeur articulaire est gardée (piston : extension observée).
+	 * au-delà de 0,02 bloc) puis liens. Valeur articulaire : celle du rotor est gardée, celle du piston est l'extension observée,
+	 * celle de la charnière est l'angle observé autour de son axe, borné à sa course (seul le reste de l'écart est redressé).
 	 */
 	private static boolean attach(ServerLevel level, JointBaseBlockEntity base, @Nullable ShipEntity baseShip, ShipEntity head, BlockPos headPos,
 			JointAxis axis, Direction facing) {
@@ -709,20 +786,29 @@ public final class JointHeads {
 		Direction headFacing = SEBlock.facing(head.getBlockState(headPos));
 		ShipTransform headPose = head.getTransform();
 		Vector3d headFront = headPose.localDirToWorld(new Vector3d(headFacing.getStepX(), headFacing.getStepY(), headFacing.getStepZ()), new Vector3d());
-		// Rotation la plus courte qui aligne la face avant de la tête sur celle de la base.
-		Quaterniond correction = new Quaterniond().rotationTo(headFront.normalize(), facingWorld.normalize());
+		headFront.normalize();
+		facingWorld.normalize();
 		Vector3d back = headPose.localToWorld(headPos.getX() + 0.5 - 0.5 * headFacing.getStepX(), headPos.getY() + 0.5 - 0.5 * headFacing.getStepY(),
 			headPos.getZ() + 0.5 - 0.5 * headFacing.getStepZ(), new Vector3d());
 		Vector3d frontFace = baseWorld.apply(new Vector3d(base.gridPos().getX() + 0.5 + 0.5 * facing.getStepX(),
 			base.gridPos().getY() + 0.5 + 0.5 * facing.getStepY(), base.gridPos().getZ() + 0.5 + 0.5 * facing.getStepZ()), new Vector3d());
 		double value = 0.0;
 		Vector3d target = new Vector3d(frontFace);
+		// Avant de la tête une fois recalée : celui de la base ; charnière : tourné autour de son axe de l'angle observé.
+		Vector3d targetFront = facingWorld;
 		if (axis.kind() == JointKind.PISTON) {
 			value = Math.clamp(new Vector3d(back).sub(frontFace).dot(axisWorld), 0.0, base.definition().maxValue());
 			target.fma(value, axisWorld);
 		} else if (axis.kind() == JointKind.ROTOR) {
 			value = base.value();
+		} else {
+			// Sans cet angle, un bras plié sauterait d'un coup à θ = 0, sans contrôle de collision.
+			value = Math.clamp(facingWorld.angleSigned(headFront, axisWorld), base.definition().minValue(), base.definition().maxValue());
+			targetFront = new Vector3d(facingWorld).rotateAxis(value, axisWorld.x, axisWorld.y, axisWorld.z);
+			target.fma(0.5, facingWorld).fma(-0.5, targetFront);
 		}
+		// Rotation la plus courte qui aligne la face avant de la tête sur l'avant voulu.
+		Quaterniond correction = new Quaterniond().rotationTo(headFront, targetFront);
 		ShipCluster cluster = head.dock().cluster();
 		List<ShipEntity> group = cluster != null ? cluster.members() : List.of(head);
 		boolean immovable = cluster != null ? !cluster.isDynamic() : head.isAnchored();

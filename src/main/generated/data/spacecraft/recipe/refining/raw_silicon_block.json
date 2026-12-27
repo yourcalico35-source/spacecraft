@@ -1,0 +1,9 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": "spacecraft:raw_silicon_block",
+  "result": {
+    "id": "spacecraft:silicon_wafer"
+  },
+  "time": 360,
+  "yield": 9.0
+}

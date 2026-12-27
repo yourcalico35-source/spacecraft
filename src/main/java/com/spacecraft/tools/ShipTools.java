@@ -80,6 +80,13 @@ public final class ShipTools {
 		}
 	}
 
+	/** Parcours des cargos faits par {@link #summarize} depuis le démarrage : tests (un seul par vaisseau et par envoi du HUD). */
+	private static long cargoReads;
+
+	public static long cargoReads() {
+		return cargoReads;
+	}
+
 	/** Outils et cargos parmi ces block entities (celles d'un vaisseau) ; sans outil, {@link Summary#NONE} (aucun calcul de cargo). */
 	public static Summary summarize(Iterable<? extends SEBlockEntity> blockEntities) {
 		int flags = 0;
@@ -98,6 +105,7 @@ public final class ShipTools {
 		if (flags == 0) {
 			return Summary.NONE;
 		}
+		cargoReads++;
 		double used = 0.0;
 		int slots = 0;
 		for (SEBlockEntity blockEntity : blockEntities) {

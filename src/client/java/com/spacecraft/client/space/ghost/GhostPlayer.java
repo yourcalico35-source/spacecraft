@@ -2,6 +2,7 @@ package com.spacecraft.client.space.ghost;
 
 import com.mojang.authlib.GameProfile;
 import com.spacecraft.client.space.ClientSlices;
+import com.spacecraft.client.suit.FlightMotion;
 import com.spacecraft.network.payload.GhostPlayerPayload;
 import com.spacecraft.registry.ModAttachments;
 import com.spacecraft.survival.look.SuitLook;
@@ -14,6 +15,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.jspecify.annotations.Nullable;
 
@@ -85,7 +87,7 @@ final class GhostPlayer {
 	 */
 	static final class Worn {
 		private final ItemStack[] equipment = new ItemStack[GhostPlayerPayload.SLOTS.size()];
-		/** Null : le joueur n'a jamais composé de tenue. */
+		/** Null : le joueur ne porte pas de tenue. */
 		private @Nullable SuitLook look;
 		private byte suitStatus = SuitStatus.CALM;
 
@@ -99,8 +101,9 @@ final class GhostPlayer {
 			}
 		}
 
+		/** Une tenue retirée ne se voit pas : elle compte comme absente (un joueur sans tenue qui vole au jetpack en envoie une, avec son état). */
 		void dress(SuitLook suitLook, byte status) {
-			look = suitLook;
+			look = suitLook.enabled() ? suitLook : null;
 			suitStatus = status;
 		}
 	}
@@ -108,6 +111,8 @@ final class GhostPlayer {
 	final UUID id;
 	final int sourceSlice;
 	final Worn worn;
+	/** Pose de vol de la dernière image dessinée, ou null (tests). */
+	FlightMotion.@Nullable Pose flight;
 	private final GameProfile profile;
 	private final int entityId;
 	final GhostTimeline<Pose> timeline = new GhostTimeline<>(BLEND, 0);
@@ -160,10 +165,8 @@ final class GhostPlayer {
 			for (int i = 0; i < worn.equipment.length; i++) {
 				entity.setItemSlot(GhostPlayerPayload.SLOTS.get(i), worn.equipment[i]);
 			}
-			if (worn.look != null) {
-				entity.setAttached(ModAttachments.SUIT_LOOK, worn.look);
-				entity.setAttached(ModAttachments.SUIT_STATUS, worn.suitStatus);
-			}
+			entity.setAttached(ModAttachments.SUIT_LOOK, worn.look);
+			entity.setAttached(ModAttachments.SUIT_STATUS, worn.look == null ? null : worn.suitStatus);
 			wornDirty = false;
 		}
 		return entity;
@@ -194,6 +197,22 @@ final class GhostPlayer {
 		target.yBodyRot = current.bodyYaw();
 		target.yHeadRotO = previous.yaw();
 		target.yHeadRot = current.yaw();
+	}
+
+	/** Déplacement du dernier tick, dans le repère où le modèle est dessiné : celui du vaisseau porteur, sinon le monde. */
+	Vec3 moved(boolean aboard) {
+		Pose previous = timeline.previous();
+		Pose current = timeline.current();
+		if (!aboard) {
+			return new Vec3(current.x() - previous.x(), current.y() - previous.y(), current.z() - previous.z());
+		}
+		return Objects.equals(previous.frame(), current.frame())
+			? new Vec3(current.localX() - previous.localX(), current.localY() - previous.localY(), current.localZ() - previous.localZ()) : Vec3.ZERO;
+	}
+
+	/** Le serveur le dit en vol au jetpack ({@code SuitStatus}). */
+	boolean flying() {
+		return SuitStatus.flying(worn.suitStatus);
 	}
 
 	/** Tick client : âge du modèle et animation des jambes d'après le déplacement (local s'il est porté par un vaisseau). */

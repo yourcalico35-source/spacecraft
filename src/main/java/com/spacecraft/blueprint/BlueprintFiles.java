@@ -140,7 +140,7 @@ public final class BlueprintFiles {
 	/**
 	 * Plan lu.
 	 *
-	 * @param repaired des identifiants de blocs inconnus ont été remplacés par de l'air
+	 * @param repaired des identifiants de blocs inconnus ont été remplacés par de l'air, ou des parties mobiles incohérentes retirées
 	 */
 	public record Read(BlueprintData data, boolean repaired) {
 	}
@@ -216,8 +216,8 @@ public final class BlueprintFiles {
 	}
 
 	/**
-	 * Décode un plan relu (NBT du fichier) ; au plus {@code limits} blocs et sections, forme et tailles contrôlées avant le codec
-	 * ({@link BlueprintShape}).
+	 * Décode un plan relu (NBT du fichier) ; au plus {@code limits} blocs et sections, parties mobiles comprises, forme et tailles contrôlées
+	 * avant le codec ({@link BlueprintShape}).
 	 */
 	static Read decode(CompoundTag tag, Limits limits) throws PlanFileException {
 		BlueprintShape.Defect defect = BlueprintShape.find(tag, limits);
@@ -236,11 +236,11 @@ public final class BlueprintFiles {
 			boolean geometry = problems.indexOf(BlueprintData.IMPOSSIBLE_GEOMETRY) >= 0;
 			throw new PlanFileException(geometry ? Problem.BAD_GEOMETRY : Problem.CORRUPT, "plan illisible : " + problems);
 		}
-		if (data.blockCount() > limits.maxBlocks()) {
-			throw new PlanFileException(Problem.TOO_MANY_BLOCKS, data.blockCount() + " blocs (au plus " + limits.maxBlocks() + ")");
+		if (data.totalBlockCount() > limits.maxBlocks()) {
+			throw new PlanFileException(Problem.TOO_MANY_BLOCKS, data.totalBlockCount() + " blocs (au plus " + limits.maxBlocks() + ")");
 		}
-		if (data.sectionCount() > limits.maxSections()) {
-			throw new PlanFileException(Problem.TOO_SPREAD, data.sectionCount() + " sections (au plus " + limits.maxSections() + ")");
+		if (data.totalSectionCount() > limits.maxSections()) {
+			throw new PlanFileException(Problem.TOO_SPREAD, data.totalSectionCount() + " sections (au plus " + limits.maxSections() + ")");
 		}
 		return new Read(data, !problems.isEmpty());
 	}

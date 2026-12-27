@@ -8,6 +8,7 @@ import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.blockentity.life.GasTankBlockEntity;
 import com.spacecraft.content.blockentity.ship.CameraBlockEntity;
 import com.spacecraft.content.blockentity.ship.RemoteControlBlockEntity;
+import com.spacecraft.core.TestHooks;
 import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
 import com.spacecraft.grid.construction.ConstructionService;
@@ -70,6 +71,8 @@ import org.jspecify.annotations.Nullable;
  */
 public class AutopilotTargetGameTests {
 	static final String TARGET = "spacecraft-test:autopilot_target";
+	/** Comme {@link #TARGET}, pour le seul test qui coupe les armes du serveur en cours de route. */
+	static final String TARGET_UNARMED = "spacecraft-test:autopilot_target_unarmed";
 	static final String EAST_RUN = AutopilotSafetyGameTests.EAST_RUN;
 	static final BlockPos ORIGIN = AutopilotGameTests.ORIGIN;
 	/**
@@ -580,6 +583,69 @@ public class AutopilotTargetGameTests {
 					WeaponSettings.friendlyFire = friendlyFire;
 					RemoteControlGameTests.cleanup(helper, List.of(player), drone.ship(), allied, foreign);
 				}
+			})
+			.thenSucceed();
+	}
+
+	// --- Armes coupées (audit de sécurité de la 0.3.0, fiche 80) ------------------------------------------------------
+
+	/**
+	 * Armes coupées sur le serveur : une attaque en cours s'arrête au tick suivant, annoncée ; « Attaquer » est refusé au joueur, avec sa
+	 * raison, et à un bloc automatique, sans message. Le vol vers un point, lui, s'engage, se poursuit et s'arrête comme avant. Armes
+	 * rétablies : l'attaque repart.
+	 */
+	@GameTest(environment = TARGET_UNARMED, maxTicks = 200)
+	public void disabledWeaponsForbidRamming(GameTestHelper helper) {
+		Probe player = AutopilotGameTests.owner(helper, "unarmed");
+		Drone drone = AutopilotGameTests.cross(helper, ORIGIN, player);
+		ShipEntity target = box(helper, ORIGIN.offset(1, 40, 1), 1, null);
+		discardAlways(helper, drone.ship(), target);
+		String refused = "message.spacecraft.autopilot.refused.weapons_off";
+		helper.startSequence()
+			.thenWaitUntil(() -> AutopilotGameTests.waitPowered(helper, drone))
+			.thenExecute(() -> {
+				AutopilotGameTests.speed(helper, player, drone, 1.0);
+				drone.remote(helper).setTargetLock(shipLock(helper, target));
+				helper.assertValueEqual(attack(player, drone.remote(helper), true), Outcome.CHANGED, "armes actives : attaque engagée");
+			})
+			.thenExecuteAfter(3, () -> {
+				helper.assertTrue(drone.remote(helper).attacking() && drone.ship().control().autopilotEngaged(), "toujours en mode cible");
+				player.clearMessages();
+				WeaponSettings.mode = WeaponSettings.Mode.OFF;
+			})
+			.thenExecuteAfter(2, () -> {
+				RemoteControlBlockEntity remote = drone.remote(helper);
+				AutopilotGameTests.assertStopped(helper, drone, AutopilotStop.WEAPONS_OFF);
+				RemoteControlGameTests.assertTold(helper, player, AutopilotStop.WEAPONS_OFF.messageKey(), "coupure annoncée");
+				player.clearMessages();
+				remote.setTargetLock(shipLock(helper, target));
+				helper.assertValueEqual(attack(player, remote, true), Outcome.UNCHANGED, "armes coupées : attaque refusée");
+				RemoteControlGameTests.assertTold(helper, player, refused, "raison du refus");
+				player.clearMessages();
+				helper.assertFalse(remote.attack(new Agent.BlockAgent(remote)), "armes coupées : bloc automatique refusé");
+				helper.assertTrue(player.messages.isEmpty(), "refus d'un bloc automatique : aucun message");
+				helper.assertFalse(remote.attacking() || drone.ship().control().autopilotEngaged(), "rien d'engagé");
+				// En solo, armes coupées, les chocs gardent leurs dégâts : « Attaquer » reste permis (même tick, aucun autre test entre-temps).
+				TestHooks.setSimulatedSingleplayer(true);
+				try {
+					helper.assertValueEqual(attack(player, remote, true), Outcome.CHANGED, "solo, armes coupées : attaque engagée");
+				} finally {
+					TestHooks.setSimulatedSingleplayer(false);
+				}
+				halt(helper, drone);
+				// Voler vers un point n'est pas attaquer.
+				AutopilotGameTests.add(helper, player, drone, AutopilotGameTests.reference(drone).add(0.0, 30.0, 0.0));
+				AutopilotGameTests.engage(helper, player, drone);
+			})
+			.thenExecuteAfter(5, () -> {
+				helper.assertTrue(AutopilotGameTests.data(helper, drone).engaged(), "vol vers un point coupé : "
+					+ AutopilotGameTests.data(helper, drone).stop().orElse(null));
+				halt(helper, drone);
+				WeaponSettings.mode = WeaponSettings.Mode.ON;
+				drone.remote(helper).setTargetLock(shipLock(helper, target));
+				helper.assertValueEqual(attack(player, drone.remote(helper), true), Outcome.CHANGED, "armes rétablies : attaque engagée");
+				halt(helper, drone);
+				RemoteControlGameTests.cleanup(helper, List.of(player), drone.ship(), target);
 			})
 			.thenSucceed();
 	}

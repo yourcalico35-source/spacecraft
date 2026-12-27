@@ -178,6 +178,19 @@ public final class ConveyorComponentSource implements ComponentSource, ItemSink 
 		return ItemTransfer.insert(buffer, 0, buffer.getContainerSize(), rest, false);
 	}
 
+	/** Comme {@link #accept} pour chaque pile, mais le réseau n'est parcouru qu'une fois ({@link ConveyorNetwork#pushAll}). */
+	@Override
+	public List<ItemStack> acceptAll(List<ItemStack> stacks, boolean whole) {
+		List<ItemStack> rests = new ArrayList<>();
+		for (ItemStack refused : network != null ? network.pushAll(stacks, null, actor()) : stacks) {
+			ItemStack rest = refused.isEmpty() ? ItemStack.EMPTY : ItemTransfer.insert(buffer, 0, buffer.getContainerSize(), refused, false);
+			if (!rest.isEmpty()) {
+				rests.add(rest);
+			}
+		}
+		return rests;
+	}
+
 	/** Vide le tampon dans le réseau autant que possible ; vrai si le tampon est vide ensuite. */
 	public boolean flush() {
 		boolean empty = true;

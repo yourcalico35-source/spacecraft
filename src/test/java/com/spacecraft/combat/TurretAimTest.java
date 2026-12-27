@@ -14,6 +14,8 @@ import org.junit.jupiter.api.Test;
  */
 class TurretAimTest {
 	private static final double EPS = 1.0e-9;
+	/** Butée basse d'une tourelle d'une case. */
+	private static final double MIN_PITCH = Math.toRadians(-10.0);
 
 	@Test
 	void mountFrameIsDirect() {
@@ -64,7 +66,7 @@ class TurretAimTest {
 		for (Direction mount : Direction.values()) {
 			TurretAim.Frame frame = TurretAim.Frame.of(mount);
 			for (double yaw = -3.0; yaw <= 3.0; yaw += 0.37) {
-				for (double pitch = -0.17; pitch <= 1.5; pitch += 0.21) {
+				for (double pitch = -1.02; pitch <= 1.5; pitch += 0.21) {
 					TurretAim.Angles angles = new TurretAim.Angles(yaw, pitch);
 					Vec3 dir = TurretAim.directionOf(frame, angles);
 					assertEquals(1.0, dir.length(), 1.0e-9);
@@ -80,18 +82,22 @@ class TurretAimTest {
 	void stepIsBoundedAndTakesShortestPath() {
 		TurretAim.Angles current = new TurretAim.Angles(Math.toRadians(170), 0.0);
 		TurretAim.Angles target = new TurretAim.Angles(Math.toRadians(-170), Math.toRadians(120));
-		TurretAim.Angles next = TurretAim.step(current, target, 0.1);
+		TurretAim.Angles next = TurretAim.step(current, target, 0.1, MIN_PITCH);
 		// −170° est à 20° de +170° en passant par ±180° : le lacet augmente.
 		assertTrue(TurretAim.wrap(next.yaw() - current.yaw()) > 0.0, "plus court chemin");
 		assertEquals(0.1, Math.abs(TurretAim.wrap(next.yaw() - current.yaw())), 1.0e-12, "pas borné");
 		assertEquals(0.1, next.pitch(), 1.0e-12);
 		TurretAim.Angles angles = current;
 		for (int i = 0; i < 40; i++) {
-			angles = TurretAim.step(angles, target, 0.1);
+			angles = TurretAim.step(angles, target, 0.1, MIN_PITCH);
 		}
 		assertEquals(Math.toRadians(-170), angles.yaw(), 1.0e-9, "lacet atteint");
 		assertEquals(TurretAim.MAX_PITCH, angles.pitch(), 1.0e-9, "tangage borné à +90°");
-		assertEquals(TurretAim.MIN_PITCH, TurretAim.clamp(new TurretAim.Angles(0, -1.2)).pitch(), EPS, "tangage borné à −10°");
+		TurretAim.Angles down = new TurretAim.Angles(0, -1.2);
+		for (double lowest : new double[] {MIN_PITCH, Math.toRadians(-43.0), Math.toRadians(-58.0)}) {
+			assertEquals(lowest, TurretAim.clamp(down, lowest).pitch(), EPS, "tangage borné à la butée basse");
+			assertEquals(lowest, TurretAim.step(new TurretAim.Angles(0, lowest + 0.05), down, 0.1, lowest).pitch(), EPS, "la butée arrête la rotation");
+		}
 	}
 
 	@Test

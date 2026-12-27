@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_missile_launcher_1x1x2_000",
+  "textures": {
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "pod": "spacecraft:block/missile_launcher_pod",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_port": "spacecraft:block/se_port",
+    "tube": "spacecraft:block/missile_launcher_tube"
+  }
+}

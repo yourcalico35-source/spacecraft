@@ -5,6 +5,7 @@ import com.spacecraft.content.block.armor.shape.ArmorShape;
 import com.spacecraft.content.item.DrillRules;
 import com.spacecraft.content.item.HandDrill;
 import com.spacecraft.core.OreType;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.grid.GridMembership;
 import com.spacecraft.pressure.PressureTags;
 import com.spacecraft.registry.ModBlocks;
@@ -100,6 +101,8 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		ModBlocks.WHEELS.forEach(block -> add(pickaxe, block));
 		ModBlocks.JOINT_HEADS.forEach(block -> add(pickaxe, block));
 		ModBlocks.WEAPONS.forEach(block -> add(pickaxe, block));
+		ModBlocks.SHIELDS.forEach(block -> add(pickaxe, block));
+		ModBlocks.LEGACY_ONE_CELL.forEach(block -> add(pickaxe, outOfTab(block)));
 		add(pickaxe, ModBlocks.TEST_FOOTPRINT);
 
 		addGridMembers();
@@ -109,10 +112,18 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		// blocs d'opérateur et de dureté négative, et ce tag : les blocs que le Wither ne casse pas (bedrock, barrière, cadre et
 		// portails de l'End, ardoise renforcée, lumière…) plus le vide de structure (dureté 0). Les glaces sont rendues entières
 		// (futur générateur O2/H2).
+		// Voile d'un champ de force : seul son cadre le retire.
+		add(builder(BlockTags.WITHER_IMMUNE), ModBlocks.FORCE_FIELD);
+		add(builder(BlockTags.DRAGON_IMMUNE), ModBlocks.FORCE_FIELD);
 		add(builder(DrillRules.DRILL_IMMUNE).addOptionalTag(BlockTags.WITHER_IMMUNE), Blocks.STRUCTURE_VOID);
 		add(builder(HandDrill.DRILL_WHOLE_BLOCK), Blocks.ICE, Blocks.PACKED_ICE, Blocks.BLUE_ICE);
 		// Clic droit à la foreuse sur un minerai : forage, pas l'usage du bloc (le minerai de redstone s'allumait, 2026-10-28).
 		builder(HandDrill.DRILL_OVERRIDES_USE).addOptionalTag(ConventionalBlockTags.ORES);
+	}
+
+	/** Bloc du couple de {@code legacy} que les listes d'onglet ne contiennent pas : l'ancien une fois remplacé, le successeur avant. */
+	private static Block outOfTab(Block legacy) {
+		return BlockSuccessors.current(legacy) == legacy ? BlockSuccessors.successor(legacy) : legacy;
 	}
 
 	/**
@@ -160,6 +171,8 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 		ModBlocks.WHEELS.forEach(block -> add(grid, block));
 		ModBlocks.JOINT_HEADS.forEach(block -> add(grid, block));
 		ModBlocks.WEAPONS.forEach(block -> add(grid, block));
+		ModBlocks.SHIELDS.forEach(block -> add(grid, block));
+		ModBlocks.LEGACY_ONE_CELL.forEach(block -> add(grid, outOfTab(block)));
 		// Bloc de test des blocs de plusieurs cases (MULTICELL_DESIGN, étape 5) : membre de grille comme un bloc fonctionnel.
 		add(grid, ModBlocks.TEST_FOOTPRINT);
 		add(grid,
@@ -171,7 +184,8 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 			Blocks.BRICKS, Blocks.STONE_BRICKS, Blocks.DEEPSLATE_BRICKS, Blocks.DEEPSLATE_TILES, Blocks.POLISHED_DEEPSLATE,
 			Blocks.SMOOTH_STONE, Blocks.QUARTZ_BLOCK, Blocks.SMOOTH_QUARTZ, Blocks.QUARTZ_PILLAR,
 			Blocks.REDSTONE_LAMP, Blocks.SEA_LANTERN, Blocks.LANTERN, Blocks.SOUL_LANTERN, Blocks.COPPER_BULB.weathering().unaffected(),
-			Blocks.BARREL);
+			Blocks.BARREL,
+			Blocks.CRAFTING_TABLE, Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER);
 		grid.addOptionalTag(BlockTags.PLANKS)
 			.addOptionalTag(BlockTags.SLABS)
 			.addOptionalTag(BlockTags.STAIRS)

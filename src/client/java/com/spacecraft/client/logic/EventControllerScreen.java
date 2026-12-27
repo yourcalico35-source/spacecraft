@@ -36,6 +36,8 @@ public class EventControllerScreen extends LogicBlockScreen {
 	private static final int OK_X = 258;
 
 	private EditBox threshold;
+	/** Seuil écrit dans la case par l'écran : tout autre texte vient du joueur. */
+	private String shownThreshold = "";
 
 	public EventControllerScreen(LogicBlockMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);
@@ -74,14 +76,19 @@ public class EventControllerScreen extends LogicBlockScreen {
 	protected void initSettings() {
 		threshold = new EditBox(font, leftPos + THRESHOLD_X, topPos + ROW1, 52, 12, Component.translatable("gui.spacecraft.event.threshold"));
 		threshold.setMaxLength(16);
-		threshold.setValue(format(number(EventControllerBlockEntity.FIELD_THRESHOLD, 0.0)));
+		showThreshold();
 		addRenderableWidget(threshold);
+	}
+
+	private void showThreshold() {
+		shownThreshold = format(number(EventControllerBlockEntity.FIELD_THRESHOLD, 0.0));
+		threshold.setValue(shownThreshold);
 	}
 
 	@Override
 	protected void onStateRead() {
 		if (threshold != null && !threshold.isFocused()) {
-			threshold.setValue(format(number(EventControllerBlockEntity.FIELD_THRESHOLD, 0.0)));
+			showThreshold();
 		}
 	}
 
@@ -232,13 +239,24 @@ public class EventControllerScreen extends LogicBlockScreen {
 	}
 
 	private boolean applyThreshold() {
-		try {
-			send(EventControllerBlockEntity.FIELD_THRESHOLD, new ConfigValue.Num(Double.parseDouble(threshold.getValue().trim().replace(',', '.'))));
-			threshold.setTextColor(TEXT);
-		} catch (NumberFormatException e) {
-			threshold.setTextColor(BAD);
+		if (sendThreshold()) {
+			click();
 		}
 		return true;
+	}
+
+	/** Envoie le seuil tapé ; faux si ce n'est pas un nombre. */
+	private boolean sendThreshold() {
+		ConfigValue typed = typedNumber(threshold, EventControllerBlockEntity.FIELD_THRESHOLD);
+		if (typed != null) {
+			ClientBlockScreens.send(menu.containerId, EventControllerBlockEntity.FIELD_THRESHOLD, typed);
+		}
+		return typed != null;
+	}
+
+	@Override
+	protected boolean sendTyped() {
+		return threshold.getValue().equals(shownThreshold) || sendThreshold();
 	}
 
 	@Override

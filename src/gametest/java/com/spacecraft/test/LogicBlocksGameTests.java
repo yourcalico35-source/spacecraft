@@ -29,6 +29,7 @@ import com.spacecraft.logic.ActionSlot;
 import com.spacecraft.logic.ActionTarget;
 import com.spacecraft.logic.Agent;
 import com.spacecraft.logic.ButtonPanelBlockEntity;
+import com.spacecraft.logic.CommonFields;
 import com.spacecraft.logic.EquipService;
 import com.spacecraft.logic.Equippable;
 import com.spacecraft.logic.EventCondition;
@@ -47,11 +48,14 @@ import com.spacecraft.logic.terminal.GridTerminalMenu;
 import com.spacecraft.logic.terminal.TerminalDiff;
 import com.spacecraft.logic.terminal.TerminalEntry;
 import com.spacecraft.logic.terminal.TerminalService;
+import com.spacecraft.logic.terminal.TerminalSettings;
 import com.spacecraft.network.ShipServerHandlers;
 import com.spacecraft.network.payload.ActionListEditPayload;
+import com.spacecraft.network.payload.GridTerminalPayload;
 import com.spacecraft.network.payload.PilotInputPayload;
 import com.spacecraft.network.payload.SeatToolbarPayload;
 import com.spacecraft.network.payload.TerminalEditPayload;
+import com.spacecraft.network.payload.TerminalGroupsPayload;
 import com.spacecraft.network.payload.ToolbarTriggerPayload;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.registry.ModBlocks;
@@ -63,6 +67,7 @@ import com.spacecraft.ship.assembly.ShipOperationResult;
 import com.spacecraft.ship.control.PilotInput;
 import com.spacecraft.ship.math.AxisRotation;
 import com.spacecraft.ship.storage.ShipBlockStorage;
+import io.netty.buffer.Unpooled;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import java.util.ArrayList;
@@ -81,6 +86,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -340,6 +346,74 @@ public class LogicBlocksGameTests {
 		ConstructionTests.remove(helper, player);
 		ship.discard();
 		helper.succeed();
+	}
+
+	/**
+	 * Réglage {@code terminal.max_blocks} ({@link TerminalSettings#MAX_BLOCKS}) sur un cube de 4 096 lampes : 1 024 blocs listés par défaut,
+	 * liste dite coupée ; au maximum, 4 000 blocs listés, rangés dans un groupe d'un seul lot, et l'envoi complet tient dans sa borne avec
+	 * les noms les plus longs. Coût d'un passage journalisé ; il croît comme le nombre de blocs, d'où un défaut inchangé.
+	 */
+	@GameTest(environment = NO_GRAVITY, maxTicks = 20)
+	public void terminalListFollowsItsServerSetting(GameTestHelper helper) {
+		ShipBlockStorage storage = new ShipBlockStorage();
+		TopologyTests.box(storage, BlockPos.ZERO, new BlockPos(15, 15, 15), ModBlocks.INTERIOR_LIGHT.defaultBlockState());
+		// Plus haut que le vaisseau de terminalListsConstruct ; construit et retiré dans le même tick.
+		ShipEntity ship = TopologyTests.spawn(helper, storage, new BlockPos(1, 80, 1));
+		ServerPlayer player = ConstructionTests.player(helper, GameType.SURVIVAL, new BlockPos(1, 97, 1), uniqueName("liste"));
+		Vec3 anchor = ship.getTransform().toWorld(Vec3.atCenterOf(new BlockPos(0, 15, 0)));
+		player.snapTo(anchor.x, anchor.y + 1.0, anchor.z, 0.0F, 90.0F);
+		RateLimits.forget(player);
+		helper.assertTrue(TerminalService.open(player, new ToolTarget.Ship(ship.getId(), 0.0, new BlockPos(0, 15, 0), Direction.UP,
+			new Vec3(0.5, 16.0, 0.5))), "terminal ouvert sur le bloc visé");
+		GridTerminalMenu menu = (GridTerminalMenu) player.containerMenu;
+		GridContext source = menu.source();
+		helper.assertTrue(source != null, "ancre valide");
+		source.grid().blockEntities().forEach(block -> block.setCustomName("€".repeat(CommonFields.NAME_MAX)));
+		int saved = TerminalSettings.MAX_BLOCKS.get();
+		try {
+			ConstructView.Snapshot byDefault = ConstructView.snapshot(source, null, new TargetRights(new Agent.PlayerAgent(player), helper.getLevel()));
+			helper.assertValueEqual(byDefault.entries().size(), 1_024, "blocs listés par défaut");
+			helper.assertTrue(byDefault.header().truncated(), "liste coupée annoncée");
+			double defaultMs = medianSnapshotMs(helper, source, player);
+
+			TerminalSettings.MAX_BLOCKS.set(TerminalSettings.MAX_BLOCKS.max());
+			ConstructView.Snapshot raised = ConstructView.snapshot(source, null, new TargetRights(new Agent.PlayerAgent(player), helper.getLevel()));
+			helper.assertValueEqual(raised.entries().size(), 4_000, "blocs listés au maximum");
+			helper.assertTrue(raised.header().truncated(), "quatre-vingt-seize blocs de trop : toujours annoncé");
+			double raisedMs = medianSnapshotMs(helper, source, player);
+
+			RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), helper.getLevel().registryAccess());
+			GridTerminalPayload.CODEC.encode(buf, new GridTerminalPayload(menu.containerId, true, Optional.of(raised.header()), raised.entries(), new long[0]));
+			int bytes = buf.readableBytes();
+			buf.release();
+			SpaceCraft.LOGGER.info("Terminal : instantané de 1 024 entrées en {} ms, de 4 000 en {} ms (médianes) ; envoi complet de 4 000 : {} Kio",
+				String.format("%.3f", defaultMs), String.format("%.3f", raisedMs), bytes / 1024);
+			helper.assertTrue(bytes <= GridTerminalPayload.MAX_SIZE, "envoi complet trop gros : " + bytes + " octets");
+			helper.assertTrue(raisedMs <= 12.0, "instantané trop lent : " + raisedMs + " ms (cible 4 ms, marge ×3)");
+
+			List<Long> all = raised.entries().stream().map(TerminalEntry::blockId).toList();
+			RateLimits.forget(player);
+			TerminalService.BatchResult batch = TerminalService.onGroups(player, new TerminalGroupsPayload(menu.containerId, all, true, "Lampes"));
+			helper.assertValueEqual(batch.changed(), 4_000, "blocs rangés dans un groupe d'un seul lot");
+		} finally {
+			TerminalSettings.MAX_BLOCKS.set(saved);
+		}
+		player.closeContainer();
+		ConstructionTests.remove(helper, player);
+		ship.discard();
+		helper.succeed();
+	}
+
+	/** Durée médiane d'un instantané du terminal avec les droits du joueur, comme à chaque passage du menu. */
+	private static double medianSnapshotMs(GameTestHelper helper, GridContext source, ServerPlayer player) {
+		long[] times = new long[21];
+		for (int i = 0; i < times.length; i++) {
+			long start = System.nanoTime();
+			ConstructView.snapshot(source, null, new TargetRights(new Agent.PlayerAgent(player), helper.getLevel()));
+			times[i] = System.nanoTime() - start;
+		}
+		Arrays.sort(times);
+		return times[times.length / 2] / 1.0e6;
 	}
 
 	/**
@@ -913,10 +987,10 @@ public class LogicBlocksGameTests {
 		reloaded.discard();
 		ServerPlayer pilot = ConstructionTests.player(helper, GameType.SURVIVAL, new BlockPos(2, 4, 2), uniqueName("pilot"));
 		helper.assertValueEqual(ship.trySeat(pilot, SEAT), InteractionResult.SUCCESS, "le poste sert toujours");
-		SeatToolbarPayload payload = ToolbarService.payload(ship, cockpit);
-		helper.assertTrue(payload.slots().get(0).labelKey().equals("action.spacecraft.onoff") && payload.slots().get(0).has(SeatToolbarPayload.ON)
-			&& payload.slots().get(0).icon() == ModBlocks.INTERIOR_LIGHT.asItem(), "affichage de l'emplacement 1 : " + payload.slots().get(0));
-		helper.assertTrue(payload.slots().get(1).action().isPresent() && payload.slots().get(2).action().isEmpty(), "emplacements 2 et 3");
+		SeatToolbarPayload.Bar payload = ToolbarService.payload(ship, cockpit).bar(0);
+		helper.assertTrue(payload.slot(0).labelKey().equals("action.spacecraft.onoff") && payload.slot(0).has(SeatToolbarPayload.ON)
+			&& payload.slot(0).icon() == ModBlocks.INTERIOR_LIGHT.asItem(), "affichage de l'emplacement 1 : " + payload.slot(0));
+		helper.assertTrue(payload.slot(1).action().isPresent() && payload.slot(2).action().isEmpty(), "emplacements 2 et 3");
 		pilot.stopRiding();
 		ConstructionTests.remove(helper, pilot);
 		ship.discard();

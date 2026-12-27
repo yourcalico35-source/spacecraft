@@ -1,1746 +1,2130 @@
 {
   "variants": {
     "build_stage=complete,button=0,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90
     },
     "build_stage=complete,button=0,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,button=0,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,button=0,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,button=0,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 90
     },
     "build_stage=complete,button=0,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,button=0,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,button=0,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,button=0,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 90
     },
     "build_stage=complete,button=0,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,button=0,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,button=0,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,button=0,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "y": 90
     },
     "build_stage=complete,button=0,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,button=0,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,button=0,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,button=0,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000"
     },
     "build_stage=complete,button=0,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 90
     },
     "build_stage=complete,button=0,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 180
     },
     "build_stage=complete,button=0,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 270
     },
     "build_stage=complete,button=0,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_0"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0"
     },
     "build_stage=complete,button=0,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "z": 90
     },
     "build_stage=complete,button=0,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "z": 180
     },
     "build_stage=complete,button=0,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "z": 270
     },
     "build_stage=complete,button=0,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180
     },
     "build_stage=complete,button=0,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,button=0,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180
     },
     "build_stage=complete,button=0,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,button=0,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "y": 180
     },
     "build_stage=complete,button=0,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,button=0,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 180
     },
     "build_stage=complete,button=0,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,button=0,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270
     },
     "build_stage=complete,button=0,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,button=0,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,button=0,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,button=0,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 270
     },
     "build_stage=complete,button=0,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,button=0,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,button=0,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,button=0,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 270
     },
     "build_stage=complete,button=0,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,button=0,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,button=0,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,button=0,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "y": 270
     },
     "build_stage=complete,button=0,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,button=0,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,button=0,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_0",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,button=1,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90
     },
     "build_stage=complete,button=1,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,button=1,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,button=1,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,button=1,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 90
     },
     "build_stage=complete,button=1,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,button=1,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,button=1,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,button=1,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 90
     },
     "build_stage=complete,button=1,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,button=1,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,button=1,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,button=1,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "y": 90
     },
     "build_stage=complete,button=1,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,button=1,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,button=1,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,button=1,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000"
     },
     "build_stage=complete,button=1,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 90
     },
     "build_stage=complete,button=1,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 180
     },
     "build_stage=complete,button=1,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 270
     },
     "build_stage=complete,button=1,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_1"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1"
     },
     "build_stage=complete,button=1,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "z": 90
     },
     "build_stage=complete,button=1,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "z": 180
     },
     "build_stage=complete,button=1,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "z": 270
     },
     "build_stage=complete,button=1,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180
     },
     "build_stage=complete,button=1,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,button=1,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180
     },
     "build_stage=complete,button=1,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,button=1,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "y": 180
     },
     "build_stage=complete,button=1,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,button=1,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 180
     },
     "build_stage=complete,button=1,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,button=1,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270
     },
     "build_stage=complete,button=1,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,button=1,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,button=1,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,button=1,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 270
     },
     "build_stage=complete,button=1,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,button=1,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,button=1,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,button=1,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 270
     },
     "build_stage=complete,button=1,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,button=1,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,button=1,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,button=1,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "y": 270
     },
     "build_stage=complete,button=1,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,button=1,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,button=1,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_1",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,button=2,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90
     },
     "build_stage=complete,button=2,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,button=2,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,button=2,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,button=2,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 90
     },
     "build_stage=complete,button=2,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,button=2,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,button=2,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,button=2,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 90
     },
     "build_stage=complete,button=2,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,button=2,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,button=2,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,button=2,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "y": 90
     },
     "build_stage=complete,button=2,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,button=2,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,button=2,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,button=2,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000"
     },
     "build_stage=complete,button=2,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 90
     },
     "build_stage=complete,button=2,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 180
     },
     "build_stage=complete,button=2,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 270
     },
     "build_stage=complete,button=2,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_2"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2"
     },
     "build_stage=complete,button=2,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "z": 90
     },
     "build_stage=complete,button=2,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "z": 180
     },
     "build_stage=complete,button=2,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "z": 270
     },
     "build_stage=complete,button=2,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180
     },
     "build_stage=complete,button=2,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,button=2,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180
     },
     "build_stage=complete,button=2,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,button=2,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "y": 180
     },
     "build_stage=complete,button=2,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,button=2,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 180
     },
     "build_stage=complete,button=2,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,button=2,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270
     },
     "build_stage=complete,button=2,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,button=2,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,button=2,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,button=2,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 270
     },
     "build_stage=complete,button=2,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,button=2,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,button=2,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,button=2,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 270
     },
     "build_stage=complete,button=2,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,button=2,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,button=2,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,button=2,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "y": 270
     },
     "build_stage=complete,button=2,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,button=2,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,button=2,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_2",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,button=3,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90
     },
     "build_stage=complete,button=3,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,button=3,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,button=3,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,button=3,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 90
     },
     "build_stage=complete,button=3,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,button=3,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,button=3,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,button=3,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 90
     },
     "build_stage=complete,button=3,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,button=3,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,button=3,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,button=3,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "y": 90
     },
     "build_stage=complete,button=3,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,button=3,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,button=3,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,button=3,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000"
     },
     "build_stage=complete,button=3,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 90
     },
     "build_stage=complete,button=3,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 180
     },
     "build_stage=complete,button=3,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "z": 270
     },
     "build_stage=complete,button=3,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_3"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3"
     },
     "build_stage=complete,button=3,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "z": 90
     },
     "build_stage=complete,button=3,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "z": 180
     },
     "build_stage=complete,button=3,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "z": 270
     },
     "build_stage=complete,button=3,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180
     },
     "build_stage=complete,button=3,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,button=3,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180
     },
     "build_stage=complete,button=3,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,button=3,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "y": 180
     },
     "build_stage=complete,button=3,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,button=3,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 180
     },
     "build_stage=complete,button=3,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,button=3,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270
     },
     "build_stage=complete,button=3,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,button=3,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,button=3,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,button=3,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 270
     },
     "build_stage=complete,button=3,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,button=3,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,button=3,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,button=3,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "y": 270
     },
     "build_stage=complete,button=3,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,button=3,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,button=3,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,button=3,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "y": 270
     },
     "build_stage=complete,button=3,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,button=3,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,button=3,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_lit_3",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,button=0,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90
     },
     "build_stage=damaged,button=0,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,button=0,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,button=0,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,button=0,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 90
     },
     "build_stage=damaged,button=0,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,button=0,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,button=0,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,button=0,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 90
     },
     "build_stage=damaged,button=0,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,button=0,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,button=0,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,button=0,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "y": 90
     },
     "build_stage=damaged,button=0,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,button=0,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,button=0,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,button=0,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged"
     },
     "build_stage=damaged,button=0,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 90
     },
     "build_stage=damaged,button=0,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 180
     },
     "build_stage=damaged,button=0,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 270
     },
     "build_stage=damaged,button=0,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged"
     },
     "build_stage=damaged,button=0,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "z": 90
     },
     "build_stage=damaged,button=0,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "z": 180
     },
     "build_stage=damaged,button=0,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "z": 270
     },
     "build_stage=damaged,button=0,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180
     },
     "build_stage=damaged,button=0,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,button=0,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180
     },
     "build_stage=damaged,button=0,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,button=0,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "y": 180
     },
     "build_stage=damaged,button=0,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,button=0,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 180
     },
     "build_stage=damaged,button=0,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,button=0,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270
     },
     "build_stage=damaged,button=0,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,button=0,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,button=0,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,button=0,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 270
     },
     "build_stage=damaged,button=0,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,button=0,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,button=0,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,button=0,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 270
     },
     "build_stage=damaged,button=0,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,button=0,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,button=0,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,button=0,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "y": 270
     },
     "build_stage=damaged,button=0,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,button=0,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,button=0,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_0_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,button=1,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90
     },
     "build_stage=damaged,button=1,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,button=1,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,button=1,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,button=1,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 90
     },
     "build_stage=damaged,button=1,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,button=1,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,button=1,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,button=1,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 90
     },
     "build_stage=damaged,button=1,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,button=1,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,button=1,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,button=1,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "y": 90
     },
     "build_stage=damaged,button=1,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,button=1,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,button=1,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,button=1,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged"
     },
     "build_stage=damaged,button=1,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 90
     },
     "build_stage=damaged,button=1,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 180
     },
     "build_stage=damaged,button=1,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 270
     },
     "build_stage=damaged,button=1,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged"
     },
     "build_stage=damaged,button=1,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "z": 90
     },
     "build_stage=damaged,button=1,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "z": 180
     },
     "build_stage=damaged,button=1,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "z": 270
     },
     "build_stage=damaged,button=1,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180
     },
     "build_stage=damaged,button=1,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,button=1,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180
     },
     "build_stage=damaged,button=1,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,button=1,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "y": 180
     },
     "build_stage=damaged,button=1,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,button=1,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 180
     },
     "build_stage=damaged,button=1,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,button=1,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270
     },
     "build_stage=damaged,button=1,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,button=1,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,button=1,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,button=1,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 270
     },
     "build_stage=damaged,button=1,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,button=1,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,button=1,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,button=1,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 270
     },
     "build_stage=damaged,button=1,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,button=1,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,button=1,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,button=1,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "y": 270
     },
     "build_stage=damaged,button=1,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,button=1,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,button=1,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_1_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,button=2,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90
     },
     "build_stage=damaged,button=2,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,button=2,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,button=2,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,button=2,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 90
     },
     "build_stage=damaged,button=2,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,button=2,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,button=2,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,button=2,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 90
     },
     "build_stage=damaged,button=2,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,button=2,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,button=2,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,button=2,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "y": 90
     },
     "build_stage=damaged,button=2,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,button=2,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,button=2,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,button=2,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged"
     },
     "build_stage=damaged,button=2,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 90
     },
     "build_stage=damaged,button=2,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 180
     },
     "build_stage=damaged,button=2,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 270
     },
     "build_stage=damaged,button=2,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged"
     },
     "build_stage=damaged,button=2,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "z": 90
     },
     "build_stage=damaged,button=2,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "z": 180
     },
     "build_stage=damaged,button=2,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "z": 270
     },
     "build_stage=damaged,button=2,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180
     },
     "build_stage=damaged,button=2,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,button=2,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180
     },
     "build_stage=damaged,button=2,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,button=2,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "y": 180
     },
     "build_stage=damaged,button=2,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,button=2,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 180
     },
     "build_stage=damaged,button=2,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,button=2,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270
     },
     "build_stage=damaged,button=2,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,button=2,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,button=2,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,button=2,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 270
     },
     "build_stage=damaged,button=2,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,button=2,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,button=2,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,button=2,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 270
     },
     "build_stage=damaged,button=2,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,button=2,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,button=2,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,button=2,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "y": 270
     },
     "build_stage=damaged,button=2,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,button=2,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,button=2,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_2_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,button=3,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90
     },
     "build_stage=damaged,button=3,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,button=3,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,button=3,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,button=3,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 90
     },
     "build_stage=damaged,button=3,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,button=3,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,button=3,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,button=3,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 90
     },
     "build_stage=damaged,button=3,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,button=3,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,button=3,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,button=3,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "y": 90
     },
     "build_stage=damaged,button=3,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,button=3,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,button=3,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,button=3,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged"
     },
     "build_stage=damaged,button=3,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 90
     },
     "build_stage=damaged,button=3,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 180
     },
     "build_stage=damaged,button=3,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "z": 270
     },
     "build_stage=damaged,button=3,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged"
     },
     "build_stage=damaged,button=3,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "z": 90
     },
     "build_stage=damaged,button=3,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "z": 180
     },
     "build_stage=damaged,button=3,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "z": 270
     },
     "build_stage=damaged,button=3,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180
     },
     "build_stage=damaged,button=3,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,button=3,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180
     },
     "build_stage=damaged,button=3,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,button=3,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "y": 180
     },
     "build_stage=damaged,button=3,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,button=3,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 180
     },
     "build_stage=damaged,button=3,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,button=3,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270
     },
     "build_stage=damaged,button=3,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,button=3,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,button=3,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,button=3,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 270
     },
     "build_stage=damaged,button=3,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,button=3,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,button=3,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,button=3,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "y": 270
     },
     "build_stage=damaged,button=3,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,button=3,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,button=3,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,button=3,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "y": 270
     },
     "build_stage=damaged,button=3,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,button=3,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,button=3,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_lit_3_damaged",
       "x": 270,
       "z": 270
     },
@@ -2617,874 +3001,1066 @@
       "z": 270
     },
     "build_stage=partial,button=0,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90
     },
     "build_stage=partial,button=0,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 90
     },
     "build_stage=partial,button=0,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 180
     },
     "build_stage=partial,button=0,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 270
     },
     "build_stage=partial,button=0,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90
     },
     "build_stage=partial,button=0,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 90
     },
     "build_stage=partial,button=0,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 180
     },
     "build_stage=partial,button=0,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 270
     },
     "build_stage=partial,button=0,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 90
     },
     "build_stage=partial,button=0,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 90
     },
     "build_stage=partial,button=0,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 270
     },
     "build_stage=partial,button=0,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 270
     },
     "build_stage=partial,button=0,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 90
     },
     "build_stage=partial,button=0,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 90
     },
     "build_stage=partial,button=0,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 270
     },
     "build_stage=partial,button=0,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 270
     },
     "build_stage=partial,button=0,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial"
     },
     "build_stage=partial,button=0,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 90
     },
     "build_stage=partial,button=0,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 180
     },
     "build_stage=partial,button=0,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 270
     },
     "build_stage=partial,button=0,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial"
     },
     "build_stage=partial,button=0,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 90
     },
     "build_stage=partial,button=0,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 180
     },
     "build_stage=partial,button=0,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 270
     },
     "build_stage=partial,button=0,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180
     },
     "build_stage=partial,button=0,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 270
     },
     "build_stage=partial,button=0,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180
     },
     "build_stage=partial,button=0,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 90
     },
     "build_stage=partial,button=0,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180
     },
     "build_stage=partial,button=0,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 270
     },
     "build_stage=partial,button=0,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180
     },
     "build_stage=partial,button=0,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 90
     },
     "build_stage=partial,button=0,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270
     },
     "build_stage=partial,button=0,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 270
     },
     "build_stage=partial,button=0,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 180
     },
     "build_stage=partial,button=0,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 90
     },
     "build_stage=partial,button=0,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270
     },
     "build_stage=partial,button=0,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 270
     },
     "build_stage=partial,button=0,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 180
     },
     "build_stage=partial,button=0,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 90
     },
     "build_stage=partial,button=0,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 270
     },
     "build_stage=partial,button=0,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 90
     },
     "build_stage=partial,button=0,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 90
     },
     "build_stage=partial,button=0,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 270
     },
     "build_stage=partial,button=0,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 270
     },
     "build_stage=partial,button=0,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 90
     },
     "build_stage=partial,button=0,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 90
     },
     "build_stage=partial,button=0,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 270
     },
     "build_stage=partial,button=1,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90
     },
     "build_stage=partial,button=1,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 90
     },
     "build_stage=partial,button=1,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 180
     },
     "build_stage=partial,button=1,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 270
     },
     "build_stage=partial,button=1,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90
     },
     "build_stage=partial,button=1,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 90
     },
     "build_stage=partial,button=1,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 180
     },
     "build_stage=partial,button=1,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 270
     },
     "build_stage=partial,button=1,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 90
     },
     "build_stage=partial,button=1,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 90
     },
     "build_stage=partial,button=1,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 270
     },
     "build_stage=partial,button=1,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 270
     },
     "build_stage=partial,button=1,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 90
     },
     "build_stage=partial,button=1,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 90
     },
     "build_stage=partial,button=1,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 270
     },
     "build_stage=partial,button=1,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 270
     },
     "build_stage=partial,button=1,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial"
     },
     "build_stage=partial,button=1,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 90
     },
     "build_stage=partial,button=1,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 180
     },
     "build_stage=partial,button=1,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 270
     },
     "build_stage=partial,button=1,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial"
     },
     "build_stage=partial,button=1,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 90
     },
     "build_stage=partial,button=1,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 180
     },
     "build_stage=partial,button=1,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 270
     },
     "build_stage=partial,button=1,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180
     },
     "build_stage=partial,button=1,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 270
     },
     "build_stage=partial,button=1,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180
     },
     "build_stage=partial,button=1,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 90
     },
     "build_stage=partial,button=1,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180
     },
     "build_stage=partial,button=1,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 270
     },
     "build_stage=partial,button=1,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180
     },
     "build_stage=partial,button=1,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 90
     },
     "build_stage=partial,button=1,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270
     },
     "build_stage=partial,button=1,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 270
     },
     "build_stage=partial,button=1,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 180
     },
     "build_stage=partial,button=1,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 90
     },
     "build_stage=partial,button=1,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270
     },
     "build_stage=partial,button=1,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 270
     },
     "build_stage=partial,button=1,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 180
     },
     "build_stage=partial,button=1,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 90
     },
     "build_stage=partial,button=1,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 270
     },
     "build_stage=partial,button=1,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 90
     },
     "build_stage=partial,button=1,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 90
     },
     "build_stage=partial,button=1,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 270
     },
     "build_stage=partial,button=1,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 270
     },
     "build_stage=partial,button=1,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 90
     },
     "build_stage=partial,button=1,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 90
     },
     "build_stage=partial,button=1,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 270
     },
     "build_stage=partial,button=2,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90
     },
     "build_stage=partial,button=2,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 90
     },
     "build_stage=partial,button=2,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 180
     },
     "build_stage=partial,button=2,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 270
     },
     "build_stage=partial,button=2,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90
     },
     "build_stage=partial,button=2,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 90
     },
     "build_stage=partial,button=2,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 180
     },
     "build_stage=partial,button=2,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 270
     },
     "build_stage=partial,button=2,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 90
     },
     "build_stage=partial,button=2,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 90
     },
     "build_stage=partial,button=2,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 270
     },
     "build_stage=partial,button=2,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 270
     },
     "build_stage=partial,button=2,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 90
     },
     "build_stage=partial,button=2,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 90
     },
     "build_stage=partial,button=2,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 270
     },
     "build_stage=partial,button=2,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 270
     },
     "build_stage=partial,button=2,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial"
     },
     "build_stage=partial,button=2,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 90
     },
     "build_stage=partial,button=2,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 180
     },
     "build_stage=partial,button=2,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 270
     },
     "build_stage=partial,button=2,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial"
     },
     "build_stage=partial,button=2,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 90
     },
     "build_stage=partial,button=2,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 180
     },
     "build_stage=partial,button=2,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 270
     },
     "build_stage=partial,button=2,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180
     },
     "build_stage=partial,button=2,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 270
     },
     "build_stage=partial,button=2,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180
     },
     "build_stage=partial,button=2,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 90
     },
     "build_stage=partial,button=2,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180
     },
     "build_stage=partial,button=2,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 270
     },
     "build_stage=partial,button=2,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180
     },
     "build_stage=partial,button=2,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 90
     },
     "build_stage=partial,button=2,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270
     },
     "build_stage=partial,button=2,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 270
     },
     "build_stage=partial,button=2,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 180
     },
     "build_stage=partial,button=2,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 90
     },
     "build_stage=partial,button=2,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270
     },
     "build_stage=partial,button=2,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 270
     },
     "build_stage=partial,button=2,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 180
     },
     "build_stage=partial,button=2,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 90
     },
     "build_stage=partial,button=2,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 270
     },
     "build_stage=partial,button=2,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 90
     },
     "build_stage=partial,button=2,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 90
     },
     "build_stage=partial,button=2,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 270
     },
     "build_stage=partial,button=2,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 270
     },
     "build_stage=partial,button=2,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 90
     },
     "build_stage=partial,button=2,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 90
     },
     "build_stage=partial,button=2,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 270
     },
     "build_stage=partial,button=3,facing=down,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90
     },
     "build_stage=partial,button=3,facing=down,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 90
     },
     "build_stage=partial,button=3,facing=down,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 180
     },
     "build_stage=partial,button=3,facing=down,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 270
     },
     "build_stage=partial,button=3,facing=down,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90
     },
     "build_stage=partial,button=3,facing=down,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 90
     },
     "build_stage=partial,button=3,facing=down,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 180
     },
     "build_stage=partial,button=3,facing=down,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "y": 270
     },
     "build_stage=partial,button=3,facing=east,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 90
     },
     "build_stage=partial,button=3,facing=east,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 90
     },
     "build_stage=partial,button=3,facing=east,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 270
     },
     "build_stage=partial,button=3,facing=east,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 270
     },
     "build_stage=partial,button=3,facing=east,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 90
     },
     "build_stage=partial,button=3,facing=east,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 90
     },
     "build_stage=partial,button=3,facing=east,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 270
     },
     "build_stage=partial,button=3,facing=east,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 270
     },
     "build_stage=partial,button=3,facing=north,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial"
     },
     "build_stage=partial,button=3,facing=north,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 90
     },
     "build_stage=partial,button=3,facing=north,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 180
     },
     "build_stage=partial,button=3,facing=north,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 270
     },
     "build_stage=partial,button=3,facing=north,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial"
     },
     "build_stage=partial,button=3,facing=north,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 90
     },
     "build_stage=partial,button=3,facing=north,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 180
     },
     "build_stage=partial,button=3,facing=north,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "z": 270
     },
     "build_stage=partial,button=3,facing=south,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180
     },
     "build_stage=partial,button=3,facing=south,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 270
     },
     "build_stage=partial,button=3,facing=south,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180
     },
     "build_stage=partial,button=3,facing=south,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 90
     },
     "build_stage=partial,button=3,facing=south,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180
     },
     "build_stage=partial,button=3,facing=south,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 270
     },
     "build_stage=partial,button=3,facing=south,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180
     },
     "build_stage=partial,button=3,facing=south,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 180,
       "z": 90
     },
     "build_stage=partial,button=3,facing=up,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270
     },
     "build_stage=partial,button=3,facing=up,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 270
     },
     "build_stage=partial,button=3,facing=up,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 180
     },
     "build_stage=partial,button=3,facing=up,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 90
     },
     "build_stage=partial,button=3,facing=up,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270
     },
     "build_stage=partial,button=3,facing=up,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 270
     },
     "build_stage=partial,button=3,facing=up,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 180
     },
     "build_stage=partial,button=3,facing=up,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "y": 90
     },
     "build_stage=partial,button=3,facing=west,pressed=false,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 270
     },
     "build_stage=partial,button=3,facing=west,pressed=false,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 90
     },
     "build_stage=partial,button=3,facing=west,pressed=false,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 90
     },
     "build_stage=partial,button=3,facing=west,pressed=false,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 270
     },
     "build_stage=partial,button=3,facing=west,pressed=true,roll=0": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "y": 270
     },
     "build_stage=partial,button=3,facing=west,pressed=true,roll=1": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 90,
       "z": 90
     },
     "build_stage=partial,button=3,facing=west,pressed=true,roll=2": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 180,
       "y": 90
     },
     "build_stage=partial,button=3,facing=west,pressed=true,roll=3": {
-      "model": "spacecraft:block/button_panel_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/button_panel_000_partial",
       "x": 270,
       "z": 270
     }

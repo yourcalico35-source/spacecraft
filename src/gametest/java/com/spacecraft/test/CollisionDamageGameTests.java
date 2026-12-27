@@ -860,7 +860,7 @@ public class CollisionDamageGameTests {
 	// --- Revue : poussée continue, obstacles immobiles, rotation, éperonnage --------------------------------
 
 	/** Poussée de test (émule des propulseurs) : force monde par vaisseau, borne d'accélération déclarée, tient éveillé. */
-	private static final Map<ShipEntity, Vector3d> THRUST = new WeakHashMap<>();
+	static final Map<ShipEntity, Vector3d> THRUST = new WeakHashMap<>();
 
 	static {
 		ShipForces.register(new ShipForceProvider() {

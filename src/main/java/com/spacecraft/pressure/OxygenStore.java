@@ -9,7 +9,7 @@ public interface OxygenStore {
 	/** Aucun enregistrement en cours de jeu (vaisseau). */
 	OxygenStore NONE = new OxygenStore() {
 		@Override
-		public void write(long seed, double litres) {
+		public void write(long seed, double litres, boolean old) {
 		}
 
 		@Override
@@ -17,7 +17,8 @@ public interface OxygenStore {
 		}
 	};
 
-	void write(long seed, double litres);
+	/** @param old O2 d'avant la 0.4.0, encore à partager ({@code RoomManager#putDeposit(long, double, boolean)}) */
+	void write(long seed, double litres, boolean old);
 
 	void erase(long seed);
 }

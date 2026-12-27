@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "spacecraft:block/projector_front_active",
-    "side": "spacecraft:block/projector_side",
-    "top": "spacecraft:block/projector_top"
-  }
-}

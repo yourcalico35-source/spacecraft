@@ -30,17 +30,20 @@ import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Barre d'outils des sièges de commande (poste et siège de pilotage, P9_DESIGN §6.9) côté serveur, à bord d'un vaisseau
+ * Barres d'outils des sièges de commande (poste et siège de pilotage, P9_DESIGN §6.9) côté serveur, à bord d'un vaisseau
  * comme sur une grille du monde ({@link SeatSession}) :
  * <ul>
  *   <li>{@link #onTrigger} : touche 1 à 9 d'un joueur assis ({@link ToolbarTriggerPayload}), validée — joueur vivant assis à
- *       ce siège de cette monture, emplacement de 0 à 8, {@link LogicSettings#toolbarPerSecond} par seconde, droit d'occuper le
- *       poste ({@link SeatRights#mayOccupy} : équipage ou opérateur, 2026-12-05) — puis exécutée pour lui
+ *       ce siège de cette monture, barre de 0 à 5, emplacement de 0 à 8, {@link LogicSettings#toolbarPerSecond} par seconde, droit
+ *       d'occuper le poste ({@link SeatRights#mayOccupy} : équipage ou opérateur, 2026-12-05) — puis exécutée pour lui
  *       ({@link ActionService#perform} dans la construction du siège, ou bascule de l'équipement pour {@value EquipService#EQUIP}),
  *       avec ses propres droits, comme au terminal ;</li>
- *   <li>diffusion ({@link SeatToolbarPayload}) au joueur assis : à l'assise, à chaque changement de la barre ou de
- *       l'équipement, et chaque seconde si l'affichage a changé (noms, cibles absentes) ; barre vanilla rendue en se levant.</li>
+ *   <li>diffusion ({@link SeatToolbarPayload}) au joueur assis : les six barres à l'assise, puis celles qui changent, à chaque
+ *       changement d'une barre ou de l'équipement, et chaque seconde si l'affichage a changé (noms, cibles absentes) ; barre vanilla
+ *       rendue en se levant.</li>
  * </ul>
+ * La barre affichée est l'affaire du client (Ctrl + chiffre) : le serveur ne la connaît pas, le déclenchement la nomme. Il dit
+ * seulement au client quand le joueur a changé de siège sans se lever ({@link #onReseated}), pour qu'il garde sa barre.
  * Thread du serveur.
  */
 public final class ToolbarService {
@@ -65,6 +68,11 @@ public final class ToolbarService {
 		int version;
 		@Nullable SeatToolbarPayload sent;
 		long built;
+		/** Ces barres sont celles d'un drone commandé à distance. */
+		boolean remote;
+		/** Vaisseau et poste où le joueur vient d'être rassis d'office, jusqu'à la diffusion suivante (−1 : aucun). */
+		int reseatedOn = -1;
+		BlockPos reseatedAt = BlockPos.ZERO;
 	}
 
 	private static final Map<UUID, Sync> SYNC = new HashMap<>();
@@ -87,7 +95,7 @@ public final class ToolbarService {
 			|| !SeatSession.isSeatedAt(player, payload.seat())) {
 			return new Trigger(Outcome.NOT_SEATED, null);
 		}
-		if (payload.slot() < 0 || payload.slot() >= ActionList.SIZE) {
+		if (payload.bar() < 0 || payload.bar() >= CockpitBlockEntity.BARS || payload.slot() < 0 || payload.slot() >= ActionList.SIZE) {
 			return new Trigger(Outcome.BAD_SLOT, null);
 		}
 		if (!RateLimits.tryConsume(player, RateLimits.Channel.TOOLBAR, LogicSettings.toolbarPerSecond)) {
@@ -103,7 +111,7 @@ public final class ToolbarService {
 		}
 		CockpitBlockEntity cockpit = session.cockpit();
 		GridContext context = session.context();
-		ActionSlot slot = cockpit.toolbar().get(payload.slot()).orElse(null);
+		ActionSlot slot = cockpit.actionList(payload.bar()).get(payload.slot()).orElse(null);
 		if (slot == null) {
 			return new Trigger(Outcome.EMPTY, null);
 		}
@@ -112,11 +120,12 @@ public final class ToolbarService {
 		long told = ActionService.refusalsTold;
 		try {
 			result = slot.actionId().equals(EquipService.EQUIP)
-				? EquipService.toggle(context, cockpit, payload.slot(), slot, new TargetRights(agent, player.level()))
+				? EquipService.toggle(context, cockpit, CockpitBlockEntity.slotId(payload.bar(), payload.slot()), slot,
+					new TargetRights(agent, player.level()))
 				: ActionService.perform(context, agent, slot);
 		} catch (RuntimeException e) {
 			// Audit 6.B5 : journalisée, sans déconnecter le joueur.
-			ActionService.failure(player.level(), "barre d'outils, emplacement " + (payload.slot() + 1), e);
+			ActionService.failure(player.level(), "barre d'outils " + (payload.bar() + 1) + ", emplacement " + (payload.slot() + 1), e);
 			result = ActionService.Result.REFUSED;
 		}
 		// Un refus déjà dit précisément par la cible (point tapé illisible, revue finale, M-4) n'a pas d'avertissement générique.
@@ -145,7 +154,21 @@ public final class ToolbarService {
 		}
 	}
 
-	/** Envoie la barre du siège au joueur si elle a changé (ou la retire s'il ne l'est plus). */
+	/**
+	 * Le joueur vient d'être rassis d'office au siège {@code seat} du vaisseau {@code vehicleId}, sans s'être levé
+	 * ({@link ShipEntity#reseatAfterTransit}) : le client gardera sa barre affichée. L'indice part avec la diffusion suivante, dans le
+	 * même tick, si le joueur est encore à ce siège, et ne sert qu'une fois. Rien pour le corps d'un pilote de drone : rendu à son
+	 * poste, il en reprend les commandes comme en s'asseyant.
+	 */
+	public static void onReseated(ServerPlayer player, int vehicleId, BlockPos seat) {
+		Sync sync = SYNC.get(player.getUUID());
+		if (sync != null && !sync.remote) {
+			sync.reseatedOn = vehicleId;
+			sync.reseatedAt = seat.immutable();
+		}
+	}
+
+	/** Envoie au joueur les barres de son siège qui ont changé (ou les retire s'il n'est plus assis). */
 	static void sync(ServerPlayer player, long tick) {
 		Sync sync = SYNC.get(player.getUUID());
 		SeatSession session = player.getVehicle() == null && !RemoteSessions.hasSession(player) ? null : SeatSession.of(player);
@@ -159,6 +182,11 @@ public final class ToolbarService {
 		CockpitBlockEntity cockpit = session.cockpit();
 		int vehicleId = session.vehicle().getId();
 		BlockPos seat = session.seat();
+		boolean reseated = false;
+		if (sync != null) {
+			reseated = !session.remote() && sync.reseatedOn == vehicleId && sync.reseatedAt.equals(seat);
+			sync.reseatedOn = -1;
+		}
 		boolean changed = sync == null || sync.vehicleId != vehicleId || !sync.seat.equals(seat) || sync.cockpit != cockpit
 			|| sync.version != cockpit.version();
 		if (!changed && tick - sync.built < REFRESH_TICKS && tick >= sync.built) {
@@ -170,7 +198,8 @@ public final class ToolbarService {
 		}
 		SeatToolbarPayload payload = payloadFor(player, session);
 		if (changed || !payload.equals(sync.sent)) {
-			send(player, payload);
+			SeatToolbarPayload changes = payload.changesSince(sync.sent);
+			send(player, reseated ? changes.asReseated() : changes);
 		}
 		sync.vehicleId = vehicleId;
 		sync.seat = seat;
@@ -178,6 +207,7 @@ public final class ToolbarService {
 		sync.version = cockpit.version();
 		sync.sent = payload;
 		sync.built = tick;
+		sync.remote = session.remote();
 	}
 
 	private static void send(ServerPlayer player, SeatToolbarPayload payload) {
@@ -186,13 +216,13 @@ public final class ToolbarService {
 		}
 	}
 
-	/** Contenu affiché de la barre du poste d'un vaisseau (tests). */
+	/** Contenu affiché des barres du poste d'un vaisseau (tests). */
 	public static SeatToolbarPayload payload(ShipEntity ship, CockpitBlockEntity cockpit) {
 		return payload(ship.getId(), ship.gridContext(), cockpit, null);
 	}
 
 	/**
-	 * Contenu affiché de la barre du siège occupé par {@code player}. Sur une grille du monde, comme au terminal (revue finale,
+	 * Contenu affiché des barres du siège occupé par {@code player}. Sur une grille du monde, comme au terminal (revue finale,
 	 * B1) : une cible que le joueur ne peut pas commander s'affiche absente et sans nom (rien de la base d'autrui ne fuit par la
 	 * barre d'un siège posé chez lui) ; à bord, la barre du poste montre tout (équipage, droits du propriétaire du poste).
 	 */
@@ -202,17 +232,19 @@ public final class ToolbarService {
 	}
 
 	/**
-	 * Contenu affiché de la barre du siège {@code cockpit} de la grille {@code context}, monté par {@code vehicleId} ;
+	 * Contenu affiché des six barres du siège {@code cockpit} de la grille {@code context}, monté par {@code vehicleId} ;
 	 * {@code rights} : droits du spectateur (les cibles qu'il ne peut pas commander s'affichent absentes, sans nom), null : tout.
 	 */
 	public static SeatToolbarPayload payload(int vehicleId, @Nullable GridContext context, CockpitBlockEntity cockpit, @Nullable TargetRights rights) {
 		Construct construct = context == null ? null : ConstructResolver.resolve(context);
 		Item seatIcon = cockpit.getBlockState().getBlock().asItem();
-		List<SeatToolbarPayload.Slot> slots = new ArrayList<>(ActionList.SIZE);
-		for (int i = 0; i < ActionList.SIZE; i++) {
-			slots.add(describe(construct, cockpit.toolbar().get(i), seatIcon, rights));
+		List<SeatToolbarPayload.Bar> bars = new ArrayList<>(CockpitBlockEntity.BARS);
+		for (int bar = 0; bar < CockpitBlockEntity.BARS; bar++) {
+			List<SeatToolbarPayload.Slot> slots = cockpit.actionList(bar).slots().stream()
+				.map(slot -> describe(construct, slot, seatIcon, rights)).toList();
+			bars.add(new SeatToolbarPayload.Bar(bar, slots));
 		}
-		return new SeatToolbarPayload(vehicleId, cockpit.gridPos(), slots, cockpit.seatControl().equipped());
+		return new SeatToolbarPayload(vehicleId, cockpit.gridPos(), bars, cockpit.seatControl().equipped());
 	}
 
 	private static SeatToolbarPayload.Slot describe(@Nullable Construct construct, Optional<ActionSlot> optional, Item seatIcon,

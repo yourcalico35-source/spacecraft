@@ -94,7 +94,7 @@ public class StationPowerGameTests {
 	}
 
 	/** Tête prête : groupe formé (énergie partagée). */
-	private static ShipEntity formed(GameTestHelper helper, JointBaseBlockEntity base) {
+	static ShipEntity formed(GameTestHelper helper, JointBaseBlockEntity base) {
 		ShipEntity head = JointTests.head(helper, base);
 		helper.assertTrue(head != null && JointTests.clusterJoint(head) != null, "groupe formé");
 		return head;
@@ -293,7 +293,7 @@ public class StationPowerGameTests {
 	// --- Partie pas chargée --------------------------------------------------------------------------------------
 
 	/** Étape qui rend tout ({@code cleanup}) si elle échoue. */
-	private static Runnable guarded(Runnable step, Runnable cleanup) {
+	static Runnable guarded(Runnable step, Runnable cleanup) {
 		return () -> {
 			try {
 				step.run();
@@ -305,7 +305,7 @@ public class StationPowerGameTests {
 	}
 
 	/** Décharge le vaisseau : le registre le place dans un chunk non chargé (il reste attendu, pas perdu). Rend sa sauvegarde. */
-	private static CompoundTag unload(GameTestHelper helper, ShipEntity ship) {
+	static CompoundTag unload(GameTestHelper helper, ShipEntity ship) {
 		CompoundTag saved = DockingGameTests.save(helper, ship);
 		ship.remove(Entity.RemovalReason.UNLOADED_TO_CHUNK);
 		register(helper, helper.getLevel(), saved);

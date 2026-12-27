@@ -1,7 +1,7 @@
 package com.spacecraft.client;
 
 import com.spacecraft.content.block.power.BatteryBlock;
-import com.spacecraft.content.block.power.SolarPanelBlock;
+import com.spacecraft.content.block.power.SolarPanel;
 import com.spacecraft.core.PowerFormat;
 import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.registry.ModDataComponents;
@@ -41,7 +41,7 @@ public final class ItemTooltips {
 				PowerFormat.percent(stored / capacity)).withStyle(stored > 0 ? ChatFormatting.GOLD : ChatFormatting.GRAY));
 			extra.add(Component.translatable("tooltip.spacecraft.battery.limits", PowerFormat.megawatts(definition.maxInputMW()),
 				PowerFormat.megawatts(definition.maxOutputMW())).withStyle(ChatFormatting.DARK_GRAY));
-		} else if (blockItem.getBlock() instanceof SolarPanelBlock panel) {
+		} else if (blockItem.getBlock() instanceof SolarPanel panel) {
 			extra.add(Component.translatable("tooltip.spacecraft.solar_panel.output", PowerFormat.megawatts(panel.definition().maxOutputMW()))
 				.withStyle(ChatFormatting.GRAY));
 		}

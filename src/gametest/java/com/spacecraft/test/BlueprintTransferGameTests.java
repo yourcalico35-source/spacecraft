@@ -44,6 +44,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -514,7 +515,8 @@ public class BlueprintTransferGameTests {
 	/**
 	 * Quota du joueur abaissé à 2 : le troisième envoi retire son plan le moins récemment utilisé et le joueur l'apprend par son nom ;
 	 * l'objet de ce plan donne « n'est plus sur le serveur, renvoyez-le », l'hôte garde « introuvable » ; la copie déjà chargée dans un
-	 * projecteur reste. Plafond du monde atteint : refus sans rien retirer, vierge gardé.
+	 * projecteur reste. Plafond du monde atteint : refus sans rien retirer, vierge gardé ; si les plans du dépôt ne servent plus, ils
+	 * laissent leur place, et le joueur lit cette raison pour les siens, pas celle de son quota.
 	 */
 	@GameTest(environment = QUOTA, maxTicks = 120)
 	public void repositoryQuotasWarnAndRefuse(GameTestHelper helper) {
@@ -527,7 +529,7 @@ public class BlueprintTransferGameTests {
 		List<BlueprintData> plans = List.of(linePlan("Ancien " + suffix(), 1), linePlan("Moyen " + suffix(), 2), linePlan("Récent " + suffix(), 3));
 		UUID oldest = BlueprintIds.uploadId(player.getUUID(), bytes(plans.getFirst()));
 		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.BLUEPRINT, 4));
-		List<CompletableFuture<BlueprintTransfer.Outcome>> sent = pending(4);
+		List<CompletableFuture<BlueprintTransfer.Outcome>> sent = pending(5);
 		var sequence = helper.startSequence();
 		for (int i = 0; i < plans.size(); i++) {
 			int index = i;
@@ -578,6 +580,21 @@ public class BlueprintTransferGameTests {
 			helper.assertValueEqual(repository(helper).size(), BlueprintSettings.uploadsPerWorld, "rien retiré");
 			helper.assertTrue(BlueprintItem.isBlank(late.player.getMainHandItem()), "vierge gardé");
 			helper.assertTrue(said(late, "message.spacecraft.blueprint.upload.world_full"), "message");
+
+			// Même plafond, plans devenus « inutilisés » : tous partent, dont les deux du joueur, qui n'est pas à son quota.
+			BlueprintSettings.uploadIdleDays = 0;
+			BlueprintSettings.uploadsPerPlayer = 3;
+			BlueprintSettings.uploadsPerWorld = 1;
+			RateLimits.forget(player);
+			probe.reset();
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.BLUEPRINT));
+			sent.set(4, upload(player, MAIN, bytes(linePlan("Dernier " + suffix(), 1))));
+		}).thenWaitUntil(() -> helper.assertTrue(sent.get(4).isDone(), "dernier envoi traité")).thenExecute(() -> {
+			helper.assertValueEqual(sent.get(4).join(), BlueprintTransfer.Outcome.WRITTEN, "envoi à la place des plans inutilisés");
+			List<Object> names = probe.chatMessages("message.spacecraft.blueprint.upload.purged_idle").stream()
+				.map(received -> ((TranslatableContents) ((ClientboundSystemChatPacket) received.packet()).content().getContents()).getArgs()[0]).toList();
+			helper.assertValueEqual(names, List.<Object>of(plans.get(1).name(), plans.get(2).name()), "plans inutilisés annoncés");
+			helper.assertTrue(probe.chatMessages("message.spacecraft.blueprint.upload.purged").isEmpty(), "raison du quota donnée à tort");
 			remove(helper, probe);
 			remove(helper, late);
 		}).thenSucceed();
@@ -711,6 +728,51 @@ public class BlueprintTransferGameTests {
 				helper.assertTrue(projector.plan() == loaded, "plan du projecteur intact");
 				remove(helper, probe);
 				library.delete(data.id());
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Auteur d'un plan envoyé (audit de sécurité de la 0.3.0) : l'envoyeur, connu du serveur, quoi que dise le fichier ; nom et auteur sans
+	 * mise en forme ni saut de ligne. Vers un objet (dépôt relu sur le disque) comme vers un projecteur.
+	 */
+	@GameTest(maxTicks = 60)
+	public void uploadIsSignedByTheSender(GameTestHelper helper) {
+		PacketProbe probe = remote(helper, "signe", new BlockPos(2, 1, 4));
+		ServerPlayer player = probe.player;
+		UUID claimed = UUID.randomUUID();
+		String name = "Signé " + suffix();
+		CompoundTag forged = tagOf(linePlan(name, 2));
+		forged.putString("name", "§l" + name + "\n\u2028");
+		forged.putString("author_name", "§4Administrateur\n");
+		forged.store("author", UUIDUtil.CODEC, claimed);
+		byte[] bytes = compress(forged);
+		UUID expected = BlueprintIds.uploadId(player.getUUID(), bytes);
+		ProjectorBlockEntity projector = worldProjector(helper, new BlockPos(2, 1, 2));
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.BLUEPRINT));
+		CompletableFuture<BlueprintTransfer.Outcome> stored = upload(player, MAIN, bytes);
+		List<CompletableFuture<BlueprintTransfer.Outcome>> loaded = pending(1);
+		helper.startSequence()
+			.thenWaitUntil(() -> helper.assertTrue(stored.isDone(), "envoi traité"))
+			.thenExecute(() -> {
+				helper.assertValueEqual(stored.join(), BlueprintTransfer.Outcome.WRITTEN, "issue");
+				repository(helper).clearCache();
+				BlueprintData plan = repository(helper).load(expected).orElseThrow(() -> helper.assertionException("plan absent du dépôt"));
+				helper.assertValueEqual(plan.author(), player.getUUID(), "auteur au dépôt");
+				helper.assertValueEqual(plan.authorName(), player.getScoreboardName(), "nom de l'auteur au dépôt");
+				helper.assertValueEqual(plan.name(), "l" + name, "nom du plan sans mise en forme");
+				BlueprintRef ref = BlueprintItem.ref(player.getMainHandItem());
+				helper.assertTrue(ref != null && ref.name().equals("l" + name), "nom écrit sur l'objet : " + ref);
+				player.openMenu(projector);
+				RateLimits.forget(player);
+				loaded.set(0, upload(player, new BlueprintUploadPayload.Target.Projector(player.containerMenu.containerId), bytes));
+			})
+			.thenWaitUntil(() -> helper.assertTrue(loaded.get(0) != null && loaded.get(0).isDone(), "envoi traité"))
+			.thenExecute(() -> {
+				helper.assertValueEqual(loaded.get(0).join(), BlueprintTransfer.Outcome.LOADED, "projecteur");
+				helper.assertTrue(projector.plan() != null && player.getUUID().equals(projector.plan().author())
+					&& projector.plan().authorName().equals(player.getScoreboardName()), "auteur dans le projecteur");
+				remove(helper, probe);
 			})
 			.thenSucceed();
 	}

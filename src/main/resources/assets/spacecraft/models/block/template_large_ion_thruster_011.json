@@ -1,984 +1,524 @@
 {
 	"__comment": "Gabarit de la case 011 de large_ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_ion_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#shell"
+		"particle": "#coque"
 	},
 	"elements": [
 		{
-			"name": "coque F, haut ouest B [011]",
+			"name": "nacelle, avant, flanc 2 [011]",
 			"from": [
-				8.096,
-				11.93,
-				1.5
+				0.6,
+				0,
+				1.51
 			],
 			"to": [
-				13.559,
-				13.93,
-				15.5
+				16,
+				5,
+				1.5105
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						11,
+						15.4,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "nacelle, avant, A haut ouest [011]",
+			"from": [
+				6.722,
+				2.8,
+				1.52
+			],
+			"to": [
+				16.278,
+				13.6,
+				1.5205
 			],
 			"rotation": {
 				"origin": [
-					10.828,
-					13.95,
-					1.5
+					11.5,
+					13.6,
+					1.52
 				],
 				"axis": "z",
-				"angle": 12.8301
+				"angle": 19.5731
 			},
 			"faces": {
 				"north": {
 					"uv": [
 						0,
-						14,
-						5.463,
-						16
-					],
-					"texture": "#plate"
-				},
-				"south": {
-					"uv": [
 						0,
-						14,
-						5.463,
-						16
+						9.556,
+						10.8
 					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						5.8,
-						0,
-						11.263,
-						14
-					],
-					"texture": "#plate"
-				},
-				"down": {
-					"uv": [
-						5.8,
-						0,
-						11.263,
-						14
-					],
-					"texture": "#plate"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "coque F, haut ouest C [011]",
+			"name": "nacelle, avant, B haut ouest [011]",
 			"from": [
-				3.831,
-				10.225,
-				1.5
+				-0.9444,
+				-2.3,
+				1.53
 			],
 			"to": [
-				8.483,
-				12.225,
-				15.5
+				8.5444,
+				8.5,
+				1.5305
 			],
 			"rotation": {
 				"origin": [
-					6.157,
-					12.225,
-					1.5
+					3.8,
+					8.5,
+					1.53
 				],
 				"axis": "z",
-				"angle": 28.926
+				"angle": 47.5638
 			},
 			"faces": {
 				"north": {
 					"uv": [
+						6.5112,
 						0,
-						14,
-						4.652,
-						16
+						16,
+						10.8
 					],
-					"texture": "#plate"
-				},
-				"south": {
-					"uv": [
-						0,
-						14,
-						4.652,
-						16
-					],
-					"texture": "#plate"
-				},
-				"east": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate"
-				},
-				"west": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate"
-				},
-				"up": {
-					"uv": [
-						11.3,
-						0,
-						15.952,
-						14
-					],
-					"texture": "#plate"
-				},
-				"down": {
-					"uv": [
-						11.3,
-						0,
-						15.952,
-						14
-					],
-					"texture": "#plate"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "coque F, haut ouest D [011]",
+			"name": "tronçon avant, facette A haut ouest [011]",
 			"from": [
-				0.721,
-				7.505,
+				6.722,
+				13.5995,
 				1.5
 			],
 			"to": [
-				4.887,
-				9.505,
-				15.5
+				16.278,
+				13.6,
+				16
 			],
 			"rotation": {
 				"origin": [
-					2.804,
-					9.525,
+					11.5,
+					13.6,
 					1.5
 				],
 				"axis": "z",
-				"angle": 50.0926
+				"angle": 19.5731
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						4.166,
-						16
-					],
-					"texture": "#plate_side"
-				},
-				"south": {
-					"uv": [
-						0,
-						14,
-						4.166,
-						16
-					],
-					"texture": "#plate_side"
-				},
 				"up": {
 					"uv": [
+						3.222,
 						0,
-						0,
-						4.166,
-						14
+						12.778,
+						14.5
 					],
-					"texture": "#plate_side"
-				},
-				"down": {
-					"uv": [
-						0,
-						0,
-						4.166,
-						14
-					],
-					"texture": "#plate_side"
+					"texture": "#dessus"
 				}
 			}
 		},
 		{
-			"name": "coque F, haut ouest E [011]",
+			"name": "tronçon avant, facette B haut ouest [011]",
 			"from": [
-				-1.31,
-				4,
+				-0.9444,
+				8.4995,
 				1.5
 			],
 			"to": [
-				2.847,
-				6,
-				15.5
+				8.5444,
+				8.5,
+				16
 			],
 			"rotation": {
 				"origin": [
-					0.769,
-					6,
+					3.8,
+					8.5,
 					1.5
 				],
 				"axis": "z",
-				"angle": 69.7731
+				"angle": 47.5638
 			},
 			"faces": {
-				"north": {
-					"uv": [
-						0,
-						14,
-						4.157,
-						16
-					],
-					"texture": "#plate_side"
-				},
-				"south": {
-					"uv": [
-						0,
-						14,
-						4.157,
-						16
-					],
-					"texture": "#plate_side"
-				},
-				"east": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate_side"
-				},
-				"west": {
-					"uv": [
-						0,
-						14,
-						14,
-						16
-					],
-					"texture": "#plate_side"
-				},
 				"up": {
 					"uv": [
-						4.25,
+						0.1306,
 						0,
-						8.407,
-						14
+						9.6194,
+						14.5
 					],
-					"texture": "#plate_side"
-				},
-				"down": {
-					"uv": [
-						4.25,
-						0,
-						8.407,
-						14
-					],
-					"texture": "#plate_side"
+					"texture": "#coque"
 				}
 			}
 		},
 		{
-			"name": "coque F, fond du renfoncement ouest [011]",
+			"name": "marche avant, A haut ouest [011]",
 			"from": [
-				2.5,
+				6.722,
+				12.2,
+				15.9795
+			],
+			"to": [
+				16.278,
+				13.6,
+				15.98
+			],
+			"rotation": {
+				"origin": [
+					11.5,
+					13.6,
+					15.9795
+				],
+				"axis": "z",
+				"angle": 19.5731
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6.444,
+						0,
+						16,
+						1.4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "marche avant, B haut ouest [011]",
+			"from": [
+				-0.9444,
+				7.1,
+				15.9695
+			],
+			"to": [
+				8.5444,
+				8.5,
+				15.97
+			],
+			"rotation": {
+				"origin": [
+					3.8,
+					8.5,
+					15.9695
+				],
+				"axis": "z",
+				"angle": 47.5638
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						9.4888,
+						1.4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "raie avant, B haut ouest [011]",
+			"from": [
+				1.4787,
+				6.4204,
+				1.3
+			],
+			"to": [
+				8.4829,
+				7.4204,
+				1.3005
+			],
+			"rotation": {
+				"origin": [
+					4.9808,
+					7.4204,
+					1.3
+				],
+				"axis": "z",
+				"angle": 47.5638
+			},
+			"light_emission": 12,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						7.9979,
+						11.5,
+						15.0021,
+						12.5
+					],
+					"texture": "#emission"
+				}
+			}
+		},
+		{
+			"name": "niche, fond 2 [011]",
+			"from": [
+				4.5,
 				0,
 				1.5
+			],
+			"to": [
+				4.5005,
+				5,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						1.5,
+						11,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche, bout avant 2 [011]",
+			"from": [
+				0.6,
+				0,
+				1.51
 			],
 			"to": [
 				4.5,
 				5,
-				15.5
+				1.5105
 			],
 			"faces": {
-				"north": {
-					"uv": [
-						11.5,
-						11,
-						13.5,
-						16
-					],
-					"texture": "#dark"
-				},
-				"east": {
-					"uv": [
-						0.5,
-						11,
-						14.5,
-						16
-					],
-					"texture": "#dark"
-				},
-				"west": {
-					"uv": [
-						1.5,
-						11,
-						15.5,
-						16
-					],
-					"texture": "#dark"
-				},
-				"up": {
-					"uv": [
-						2.5,
-						1.5,
-						4.5,
-						15.5
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "coque M, fond du renfoncement ouest [011]",
-			"from": [
-				2.5,
-				0,
-				15.5
-			],
-			"to": [
-				4.5,
-				3.878,
-				16
-			],
-			"faces": {
-				"west": {
-					"uv": [
-						15.5,
-						12.122,
-						16,
-						16
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "cloison avant [011]",
-			"from": [
-				2.5,
-				0,
-				1.75
-			],
-			"to": [
-				9.5,
-				4.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						6.5,
-						11.5,
-						13.5,
-						16
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "cloison avant [011]",
-			"from": [
-				2.5,
-				4.5,
-				1.75
-			],
-			"to": [
-				10.5,
-				5.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						5.5,
-						10.5,
-						13.5,
-						11.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "cloison avant [011]",
-			"from": [
-				1.5,
-				5.5,
-				1.75
-			],
-			"to": [
-				10.5,
-				6.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						5.5,
-						9.5,
-						14.5,
-						10.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "cloison avant [011]",
-			"from": [
-				1.5,
-				6.5,
-				1.75
-			],
-			"to": [
-				11.5,
-				7.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						4.5,
-						8.5,
-						14.5,
-						9.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "cloison avant [011]",
-			"from": [
-				2.5,
-				7.5,
-				1.75
-			],
-			"to": [
-				11.5,
-				8.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						4.5,
-						7.5,
-						13.5,
-						8.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "cloison avant [011]",
-			"from": [
-				3.5,
-				8.5,
-				1.75
-			],
-			"to": [
-				12.5,
-				9.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						3.5,
-						6.5,
-						12.5,
-						7.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "cloison avant [011]",
-			"from": [
-				4.5,
-				9.5,
-				1.75
-			],
-			"to": [
-				13.5,
-				10.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						2.5,
-						5.5,
-						11.5,
-						6.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "cloison avant [011]",
-			"from": [
-				5.5,
-				10.5,
-				1.75
-			],
-			"to": [
-				14.5,
-				11.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1.5,
-						4.5,
-						10.5,
-						5.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "cloison avant [011]",
-			"from": [
-				7.5,
-				11.5,
-				1.75
-			],
-			"to": [
-				15.5,
-				12.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0.5,
-						3.5,
-						8.5,
-						4.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "cloison avant [011]",
-			"from": [
-				10.5,
-				12.5,
-				1.75
-			],
-			"to": [
-				16,
-				13.5,
-				2.5
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						2.5,
-						5.5,
-						3.5
-					],
-					"texture": "#shell"
-				}
-			}
-		},
-		{
-			"name": "voyant de facette haut ouest [011]",
-			"from": [
-				5.407,
-				12.225,
-				3
-			],
-			"to": [
-				6.907,
-				12.575,
-				4.5
-			],
-			"rotation": {
-				"origin": [
-					6.157,
-					12.225,
-					1.5
-				],
-				"axis": "z",
-				"angle": 28.926
-			},
-			"light_emission": 7,
-			"faces": {
-				"north": {
-					"uv": [
-						0,
-						0,
-						1.5,
-						0.35
-					],
-					"texture": "#light"
-				},
 				"south": {
 					"uv": [
-						0,
-						0,
-						1.5,
-						0.35
+						0.6,
+						11,
+						4.5,
+						16
 					],
-					"texture": "#light"
-				},
-				"east": {
-					"uv": [
-						0,
-						0,
-						1.5,
-						0.35
-					],
-					"texture": "#light"
-				},
-				"west": {
-					"uv": [
-						0,
-						0,
-						1.5,
-						0.35
-					],
-					"texture": "#light"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						1.5,
-						1.5
-					],
-					"texture": "#light"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "conduite ouest haute, z 20 [011]",
-			"from": [
-				1,
-				1,
-				3.5
-			],
-			"to": [
-				2.5,
-				2.5,
-				16
-			],
-			"faces": {
-				"west": {
-					"uv": [
-						0,
-						0,
-						12.5,
-						1.5
-					],
-					"texture": "#pipe"
-				},
-				"up": {
-					"uv": [
-						0,
-						2,
-						1.5,
-						14.5
-					],
-					"texture": "#pipe"
-				},
-				"down": {
-					"uv": [
-						0,
-						2,
-						1.5,
-						14.5
-					],
-					"texture": "#pipe"
-				}
-			}
-		},
-		{
-			"name": "raccord avant ouest [011]",
+			"name": "niche, rive avant [4.1] 2 [011]",
 			"from": [
 				0.6,
-				0,
-				2.5
+				4.1,
+				1.51
 			],
 			"to": [
-				2.5,
-				3.25,
+				4.6,
+				5,
+				15.95
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0.6,
+						11,
+						4.6,
+						11.9
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						10.9,
+						14.44
+					],
+					"texture": "#coque",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						10,
+						0,
+						14,
+						14.44
+					],
+					"texture": "#coque"
+				}
+			}
+		},
+		{
+			"name": "conduite [1.6] 2 [011]",
+			"from": [
+				1.8,
+				1.6,
+				1.6
+			],
+			"to": [
+				3.8,
+				3.6,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						1.6,
+						12.4,
+						16,
+						14.4
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						1.8,
+						1.6,
+						3.8,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						1.8,
+						0,
+						3.8,
+						14.4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche, lumière [17.6] 2 [011]",
+			"from": [
+				4.25,
+				0,
+				1.6
+			],
+			"to": [
+				4.2505,
+				0.5,
+				16
+			],
+			"light_emission": 12,
+			"shade": false,
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						15,
+						14.4,
+						15.5
+					],
+					"texture": "#emission"
+				}
+			}
+		},
+		{
+			"name": "collier [20] 2 [011]",
+			"from": [
+				1.1,
+				0,
 				4
 			],
+			"to": [
+				4.5,
+				4.05,
+				6.2
+			],
 			"faces": {
 				"north": {
 					"uv": [
-						13.5,
-						12.75,
-						15.4,
+						11.5,
+						11.95,
+						14.9,
 						16
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"south": {
 					"uv": [
-						0.6,
-						12.75,
-						2.5,
+						1.1,
+						11.95,
+						4.5,
 						16
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"west": {
 					"uv": [
-						2.5,
-						12.75,
 						4,
+						11.95,
+						6.2,
 						16
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"up": {
 					"uv": [
-						0.6,
-						2.5,
-						2.5,
-						4
+						1.1,
+						4,
+						4.5,
+						6.2
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "collier de conduite ouest z 25 [011]",
+			"name": "collier [29] 2 [011]",
 			"from": [
-				0.7,
+				1.1,
 				0,
-				9
+				13
 			],
 			"to": [
-				2.5,
-				2.8,
-				10
+				4.5,
+				4.05,
+				15.2
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						13.5,
-						13.2,
-						15.3,
+						11.5,
+						11.95,
+						14.9,
 						16
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"south": {
 					"uv": [
-						0.7,
-						13.2,
-						2.5,
+						1.1,
+						11.95,
+						4.5,
 						16
 					],
-					"texture": "#dark"
+					"texture": "#se_dark"
 				},
 				"west": {
 					"uv": [
-						9,
-						13.2,
-						10,
-						16
-					],
-					"texture": "#dark"
-				},
-				"up": {
-					"uv": [
-						0.7,
-						9,
-						2.5,
-						10
-					],
-					"texture": "#dark"
-				}
-			}
-		},
-		{
-			"name": "joue ouest [011]",
-			"from": [
-				2.7,
-				0,
-				1.25
-			],
-			"to": [
-				7.8,
-				7.4,
-				1.75
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						8.25,
-						0,
-						13.35,
-						7.4
-					],
-					"texture": "#detail"
-				},
-				"east": {
-					"uv": [
-						14.25,
-						0,
-						14.75,
-						7.4
-					],
-					"texture": "#detail"
-				},
-				"west": {
-					"uv": [
-						14.25,
-						0,
-						14.75,
-						7.4
-					],
-					"texture": "#detail"
-				},
-				"up": {
-					"uv": [
-						0,
-						15.5,
-						5.1,
-						16
-					],
-					"texture": "#detail"
-				}
-			}
-		},
-		{
-			"name": "voyant de joue ouest y 21 [011]",
-			"from": [
-				3,
-				4.8,
-				0.9
-			],
-			"to": [
-				4.5,
-				6.3,
-				1.25
-			],
-			"light_emission": 7,
-			"faces": {
-				"north": {
-					"uv": [
-						11.5,
-						9.7,
 						13,
-						11.2
+						11.95,
+						15.2,
+						16
 					],
-					"texture": "#light"
-				},
-				"east": {
-					"uv": [
-						14.75,
-						9.7,
-						15.1,
-						11.2
-					],
-					"texture": "#light"
-				},
-				"west": {
-					"uv": [
-						0.9,
-						9.7,
-						1.25,
-						11.2
-					],
-					"texture": "#light"
+					"texture": "#se_dark"
 				},
 				"up": {
 					"uv": [
-						3,
-						0.9,
-						4.5,
-						1.25
-					],
-					"texture": "#light"
-				},
-				"down": {
-					"uv": [
-						3,
-						14.75,
-						4.5,
-						15.1
-					],
-					"texture": "#light"
-				}
-			}
-		},
-		{
-			"name": "voyant de joue ouest y 18 [011]",
-			"from": [
-				3,
-				2.3,
-				0.9
-			],
-			"to": [
-				4.5,
-				3.8,
-				1.25
-			],
-			"light_emission": 7,
-			"faces": {
-				"north": {
-					"uv": [
-						11.5,
-						12.2,
+						1.1,
 						13,
-						13.7
-					],
-					"texture": "#light"
-				},
-				"east": {
-					"uv": [
-						14.75,
-						12.2,
-						15.1,
-						13.7
-					],
-					"texture": "#light"
-				},
-				"west": {
-					"uv": [
-						0.9,
-						12.2,
-						1.25,
-						13.7
-					],
-					"texture": "#light"
-				},
-				"up": {
-					"uv": [
-						3,
-						0.9,
 						4.5,
-						1.25
+						15.2
 					],
-					"texture": "#light"
-				},
-				"down": {
-					"uv": [
-						3,
-						14.75,
-						4.5,
-						15.1
-					],
-					"texture": "#light"
+					"texture": "#se_dark"
 				}
 			}
 		}

@@ -88,7 +88,7 @@ public class GravityGeneratorGameTests {
 	private static final BlockPos GENERATOR = new BlockPos(1, 1, 1);
 
 	/** Générateur tourné vers {@code facing} (le champ tire à l'opposé), petit champ 5 × 9 × 5, batterie pleine si alimenté. */
-	private static GravityGeneratorBlockEntity generator(GameTestHelper helper, Direction facing, boolean powered) {
+	static GravityGeneratorBlockEntity generator(GameTestHelper helper, Direction facing, boolean powered) {
 		helper.setBlock(GENERATOR, ModBlocks.GRAVITY_GENERATOR.defaultBlockState().setValue(SEBlock.FACING, facing));
 		if (powered) {
 			helper.setBlock(GENERATOR.east(), ModBlocks.BATTERY);
@@ -210,7 +210,7 @@ public class GravityGeneratorGameTests {
 	 * Pont 5 × 5, générateur tourné vers le haut en (1, 2, 1) et batterie pleine, assemblé et ancré. Champ de 9 × 9 × 9 : il couvre le
 	 * pont sans atteindre les tests voisins (le champ par défaut, 21 × 11 × 21, agirait sur leurs entités).
 	 */
-	private static ShipEntity generatorShip(GameTestHelper helper) {
+	static ShipEntity generatorShip(GameTestHelper helper) {
 		for (int x = 1; x <= 5; x++) {
 			for (int z = 1; z <= 5; z++) {
 				helper.setBlock(new BlockPos(x, 1, z), ModBlocks.LIGHT_ARMOR_BLOCK);
@@ -226,7 +226,7 @@ public class GravityGeneratorGameTests {
 		return result.ship();
 	}
 
-	private static GravityGeneratorBlockEntity hosted(GameTestHelper helper, ShipEntity ship) {
+	static GravityGeneratorBlockEntity hosted(GameTestHelper helper, ShipEntity ship) {
 		BlockPos local = BlockPos.containing(ship.getTransform().toLocal(Vec3.atCenterOf(helper.absolutePos(new BlockPos(1, 2, 1)))));
 		return (GravityGeneratorBlockEntity) ship.blockEntityHost().get(local);
 	}
@@ -461,7 +461,7 @@ public class GravityGeneratorGameTests {
 	}
 
 	/** Générateur alimenté au sol d'une station en (7, 1, 7), champ de 11 × 25 × 11 : couvre le vaisseau sans atteindre les tests voisins. */
-	private static GravityGeneratorBlockEntity station(GameTestHelper helper, float strength) {
+	static GravityGeneratorBlockEntity station(GameTestHelper helper, float strength) {
 		BlockPos pos = new BlockPos(7, 1, 7);
 		helper.setBlock(pos, ModBlocks.GRAVITY_GENERATOR.defaultBlockState().setValue(SEBlock.FACING, Direction.UP));
 		helper.setBlock(pos.above(), ModBlocks.BATTERY);
@@ -928,6 +928,7 @@ public class GravityGeneratorGameTests {
 		field(carrier, BlockPos.ZERO, 3, 3, 3);
 		field(other, BlockPos.ZERO, 4, 4, 4);
 		ItemEntity item = item(helper, 4.5, 4.6, 4.5);
+		ItemEntity afar = item(helper, 4.5, 24.6, 4.5);
 		helper.startSequence()
 			.thenWaitUntil(() -> helper.assertTrue(station.isActive(), "station pas encore active : " + station.status()))
 			.thenExecute(() -> {
@@ -946,6 +947,7 @@ public class GravityGeneratorGameTests {
 							assertGravity(helper, aboard, felt, "pose " + i + ", gravité naturelle " + natural);
 							assertVertical(helper, item, Math.max(0.0, -felt.y), "vers le bas, pose " + i + ", gravité naturelle " + natural);
 							helper.assertTrue(Math.abs(EntityGravity.feltStrength(item) - felt.length()) < 1.0e-12, "norme");
+							helper.assertTrue(Math.abs(EntityGravity.feltStrengthAt(afar, item.position()) - felt.length()) < 1.0e-12, "norme, jugée de loin");
 							helper.assertTrue(EntityGravity.shipFields(item) == null == (natural == 0.5), "champs des vaisseaux sous " + natural + " g naturel");
 						}
 					}
@@ -953,6 +955,7 @@ public class GravityGeneratorGameTests {
 					TestHooks.setNaturalGravity(0.0);
 				}
 				item.discard();
+				afar.discard();
 				carrier.discard();
 				other.discard();
 			})

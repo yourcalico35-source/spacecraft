@@ -1,6 +1,7 @@
 package com.spacecraft.test;
 
 import com.spacecraft.content.block.SEBlock;
+import com.spacecraft.content.block.multicell.AutoOrientation;
 import com.spacecraft.content.block.ship.ThrusterType;
 import com.spacecraft.content.blockentity.BatteryBlockEntity;
 import com.spacecraft.core.definition.BlockDefinitions;
@@ -11,6 +12,7 @@ import com.spacecraft.network.ShipServerHandlers;
 import com.spacecraft.network.payload.PilotInputPayload;
 import com.spacecraft.network.payload.PilotStatusPayload;
 import com.spacecraft.registry.ModBlocks;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipSettings;
 import com.spacecraft.ship.assembly.ShipAssembler;
@@ -39,6 +41,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -54,7 +57,7 @@ import org.joml.Vector3d;
  * Refus : épave ancrée ou amarrée, zone protégée (mod de protection, mode aventure), règle « casser les biens d'autrui » fausse.
  * Le lien survit à une sauvegarde. Non-régression 2.C1 : un vaisseau public posé à la main sur un vaisseau possédé laisse un
  * étranger sans commandes. Lots {@code ship_protection} (protection active, gravité des vaisseaux coupée) et {@code ownership_coop}.
- * Force de rupture (lots {@code grab_breakaway}, {@code grab_breakaway_still} et {@code grab_breakaway_shear}, un par test : chacun
+ * Force de rupture (lots {@code grab_breakaway}, {@code _sized}, {@code _still} et {@code _shear}, un par test : chacun
  * change {@code docking.grab_break_force_kn}, remis au démontage) : le pilote saisi s'arrache en poussant au-delà de la tenue des
  * patins pendant {@code BREAKAWAY_TICKS} ticks d'affilée, pas en dessous, ni sans pilote, ni sans propulseur fonctionnel, ni d'une
  * prise incassable ; remorqueur tourné et deux patins. Règles de la revue (tête d'articulation, contre-saisie, automates, occupants,
@@ -469,6 +472,7 @@ public class GrabTowGameTests {
 
 	/** Lots de l'arrachement : chacun seul à changer {@code docking.grab_break_force_kn} pendant qu'il joue (remise au démontage). */
 	private static final String BREAKAWAY = "spacecraft-test:grab_breakaway";
+	private static final String BREAKAWAY_SIZED = "spacecraft-test:grab_breakaway_sized";
 	private static final String BREAKAWAY_STILL = "spacecraft-test:grab_breakaway_still";
 	private static final String BREAKAWAY_SHEAR = "spacecraft-test:grab_breakaway_shear";
 	/** Épave qui lutte, bâtie dans le monde puis assemblée (structure) : pont 5 × 5 en y = 3, poste, batterie. */
@@ -498,6 +502,11 @@ public class GrabTowGameTests {
 
 	/** Épave de B qui lutte (assemblée du monde) et remorqueur de A dessous ; retirés à la fermeture du scénario. */
 	static Grab spawnStruggle(GameTestHelper helper, Cast cast) {
+		return spawnStruggle(helper, cast, underTowStorage());
+	}
+
+	/** Comme ci-dessus, remorqueur {@code towStorage} : patin principal en {@link #UNDER_PLATE}, tourné vers le haut, poste en {@link #UNDER_SEAT}. */
+	private static Grab spawnStruggle(GameTestHelper helper, Cast cast, ShipBlockStorage towStorage) {
 		for (int x = 1; x <= 5; x++) {
 			for (int z = 1; z <= 5; z++) {
 				helper.setBlock(new BlockPos(x, 3, z), DockingTests.armor());
@@ -512,7 +521,7 @@ public class GrabTowGameTests {
 		ShipEntity wreck = result.ship();
 		cast.later(wreck, wreck::discard);
 		wreck.setOwner(cast.b.getUUID(), cast.b.getScoreboardName());
-		ShipEntity tow = DockingTests.spawn(helper, underTowStorage(), UNDER_TOW_ORIGIN);
+		ShipEntity tow = DockingTests.spawn(helper, towStorage, UNDER_TOW_ORIGIN);
 		cast.later(tow, tow::discard);
 		tow.setOwner(cast.a.getUUID(), cast.a.getScoreboardName());
 		tow.wakeUp();
@@ -535,6 +544,7 @@ public class GrabTowGameTests {
 			.thenExecute(cast.guard(helper, () -> {
 				DockLink pad = grab.tow().dock().linkAt(DockLink.Kind.GEAR, UNDER_PLATE);
 				helper.assertTrue(pad != null && pad.mode() == DockLink.LockMode.GRAB, "lien du remorqueur : " + pad);
+				helper.assertValueEqual(grab.tow().dock().links().size(), 1, "liens du remorqueur");
 				ShipCluster cluster = DockingTests.cluster(grab.tow());
 				helper.assertTrue(cluster != null && cluster.isDynamic() && cluster.contains(grab.wreck()), "groupe : " + cluster);
 			}));
@@ -566,8 +576,24 @@ public class GrabTowGameTests {
 	 */
 	@GameTest(environment = BREAKAWAY, skyAccess = true, maxTicks = 600)
 	public void enemyBreaksFreeAboveThresholdHoldsBelow(GameTestHelper helper) {
+		breaksFreeAboveThresholdHoldsBelow(helper, underTowStorage());
+	}
+
+	/**
+	 * Mêmes seuils et mêmes délais pour une épave saisie par un train d'atterrissage à sa vraie taille, dont les trois cases de patin la
+	 * touchent : un seul lien, donc la tenue d'un seul patin.
+	 */
+	@GameTest(environment = BREAKAWAY_SIZED, skyAccess = true, maxTicks = 600)
+	public void sizedGearHoldsLikeOnePad(GameTestHelper helper) {
+		ShipBlockStorage storage = new ShipBlockStorage();
+		Footprints.put(storage, ModBlocks.LANDING_GEAR_1X3X2, UNDER_PLATE, AutoOrientation.of(Direction.UP, Direction.NORTH));
+		storage.setBlockState(UNDER_SEAT, facing(ModBlocks.PILOT_SEAT, Direction.NORTH));
+		breaksFreeAboveThresholdHoldsBelow(helper, storage);
+	}
+
+	private static void breaksFreeAboveThresholdHoldsBelow(GameTestHelper helper, ShipBlockStorage towStorage) {
 		Cast cast = cast(helper);
-		Grab grab = setup(helper, cast, () -> spawnStruggle(helper, cast));
+		Grab grab = setup(helper, cast, () -> spawnStruggle(helper, cast, towStorage));
 		ShipEntity tow = grab.tow();
 		ShipEntity wreck = grab.wreck();
 		DockingService docking = DockingTests.docking(helper);
@@ -575,6 +601,8 @@ public class GrabTowGameTests {
 		int[] ticks = new int[1];
 		int[] breakaways = new int[1];
 		double[] height = new double[1];
+		PacketProbe ear = PacketProbe.spawn(helper, GameType.SPECTATOR, new BlockPos(1, 1, 1), "grab_ear");
+		TestCleanups.always(helper, () -> ear.remove(helper));
 		grabFromBelow(helper, cast, grab)
 			.thenExecute(cast.guard(helper, () -> {
 				helper.assertValueEqual(wreck.trySeat(cast.b, strugglerSeat(helper, wreck)), InteractionResult.SUCCESS, "B aux commandes de son épave");
@@ -615,6 +643,8 @@ public class GrabTowGameTests {
 					"prise cédée après " + ticks[0] + " ticks de poussée (attendu " + GrabStrain.BREAKAWAY_TICKS + " à "
 						+ (GrabStrain.BREAKAWAY_TICKS + 5) + " : compteur non remis à zéro par la relâche ?)");
 				helper.assertValueEqual(docking.breakaways, breakaways[0] + 1, "arrachements comptés");
+				helper.assertValueEqual(ear.received().stream().filter(r -> r.packet() instanceof ClientboundSoundPacket sound
+					&& sound.getSound().value() == SESound.LANDING_GEAR_BREAK.event()).count(), 1L, "bruit d'arrachement");
 				helper.assertTrue(DockingTests.cluster(tow) == null && DockingTests.cluster(wreck) == null, "groupe gardé");
 				helper.assertTrue(cast.b.shown("message.spacecraft.dock.breakaway_progress"), "avancement pas montré à B : " + cast.b.overlays);
 				helper.assertTrue(cast.b.shown("message.spacecraft.dock.broke_free"), "B n'est pas prévenu : " + cast.b.overlays);

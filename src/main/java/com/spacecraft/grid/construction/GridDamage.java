@@ -9,22 +9,29 @@ import com.spacecraft.combat.WeaponRules;
 import com.spacecraft.content.block.Constructible;
 import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
+import com.spacecraft.forcefield.ForceFieldBlock;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.staticgrid.StaticGridManager;
 import com.spacecraft.logic.Crew;
 import com.spacecraft.logic.GridAgent;
+import com.spacecraft.shield.ShieldGuard;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipSettings;
 import com.spacecraft.ship.attach.CrashInjuries;
 import com.spacecraft.ship.attach.ShipPoseHistory;
 import com.spacecraft.ship.collision.ShipImpact;
 import com.spacecraft.ship.collision.ShipImpactListener;
+import com.spacecraft.ship.collision.ShipPushes;
+import com.spacecraft.ship.dock.DockLink;
+import com.spacecraft.ship.dock.DockingService;
+import com.spacecraft.ship.dock.Endpoint;
 import com.spacecraft.ship.dock.ShipCluster;
 import com.spacecraft.ship.dock.ShipDockState;
 import com.spacecraft.ship.interact.ShipBlockGetter;
 import com.spacecraft.ship.interact.ShipProtection;
 import com.spacecraft.ship.math.ShipTransform;
 import com.spacecraft.ship.physics.BlockMass;
+import com.spacecraft.ship.physics.GravityField;
 import com.spacecraft.ship.storage.ShipBlockStorage;
 import it.unimi.dsi.fastutil.longs.Long2BooleanOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2DoubleMap;
@@ -56,6 +63,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.LevelData;
@@ -96,6 +104,9 @@ import org.jspecify.annotations.Nullable;
  * membre désamarré les garde, un morceau détaché par une scission en hérite ({@link #onSplit}), un changement de dimension les
  * emporte ({@link #onTransferred}). Un éperonnage en chaîne (« billard ») transmet tous les éperonneurs, à plat, sans limite de
  * longueur : le groupe heurté en répond avec chacun de ceux qui ne sont pas des alliés de celui qui le conduit (relu à chaque choc).
+ * Armes coupées ({@link WeaponRules#sparesOthers}), lâcher un vaisseau saisi vaut un éperonnage par son remorqueur ({@link #onLetGo}),
+ * et le pousser sans le heurter aussi, dès que l'élan donné dépasse la vitesse sûre ({@link #pushed}) ; un vaisseau ou un occupant que
+ * l'éperonneur ne peut pas abîmer s'abîme encore à sa propre vitesse, celle qu'il aurait eue sans lui ({@link Responsibility#ownSpeed}).
  *
  * <p><b>Groupe conduit par un autre</b> (audit 4.H3, remorquage) : un groupe amarré répond de ses chocs au nom du vaisseau qui le
  * conduit ({@link #driverOf}) ; un membre qui n'est ni à lui, ni à un allié, ni sans propriétaire n'est abîmé que selon ses règles
@@ -128,6 +139,8 @@ public final class GridDamage {
 	private static final double FACE_OFFSET = 1.0e-3;
 	/** Marge ajoutée aux points d'un bloc que la propagation détruit : l'intégrité lue est un flottant. */
 	private static final float DESTROY_MARGIN = 1.0F;
+	/** Durée d'un tick (s). */
+	private static final double TICK = 0.05;
 	/** Coût d'une explosion de bloc volatil dans le budget par tick (blocs). */
 	public static final int BLAST_COST = 64;
 	/**
@@ -147,6 +160,17 @@ public final class GridDamage {
 	 * seulement (aucune entité ni joueur retenu) ; entrées échues retirées à chaque fin de tick de leur niveau ({@link #updateBlames}).
 	 */
 	private static final Map<UUID, Blame> BLAMES = new HashMap<>();
+	/**
+	 * Armes coupées : poussées du tick (vaisseau-repère poussé → repère du pousseur → impulsion, N·s), et élan qu'un groupe (UUID de son
+	 * repère) a ainsi reçu de vaisseaux non alliés sans atteindre encore {@link ConstructionSettings#impactSafeSpeed} ({@link #pushed}).
+	 */
+	private static final Map<ShipEntity, Map<UUID, Vector3d>> PUSHES = new IdentityHashMap<>();
+	private static final Map<UUID, Nudge> NUDGES = new HashMap<>();
+	/** Élan (m/s) sous lequel une poussée ne compte pas pour un tick, et sous lequel un cumul est oublié. */
+	private static final double PUSH_NOISE = 1.0e-3;
+	private static final double NUDGE_FORGOTTEN = 0.05;
+	/** Vaisseau sans propriétaire (UUID) → dernier joueur qui l'a commandé, armes coupées ({@link #notePilot}). */
+	private static final Map<UUID, LastPilot> LAST_PILOTS = new HashMap<>();
 
 	private static final Map<ShipEntity, List<ShipImpact>> QUEUE = new IdentityHashMap<>();
 	/** Chocs en cours de propagation, par vaisseau touché, dans l'ordre d'arrivée (le plus ancien d'abord). */
@@ -160,7 +184,7 @@ public final class GridDamage {
 	 * dernier éperonnage, et vol sur sa lancée ({@link #ballistic}) : faux pour de bon dès qu'un membre de son groupe reçoit une
 	 * commande de pilote ou pousse, que le vaisseau s'amarre (un lien de plus que {@link #links}), ou que son groupe reste au repos
 	 * ({@link ConstructionSettings#rammingBlameRestSpeed}) depuis {@link #restSince} pendant
-	 * {@link ConstructionSettings#rammingBlameRestTicks} ticks.
+	 * {@link ConstructionSettings#rammingBlameRestTicks} ticks. {@link #push} et {@link #fall} : ce que sa vitesse doit à l'éperonnage.
 	 */
 	private static final class Blame {
 		final List<Shooter.Identity> identities;
@@ -171,6 +195,12 @@ public final class GridDamage {
 		int links;
 		/** Début du repos en cours, ou {@link Long#MIN_VALUE}. */
 		long restSince = Long.MIN_VALUE;
+		/** Élan (m/s) reçu des éperonneurs, tant que le vaisseau l'a encore ({@link #settle}). */
+		final Vector3d push = new Vector3d();
+		/** Vitesse (m/s) prise en tombant depuis, tant qu'il l'a encore ; nulle si {@link #falls} est faux. */
+		final Vector3d fall = new Vector3d();
+		/** La chute qui suit est-elle due à l'éperonnage (assez fort pour faire perdre pied, ou vaisseau lâché par son remorqueur) ? */
+		boolean falls;
 
 		Blame(List<Shooter.Identity> identities, ResourceKey<Level> dimension, long rammedAt, boolean ballistic, int links) {
 			this.identities = identities;
@@ -190,8 +220,53 @@ public final class GridDamage {
 		Blame copyFor(ShipEntity ship) {
 			Blame copy = new Blame(identities, dimension, rammedAt, ballistic, ship.dock().links().size());
 			copy.restSince = restSince;
+			copy.push.set(push);
+			copy.fall.set(fall);
+			copy.falls = falls;
 			return copy;
 		}
+
+		/**
+		 * Un tick de plus : la chute gagne {@code gravity} (m/s²), puis élan et chute sont ramenés à ce que la vitesse {@code velocity} d'avant
+		 * les chocs du tick en garde encore. Un élan freiné, ou perdu dans un mur, n'excuse plus la vitesse reprise ensuite ; un vaisseau
+		 * en vol stationnaire ne « tombe » pas.
+		 */
+		void settle(Vector3dc velocity, Vector3dc gravity) {
+			keep(push, velocity);
+			if (falls) {
+				keep(fall.fma(TICK, gravity), velocity);
+			}
+		}
+
+		/** L'un de ces responsables y figure-t-il déjà ? */
+		boolean holds(List<Shooter.Identity> others) {
+			for (Shooter.Identity other : others) {
+				for (Shooter.Identity identity : identities) {
+					if (identity.sameAs(other)) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
+		/** Ramène l'élan {@code part} à ce que la vitesse {@code velocity} en garde. */
+		static void keep(Vector3d part, Vector3dc velocity) {
+			double length = part.length();
+			if (length > 1.0e-6) {
+				part.mul(Mth.clamp(velocity.dot(part) / (length * length), 0.0, 1.0));
+			} else {
+				part.zero();
+			}
+		}
+	}
+
+	/** Élan reçu de vaisseaux non alliés, encore trop faible pour valoir un éperonnage ({@link #NUDGES}). */
+	private record Nudge(ResourceKey<Level> dimension, Vector3d push) {
+	}
+
+	/** Dernier joueur aux commandes d'un vaisseau sans propriétaire, et tick où il y était ({@link #LAST_PILOTS}). */
+	private record LastPilot(UUID player, long tick) {
 	}
 
 	/**
@@ -216,6 +291,8 @@ public final class GridDamage {
 		@Nullable Shooter blame;
 		/** Vaisseau de l'éperonneur du tick, toujours abîmé par les souffles du choc, ou null. */
 		@Nullable ShipEntity rammer;
+		/** Celui qui conduit, seul à répondre des souffles envers ce vaisseau quand les suites ne l'épargnent plus ; null sinon. */
+		@Nullable Shooter self;
 		double effectEnergy;
 		double effectX;
 		double effectY;
@@ -247,6 +324,11 @@ public final class GridDamage {
 			blasts.add(blast);
 		}
 
+		@Override
+		public @Nullable Shooter answersForOrigin() {
+			return self;
+		}
+
 		boolean finished() {
 			return propagation.finished() && blasts.isEmpty();
 		}
@@ -254,10 +336,11 @@ public final class GridDamage {
 
 	/**
 	 * Ce qu'un vaisseau reçoit d'un autre vaisseau pendant le tick : facteur d'énergie (obstacle de masse infinie qui aurait dû
-	 * bouger), éperonneur (null : le vaisseau touché approchait au moins aussi vite) et son tireur (règles des armes).
+	 * bouger), éperonneur (null : le vaisseau touché approchait au moins aussi vite) et son tireur (règles des armes) ; {@code struck} :
+	 * l'éperonneur fonçait encore sur lui à ce tick (faux : il l'a éperonné il y a peu, {@link #RAMMING_MEMORY_TICKS}).
 	 */
-	private record Ramming(double scale, @Nullable ShipEntity rammer, @Nullable Shooter shooter, double impulse) {
-		static final Ramming NONE = new Ramming(1.0, null, null, 0.0);
+	private record Ramming(double scale, @Nullable ShipEntity rammer, @Nullable Shooter shooter, double impulse, boolean struck) {
+		static final Ramming NONE = new Ramming(1.0, null, null, 0.0, false);
 	}
 
 	/**
@@ -270,8 +353,15 @@ public final class GridDamage {
 		final ShipEntity driver;
 		/** Éperonneurs dont le groupe subit les suites (l'origine d'abord), lus après les éperonnages du tick ; null : aucun. */
 		@Nullable List<Shooter.Identity> blame;
+		/** Ces suites épargnent-elles encore les vaisseaux du groupe, armes coupées ({@link ConstructionSettings#rammingSpareTicks}) ? */
+		boolean spared;
+		/** Suites en cours, alliés compris, et chocs du tick avec d'autres vaisseaux ({@link #ownSpeed}). */
+		@Nullable Blame aftermath;
+		Map<UUID, Ramming> ramming = Map.of();
 		private @Nullable Shooter self;
 		private @Nullable Shooter thirdParties;
+		/** Responsables des vaisseaux rencontrés pendant le tick, à la demande ({@link #met(UUID)}). */
+		private final Map<UUID, Shooter> met = new HashMap<>(2);
 
 		Responsibility(ServerLevel level, ShipEntity frame) {
 			this.level = level;
@@ -282,7 +372,7 @@ public final class GridDamage {
 		/** Tireur « soi » : le vaisseau qui conduit le groupe, son pilote, sinon son propriétaire connecté. */
 		Shooter self() {
 			if (self == null) {
-				self = Shooter.ofShip(driver, responsiblePlayer(level, driver));
+				self = shooterOf(level, driver);
 			}
 			return self;
 		}
@@ -314,6 +404,61 @@ public final class GridDamage {
 		}
 
 		/**
+		 * Vitesse propre (m/s) du groupe dans ses chocs {@code impacts} du tick : la plus grande approche qu'il y aurait mise sans
+		 * l'éperonnage qu'il subit, sa vitesse d'avant le choc moins l'élan reçu et la chute qui a suivi ({@link Blame#push},
+		 * {@link Blame#fall}). Zéro contre celui qui l'éperonne à ce tick. Être éperonné n'excuse donc pas son propre crash : ni celui du
+		 * vaisseau qu'un complice a frôlé, ni celui d'un pilote qui fonce dans un vaisseau garé (garé, il n'éperonne personne).
+		 */
+		double ownSpeed(List<ShipImpact> impacts) {
+			double most = 0.0;
+			for (ShipImpact impact : impacts) {
+				most = Math.max(most, ownSpeed(impact));
+			}
+			return most;
+		}
+
+		/** Vitesse propre (m/s) du groupe dans ce seul choc. */
+		double ownSpeed(ShipImpact impact) {
+			if (impact.otherShip() != null && ramming.getOrDefault(impact.otherShip(), Ramming.NONE).struck()) {
+				return 0.0;
+			}
+			Vec3 n = impact.normal();
+			double speed = -preImpactVelocity(frame, level.getGameTime()).dot(n.x, n.y, n.z);
+			if (aftermath != null) {
+				speed -= Math.max(0.0, -aftermath.push.dot(n.x, n.y, n.z) - aftermath.fall.dot(n.x, n.y, n.z));
+			}
+			return Math.max(0.0, speed);
+		}
+
+		/**
+		 * Armes coupées, un vaisseau dont le responsable doit épargner {@code player} ({@link WeaponRules#sparesPlayer}) participe-t-il à
+		 * ces chocs ? Même s'il n'éperonne personne : de face, le plus lent des deux donne encore sa vitesse au choc.
+		 */
+		boolean meetsStranger(Player player, List<ShipImpact> impacts) {
+			if (!WeaponRules.sparesOthers(level)) {
+				return false;
+			}
+			for (ShipImpact impact : impacts) {
+				if (impact.otherShip() != null && WeaponRules.sparesPlayer(level, met(impact.otherShip()), player)) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/** Responsable du vaisseau rencontré {@code other} ; personne s'il a disparu. */
+		private Shooter met(UUID other) {
+			return met.computeIfAbsent(other, key -> level.getEntity(key) instanceof ShipEntity ship && !ship.isRemoved()
+				? effectiveShooter(level, frameOf(ship)) : Shooter.anonymous());
+		}
+
+		/** Énergie (J) de ce choc ramenée à la vitesse propre du groupe, l'approche mesurée étant {@code approach} (m/s, non nulle). */
+		double ownEnergy(ShipImpact impact, double approach) {
+			double share = Math.min(1.0, ownSpeed(impact) / approach);
+			return dissipatedEnergy(impact.impulse() * share, approach * share, ConstructionSettings.impactSafeSpeed);
+		}
+
+		/**
 		 * Le membre {@code member} est-il « soi » : celui qui conduit, un vaisseau sans propriétaire, à un allié du propriétaire de
 		 * celui qui conduit ou à son pilote ? Un groupe que personne ne conduit (sans propriétaire ni pilote) est « soi » pour tous.
 		 */
@@ -334,19 +479,30 @@ public final class GridDamage {
 	public static void register() {
 		ShipImpactListener.register(GridDamage::queueImpacts);
 		CollisionCraters.register();
-		ServerTickEvents.START_SERVER_TICK.register(server -> tickBudget = ConstructionSettings.impactBlocksPerTick);
+		ServerTickEvents.START_SERVER_TICK.register(server -> {
+			tickBudget = ConstructionSettings.impactBlocksPerTick;
+			ShipPushes.listen(WeaponRules.sparesOthers(server.overworld()) ? GridDamage::queuePush : null);
+		});
 		ServerTickEvents.END_LEVEL_TICK.register(GridDamage::apply);
+		// Après les chocs : l'élan reçu à ce tick ne faisait pas encore partie de la vitesse qu'ils jugent.
+		ServerTickEvents.END_LEVEL_TICK.register(GridDamage::applyPushes);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			QUEUE.clear();
 			CRASHES.clear();
 			RAMMED.clear();
 			BLAMES.clear();
+			PUSHES.clear();
+			NUDGES.clear();
+			LAST_PILOTS.clear();
+			ShipPushes.listen(null);
 		});
 		// Niveau déchargé : ses chocs en attente ne seront plus jamais appliqués.
 		ServerLevelEvents.UNLOAD.register((server, level) -> {
 			QUEUE.keySet().removeIf(ship -> ship.level() == level);
 			CRASHES.keySet().removeIf(ship -> ship.level() == level);
 			BLAMES.values().removeIf(blame -> blame.dimension == level.dimension());
+			PUSHES.keySet().removeIf(ship -> ship.level() == level);
+			NUDGES.values().removeIf(nudge -> nudge.dimension() == level.dimension());
 		});
 	}
 
@@ -354,6 +510,13 @@ public final class GridDamage {
 	static void queueImpacts(ShipEntity ship, List<ShipImpact> impacts) {
 		if (!ship.level().isClientSide() && !impacts.isEmpty()) {
 			QUEUE.computeIfAbsent(ship, key -> new ArrayList<>()).addAll(impacts);
+		}
+	}
+
+	/** Lecteur des poussées entre vaisseaux (pendant la physique) : copie seulement. */
+	private static void queuePush(ShipEntity ship, UUID pusher, Vector3dc impulse) {
+		if (!ship.level().isClientSide()) {
+			PUSHES.computeIfAbsent(ship, key -> new HashMap<>(2)).computeIfAbsent(pusher, key -> new Vector3d()).add(impulse);
 		}
 	}
 
@@ -432,7 +595,8 @@ public final class GridDamage {
 				List<ShipImpact> impacts = QUEUE.remove(ship);
 				Responsibility duty = new Responsibility(level, frameOf(ship));
 				Shooter blame = seedImpacts(level, ship, impacts, duty);
-				CrashInjuries.apply(level, ship, impacts, blame, duty::self, hurt);
+				CrashInjuries.apply(level, ship, impacts, blame, player -> duty.meetsStranger(player, impacts), () -> duty.ownSpeed(impacts),
+					duty::self, hurt);
 			}
 		}
 		Iterator<Crash> crashes = CRASHES.values().iterator();
@@ -456,11 +620,17 @@ public final class GridDamage {
 	 * Applique tout de suite les chocs {@code impacts} reçus par {@code ship} (graines puis propagation, budget d'un tick par
 	 * vaisseau touché, hors budget du tick serveur ; le reste éventuel suit aux ticks suivants). Un impact peut désigner un
 	 * autre vaisseau que {@code ship} ({@link ShipImpact#owner()} : membre d'un groupe amarré, P8 lot B) : ses points vont aux
-	 * blocs de ce membre, dans son repère. Sans blessure des occupants (elle lit la décélération réelle du tick).
+	 * blocs de ce membre, dans son repère ; le vaisseau qui conduit le groupe peut en prendre une part ({@link #relay}). Sans blessure
+	 * des occupants (elle lit la décélération réelle du tick).
 	 */
 	public static void applyImpacts(ServerLevel level, ShipEntity ship, List<ShipImpact> impacts) {
-		seedImpacts(level, ship, impacts, new Responsibility(level, frameOf(ship)));
-		for (ShipEntity owner : owners(ship, impacts)) {
+		Responsibility duty = new Responsibility(level, frameOf(ship));
+		seedImpacts(level, ship, impacts, duty);
+		List<ShipEntity> owners = owners(ship, impacts);
+		if (!owners.contains(duty.driver)) {
+			owners.add(duty.driver);
+		}
+		for (ShipEntity owner : owners) {
 			Crash crash = CRASHES.get(owner);
 			if (crash != null) {
 				run(level, crash, ConstructionSettings.impactBlocksPerTick);
@@ -521,6 +691,10 @@ public final class GridDamage {
 		Map<UUID, Ramming> ramming = ramming(level, ship, impacts);
 		// Après les éperonnages du tick, qui ont pu la poser.
 		duty.blame = currentBlame(level, duty.frame);
+		duty.ramming = ramming;
+		duty.aftermath = activeBlame(level, duty.frame);
+		Blame aftermath = duty.blame == null ? null : duty.aftermath;
+		duty.spared = aftermath != null && level.getGameTime() - aftermath.rammedAt <= ConstructionSettings.rammingSpareTicks;
 		queueCraters(level, ship, impacts, reference, duty);
 		ShipEntity mainRammer = null;
 		Shooter mainShooter = null;
@@ -578,7 +752,7 @@ public final class GridDamage {
 				if (Constructible.is(state)) {
 					break;
 				}
-				if (!state.isAir()) {
+				if (!state.isAir() && !ForceFieldBlock.is(state)) {
 					surface = probe;
 				}
 			}
@@ -618,18 +792,20 @@ public final class GridDamage {
 			double scale = energyScale(frame, otherFrame);
 			Vector3d n = entry.getValue();
 			if (n.lengthSquared() < 1.0e-18) {
-				result.put(entry.getKey(), new Ramming(scale, null, null, totals.get(entry.getKey())[0]));
+				result.put(entry.getKey(), new Ramming(scale, null, null, totals.get(entry.getKey())[0], false));
 				continue;
 			}
 			n.normalize();
 			long now = level.getGameTime();
 			// La normale va de l'autre vers ce vaisseau : il approchait en allant contre elle, l'autre en la suivant.
-			double own = -preImpactVelocity(frame, now).dot(n);
+			Vector3dc before = preImpactVelocity(frame, now);
+			double own = -before.dot(n);
 			double theirs = preImpactVelocity(otherFrame, now).dot(n);
 			Map<UUID, Long> recent = RAMMED.get(frame);
 			Long last = recent == null ? null : recent.get(otherFrame.getUUID());
 			ShipEntity rammer = null;
-			if (theirs > own + RAMMING_MARGIN || last != null && now - last <= RAMMING_MEMORY_TICKS) {
+			boolean struck = theirs > own + RAMMING_MARGIN;
+			if (struck || last != null && now - last <= RAMMING_MEMORY_TICKS) {
 				rammer = otherFrame;
 				RAMMED.computeIfAbsent(frame, key -> new HashMap<>()).put(otherFrame.getUUID(), now);
 			} else if (recent != null) {
@@ -637,39 +813,151 @@ public final class GridDamage {
 			}
 			Shooter shooter = rammer == null ? null : effectiveShooter(level, rammer);
 			if (shooter != null) {
-				propagate(level, frame, shooter, now);
+				// Élan reçu à ce tick, au plus ce que l'éperonneur pouvait donner : un vaisseau garé contre lequel on rebondit ne donne rien.
+				double given = Mth.clamp(frame.getVelocity().dot(n) - before.dot(n), 0.0, CrashInjuries.MAX_REBOUND * Math.max(0.0, theirs));
+				propagate(level, frame, shooter.chain(), now, new Vector3d(n).mul(given), false);
 			}
-			result.put(entry.getKey(), new Ramming(scale, rammer, shooter, totals.get(entry.getKey())[0]));
+			result.put(entry.getKey(), new Ramming(scale, rammer, shooter, totals.get(entry.getKey())[0], struck));
 		}
 		return result;
 	}
 
 	/**
-	 * Audit 4.H3 : le groupe éperonné de repère {@code frame} subit les suites de l'éperonnage du tireur effectif {@code rammer}
-	 * (lui-même et les éperonneurs dont il subit déjà les suites : {@link Shooter#chain}). Sont transmis ceux qui en répondent
+	 * Audit 4.H3 : le groupe éperonné de repère {@code frame} subit les suites de l'éperonnage des responsables {@code rammers}
+	 * (le tireur effectif et les éperonneurs dont il subit déjà les suites : {@link Shooter#chain}). Sont transmis ceux qui en répondent
 	 * (propriétaire ou joueur), dont la construction ne comprend pas le groupe et qui ne sont pas des alliés de celui qui le conduit :
 	 * un éperonnage entre alliés, ou par une épave sans responsable, ne change rien, mais un « billard » (B projette A1 sur A2, deux
 	 * vaisseaux de A) transmet B à A2. Rien à transmettre : rien ne change. Sinon le dernier éperonnage l'emporte, posé sur chaque
 	 * membre du groupe. Multijoueur seulement ({@link GridAgent#ownerRequired}) : en solo, aucune suite (revue du lot A).
+	 * {@code given} : élan (m/s) qu'il vient d'en recevoir, ajouté à celui qu'il en a déjà ; sa chute compte avec, passé
+	 * {@link ConstructionSettings#impactSafeSpeed}, ou s'il est {@code released} par son remorqueur.
 	 */
-	private static void propagate(ServerLevel level, ShipEntity frame, Shooter rammer, long now) {
+	private static void propagate(ServerLevel level, ShipEntity frame, List<Shooter.Identity> rammers, long now, Vector3dc given, boolean released) {
 		if (!GridAgent.ownerRequired(level.getServer())) {
 			return;
 		}
+		List<Shooter.Identity> identities = strangersTo(level, frame, rammers);
+		if (identities.isEmpty()) {
+			return;
+		}
+		Blame previous = activeBlame(level, frame);
+		for (ShipEntity member : members(frame)) {
+			Blame blame = new Blame(identities, level.dimension(), now, true, member.dock().links().size());
+			blame.push.set(given);
+			if (previous != null) {
+				blame.push.add(previous.push);
+				blame.fall.set(previous.fall);
+			}
+			blame.falls = released || previous != null && previous.falls || blame.push.length() > ConstructionSettings.impactSafeSpeed;
+			BLAMES.put(member.getUUID(), blame);
+		}
+	}
+
+	/** Ceux de {@code rammers} qui répondent d'un éperonnage envers le groupe de repère {@code frame} ({@link #propagate}). */
+	private static List<Shooter.Identity> strangersTo(ServerLevel level, ShipEntity frame, List<Shooter.Identity> rammers) {
 		ShipEntity driver = driverOf(frame);
 		List<Shooter.Identity> kept = new ArrayList<>();
-		for (Shooter.Identity identity : rammer.chain()) {
+		for (Shooter.Identity identity : rammers) {
 			if ((identity.owner() != null || identity.player() != null) && !identity.ships().contains(frame.getUUID())
 				&& !Crew.sameCrew(level, identity.owner(), identity.ownerName(), driver.owner(), driver.ownerName())) {
 				kept.add(identity);
 			}
 		}
-		if (kept.isEmpty()) {
+		return List.copyOf(kept);
+	}
+
+	/**
+	 * Fin du tick, armes coupées : élan que chaque groupe vient de recevoir des vaisseaux qui le poussent ({@link #pushed}), puis cumuls
+	 * ramenés à ce que les vitesses en gardent. Rien à faire sans contact entre vaisseaux.
+	 */
+	static void applyPushes(ServerLevel level) {
+		if (PUSHES.isEmpty() && NUDGES.isEmpty()) {
 			return;
 		}
-		List<Shooter.Identity> identities = List.copyOf(kept);
-		for (ShipEntity member : members(frame)) {
-			BLAMES.put(member.getUUID(), new Blame(identities, level.dimension(), now, true, member.dock().links().size()));
+		List<ShipEntity> ships = new ArrayList<>();
+		for (ShipEntity ship : PUSHES.keySet()) {
+			if (ship.level() == level) {
+				ships.add(ship);
+			}
+		}
+		// Ordre déterministe, comme les chocs : une file de vaisseaux se transmet la poussée de proche en proche.
+		ships.sort(Comparator.comparingInt(ShipEntity::getId));
+		boolean spares = WeaponRules.sparesOthers(level);
+		for (ShipEntity ship : ships) {
+			Map<UUID, Vector3d> impulses = PUSHES.remove(ship);
+			if (spares && !ship.isRemoved()) {
+				pushed(level, frameOf(ship), impulses);
+			}
+		}
+		NUDGES.entrySet().removeIf(entry -> {
+			Nudge nudge = entry.getValue();
+			if (nudge.dimension() != level.dimension()) {
+				return false;
+			}
+			if (!spares || !(level.getEntity(entry.getKey()) instanceof ShipEntity ship) || ship.isRemoved()) {
+				return true;
+			}
+			Blame.keep(nudge.push(), ship.getVelocity());
+			return nudge.push().length() < NUDGE_FORGOTTEN;
+		});
+	}
+
+	/**
+	 * Armes coupées, le groupe de repère {@code frame} a reçu pendant le tick les impulsions {@code impulses} (N·s) de vaisseaux qui le
+	 * touchent. Pousser le vaisseau d'autrui sans jamais dépasser {@link #RAMMING_MARGIN} n'est pas un éperonnage, mais le lance aussi
+	 * bien : l'élan donné par des non-alliés se cumule tant que le groupe le garde et, passé {@link ConstructionSettings#impactSafeSpeed}
+	 * (en deçà, aucun choc n'abîme), il en subit les suites ({@link #propagate}). Une fois transmises, chaque poussée du même pousseur les
+	 * prolonge. Ne compte que ce que le pousseur pouvait donner, comme pour un éperonnage : rebondir sur un vaisseau garé, ou s'y poser,
+	 * ne donne rien. Ce que le vaisseau poussé fait de lui-même (commande, amortisseurs) n'y change rien : seul l'élan reçu est compté.
+	 */
+	private static void pushed(ServerLevel level, ShipEntity frame, Map<UUID, Vector3d> impulses) {
+		long now = level.getGameTime();
+		double mass = groupMass(frame);
+		if (!(mass > 0.0)) {
+			return;
+		}
+		Map<UUID, Long> rammed = RAMMED.get(frame);
+		for (Map.Entry<UUID, Vector3d> entry : impulses.entrySet()) {
+			Vector3d given = entry.getValue().div(mass);
+			double speed = given.length();
+			if (!(speed > PUSH_NOISE) || !(level.getEntity(entry.getKey()) instanceof ShipEntity other) || other.isRemoved()) {
+				continue;
+			}
+			ShipEntity pusher = frameOf(other);
+			Long last = rammed == null ? null : rammed.get(pusher.getUUID());
+			double most = CrashInjuries.MAX_REBOUND * preImpactVelocity(pusher, now).dot(given) / speed;
+			if (last != null && last == now || !(most > PUSH_NOISE)) {
+				// Éperonnage de ce tick, déjà compté ({@link #ramming}), ou pousseur qui n'avançait pas.
+				continue;
+			}
+			given.mul(Math.min(1.0, most / speed));
+			List<Shooter.Identity> strangers = strangersTo(level, frame, effectiveShooter(level, pusher).chain());
+			if (strangers.isEmpty()) {
+				continue;
+			}
+			Blame blame = activeBlame(level, frame);
+			if (blame != null && blame.holds(strangers)) {
+				propagate(level, frame, strangers, now, given, false);
+				continue;
+			}
+			Nudge nudge = NUDGES.computeIfAbsent(frame.getUUID(), key -> new Nudge(level.dimension(), new Vector3d()));
+			Blame.keep(nudge.push().add(given), frame.getVelocity());
+			if (nudge.push().length() > ConstructionSettings.impactSafeSpeed) {
+				NUDGES.remove(frame.getUUID());
+				propagate(level, frame, strangers, now, nudge.push(), false);
+			}
+		}
+	}
+
+	/**
+	 * Le vaisseau {@code released}, saisi par un autre équipage, n'est plus mené par son remorqueur ({@code TowMemory}) : il vole sur l'élan
+	 * qu'il en a reçu, et en subit les suites comme d'un éperonnage ({@link #propagate}) dont les responsables sont {@code towers}. Sans quoi
+	 * lancer puis lâcher le vaisseau d'autrui le ferait s'écraser « à soi », au nom de son propriétaire absent.
+	 */
+	public static void onLetGo(ShipEntity released, List<Shooter.Identity> towers) {
+		if (released.level() instanceof ServerLevel level) {
+			ShipEntity frame = frameOf(released);
+			propagate(level, frame, towers, level.getGameTime(), frame.getVelocity(), true);
 		}
 	}
 
@@ -731,15 +1019,18 @@ public final class GridDamage {
 
 	/**
 	 * Fin de tick du niveau (avant tout choc) : vol sur sa lancée de chaque vaisseau qui subit les suites d'un éperonnage (audit 4.H3,
-	 * {@link Blame#ballistic}), puis entrées échues retirées. Une commande de pilote ou une poussée d'un membre de son groupe, un
-	 * amarrage, un repos durable ou un vaisseau introuvable (détruit, déchargé) y mettent fin ; la fenêtre fixe reste due. Quelques
-	 * entrées au plus : une recherche d'entité par entrée et par tick.
+	 * {@link Blame#ballistic}), élan et chute qu'il leur doit ({@link Blame#settle}), puis entrées échues retirées. Une commande de pilote
+	 * ou une poussée d'un membre de son groupe, un amarrage, un repos durable ou un vaisseau introuvable (détruit, déchargé) mettent fin à
+	 * la lancée ; la fenêtre fixe reste due. Quelques entrées au plus : une recherche d'entité par entrée et par tick.
 	 */
 	private static void updateBlames(ServerLevel level) {
+		long now = level.getGameTime();
+		if (!LAST_PILOTS.isEmpty()) {
+			LAST_PILOTS.values().removeIf(last -> now - last.tick() > ConstructionSettings.rammingBlameMaxTicks || last.tick() > now);
+		}
 		if (BLAMES.isEmpty()) {
 			return;
 		}
-		long now = level.getGameTime();
 		ResourceKey<Level> dimension = level.dimension();
 		Iterator<Map.Entry<UUID, Blame>> iterator = BLAMES.entrySet().iterator();
 		while (iterator.hasNext()) {
@@ -748,8 +1039,13 @@ public final class GridDamage {
 			if (blame.dimension != dimension) {
 				continue;
 			}
+			ShipEntity ship = level.getEntity(entry.getKey()) instanceof ShipEntity found && !found.isRemoved() ? found : null;
 			if (blame.ballistic) {
-				blame.ballistic = level.getEntity(entry.getKey()) instanceof ShipEntity ship && !ship.isRemoved() && ballistic(ship, blame, now);
+				blame.ballistic = ship != null && ballistic(ship, blame, now);
+			}
+			if (ship != null) {
+				ShipEntity frame = frameOf(ship);
+				blame.settle(preImpactVelocity(frame, now), gravityOf(level, frame));
 			}
 			if (!blame.active(now)) {
 				iterator.remove();
@@ -786,7 +1082,8 @@ public final class GridDamage {
 
 	/**
 	 * Scission (audit 4.H3) : le morceau {@code child} détaché de {@code old} hérite des suites d'éperonnage du groupe de {@code old}
-	 * (sinon un morceau, nouvelle entité, en sortirait libre). Appelé par {@code ShipSplitter} une fois le morceau ajouté au niveau.
+	 * (sinon un morceau, nouvelle entité, en sortirait libre). Armes coupées, détaché d'un vaisseau saisi, il est lâché par le remorqueur,
+	 * comme le vaisseau entier ({@link #onLetGo}). Appelé par {@code ShipSplitter} une fois le morceau ajouté au niveau.
 	 */
 	public static void onSplit(ShipEntity old, ShipEntity child) {
 		if (!(old.level() instanceof ServerLevel level)) {
@@ -795,6 +1092,13 @@ public final class GridDamage {
 		Blame blame = activeBlame(level, frameOf(old));
 		if (blame != null) {
 			BLAMES.put(child.getUUID(), blame.copyFor(child));
+		}
+		LastPilot pilot = LAST_PILOTS.get(old.getUUID());
+		if (pilot != null) {
+			LAST_PILOTS.put(child.getUUID(), pilot);
+		}
+		if (WeaponRules.sparesOthers(level) && DockingService.isGrabbed(old)) {
+			onLetGo(child, blameOf(level, old).chain());
 		}
 	}
 
@@ -830,8 +1134,7 @@ public final class GridDamage {
 	 * les suites ({@link Shooter#restrictedBy}, audit 4.H3).
 	 */
 	static Shooter effectiveShooter(ServerLevel level, ShipEntity frame) {
-		ShipEntity driver = driverOf(frame);
-		Shooter self = Shooter.ofShip(driver, responsiblePlayer(level, driver));
+		Shooter self = shooterOf(level, driverOf(frame));
 		List<Shooter.Identity> blame = currentBlame(level, frame);
 		return blame == null ? self : self.restrictedBy(blame);
 	}
@@ -853,6 +1156,16 @@ public final class GridDamage {
 			mass += member.getMass();
 		}
 		return mass;
+	}
+
+	/** Gravité (m/s²) que subit le groupe de repère {@code frame}, celle de sa physique. */
+	private static Vector3d gravityOf(ServerLevel level, ShipEntity frame) {
+		Vector3d gravity = new Vector3d();
+		if (!ShipSettings.gravityEnabled) {
+			return gravity;
+		}
+		Vector3dc at = frame.getTransform().position();
+		return GravityField.at(level, at.x(), at.y(), at.z(), gravity).add(frame.vehicleGravity().pull());
 	}
 
 	/** Vitesse du vaisseau avant les chocs de ce tick : celle du tick précédent (historique), sinon l'actuelle. */
@@ -892,6 +1205,11 @@ public final class GridDamage {
 	 * ses gardes comprises), sinon chacun des éperonneurs dont le groupe subit les suites (audit 4.H3), le pourrait avec ses armes :
 	 * règles du vaisseau une fois par éperonneur, protections du monde à chaque bloc touché (audit 4.B8 : avant, au premier point de
 	 * contact seulement). Membre d'un autre que celui qui conduit (remorquage) : les règles des armes de ce dernier aussi.
+	 *
+	 * <p>Armes coupées, ces règles épargnent le vaisseau d'un autre joueur ({@link WeaponRules#sparesProperty}) sans en faire un bélier
+	 * indestructible : amarré à celui qui conduit, il lui passe le choc, sur le bloc qui les relie ({@link #relay}) ; éperonné, il s'abîme
+	 * encore à sa propre vitesse ({@link Responsibility#ownSpeed}), et les suites ne l'épargnent que quelques secondes
+	 * ({@link ConstructionSettings#rammingSpareTicks}) : passé ce délai, il répond aussi des explosions de ses blocs envers lui-même.
 	 */
 	private static void seedOwnImpacts(ServerLevel level, ShipEntity owner, Responsibility duty, @Nullable ShipEntity rammer,
 			@Nullable Shooter rammerShooter, List<ShipImpact> impacts, Map<ReferenceKey, double[]> reference, Map<UUID, Ramming> ramming) {
@@ -906,19 +1224,33 @@ public final class GridDamage {
 		Long2BooleanOpenHashMap station = new Long2BooleanOpenHashMap();
 		// Éperonné par un autre : règles de ce vaisseau une fois par éperonneur (les protections du monde, à chaque bloc).
 		Map<Shooter, Boolean> permitted = new IdentityHashMap<>();
+		// De même quand le vaisseau en répond lui-même, pour la part de sa propre vitesse (armes coupées).
+		Map<Shooter, Boolean> permittedSelf = new IdentityHashMap<>();
+		boolean spares = WeaponRules.sparesOthers(level);
+		// Armes coupées, vaisseaux rencontrés qui doivent épargner celui-ci : même de face, il ne paie que sa propre vitesse.
+		Map<UUID, Boolean> strangers = new HashMap<>(2);
 		// Remorquage : membre d'un autre que celui qui conduit le groupe, règles des armes de ce dernier (une fois).
 		boolean own = duty.owns(owner);
 		Boolean towed = null;
+		// Part de ce vaisseau épargné, à la charge de celui qui le remorque : énergie, puis direction (repère du monde).
+		double[] relayed = null;
 		double effectEnergy = 0.0;
 		double ex = 0.0;
 		double ey = 0.0;
 		double ez = 0.0;
 		for (ShipImpact impact : impacts) {
 			Ramming rule = impact.otherShip() == null ? Ramming.NONE : ramming.getOrDefault(impact.otherShip(), Ramming.NONE);
-			double energy = rule.scale()
-				* dissipatedEnergy(impact.impulse(), reference.get(ReferenceKey.of(impact))[0], ConstructionSettings.impactSafeSpeed);
+			double approach = reference.get(ReferenceKey.of(impact))[0];
+			double energy = rule.scale() * dissipatedEnergy(impact.impulse(), approach, ConstructionSettings.impactSafeSpeed);
 			if (energy <= 0.0) {
 				continue;
+			}
+			if (spares && impact.otherShip() != null && rule.shooter() == null && strangers.computeIfAbsent(impact.otherShip(),
+				key -> WeaponRules.sparesProperty(level, duty.met(key), owner.owner(), owner.ownerName()))) {
+				energy = rule.scale() * duty.ownEnergy(impact, approach);
+				if (energy <= 0.0) {
+					continue;
+				}
 			}
 			// La normale va de l'obstacle vers le vaisseau : un pas le long d'elle entre dans le bloc du vaisseau.
 			Vec3 localNormal = pose.toLocalDir(impact.normal());
@@ -930,13 +1262,26 @@ public final class GridDamage {
 					if (towed == null) {
 						towed = WeaponRules.mayDamageShipOfAnyConstruct(level, duty.self(), owner);
 					}
+					if (!towed && guards.isEmpty() && WeaponRules.sparesProperty(level, duty.self(), owner.owner(), owner.ownerName())) {
+						double part = energy * (impact.betweenShips() ? ShipSettings.shipShipShare : 1.0);
+						relayed = relayed == null ? new double[4] : relayed;
+						relayed[0] += part;
+						relayed[1] += part * impact.normal().x;
+						relayed[2] += part * impact.normal().y;
+						relayed[3] += part * impact.normal().z;
+					}
 					if (!towed || !duty.self().mayBreakAt(level, world)) {
 						continue;
 					}
 				}
-				if (!guardsPermit(level, guards, permitted, owner, world)) {
-					// Éperonné, ou projeté par un éperonnage, là où une arme d'un éperonneur n'aurait pas le droit d'abîmer : rien pour ce bloc.
-					continue;
+				Shooter liable = rule.shooter() != null || duty.spared ? null : duty.self();
+				if (!guardsPermit(level, guards, liable, permitted, owner, world)) {
+					// Éperonné, ou projeté par un éperonnage, là où une arme d'un éperonneur n'aurait pas le droit d'abîmer : rien pour ce
+					// bloc. Armes coupées, être épargné n'excuse pas la vitesse qu'il y mettait déjà, comme pour ses occupants.
+					energy = spares && liable == null ? rule.scale() * duty.ownEnergy(impact, approach) : 0.0;
+					if (energy <= 0.0 || !guardsPermit(level, guards, duty.self(), permittedSelf, owner, world)) {
+						continue;
+					}
 				}
 			}
 			double shipShare = 1.0;
@@ -955,7 +1300,11 @@ public final class GridDamage {
 					shipShare = 1.0 - ConstructionSettings.worldBlockShare;
 				}
 			}
-			double shipEnergy = energy * shipShare;
+			// Un bouclier encaisse la part de la coque ; station heurtée, cratère et blessures restent ceux du choc (docs/SHIELD_FIELD_DESIGN.md).
+			double shipEnergy = ShieldGuard.crash(owner, impact.localPoint(), energy * shipShare);
+			if (shipEnergy <= 0.0) {
+				continue;
+			}
 			double[] seed = seeds.computeIfAbsent(local, key -> new double[4]);
 			seed[0] += shipEnergy;
 			seed[1] += shipEnergy * localNormal.x;
@@ -969,6 +1318,9 @@ public final class GridDamage {
 			ez += shown * impact.worldPoint().z;
 		}
 		applyWorldShare(level, duty, worldEnergy);
+		if (relayed != null) {
+			relay(level, duty, owner, relayed);
+		}
 		if (seeds.isEmpty()) {
 			return;
 		}
@@ -981,6 +1333,7 @@ public final class GridDamage {
 		boolean retain = GridAgent.ownerRequired(level.getServer());
 		if (blame != null || !retain) {
 			crash.blame = blame;
+			crash.self = blame != null && rammerShooter == null && !duty.spared && WeaponRules.sparesOthers(level) ? duty.self() : null;
 			if (rammerShooter != null || !retain) {
 				crash.rammer = rammer;
 			}
@@ -997,13 +1350,45 @@ public final class GridDamage {
 	}
 
 	/**
+	 * Choc du vaisseau épargné {@code towed}, remorqué ou saisi par un joueur qui n'est pas un allié de son propriétaire : l'énergie
+	 * {@code relayed} (puis sa direction) passe au vaisseau qui conduit le groupe, par le bloc qui les relie (connecteur, patin). Bloc qui
+	 * cède : le lien avec lui.
+	 */
+	private static void relay(ServerLevel level, Responsibility duty, ShipEntity towed, double[] relayed) {
+		ShipEntity driver = duty.driver;
+		if (driver.gridContext() == null || driver.isUnreadable()) {
+			return;
+		}
+		BlockPos joint = null;
+		for (DockLink link : driver.dock().links()) {
+			if (link.other() instanceof Endpoint.ShipEndpoint end && (joint == null || end.ship().equals(towed.getUUID()))) {
+				joint = link.selfPos();
+			}
+		}
+		if (joint == null) {
+			return;
+		}
+		Vec3 at = driver.getTransform().toWorld(Vec3.atCenterOf(joint));
+		relayed[0] = ShieldGuard.crash(driver, Vec3.atCenterOf(joint), relayed[0]);
+		if (relayed[0] <= 0.0) {
+			return;
+		}
+		Vec3 direction = driver.getTransform().toLocalDir(new Vec3(relayed[1], relayed[2], relayed[3]));
+		Crash crash = CRASHES.computeIfAbsent(driver, key -> new Crash(driver, duty.frame, driver));
+		crash.addEffect(relayed[0], at.x, at.y, at.z);
+		crash.propagation.seed(joint.getX(), joint.getY(), joint.getZ(), relayed[0], direction.x, direction.y, direction.z);
+	}
+
+	/**
 	 * Les éperonneurs {@code guards} pourraient-ils tous abîmer le bloc du vaisseau {@code owner} à la position monde {@code world} :
 	 * règles du vaisseau (une fois par éperonneur, {@code permitted}) et protections du monde ({@link Shooter#mayBreakAt}, gardes
-	 * comprises) ?
+	 * comprises) ? {@code liable} : celui qui répond du bien d'autrui ({@link WeaponRules#sparesProperty}) à leur place, ou null.
 	 */
-	private static boolean guardsPermit(ServerLevel level, List<Shooter> guards, Map<Shooter, Boolean> permitted, ShipEntity owner, BlockPos world) {
+	private static boolean guardsPermit(ServerLevel level, List<Shooter> guards, @Nullable Shooter liable, Map<Shooter, Boolean> permitted,
+			ShipEntity owner, BlockPos world) {
 		for (Shooter guard : guards) {
-			if (!permitted.computeIfAbsent(guard, key -> WeaponRules.mayDamageShip(level, key, owner)) || !guard.mayBreakAt(level, world)) {
+			if (!permitted.computeIfAbsent(guard, key -> WeaponRules.mayDamageShip(level, key, liable == null ? key : liable, owner))
+				|| !guard.mayBreakAt(level, world)) {
 				return false;
 			}
 		}
@@ -1014,7 +1399,8 @@ public final class GridDamage {
 	 * Part « monde » : blocs constructibles du monde touchés (stations), seuls, au nom du vaisseau qui conduit le groupe
 	 * ({@code duty}) : rien sans propriétaire ni pilote sur un serveur multijoueur, et seulement là où son pilote (sinon le faux
 	 * joueur de son propriétaire) aurait le droit de casser ({@link Shooter#mayBreakAt}), et chacun de ses éperonneurs aussi s'il en
-	 * subit les suites (audit 4.H3 : la base d'un joueur ne cède pas au vaisseau qu'on y a projeté).
+	 * subit les suites (audit 4.H3 : la base d'un joueur ne cède pas au vaisseau qu'on y a projeté). Armes coupées sur un serveur
+	 * multijoueur : la base d'un joueur qui n'est pas un allié est épargnée ({@link WeaponRules#mayDamageStation}) ; elle reste un obstacle.
 	 */
 	private static void applyWorldShare(ServerLevel level, Responsibility duty, Long2DoubleOpenHashMap worldEnergy) {
 		if (worldEnergy.isEmpty()) {
@@ -1045,7 +1431,7 @@ public final class GridDamage {
 				if (shooter == null) {
 					shooter = duty.thirdParties();
 				}
-				if (WeaponRules.accountable(level, shooter) && shooter.mayBreakAt(level, pos)) {
+				if (WeaponRules.accountable(level, shooter) && WeaponRules.mayDamageStation(level, shooter, pos) && shooter.mayBreakAt(level, pos)) {
 					// Réacteur de station qui cède (docs/REACTOR_EXPLOSION_DESIGN.md §E) : il explose, le vaisseau responsable compris
 					// (règles physiques, D3) ; les réservoirs et les lance-missiles d'une station heurtée n'explosent pas.
 					GridContext context = grids.contextAt(pos);
@@ -1125,8 +1511,10 @@ public final class GridDamage {
 				second = crash.rammer == null || crash.rammer.isRemoved() ? null : crash.rammer;
 			} else {
 				ShipEntity driver = crash.driver.isRemoved() ? responsible : crash.driver;
-				shooter = Shooter.ofShip(driver, responsiblePlayer(level, driver));
-				second = responsible == owner ? null : responsible;
+				shooter = shooterOf(level, driver);
+				// Repère du groupe appartenant à un autre (amarré), armes coupées : un tiers comme un autre, épargné.
+				second = responsible == owner || WeaponRules.sparesProperty(level, shooter, responsible.owner(), responsible.ownerName()) ? null
+					: responsible;
 			}
 			while (!crash.blasts.isEmpty() && budget - used >= BLAST_COST) {
 				CrashBlasts.explode(level, owner, second, shooter, crash.blasts.poll(), crash);
@@ -1159,7 +1547,7 @@ public final class GridDamage {
 		@Override
 		public double integrity(int x, int y, int z) {
 			BlockState state = storage.getBlockState(x, y, z);
-			if (state.isAir()) {
+			if (state.isAir() || ForceFieldBlock.is(state)) {
 				return CrashPropagation.AIR;
 			}
 			if (!Constructible.is(state)) {
@@ -1226,6 +1614,27 @@ public final class GridDamage {
 		}
 		UUID owner = ship.owner();
 		return owner == null ? null : level.getServer().getPlayerList().getPlayer(owner);
+	}
+
+	/**
+	 * Tireur « soi » du vaisseau {@code ship} : lui, avec son joueur responsable. Armes coupées, un vaisseau sans propriétaire que son pilote
+	 * vient de quitter répond encore au nom de celui-ci ({@link #notePilot}), même déconnecté : sinon personne n'en répondrait, et sauter
+	 * juste avant le choc suffirait à blesser les autres joueurs.
+	 */
+	static Shooter shooterOf(ServerLevel level, ShipEntity ship) {
+		ServerPlayer player = responsiblePlayer(level, ship);
+		LastPilot last = player == null && ship.owner() == null ? LAST_PILOTS.get(ship.getUUID()) : null;
+		return last != null && WeaponRules.sparesOthers(level) ? Shooter.ofShipLedBy(ship, last.player()) : Shooter.ofShip(ship, player);
+	}
+
+	/**
+	 * Le joueur {@code pilot} commande à ce tick le vaisseau sans propriétaire {@code ship} : il en répond encore après l'avoir quitté, au
+	 * plus {@link ConstructionSettings#rammingBlameMaxTicks} ticks, comme d'une lancée. Armes coupées seulement.
+	 */
+	public static void notePilot(ShipEntity ship, ServerPlayer pilot) {
+		if (WeaponRules.sparesOthers(pilot.level())) {
+			LAST_PILOTS.put(ship.getUUID(), new LastPilot(pilot.getUUID(), pilot.level().getGameTime()));
+		}
 	}
 
 	/**

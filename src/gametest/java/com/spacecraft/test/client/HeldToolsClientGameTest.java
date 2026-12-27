@@ -2,6 +2,7 @@ package com.spacecraft.test.client;
 
 import com.spacecraft.client.construction.ConstructionPaletteScreen;
 import com.spacecraft.client.input.ModKeyMappings;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.registry.ModBlocks;
 import java.util.List;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -77,8 +78,9 @@ public class HeldToolsClientGameTest implements FabricClientGameTest {
 		context.waitForScreen(ConstructionPaletteScreen.class);
 		context.waitTicks(3);
 		expect(context, ModBlocks.LIGHT_ARMOR_BLOCK, "Weight: 500 kg", null);
-		expect(context, ModBlocks.SOLAR_PANEL, "Weight: 1 t", "Max power output: 40.0 kW");
-		expect(context, ModBlocks.LARGE_REACTOR, "Weight: 9 t", "Max power output: 12.0 MW");
+		// L'ancien panneau d'une case n'est plus dans la palette : son successeur, mêmes poids et puissance.
+		expect(context, BlockSuccessors.current(ModBlocks.SOLAR_PANEL), "Weight: 1 t", "Max power output: 20.0 kW");
+		expect(context, ModBlocks.LARGE_REACTOR, "Weight: 9 t", "Max power output: 5.00 MW");
 		expect(context, ModBlocks.BATTERY, "Weight: 1 t", "Max discharge: 1.00 MW");
 		expect(context, ModBlocks.REFINERY, "Weight: 16 t", null);
 		for (Block block : List.of(ModBlocks.LARGE_REACTOR, ModBlocks.BATTERY, ModBlocks.REFINERY)) {

@@ -325,6 +325,7 @@ class FootprintTest {
 	 * case arrière du bas (0,0,2) = indice 4 et port au dos (bit 3).
 	 * {@code CONVEYOR_SORTER} (trieur de convoyeurs) : une case, ports nord (bit 2) et sud (bit 3), lumière passante.
 	 * {@code REMOTE_CONTROL} et {@code CAMERA} (fiches 11 et 12) : une case, aucun port, lumière passante.
+	 * Successeurs des anciens blocs d'une case ({@code _LxHxP}) : ports calculés à la main depuis la table de INSTALLATION_BLOCS_RELIEF.
 	 */
 	private static final java.util.Map<String, CellValues> CELL_VALUES = java.util.Map.ofEntries(
 		java.util.Map.entry("ASSEMBLER", CellValues.uniform(2, "0=49 1=8")),
@@ -344,7 +345,25 @@ class FootprintTest {
 		java.util.Map.entry("COCKPIT", CellValues.uniform(6, "2=1 4=8")),
 		java.util.Map.entry("CONVEYOR_SORTER", CellValues.uniform(1, "0=12")),
 		java.util.Map.entry("REMOTE_CONTROL", CellValues.uniform(1, "")),
-		java.util.Map.entry("CAMERA", CellValues.uniform(1, "")));
+		java.util.Map.entry("CAMERA", CellValues.uniform(1, "")),
+		java.util.Map.entry("GAS_TANK_1X2X1", CellValues.uniform(2, "0=9 1=2")),
+		java.util.Map.entry("OXYGEN_HYDROGEN_GENERATOR_1X2X1", CellValues.uniform(2, "0=9 1=8")),
+		java.util.Map.entry("HYDROGEN_ENGINE_1X1X2", CellValues.uniform(2, "0=49 1=8")),
+		java.util.Map.entry("SOLAR_PANEL_4X2X1", CellValues.uniform(8, "")),
+		java.util.Map.entry("LARGE_CARGO_CONTAINER_3X3X3", CellValues.uniform(27, "10=1 12=16 14=32 16=2 22=8")),
+		java.util.Map.entry("MEDICAL_ROOM_2X1X2", CellValues.uniform(4, "2=8 3=8")),
+		java.util.Map.entry("BEACON_1X2X1", CellValues.uniform(2, "")),
+		java.util.Map.entry("ANTENNA_1X6X2", CellValues.uniform(12, "")),
+		java.util.Map.entry("SHIP_DRILL_1X1X3", CellValues.uniform(3, "2=59")),
+		java.util.Map.entry("SHIP_WELDER_1X1X2", CellValues.uniform(2, "1=59")),
+		java.util.Map.entry("SHIP_GRINDER_1X1X2", CellValues.uniform(2, "1=59")),
+		java.util.Map.entry("MISSILE_LAUNCHER_1X1X2", CellValues.uniform(2, "1=59")),
+		java.util.Map.entry("TURRET_3X3X3", CellValues.uniform(27, "9=16 10=1 11=32 19=8")),
+		java.util.Map.entry("LANDING_GEAR_1X3X2", CellValues.uniform(6, "")),
+		java.util.Map.entry("PISTON_1X1X2", CellValues.uniform(2, "1=8")),
+		java.util.Map.entry("SCREEN_1X1", CellValues.uniform(1, "")),
+		java.util.Map.entry("SCREEN_2X1", CellValues.uniform(2, "")),
+		java.util.Map.entry("SCREEN_3X2", CellValues.uniform(6, "")));
 
 	/**
 	 * Non-régression (relecture du lot 1, M3) : ports, passage de la lumière et cases visuelles de chaque définition pleine de

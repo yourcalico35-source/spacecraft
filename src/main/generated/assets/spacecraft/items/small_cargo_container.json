@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/small_cargo_container"
+    "model": "spacecraft:block/small_cargo_container_item"
   }
 }

@@ -35,6 +35,7 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -555,6 +556,36 @@ public class BlueprintLibraryGameTests {
 	}
 
 	// --- Fichiers modifiés à la main -----------------------------------------------------------------------------
+
+	/**
+	 * Plan enregistré avant le filtre des noms (audit de sécurité de la 0.3.0) : code de mise en forme, retour à la ligne et séparateur
+	 * Unicode dans le nom et l'auteur. Indexé, relu et montré avec des noms propres ; son fichier garde sa place et ses octets.
+	 */
+	@GameTest(maxTicks = 40)
+	public void rawNamesAreCleanedWithoutLosingThePlan(GameTestHelper helper) throws IOException {
+		Path folder = isolatedFolder("raw");
+		try {
+			BlueprintData data = plan("Brut", null, "Testeur", 3);
+			CompoundTag tag = BlueprintFiles.encode(data);
+			tag.putString("name", "§cFaux\n\u2028message");
+			tag.putString("author_name", "§4Quelqu'un\r\u2029");
+			Path file = folder.resolve("Ancien plan.nbt");
+			writeByHand(tag, file);
+			byte[] before = Files.readAllBytes(file);
+			BlueprintLibrary library = open(helper, folder);
+			helper.assertValueEqual(library.index().size(), 1, "plan indexé");
+			BlueprintData read = library.load(data.id()).orElseThrow(() -> helper.assertionException("plan perdu"));
+			helper.assertValueEqual(read.name(), "cFauxmessage", "nom");
+			helper.assertValueEqual(read.authorName(), "4Quelqu'un", "auteur");
+			helper.assertValueEqual(library.info(data.id()).orElseThrow().name(), "cFauxmessage", "nom de l'index");
+			library.refresh();
+			helper.assertTrue(library.ignored().isEmpty() && library.load(data.id()).isPresent(), "toujours là après une relecture du dossier");
+			helper.assertTrue(Arrays.equals(before, Files.readAllBytes(file)), "fichier intact, sous son nom");
+		} finally {
+			deleteFolder(folder);
+		}
+		helper.succeed();
+	}
 
 	/**
 	 * Fichier déposé à la main pendant que le jeu tourne : visible à la liste suivante ; renommé à la main : retrouvé sous son

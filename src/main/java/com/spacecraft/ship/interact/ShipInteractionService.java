@@ -4,8 +4,11 @@ import com.spacecraft.SpaceCraft;
 import com.spacecraft.access.AccessRules;
 import com.spacecraft.content.block.Constructible;
 import com.spacecraft.content.block.SEBlock;
+import com.spacecraft.content.blockentity.BulkDrops;
+import com.spacecraft.content.block.ship.ControlSeat;
 import com.spacecraft.content.item.ConstructionSelection;
 import com.spacecraft.content.item.ConstructionToolItem;
+import com.spacecraft.content.item.SuccessorBlockItem;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.grid.construction.ConstructionService;
@@ -15,15 +18,21 @@ import com.spacecraft.mixin.FenceGateBlockAccessor;
 import com.spacecraft.mixin.TrapDoorBlockAccessor;
 import com.spacecraft.network.payload.ShipInteractPayload;
 import com.spacecraft.remote.RemoteBodyGuard;
+import com.spacecraft.seat.SeatSight;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipOwnership;
+import com.spacecraft.ship.ShipRaycast;
 import com.spacecraft.ship.ShipSaves;
 import com.spacecraft.ship.attach.AttachFrames;
+import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.attach.ShipAttachable;
 import com.spacecraft.ship.attach.ShipAttachment;
+import com.spacecraft.ship.grid.ShipBlockEntityHost;
+import com.spacecraft.ship.grid.ShipFurnace;
 import com.spacecraft.ship.limit.ShipLimits;
 import com.spacecraft.ship.math.ShipTransform;
+import com.spacecraft.ship.storage.ShipBlockStorage;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,7 +47,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -66,9 +74,9 @@ import org.jspecify.annotations.Nullable;
  * <p>Protections : poser exige de pouvoir modifier le vaisseau ({@link ShipOwnership}) ; casser est permis à tous
  * (docs/OWNERSHIP.md : casser oui, fouiller non), sous les protections du monde (zone du point d'apparition, bordure, mode
  * aventure) ; le contenu d'un conteneur cassé par qui n'a pas le droit de l'ouvrir tombe au sol au lieu d'aller dans son
- * inventaire. Les mods de protection voient les mêmes événements que pour un bloc du monde, à la position monde du bloc
- * ({@link ShipProtection} : {@code UseBlockCallback} avant d'utiliser un bloc ou de poser, {@code PlayerBlockBreakEvents}
- * autour de la casse).
+ * inventaire. S'asseoir de l'extérieur demande en plus de voir le siège ({@link #seatWithinSight}). Les mods de protection voient
+ * les mêmes événements que pour un bloc du monde, à la position monde du bloc ({@link ShipProtection} : {@code UseBlockCallback}
+ * avant d'utiliser un bloc ou de poser, {@code PlayerBlockBreakEvents} autour de la casse).
  */
 public final class ShipInteractionService {
 	/** Marge de portée, comme {@code handleUseItemOn} (1 bloc). */
@@ -165,9 +173,9 @@ public final class ShipInteractionService {
 	public static Vec3 localEye(ServerPlayer player, ShipEntity ship, double poseTick) {
 		ShipAttachment attachment = ShipAttachable.of(player);
 		if (attachment != null && attachment.shipId == ship.getId()) {
-			return attachment.feet.add(0.0, player.getEyeHeight(), 0.0);
+			return attachment.reachFeet().add(0.0, player.getEyeHeight(), 0.0);
 		}
-		return historicalPose(ship, poseTick).toLocal(player.getEyePosition());
+		return ServerShipAttachments.seenPose(player, ship, poseTick).toLocal(player.getEyePosition());
 	}
 
 	/** Regard du joueur dans le repère local du vaisseau. */
@@ -176,13 +184,61 @@ public final class ShipInteractionService {
 		if (attachment != null && attachment.shipId == ship.getId()) {
 			return AttachFrames.viewVector(attachment.yaw, attachment.pitch);
 		}
-		return historicalPose(ship, poseTick).toLocalDir(player.getViewVector(1.0F));
+		return ServerShipAttachments.seenPose(player, ship, poseTick).toLocalDir(player.getViewVector(1.0F));
 	}
 
-	private static ShipTransform historicalPose(ShipEntity ship, double poseTick) {
-		long now = ship.level().getGameTime();
-		ShipTransform pose = ship.poseHistory().at(Math.clamp(poseTick, now - 64.0, now));
-		return pose != null ? pose : ship.getTransform();
+	/**
+	 * Un joueur qui n'est ni à bord ni déjà assis sur ce vaisseau peut-il s'asseoir au siège, au poste ou à la cabine dont il a cliqué la
+	 * case {@code local} ? S'asseoir le place à l'intérieur (audit de la 0.3.0, fiche 11) : il faut
+	 * <ul>
+	 *   <li>que le siège soit encore à portée à la pose <b>courante</b> ({@link ShipEntity#isWithinInteractionRange}), à moins que le
+	 *       joueur n'accompagne le vaisseau (jetpack à sa vitesse : son propre mouvement couvre le retard de ce qu'il voyait, sans
+	 *       compter pour plus que la vitesse du vaisseau) ;</li>
+	 *   <li>que la ligne de son œil au point cliqué ne rencontre rien d'autre que le siège visé (cabine, poste) : ni bloc de ce vaisseau,
+	 *       ni mur du monde, ni autre vaisseau ({@link SeatSight}).</li>
+	 * </ul>
+	 * L'œil du serveur est celui du dernier paquet, la visée du client date d'une image entre les deux derniers ticks : l'une des lignes
+	 * tirées de l'œil actuel, de celui du tick précédent, à la pose vue ou à la pose courante, suffit.
+	 */
+	private static boolean seatWithinSight(ServerPlayer player, ShipEntity ship, BlockPos local, BlockState state, ShipInteractPayload payload) {
+		ShipAttachment attachment = ShipAttachable.of(player);
+		if (attachment != null && attachment.shipId == ship.getId() || player.getVehicle() == ship) {
+			return true;
+		}
+		Vec3 eye = player.getEyePosition();
+		Vec3 movement = player.getKnownMovement();
+		if (!ship.isWithinInteractionRange(player, local, RANGE_BUFFER)) {
+			double seenTick = ServerShipAttachments.laggedPoseTick(player, ship, payload.poseTick());
+			double speed = Math.max(ship.poseHistory().pointVelocityPerTick(ship.level().getGameTime(), eye).length(),
+				ship.poseHistory().pointVelocityPerTick(seenTick, eye).length());
+			Vec3 along = movement.length() > speed ? movement.scale(speed / movement.length()) : movement;
+			Vec3 alongside = ship.getTransform().toLocal(eye.add(along.scale(ship.level().getGameTime() - seenTick)));
+			double range = player.blockInteractionRange() + RANGE_BUFFER;
+			if (!(new AABB(local).distanceToSqr(alongside) < range * range)) {
+				return false;
+			}
+		}
+		BlockPos seat = MultiCellBlock.owner(local, state, ship::getBlockState);
+		Vec3 before = eye.subtract(movement);
+		Vec3 hit = SeatSight.inside(payload.localHit(), local);
+		double tick = ServerShipAttachments.laggedPoseTick(player, ship, payload.poseTick());
+		ShipTransform seen = ServerShipAttachments.seenPose(player, ship, payload.poseTick());
+		ShipTransform now = ship.getTransform();
+		long current = ship.level().getGameTime();
+		return seesSeat(player, ship, seat, seen, tick, eye, hit) || seesSeat(player, ship, seat, seen, tick, before, hit)
+			|| seesSeat(player, ship, seat, now, current, eye, hit) || seesSeat(player, ship, seat, now, current, before, hit);
+	}
+
+	/**
+	 * Rien entre l'œil {@code eye} (monde) et le point local {@code hit} du vaisseau posé en {@code pose} au tick {@code tick}, que le bloc de
+	 * case principale {@code seat} ? Un bloc du siège touché en premier compte pour le point cliqué.
+	 */
+	private static boolean seesSeat(ServerPlayer player, ShipEntity ship, BlockPos seat, ShipTransform pose, double tick, Vec3 eye, Vec3 hit) {
+		ShipBlockStorage storage = ship.getStorage();
+		ShipRaycast.LocalHit first = ShipRaycast.clipLocal(storage, pose.toLocal(eye), hit, SeatSight.HIDES);
+		return (first == null || SeatSight.reached(first.location(), hit)
+			|| MultiCellBlock.owner(first.pos(), storage.getBlockState(first.pos()), storage::getBlockState).equals(seat))
+			&& SeatSight.clear(player, eye, pose.toWorld(first == null ? hit : first.location()), tick, ship, null);
 	}
 
 	private static boolean hitInsideBlock(Vec3 hit, BlockPos local) {
@@ -204,6 +260,11 @@ public final class ShipInteractionService {
 		GridContext context = ship.gridContext();
 		BlockHitResult hit = new BlockHitResult(payload.localHit(), payload.face(), local, false);
 		if (state.getBlock() instanceof SEBlock block) {
+			// Toutes les cases d'une cabine assoient à son siège (CockpitBlock#useMain) : contrôle sur la case cliquée, quelle qu'elle soit.
+			if (state.getBlock() instanceof ControlSeat && !seatWithinSight(player, ship, local, state, payload)) {
+				player.sendOverlayMessage(Component.translatable("message.spacecraft.seat.cannot_sit"));
+				return;
+			}
 			if (context != null) {
 				block.useInGrid(context, state, local, player, hit);
 			}
@@ -218,6 +279,21 @@ public final class ShipInteractionService {
 			}
 		} else if (state.getBlock() instanceof FenceGateBlock gate) {
 			toggleGate(player, ship, local, state, gate, payload.poseTick());
+		} else if (ShipFurnace.supports(state)) {
+			openFurnace(player, ship, local);
+		} else if (state.is(Blocks.CRAFTING_TABLE)) {
+			ShipCraftingMenu.open(player, ship, local);
+		}
+	}
+
+	/** Four : son menu ; un four au NBT illisible, laissé inerte ({@link ShipFurnace}), le dit au joueur. */
+	private static void openFurnace(ServerPlayer player, ShipEntity ship, BlockPos local) {
+		ShipBlockEntityHost host = ship.blockEntityHost();
+		ShipFurnace furnace = host == null ? null : host.furnace(local);
+		if (furnace != null) {
+			furnace.open(player);
+		} else {
+			player.sendOverlayMessage(Component.translatable("message.spacecraft.furnace.unreadable"));
 		}
 	}
 
@@ -275,7 +351,7 @@ public final class ShipInteractionService {
 			return;
 		}
 		// Propriétés d'état portées par l'objet, comme BlockItem#updateBlockStateFromTag.
-		state = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY).apply(state);
+		state = SuccessorBlockItem.stateProperties(stack).apply(state);
 		// Bloc à empreinte (MULTICELL_DESIGN, décision 3) : l'état rendu est celui de la case posée sur la case visée ; la pose part
 		// de la case principale, qui doit être libre elle aussi si elle n'est pas la case visée.
 		MultiCellBlock.Cell main = MultiCellBlock.main(target, state);
@@ -430,13 +506,21 @@ public final class ShipInteractionService {
 			Player receiver = !player.preventsBlockDrops() && AccessRules.mayAccess(player, context, blockEntity) ? player : null;
 			if (blockEntity instanceof Container container) {
 				// Jamais removeItem sur une block entity sans niveau (tourne-disque qui joue : plantage du tick ; HeldContents).
+				boolean whole = BulkDrops.applies(container);
 				for (ItemStack stack : HeldContents.takeContainer(container)) {
-					context.dropOrGive(owner, stack, receiver);
+					if (whole) {
+						context.dropWholeOrGive(owner, stack, receiver);
+					} else {
+						context.dropOrGive(owner, stack, receiver);
+					}
 				}
 			}
 			// Livre d'un pupitre, aliments d'un feu de camp (audit du 2026-12-05, 3.B1) : rendus de même, et non plus perdus.
 			for (ItemStack stack : HeldContents.take(blockEntity)) {
 				context.dropOrGive(owner, stack, receiver);
+			}
+			if (blockEntity instanceof ShipFurnace furnace) {
+				furnace.releaseExperience(level, receiver == null ? null : player);
 			}
 		}
 		if (!player.preventsBlockDrops() && context != null) {

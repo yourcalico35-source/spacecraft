@@ -282,7 +282,7 @@ public final class ConstructView {
 		List<SEBlockEntity> visible = new ArrayList<>();
 		IntArrayList memberOf = new IntArrayList();
 		Set<String> seenGroups = new LinkedHashSet<>();
-		int max = Math.max(1, LogicSettings.terminalMaxEntries);
+		int max = TerminalSettings.MAX_BLOCKS.get();
 		boolean truncated = false;
 		for (int m = 0; m < construct.members().size(); m++) {
 			Construct.Member member = construct.members().get(m);
@@ -336,9 +336,9 @@ public final class ConstructView {
 			SEBlockEntity blockEntity = visible.get(i);
 			entries.add(entry(blockEntity, memberOf.getInt(i), groupIndex, types.computeIfAbsent(blockEntity.getType(), TypeInfo::of)));
 		}
-		Optional<ActionList> toolbar = seat == null ? Optional.empty() : Optional.of(seat.toolbar());
+		List<ActionList> toolbars = seat == null ? List.of() : seat.toolbars();
 		int equipped = seat == null ? -1 : seat.seatControl().equipped();
-		return new Snapshot(new TerminalHeader(members, memberSlots, groups, truncated, toolbar, equipped, foreign, foreignBlocks), entries);
+		return new Snapshot(new TerminalHeader(members, memberSlots, groups, truncated, toolbars, equipped, foreign, foreignBlocks), entries);
 	}
 
 	/** Bloc du monde posé par un joueur qui n'est pas allié de {@code reference} (décision gardée par poseur pour l'instantané). */

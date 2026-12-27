@@ -26,7 +26,13 @@ public enum AutoOrientation {
 	 * horizontal du joueur ({@code of(horizontal, UP)}) : le pilote regarde comme le poseur, quelle que soit la face cliquée.
 	 * {@link #UPRIGHT} tournerait au contraire l'avant vers le joueur.
 	 */
-	UPRIGHT_FORWARD;
+	UPRIGHT_FORWARD,
+	/**
+	 * Tourelles : le bas du modèle se pose contre la face cliquée, sol, mur ou plafond, même si elle n'est pas pleine (comme le bloc
+	 * d'une case) ; canon au repos dans le sens du regard sur un sol ou un plafond, vers le haut sur un mur. Sans face cliquée (bloc
+	 * remplacé) : posé au sol.
+	 */
+	MOUNT_OUT;
 
 	/** Orientation de la pose automatique sans face de support (repli sur le regard pour {@link #FACE_OUT}). */
 	public ShapeOrientation orientation(Direction horizontal, Direction nearest) {
@@ -38,9 +44,18 @@ public enum AutoOrientation {
 	 *
 	 * @param horizontal direction horizontale du regard du joueur ({@code getHorizontalDirection})
 	 * @param nearest direction la plus proche du regard ({@code getNearestLookingDirection})
-	 * @param support face pleine cliquée d'un support (normale sortante, vers la case posée), ou null ; seul {@link #FACE_OUT} la lit
+	 * @param support face pleine cliquée d'un support (normale sortante, vers la case posée), ou null ; seuls {@link #FACE_OUT} et
+	 *     {@link #MOUNT_OUT} la lisent
 	 */
 	public ShapeOrientation orientation(Direction horizontal, Direction nearest, @Nullable Direction support) {
+		return orientation(horizontal, nearest, support, support);
+	}
+
+	/**
+	 * Comme {@link #orientation(Direction, Direction, Direction)} ; {@code clicked} : face cliquée d'un support, pleine ou non, ou null (bloc
+	 * remplacé) ; seul {@link #MOUNT_OUT} la lit.
+	 */
+	public ShapeOrientation orientation(Direction horizontal, Direction nearest, @Nullable Direction support, @Nullable Direction clicked) {
 		return switch (this) {
 			case UPRIGHT -> ShapeOrientation.fromBaseAndBack(Direction.DOWN, horizontal.getOpposite());
 			case UPRIGHT_FORWARD -> of(horizontal, Direction.UP);
@@ -48,6 +63,10 @@ public enum AutoOrientation {
 				Direction front = support != null ? support : nearest.getOpposite();
 				Direction up = front.getAxis().isVertical() ? horizontal : Direction.UP;
 				yield of(front, up);
+			}
+			case MOUNT_OUT -> {
+				Direction mount = clicked != null ? clicked : Direction.UP;
+				yield of(mount.getAxis().isVertical() ? horizontal : Direction.UP, mount);
 			}
 		};
 	}

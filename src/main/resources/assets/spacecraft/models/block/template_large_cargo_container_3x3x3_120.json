@@ -1,0 +1,278 @@
+{
+	"__comment": "Gabarit de la case 120 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "cadre haut [120]",
+			"from": [
+				0,
+				9,
+				1
+			],
+			"to": [
+				16,
+				15,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						1,
+						16,
+						7
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						16,
+						16
+					],
+					"texture": "#skin"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "coffre [120]",
+			"from": [
+				0,
+				0,
+				4
+			],
+			"to": [
+				16,
+				9,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						7,
+						16,
+						16
+					],
+					"texture": "#leaf"
+				}
+			}
+		},
+		{
+			"name": "arceau 1, toit [120]",
+			"from": [
+				0,
+				15,
+				12
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						1
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "plaque du linteau [120]",
+			"from": [
+				4,
+				10,
+				0.5
+			],
+			"to": [
+				12,
+				14,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						9,
+						16,
+						13
+					],
+					"texture": "#gear"
+				},
+				"east": {
+					"uv": [
+						8,
+						14,
+						12,
+						14.5
+					],
+					"texture": "#gear",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						8,
+						14,
+						12,
+						14.5
+					],
+					"texture": "#gear",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						8,
+						14,
+						16,
+						14.5
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						8,
+						14,
+						16,
+						14.5
+					],
+					"texture": "#gear"
+				}
+			}
+		},
+		{
+			"name": "barre intérieure 3 1 [120]",
+			"from": [
+				1,
+				0,
+				0.25
+			],
+			"to": [
+				3,
+				13,
+				2.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5.5,
+						13,
+						7.5
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						13,
+						6
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						4,
+						13,
+						6
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						1,
+						0.25,
+						3,
+						2.25
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "barre intérieure 3 2 [120]",
+			"from": [
+				13,
+				0,
+				0.25
+			],
+			"to": [
+				15,
+				13,
+				2.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5.5,
+						13,
+						7.5
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						13,
+						6
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						4,
+						13,
+						6
+					],
+					"texture": "#se_chrome",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						13,
+						0.25,
+						15,
+						2.25
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

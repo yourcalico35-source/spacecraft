@@ -2,6 +2,7 @@ package com.spacecraft.client.remote;
 
 import com.spacecraft.client.gps.ClientPersonalGps;
 import com.spacecraft.client.logic.ClientBlockScreens;
+import com.spacecraft.client.logic.SettingsCopyBar;
 import com.spacecraft.client.screen.SEScreen;
 import com.spacecraft.content.blockentity.ship.RemoteControlBlockEntity;
 import com.spacecraft.content.blockentity.ship.RemoteControlBlockEntity.ShownPoint;
@@ -11,6 +12,7 @@ import com.spacecraft.gps.personal.PersonalGps;
 import com.spacecraft.logic.config.BlockConfigService;
 import com.spacecraft.logic.config.CommonConfig;
 import com.spacecraft.logic.config.ConfigValue;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.remote.autopilot.AutopilotData;
 import com.spacecraft.remote.autopilot.AutopilotMode;
 import com.spacecraft.remote.autopilot.WaypointParser;
@@ -25,7 +27,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import org.jspecify.annotations.Nullable;
 
@@ -42,7 +44,7 @@ import org.jspecify.annotations.Nullable;
  * Le bouton des modes montre et change le mode de parcours, même pendant une attaque (revue du lot 7, I-a) : elle continue, et
  * « Engager » reprendra ce parcours après elle.
  */
-public class RemoteControlScreen extends SEScreen<BlockConfigMenu> implements ClientBlockScreens.StateListener {
+public class RemoteControlScreen extends SEScreen<BlockConfigMenu> implements SettingsCopyBar.Host {
 	private static final int WIDTH = 236;
 	/**
 	 * 240 au plus : l'écran tient dans une fenêtre de 480 pixels à l'échelle 2 (la ligne de la cible a pris une ligne de la liste). Marge
@@ -77,9 +79,13 @@ public class RemoteControlScreen extends SEScreen<BlockConfigMenu> implements Cl
 	private int scroll;
 	private int gpsChoice;
 	private @Nullable EditBox typed;
+	/** « Copier » et « Coller », à droite de la marche ; leur bandeau prend la ligne de l'état et du propriétaire. */
+	private final SettingsCopyBar settings;
 
 	public RemoteControlScreen(BlockConfigMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, WIDTH, HEIGHT);
+		settings = new SettingsCopyBar(menu.containerId, WIDTH - PAD - SettingsCopyBar.WIDTH, TOGGLE_Y + 1,
+			new SettingsCopyBar.NoticeArea(4, 17, WIDTH - 8, 1));
 		CompoundTag known = ClientBlockScreens.state(menu.containerId);
 		if (known != null) {
 			read(known);
@@ -92,7 +98,13 @@ public class RemoteControlScreen extends SEScreen<BlockConfigMenu> implements Cl
 	}
 
 	@Override
+	public SettingsCopyBar settingsCopy() {
+		return settings;
+	}
+
+	@Override
 	public void onState(CompoundTag newState) {
+		settings.read(newState);
 		read(newState);
 	}
 
@@ -212,6 +224,7 @@ public class RemoteControlScreen extends SEScreen<BlockConfigMenu> implements Cl
 		if (!hasState) {
 			return;
 		}
+		settings.extract(graphics, font, leftPos, topPos, mouseX, mouseY);
 		if (state.getBooleanOr(BlockConfigService.ON_OFF, true)) {
 			button(graphics, PAD, TOGGLE_Y, HALF, BUTTON_HEIGHT, mouseX, mouseY, enabled());
 		}
@@ -265,9 +278,12 @@ public class RemoteControlScreen extends SEScreen<BlockConfigMenu> implements Cl
 			status = Component.translatable("gui.spacecraft.config.status.working");
 			color = GOOD;
 		}
-		graphics.text(font, status, PAD, STATUS_Y, color, false);
+		boolean notice = settings.showsNotice();
+		if (!notice) {
+			graphics.text(font, status, PAD, STATUS_Y, color, false);
+		}
 		String owner = state.getStringOr(BlockConfigService.OWNER, "");
-		if (!owner.isEmpty()) {
+		if (!owner.isEmpty() && !notice) {
 			Component line = Component.translatable("gui.spacecraft.config.owner", owner);
 			graphics.text(font, line, WIDTH - PAD - font.width(line), STATUS_Y, TEXT_DIM, false);
 		}
@@ -309,7 +325,11 @@ public class RemoteControlScreen extends SEScreen<BlockConfigMenu> implements Cl
 		buttonLabel(graphics, Component.translatable("gui.spacecraft.autopilot.clear"), WIDTH - PAD - ADD_WIDTH, LIST_LABEL_Y - 3, ADD_WIDTH, 12,
 			points.isEmpty() ? TEXT_DIM : BAD);
 		if (points.isEmpty()) {
-			graphics.text(font, Component.translatable("gui.spacecraft.autopilot.no_points"), PAD + 3, LIST_Y + 2, TEXT_DIM, false);
+			int lineY = LIST_Y + 2;
+			for (FormattedCharSequence part : font.split(Component.translatable("gui.spacecraft.autopilot.no_points"), WIDTH - 2 * PAD - 6)) {
+				graphics.text(font, part, PAD + 3, lineY, TEXT_DIM, false);
+				lineY += 10;
+			}
 		}
 		int textWidth = rowButtonX(0) - PAD - 6;
 		for (int row = 0; row < ROWS && scroll + row < points.size(); row++) {
@@ -371,6 +391,9 @@ public class RemoteControlScreen extends SEScreen<BlockConfigMenu> implements Cl
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (settings.mouseClicked(event, op -> null)) {
+			return true;
+		}
 		if (event.button() == 0 && hasState && handleClick(event)) {
 			if (getFocused() == typed) {
 				setFocused(null);
@@ -481,7 +504,7 @@ public class RemoteControlScreen extends SEScreen<BlockConfigMenu> implements Cl
 
 	private void click() {
 		if (minecraft != null) {
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SESound.UI_CLICK.event(), 1.0F));
 		}
 	}
 

@@ -2,6 +2,7 @@ package com.spacecraft.space.orbit;
 
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
+import com.spacecraft.ship.ShipRegistry;
 import com.spacecraft.ship.collision.LevelCollisionWorld;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
@@ -20,8 +22,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 /**
- * {@link OccupancyProbe} d'un niveau serveur, en lecture non chargeante ({@code getChunkNow}) : un chunk absent répond
- * {@link OccupancyProbe.Occupancy#NOT_READY}. Les sections vides ({@code hasOnlyAir}) sont sautées d'un coup ; hors de la
+ * {@link OccupancyProbe} d'un niveau serveur, en lecture non chargeante ({@code getChunkNow}) : un chunk absent, ou complet mais
+ * dont les entités ne sont pas encore lues (un vaisseau peut s'y trouver), répond {@link OccupancyProbe.Occupancy#NOT_READY}.
+ * Les sections vides ({@code hasOnlyAir}) sont sautées d'un coup ; hors de la
  * hauteur du monde (ciel au-dessus de l'overworld), il n'y a aucun bloc. Les formes de collision sont lues sans contexte
  * (en cache par état), comme le reste du code des vaisseaux, pour ne jamais toucher un chunk voisin non vérifié ; un bloc
  * à forme dynamique (ou dont la forme lève une exception) occupe toute sa case.
@@ -58,7 +61,7 @@ public final class LevelOccupancyProbe implements OccupancyProbe {
 		for (int chunkX = minChunkX; chunkX <= maxChunkX; chunkX++) {
 			for (int chunkZ = minChunkZ; chunkZ <= maxChunkZ; chunkZ++) {
 				LevelChunk chunk = level.getChunkSource().getChunkNow(chunkX, chunkZ);
-				if (chunk == null) {
+				if (chunk == null || !level.areEntitiesLoaded(ChunkPos.pack(chunkX, chunkZ))) {
 					return Occupancy.NOT_READY;
 				}
 				chunks[index++] = chunk;
@@ -185,6 +188,27 @@ public final class LevelOccupancyProbe implements OccupancyProbe {
 				if (!LevelCollisionWorld.simulationReady(level, chunkX, chunkZ)) {
 					return false;
 				}
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Vrai si aucun vaisseau connu ({@link ShipRegistry}) de ce carré de chunks n'attend encore le chargement du sien. Un vaisseau n'est
+	 * trouvé que si le chunk de son centre est chargé : la coque d'un grand vaisseau peut recouvrir des chunks prêts
+	 * ({@link #chunksReady}) sans que rien ne le montre. À n'appeler que pour un carré retenu par des tickets : l'attente finit toujours,
+	 * même pour une entrée périmée du registre (son chunk chargé, elle ne compte plus).
+	 */
+	public static boolean shipsReady(ServerLevel level, ChunkPos center, int radius) {
+		for (ShipRegistry.Entry entry : ShipRegistry.get(level.getServer()).entries().values()) {
+			if (entry.dimension() != level.dimension()) {
+				continue;
+			}
+			int chunkX = Mth.floor(entry.position().x) >> 4;
+			int chunkZ = Mth.floor(entry.position().z) >> 4;
+			if (Math.abs(chunkX - center.x()) <= radius && Math.abs(chunkZ - center.z()) <= radius
+				&& !LevelCollisionWorld.simulationReady(level, chunkX, chunkZ)) {
+				return false;
 			}
 		}
 		return true;

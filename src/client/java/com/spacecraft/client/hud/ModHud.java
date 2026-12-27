@@ -19,7 +19,7 @@ import net.minecraft.network.chat.Component;
  * et du pilote, panneau de navigation de l'espace, marqueurs GPS (quel que soit l'état de la touche N, qui reste le sien au
  * retour), alertes de la combinaison, indications près du réticule (construction, projection, panneau de boutons) — et la
  * barre d'outils du poste, qui rend sa place à la barre vanilla ({@code ToolbarHud}) : les chiffres déclenchent toujours les
- * emplacements du poste. Restent le HUD vanilla (F1 le masque, avec celui du mod), les écrans, les rendus dans le monde (aperçu
+ * emplacements du poste, et le numéro d'une barre qu'on vient de choisir (Ctrl + chiffre) s'affiche deux secondes. Restent le HUD vanilla (F1 le masque, avec celui du mod), les écrans, les rendus dans le monde (aperçu
  * de l'outil de construction, hologrammes, contours) et le bip des alertes critiques ({@link SuitAlerts#tick}) : on n'entend
  * l'asphyxie venir que par lui quand le HUD est masqué.
  *

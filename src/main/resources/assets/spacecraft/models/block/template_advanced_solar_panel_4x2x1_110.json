@@ -1,0 +1,344 @@
+{
+	"__comment": "Gabarit de la case 110 de advanced_solar_panel_4x2x1, découpé par tools/multicell_models.py split depuis tools/maquettes/advanced_solar_panel_4x2x1.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#cells"
+	},
+	"elements": [
+		{
+			"name": "envers [110]",
+			"from": [
+				0,
+				0,
+				1.5
+			],
+			"to": [
+				16,
+				16,
+				2.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "module 1 [110]",
+			"from": [
+				0,
+				0,
+				0.75
+			],
+			"to": [
+				5.5,
+				14,
+				1.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10.5,
+						2,
+						16,
+						16
+					],
+					"texture": "#cells"
+				}
+			}
+		},
+		{
+			"name": "module 2 [110]",
+			"from": [
+				6.5,
+				0,
+				0.75
+			],
+			"to": [
+				16,
+				14,
+				1.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2,
+						9.5,
+						16
+					],
+					"texture": "#cells"
+				}
+			}
+		},
+		{
+			"name": "couvre-joint 1 [16] [110]",
+			"from": [
+				5.5,
+				0,
+				0.75
+			],
+			"to": [
+				6.5,
+				14,
+				1.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						0,
+						16,
+						14
+					],
+					"texture": "#rear"
+				}
+			}
+		},
+		{
+			"name": "cadre, rive 2 [110]",
+			"from": [
+				0,
+				14,
+				0
+			],
+			"to": [
+				16,
+				16,
+				2.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						2
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						2.5
+					],
+					"texture": "#se_plate",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						13.5,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "longeron 2 [110]",
+			"from": [
+				0,
+				7,
+				2.5
+			],
+			"to": [
+				16,
+				10,
+				5.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						6,
+						16,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						2.5,
+						16,
+						5.5
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						10.5,
+						16,
+						13.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "traverse d'embase 1 [110]",
+			"from": [
+				1,
+				0,
+				14
+			],
+			"to": [
+				5,
+				12,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11,
+						4,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						1,
+						4,
+						5,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						2,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						14,
+						4,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						1,
+						14,
+						5,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "entretoise [23.5] 1 [110]",
+			"from": [
+				2,
+				7.5,
+				5.5
+			],
+			"to": [
+				4,
+				9.5,
+				14
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						2,
+						6.5,
+						10.5,
+						8.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						5.5,
+						6.5,
+						14,
+						8.5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						2,
+						5.5,
+						4,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						2,
+						2,
+						4,
+						10.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "dissipateur 1, morceau 110 [110]",
+			"from": [
+				7,
+				0,
+				2.5
+			],
+			"to": [
+				16,
+				5.5,
+				6.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						9,
+						5.5
+					],
+					"texture": "#rear"
+				},
+				"west": {
+					"uv": [
+						2.5,
+						10.5,
+						6.5,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						11.5,
+						9,
+						15.5
+					],
+					"texture": "#rear"
+				}
+			}
+		}
+	]
+}

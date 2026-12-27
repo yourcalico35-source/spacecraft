@@ -142,7 +142,7 @@ public class MedicalRoomBlockEntity extends SEBlockEntity implements PowerConsum
 
 		private int gas(@Nullable GridContext context, GasType type) {
 			ConveyorNetwork network = context != null ? context.grid().conveyorNetwork(gridPos()) : null;
-			return network != null ? MenuValues.clamp(network.gas().available(type)) : 0;
+			return network != null ? MenuValues.clamp(network.gasFor(MedicalRoomBlockEntity.this).available(type)) : 0;
 		}
 
 		@Override

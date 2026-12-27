@@ -1,0 +1,358 @@
+{
+	"__comment": "Gabarit sans émission de la case 002 de large_ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_ion_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#coque"
+	},
+	"elements": [
+		{
+			"name": "tronçon milieu, facette A bas ouest [002]",
+			"from": [
+				7.5147,
+				3.4495,
+				0
+			],
+			"to": [
+				16.2853,
+				3.45,
+				16
+			],
+			"rotation": {
+				"origin": [
+					11.9,
+					3.45,
+					0
+				],
+				"axis": "z",
+				"angle": 159.291
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						3.6147,
+						0,
+						12.3853,
+						16
+					],
+					"texture": "#dessus"
+				}
+			}
+		},
+		{
+			"name": "tronçon milieu, facette B bas ouest [002]",
+			"from": [
+				0.5553,
+				7.9995,
+				0
+			],
+			"to": [
+				9.0447,
+				8,
+				16
+			],
+			"rotation": {
+				"origin": [
+					4.8,
+					8,
+					0
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.6303,
+						0,
+						9.1197,
+						16
+					],
+					"texture": "#coque"
+				}
+			}
+		},
+		{
+			"name": "marche milieu, A bas ouest [002]",
+			"from": [
+				7.5147,
+				1.85,
+				15.9795
+			],
+			"to": [
+				16.2853,
+				3.45,
+				15.98
+			],
+			"rotation": {
+				"origin": [
+					11.9,
+					3.45,
+					15.9795
+				],
+				"axis": "z",
+				"angle": 159.291
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						7.2294,
+						12.55,
+						16,
+						14.15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "marche milieu, B bas ouest [002]",
+			"from": [
+				0.5553,
+				6.4,
+				15.9695
+			],
+			"to": [
+				9.0447,
+				8,
+				15.97
+			],
+			"rotation": {
+				"origin": [
+					4.8,
+					8,
+					15.9695
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0.5553,
+						8,
+						9.0447,
+						9.6
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche, fond 2 [002]",
+			"from": [
+				4.5,
+				11,
+				0
+			],
+			"to": [
+				4.5005,
+				16,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche, bout arrière 2 [002]",
+			"from": [
+				3.05,
+				11,
+				15.9495
+			],
+			"to": [
+				4.5,
+				16,
+				15.95
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.5,
+						0,
+						12.95,
+						5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche, rive milieu [-5] 2 [002]",
+			"from": [
+				1.8,
+				11,
+				0
+			],
+			"to": [
+				4.6,
+				11.9,
+				15.95
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1.8,
+						4.1,
+						4.6,
+						5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						10,
+						0,
+						10.9,
+						15.95
+					],
+					"texture": "#coque",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						10,
+						0,
+						12.8,
+						15.95
+					],
+					"texture": "#coque"
+				}
+			}
+		},
+		{
+			"name": "conduite [-3.6] 2 [002]",
+			"from": [
+				1.8,
+				12.4,
+				0
+			],
+			"to": [
+				3.8,
+				14.4,
+				15.95
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1.8,
+						1.6,
+						3.8,
+						3.6
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						1.6,
+						15.95,
+						3.6
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						1.8,
+						0,
+						3.8,
+						15.95
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						1.8,
+						0.05,
+						3.8,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche, lumière [32] 2 [002]",
+			"from": [
+				4.25,
+				15.5,
+				0
+			],
+			"to": [
+				4.2505,
+				16,
+				15.95
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						15.5,
+						15.95,
+						16
+					],
+					"texture": "#emission"
+				}
+			}
+		},
+		{
+			"name": "collier [43] 2 [002]",
+			"from": [
+				1.1,
+				11.95,
+				11
+			],
+			"to": [
+				4.5,
+				16,
+				13.2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.5,
+						0,
+						14.9,
+						4.05
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						1.1,
+						0,
+						4.5,
+						4.05
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						11,
+						0,
+						13.2,
+						4.05
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						1.1,
+						2.8,
+						4.5,
+						5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

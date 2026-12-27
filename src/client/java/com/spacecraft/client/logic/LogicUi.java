@@ -1,8 +1,13 @@
 package com.spacecraft.client.logic;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Dessin commun des écrans de logique (P9, lot 2), dans le style des écrans du mod ({@code SEScreen} : panneau acier, creux
@@ -25,6 +30,8 @@ public final class LogicUi {
 	public static final int GOOD = 0xFF7BCB6A;
 	public static final int BAD = 0xFFE5583F;
 	public static final int CYAN = 0xFF54B8E2;
+	/** Largeur des lignes d'une infobulle d'explication ({@link #explain}). */
+	private static final int TIP_WIDTH = 190;
 	/** Hauteur d'un onglet ({@link #tab}). */
 	public static final int TAB_HEIGHT = 12;
 
@@ -106,13 +113,43 @@ public final class LogicUi {
 
 	/** Barre de défilement verticale (position {@code first} sur {@code total}, {@code visible} lignes). */
 	public static void scrollbar(GuiGraphicsExtractor graphics, int x, int y, int height, int first, int visible, int total) {
+		scrollbar(graphics, x, y, 2, height, first, visible, total, AMBER_DIM);
+	}
+
+	/** Barre de défilement à la largeur et à la couleur données. */
+	public static void scrollbar(GuiGraphicsExtractor graphics, int x, int y, int width, int height, int first, int visible, int total, int color) {
 		if (total <= visible) {
 			return;
 		}
-		graphics.fill(x, y, x + 2, y + height, EDGE_DARK);
+		graphics.fill(x, y, x + width, y + height, EDGE_DARK);
 		int thumb = Math.max(6, height * visible / total);
 		int top = y + (height - thumb) * first / Math.max(1, total - visible);
-		graphics.fill(x, top, x + 2, top + thumb, AMBER_DIM);
+		graphics.fill(x, top, x + width, top + thumb, color);
+	}
+
+	/** Texte complémentaire d'un libellé, sous la clé {@code clé.suffixe} ; null si la langue n'en a pas. */
+	public static @Nullable Component extra(String labelKey, String suffix) {
+		String key = labelKey + "." + suffix;
+		return Language.getInstance().has(key) ? Component.translatable(key) : null;
+	}
+
+	/**
+	 * Infobulle d'un libellé survolé, dessiné dans {@code width} pixels : le libellé entier s'il n'y tient pas (0 : toujours), puis son
+	 * explication, sous la clé {@code clé.tip}, si la langue en a une.
+	 */
+	public static void explain(GuiGraphicsExtractor graphics, Font font, String labelKey, int width, int mouseX, int mouseY) {
+		List<FormattedCharSequence> lines = new ArrayList<>();
+		Component label = Component.translatable(labelKey);
+		if (font.width(label) > width) {
+			lines.addAll(font.split(label.copy().withColor(AMBER), TIP_WIDTH));
+		}
+		Component tip = extra(labelKey, "tip");
+		if (tip != null) {
+			lines.addAll(font.split(tip, TIP_WIDTH));
+		}
+		if (!lines.isEmpty()) {
+			graphics.setTooltipForNextFrame(font, lines, mouseX, mouseY);
+		}
 	}
 
 	/** Texte coupé à {@code width} pixels (points de suspension). */

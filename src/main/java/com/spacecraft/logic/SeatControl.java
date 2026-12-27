@@ -10,8 +10,9 @@ import java.util.function.BiConsumer;
 /**
  * État transitoire d'un poste de pilotage (P9_DESIGN §6.9), jamais sauvegardé, logique pure testée en JUnit :
  * <ul>
- *   <li>emplacement « équipé » de la barre d'outils (−1 : aucun). Déclencher un emplacement {@code equip} l'équipe ; le
- *       redéclencher le range ; un autre emplacement {@code equip} le remplace ;</li>
+ *   <li>emplacement « équipé », barre et numéro en un seul nombre ({@code CockpitBlockEntity#slotId} ; −1 : aucun).
+ *       Déclencher un emplacement {@code equip} l'équipe ; le redéclencher le range ; un autre emplacement {@code equip} le
+ *       remplace ;</li>
  *   <li>cibles dont la gâchette est tenue ({@link Equippable#setTriggerHeld}) : {@link #apply} compare les cibles voulues à
  *       celles déjà tenues et ne prévient que celles qui changent (relâchées d'abord), par identité.</li>
  * </ul>

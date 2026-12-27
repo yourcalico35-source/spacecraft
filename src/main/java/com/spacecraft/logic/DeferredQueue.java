@@ -220,6 +220,17 @@ public final class DeferredQueue<E> {
 		return remaining() - batchOwners.getInt(owner);
 	}
 
+	/** Oublie ce qui attend sur la cible {@code key}, entre deux lots : rien de ce qui lui a déjà été demandé ne s'exécutera. */
+	public void cancel(Object key) {
+		for (Item<E> item : waiting) {
+			if (!item.done && item.key.equals(key)) {
+				item.done = true;
+				release(item);
+			}
+		}
+		keys.remove(key);
+	}
+
 	/** Entrées du lot ouvert pas encore servies ni laissées : elles restent en attente, à leur rang, pour le tick suivant. */
 	public int remaining() {
 		return batch.size() - cursor;

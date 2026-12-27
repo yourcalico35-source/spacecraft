@@ -1,0 +1,9 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": "spacecraft:raw_platinum_block",
+  "result": {
+    "id": "spacecraft:platinum_ingot"
+  },
+  "time": 540,
+  "yield": 9.0
+}

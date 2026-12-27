@@ -33,6 +33,8 @@ public final class RateLimits {
 		BLUEPRINT_PREVIEW,
 		/** Refus annoncé d'une projection bâtie en créatif sans droits sur le plan (P9_DESIGN §9.10), pas un payload. */
 		PROJECTION_CREATIVE_DENIED,
+		/** Couches d'une projection changées pour tous (P9_DESIGN §9.11 : comme les réglages de blocs). */
+		PROJECTION_LAYERS,
 		/** Prise en main d'un drone à distance (REMOTE_CONTROL_DESIGN, lot 2 : 4 par seconde). */
 		REMOTE_REQUEST,
 		/** Vue ouverte par une caméra (REMOTE_CONTROL_DESIGN, lot 6 : 8 par seconde). */
@@ -50,7 +52,11 @@ public final class RateLimits {
 		/** Changement de tenue à une salle médicale (docs/SUIT_LOOK_DESIGN.md : 10 par seconde). */
 		SUIT_LOOK,
 		/** Réglage d'un pistolet à peinture (docs/PAINT_DESIGN.md : 10 par seconde). */
-		PAINT_GUN
+		PAINT_GUN,
+		/** Passage d'un conteneur cargo à un autre du même réseau ({@code LinkedContainers} : 8 par seconde). */
+		LINKED_CONTAINER,
+		/** Suppression d'une de ses grilles ({@code GridDeletion} : 2 commandes par seconde, chacune examine toute la grille), pas un payload. */
+		GRID_DELETION
 	}
 
 	private record Key(UUID player, Channel channel) {

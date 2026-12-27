@@ -328,7 +328,8 @@ public final class CarriedEntities {
 		Vec3 before = attachment.feet;
 		boolean wasOnGround = attachment.onGround;
 		double fall = attachment.localFall;
-		ShipLocalMotion.Params params = MobMotionParams.params(MobMotionParams.read(mob), ShipLocalGravity.at(ship, pose, mob, attachment.feet));
+		ShipLocalGravity.Felt felt = ShipLocalGravity.felt(ship, pose, mob, attachment.feet);
+		ShipLocalMotion.Params params = MobMotionParams.params(MobMotionParams.read(mob), felt.gravity()).withField(felt.field());
 		attachment.prevFeet = attachment.curFeet;
 		ShipLocalMotion.step(ship.getStorage(), attachment, params, MobMotionParams.input(input, mob.isJumping()));
 		attachment.curFeet = attachment.feet;
@@ -402,8 +403,9 @@ public final class CarriedEntities {
 				absorbItemImpulse(entity, attachment, c.lastPose);
 				if (!CarriedItemMotion.isResting(attachment) || (entity.tickCount + entity.getId()) % 4 == 0) {
 					attachment.prevFeet = attachment.curFeet;
+					ShipLocalGravity.Felt felt = ShipLocalGravity.felt(ship, pose, entity, attachment.feet);
 					CarriedItemMotion.step(ship.getStorage(), attachment, new CarriedItemMotion.Params(entity.getBbWidth(), entity.getBbHeight(),
-						ShipLocalGravity.at(ship, pose, entity, attachment.feet)));
+						felt.gravity(), felt.grip()));
 					attachment.velocity = clampSpeed(attachment.velocity);
 					attachment.curFeet = attachment.feet;
 				}

@@ -1,15 +1,20 @@
 package com.spacecraft.client.render.space;
 
+import com.mojang.blaze3d.GpuFormat;
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.CommandEncoder;
+import com.mojang.blaze3d.systems.GpuDevice;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.textures.GpuSampler;
+import com.mojang.blaze3d.textures.GpuTexture;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.space.ClientEarth;
 import com.spacecraft.space.earth.EarthBiomeCategory;
 import com.spacecraft.space.earth.EarthFace;
 import com.spacecraft.space.earth.EarthMapFormat;
+import com.spacecraft.space.sky.LavaSun;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.concurrent.CompletableFuture;
@@ -31,11 +36,15 @@ import org.jspecify.annotations.Nullable;
  *       Peinte sur un fil de fond quand {@link ClientEarth#revision()} change, puis enregistrée sous {@link #MAP_ID}
  *       ({@code TextureManager#register}, l'ancienne est fermée) ; libérée à la déconnexion ({@code TextureManager#release}).</li>
  *   <li><b>Repli</b> : {@code earth_fallback} (même disposition 3×2) tant qu'aucune carte n'est arrivée.</li>
- *   <li><b>Fichiers</b> : Soleil, halo, atmosphère et nuages ({@code tools/gen_textures.py}).</li>
+ *   <li><b>Soleil</b> : dessiné par {@link LavaSun} sur un fil de fond à l'approche de l'espace, ou au plus tard à sa première image
+ *       ({@link #prepareSun}), une fois par lancement ; envoyé au GPU ({@value LavaSun#SIZE}², trois niveaux, 1,3 Mio) dans l'espace,
+ *       puis gardé. En attendant, ou s'il est impossible à dessiner, un cube uni le remplace ({@link #plainView}).</li>
+ *   <li><b>Fichiers</b> : atmosphère et nuages ({@code tools/gen_textures.py}).</li>
  * </ul>
  *
- * Échantillonneurs : bord bloqué et filtrage linéaire ({@code SamplerCache#getClampToEdge(LINEAR)}) pour la carte et les
- * astres ; répétition linéaire pour les nuages (motif décalé par face).
+ * Échantillonneurs : bord bloqué et filtrage linéaire ({@code SamplerCache#getClampToEdge(LINEAR)}) pour la carte et
+ * l'atmosphère, avec niveaux de détail pour le Soleil ({@link GalaxySky#sampler}) : ses gros pixels ne scintillent pas dans une
+ * petite fenêtre ; répétition linéaire pour les nuages (motif décalé par face).
  */
 public final class EarthTextures {
 	/** Côté d'une case de l'atlas de la carte (pixels). */
@@ -44,16 +53,25 @@ public final class EarthTextures {
 	public static final int ATLAS_ROWS = 2;
 	public static final Identifier MAP_ID = SpaceCraft.id("dynamic/earth_map");
 	public static final Identifier FALLBACK = SpaceCraft.id("textures/environment/earth_fallback.png");
-	public static final Identifier SUN_FACE = SpaceCraft.id("textures/environment/sun_face.png");
-	public static final Identifier SUN_HALO = SpaceCraft.id("textures/environment/sun_halo.png");
+	public static final Identifier SUN_ID = SpaceCraft.id("dynamic/sun");
+	private static final Identifier PLAIN_ID = SpaceCraft.id("dynamic/plain");
 	public static final Identifier ATMOSPHERE = SpaceCraft.id("textures/environment/earth_atmosphere.png");
 	public static final Identifier CLOUDS = SpaceCraft.id("textures/environment/earth_clouds.png");
+
+	/** Le dessin du Soleil commence ce nombre de blocs sous le seuil de l'espace. */
+	public static final double SUN_LEAD = 256.0;
 
 	/** Révision de {@link ClientEarth} demandée (texture installée ou en cours de construction ; −1 : aucune). */
 	private static int requestedRevision = -1;
 	private static @Nullable DynamicTexture map;
 	/** Image de la révision {@link #requestedRevision} en cours de construction sur un fil de fond, ou null. */
 	private static @Nullable CompletableFuture<NativeImage> pending;
+	private static @Nullable SunTexture sun;
+	/** Niveaux de la texture du Soleil, en cours de dessin sur un fil de fond ou pas encore envoyés au GPU, ou null. */
+	private static @Nullable CompletableFuture<NativeImage[]> pendingSun;
+	/** Le dessin du Soleil a échoué : pas d'autre essai avant la prochaine connexion. */
+	private static boolean sunFailed;
+	private static @Nullable DynamicTexture plain;
 
 	private EarthTextures() {
 	}
@@ -66,6 +84,7 @@ public final class EarthTextures {
 		}
 		abandonPending();
 		requestedRevision = -1;
+		sunFailed = false;
 	}
 
 	/** Tests et mise au point : écrit l'atlas de la carte affichée en PNG ; faux sans carte. */
@@ -76,6 +95,92 @@ public final class EarthTextures {
 		}
 		current.getPixels().writeToFile(file);
 		return true;
+	}
+
+	/** Lance le dessin du Soleil sur un fil de fond (moins d'une seconde), si ce n'est déjà fait : approche de l'espace, puis espace. */
+	public static void prepareSun() {
+		if (sun == null && pendingSun == null && !sunFailed) {
+			pendingSun = CompletableFuture.supplyAsync(EarthTextures::paintSun, Util.backgroundExecutor());
+		}
+	}
+
+	/** Les niveaux de la texture du Soleil (fil de fond : mémoire native seulement, aucun appel au GPU). */
+	private static NativeImage[] paintSun() {
+		long start = System.nanoTime();
+		int[] pixels = LavaSun.paint();
+		NativeImage[] levels = new NativeImage[GalaxySky.MIP_LEVELS];
+		try {
+			for (int level = 0; level < levels.length; level++) {
+				int size = LavaSun.SIZE >> level;
+				levels[level] = new NativeImage(size, size, false);
+				GalaxySky.copy(pixels, size, 0, 0, levels[level]);
+				pixels = GalaxySky.halve(pixels, size, size);
+			}
+		} catch (RuntimeException | Error e) {
+			close(levels);
+			throw e;
+		}
+		SpaceSkyStats.sunBuilt(System.nanoTime() - start);
+		return levels;
+	}
+
+	private static void close(@Nullable NativeImage[] images) {
+		for (NativeImage image : images) {
+			if (image != null) {
+				image.close();
+			}
+		}
+	}
+
+	/** Texture du Soleil, dessinée si besoin puis envoyée au GPU dès qu'elle est prête, ou null en attendant. */
+	static @Nullable GpuTextureView sunView() {
+		prepareSun();
+		CompletableFuture<NativeImage[]> job = pendingSun;
+		if (job != null && job.isDone()) {
+			pendingSun = null;
+			try {
+				long start = System.nanoTime();
+				sun = new SunTexture(job.join());
+				Minecraft.getInstance().getTextureManager().register(SUN_ID, sun);
+				SpaceSkyStats.sunUploaded(System.nanoTime() - start);
+			} catch (RuntimeException e) {
+				sunFailed = true;
+				SpaceCraft.LOGGER.error("Texture du Soleil impossible à dessiner", e);
+			}
+		}
+		return sun == null ? null : sun.getTextureView();
+	}
+
+	/** Texture blanche d'un texel : le cube uni du repli, coloré par ses sommets, sans autre pipeline. */
+	static GpuTextureView plainView() {
+		if (plain == null) {
+			NativeImage white = new NativeImage(1, 1, false);
+			white.setPixel(0, 0, -1);
+			plain = new DynamicTexture(() -> "SpaceCraft plain sun", white);
+			Minecraft.getInstance().getTextureManager().register(PLAIN_ID, plain);
+		}
+		return plain.getTextureView();
+	}
+
+	/** {@code DynamicTexture} à niveaux de détail ; ferme les images une fois envoyées, ou si l'envoi échoue. */
+	private static final class SunTexture extends AbstractTexture {
+		SunTexture(NativeImage[] levels) {
+			try {
+				GpuDevice device = RenderSystem.getDevice();
+				texture = device.createTexture(() -> "SpaceCraft sun", GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING,
+					GpuFormat.RGBA8_UNORM, LavaSun.SIZE, LavaSun.SIZE, 1, levels.length);
+				textureView = device.createTextureView(texture);
+				CommandEncoder encoder = device.createCommandEncoder();
+				for (int level = 0; level < levels.length; level++) {
+					encoder.writeToTexture(texture, levels[level], level, 0, 0, 0);
+				}
+			} catch (RuntimeException | Error e) {
+				close();
+				throw e;
+			} finally {
+				EarthTextures.close(levels);
+			}
+		}
 	}
 
 	/** Case (colonne, ligne) d'une face dans l'atlas. */

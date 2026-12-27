@@ -207,8 +207,8 @@ final class PlayerImpactScenario {
 	private static Measure launch(ClientGameTestContext context, TestServerContext server, String label, Vec3 velocity, int maxTicks) {
 		heal(server);
 		Snapshot before = snapshot(server);
-		context.runOnClient(minecraft -> minecraft.player.setDeltaMovement(velocity));
-		context.waitTicks(2);
+		DriftWitness.launch(context, server, velocity);
+		context.waitTicks(1);
 		context.waitFor(minecraft -> minecraft.player == null || minecraft.player.isDeadOrDying() || minecraft.player.getDeltaMovement().lengthSqr() < 1.0E-8,
 			maxTicks);
 		context.waitTicks(5);
@@ -219,8 +219,8 @@ final class PlayerImpactScenario {
 	private static Measure glide(ClientGameTestContext context, TestServerContext server, String label, Vec3 velocity, int ticks) {
 		heal(server);
 		Snapshot before = snapshot(server);
-		context.runOnClient(minecraft -> minecraft.player.setDeltaMovement(velocity));
-		context.waitTicks(ticks);
+		DriftWitness.launch(context, server, velocity);
+		context.waitTicks(ticks - 1);
 		return measure(server, label, before);
 	}
 
@@ -251,8 +251,8 @@ final class PlayerImpactScenario {
 		context.waitTicks(10);
 		heal(server);
 		Snapshot before = snapshot(server);
-		context.runOnClient(minecraft -> minecraft.player.setDeltaMovement(0.0, 0.0, 2.0));
-		context.waitTicks(3);
+		DriftWitness.launch(context, server, new Vec3(0.0, 0.0, 2.0));
+		context.waitTicks(2);
 		space(server, String.format(Locale.ROOT, "tp @a 6.5 %.2f %.2f 0 0", SPACE_Y, WALL_Z - 0.3));
 		context.waitTicks(20);
 		Measure teleported = measure(server, "téléporté à 40 m/s contre le mur", before);
@@ -466,7 +466,7 @@ final class PlayerImpactScenario {
 		context.waitTicks(20);
 		heal(server);
 		Snapshot before = snapshot(server);
-		context.runOnClient(minecraft -> minecraft.player.setDeltaMovement(0.0, 1.5, 0.0));
+		DriftWitness.launch(context, server, new Vec3(0.0, 1.5, 0.0));
 		context.waitFor(minecraft -> minecraft.level != null && minecraft.level.dimension() == SpaceSliceLevels.key(1) && minecraft.gui.screen() == null, 600);
 		context.waitTicks(40);
 		Measure slice = measure(server, "passage de tranche à 30 m/s", before);
@@ -603,8 +603,8 @@ final class PlayerImpactScenario {
 		setDampeners(context, server, false);
 		heal(server);
 		before = snapshot(server);
-		context.runOnClient(minecraft -> minecraft.player.setDeltaMovement(0.0, 0.0, -1.5));
-		context.waitTicks(5);
+		DriftWitness.launch(context, server, new Vec3(0.0, 0.0, -1.5));
+		context.waitTicks(4);
 		server.runCommand("spacecraft space return @a");
 		context.waitFor(minecraft -> minecraft.level != null && minecraft.level.dimension() != SpaceDimensions.SPACE && minecraft.gui.screen() == null, 600);
 		setDampeners(context, server, true);

@@ -1,438 +1,534 @@
 {
   "variants": {
     "build_stage=complete,facing=down,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 90
     },
     "build_stage=complete,facing=down,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,facing=down,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,facing=down,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,facing=down,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 90
     },
     "build_stage=complete,facing=down,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,facing=down,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,facing=down,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,facing=east,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "y": 90
     },
     "build_stage=complete,facing=east,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,facing=east,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,facing=east,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,facing=east,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "y": 90
     },
     "build_stage=complete,facing=east,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,facing=east,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,facing=east,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,facing=north,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_active"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning"
     },
     "build_stage=complete,facing=north,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "z": 90
     },
     "build_stage=complete,facing=north,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "z": 180
     },
     "build_stage=complete,facing=north,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "z": 270
     },
     "build_stage=complete,facing=north,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000"
     },
     "build_stage=complete,facing=north,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "z": 90
     },
     "build_stage=complete,facing=north,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "z": 180
     },
     "build_stage=complete,facing=north,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "z": 270
     },
     "build_stage=complete,facing=south,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "y": 180
     },
     "build_stage=complete,facing=south,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,facing=south,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 180
     },
     "build_stage=complete,facing=south,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,facing=south,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "y": 180
     },
     "build_stage=complete,facing=south,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,facing=south,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 180
     },
     "build_stage=complete,facing=south,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,facing=up,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 270
     },
     "build_stage=complete,facing=up,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,facing=up,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,facing=up,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,facing=up,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 270
     },
     "build_stage=complete,facing=up,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,facing=up,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,facing=up,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,facing=west,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "y": 270
     },
     "build_stage=complete,facing=west,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,facing=west,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,facing=west,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,facing=west,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "y": 270
     },
     "build_stage=complete,facing=west,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,facing=west,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,facing=west,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,facing=down,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 90
     },
     "build_stage=damaged,facing=down,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,facing=down,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,facing=down,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,facing=down,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 90
     },
     "build_stage=damaged,facing=down,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,facing=down,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,facing=down,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,facing=east,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "y": 90
     },
     "build_stage=damaged,facing=east,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,facing=east,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,facing=east,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,facing=east,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "y": 90
     },
     "build_stage=damaged,facing=east,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,facing=east,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,facing=east,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,facing=north,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged"
     },
     "build_stage=damaged,facing=north,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "z": 90
     },
     "build_stage=damaged,facing=north,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "z": 180
     },
     "build_stage=damaged,facing=north,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "z": 270
     },
     "build_stage=damaged,facing=north,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged"
     },
     "build_stage=damaged,facing=north,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "z": 90
     },
     "build_stage=damaged,facing=north,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "z": 180
     },
     "build_stage=damaged,facing=north,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "z": 270
     },
     "build_stage=damaged,facing=south,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "y": 180
     },
     "build_stage=damaged,facing=south,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,facing=south,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 180
     },
     "build_stage=damaged,facing=south,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,facing=south,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "y": 180
     },
     "build_stage=damaged,facing=south,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,facing=south,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 180
     },
     "build_stage=damaged,facing=south,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,facing=up,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 270
     },
     "build_stage=damaged,facing=up,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,facing=up,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,facing=up,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,facing=up,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 270
     },
     "build_stage=damaged,facing=up,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,facing=up,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,facing=up,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,facing=west,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "y": 270
     },
     "build_stage=damaged,facing=west,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,facing=west,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,facing=west,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_merge_aligning_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,facing=west,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "y": 270
     },
     "build_stage=damaged,facing=west,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,facing=west,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,facing=west,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_damaged",
       "x": 270,
       "z": 270
     },
@@ -655,220 +751,268 @@
       "z": 270
     },
     "build_stage=partial,facing=down,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90
     },
     "build_stage=partial,facing=down,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90,
       "y": 90
     },
     "build_stage=partial,facing=down,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90,
       "y": 180
     },
     "build_stage=partial,facing=down,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90,
       "y": 270
     },
     "build_stage=partial,facing=down,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90
     },
     "build_stage=partial,facing=down,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90,
       "y": 90
     },
     "build_stage=partial,facing=down,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90,
       "y": 180
     },
     "build_stage=partial,facing=down,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90,
       "y": 270
     },
     "build_stage=partial,facing=east,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "y": 90
     },
     "build_stage=partial,facing=east,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270,
       "z": 90
     },
     "build_stage=partial,facing=east,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 180,
       "y": 270
     },
     "build_stage=partial,facing=east,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90,
       "z": 270
     },
     "build_stage=partial,facing=east,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "y": 90
     },
     "build_stage=partial,facing=east,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270,
       "z": 90
     },
     "build_stage=partial,facing=east,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 180,
       "y": 270
     },
     "build_stage=partial,facing=east,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90,
       "z": 270
     },
     "build_stage=partial,facing=north,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial"
     },
     "build_stage=partial,facing=north,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "z": 90
     },
     "build_stage=partial,facing=north,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "z": 180
     },
     "build_stage=partial,facing=north,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "z": 270
     },
     "build_stage=partial,facing=north,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial"
     },
     "build_stage=partial,facing=north,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "z": 90
     },
     "build_stage=partial,facing=north,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "z": 180
     },
     "build_stage=partial,facing=north,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "z": 270
     },
     "build_stage=partial,facing=south,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "y": 180
     },
     "build_stage=partial,facing=south,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "y": 180,
       "z": 270
     },
     "build_stage=partial,facing=south,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 180
     },
     "build_stage=partial,facing=south,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "y": 180,
       "z": 90
     },
     "build_stage=partial,facing=south,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "y": 180
     },
     "build_stage=partial,facing=south,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "y": 180,
       "z": 270
     },
     "build_stage=partial,facing=south,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 180
     },
     "build_stage=partial,facing=south,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "y": 180,
       "z": 90
     },
     "build_stage=partial,facing=up,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270
     },
     "build_stage=partial,facing=up,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270,
       "y": 270
     },
     "build_stage=partial,facing=up,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270,
       "y": 180
     },
     "build_stage=partial,facing=up,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270,
       "y": 90
     },
     "build_stage=partial,facing=up,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270
     },
     "build_stage=partial,facing=up,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270,
       "y": 270
     },
     "build_stage=partial,facing=up,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270,
       "y": 180
     },
     "build_stage=partial,facing=up,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270,
       "y": 90
     },
     "build_stage=partial,facing=west,merge=aligning,roll=0": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "y": 270
     },
     "build_stage=partial,facing=west,merge=aligning,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90,
       "z": 90
     },
     "build_stage=partial,facing=west,merge=aligning,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 180,
       "y": 90
     },
     "build_stage=partial,facing=west,merge=aligning,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270,
       "z": 270
     },
     "build_stage=partial,facing=west,merge=idle,roll=0": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "y": 270
     },
     "build_stage=partial,facing=west,merge=idle,roll=1": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 90,
       "z": 90
     },
     "build_stage=partial,facing=west,merge=idle,roll=2": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 180,
       "y": 90
     },
     "build_stage=partial,facing=west,merge=idle,roll=3": {
-      "model": "spacecraft:block/merge_block_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/merge_block_000_partial",
       "x": 270,
       "z": 270
     }

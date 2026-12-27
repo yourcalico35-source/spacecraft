@@ -1,9 +1,10 @@
 package com.spacecraft.content.blockentity.comms;
 
 import com.mojang.serialization.Codec;
-import com.spacecraft.content.block.comms.TransmitterBlock;
+import com.spacecraft.content.block.comms.Transmitter;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.menu.TransmitterMenu;
+import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.gps.GpsEntry;
 import com.spacecraft.gps.GpsNames;
 import com.spacecraft.gps.GpsRegistry;
@@ -12,9 +13,15 @@ import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.power.PowerConsumer;
 import com.spacecraft.grid.power.PowerPriority;
 import com.spacecraft.grid.power.SuppliedPower;
+import com.spacecraft.logic.config.ConfigField;
+import com.spacecraft.logic.config.ConfigSchema;
+import com.spacecraft.logic.config.ConfigValue;
+import com.spacecraft.logic.config.Configurable;
+import com.spacecraft.logic.config.CopyableSettings;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipRegistry;
+import java.util.List;
 import java.util.Optional;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.minecraft.core.BlockPos;
@@ -39,8 +46,14 @@ import org.jspecify.annotations.Nullable;
  * <p>Libellé : à bord, le nom du vaisseau (nom personnalisé vanilla de l'entité, conservé par les transitions), sinon
  * « Vaisseau » et les 4 premiers caractères de l'UUID ; dans le monde, le nom de l'émetteur, sinon « Station ». Le menu
  * modifie le nom de l'émetteur dans le monde, celui du vaisseau à bord.
+ *
+ * <p>Sa portée est aussi un champ de l'écran générique ({@link Configurable}), et se copie d'un émetteur à l'autre du même type.
  */
-public class TransmitterBlockEntity extends SEBlockEntity implements PowerConsumer, ExtendedMenuProvider<TransmitterMenu.Opening> {
+public class TransmitterBlockEntity extends SEBlockEntity implements PowerConsumer, Configurable, ExtendedMenuProvider<TransmitterMenu.Opening> {
+	/** Portée (m, au pas de {@value BlockDefinitions#TRANSMITTER_RANGE_STEP}). */
+	public static final int FIELD_RANGE = ConfigSchema.FIRST_BLOCK_FIELD;
+	/** La portée seule : le nom est l'identité de l'émetteur, ou celle du vaisseau. */
+	private static final CopyableSettings COPYABLE = CopyableSettings.own(List.of(FIELD_RANGE));
 	/** Ancien nom propre de l'émetteur (avant l'unification avec le nom commun du bloc), relu une fois puis abandonné. */
 	private static final String LEGACY_NAME_KEY = "name";
 	private static final String RANGE_KEY = "range";
@@ -91,7 +104,7 @@ public class TransmitterBlockEntity extends SEBlockEntity implements PowerConsum
 	}
 
 	public TransmitterKind kind() {
-		return getBlockState().getBlock() instanceof TransmitterBlock block ? block.kind() : TransmitterKind.BEACON;
+		return getBlockState().getBlock() instanceof Transmitter block ? block.kind() : TransmitterKind.BEACON;
 	}
 
 	// --- Énergie --------------------------------------------------------------------------------------
@@ -251,6 +264,37 @@ public class TransmitterBlockEntity extends SEBlockEntity implements PowerConsum
 		setEnabled(enabled);
 		registryDirty = true;
 		setChanged();
+	}
+
+	@Override
+	public ConfigSchema schema() {
+		return ConfigSchema.of(ConfigField.number(FIELD_RANGE, "gui.spacecraft.gps.range_m", BlockDefinitions.TRANSMITTER_RANGE_STEP,
+			kind().definition().maxRange(), BlockDefinitions.TRANSMITTER_RANGE_STEP));
+	}
+
+	@Override
+	public boolean configure(ServerPlayer player, int fieldId, ConfigValue value) {
+		if (fieldId != FIELD_RANGE || !(value instanceof ConfigValue.Num num)) {
+			return false;
+		}
+		int wanted = kind().clampRange((int) Math.round(num.value()));
+		if (wanted == range) {
+			return false;
+		}
+		range = wanted;
+		registryDirty = true;
+		setChanged();
+		return true;
+	}
+
+	@Override
+	public @Nullable ConfigValue configValue(int fieldId) {
+		return fieldId == FIELD_RANGE ? new ConfigValue.Num(range) : null;
+	}
+
+	@Override
+	public CopyableSettings copyable() {
+		return COPYABLE;
 	}
 
 	/** Marche/arrêt commun (P9, lot S) : le registre GPS suit au prochain tick. */

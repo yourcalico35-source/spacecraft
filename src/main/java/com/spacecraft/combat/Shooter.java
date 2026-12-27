@@ -86,7 +86,7 @@ public final class Shooter {
 	 */
 	public record Identity(@Nullable UUID owner, @Nullable String ownerName, String gridName, @Nullable UUID player, Set<UUID> ships) {
 		/** Même responsable : même propriétaire et même joueur (les vaisseaux et le nom de grille peuvent différer). */
-		boolean sameAs(Identity other) {
+		public boolean sameAs(Identity other) {
 			return Objects.equals(owner, other.owner) && Objects.equals(player, other.player);
 		}
 	}
@@ -123,6 +123,11 @@ public final class Shooter {
 	 * jamais touchée par ses propres règles.
 	 */
 	public static Shooter ofShip(ShipEntity ship, @Nullable ServerPlayer player) {
+		return ofShipLedBy(ship, player == null ? null : player.getUUID());
+	}
+
+	/** Comme {@link #ofShip}, d'un joueur qui n'est peut-être plus connecté. */
+	public static Shooter ofShipLedBy(ShipEntity ship, @Nullable UUID player) {
 		Set<UUID> ships = new HashSet<>();
 		Set<BlockGrid> grids = Collections.newSetFromMap(new IdentityHashMap<>());
 		ships.add(ship.getUUID());
@@ -137,7 +142,7 @@ public final class Shooter {
 			}
 			gridName = GridOwners.gridName(context);
 		}
-		return new Shooter(ship.owner(), ship.ownerName(), gridName, player == null ? null : player.getUUID(), Set.copyOf(ships), grids,
+		return new Shooter(ship.owner(), ship.ownerName(), gridName, player, Set.copyOf(ships), grids,
 			ship.level().getGameTime());
 	}
 

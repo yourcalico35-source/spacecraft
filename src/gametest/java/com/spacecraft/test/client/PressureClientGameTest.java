@@ -35,6 +35,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.util.Util;
 import net.minecraft.world.phys.Vec3;
@@ -47,7 +48,8 @@ import org.jspecify.annotations.Nullable;
  * <ol>
  *   <li>superposition de débogage d'une pièce du monde à 87 %, derrière une paroi vitrée, avec son étiquette ;</li>
  *   <li>superposition d'une pièce de vaisseau tourné de 30° et lancé à 5 m/s, collée aux blocs ;</li>
- *   <li>pièce qui fuit (toit percé) en rouge, avec le marqueur de brèche ;</li>
+ *   <li>pièce qui fuit (vitre retirée) en rouge, avec le marqueur de brèche et sa position ; même marqueur à travers deux murs,
+ *       puis derrière un vaisseau tourné ;</li>
  *   <li>ligne de HUD « pièce pressurisée 87 % » dans la pièce ;</li>
  *   <li>portes coulissantes aux phases 0 à 3 ; porte ouverte au clic et traversée sans accroc ;</li>
  *   <li>porte coulissante à bord d'un vaisseau : fermée, en cours d'ouverture, ouverte ;</li>
@@ -137,6 +139,13 @@ public class PressureClientGameTest implements FabricClientGameTest {
 		}
 		Shots.takeFromFrame(context, "pressure_03_fuite");
 		server.runCommand("setblock 3 -58 10 minecraft:glass");
+		// Trou dans la paroi est, vu de l'ouest : deux murs opaques devant, le marqueur et sa position restent visibles.
+		server.runCommand("setblock 6 -58 13 minecraft:air");
+		server.runCommand("tp @a -5.5 " + FLOOR_Y + " 13.5 -90 0");
+		context.waitTicks(20);
+		Shots.takeFromFrame(context, "pressure_18_breche_derriere_les_murs");
+		server.runCommand("setblock 6 -58 13 spacecraft:light_armor_block");
+		server.runCommand("tp @a 3.5 " + FLOOR_Y + " 2.5 0 8");
 		context.waitTicks(10);
 		Room sealed = server.computeOnServer(s -> worldRoom(s, ROOM_CENTER));
 		if (sealed == null || sealed.status() != RoomStatus.SEALED || sealed.oxygen() != 0.0) {
@@ -190,6 +199,13 @@ public class PressureClientGameTest implements FabricClientGameTest {
 		if (room == null || Math.abs(room.level() - 0.87F) > 1.0e-6 || room.volume() != 75) {
 			throw new AssertionError("Pièce de vaisseau : " + room);
 		}
+		server.runOnServer(s -> {
+			ShipEntity ship = ship(s);
+			long center = ship.rooms().rooms().stream().filter(Room::isSealed).findFirst().orElseThrow().seed();
+			ship.setBlockState(BlockPos.of(center).offset(2, 1, 5), Blocks.AIR.defaultBlockState());
+		});
+		context.waitTicks(12);
+		Shots.takeFromFrame(context, "pressure_19_breche_a_bord");
 	}
 
 	/** Quatre portes figées ({@code /tick freeze}) aux phases 0 à 3, côte à côte dans un mur d'armure. */

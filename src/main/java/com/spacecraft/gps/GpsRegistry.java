@@ -3,7 +3,7 @@ package com.spacecraft.gps;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.spacecraft.SpaceCraft;
-import com.spacecraft.content.block.comms.TransmitterBlock;
+import com.spacecraft.content.block.comms.Transmitter;
 import com.spacecraft.content.blockentity.comms.TransmitterBlockEntity;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipRegistry;
@@ -257,7 +257,7 @@ public final class GpsRegistry extends SavedData {
 		}
 		if (level.getEntity(uuid) instanceof ShipEntity ship && !ship.isRemoved()) {
 			// Lecture du bloc seul (pas des block entities : un vaisseau non simulé n'a pas forcément d'hôte, on n'en crée pas).
-			return !ship.isUnreadable() && !(ship.getBlockState(entry.pos()).getBlock() instanceof TransmitterBlock);
+			return !ship.isUnreadable() && !(ship.getBlockState(entry.pos()).getBlock() instanceof Transmitter);
 		}
 		BlockPos last = BlockPos.containing(registered.position());
 		return level.areEntitiesLoaded(ChunkPos.containing(last).pack());

@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_pilot_seat_000_frame",
+  "textures": {
+    "commandes": "spacecraft:block/construction_frame",
+    "common": "spacecraft:block/construction_frame",
+    "cuir": "spacecraft:block/construction_frame",
+    "frame": "spacecraft:block/construction_frame",
+    "panel": "spacecraft:block/construction_frame",
+    "panel_port": "spacecraft:block/construction_frame",
+    "particle": "spacecraft:block/construction_frame",
+    "se_chrome": "spacecraft:block/construction_frame",
+    "se_dark": "spacecraft:block/construction_frame",
+    "se_hazard": "spacecraft:block/construction_frame",
+    "se_plate": "spacecraft:block/construction_frame"
+  }
+}

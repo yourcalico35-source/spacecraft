@@ -68,7 +68,7 @@ import org.joml.Vector3d;
  */
 public class ButtonPanelGameTests {
 	private static final String NO_GRAVITY = TopologyTests.NO_GRAVITY;
-	/** Coin haut-gauche de chaque bouton dans la texture {@code button_panel_front} (pixels), côté 4 ({@code gen_textures.py}). */
+	/** Coin haut-gauche de chaque bouton sur la face avant du modèle (pixels, vue de face), côté 4. */
 	private static final double[][] BUTTON_CORNERS = {{3, 3}, {9, 3}, {3, 9}, {9, 9}};
 	/** Pixels de la face avant hors de tout bouton : liseré, coins, séparations verticale et horizontale, croisement. */
 	private static final double[][] OFF_BUTTON_PIXELS = {{1, 1}, {15, 8}, {8, 4.5}, {4.5, 8}, {8, 8}, {14.5, 14.5}};

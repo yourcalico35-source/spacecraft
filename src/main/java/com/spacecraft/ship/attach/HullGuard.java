@@ -10,6 +10,8 @@ import com.spacecraft.ship.math.PoseTimeline;
 import com.spacecraft.ship.math.ShipTransform;
 import com.spacecraft.ship.physics.ShipPhysics;
 import com.spacecraft.ship.storage.ShipBlockStorage;
+import com.spacecraft.survival.SuitService;
+import com.spacecraft.survival.impact.PlayerImpacts;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -49,6 +51,8 @@ public final class HullGuard {
 	private static final double REACH_MARGIN = ShipPusher.MAX_PUSH;
 	/** Écart (blocs) en deçà duquel une position est la même (paquet sans déplacement, position jugée inchangée). */
 	private static final double SAME_PLACE = 1.0E-6;
+	/** Un tick d'écrasement est isolé, donc sans dégâts, si le joueur n'était pas coincé pendant ces ticks avant lui ({@link #crushTick}). */
+	private static final int ISOLATED_CRUSH_TICKS = 10;
 	/** Vaisseaux examinés par la phase large depuis le démarrage (tests, mesures). */
 	private static long examinedShips;
 	/** Échantillons de rejeu payés en jetons depuis le démarrage (tests, mesures ; huitième passage, I-5). */
@@ -606,6 +610,8 @@ public final class HullGuard {
 	 * jugées, sur la nouvelle position. Appelée par {@code ServerShipAttachments.endPlayerTick} ; publique pour les mesures de coût.
 	 */
 	public static void endTick(ServerPlayer player) {
+		// Avant tout rejeu : une coque dont une téléportation l'a sorti ne l'écrase plus.
+		SafeArrival.leaveCrush(player);
 		ServerLevel level = player.level();
 		if (ShipManager.get(level).size() == 0 || ShipAttachable.isAttached(player)) {
 			return;
@@ -846,6 +852,8 @@ public final class HullGuard {
 		ServerShipAttachments.Session session = ServerShipAttachments.existingSession(player);
 		if (session != null) {
 			session.hullView.clear();
+			session.arrival = null;
+			session.crushStreak = 0;
 		}
 	}
 
@@ -870,6 +878,10 @@ public final class HullGuard {
 	 */
 	public static void onTeleported(ServerPlayer player) {
 		ServerLevel level = player.level();
+		if (!ShipAttachable.isAttached(player)) {
+			ServerShipAttachments.afterTeleport(player);
+			SafeArrival.afterTeleport(player, atJudgedPosition(player));
+		}
 		if (ShipManager.get(level).size() == 0 || ShipAttachable.isAttached(player)) {
 			return;
 		}
@@ -887,6 +899,17 @@ public final class HullGuard {
 			return;
 		}
 		rupture(player, view, level.getGameTime(), ServerShipAttachments.maxPoseLag(player));
+	}
+
+	/**
+	 * Joueur gardé à sa position jugée : une téléportation qui l'y laisse est une correction, pas une arrivée. Pas au retour d'un joueur
+	 * hors contrôle (créatif, {@link #release}) : sa position jugée est celle d'avant.
+	 */
+	private static boolean atJudgedPosition(ServerPlayer player) {
+		ServerShipAttachments.Session session = ServerShipAttachments.existingSession(player);
+		Vec3 feet = player.position();
+		return session != null && guarded(player) && !session.hullView.unguarded && (session.hullView.rescueTo != null
+			|| session.hullView.isJudgedPosition(feet.x, feet.y, feet.z, SAME_PLACE));
 	}
 
 	/**
@@ -1731,18 +1754,24 @@ public final class HullGuard {
 	 * Écrasement (huitième passage, règle de l'utilisateur) : un joueur non attaché qui recouvre les blocs d'un vaisseau sans aucune
 	 * sortie valide ({@link HullPath#exit} : aucune qui ne traverse la coque selon la mémoire de l'écrasement, libre dans le monde et
 	 * hors des autres vaisseaux) est écrasé : il reste à sa place, jamais dans le vaisseau, et suffoque comme dans un mur de vanilla
-	 * ({@code inWall}, 1 point, à la cadence des frames d'invulnérabilité), jusqu'à ce qu'il se dégage (bloc meulé, trou creusé,
-	 * vaisseau qui s'éloigne). Jugé à la pose que voit le client : pose jugée par le garde pour un vaisseau en mouvement (joueur
-	 * contrôlé, position jugée), horloge du client sinon (partie solo) ; pose courante pour un vaisseau immobile sur la fenêtre du
-	 * client. Un cavalier (neuvième passage, I-D) ne peut être poussé : il suffoque dès que sa boîte recoupe une coque, ou que sa
+	 * ({@code inWall}, 1 point, à la cadence des frames d'invulnérabilité, sauf un tick isolé, {@link #ISOLATED_CRUSH_TICKS}), jusqu'à ce
+	 * qu'il se dégage (bloc meulé, trou creusé, vaisseau qui s'éloigne). Jugé à la pose que voit le client : pose jugée par le garde pour un
+	 * vaisseau en mouvement (joueur contrôlé, position jugée), horloge du client sinon (partie solo) ; pose courante pour un vaisseau
+	 * immobile sur la fenêtre du client. Un cavalier (neuvième passage, I-D) ne peut être poussé : il suffoque dès que sa boîte recoupe une coque, ou que sa
 	 * monture est coincée ({@link ShipPusher}) ; pas un joueur à bord ({@link #aboard} : assis dans un vaisseau, monture portée par
 	 * lui), pas plus qu'un joueur attaché. Ni créatif, ni spectateur ; partie solo comprise. Tient aussi la mémoire de
 	 * l'écrasement (oubliée pour un vaisseau qui n'est plus autour de la boîte, {@link #forgetStaleCrushes}). Appelée en fin de tick
-	 * ({@code ServerShipAttachments.endPlayerTick}).
+	 * ({@code ServerShipAttachments.endPlayerTick}). Armes coupées sur un serveur, la coque d'un vaisseau dont le responsable n'est pas de
+	 * son équipage le coince sans le blesser ({@link UnarmedCrush}).
 	 */
 	public static void crushTick(ServerPlayer player) {
 		if (player.isCreative() || player.isSpectator() || !player.isAlive() || player.noPhysics || ShipAttachable.isAttached(player)
 			|| aboard(player)) {
+			// Mort, en créatif, assis à bord… : ce qui l'écrasera ensuite est un autre écrasement.
+			ServerShipAttachments.Session idle = ServerShipAttachments.existingSession(player);
+			if (idle != null) {
+				idle.crushStreak = 0;
+			}
 			return;
 		}
 		ServerLevel level = player.level();
@@ -1750,21 +1779,74 @@ public final class HullGuard {
 		AABB box = player.getBoundingBox();
 		boolean intersects = ships.size() > 0 && ships.anyIntersecting(box);
 		ServerShipAttachments.Session session = ServerShipAttachments.existingSession(player);
+		if (!intersects && session != null) {
+			session.crushStreak = 0;
+		}
 		if (!intersects && (session == null || session.hullView.crushSize == 0)) {
 			return;
 		}
 		HullView view = view(player);
+		try {
+			crushTick(player, level, view, ships, box, intersects);
+		} finally {
+			view.pins.clear();
+		}
+	}
+
+	private static void crushTick(ServerPlayer player, ServerLevel level, HullView view, ShipManager ships, AABB box, boolean intersects) {
 		// Mémoires gardées tant que le vaisseau est autour (M-12.1) ; l'écrasement, lui, reste jugé pour les vaisseaux que la boîte
 		// recoupe (voir shipsAround).
 		forgetStaleCrushes(player, view, ships, box);
 		// Un cavalier n'est écrasé que si sa monture est coincée (dixième passage, M-2), pas parce que sa boîte recoupe une coque.
 		boolean crushed = player.isPassenger() ? mountPinned(player, view, ships) : intersects && crushed(player, level, ships, box);
-		if (crushed) {
-			ServerShipAttachments.session(player).hullCrushTicks++;
+		ServerShipAttachments.Session session = ServerShipAttachments.session(player);
+		if (!crushed) {
+			session.crushStreak = 0;
+			if (session.arrival != null && !player.isPassenger()) {
+				SafeArrival.rejoin(player, ships, box, awaiting(player));
+			}
+			return;
+		}
+		// Un tick isolé ne blesse pas : monté à pied par le bas d'un vaisseau penché, il recoupe sa coque au tick où il s'y attache. Coincé un
+		// tick sur deux, il n'est pas isolé.
+		boolean isolated = level.getGameTime() - session.lastCrushTick > ISOLATED_CRUSH_TICKS;
+		session.lastCrushTick = level.getGameTime();
+		if (session.crushStreak++ == 0) {
+			// En selle, la place de sa monture : c'est là qu'il en descend, et un cheval le porte plus haut que le demi-bloc de leaveCrush.
+			Entity mount = player.getVehicle();
+			session.crushAt = mount != null ? mount.position() : player.position();
+			session.escapeUntil = SafeArrival.NO_ESCAPE;
+		}
+		if (!player.isPassenger() && SafeArrival.spares(player, view, ships, box)) {
+			// Arrivé dans la coque (téléportation, connexion, détachement…), pas écrasé par elle : replacé, ou épargné. Sans place, celle
+			// d'un inconnu, armes coupées, ne le garde pas prisonnier non plus.
+			if (session.crushStreak > 0 && session.restore == null) {
+				UnarmedCrush.spares(player, level, ships, view.pins);
+			}
+			return;
+		}
+		if (UnarmedCrush.spares(player, level, ships, view.pins)) {
+			return;
+		}
+		session.hullCrushTicks++;
+		if (!isolated) {
 			player.hurtServer(level, level.damageSources().inWall(), 1.0F);
 		}
 	}
 
+	/**
+	 * Le joueur flotte-t-il (vol créatif, jetpack, apesanteur), sans être coincé par une coque au tick précédent ? En créatif, rien ne le
+	 * coince ici ({@link #crushTick}) : son client en juge de même ({@link AttachmentHooks#clientFloats}), leurs postures s'accordent.
+	 */
+	static boolean floats(ServerPlayer player) {
+		if (!player.getAbilities().flying && !SuitService.jetpackFlying(player) && !PlayerImpacts.drifting(player, null, null)) {
+			return false;
+		}
+		ServerShipAttachments.Session session = ServerShipAttachments.existingSession(player);
+		return session == null || session.crushStreak == 0;
+	}
+
+	/** Le joueur est-il coincé ? Les vaisseaux qui le coincent sont ajoutés à {@link HullView#pins}. */
 	private static boolean crushed(ServerPlayer player, ServerLevel level, ShipManager ships, AABB box) {
 		HullView view = view(player);
 		long now = level.getGameTime();
@@ -1779,7 +1861,6 @@ public final class HullGuard {
 			return judged != null ? judged
 				: moving(other, now, lag) ? CarrySweep.poseAt(other, defaultTick(player, view, now), now) : other.getTransform();
 		};
-		boolean crushed = false;
 		for (ShipEntity ship : ships.intersecting(box)) {
 			if (ship.isRemoved() || ship.isUnreadable()) {
 				continue;
@@ -1799,9 +1880,11 @@ public final class HullGuard {
 			HullPath.Exit exit = HullPath.exit(ship.getStorage(), pose, box, ShipPusher.MAX_PUSH, HullPath.obstacles(level, player, ship, poseOf),
 				before, null, memory);
 			view.remember(ship.getId(), memory);
-			crushed |= exit == null;
+			if (exit == null) {
+				view.pins.add(ship);
+			}
 		}
-		return crushed;
+		return !view.pins.isEmpty();
 	}
 
 	/**
@@ -1911,11 +1994,12 @@ public final class HullGuard {
 			}
 			ShipEntity ship = ships.byId(~key);
 			if (ship != null && !ship.isRemoved() && !ShipLocalCollider.isFree(ship.getStorage(), ship.getTransform().toLocalAabb(box))) {
-				return true;
+				view.pins.add(ship);
+			} else if (view.pins.isEmpty()) {
+				view.forgetCrush(i);
 			}
-			view.forgetCrush(i);
 		}
-		return false;
+		return !view.pins.isEmpty();
 	}
 
 	/**

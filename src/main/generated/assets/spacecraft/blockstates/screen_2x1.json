@@ -1,0 +1,1888 @@
+{
+  "variants": {
+    "build_stage=complete,lit=false,orientation=down_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,lit=false,orientation=down_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,lit=false,orientation=down_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 90
+    },
+    "build_stage=complete,lit=false,orientation=down_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 90
+    },
+    "build_stage=complete,lit=false,orientation=down_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,lit=false,orientation=down_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,lit=false,orientation=down_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,lit=false,orientation=down_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,lit=false,orientation=east_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,lit=false,orientation=east_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,lit=false,orientation=east_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=complete,lit=false,orientation=east_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=complete,lit=false,orientation=east_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=complete,lit=false,orientation=east_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=complete,lit=false,orientation=east_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "y": 90
+    },
+    "build_stage=complete,lit=false,orientation=east_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "y": 90
+    },
+    "build_stage=complete,lit=false,orientation=north_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "z": 180
+    },
+    "build_stage=complete,lit=false,orientation=north_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "z": 180
+    },
+    "build_stage=complete,lit=false,orientation=north_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "z": 90
+    },
+    "build_stage=complete,lit=false,orientation=north_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "z": 90
+    },
+    "build_stage=complete,lit=false,orientation=north_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000"
+    },
+    "build_stage=complete,lit=false,orientation=north_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100"
+    },
+    "build_stage=complete,lit=false,orientation=north_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "z": 270
+    },
+    "build_stage=complete,lit=false,orientation=north_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "z": 270
+    },
+    "build_stage=complete,lit=false,orientation=south_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 180
+    },
+    "build_stage=complete,lit=false,orientation=south_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 180
+    },
+    "build_stage=complete,lit=false,orientation=south_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=complete,lit=false,orientation=south_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=complete,lit=false,orientation=south_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "y": 180
+    },
+    "build_stage=complete,lit=false,orientation=south_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "y": 180
+    },
+    "build_stage=complete,lit=false,orientation=south_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=complete,lit=false,orientation=south_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=complete,lit=false,orientation=up_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=complete,lit=false,orientation=up_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=complete,lit=false,orientation=up_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=complete,lit=false,orientation=up_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=complete,lit=false,orientation=up_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 270
+    },
+    "build_stage=complete,lit=false,orientation=up_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 270
+    },
+    "build_stage=complete,lit=false,orientation=up_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=complete,lit=false,orientation=up_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=complete,lit=false,orientation=west_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,lit=false,orientation=west_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,lit=false,orientation=west_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,lit=false,orientation=west_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,lit=false,orientation=west_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=complete,lit=false,orientation=west_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=complete,lit=false,orientation=west_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000",
+      "y": 270
+    },
+    "build_stage=complete,lit=false,orientation=west_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100",
+      "y": 270
+    },
+    "build_stage=complete,lit=true,orientation=down_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,lit=true,orientation=down_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=complete,lit=true,orientation=down_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 90
+    },
+    "build_stage=complete,lit=true,orientation=down_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 90
+    },
+    "build_stage=complete,lit=true,orientation=down_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,lit=true,orientation=down_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=complete,lit=true,orientation=down_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,lit=true,orientation=down_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=complete,lit=true,orientation=east_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,lit=true,orientation=east_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=complete,lit=true,orientation=east_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=complete,lit=true,orientation=east_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=complete,lit=true,orientation=east_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=complete,lit=true,orientation=east_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=complete,lit=true,orientation=east_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "y": 90
+    },
+    "build_stage=complete,lit=true,orientation=east_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "y": 90
+    },
+    "build_stage=complete,lit=true,orientation=north_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "z": 180
+    },
+    "build_stage=complete,lit=true,orientation=north_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "z": 180
+    },
+    "build_stage=complete,lit=true,orientation=north_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "z": 90
+    },
+    "build_stage=complete,lit=true,orientation=north_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "z": 90
+    },
+    "build_stage=complete,lit=true,orientation=north_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true"
+    },
+    "build_stage=complete,lit=true,orientation=north_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true"
+    },
+    "build_stage=complete,lit=true,orientation=north_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "z": 270
+    },
+    "build_stage=complete,lit=true,orientation=north_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "z": 270
+    },
+    "build_stage=complete,lit=true,orientation=south_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 180
+    },
+    "build_stage=complete,lit=true,orientation=south_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 180
+    },
+    "build_stage=complete,lit=true,orientation=south_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=complete,lit=true,orientation=south_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=complete,lit=true,orientation=south_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "y": 180
+    },
+    "build_stage=complete,lit=true,orientation=south_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "y": 180
+    },
+    "build_stage=complete,lit=true,orientation=south_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=complete,lit=true,orientation=south_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=complete,lit=true,orientation=up_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=complete,lit=true,orientation=up_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=complete,lit=true,orientation=up_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=complete,lit=true,orientation=up_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=complete,lit=true,orientation=up_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 270
+    },
+    "build_stage=complete,lit=true,orientation=up_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 270
+    },
+    "build_stage=complete,lit=true,orientation=up_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=complete,lit=true,orientation=up_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=complete,lit=true,orientation=west_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,lit=true,orientation=west_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=complete,lit=true,orientation=west_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,lit=true,orientation=west_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=complete,lit=true,orientation=west_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=complete,lit=true,orientation=west_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=complete,lit=true,orientation=west_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true",
+      "y": 270
+    },
+    "build_stage=complete,lit=true,orientation=west_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true",
+      "y": 270
+    },
+    "build_stage=damaged,lit=false,orientation=down_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,lit=false,orientation=down_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,lit=false,orientation=down_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,lit=false,orientation=down_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,lit=false,orientation=down_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,lit=false,orientation=down_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,lit=false,orientation=down_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,lit=false,orientation=down_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,lit=false,orientation=east_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,lit=false,orientation=east_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,lit=false,orientation=east_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=damaged,lit=false,orientation=east_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=damaged,lit=false,orientation=east_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=damaged,lit=false,orientation=east_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=damaged,lit=false,orientation=east_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,lit=false,orientation=east_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,lit=false,orientation=north_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,lit=false,orientation=north_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,lit=false,orientation=north_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "z": 90
+    },
+    "build_stage=damaged,lit=false,orientation=north_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "z": 90
+    },
+    "build_stage=damaged,lit=false,orientation=north_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged"
+    },
+    "build_stage=damaged,lit=false,orientation=north_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged"
+    },
+    "build_stage=damaged,lit=false,orientation=north_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,lit=false,orientation=north_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,lit=false,orientation=south_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 180
+    },
+    "build_stage=damaged,lit=false,orientation=south_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 180
+    },
+    "build_stage=damaged,lit=false,orientation=south_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=damaged,lit=false,orientation=south_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=damaged,lit=false,orientation=south_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,lit=false,orientation=south_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,lit=false,orientation=south_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=damaged,lit=false,orientation=south_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=damaged,lit=false,orientation=up_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=damaged,lit=false,orientation=up_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=damaged,lit=false,orientation=up_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=damaged,lit=false,orientation=up_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=damaged,lit=false,orientation=up_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,lit=false,orientation=up_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,lit=false,orientation=up_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=damaged,lit=false,orientation=up_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=damaged,lit=false,orientation=west_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,lit=false,orientation=west_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,lit=false,orientation=west_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,lit=false,orientation=west_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,lit=false,orientation=west_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,lit=false,orientation=west_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,lit=false,orientation=west_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,lit=false,orientation=west_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,lit=true,orientation=down_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,lit=true,orientation=down_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=damaged,lit=true,orientation=down_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,lit=true,orientation=down_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 90
+    },
+    "build_stage=damaged,lit=true,orientation=down_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,lit=true,orientation=down_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=damaged,lit=true,orientation=down_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,lit=true,orientation=down_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=damaged,lit=true,orientation=east_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,lit=true,orientation=east_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=damaged,lit=true,orientation=east_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=damaged,lit=true,orientation=east_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=damaged,lit=true,orientation=east_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=damaged,lit=true,orientation=east_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=damaged,lit=true,orientation=east_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,lit=true,orientation=east_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "y": 90
+    },
+    "build_stage=damaged,lit=true,orientation=north_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,lit=true,orientation=north_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "z": 180
+    },
+    "build_stage=damaged,lit=true,orientation=north_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "z": 90
+    },
+    "build_stage=damaged,lit=true,orientation=north_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "z": 90
+    },
+    "build_stage=damaged,lit=true,orientation=north_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged"
+    },
+    "build_stage=damaged,lit=true,orientation=north_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged"
+    },
+    "build_stage=damaged,lit=true,orientation=north_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,lit=true,orientation=north_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "z": 270
+    },
+    "build_stage=damaged,lit=true,orientation=south_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 180
+    },
+    "build_stage=damaged,lit=true,orientation=south_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 180
+    },
+    "build_stage=damaged,lit=true,orientation=south_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=damaged,lit=true,orientation=south_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=damaged,lit=true,orientation=south_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,lit=true,orientation=south_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "y": 180
+    },
+    "build_stage=damaged,lit=true,orientation=south_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=damaged,lit=true,orientation=south_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=damaged,lit=true,orientation=up_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=damaged,lit=true,orientation=up_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=damaged,lit=true,orientation=up_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=damaged,lit=true,orientation=up_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=damaged,lit=true,orientation=up_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,lit=true,orientation=up_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 270
+    },
+    "build_stage=damaged,lit=true,orientation=up_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=damaged,lit=true,orientation=up_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=damaged,lit=true,orientation=west_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,lit=true,orientation=west_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=damaged,lit=true,orientation=west_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,lit=true,orientation=west_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=damaged,lit=true,orientation=west_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,lit=true,orientation=west_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=damaged,lit=true,orientation=west_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_lit_true_damaged",
+      "y": 270
+    },
+    "build_stage=damaged,lit=true,orientation=west_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_lit_true_damaged",
+      "y": 270
+    },
+    "build_stage=frame,lit=false,orientation=down_east,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=false,orientation=down_east,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=false,orientation=down_north,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=false,orientation=down_north,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=false,orientation=down_south,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=false,orientation=down_south,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=false,orientation=down_west,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=false,orientation=down_west,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=false,orientation=east_down,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=false,orientation=east_down,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=false,orientation=east_north,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=false,orientation=east_north,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=false,orientation=east_south,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=false,orientation=east_south,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=false,orientation=east_up,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=false,orientation=east_up,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=false,orientation=north_down,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=false,orientation=north_down,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=false,orientation=north_east,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=false,orientation=north_east,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=false,orientation=north_up,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=false,orientation=north_up,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=false,orientation=north_west,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=false,orientation=north_west,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=false,orientation=south_down,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=false,orientation=south_down,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=false,orientation=south_east,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=false,orientation=south_east,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=false,orientation=south_up,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=false,orientation=south_up,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=false,orientation=south_west,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=false,orientation=south_west,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=false,orientation=up_east,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=false,orientation=up_east,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=false,orientation=up_north,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=false,orientation=up_north,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=false,orientation=up_south,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=false,orientation=up_south,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=false,orientation=up_west,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=false,orientation=up_west,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=false,orientation=west_down,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=false,orientation=west_down,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=false,orientation=west_north,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=false,orientation=west_north,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=false,orientation=west_south,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=false,orientation=west_south,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=false,orientation=west_up,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=false,orientation=west_up,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=true,orientation=down_east,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=true,orientation=down_east,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=true,orientation=down_north,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=true,orientation=down_north,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=true,orientation=down_south,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=true,orientation=down_south,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=true,orientation=down_west,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=true,orientation=down_west,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=true,orientation=east_down,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=true,orientation=east_down,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=true,orientation=east_north,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=true,orientation=east_north,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=true,orientation=east_south,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=true,orientation=east_south,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=true,orientation=east_up,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=true,orientation=east_up,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=true,orientation=north_down,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=true,orientation=north_down,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=true,orientation=north_east,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=true,orientation=north_east,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=true,orientation=north_up,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=true,orientation=north_up,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=true,orientation=north_west,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=true,orientation=north_west,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=true,orientation=south_down,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=true,orientation=south_down,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=true,orientation=south_east,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=true,orientation=south_east,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=true,orientation=south_up,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=true,orientation=south_up,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=true,orientation=south_west,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=true,orientation=south_west,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=true,orientation=up_east,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=true,orientation=up_east,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=true,orientation=up_north,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=true,orientation=up_north,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=true,orientation=up_south,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_31"
+    },
+    "build_stage=frame,lit=true,orientation=up_south,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_47"
+    },
+    "build_stage=frame,lit=true,orientation=up_west,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=true,orientation=up_west,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=true,orientation=west_down,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=frame,lit=true,orientation=west_down,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=true,orientation=west_north,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=true,orientation=west_north,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=true,orientation=west_south,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_61"
+    },
+    "build_stage=frame,lit=true,orientation=west_south,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_62"
+    },
+    "build_stage=frame,lit=true,orientation=west_up,part=0": {
+      "model": "spacecraft:block/construction_frame_cage_59"
+    },
+    "build_stage=frame,lit=true,orientation=west_up,part=1": {
+      "model": "spacecraft:block/construction_frame_cage_55"
+    },
+    "build_stage=partial,lit=false,orientation=down_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,lit=false,orientation=down_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,lit=false,orientation=down_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90
+    },
+    "build_stage=partial,lit=false,orientation=down_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90
+    },
+    "build_stage=partial,lit=false,orientation=down_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,lit=false,orientation=down_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,lit=false,orientation=down_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,lit=false,orientation=down_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,lit=false,orientation=east_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,lit=false,orientation=east_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,lit=false,orientation=east_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=partial,lit=false,orientation=east_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=partial,lit=false,orientation=east_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=partial,lit=false,orientation=east_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=partial,lit=false,orientation=east_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "y": 90
+    },
+    "build_stage=partial,lit=false,orientation=east_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "y": 90
+    },
+    "build_stage=partial,lit=false,orientation=north_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "z": 180
+    },
+    "build_stage=partial,lit=false,orientation=north_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "z": 180
+    },
+    "build_stage=partial,lit=false,orientation=north_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "z": 90
+    },
+    "build_stage=partial,lit=false,orientation=north_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "z": 90
+    },
+    "build_stage=partial,lit=false,orientation=north_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial"
+    },
+    "build_stage=partial,lit=false,orientation=north_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial"
+    },
+    "build_stage=partial,lit=false,orientation=north_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "z": 270
+    },
+    "build_stage=partial,lit=false,orientation=north_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "z": 270
+    },
+    "build_stage=partial,lit=false,orientation=south_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 180
+    },
+    "build_stage=partial,lit=false,orientation=south_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 180
+    },
+    "build_stage=partial,lit=false,orientation=south_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=partial,lit=false,orientation=south_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=partial,lit=false,orientation=south_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "y": 180
+    },
+    "build_stage=partial,lit=false,orientation=south_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "y": 180
+    },
+    "build_stage=partial,lit=false,orientation=south_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=partial,lit=false,orientation=south_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=partial,lit=false,orientation=up_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=partial,lit=false,orientation=up_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=partial,lit=false,orientation=up_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=partial,lit=false,orientation=up_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=partial,lit=false,orientation=up_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270
+    },
+    "build_stage=partial,lit=false,orientation=up_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270
+    },
+    "build_stage=partial,lit=false,orientation=up_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=partial,lit=false,orientation=up_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=partial,lit=false,orientation=west_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,lit=false,orientation=west_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,lit=false,orientation=west_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,lit=false,orientation=west_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,lit=false,orientation=west_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,lit=false,orientation=west_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,lit=false,orientation=west_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "y": 270
+    },
+    "build_stage=partial,lit=false,orientation=west_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "y": 270
+    },
+    "build_stage=partial,lit=true,orientation=down_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,lit=true,orientation=down_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90,
+      "y": 90
+    },
+    "build_stage=partial,lit=true,orientation=down_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90
+    },
+    "build_stage=partial,lit=true,orientation=down_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90
+    },
+    "build_stage=partial,lit=true,orientation=down_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,lit=true,orientation=down_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90,
+      "y": 180
+    },
+    "build_stage=partial,lit=true,orientation=down_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,lit=true,orientation=down_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90,
+      "y": 270
+    },
+    "build_stage=partial,lit=true,orientation=east_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,lit=true,orientation=east_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 180,
+      "y": 270
+    },
+    "build_stage=partial,lit=true,orientation=east_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=partial,lit=true,orientation=east_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90,
+      "z": 270
+    },
+    "build_stage=partial,lit=true,orientation=east_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=partial,lit=true,orientation=east_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270,
+      "z": 90
+    },
+    "build_stage=partial,lit=true,orientation=east_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "y": 90
+    },
+    "build_stage=partial,lit=true,orientation=east_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "y": 90
+    },
+    "build_stage=partial,lit=true,orientation=north_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "z": 180
+    },
+    "build_stage=partial,lit=true,orientation=north_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "z": 180
+    },
+    "build_stage=partial,lit=true,orientation=north_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "z": 90
+    },
+    "build_stage=partial,lit=true,orientation=north_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "z": 90
+    },
+    "build_stage=partial,lit=true,orientation=north_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial"
+    },
+    "build_stage=partial,lit=true,orientation=north_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial"
+    },
+    "build_stage=partial,lit=true,orientation=north_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "z": 270
+    },
+    "build_stage=partial,lit=true,orientation=north_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "z": 270
+    },
+    "build_stage=partial,lit=true,orientation=south_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 180
+    },
+    "build_stage=partial,lit=true,orientation=south_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 180
+    },
+    "build_stage=partial,lit=true,orientation=south_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=partial,lit=true,orientation=south_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "y": 180,
+      "z": 90
+    },
+    "build_stage=partial,lit=true,orientation=south_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "y": 180
+    },
+    "build_stage=partial,lit=true,orientation=south_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "y": 180
+    },
+    "build_stage=partial,lit=true,orientation=south_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=partial,lit=true,orientation=south_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "y": 180,
+      "z": 270
+    },
+    "build_stage=partial,lit=true,orientation=up_east,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=partial,lit=true,orientation=up_east,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270,
+      "y": 270
+    },
+    "build_stage=partial,lit=true,orientation=up_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=partial,lit=true,orientation=up_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270,
+      "y": 180
+    },
+    "build_stage=partial,lit=true,orientation=up_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270
+    },
+    "build_stage=partial,lit=true,orientation=up_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270
+    },
+    "build_stage=partial,lit=true,orientation=up_west,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=partial,lit=true,orientation=up_west,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270,
+      "y": 90
+    },
+    "build_stage=partial,lit=true,orientation=west_down,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,lit=true,orientation=west_down,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 180,
+      "y": 90
+    },
+    "build_stage=partial,lit=true,orientation=west_north,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,lit=true,orientation=west_north,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 90,
+      "z": 90
+    },
+    "build_stage=partial,lit=true,orientation=west_south,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,lit=true,orientation=west_south,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "x": 270,
+      "z": 270
+    },
+    "build_stage=partial,lit=true,orientation=west_up,part=0": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_000_partial",
+      "y": 270
+    },
+    "build_stage=partial,lit=true,orientation=west_up,part=1": {
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/screen_2x1_100_partial",
+      "y": 270
+    }
+  }
+}

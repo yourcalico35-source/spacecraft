@@ -206,6 +206,9 @@ class ScriptInterpreterTest {
 	void newFunctionNamesStayUsableAsVariables() {
 		assertEquals("7 8 9", output("var craft = 7\nvar queued = 8\npersist var filtered = 9\necho(craft, queued, filtered)"));
 		assertEquals("2|0", output("var queued = 2\necho(queued)\necho(queued(me(), \"motor\"))"));
+		assertEquals("3 red 0.5 x true", output("persist var size = 2\nvar color = \"red\"\nvar bar = 0.5\nvar write = \"x\"\nvar clear = true\n"
+			+ "size = size + 1\nif clear then echo(size, color, bar, write, clear) end"));
+		assertEquals("1|2|3", output("for size = 1, 3 do echo(size) end"), "variable de boucle");
 	}
 
 	@Test

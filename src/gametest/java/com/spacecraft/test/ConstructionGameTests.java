@@ -8,6 +8,7 @@ import com.spacecraft.content.blockentity.MachineBlockEntity;
 import com.spacecraft.content.item.ConstructionToolItem;
 import com.spacecraft.core.OreType;
 import com.spacecraft.core.definition.BlockDefinitions;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
 import com.spacecraft.grid.GridContext;
@@ -300,6 +301,8 @@ public class ConstructionGameTests {
 				ingredient.ifPresent(value -> ingredients.merge(value.items().findFirst().orElseThrow().value(), 1, Integer::sum));
 			}
 			helper.assertValueEqual(ingredients, ConstructionTests.listOf(block), "recette et liste de " + block);
+			// Le bloc que l'objet pose (successeur à sa vraie taille) : même liste, un objet posé puis meulé rend une recette.
+			helper.assertValueEqual(ingredients, ConstructionTests.listOf(BlockSuccessors.current(block)), "recette et liste du bloc posé, " + block);
 		}
 		Set<Block> craftable = new HashSet<>(List.of(ModBlocks.SURVIVAL_KIT, ModBlocks.SOLAR_PANEL, ModBlocks.BATTERY));
 		for (OreType ore : OreType.values()) {
@@ -309,7 +312,8 @@ public class ConstructionGameTests {
 			if (holder.id().identifier().getNamespace().equals(SpaceCraft.MOD_ID) && holder.value() instanceof ShapedRecipe recipe) {
 				ItemStack result = recipe.assemble(CraftingInput.EMPTY);
 				Block block = Block.byItem(result.getItem());
-				helper.assertTrue(block == Blocks.AIR || craftable.contains(block),
+				Block legacy = BlockSuccessors.predecessor(block);
+				helper.assertTrue(block == Blocks.AIR || craftable.contains(legacy == null ? block : legacy),
 					"recette de bloc complet restante : " + holder.id());
 			}
 		}

@@ -3,6 +3,7 @@ package com.spacecraft.client.preview;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.spacecraft.blueprint.BlueprintData;
+import com.spacecraft.blueprint.PlanGrid;
 import com.spacecraft.blueprint.preview.PreviewCamera;
 import com.spacecraft.client.render.connected.ConnectedModel;
 import com.spacecraft.client.render.connected.PaintView;
@@ -45,8 +46,10 @@ import org.jspecify.annotations.Nullable;
  * lit que le plan (jamais modifié une fois reçu), les modèles cuits et les teintes des blocs.
  *
  * <ul>
+ *   <li>Toutes les grilles du plan, parties mobiles au repos (P9_DESIGN §9.12) : chacune se lit seule, voisins et peintures compris, puis se
+ *       place d'un décalage entier. Boîte et plafond de quads sont ceux du tout.</li>
  *   <li>Seuls les blocs en {@link RenderShape#MODEL} comptent : ceux qu'un rendu de block entity dessine seul manquent (accepté).</li>
- *   <li>Faces cachées retirées comme le fait le jeu entre deux blocs voisins du plan ({@link Block#shouldRenderFace}).</li>
+ *   <li>Faces cachées retirées comme le fait le jeu entre deux blocs voisins d'une grille ({@link Block#shouldRenderFace}).</li>
  *   <li>Quads opaques (couches pleine et découpée) d'abord, translucides ensuite ({@code materialInfo().layer()}).</li>
  *   <li>Bloc peint (docs/PAINT_DESIGN.md) : dessiné comme en jeu, raccordé aux blocs peints pareil ({@link ConnectedModel}).</li>
  *   <li>Teinte du bloc quand le quad en a une (repli sur le blanc), normale géométrique (pentes d'armure bien ombrées),
@@ -113,11 +116,11 @@ public final class PreviewMesh {
 
 	/** Maillage vide à la boîte du plan (maillage impossible : la vue reste vide, le panneau reste). */
 	static PreviewMesh empty(BlueprintData plan) {
-		return new PreviewMesh(new float[0], new float[0], new int[0], new float[0], 0, plan.bounds(), false);
+		return new PreviewMesh(new float[0], new float[0], new int[0], new float[0], 0, plan.restBounds(), false);
 	}
 
 	private static PreviewMesh tooDetailed(BlueprintData plan) {
-		return new PreviewMesh(new float[0], new float[0], new int[0], new float[0], 0, plan.bounds(), true);
+		return new PreviewMesh(new float[0], new float[0], new int[0], new float[0], 0, plan.restBounds(), true);
 	}
 
 	/** Construit le maillage du plan (n'importe quel fil) ; au-delà de {@link #MAX_QUADS} quads, un maillage « trop détaillé ». */
@@ -129,12 +132,29 @@ public final class PreviewMesh {
 	public static PreviewMesh build(BlueprintData plan, BlockStateModelSet models, BlockColors blockColors, int maxQuads) {
 		Layer opaque = new Layer();
 		Layer translucent = new Layer();
+		boolean fits = true;
+		for (int index = 0; index <= plan.parts().size() && fits; index++) {
+			fits = add(plan.grid(index), plan.restOffset(index), models, blockColors, maxQuads, opaque, translucent);
+		}
+		if (!fits) {
+			return tooDetailed(plan);
+		}
+		int translucentStart = opaque.colors.size();
+		opaque.append(translucent);
+		float[] positions = opaque.positions.toFloatArray();
+		return new PreviewMesh(positions, opaque.uvs.toFloatArray(), opaque.colors.toIntArray(), geometricNormals(positions, opaque.facings),
+			translucentStart, plan.restBounds(), false);
+	}
+
+	/** Ajoute une grille du plan, décalée de {@code offset} ; faux dès que le tout dépasse {@code maxQuads} quads. */
+	private static boolean add(PlanGrid grid, BlockPos offset, BlockStateModelSet models, BlockColors blockColors, int maxQuads, Layer opaque,
+			Layer translucent) {
 		List<BlockStateModelPart> parts = new ArrayList<>();
 		Direction[] directions = Direction.values();
 		BlockState[] neighbours = new BlockState[directions.length];
 		boolean[] over = new boolean[1];
-		PlanView painted = plan.hasPaint() ? new PlanView(plan) : null;
-		plan.forEachBlock((x, y, z, state) -> {
+		GridView painted = grid.hasPaint() ? new GridView(grid) : null;
+		grid.forEachBlock((x, y, z, state) -> {
 			if (over[0] || state.getRenderShape() != RenderShape.MODEL) {
 				return;
 			}
@@ -143,19 +163,22 @@ public final class PreviewMesh {
 				return;
 			}
 			for (Direction direction : directions) {
-				neighbours[direction.ordinal()] = plan.getBlockState(x + direction.getStepX(), y + direction.getStepY(), z + direction.getStepZ());
+				neighbours[direction.ordinal()] = grid.getBlockState(x + direction.getStepX(), y + direction.getStepY(), z + direction.getStepZ());
 			}
+			int px = x + offset.getX();
+			int py = y + offset.getY();
+			int pz = z + offset.getZ();
 			parts.clear();
 			BlockStateModel model = models.get(state);
-			if (painted != null && Paint.isPainted(plan.getPaint(x, y, z)) && model instanceof ConnectedModel connected) {
+			if (painted != null && Paint.isPainted(grid.getPaint(x, y, z)) && model instanceof ConnectedModel connected) {
 				if (connected.resolve(painted, new BlockPos(x, y, z), state) instanceof PaintedPart part) {
 					for (Direction direction : directions) {
 						for (BakedQuad quad : part.getQuads(direction)) {
-							put(quad, x, y, z, part.color(quad), opaque, translucent);
+							put(quad, px, py, pz, part.color(quad), opaque, translucent);
 						}
 					}
 					for (BakedQuad quad : part.getQuads(null)) {
-						put(quad, x, y, z, part.color(quad), opaque, translucent);
+						put(quad, px, py, pz, part.color(quad), opaque, translucent);
 					}
 				}
 				return;
@@ -163,26 +186,19 @@ public final class PreviewMesh {
 			model.collectParts(RandomSource.create(42L), parts);
 			for (BlockStateModelPart part : parts) {
 				for (BakedQuad quad : part.getQuads(null)) {
-					put(quad, x, y, z, tint(quad, state, blockColors), opaque, translucent);
+					put(quad, px, py, pz, tint(quad, state, blockColors), opaque, translucent);
 				}
 				for (Direction direction : directions) {
 					if (!Block.shouldRenderFace(state, neighbours[direction.ordinal()], direction)) {
 						continue;
 					}
 					for (BakedQuad quad : part.getQuads(direction)) {
-						put(quad, x, y, z, tint(quad, state, blockColors), opaque, translucent);
+						put(quad, px, py, pz, tint(quad, state, blockColors), opaque, translucent);
 					}
 				}
 			}
 		});
-		if (over[0] || opaque.colors.size() + translucent.colors.size() > maxQuads) {
-			return tooDetailed(plan);
-		}
-		int translucentStart = opaque.colors.size();
-		opaque.append(translucent);
-		float[] positions = opaque.positions.toFloatArray();
-		return new PreviewMesh(positions, opaque.uvs.toFloatArray(), opaque.colors.toIntArray(), geometricNormals(positions, opaque.facings),
-			translucentStart, plan.bounds(), false);
+		return !over[0] && opaque.colors.size() + translucent.colors.size() <= maxQuads;
 	}
 
 	/** Quads en cours de construction d'une couche. */
@@ -290,16 +306,16 @@ public final class PreviewMesh {
 		return emitted;
 	}
 
-	/** Vue « niveau » d'un plan, le minimum pour raccorder ses blocs peints : états et peintures, sans lumière ni biome. */
-	private record PlanView(BlueprintData plan) implements BlockAndTintGetter, PaintView {
+	/** Vue « niveau » d'une grille du plan, le minimum pour raccorder ses blocs peints : états et peintures, sans lumière ni biome. */
+	private record GridView(PlanGrid grid) implements BlockAndTintGetter, PaintView {
 		@Override
 		public BlockState getBlockState(BlockPos pos) {
-			return plan.getBlockState(pos);
+			return grid.getBlockState(pos);
 		}
 
 		@Override
 		public int paint(BlockPos pos) {
-			return plan.getPaint(pos);
+			return grid.getPaint(pos);
 		}
 
 		@Override
@@ -334,12 +350,12 @@ public final class PreviewMesh {
 
 		@Override
 		public int getHeight() {
-			return plan.bounds().getYSpan();
+			return grid.bounds().getYSpan();
 		}
 
 		@Override
 		public int getMinY() {
-			return plan.bounds().minY();
+			return grid.bounds().minY();
 		}
 	}
 }

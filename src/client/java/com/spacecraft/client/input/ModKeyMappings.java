@@ -3,6 +3,8 @@ package com.spacecraft.client.input;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.remote.ClientRemoteView;
+import java.util.Arrays;
+import java.util.stream.Stream;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
@@ -14,6 +16,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.input.InputQuirks;
 import net.minecraft.client.player.LocalPlayer;
 import org.lwjgl.glfw.GLFW;
 
@@ -26,8 +29,8 @@ import org.lwjgl.glfw.GLFW;
  * l'outil de construction en main, hors écran. Peinture : réglages du pistolet à peinture = B. Couches d'une projection (P9_DESIGN
  * §9.11) : Page ↑, Page ↓ et Début, soudeuse à main tenue, hors écran. GPS (P6b) :
  * marqueurs du HUD = N. Logique (P9, lot 2) : terminal de grille = K ; assis à un poste dont la barre d'outils n'est pas vide,
- * les chiffres 1 à 9 déclenchent ses emplacements ({@code ClientToolbar}). Orientation libre (P6, point 7) : en jetpack en
- * apesanteur, Q/E (A/E en AZERTY) font rouler le joueur, C le fait descendre ; l'inventaire reste accessible par I.
+ * les chiffres 1 à 9 déclenchent ses emplacements et Ctrl + 1 à 6 change de barre ({@code ClientToolbar}). Orientation libre
+ * (P6, point 7) : en jetpack en apesanteur, Q/E (A/E en AZERTY) font rouler le joueur, C le fait descendre ; l'inventaire reste accessible par I.
  * Interfaces du mod (HUD) masquées ou affichées : F7. Frein à main des roues : P avec le verrouillage, ou touche dédiée facultative
  * (non assignée). Caméra à la troisième personne : Alt gauche tenue = orbite (souris) et zoom (molette), bascule caméra du mod /
  * vanilla (non assignée).
@@ -128,6 +131,11 @@ public final class ModKeyMappings {
 	/** Commandes du vol libre en jetpack : roulis et descente (P6, point 7). */
 	public static final KeyMapping[] FREE_FLIGHT_KEYS = {ROLL_LEFT, ROLL_RIGHT, SHIP_DOWN};
 
+	/** Touches Ctrl, gauche et droite ; sur un Mac, Cmd aussi (macOS peut réserver Ctrl + chiffre au changement de bureau). */
+	private static final int[] TOOLBAR_MODIFIERS = InputQuirks.REPLACE_CTRL_KEY_WITH_CMD_KEY
+		? new int[] {GLFW.GLFW_KEY_LEFT_CONTROL, GLFW.GLFW_KEY_RIGHT_CONTROL, GLFW.GLFW_KEY_LEFT_SUPER, GLFW.GLFW_KEY_RIGHT_SUPER}
+		: new int[] {GLFW.GLFW_KEY_LEFT_CONTROL, GLFW.GLFW_KEY_RIGHT_CONTROL};
+
 	private ModKeyMappings() {
 	}
 
@@ -177,6 +185,37 @@ public final class ModKeyMappings {
 	/** La touche d'orbite de la caméra est-elle la touche « choisir le bloc » (recentrage sans objet) ? */
 	public static boolean orbitIsPickKey(Options options) {
 		return sharesKey(CAMERA_ORBIT, options.keyPickItem);
+	}
+
+	/**
+	 * Ctrl est-il tenu pour changer de barre d'outils (Ctrl + chiffre, {@code ClientToolbar#onPress}) ? Par défaut, Ctrl gauche est la
+	 * course de Minecraft, sans effet tant que le joueur est assis ; en mode « basculer », où l'appui compterait encore une fois debout,
+	 * {@code ClientToolbar} rend à la course son état d'avant. Une touche Ctrl à laquelle le joueur a donné une commande de vol,
+	 * « s'accroupir » (se lever), la gâchette, l'orbite de la caméra ou un chiffre de la barre garde ce seul rôle : tenue pour voler, elle
+	 * ne change pas de barre ; l'autre Ctrl le fait.
+	 */
+	public static boolean toolbarModifierDown(Minecraft minecraft) {
+		return Arrays.stream(TOOLBAR_MODIFIERS).anyMatch(modifier -> toolbarModifierDown(minecraft, modifier));
+	}
+
+	/** La touche de {@code mapping} est-elle un Ctrl tenu qui change de barre d'outils ({@link #toolbarModifierDown}) ? */
+	public static boolean isToolbarModifierDown(Minecraft minecraft, KeyMapping mapping) {
+		InputConstants.Key key = KeyMappingHelper.getBoundKeyOf(mapping);
+		return Arrays.stream(TOOLBAR_MODIFIERS).anyMatch(modifier -> InputConstants.Type.KEYSYM.getOrCreate(modifier).equals(key)
+			&& toolbarModifierDown(minecraft, modifier));
+	}
+
+	private static boolean toolbarModifierDown(Minecraft minecraft, int modifier) {
+		return InputConstants.isKeyDown(minecraft.getWindow(), modifier) && !usedAtControls(minecraft.options, modifier);
+	}
+
+	/** La touche {@code code} porte-t-elle une commande du pilote (se lever comprise) ou un chiffre de la barre ? */
+	private static boolean usedAtControls(Options options, int code) {
+		InputConstants.Key key = InputConstants.Type.KEYSYM.getOrCreate(code);
+		KeyMapping[] flight = {options.keyUp, options.keyDown, options.keyLeft, options.keyRight, options.keyJump, options.keyShift,
+			options.keyAttack, CAMERA_ORBIT};
+		return Stream.of(flight, PILOT_KEYS, options.keyHotbarSlots).flatMap(Arrays::stream)
+			.anyMatch(mapping -> KeyMappingHelper.getBoundKeyOf(mapping).equals(key));
 	}
 
 	private static boolean sharesKey(KeyMapping a, KeyMapping b) {

@@ -67,7 +67,7 @@ public final class BlueprintPreviewService {
 		} else if (!BlueprintResolver.usable(found.get()) || !BlueprintPreviewShowPayload.fits(found.get())) {
 			// Trop grand pour les réglages, ou (garde-fou) pour le paquet : statut sans contenu, jamais un paquet impossible à encoder.
 			BlueprintData data = found.get();
-			payload = BlueprintPreviewShowPayload.unavailable(containerId, data.id(), data.name(), data.blockCount(),
+			payload = BlueprintPreviewShowPayload.unavailable(containerId, data.id(), data.name(), data.totalBlockCount(),
 				BlueprintPreviewShowPayload.Status.UNUSABLE);
 		} else {
 			BlueprintData data = found.get();
@@ -77,7 +77,7 @@ public final class BlueprintPreviewService {
 				bucket.consume(size);
 				payload = BlueprintPreviewShowPayload.ok(containerId, data);
 			} else {
-				payload = BlueprintPreviewShowPayload.unavailable(containerId, data.id(), data.name(), data.blockCount(),
+				payload = BlueprintPreviewShowPayload.unavailable(containerId, data.id(), data.name(), data.totalBlockCount(),
 					BlueprintPreviewShowPayload.Status.BUSY);
 			}
 		}

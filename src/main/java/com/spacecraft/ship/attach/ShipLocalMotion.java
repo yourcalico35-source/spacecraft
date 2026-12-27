@@ -1,6 +1,7 @@
 package com.spacecraft.ship.attach;
 
 import com.spacecraft.ship.storage.ShipBlockStorage;
+import com.spacecraft.space.gravity.FieldFallMotion;
 import com.spacecraft.survival.SuitSettings;
 import com.spacecraft.survival.jetpack.JetpackMotion;
 import net.minecraft.core.BlockPos;
@@ -28,7 +29,7 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>Le repère du vaisseau est traité comme inertiel : aucune force fictive (le vaisseau « porte » le joueur). La
  * gravité est un vecteur local quelconque ({@code Rᵀ·g}) : sur un pont incliné, sa composante tangente fait glisser,
- * sauf si l'adhérence la retient.
+ * sauf si l'adhérence la retient. En l'air dans le champ d'un vaisseau, on tombe dans sa direction, même de biais.
  *
  * <p>Jetpack (P5) : quand il porte le joueur ({@link Params#jet()} non nul, en l'air, montée demandée ou base du corps
  * fournie par l'orientation libre), le pas suit {@link JetpackMotion} dans ce même repère (amortisseurs relatifs au
@@ -40,6 +41,8 @@ import org.jspecify.annotations.Nullable;
  */
 public final class ShipLocalMotion {
 	private static final float INPUT_SPRINT_JUMP_BOOST = 0.2F;
+	/** Gravité (blocs/tick²) comptée comme nulle : elle n'a plus de direction. */
+	private static final double NO_GRAVITY = 1.0E-12;
 
 	private ShipLocalMotion() {
 	}
@@ -59,10 +62,20 @@ public final class ShipLocalMotion {
 	 * @param jet              commande du jetpack (repère local) s'il est engagé, sinon null
 	 * @param drift            dérive en apesanteur sans jetpack (joueur seulement) : ni entrée, ni saut, ni gravité, ni
 	 *                         traînée ; seules les collisions arrêtent ou dévient
+	 * @param field            part du champ d'un vaisseau dans cette gravité ({@link ShipLocalGravity.Felt#field}), 0 sans champ : elle fixe
+	 *                         l'adhérence statique ({@link AttachSettings#grip}), et la traînée en l'air suit alors la gravité
 	 */
 	public record Params(float width, float height, float maxUpStep, Vec3 gravity, float speed, float flyingSpeed, float creativeFlySpeed,
 		float jumpStrength, float jumpBoost, boolean sprinting, boolean shiftKeyDown, boolean flying, float movementEfficiency,
-		int levitation, boolean slowFalling, JetpackMotion.@Nullable Command jet, boolean drift) {
+		int levitation, boolean slowFalling, JetpackMotion.@Nullable Command jet, boolean drift, double field) {
+
+		/** Hors du champ d'un vaisseau. */
+		public Params(float width, float height, float maxUpStep, Vec3 gravity, float speed, float flyingSpeed, float creativeFlySpeed,
+			float jumpStrength, float jumpBoost, boolean sprinting, boolean shiftKeyDown, boolean flying, float movementEfficiency,
+			int levitation, boolean slowFalling, JetpackMotion.@Nullable Command jet, boolean drift) {
+			this(width, height, maxUpStep, gravity, speed, flyingSpeed, creativeFlySpeed, jumpStrength, jumpBoost, sprinting, shiftKeyDown,
+				flying, movementEfficiency, levitation, slowFalling, jet, drift, 0.0);
+		}
 
 		/** Sans dérive : créatures embarquées, et joueur hors dérive. */
 		public Params(float width, float height, float maxUpStep, Vec3 gravity, float speed, float flyingSpeed, float creativeFlySpeed,
@@ -70,6 +83,12 @@ public final class ShipLocalMotion {
 			int levitation, boolean slowFalling, JetpackMotion.@Nullable Command jet) {
 			this(width, height, maxUpStep, gravity, speed, flyingSpeed, creativeFlySpeed, jumpStrength, jumpBoost, sprinting, shiftKeyDown,
 				flying, movementEfficiency, levitation, slowFalling, jet, false);
+		}
+
+		/** Les mêmes, dans le champ d'un vaisseau ({@link ShipLocalGravity.Felt#field}). */
+		public Params withField(double field) {
+			return field == this.field ? this : new Params(width, height, maxUpStep, gravity, speed, flyingSpeed, creativeFlySpeed, jumpStrength,
+				jumpBoost, sprinting, shiftKeyDown, flying, movementEfficiency, levitation, slowFalling, jet, drift, field);
 		}
 
 		/** Boîte de collision pieds en {@code feet}, comme {@code EntityDimensions#makeBoundingBox}. */
@@ -92,8 +111,8 @@ public final class ShipLocalMotion {
 	}
 
 	/**
-	 * Un pas local (un tick) : met à jour pieds, vitesse, drapeaux et chute de {@code state}. {@code world} : formes des
-	 * blocs du monde dans le repère local (joueur attaché), ou null.
+	 * Un pas local (un tick) : met à jour pieds, vitesse, drapeaux et chute de {@code state}. {@code world} : blocs
+	 * du monde autour du corps, à la pose du vaisseau (joueur attaché, {@link ShipWorldShapes}), ou null.
 	 */
 	public static void step(ShipBlockStorage storage, ShipLocalCollider.@Nullable ExtraShapes world, ShipAttachment state, Params params,
 		Input input) {
@@ -158,6 +177,10 @@ public final class ShipLocalMotion {
 		if ((state.horizontalCollision || input.jumping) && !params.flying && onClimbable(storage, state.feet)) {
 			v = new Vec3(v.x, 0.2, v.z);
 		}
+		if (below == null && !state.onGround && fallsAskew(params) && !onClimbable(storage, state.feet)) {
+			state.velocity = FieldFallMotion.fall(v, effectiveGravity(state, params, v), Vec3.ZERO);
+			return;
+		}
 
 		// Gravité (ou lévitation), puis traînée : x/z × friction, y × 0,98.
 		if (params.levitation >= 0) {
@@ -198,7 +221,12 @@ public final class ShipLocalMotion {
 		} else if (movement.y < 0.0) {
 			state.localFall -= movement.y;
 		}
-		if (state.horizontalCollision) {
+		Vec3 slide = result.slide();
+		if (slide != null) {
+			// Mur du monde de biais : seule la vitesse vers le mur est perdue.
+			double into = Math.min(0.0, v.x * slide.x + v.z * slide.z);
+			v = new Vec3(v.x - slide.x * into, v.y, v.z - slide.z * into);
+		} else if (state.horizontalCollision) {
 			v = new Vec3(xCollision ? 0.0 : v.x, v.y, zCollision ? 0.0 : v.z);
 		}
 		if (delta.y != movement.y) {
@@ -209,11 +237,21 @@ public final class ShipLocalMotion {
 		return new Vec3(v.x * factor, v.y, v.z * factor);
 	}
 
+	/**
+	 * Le champ d'un vaisseau tire-t-il de biais ? En l'air, la traînée freine alors le long et en travers de la gravité, comme hors du bord
+	 * ({@link FieldFallMotion#fall}) : celle de vanilla, plus forte en x et z, coucherait la chute vers la verticale du pont. Droite, les
+	 * deux sont la même, et le calcul de vanilla reste.
+	 */
+	private static boolean fallsAskew(Params params) {
+		return params.field > 0.0 && (params.gravity.x != 0.0 || params.gravity.z != 0.0) && params.gravity.length() >= NO_GRAVITY
+			&& !params.flying && params.levitation < 0;
+	}
+
 	/** Gravité du tick, retenue par l'adhérence statique au sol, réduite par la chute lente. */
 	private static Vec3 effectiveGravity(ShipAttachment state, Params params, Vec3 v) {
 		Vec3 g = params.gravity;
 		double magnitude = g.length();
-		if (magnitude < 1.0E-12) {
+		if (magnitude < NO_GRAVITY) {
 			return Vec3.ZERO;
 		}
 		if (params.slowFalling && v.dot(g) >= 0.0 && magnitude > 0.01) {
@@ -222,7 +260,7 @@ public final class ShipLocalMotion {
 		}
 		if (state.onGround && g.y < 0.0) {
 			double tangent = Math.sqrt(g.x * g.x + g.z * g.z);
-			if (tangent <= AttachSettings.stiction * -g.y) {
+			if (tangent <= AttachSettings.grip(params.field) * -g.y) {
 				return new Vec3(0.0, g.y, 0.0);
 			}
 		}

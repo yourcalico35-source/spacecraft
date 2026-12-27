@@ -1,0 +1,509 @@
+{
+	"__comment": "Gabarit de la case 100 de screen_2x1, état lit=true, découpé par tools/multicell_models.py split depuis tools/maquettes/screen_2x1.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "dalle allumée 10 [100]",
+			"from": [
+				0,
+				1,
+				12.5
+			],
+			"to": [
+				15,
+				15,
+				13
+			],
+			"light_emission": 10,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						2,
+						16,
+						16
+					],
+					"texture": "#dalle"
+				}
+			}
+		},
+		{
+			"name": "dos du cadre 10 [100]",
+			"from": [
+				0,
+				0,
+				12.5
+			],
+			"to": [
+				16,
+				16,
+				13.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "dos 10 0 [100]",
+			"from": [
+				0,
+				1,
+				14
+			],
+			"to": [
+				8,
+				15,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						16,
+						14.5,
+						8,
+						0.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "dos 10 1 [100]",
+			"from": [
+				8,
+				1,
+				14
+			],
+			"to": [
+				15,
+				15,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1,
+						15,
+						15,
+						8
+					],
+					"texture": "#se_dark",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "lisière haute 1 [100]",
+			"from": [
+				0,
+				15,
+				12
+			],
+			"to": [
+				16,
+				16,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						3,
+						16,
+						4
+					],
+					"texture": "#cadre"
+				},
+				"up": {
+					"uv": [
+						16,
+						3,
+						0,
+						4.5
+					],
+					"texture": "#cadre",
+					"cullface": "up"
+				},
+				"down": {
+					"uv": [
+						0,
+						14,
+						16,
+						15.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "gorge haute 1 [100]",
+			"from": [
+				0,
+				14,
+				13.5
+			],
+			"to": [
+				15,
+				15,
+				15
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						7.5,
+						15,
+						9
+					],
+					"texture": "#cadre"
+				}
+			}
+		},
+		{
+			"name": "lisière basse 1 [100]",
+			"from": [
+				0,
+				0,
+				12
+			],
+			"to": [
+				16,
+				1,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5.5,
+						16,
+						4.5
+					],
+					"texture": "#cadre"
+				},
+				"down": {
+					"uv": [
+						16,
+						6,
+						0,
+						4.5
+					],
+					"texture": "#cadre",
+					"cullface": "down"
+				},
+				"up": {
+					"uv": [
+						0,
+						14,
+						16,
+						15.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "gorge basse 1 [100]",
+			"from": [
+				0,
+				1,
+				13.5
+			],
+			"to": [
+				15,
+				2,
+				15
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						0,
+						9,
+						15,
+						7.5
+					],
+					"texture": "#cadre"
+				}
+			}
+		},
+		{
+			"name": "montant est 0 [100]",
+			"from": [
+				15,
+				1,
+				12
+			],
+			"to": [
+				16,
+				15,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						2.5,
+						1,
+						1.5
+					],
+					"texture": "#cadre",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						14,
+						15.5,
+						0,
+						14
+					],
+					"texture": "#se_dark",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "tranche est 0 [100]",
+			"from": [
+				15,
+				0,
+				12
+			],
+			"to": [
+				16,
+				16,
+				13.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						16,
+						1.5,
+						0,
+						3
+					],
+					"texture": "#cadre",
+					"rotation": 90,
+					"cullface": "east"
+				}
+			}
+		},
+		{
+			"name": "gorge est 0 [100]",
+			"from": [
+				14,
+				1,
+				13.5
+			],
+			"to": [
+				15,
+				15,
+				15
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						15,
+						7.5,
+						1,
+						9
+					],
+					"texture": "#cadre",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "patin haut est [100]",
+			"from": [
+				13,
+				13,
+				13.5
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						3,
+						13,
+						0,
+						15.5
+					],
+					"texture": "#cadre",
+					"rotation": 90,
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						13,
+						3,
+						15.5
+					],
+					"texture": "#cadre",
+					"cullface": "up"
+				},
+				"south": {
+					"uv": [
+						0,
+						9.5,
+						3,
+						12.5
+					],
+					"texture": "#cadre",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						3,
+						11.5,
+						0,
+						9
+					],
+					"texture": "#se_dark",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						0,
+						11.5,
+						3,
+						9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "patin bas est [100]",
+			"from": [
+				13,
+				0,
+				13.5
+			],
+			"to": [
+				16,
+				3,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						3,
+						13,
+						0,
+						15.5
+					],
+					"texture": "#cadre",
+					"rotation": 90,
+					"cullface": "east"
+				},
+				"down": {
+					"uv": [
+						0,
+						15.5,
+						3,
+						13
+					],
+					"texture": "#cadre",
+					"cullface": "down"
+				},
+				"south": {
+					"uv": [
+						0,
+						9.5,
+						3,
+						12.5
+					],
+					"texture": "#cadre",
+					"cullface": "south"
+				},
+				"west": {
+					"uv": [
+						3,
+						11.5,
+						0,
+						9
+					],
+					"texture": "#se_dark",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						0,
+						9,
+						3,
+						11.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "boîtier de liaison [100]",
+			"from": [
+				0,
+				5,
+				15
+			],
+			"to": [
+				5,
+				11,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						9.5,
+						16,
+						15.5
+					],
+					"texture": "#cadre",
+					"cullface": "south"
+				},
+				"up": {
+					"uv": [
+						6,
+						9,
+						11,
+						10
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						6,
+						9,
+						11,
+						10
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						1,
+						9,
+						2,
+						15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

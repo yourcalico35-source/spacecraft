@@ -17,7 +17,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * Menu du terminal de grille (P9_DESIGN §6.8), sans emplacement : le contenu de la construction part toutes les 10 ticks
  * par {@code GridTerminalPayload} ({@link ConstructView}), les modifications reviennent par {@code TerminalEditPayload} (un
- * bloc) et {@code TerminalGroupsPayload} (un groupe pour plusieurs blocs choisis ; {@link TerminalService}) ; l'énergie de la
+ * bloc), {@code TerminalGroupsPayload}, {@code TerminalPowerPayload} et {@code TerminalActionPayload} (un groupe, une limite de
+ * puissance ou une action pour plusieurs blocs choisis ; {@link TerminalService}) ; l'énergie de la
  * construction la suit, par {@code TerminalUsagePayload} (2026-12-22). Valide tant que
  * son ancre l'est ({@link TerminalAnchor} : bloc visé à portée, ou joueur assis au même siège de commande). Ouvert assis, il
  * porte aussi l'édition de la barre d'outils du siège ({@link ActionListMenu}).

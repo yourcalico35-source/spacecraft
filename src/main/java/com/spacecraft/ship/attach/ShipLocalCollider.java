@@ -32,13 +32,16 @@ import org.jspecify.annotations.Nullable;
  * <p>Formes : {@code getCollisionShape(EmptyBlockGetter, pos, CollisionContext.empty())}, sans contexte d'entité
  * (échafaudage, neige poudreuse : comportement « sans entité »).
  *
- * <p>Formes supplémentaires ({@link ExtraShapes}, facultatives) : celles des blocs du monde ramenées dans le repère local
- * ({@link ShipWorldShapes}), pour qu'un joueur attaché ne traverse pas le terrain ni les blocs voisins du vaisseau. Elles
- * entrent dans la même résolution que celles du vaisseau (même ordre d'axes, même montée de marche).
+ * <p>Blocs du monde ({@link ExtraShapes}, facultatifs : {@link ShipWorldShapes}), pour qu'un joueur attaché ne traverse pas le
+ * terrain ni les blocs voisins du vaisseau. Ils entrent dans la même résolution que ceux du vaisseau (même ordre d'axes, même
+ * montée de marche), à leur forme exacte même quand le vaisseau est penché ({@link TerrainBody}) ; le long d'un mur du monde de
+ * biais, le pas glisse.
  */
 public final class ShipLocalCollider {
 	/** Marge des bords de boîte, comme vanilla. */
 	private static final double EPSILON = 1.0E-7;
+	/** Part de la normale d'un mur sur chacun des deux axes horizontaux au-delà de laquelle il est de biais. */
+	private static final double SLANTED = 1.0E-3;
 	/** {@link Direction#values()}, une fois (la méthode copie le tableau à chaque appel). */
 	private static final Direction[] DIRECTIONS = Direction.values();
 	/** L'état d'une case hors des sections du stockage ({@link ShipBlockStorage#getBlockState(int, int, int)}). */
@@ -47,21 +50,21 @@ public final class ShipLocalCollider {
 	private ShipLocalCollider() {
 	}
 
-	/** Déplacement résolu et axes rognés par une collision. */
-	public record Result(Vec3 movement, boolean x, boolean y, boolean z) {
+	/**
+	 * Déplacement résolu et axes rognés par une collision. {@code slide} : normale horizontale (repère local) du mur du monde de biais
+	 * le long duquel le pas a glissé sans que rien d'autre l'arrête, ou null.
+	 */
+	public record Result(Vec3 movement, boolean x, boolean y, boolean z, @Nullable Vec3 slide) {
 		public boolean horizontal() {
 			return x || z;
 		}
 	}
 
-	/**
-	 * Formes de collision venues d'ailleurs que des blocs du vaisseau (blocs du monde ramenés dans son repère local), qui
-	 * s'ajoutent aux siennes.
-	 */
+	/** Obstacles venus d'ailleurs que des blocs du vaisseau (blocs du monde), qui s'ajoutent aux siens. */
 	@FunctionalInterface
 	public interface ExtraShapes {
-		/** Ajoute à {@code out} les formes (repère local) qui recoupent {@code area}, bords exclus. */
-		void collect(AABB area, List<VoxelShape> out);
+		/** La boîte {@code box} parmi les obstacles de la zone {@code area} (repère local). */
+		TerrainBody around(AABB box, AABB area);
 	}
 
 	/** Visiteur d'une forme de collision (déjà placée à sa position locale). */
@@ -230,16 +233,8 @@ public final class ShipLocalCollider {
 
 	/** Formes de collision qui recoupent la zone. */
 	public static List<VoxelShape> collectShapes(ShipBlockStorage storage, AABB area) {
-		return collectShapes(storage, null, area);
-	}
-
-	/** Formes de collision du vaisseau, puis formes supplémentaires, qui recoupent la zone. */
-	public static List<VoxelShape> collectShapes(ShipBlockStorage storage, @Nullable ExtraShapes extra, AABB area) {
 		List<VoxelShape> shapes = new ArrayList<>();
 		forEachShape(storage, area, (pos, state, shape) -> shapes.add(shape));
-		if (extra != null) {
-			extra.collect(area, shapes);
-		}
 		return shapes;
 	}
 
@@ -277,17 +272,9 @@ public final class ShipLocalCollider {
 		return !blocked[0];
 	}
 
-	/** Vrai si ni le vaisseau ni les formes supplémentaires ne recoupent la boîte (contacts de surface exclus). */
+	/** Vrai si ni le vaisseau ni les blocs du monde ne recoupent la boîte (contacts de surface exclus). */
 	public static boolean isFree(ShipBlockStorage storage, @Nullable ExtraShapes extra, AABB box) {
-		if (!isFree(storage, box)) {
-			return false;
-		}
-		if (extra == null) {
-			return true;
-		}
-		List<VoxelShape> shapes = new ArrayList<>(2);
-		extra.collect(box.deflate(EPSILON), shapes);
-		return shapes.isEmpty();
+		return isFree(storage, box) && (extra == null || !extra.around(box, box).touches(box));
 	}
 
 	/**
@@ -306,17 +293,7 @@ public final class ShipLocalCollider {
 			}
 			return true;
 		});
-		if (found[0] || extra == null) {
-			return found[0];
-		}
-		List<VoxelShape> shapes = new ArrayList<>(4);
-		extra.collect(area, shapes);
-		for (VoxelShape shape : shapes) {
-			if (!Shapes.joinIsNotEmpty(shape, old, BooleanOp.AND)) {
-				return true;
-			}
-		}
-		return false;
+		return found[0] || extra != null && extra.around(newBox, newBox).touchesNew(oldBox, newBox);
 	}
 
 	/**
@@ -374,16 +351,20 @@ public final class ShipLocalCollider {
 	}
 
 	/**
-	 * Comme {@link #collide(ShipBlockStorage, AABB, Vec3, float, boolean)}, contre les blocs du vaisseau et les formes
-	 * supplémentaires ({@code extra}, blocs du monde) à la fois : une seule résolution, comme vanilla contre le monde.
+	 * Comme {@link #collide(ShipBlockStorage, AABB, Vec3, float, boolean)}, contre les blocs du vaisseau et ceux du monde
+	 * ({@code extra}) à la fois : une seule résolution, comme vanilla contre le monde. Un pas arrêté par un mur du monde de biais (vaisseau
+	 * penché ou tourné) glisse le long de lui.
 	 */
 	public static Result collide(ShipBlockStorage storage, @Nullable ExtraShapes extra, AABB box, Vec3 movement, float maxUpStep,
 		boolean onGround) {
 		if (movement.lengthSqr() == 0.0) {
-			return new Result(movement, false, false, false);
+			return new Result(movement, false, false, false, null);
 		}
-		List<VoxelShape> shapes = collectShapes(storage, extra, box.expandTowards(movement));
-		Vec3 step = collideWithShapes(movement, box, shapes);
+		AABB area = box.expandTowards(movement);
+		List<VoxelShape> shapes = collectShapes(storage, area);
+		TerrainBody terrain = extra == null ? null : extra.around(box, area);
+		Vec3 step = collideWithShapes(movement, box, shapes, terrain);
+		Vec3 wall = terrain == null ? null : terrain.wall();
 		boolean xCollision = movement.x != step.x;
 		boolean yCollision = movement.y != step.y;
 		boolean zCollision = movement.z != step.z;
@@ -394,22 +375,63 @@ public final class ShipLocalCollider {
 			if (!onGroundAfterCollision) {
 				stepUpBox = stepUpBox.expandTowards(0.0, -1.0E-5F, 0.0);
 			}
-			List<VoxelShape> stepShapes = collectShapes(storage, extra, stepUpBox);
+			List<VoxelShape> stepShapes = collectShapes(storage, stepUpBox);
+			TerrainBody stepTerrain = extra == null ? null : extra.around(box, stepUpBox);
 			float stepHeightToSkip = (float) step.y;
-			for (float height : candidateStepUpHeights(groundedBox, stepShapes, maxUpStep, stepHeightToSkip)) {
-				Vec3 stepFromGround = collideWithShapes(new Vec3(movement.x, height, movement.z), groundedBox, stepShapes);
+			for (float height : candidateStepUpHeights(groundedBox, stepShapes, stepTerrain, maxUpStep, stepHeightToSkip)) {
+				Vec3 stepFromGround = collideWithShapes(new Vec3(movement.x, height, movement.z), groundedBox, stepShapes, stepTerrain);
 				if (stepFromGround.horizontalDistanceSqr() > step.horizontalDistanceSqr()) {
 					double distanceToGround = box.minY - groundedBox.minY;
 					step = stepFromGround.subtract(0.0, distanceToGround, 0.0);
+					wall = null;
 					break;
 				}
 			}
 		}
-		return new Result(step, movement.x != step.x, movement.y != step.y, movement.z != step.z);
+		Vec3 slide = null;
+		if (wall != null && Math.min(Math.abs(wall.x), Math.abs(wall.z)) > SLANTED) {
+			slide = new Vec3(wall.x, 0.0, wall.z).normalize();
+			Vec3 slid = slideAlong(storage, extra, box, movement, step.y, slide);
+			// Celui des deux qui avance le plus dans le sens voulu.
+			if (slid.x * movement.x + slid.z * movement.z > step.x * movement.x + step.z * movement.z) {
+				step = slid;
+			}
+			if (Math.abs((movement.z - slid.z) * slide.x - (movement.x - slid.x) * slide.z) > SLANTED) {
+				// Arrêté le long du mur par autre chose : un coin.
+				slide = null;
+			}
+		}
+		return new Result(step, movement.x != step.x, movement.y != step.y, movement.z != step.z, slide);
+	}
+
+	/**
+	 * Le pas {@code movement}, de hauteur déjà résolue {@code stepY}, le long du mur du monde de normale horizontale {@code wall} (repère
+	 * local) qui l'a arrêté : sa part horizontale parallèle au mur, résolue axe par axe, celui qui s'en écarte d'abord.
+	 */
+	private static Vec3 slideAlong(ShipBlockStorage storage, ExtraShapes extra, AABB box, Vec3 movement, double stepY, Vec3 wall) {
+		// Un pas déjà parallèle au mur est arrêté aussi : le premier de ses deux axes pouvait y mener.
+		double into = Math.min(0.0, movement.x * wall.x + movement.z * wall.z);
+		double alongX = movement.x - wall.x * into;
+		double alongZ = movement.z - wall.z * into;
+		AABB from = box.move(0.0, stepY, 0.0);
+		AABB area = from.expandTowards(alongX, 0.0, alongZ);
+		List<VoxelShape> shapes = collectShapes(storage, area);
+		TerrainBody terrain = extra.around(box, area);
+		double x;
+		double z;
+		if (alongX * wall.x >= 0.0) {
+			x = limit(Direction.Axis.X, from, shapes, terrain, alongX);
+			z = limit(Direction.Axis.Z, from.move(x, 0.0, 0.0), shapes, terrain, alongZ);
+		} else {
+			z = limit(Direction.Axis.Z, from, shapes, terrain, alongZ);
+			x = limit(Direction.Axis.X, from.move(0.0, 0.0, z), shapes, terrain, alongX);
+		}
+		return new Vec3(x, stepY, z);
 	}
 
 	/** Hauteurs de marche candidates (recopie de {@code Entity#collectCandidateStepUpHeights}). */
-	private static float[] candidateStepUpHeights(AABB box, List<VoxelShape> shapes, float maxStepHeight, float stepHeightToSkip) {
+	private static float[] candidateStepUpHeights(AABB box, List<VoxelShape> shapes, @Nullable TerrainBody terrain, float maxStepHeight,
+		float stepHeightToSkip) {
 		FloatSet candidates = new FloatArraySet(4);
 		for (VoxelShape shape : shapes) {
 			for (double coord : shape.getCoords(Direction.Axis.Y)) {
@@ -422,6 +444,14 @@ public final class ShipLocalCollider {
 				}
 			}
 		}
+		if (terrain != null) {
+			for (double top : terrain.topsAbove(box.minY)) {
+				float relative = (float) top;
+				if (!(relative < 0.0F) && relative != stepHeightToSkip && relative <= maxStepHeight) {
+					candidates.add(relative);
+				}
+			}
+		}
 		float[] sorted = candidates.toFloatArray();
 		FloatArrays.unstableSort(sorted);
 		return sorted;
@@ -429,18 +459,27 @@ public final class ShipLocalCollider {
 
 	/** Résolution axe par axe (recopie de {@code Entity#collideWithShapes}). */
 	public static Vec3 collideWithShapes(Vec3 movement, AABB box, List<VoxelShape> shapes) {
-		if (shapes.isEmpty()) {
+		return collideWithShapes(movement, box, shapes, null);
+	}
+
+	private static Vec3 collideWithShapes(Vec3 movement, AABB box, List<VoxelShape> shapes, @Nullable TerrainBody terrain) {
+		if (shapes.isEmpty() && (terrain == null || terrain.isEmpty())) {
 			return movement;
 		}
 		Vec3 resolved = Vec3.ZERO;
 		for (Direction.Axis axis : Direction.axisStepOrder(movement)) {
 			double axisMovement = movement.get(axis);
 			if (axisMovement != 0.0) {
-				double collision = Shapes.collide(axis, box.move(resolved), shapes, axisMovement);
-				resolved = resolved.with(axis, collision);
+				resolved = resolved.with(axis, limit(axis, box.move(resolved), shapes, terrain, axisMovement));
 			}
 		}
 		return resolved;
+	}
+
+	/** Part du déplacement {@code distance} selon {@code axis} que la boîte parcourt avant un bloc du vaisseau ou du monde. */
+	private static double limit(Direction.Axis axis, AABB box, List<VoxelShape> shapes, @Nullable TerrainBody terrain, double distance) {
+		double free = Shapes.collide(axis, box, shapes, distance);
+		return terrain == null ? free : terrain.limit(box, axis, free);
 	}
 
 	/**

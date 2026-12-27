@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.mojang.serialization.DataResult;
 import com.spacecraft.blueprint.BlueprintSettings.Limits;
+import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.network.payload.BlueprintContentsPayload;
 import com.spacecraft.network.payload.BlueprintPreviewShowPayload;
 import com.spacecraft.paint.LegacyPainter;
@@ -652,7 +653,8 @@ class BlueprintTransferTest {
 		Set<BlockState> distinct = new LinkedHashSet<>();
 		for (BlockState state : Block.BLOCK_STATE_REGISTRY) {
 			BlockState normalized = BlueprintData.normalize(state);
-			if (!normalized.isAir()) {
+			// Une case seule du grand piston de TestJoints serait retirée à la relecture.
+			if (!normalized.isAir() && !(normalized.getBlock() instanceof MultiCellBlock)) {
 				distinct.add(normalized);
 			}
 		}

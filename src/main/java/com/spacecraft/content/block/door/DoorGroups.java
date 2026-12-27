@@ -76,7 +76,8 @@ public final class DoorGroups {
 	/**
 	 * Fixe la cible (ouverte ou fermée) de tout le groupe ; chaque block entity fera avancer sa phase. Porte de hangar : le
 	 * caisson est recalculé au passage (rangée du bout du rideau). {@code user} : joueur prévenu si la fermeture est obstruée.
-	 * Commande d'un joueur, d'un bloc logique ou du terminal : une fermeture demandée par la redstone est oubliée.
+	 * Commande d'un joueur, d'un bloc logique ou du terminal : une fermeture demandée par la redstone est oubliée. Le bloc qui jouera
+	 * les sons du groupe est élu ici ({@link DoorVoice}).
 	 */
 	public static void setTarget(GridContext context, List<BlockPos> group, boolean open, @Nullable Player user) {
 		setTarget(context, group, open, user, false);
@@ -87,6 +88,7 @@ public final class DoorGroups {
 	 * par une obstruction, qui garde une fermeture demandée par la redstone (P7_DESIGN §9.6).
 	 */
 	public static void setTarget(GridContext context, List<BlockPos> group, boolean open, @Nullable Player user, boolean byRedstone) {
+		List<SlidingDoorBlockEntity> doors = new ArrayList<>();
 		for (BlockPos pos : withOtherHalves(context, group)) {
 			BlockState state = context.getBlockState(pos);
 			if (!(state.getBlock() instanceof SlidingDoorBlock)) {
@@ -106,8 +108,21 @@ public final class DoorGroups {
 				if (!byRedstone) {
 					door.setRedstoneClose(false);
 				}
+				doors.add(door);
 			}
 		}
+		DoorVoice.elect(context, doors);
+	}
+
+	/** Élit le bloc qui joue les sons de la porte en {@code start}, sans ordre : block entity neuve en pleine course ({@link DoorVoice}). */
+	public static void electVoice(GridContext context, BlockPos start) {
+		List<SlidingDoorBlockEntity> doors = new ArrayList<>();
+		for (BlockPos pos : withOtherHalves(context, collect(context, start))) {
+			if (context.getBlockEntity(pos) instanceof SlidingDoorBlockEntity door) {
+				doors.add(door);
+			}
+		}
+		DoorVoice.elect(context, doors);
 	}
 
 	/** Blocs du groupe, plus l'autre moitié de chaque porte de 2 blocs qui n'y serait pas (plafond du groupe). */

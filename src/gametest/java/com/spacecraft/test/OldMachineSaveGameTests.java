@@ -136,7 +136,7 @@ public class OldMachineSaveGameTests {
 	@GameTest(environment = NO_GRAVITY, maxTicks = 40)
 	public void oldSmallReactorLoadsWithoutCrash(GameTestHelper helper) {
 		Block block = ModBlocks.SMALL_REACTOR;
-		double fuel = 0.2;
+		double fuel = 0.05;
 		Map<BlockPos, BlockState> neighbours = neighbours(block, ShapeOrientation.WEST_UP);
 		ShipBlockStorage storage = reload(helper, block, neighbours, entity -> fuel((ReactorBlockEntity) entity, 3, fuel),
 			Map.of("orientation", "west_up", "active", "false", "build_stage", "complete"), ShapeOrientation.WEST_UP);

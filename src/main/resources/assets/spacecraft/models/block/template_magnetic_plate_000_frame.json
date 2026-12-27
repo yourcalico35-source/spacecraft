@@ -1,0 +1,31 @@
+{
+	"__comment": "Squelette de la plaque magnétique, collision réduite : la semelle et le fût en treillis (écrit à la main).",
+	"textures": {
+		"particle": "#rim"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 16, 4],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#rim", "cullface": "north"},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#rim"},
+				"east": {"uv": [12, 0, 16, 16], "texture": "#rim", "cullface": "east"},
+				"west": {"uv": [0, 0, 4, 16], "texture": "#rim", "cullface": "west"},
+				"up": {"uv": [0, 0, 16, 4], "texture": "#rim", "cullface": "up"},
+				"down": {"uv": [0, 12, 16, 16], "texture": "#rim", "cullface": "down"}
+			}
+		},
+		{
+			"from": [5, 5, 4],
+			"to": [11, 11, 16],
+			"faces": {
+				"south": {"uv": [5, 5, 11, 11], "texture": "#rim", "cullface": "south"},
+				"east": {"uv": [0, 5, 12, 11], "texture": "#rim"},
+				"west": {"uv": [4, 5, 16, 11], "texture": "#rim"},
+				"up": {"uv": [5, 4, 11, 16], "texture": "#rim"},
+				"down": {"uv": [5, 0, 11, 12], "texture": "#rim"}
+			}
+		}
+	]
+}

@@ -1,0 +1,250 @@
+{
+	"__comment": "Gabarit sans émission de la case 111 de large_ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_ion_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#coque"
+	},
+	"elements": [
+		{
+			"name": "fente 1 [111]",
+			"from": [
+				5.5334,
+				12.3995,
+				0
+			],
+			"to": [
+				10.4666,
+				12.4,
+				1.5
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						10.9084,
+						3,
+						15.8416,
+						4.5
+					],
+					"texture": "#emission"
+				}
+			}
+		},
+		{
+			"name": "nacelle, avant, milieu [111]",
+			"from": [
+				0,
+				0,
+				1.5
+			],
+			"to": [
+				16,
+				15.2,
+				1.5005
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0.8,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "tronçon avant, dessus [111]",
+			"from": [
+				0,
+				15.1995,
+				1.5
+			],
+			"to": [
+				16,
+				15.2,
+				16
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						14.5
+					],
+					"texture": "#dessus"
+				}
+			}
+		},
+		{
+			"name": "marche avant, haut [111]",
+			"from": [
+				0,
+				13.8,
+				15.9895
+			],
+			"to": [
+				16,
+				15.2,
+				15.99
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0.8,
+						16,
+						2.2
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "échine [19.5, 19.5] [111]",
+			"from": [
+				3.5,
+				13.9,
+				3.5
+			],
+			"to": [
+				8,
+				15.8,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0.2,
+						12.5,
+						2.1
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						3.5,
+						0.2,
+						16,
+						2.1
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						10,
+						0,
+						14.5,
+						12.5
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "échine [24, 19.5] [111]",
+			"from": [
+				8,
+				13.9,
+				3.5
+			],
+			"to": [
+				12.5,
+				15.8,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3.5,
+						0.2,
+						8,
+						2.1
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0,
+						0.2,
+						12.5,
+						2.1
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0,
+						10,
+						12.5
+					],
+					"texture": "#queue"
+				}
+			}
+		},
+		{
+			"name": "étiquette [111]",
+			"from": [
+				4.5,
+				15.8,
+				4.25
+			],
+			"to": [
+				11.5,
+				16,
+				8.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14.75,
+						7,
+						14.95
+					],
+					"texture": "#emission"
+				},
+				"south": {
+					"uv": [
+						0,
+						14.75,
+						7,
+						14.95
+					],
+					"texture": "#emission"
+				},
+				"east": {
+					"uv": [
+						0,
+						14.75,
+						4,
+						14.95
+					],
+					"texture": "#emission"
+				},
+				"west": {
+					"uv": [
+						0,
+						14.75,
+						4,
+						14.95
+					],
+					"texture": "#emission"
+				},
+				"up": {
+					"uv": [
+						0,
+						10.75,
+						7,
+						14.75
+					],
+					"texture": "#emission",
+					"cullface": "up"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

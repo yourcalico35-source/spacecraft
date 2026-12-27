@@ -1,0 +1,9 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": "spacecraft:raw_silver_block",
+  "result": {
+    "id": "spacecraft:silver_ingot"
+  },
+  "time": 450,
+  "yield": 9.0
+}

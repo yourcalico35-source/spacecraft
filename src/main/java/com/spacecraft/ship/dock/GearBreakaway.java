@@ -1,6 +1,7 @@
 package com.spacecraft.ship.dock;
 
 import com.spacecraft.content.block.SEBlock;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipOwnership;
 import com.spacecraft.ship.control.PilotInput;
@@ -19,7 +20,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
@@ -278,11 +278,11 @@ final class GearBreakaway {
 		return sum;
 	}
 
-	/** Gerbe à la rupture : étincelles nourries aux patins et chaîne qui casse, plus grave. */
+	/** Gerbe à la rupture : étincelles nourries aux patins et acier arraché. */
 	static void burst(ServerLevel level, List<Pad> pads) {
 		Vec3 at = sparks(level, pads, 24, 0.25);
 		if (at != null) {
-			level.playSound(null, at.x, at.y, at.z, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 1.5F, 0.5F);
+			SESound.LANDING_GEAR_BREAK.play(level, null, at, SoundSource.BLOCKS);
 		}
 	}
 

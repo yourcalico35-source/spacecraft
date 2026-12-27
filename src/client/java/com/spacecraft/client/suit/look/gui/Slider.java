@@ -1,6 +1,7 @@
 package com.spacecraft.client.suit.look.gui;
 
 import com.spacecraft.client.logic.LogicUi;
+import com.spacecraft.client.sound.UiSounds;
 import java.util.function.IntConsumer;
 import java.util.function.IntFunction;
 import java.util.function.IntSupplier;
@@ -9,6 +10,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
@@ -41,6 +43,11 @@ final class Slider extends AbstractWidget {
 	private void apply(double mouseX) {
 		double part = Mth.clamp((mouseX - getX() - 1) / (width - 2), 0.0, 1.0);
 		change.accept(min + (int) Math.round(part * (max - min)));
+	}
+
+	@Override
+	public void playDownSound(SoundManager sounds) {
+		UiSounds.click(sounds);
 	}
 
 	@Override

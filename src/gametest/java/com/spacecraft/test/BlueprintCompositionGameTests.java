@@ -2,6 +2,7 @@ package com.spacecraft.test;
 
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.blueprint.BlueprintData;
+import com.spacecraft.blueprint.BlueprintPart;
 import com.spacecraft.blueprint.composition.BlockRole;
 import com.spacecraft.blueprint.composition.BlockRoles;
 import com.spacecraft.blueprint.composition.BlueprintComposition;
@@ -11,10 +12,12 @@ import com.spacecraft.content.block.door.SlidingDoorBlock;
 import com.spacecraft.core.OreType;
 import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.registry.ModBlocks;
+import com.spacecraft.ship.joint.JointKind;
 import com.spacecraft.ship.storage.ShipBlockStorage;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -23,13 +26,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Composition d'un plan (P9_DESIGN §9.9, composition) avec les blocs du mod : un bloc de plusieurs cases (raffinerie de 16 cases,
  * grand propulseur, porte coulissante) compte une fois, pas une fois par case ; chaque bloc enregistré du mod a un rôle, sauf
- * les minerais, les blocs de minerai brut et le bloc d'essai des empreintes. Le reste (tri, blocs Minecraft) : {@code BlueprintCompositionTest} (JUnit).
+ * les minerais, les blocs de minerai brut et le bloc d'essai des empreintes. Ses composants sont ceux que prennent les soudeuses, pas plus. Le reste (tri, blocs Minecraft) : {@code BlueprintCompositionTest} (JUnit).
  */
 public class BlueprintCompositionGameTests {
 	@GameTest(maxTicks = 20)
@@ -74,6 +78,62 @@ public class BlueprintCompositionGameTests {
 		helper.assertValueEqual(composition.roles().stream().map(BlueprintComposition.RoleTotal::role).toList(),
 			List.of(BlockRole.PROPULSION, BlockRole.ARMOR, BlockRole.INDUSTRY, BlockRole.DOORS), "rôles dans l'ordre d'affichage");
 		helper.assertValueEqual(composition.count(BlockRole.INDUSTRY), 3, "industrie");
+		helper.succeed();
+	}
+
+	/**
+	 * Bras copié seul : sa tête est dans la grille principale, où aucune soudeuse ne la pose ; elle se compte, sans rien coûter. Le même bras
+	 * porté par sa base coûte sa tête, et elle seule : une deuxième tête, qu'aucune base du plan n'attend, reste à la main.
+	 */
+	@GameTest(maxTicks = 20)
+	public void onlyTheHeadOfAMovingPartIsPaid(GameTestHelper helper) {
+		BlockState base = PartSite.base(JointKind.ROTOR, 0);
+		ShipBlockStorage arm = new ShipBlockStorage();
+		arm.setBlockState(PartSite.HEAD, PartSite.head(JointKind.ROTOR, base));
+		arm.setBlockState(PartSite.FRONT, TopologyTests.armor());
+		arm.setBlockState(PartSite.TIP, TopologyTests.armor());
+		BlueprintData alone = PartSite.capture(arm);
+		Map<Item, Integer> armor = PartSite.cost(ModBlocks.LIGHT_ARMOR_BLOCK, ModBlocks.LIGHT_ARMOR_BLOCK);
+		assertCost(helper, alone, 3, 1, armor, "bras copié seul");
+
+		arm.setBlockState(PartSite.SIDE, PartSite.head(JointKind.ROTOR, base));
+		ShipBlockStorage deck = new ShipBlockStorage();
+		deck.setBlockState(BlockPos.ZERO, base);
+		BlueprintData carried = PartSite.capture(deck).withParts(List.of(new BlueprintPart(0, BlockPos.ZERO, PartSite.HEAD, 0.0,
+			PartSite.capture(arm).grid(0))));
+		helper.assertValueEqual(carried.parts().size(), 1, "préparation : le bras est une partie du plan");
+		assertCost(helper, carried, 5, 2, PartSite.cost(ModBlocks.ROTOR, ModBlocks.jointHead(JointKind.ROTOR), ModBlocks.LIGHT_ARMOR_BLOCK,
+			ModBlocks.LIGHT_ARMOR_BLOCK), "bras porté par sa base");
+		helper.succeed();
+	}
+
+	private static void assertCost(GameTestHelper helper, BlueprintData plan, int total, int heads, Map<Item, Integer> units, String what) {
+		BlueprintComposition composition = BlueprintComposition.of(plan);
+		helper.assertValueEqual(composition.total(), total, what + " : blocs");
+		helper.assertValueEqual(composition.count(ModBlocks.jointHead(JointKind.ROTOR)), heads, what + " : têtes comptées");
+		helper.assertValueEqual(cost(composition.components()), units, what + " : composants");
+	}
+
+	private static Map<Item, Integer> cost(List<BlueprintComposition.ComponentTotal> components) {
+		return components.stream().collect(Collectors.toMap(BlueprintComposition.ComponentTotal::item, BlueprintComposition.ComponentTotal::count));
+	}
+
+	/** Ancien bloc caché (porte de hangar d'une case) : aucune soudeuse ne le pose ; il se compte, sans rien coûter. */
+	@GameTest(maxTicks = 20)
+	public void hiddenOldBlocksCostNothing(GameTestHelper helper) {
+		ShipBlockStorage storage = new ShipBlockStorage();
+		storage.setBlockState(BlockPos.ZERO, TopologyTests.armor());
+		for (int x = 1; x <= 3; x++) {
+			storage.setBlockState(new BlockPos(x, 0, 0), ModBlocks.HANGAR_DOOR.defaultBlockState());
+		}
+		BlueprintComposition composition = BlueprintComposition.of(PartSite.capture(storage));
+		helper.assertValueEqual(composition.count(ModBlocks.HANGAR_DOOR), 3, "portes comptées");
+		helper.assertValueEqual(composition.total(), 4, "blocs");
+		helper.assertValueEqual(cost(composition.components()), PartSite.cost(ModBlocks.LIGHT_ARMOR_BLOCK), "composants : l'armure seule");
+		for (BlueprintComposition.Entry entry : composition.entries()) {
+			helper.assertValueEqual(BlueprintComposition.components(List.of(entry)).isEmpty(), entry.block() == ModBlocks.HANGAR_DOOR,
+				"composants au survol de " + entry.block());
+		}
 		helper.succeed();
 	}
 

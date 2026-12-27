@@ -75,6 +75,11 @@ import org.jspecify.annotations.Nullable;
 public class CameraLinkGameTests {
 	/** Lot des caméras liées : gravité coupée, distance de vue du serveur 8, protection active. */
 	static final String LINK = "spacecraft-test:camera_link";
+	/**
+	 * Vaisseau à côté de la station posée en (3, 1, 2), dans la structure du test : seuls les chunks qu'elle touche sont simulés à coup sûr.
+	 * À x = 8, il tombait selon le tirage dans un chunk voisin, qu'aucun test ne simulait pour le dernier de la rangée, et restait éteint.
+	 */
+	static final BlockPos BESIDE_STATION = new BlockPos(5, 2, 4);
 	/** Station réellement déchargée puis jointe : lot seul. */
 	static final String LINK_PRELOAD = "spacecraft-test:camera_link_preload";
 	/**
@@ -484,7 +489,7 @@ public class CameraLinkGameTests {
 		Probe owner = viewer(helper, "lkOwner");
 		Station station = station(helper, new BlockPos(3, 1, 2), owner, true);
 		tune(helper, station, "Secrète", 2000);
-		CameraGameTests.Rig ship = shipWithAntenna(helper, new BlockPos(8, 2, 2), owner);
+		CameraGameTests.Rig ship = shipWithAntenna(helper, BESIDE_STATION, owner);
 		helper.startSequence()
 			.thenWaitUntil(() -> helper.assertTrue(station.ready(helper) && ship.camera(helper).isPowered(), "station et vaisseau prêts"))
 			.thenWaitUntil(() -> helper.assertTrue(listed(owner, ship.ref()) != null, "antenne du vaisseau au registre"))
@@ -513,7 +518,7 @@ public class CameraLinkGameTests {
 	public void ownerlessCameraRefusedWhenProtectionActive(GameTestHelper helper) {
 		Probe viewer = viewer(helper, "lkNobody");
 		Station station = station(helper, new BlockPos(3, 1, 2), null, true);
-		CameraGameTests.Rig ship = shipWithAntenna(helper, new BlockPos(8, 2, 2), null);
+		CameraGameTests.Rig ship = shipWithAntenna(helper, BESIDE_STATION, null);
 		helper.startSequence()
 			.thenWaitUntil(() -> helper.assertTrue(station.ready(helper) && ship.camera(helper).isPowered(), "station et vaisseau prêts"))
 			.thenExecute(() -> {

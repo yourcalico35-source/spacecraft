@@ -1,6 +1,7 @@
 package com.spacecraft.content.block;
 
 import com.spacecraft.content.block.armor.shape.ShapeOrientation;
+import com.spacecraft.content.block.multicell.FootprintBlock;
 import com.spacecraft.ship.math.AxisRotation;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -56,6 +57,14 @@ public interface FacingRollBlock extends OrientedBlock {
 	}
 
 	/**
+	 * Face avant de la pose automatique (main, outil de construction, monde et bord) : vers le joueur, selon la direction la plus proche
+	 * de son regard (vers le haut s'il vise le sol). Un bloc à socle la garde horizontale ({@code LogicBlock}).
+	 */
+	default Direction autoFront(BlockPlaceContext context) {
+		return context.getNearestLookingDirection().getOpposite();
+	}
+
+	/**
 	 * Orientation de la pose automatique de face avant {@code front} pour un joueur qui regarde vers {@code horizontal} (direction
 	 * horizontale du regard, locale à bord) : par défaut {@link FacingRoll#placement} (haut du modèle droit dans la vue). Un bloc peut
 	 * choisir un autre roulis pour cette face (tourelle : canon au repos dans le sens du regard).
@@ -66,13 +75,19 @@ public interface FacingRollBlock extends OrientedBlock {
 
 	// --- Aides de repère -----------------------------------------------------------------------------------------
 
-	/** Orientation d'un état (face {@link SEBlock#facing}, roulis 0 si l'état n'en porte pas). */
+	/** Orientation d'un état (face {@link SEBlock#facing}, roulis 0 si l'état n'en porte pas) ; bloc à empreinte : la sienne. */
 	static ShapeOrientation orientation(BlockState state) {
+		if (state.getBlock() instanceof FootprintBlock) {
+			return FootprintBlock.orientation(state);
+		}
 		return FacingRoll.orientation(SEBlock.facing(state), state.hasProperty(SEBlock.ROLL) ? state.getValue(SEBlock.ROLL) : 0);
 	}
 
-	/** Roulis d'un état (0 s'il n'en porte pas). */
+	/** Roulis d'un état (0 s'il n'en porte pas) ; bloc à empreinte : celui de son orientation. */
 	static int roll(BlockState state) {
+		if (state.getBlock() instanceof FootprintBlock) {
+			return FacingRoll.roll(FootprintBlock.orientation(state));
+		}
 		return state.hasProperty(SEBlock.ROLL) ? state.getValue(SEBlock.ROLL) : 0;
 	}
 

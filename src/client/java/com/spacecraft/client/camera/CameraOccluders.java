@@ -1,25 +1,24 @@
 package com.spacecraft.client.camera;
 
-import com.spacecraft.content.block.multicell.FootprintBlock;
+import com.spacecraft.content.block.ConstructibleBehaviour;
+import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.content.block.ship.ControlSeat;
 import com.spacecraft.content.block.ship.RemoteControlBlock;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipRaycast;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Blocs de vaisseau qui arrêtent les rayons de la caméra orbitale ({@link CameraCollision} : collision, air libre) et du halo
- * ({@link CameraHalo}) : les blocs occultants ({@code canOcclude}), plus les cases des blocs à empreinte dont la forme de
- * collision est un cube plein. Ces blocs en relief sont posés sans occlusion ({@code noOcclusion()}, pour l'éclairage de leurs
- * faces en retrait) mais sont pleins : la caméra ne les traverse pas et le halo montre la cible qu'ils cachent. Une case à
- * collision réduite (demi-dalle du bloc de test) laisse passer, comme une dalle de vaisseau sans occlusion ; les vitres (sans
+ * ({@link CameraHalo}) : les blocs occultants ({@code canOcclude}), plus les blocs en relief du mod (à empreinte ou d'une case)
+ * dont la forme de collision est un cube plein ({@code ConstructibleBehaviour#isReliefCube}). Ils sont posés sans occlusion
+ * ({@code noOcclusion()}, pour l'éclairage de leurs faces en retrait) mais sont pleins : la caméra ne les traverse pas et le halo
+ * montre la cible qu'ils cachent. Une case à collision réduite (plaque magnétique, demi-dalle du bloc de test) laisse passer, comme
+ * une dalle de vaisseau sans occlusion ; les vitres (sans
  * occlusion, transparentes) laissent toujours voir. Même règle des deux côtés : derrière une raffinerie, la caméra ne se pose qu'à
  * l'air libre, comme derrière un mur d'armure.
  *
@@ -68,7 +67,19 @@ public final class CameraOccluders {
 
 	/** Le bloc de vaisseau {@code state} arrête-t-il un rayon de la caméra ? */
 	public static boolean occludes(BlockState state) {
-		return state.canOcclude() || state.getBlock() instanceof FootprintBlock && !(state.getBlock() instanceof ControlSeat)
-			&& Block.isShapeFullBlock(state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO));
+		return state.canOcclude() || fullRelief(state);
+	}
+
+	/**
+	 * Le bloc {@code state} (monde ou vaisseau) remplit-il sa case pour la caméra, qui ne doit pas s'y trouver ni partir de derrière
+	 * lui ? Bloc plein opaque ({@code isSolidRender}), ou bloc en relief plein posé sans occlusion.
+	 */
+	static boolean fills(BlockState state) {
+		return state.isSolidRender() || fullRelief(state);
+	}
+
+	/** Bloc en relief du mod (à empreinte ou d'une case) dont la collision est un cube plein, postes de commande exceptés. */
+	private static boolean fullRelief(BlockState state) {
+		return state.getBlock() instanceof SEBlock && !(state.getBlock() instanceof ControlSeat) && ConstructibleBehaviour.isReliefCube(state);
 	}
 }

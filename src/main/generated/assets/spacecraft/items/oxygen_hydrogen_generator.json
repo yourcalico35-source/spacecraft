@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/oxygen_hydrogen_generator"
+    "model": "spacecraft:block/oxygen_hydrogen_generator_1x2x1_item"
   }
 }

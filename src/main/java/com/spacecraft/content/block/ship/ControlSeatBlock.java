@@ -109,6 +109,6 @@ public abstract class ControlSeatBlock extends SEEntityBlock implements ControlS
 	/** Clic droit : s'asseoir ({@link ControlSeat#use}). */
 	@Override
 	public InteractionResult useInGrid(GridContext context, BlockState state, BlockPos gridPos, Player player, BlockHitResult hitResult) {
-		return ControlSeat.use(context, state, gridPos, player);
+		return ControlSeat.use(context, state, gridPos, gridPos, player, hitResult);
 	}
 }

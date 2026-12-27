@@ -84,18 +84,23 @@ public final class SuitLookService {
 		return SuitStation.inRange(player, context, room.gridPos()) ? Answer.ACCEPTED : Answer.TOO_FAR;
 	}
 
-	/** État visible de chaque joueur en tenue : visière, voyants et flammes, envoyés aux autres quand ils changent. */
+	/**
+	 * État visible de chaque joueur, envoyé aux autres quand il change : visière, voyants et flammes de sa tenue, et vol au jetpack avec
+	 * ou sans tenue. Rien pour un joueur sans tenue qui ne vole pas.
+	 */
 	private static void tick(MinecraftServer server) {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			SuitLook look = player.getAttached(ModAttachments.SUIT_LOOK);
 			Byte known = player.getAttached(ModAttachments.SUIT_STATUS);
-			if (look == null || !look.enabled()) {
+			boolean dressed = look != null && look.enabled();
+			boolean flying = SuitService.jetpackFlying(player);
+			if (!dressed && !flying) {
 				if (known != null) {
 					player.removeAttached(ModAttachments.SUIT_STATUS);
 				}
 				continue;
 			}
-			byte status = status(player);
+			byte status = dressed ? SuitStatus.withFlight(status(player), flying) : SuitStatus.ONLY_FLYING;
 			if (known == null || known != status) {
 				player.setAttached(ModAttachments.SUIT_STATUS, status);
 			}

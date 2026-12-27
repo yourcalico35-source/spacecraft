@@ -28,7 +28,7 @@ import org.lwjgl.glfw.GLFW;
 public class TransmitterClientGameTest implements FabricClientGameTest {
 	/** Géométrie de {@code TransmitterScreen} (repère du panneau). */
 	private static final int WIDTH = 176;
-	private static final int HEIGHT = 112;
+	private static final int HEIGHT = 128;
 
 	private BlockPos feet;
 

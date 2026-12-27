@@ -14,14 +14,17 @@ import com.spacecraft.ship.assembly.LocalMapping;
 import com.spacecraft.ship.assembly.ShipRelocations;
 import com.spacecraft.ship.attach.AttachFrames;
 import com.spacecraft.ship.attach.CarrySweep;
+import com.spacecraft.ship.attach.SafeArrival;
 import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.attach.ShipAnchor;
 import com.spacecraft.ship.grid.ShipBlockEntityHost;
 import com.spacecraft.ship.math.ShipTransform;
 import com.spacecraft.survival.SuitStation;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -624,7 +627,7 @@ public final class RespawnService {
 			Vec3 world = AttachFrames.worldPosition(ship.getTransform(), feet, player.getEyeHeight());
 			Vec3 view = AttachFrames.worldView(ship.getTransform().rotation(), yaw, 0.0F);
 			player.connection.teleport(world.x, world.y, world.z, AttachFrames.yawOf(view), AttachFrames.pitchOf(view));
-			if (!ServerShipAttachments.serverAttach(player, ship, feet, yaw, 0.0F)) {
+			if (!SafeArrival.attach(player, ship, feet, yaw, 0.0F, Vec3.ZERO, false, SafeArrival.Cause.RESPAWN)) {
 				SpaceCraft.LOGGER.warn("Réapparition de {} à bord du vaisseau {} : attache refusée en {}", player.getScoreboardName(), ship.getId(), feet);
 			}
 			setConfig(player, current, worldCell(ship.getTransform(), link.arrival()));
@@ -687,38 +690,63 @@ public final class RespawnService {
 
 	/**
 	 * Place de réapparition à bord (audit du 2026-12-05, 1.H2, cinquième passage) : la case d'arrivée du lien, puis les autres cases
-	 * voisines de la station par une face (côtés, dessus), dans les limites des blocs du vaisseau ; la première joignable depuis la
-	 * station ({@link CarrySweep#stationPlace}), regard vers elle. En attente ({@code NOT_LOADED}) si aucune n'est sûre et qu'il manque
+	 * voisines de la station par une face (côtés, dessus ; de toutes ses cases si elle en a plusieurs, jamais l'une d'elles), dans les
+	 * limites des blocs du vaisseau ; la première joignable depuis la station ({@link CarrySweep#stationPlace}), regard vers elle. En attente ({@code NOT_LOADED}) si aucune n'est sûre et qu'il manque
 	 * des chunks autour de l'une d'elles ; refusée si toutes le sont. Public pour les tests.
 	 */
 	public static ServerShipAttachments.RestorePlace stationPlace(ServerPlayer player, ShipEntity ship, RespawnLink link, boolean load) {
 		BlockPos station = link.stationPos();
 		boolean waiting = false;
-		for (BlockPos cell : candidateCells(station, link.arrival())) {
+		List<BlockPos> stationCells = SuitStation.stationCells(ship.getBlockState(station), station);
+		for (Candidate candidate : candidateCells(stationCells, link.arrival())) {
+			BlockPos cell = candidate.cell();
 			boolean arrival = cell.equals(link.arrival());
-			CarrySweep.Restore verdict = CarrySweep.stationPlace(player, ship, station, cell, !arrival, load).verdict();
+			CarrySweep.Restore verdict = CarrySweep.stationPlace(player, ship, candidate.against(), cell, !arrival, load).verdict();
 			if (verdict == CarrySweep.Restore.SAFE) {
-				return new ServerShipAttachments.RestorePlace(verdict, localFeet(cell), arrival ? link.yaw() : yawToward(station, cell), 0.0F);
+				float yaw = arrival ? link.yaw() : yawToward(candidate.against(), cell);
+				return new ServerShipAttachments.RestorePlace(verdict, localFeet(cell), yaw, 0.0F);
 			}
 			waiting |= verdict == CarrySweep.Restore.NOT_LOADED;
 		}
 		return ServerShipAttachments.RestorePlace.of(waiting ? CarrySweep.Restore.NOT_LOADED : CarrySweep.Restore.UNSAFE);
 	}
 
-	/** Case d'arrivée, puis les autres cases voisines de la station par un côté ou par le dessus. */
-	private static List<BlockPos> candidateCells(BlockPos station, BlockPos arrival) {
-		List<BlockPos> cells = new ArrayList<>(5);
-		cells.add(arrival);
-		for (Direction direction : Direction.Plane.HORIZONTAL) {
-			BlockPos cell = station.relative(direction);
-			if (!cell.equals(arrival)) {
-				cells.add(cell);
+	/** Case où essayer de réapparaître et case de la station contre laquelle elle est. */
+	private record Candidate(BlockPos cell, BlockPos against) {
+	}
+
+	/**
+	 * Case d'arrivée, puis les autres cases voisines de la station ({@code station} : ses cases, la principale d'abord) par un côté, puis par
+	 * le dessus ; jamais une case de la station.
+	 */
+	private static List<Candidate> candidateCells(List<BlockPos> station, BlockPos arrival) {
+		List<Candidate> candidates = new ArrayList<>(5 * station.size());
+		Set<BlockPos> seen = new HashSet<>(station);
+		if (seen.add(arrival)) {
+			BlockPos against = station.getFirst();
+			for (BlockPos own : station) {
+				if (own.distManhattan(arrival) == 1) {
+					against = own;
+					break;
+				}
+			}
+			candidates.add(new Candidate(arrival, against));
+		}
+		for (BlockPos own : station) {
+			for (Direction direction : Direction.Plane.HORIZONTAL) {
+				addCandidate(candidates, seen, own.relative(direction), own);
 			}
 		}
-		if (!station.above().equals(arrival)) {
-			cells.add(station.above());
+		for (BlockPos own : station) {
+			addCandidate(candidates, seen, own.above(), own);
 		}
-		return cells;
+		return candidates;
+	}
+
+	private static void addCandidate(List<Candidate> candidates, Set<BlockPos> seen, BlockPos cell, BlockPos against) {
+		if (seen.add(cell)) {
+			candidates.add(new Candidate(cell, against));
+		}
 	}
 
 	/** Lacet local qui regarde la station depuis la case {@code cell} (case du dessus : vers le nord). */
@@ -742,7 +770,7 @@ public final class RespawnService {
 			return;
 		}
 		arrived.connection.teleport(world.x, world.y, world.z, AttachFrames.yawOf(view), AttachFrames.pitchOf(view));
-		if (!ServerShipAttachments.serverAttach(arrived, ship, place.feet(), place.yaw(), place.pitch())) {
+		if (!SafeArrival.attach(arrived, ship, place.feet(), place.yaw(), place.pitch(), Vec3.ZERO, false, SafeArrival.Cause.RESPAWN)) {
 			SpaceCraft.LOGGER.warn("Réapparition de {} à bord du vaisseau {} : attache refusée en {}", arrived.getScoreboardName(), ship.getId(),
 				place.feet());
 		}

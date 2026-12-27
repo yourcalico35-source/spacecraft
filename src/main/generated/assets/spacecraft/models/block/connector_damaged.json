@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/orientable",
-  "textures": {
-    "front": "spacecraft:block/connector_front_damaged",
-    "side": "spacecraft:block/connector_side_damaged",
-    "top": "spacecraft:block/connector_top_damaged"
-  }
-}

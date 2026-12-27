@@ -4,9 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
 import com.spacecraft.blueprint.ProjectionLayers.Mode;
 import com.spacecraft.ship.math.AxisRotation;
 import com.spacecraft.ship.storage.ShipBlockStorage;
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -19,7 +23,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Couches d'une projection (P9_DESIGN §9.11) : nombre de couches et partage des cases sur les 24 rotations, bornes, cycle des
- * affichages, départ depuis « Tout », numéro gardé par un décalage, blocs en trop. Les blocs de plusieurs cases, absents du registre
+ * affichages, départ depuis « Tout », numéro gardé par un décalage, blocs en trop, sauvegarde et réseau. Les blocs de plusieurs cases, absents du registre
  * ici, sont vus par {@code MultiCellGameTests}.
  */
 class ProjectionLayersTest {
@@ -117,6 +121,24 @@ class ProjectionLayersTest {
 			moved.add(cell.offset(offset));
 		}
 		assertEquals(moved, shown(box(offset, AxisRotation.IDENTITY), layers));
+	}
+
+	@Test
+	void savedAndSentAsTheyAre() {
+		for (Mode mode : Mode.values()) {
+			ProjectionLayers layers = new ProjectionLayers(mode, 7);
+			assertEquals(layers, ProjectionLayers.CODEC.parse(JsonOps.INSTANCE, ProjectionLayers.CODEC.encodeStart(JsonOps.INSTANCE, layers).getOrThrow())
+				.getOrThrow(), "sauvegarde");
+			ByteBuf buf = Unpooled.buffer();
+			ProjectionLayers.STREAM_CODEC.encode(buf, layers);
+			assertEquals(layers, ProjectionLayers.STREAM_CODEC.decode(buf), "réseau");
+			assertEquals(0, buf.readableBytes(), "paquet lu en entier");
+		}
+		for (String broken : new String[] {"{\"mode\":\"single\",\"layer\":0}", "{\"mode\":\"autre\",\"layer\":2}", "{\"mode\":\"single\"}"}) {
+			assertTrue(ProjectionLayers.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString(broken)).isError(), broken);
+		}
+		ByteBuf unknown = Unpooled.buffer().writeByte(9).writeByte(3);
+		assertEquals(new ProjectionLayers(Mode.ALL, 3), ProjectionLayers.STREAM_CODEC.decode(unknown), "affichage inconnu : tout");
 	}
 
 	@Test

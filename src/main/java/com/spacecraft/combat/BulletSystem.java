@@ -7,6 +7,8 @@ import com.spacecraft.grid.construction.ConstructionSettings;
 import com.spacecraft.grid.staticgrid.StaticGridManager;
 import com.spacecraft.grid.staticgrid.StaticGrid;
 import com.spacecraft.registry.ModDamageTypes;
+import com.spacecraft.registry.SESound;
+import com.spacecraft.shield.ShieldGuard;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipRaycast;
@@ -26,7 +28,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -67,6 +68,8 @@ public final class BulletSystem {
 	private static final int INITIAL = 64;
 	/** Reste de vie négligeable (arrondis de {@code portée / vitesse · 20}) : la balle s'éteint. */
 	private static final double LIFE_EPSILON = 1.0e-6;
+	/** Une balle ou un missile touche une entité à cette distance de sa boîte (blocs). */
+	static final double HIT_MARGIN = 0.1;
 
 	private double[] px = new double[INITIAL];
 	private double[] py = new double[INITIAL];
@@ -408,7 +411,7 @@ public final class BulletSystem {
 			if (candidate == entity || !WeaponRules.mayHurt(level, shooter, candidate)) {
 				return;
 			}
-			AABB box = candidate.getBoundingBox().inflate(0.1);
+			AABB box = candidate.getBoundingBox().inflate(HIT_MARGIN);
 			Vec3 at = box.contains(from) ? from : box.clip(from, to).orElse(null);
 			if (at == null) {
 				return;
@@ -448,18 +451,30 @@ public final class BulletSystem {
 				BlockPos local = impact.pos();
 				BlockState state = impact.state();
 				float points = (float) definition.blockDamage();
+				// Arrêtée par un bouclier (docs/SHIELD_FIELD_DESIGN.md) : ni dégâts, ni éclats de coque.
+				boolean stopped = false;
 				if (ship != null && local != null && state != null) {
 					GridContext context = ship.gridContext();
 					if (Constructible.is(state)) {
 						if (context != null && WeaponRules.mayDamageShipBlock(level, shooter, ship, local)) {
-							WeaponBlasts.damage(level, context, local, points, ConstructionSettings.destroySalvageRatio, shooter, null);
+							float left = ShieldGuard.shot(ship, local, points, shooter);
+							stopped = left <= 0.0F;
+							if (!stopped) {
+								WeaponBlasts.damage(level, context, local, left, ConstructionSettings.destroySalvageRatio, shooter, null);
+							}
 						}
 					} else if (!VanillaBlockDamage.immune(state, new ShipBlockGetter(ship.getStorage()), local)
 						&& WeaponRules.mayDamageVanillaShipBlock(level, shooter, ship, local)) {
-						VanillaBlockDamage.damageShip(level, ship, local, state, points, shooter);
+						float left = ShieldGuard.shot(ship, local, points, shooter);
+						stopped = left <= 0.0F;
+						if (!stopped) {
+							VanillaBlockDamage.damageShip(level, ship, local, state, left, shooter);
+						}
 					}
 				}
-				impactEffects(level, at, state, velocity);
+				if (!stopped) {
+					impactEffects(level, at, state, velocity);
+				}
 			}
 			case ENTITY -> {
 				Entity entity = impact.entity();
@@ -473,7 +488,7 @@ public final class BulletSystem {
 		}
 	}
 
-	/** Éclats du bloc touché et étincelles, renvoyés vers le tireur ; un tintement une fois sur trois. */
+	/** Éclats du bloc touché et étincelles, renvoyés vers le tireur ; un choc mat une fois sur trois. */
 	static void impactEffects(ServerLevel level, Vec3 at, @Nullable BlockState state, Vec3 velocity) {
 		Vec3 back = velocity.normalize().scale(-0.08);
 		Vec3 p = at.add(back);
@@ -482,7 +497,7 @@ public final class BulletSystem {
 		}
 		level.sendParticles(ParticleTypes.CRIT, p.x, p.y, p.z, 3, 0.03, 0.03, 0.03, 0.25);
 		if (level.getRandom().nextInt(3) == 0) {
-			level.playSound(null, p.x, p.y, p.z, SoundEvents.METAL_HIT, SoundSource.BLOCKS, 0.6F, 1.4F + level.getRandom().nextFloat() * 0.3F);
+			SESound.BULLET_IMPACT.play(level, null, p, SoundSource.BLOCKS, SESound.BULLET_IMPACT.volume(), 0.92F + level.getRandom().nextFloat() * 0.16F);
 		}
 	}
 }

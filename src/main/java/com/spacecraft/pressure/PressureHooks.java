@@ -1,5 +1,6 @@
 package com.spacecraft.pressure;
 
+import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.conveyor.ConveyorNetwork;
 import com.spacecraft.grid.gas.GasPool;
@@ -79,12 +80,17 @@ public final class PressureHooks {
 	}
 
 	/**
-	 * Oxygène du réseau de convoyeurs de la bouche ; null si aucun nœud du réseau ne stocke ni ne fournit d'oxygène (bouche
-	 * seule, ou reliée seulement à de l'hydrogène) : statut « aucune réserve d'O2 reliée ».
+	 * Oxygène du réseau de convoyeurs que la bouche peut puiser et remplir ({@link ConveyorNetwork#gasFor} : réservoirs publics ou
+	 * d'alliés) ; null si aucun de ces nœuds ne stocke ni ne fournit d'oxygène (bouche seule, ou reliée seulement à de l'hydrogène ou
+	 * aux réservoirs d'un non-allié) : statut « aucune réserve d'O2 reliée ».
 	 */
 	public static final OxygenSupplyProvider CONVEYOR_SUPPLY = (context, gridPos) -> {
 		ConveyorNetwork network = context.grid().conveyorNetwork(gridPos);
-		return network == null || !network.gas().handles(GasType.OXYGEN) ? null : new GasPoolOxygen(network.gas());
+		if (network == null || !(context.getBlockEntity(gridPos) instanceof SEBlockEntity vent)) {
+			return null;
+		}
+		GasPool pool = network.gasFor(vent);
+		return pool.handles(GasType.OXYGEN) ? new GasPoolOxygen(pool) : null;
 	};
 
 	/** Atmosphère de la combinaison (P5 §4.1) : overworld jusqu'à y = 600, Nether, End selon le réglage, pas l'espace. */

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/piston"
+    "model": "spacecraft:block/piston_1x1x2_item"
   }
 }

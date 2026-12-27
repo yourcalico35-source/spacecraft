@@ -1,5 +1,6 @@
 package com.spacecraft.pressure;
 
+import com.spacecraft.registry.SESound;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.attach.CarriedEntities;
 import com.spacecraft.ship.attach.ServerShipAttachments;
@@ -12,7 +13,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
@@ -45,7 +45,12 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class Blowout {
 	/** Brèches au plus qui émettent des particules (une pièce n'en a en général qu'une). */
-	private static final int MAX_EMITTING_BREACHES = 4;
+	static final int MAX_EMITTING_BREACHES = 4;
+	/**
+	 * Hauteur du son de chaque brèche : elles sonnent au même tick, et deux tirages du même fichier à la même hauteur s'ajouteraient
+	 * exactement.
+	 */
+	static final float[] BREACH_PITCHES = {1.0F, 0.94F, 1.06F, 0.97F};
 
 	private Blowout() {
 	}
@@ -98,7 +103,8 @@ public final class Blowout {
 					continue;
 				}
 				Vec3 push = localPush(blowout, attachment, player.getBbHeight(), accel, maxSpeed);
-				if (blowout.containsEntityAt(attachment.feet.x, attachment.feet.y, attachment.feet.z, player.getBbHeight())) {
+				Vec3 feet = attachment.actualFeet();
+				if (blowout.containsEntityAt(feet.x, feet.y, feet.z, player.getBbHeight())) {
 					PlayerImpacts.excuse(player, maxSpeed);
 				}
 				if (push != Vec3.ZERO) {
@@ -124,7 +130,7 @@ public final class Blowout {
 	}
 
 	private static Vec3 localPush(Decompression blowout, ShipAttachment attachment, double height, double accel, double maxSpeed) {
-		Vec3 feet = attachment.feet;
+		Vec3 feet = attachment.actualFeet();
 		if (!blowout.containsEntityAt(feet.x, feet.y, feet.z, height)) {
 			return Vec3.ZERO;
 		}
@@ -145,6 +151,14 @@ public final class Blowout {
 			return !stand.isMarker();
 		}
 		return entity instanceof LivingEntity || entity instanceof ItemEntity || entity instanceof ExperienceOrb;
+	}
+
+	/**
+	 * Volume du son d'une brèche parmi {@code breaches} : 64 à 100 % de celui de la table selon la force, divisé par la racine du nombre
+	 * de brèches. Ensemble, elles restent ainsi sous une explosion au même endroit, au pire des tirages (docs/BLOCK_SOUNDS_DESIGN.md §7).
+	 */
+	static float soundVolume(float strength, int breaches) {
+		return SESound.BLOWOUT.volume() * (0.64F + 0.36F * strength) / (float) Math.sqrt(Math.max(1, breaches));
 	}
 
 	/**
@@ -170,8 +184,7 @@ public final class Blowout {
 					speed);
 			}
 			if (blowout.firstTick()) {
-				level.playSound(null, mouth.x, mouth.y, mouth.z, SoundEvents.WIND_CHARGE_BURST, SoundSource.BLOCKS,
-					0.6F + 0.8F * blowout.initialStrength(), 0.7F);
+				SESound.BLOWOUT.play(level, null, mouth, SoundSource.BLOCKS, soundVolume(blowout.initialStrength(), breaches), BREACH_PITCHES[i]);
 			}
 		}
 	}

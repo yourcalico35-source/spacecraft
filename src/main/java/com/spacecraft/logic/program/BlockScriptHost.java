@@ -3,6 +3,7 @@ package com.spacecraft.logic.program;
 import com.spacecraft.content.blockentity.ConveyorSorterBlockEntity;
 import com.spacecraft.content.blockentity.MachineBlockEntity;
 import com.spacecraft.content.blockentity.SEBlockEntity;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.logic.ActionArg;
 import com.spacecraft.logic.ActionDef;
@@ -17,9 +18,12 @@ import com.spacecraft.logic.ConstructResolver;
 import com.spacecraft.logic.GridActions;
 import com.spacecraft.logic.GridProperties;
 import com.spacecraft.logic.ItemOrder;
+import com.spacecraft.logic.LogicCatalog;
 import com.spacecraft.logic.PropertyDef;
 import com.spacecraft.logic.PropertyRegistry;
 import com.spacecraft.logic.TargetRights;
+import com.spacecraft.logic.screen.TextScreenBlockEntity;
+import com.spacecraft.script.Builtin;
 import com.spacecraft.script.ScriptAction;
 import com.spacecraft.script.ScriptHost;
 import com.spacecraft.script.ScriptValue;
@@ -29,6 +33,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -75,8 +80,8 @@ final class BlockScriptHost implements ScriptHost {
 
 	/** Groupes déjà lus pendant ce lancement. */
 	private final Map<String, GroupView> groups = new HashMap<>();
-	/** Identifiants de types déjà lus pendant ce lancement (bloc, type de block entity). */
-	private final Map<Object, String> paths = new java.util.IdentityHashMap<>();
+	/** Noms de type déjà lus pendant ce lancement (par bloc, par type de block entity). */
+	private final Map<Object, Set<String>> paths = new java.util.IdentityHashMap<>();
 
 	BlockScriptHost(GridContext context, SEBlockEntity self) {
 		this.context = context;
@@ -101,8 +106,9 @@ final class BlockScriptHost implements ScriptHost {
 		return name.isEmpty() ? kindOf(blockEntity) : name;
 	}
 
+	/** Type d'un bloc : son identifiant, sans espace de noms ; celui de l'ancien bloc pour son successeur ({@link BlockSuccessors#typeId}). */
 	static String kindOf(SEBlockEntity blockEntity) {
-		return BuiltInRegistries.BLOCK.getKey(blockEntity.getBlockState().getBlock()).getPath();
+		return BlockSuccessors.typeId(blockEntity.getBlockState().getBlock()).getPath();
 	}
 
 	private static ScriptValue.Ref ref(SEBlockEntity blockEntity) {
@@ -240,12 +246,14 @@ final class BlockScriptHost implements ScriptHost {
 				if (blockEntity.isRemoved()) {
 					continue;
 				}
-				String kind = paths.computeIfAbsent(blockEntity.getBlockState().getBlock(), block -> kindOf(blockEntity));
-				String typePath = paths.computeIfAbsent(blockEntity.getType(), entityType -> {
+				// Le type du bloc, et son propre identifiant : « oxygen_tank_1x2x1 » ne rend que les nouveaux réservoirs.
+				Set<String> kinds = paths.computeIfAbsent(blockEntity.getBlockState().getBlock(), block -> Set.copyOf(List.of(kindOf(blockEntity),
+					BuiltInRegistries.BLOCK.getKey(blockEntity.getBlockState().getBlock()).getPath())));
+				Set<String> typePath = paths.computeIfAbsent(blockEntity.getType(), entityType -> {
 					Identifier typeId = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(blockEntity.getType());
-					return typeId == null ? "" : typeId.getPath();
+					return typeId == null ? Set.of() : Set.of(typeId.getPath());
 				});
-				if ((kind.equals(wanted) || typePath.equals(wanted)) && visible(member.context(), blockEntity)) {
+				if ((kinds.contains(wanted) || typePath.contains(wanted)) && visible(member.context(), blockEntity)) {
 					matches.add(blockEntity);
 				}
 			}
@@ -271,7 +279,7 @@ final class BlockScriptHost implements ScriptHost {
 	}
 
 	@Override
-	public ScriptValue property(ScriptValue.Ref ref, String property) {
+	public ScriptValue property(ScriptValue.Ref ref, String property, Meter meter) {
 		SEBlockEntity blockEntity = find(ref);
 		if (blockEntity == null) {
 			return ScriptValue.NIL;
@@ -280,6 +288,7 @@ final class BlockScriptHost implements ScriptHost {
 		if (def == null) {
 			return ScriptValue.NIL;
 		}
+		meter.charge(Builtin.extraSlotCost(Builtin.PROPERTY_COST, LogicCatalog.slotsRead(blockEntity, property)));
 		double value = def.read().applyAsDouble(blockEntity);
 		if (!Double.isFinite(value)) {
 			return ScriptValue.NIL;
@@ -301,21 +310,19 @@ final class BlockScriptHost implements ScriptHost {
 	}
 
 	@Override
-	public double count(ScriptValue.Ref ref, String item) {
+	public double count(ScriptValue.Ref ref, String item, Meter meter) {
 		if (!(find(ref) instanceof Container container)) {
 			return 0.0;
 		}
-		String wanted = item.toLowerCase(Locale.ROOT);
-		boolean full = wanted.indexOf(':') >= 0;
+		int slots = container.getContainerSize();
+		meter.charge(Builtin.extraSlotCost(Builtin.COUNT_COST, slots));
 		double total = 0.0;
-		for (int slot = 0; slot < container.getContainerSize(); slot++) {
-			ItemStack stack = container.getItem(slot);
-			if (stack.isEmpty()) {
-				continue;
-			}
-			Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-			if (full ? id.toString().equals(wanted) : id.getPath().equals(wanted)) {
-				total += stack.getCount();
+		for (Item wanted : ItemOrder.named(item)) {
+			for (int slot = 0; slot < slots; slot++) {
+				ItemStack stack = container.getItem(slot);
+				if (stack.is(wanted)) {
+					total += stack.getCount();
+				}
 			}
 		}
 		return total;
@@ -331,6 +338,20 @@ final class BlockScriptHost implements ScriptHost {
 	public boolean filtered(ScriptValue.Ref ref, String item) {
 		Item wanted = ItemOrder.item(item);
 		return wanted != null && find(ref) instanceof ConveyorSorterBlockEntity sorter && sorter.filter().contains(wanted);
+	}
+
+	/** Rangées d'un écran, même éteint : ce qu'un programme y écrit ne dépend pas du courant. */
+	@Override
+	public int screenRows(ScriptValue.Ref ref) {
+		SEBlockEntity blockEntity = find(ref);
+		return blockEntity == null ? -1 : blockEntity instanceof TextScreenBlockEntity screen ? screen.size().rows() : 0;
+	}
+
+	/** Écran d'identifiant {@code id} à la publication d'une page : encore là, et toujours dans les droits du programme ; sinon null. */
+	@Nullable TextScreenBlockEntity screen(long id) {
+		Construct.Located located = construct.find(id);
+		return located != null && visible(located.context(), located.blockEntity()) && located.blockEntity() instanceof TextScreenBlockEntity screen
+			? screen : null;
 	}
 
 	/** Argument d'action du langage vers celui du socle (null : type impossible). */

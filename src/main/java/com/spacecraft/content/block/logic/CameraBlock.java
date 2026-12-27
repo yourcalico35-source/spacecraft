@@ -31,7 +31,7 @@ import org.joml.Vector3d;
  *
  * <p>Repère (lot 6) : l'avant est le nord de l'orientation d'empreinte ({@link #frame}), là où sort la lentille ; l'œil de la vue et
  * l'origine du balayage sont sur l'axe, {@value #EYE_FORWARD} devant le centre de la case ({@link #eyeLocal}), juste devant la
- * lentille (bout du fût à 1/16 de la face avant).
+ * lentille (sa visière s'arrête à 0,5 px de la face avant).
  *
  * <p>Clic à main vide : son écran (charge et dernier balayage), réservé à qui peut configurer le bloc
  * ({@link LogicPermissions#checkConfigure}) ; accroupi : écran générique.

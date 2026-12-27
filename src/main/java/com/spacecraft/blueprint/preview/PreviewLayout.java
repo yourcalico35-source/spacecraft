@@ -56,6 +56,11 @@ public record PreviewLayout(int x, int y, int width, int height, int viewX, int 
 		return mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height;
 	}
 
+	/** Le point est-il sur le panneau ou dans l'espace qui le sépare de la fenêtre ? Rien n'y est jeté. */
+	public boolean shields(double mouseX, double mouseY) {
+		return mouseX >= x - MARGIN && mouseX < x + width && mouseY >= y && mouseY < y + height;
+	}
+
 	/** Le point est dans la vue 3D. */
 	public boolean inView(double mouseX, double mouseY) {
 		return mouseX >= viewX && mouseX < viewX + viewSize && mouseY >= viewY && mouseY < viewY + viewSize;

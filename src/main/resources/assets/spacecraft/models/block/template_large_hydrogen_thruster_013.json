@@ -1,365 +1,176 @@
 {
 	"__comment": "Gabarit de la case 013 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#steel"
+		"particle": "#corps"
 	},
 	"elements": [
 		{
-			"name": "platine [013]",
+			"name": "bloc, avant [4.8, 16] [013]",
 			"from": [
-				15,
+				4.8,
 				0,
-				14
+				3
 			],
 			"to": [
 				16,
 				16,
-				15
+				3.0005
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						0,
-						0,
-						1,
-						16
-					],
-					"texture": "#steel"
-				},
-				"south": {
-					"uv": [
-						15,
+						4.8,
 						0,
 						16,
 						16
 					],
-					"texture": "#steel"
-				},
-				"west": {
-					"uv": [
-						14,
-						0,
-						15,
-						16
-					],
-					"texture": "#hazard"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "cadre, ouest [013]",
+			"name": "bloc, avant, bord [16] 2 [013]",
 			"from": [
+				1,
 				0,
-				0,
-				11
+				3
 			],
 			"to": [
-				3,
+				4.8,
 				16,
-				16
+				3.0005
 			],
 			"faces": {
 				"north": {
 					"uv": [
-						13,
 						0,
-						16,
+						0,
+						3.8,
 						16
 					],
-					"texture": "#steel"
-				},
-				"south": {
-					"uv": [
-						0,
-						0,
-						3,
-						16
-					],
-					"texture": "#steel",
-					"cullface": "south"
-				},
-				"east": {
-					"uv": [
-						0,
-						0,
-						5,
-						16
-					],
-					"texture": "#steel"
-				},
-				"west": {
-					"uv": [
-						11,
-						0,
-						16,
-						16
-					],
-					"texture": "#steel",
-					"cullface": "west"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "bras ouest [013]",
+			"name": "bloc, flanc [16] 2 [013]",
 			"from": [
-				3,
-				6,
-				12
-			],
-			"to": [
-				15,
-				10,
-				15
-			],
-			"faces": {
-				"north": {
-					"uv": [
-						1,
-						6,
-						13,
-						10
-					],
-					"texture": "#steel"
-				},
-				"south": {
-					"uv": [
-						3,
-						6,
-						15,
-						10
-					],
-					"texture": "#steel"
-				},
-				"east": {
-					"uv": [
-						1,
-						6,
-						4,
-						10
-					],
-					"texture": "#steel"
-				},
-				"up": {
-					"uv": [
-						3,
-						12,
-						15,
-						15
-					],
-					"texture": "#steel"
-				},
-				"down": {
-					"uv": [
-						3,
-						1,
-						15,
-						4
-					],
-					"texture": "#steel"
-				}
-			}
-		},
-		{
-			"name": "conduite ouest [013]",
-			"from": [
-				5,
+				1,
 				0,
-				4
+				3
 			],
 			"to": [
-				7,
-				14.5,
-				6
+				1.0005,
+				16,
+				13.5
 			],
 			"faces": {
-				"north": {
-					"uv": [
-						9,
-						1.5,
-						11,
-						16
-					],
-					"texture": "#copper"
-				},
-				"south": {
-					"uv": [
-						5,
-						1.5,
-						7,
-						16
-					],
-					"texture": "#copper"
-				},
-				"east": {
-					"uv": [
-						10,
-						1.5,
-						12,
-						16
-					],
-					"texture": "#copper"
-				},
 				"west": {
 					"uv": [
-						4,
-						1.5,
-						6,
+						0,
+						0,
+						10.5,
 						16
 					],
-					"texture": "#copper"
+					"texture": "#flanc"
 				}
 			}
 		},
 		{
-			"name": "pompe ouest, turbine 6 [013]",
+			"name": "bloc, chant, flanc [16] 2 [013]",
 			"from": [
-				5.642,
-				20.5,
-				1
+				1,
+				0,
+				13.5
 			],
 			"to": [
-				8.858,
-				24.5,
-				6
+				1.0005,
+				16,
+				15.5
 			],
-			"rotation": {
-				"origin": [
-					7.25,
-					18.5,
-					1
-				],
-				"axis": "z",
-				"angle": 150
-			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						11.216,
-						12
-					],
-					"texture": "#engine"
-				},
-				"south": {
-					"uv": [
-						8,
-						8,
-						11.216,
-						12
-					],
-					"texture": "#engine"
-				},
-				"up": {
+				"west": {
 					"uv": [
 						0,
 						0,
-						3.216,
-						5
+						2,
+						16
 					],
-					"texture": "#engine"
+					"texture": "#se_hazard"
 				}
 			}
 		},
 		{
-			"name": "pompe ouest, turbine 7 [013]",
+			"name": "bloc, dos [4.8, 16] [013]",
 			"from": [
-				5.642,
-				20.5,
-				1
+				4.8,
+				0,
+				15.4995
 			],
 			"to": [
-				8.858,
-				24.5,
-				6
+				16,
+				16,
+				15.5
 			],
-			"rotation": {
-				"origin": [
-					7.25,
-					18.5,
-					1
-				],
-				"axis": "z",
-				"angle": 180
-			},
 			"faces": {
-				"north": {
-					"uv": [
-						8,
-						8,
-						11.216,
-						12
-					],
-					"texture": "#engine"
-				},
 				"south": {
 					"uv": [
-						8,
-						8,
-						11.216,
-						12
-					],
-					"texture": "#engine"
-				},
-				"up": {
-					"uv": [
+						4.8,
 						0,
-						0,
-						3.216,
-						5
+						16,
+						16
 					],
-					"texture": "#engine"
+					"texture": "#se_dark"
 				}
 			}
 		},
 		{
-			"name": "pompe ouest, turbine 8 [013]",
+			"name": "bloc, dos, bord [16] 2 [013]",
 			"from": [
-				5.642,
-				20.5,
-				1
+				1,
+				0,
+				15.4995
 			],
 			"to": [
-				8.858,
-				24.5,
-				6
+				4.8,
+				16,
+				15.5
 			],
-			"rotation": {
-				"origin": [
-					7.25,
-					18.5,
-					1
-				],
-				"axis": "z",
-				"angle": 210
-			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						3.8,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "bloc, voyant 2 [013]",
+			"from": [
+				2.2,
+				1.5,
+				2.95
+			],
+			"to": [
+				3.4,
+				13.5,
+				2.9505
+			],
+			"light_emission": 12,
+			"shade": false,
 			"faces": {
 				"north": {
 					"uv": [
-						8,
-						8,
-						11.216,
+						10.5,
+						0,
+						11.7,
 						12
 					],
-					"texture": "#engine"
-				},
-				"south": {
-					"uv": [
-						8,
-						8,
-						11.216,
-						12
-					],
-					"texture": "#engine"
-				},
-				"up": {
-					"uv": [
-						0,
-						0,
-						3.216,
-						5
-					],
-					"texture": "#engine"
+					"texture": "#echine"
 				}
 			}
 		}

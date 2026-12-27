@@ -8,6 +8,8 @@ import com.spacecraft.grid.construction.ConstructionAccess;
 import com.spacecraft.grid.construction.ConstructionState;
 import com.spacecraft.logic.config.BlockConfigService;
 import com.spacecraft.logic.config.SettingsCopyService;
+import com.spacecraft.logic.screen.ScreenIndex;
+import com.spacecraft.logic.screen.ScreenSync;
 import com.spacecraft.logic.terminal.RemoteAccess;
 import com.spacecraft.logic.terminal.TerminalService;
 import com.spacecraft.registry.ModBlockEntities;
@@ -72,6 +74,9 @@ public final class LogicBootstrap {
 		RemoteAccess.initialize();
 		ToolbarService.initialize();
 		EquipService.initialize();
+		// Écrans des programmes (SCREENS_DESIGN) : pages affichées, envoi aux joueurs proches.
+		ScreenIndex.initialize();
+		ScreenSync.initialize();
 	}
 
 	/** Intégrité relative (0 à 1) : entrée de construction de la grille, sans accès au monde par position hors de la grille. */

@@ -1,69 +1,135 @@
 {
 	"__comment": "Gabarit de la case 002 de large_hydrogen_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_hydrogen_thruster.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#steel"
+		"particle": "#corps"
 	},
 	"elements": [
 		{
-			"name": "cloche, arrière 11 [002]",
+			"name": "vérin ouest, tige [002]",
 			"from": [
-				13.576,
-				14.5161,
-				-2.614
+				12.7582,
+				10.9108,
+				-1
 			],
 			"to": [
-				17.744,
-				16.0161,
-				13.051
+				14.1582,
+				12.3108,
+				7
 			],
 			"rotation": {
 				"origin": [
-					15.66,
-					15.2661,
-					5.2185
+					13.4582,
+					11.6108,
+					3
 				],
-				"x": 14.001,
-				"y": 0,
-				"z": 118.125
+				"axis": "z",
+				"angle": 123.75
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						8,
+						1.4
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						8,
+						1.4
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.4,
+						8
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1.4,
+						8
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "vérin ouest, corps [002]",
+			"from": [
+				11.8582,
+				10.0108,
+				7
+			],
+			"to": [
+				15.0582,
+				13.2108,
+				19
+			],
+			"rotation": {
+				"origin": [
+					13.4582,
+					11.6108,
+					13
+				],
+				"axis": "z",
+				"angle": 123.75
 			},
 			"faces": {
 				"north": {
 					"uv": [
-						8,
 						0,
-						12.168,
-						0.5
+						0,
+						3.2,
+						3.2
 					],
-					"texture": "#nozzle"
+					"texture": "#se_dark"
 				},
 				"east": {
 					"uv": [
-						10,
 						0,
-						10.5,
-						15.665
+						0,
+						12,
+						3.2
 					],
-					"texture": "#nozzle",
-					"rotation": 90
+					"texture": "#se_dark"
 				},
 				"west": {
 					"uv": [
-						10,
+						4,
 						0,
-						10.5,
-						15.665
+						16,
+						3.2
 					],
-					"texture": "#nozzle",
-					"rotation": 270
+					"texture": "#se_dark"
 				},
 				"up": {
 					"uv": [
-						8,
-						0,
-						12.168,
-						15.665
+						12.8,
+						4,
+						16,
+						16
 					],
-					"texture": "#nozzle"
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						12.8,
+						0,
+						16,
+						12
+					],
+					"texture": "#se_dark"
 				}
 			}
 		}

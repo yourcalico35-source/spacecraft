@@ -1,23 +1,28 @@
 package com.spacecraft.ship.dock;
 
-import com.spacecraft.combat.WeaponGeometry;
 import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.content.block.ship.ConnectorBlock;
+import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.blockentity.ship.ConnectorBlockEntity;
 import com.spacecraft.content.blockentity.ship.ConnectorBlockEntity.TransferMode;
 import com.spacecraft.grid.GridContext;
+import com.spacecraft.grid.conveyor.ConveyorEndpoint;
+import com.spacecraft.grid.conveyor.ConveyorNetwork;
+import com.spacecraft.network.payload.ConnectorEjectPayload;
+import com.spacecraft.registry.SESound;
+import com.spacecraft.remote.RemoteView;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.attach.ShipLocalCollider;
-import com.spacecraft.ship.physics.ShipPhysics;
 import java.util.ArrayList;
 import java.util.List;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.RandomSource;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
@@ -27,55 +32,34 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Connecteur en mode Éjecter (P8_DESIGN §5.7 bis) : puits de dernier recours de son réseau de convoyeurs. Il jette par son port ce
- * que le réseau lui pousse quand les cargos sont pleins (le réseau passe toujours les cargos d'abord) et ne tire jamais rien
- * lui-même. État transitoire d'un connecteur (jamais sauvegardé), thread du serveur.
+ * Connecteur en mode Éjecter (P8_DESIGN §5.7 bis) : puits de dernier recours de son réseau de convoyeurs. Il <b>détruit</b> ce que le
+ * réseau lui pousse quand les cargos sont pleins (le réseau passe toujours les cargos d'abord) et ne tire jamais rien lui-même. Aucune
+ * entité d'objet n'est créée : les joueurs proches reçoivent de quoi dessiner quelques objets qui sortent du port
+ * ({@link ConnectorEjectPayload}). État transitoire d'un connecteur (jamais sauvegardé), thread du serveur.
  *
  * <p>Conditions, calculées une fois par tick (la place lue par {@code simulatePush} et la poussée du même tick sont donc égales) :
  * mode Éjecter, connecteur fonctionnel, éjection permise par le serveur ({@link DockSettings#EJECT_ITEMS_PER_SECOND} &gt; 0), ni
  * verrouillé ni prêt face à un autre connecteur, port dégagé (cellule de la grille devant le port sans collision, point de sortie
- * chargé, libre dans le monde et hors de la coque de tout autre vaisseau), moins de {@value #CROWD_LIMIT} de <em>ses</em> objets en
- * vie et moins de {@value #CROWD_LIMIT} objets au sol autour du point de sortie. Débit : {@link EjectBudget} (réglage serveur, 64 par
- * seconde par défaut ; réserve d'une demi-seconde).
- *
- * <p>Les objets sortent à {@value #EXIT_DISTANCE} bloc du centre, avec la vitesse du point de sortie (vaisseau en mouvement) plus
- * {@value #EXIT_SPEED} bloc par tick vers l'avant ; une même sorte jetée pendant le même tick complète l'entité déjà créée.
- * Ramassage après {@value #PICKUP_DELAY} ticks. Chaque objet porte l'heure de jeu de son éjection ({@link #STAMP_PREFIX}) : il
- * n'est jamais embarqué par un vaisseau pendant {@value #PROTECTION_TICKS} ticks ({@link #freshlyEjected}, sinon le vaisseau qui
- * vient de le jeter l'emporterait) et disparaît {@value #LIFETIME_TICKS} ticks après son éjection ({@link #expired}, au lieu des
- * 5 minutes vanilla), sauf s'il a été ramassé avant.
+ * chargé, libre dans le monde et hors de la coque de tout autre vaisseau), construction chargée en entier, conteneurs reliés tous en
+ * service, et {@value #ARM_TICKS} ticks passés depuis le choix du mode ou le chargement. Dans le doute, rien n'est détruit : les objets
+ * attendent dans leur conteneur ou leur machine. Débit : {@link EjectBudget} (réglage serveur, 1 280 objets
+ * par seconde par défaut, une pile par tick ; réserve d'une demi-seconde, soit un cycle de trieur).
  */
 public final class ConnectorEject {
 	/** Débit par défaut (objets par seconde) : défaut du réglage {@link DockSettings#EJECT_ITEMS_PER_SECOND}. */
-	public static final double ITEMS_PER_SECOND = 64.0;
+	public static final double ITEMS_PER_SECOND = 1_280.0;
 	/** Réserve au débit par défaut ({@link #burstFor}). */
-	public static final double BURST = 32.0;
-	/**
-	 * Plafond : au-delà de tant d'entités d'objets <em>de ce connecteur</em> encore en vie, ou de tant d'entités d'objets autour du
-	 * point de sortie, le connecteur attend (« Trop d'objets »). Vérifié au début de chaque tick, pour que la place lue par
-	 * {@code simulatePush} reste celle de la poussée : le tick qui atteint le plafond peut le dépasser d'autant d'entités que de
-	 * sortes jetées pendant ce tick (au plus la réserve), puis plus rien ne sort avant que ses objets disparaissent ou soient ramassés.
-	 */
-	public static final int CROWD_LIMIT = 24;
-	public static final double CROWD_RADIUS = 3.0;
+	public static final double BURST = 640.0;
 	public static final double EXIT_DISTANCE = 0.75;
-	/** Vitesse de sortie (bloc par tick) le long du port. */
-	public static final double EXIT_SPEED = 0.2;
-	/** Dispersion (bloc par tick) de la vitesse de sortie, sur chaque axe. */
-	public static final double SPREAD = 0.03;
-	public static final int PICKUP_DELAY = 20;
-	/** Durée (ticks) pendant laquelle un objet éjecté n'est pas embarqué par un vaisseau. */
-	public static final int PROTECTION_TICKS = 100;
-	/** Durée de vie (ticks) d'un objet éjecté : 60 s. */
-	public static final int LIFETIME_TICKS = 1_200;
-	public static final int SOUND_INTERVAL = 10;
-	/** Objets jetés depuis moins de tant de ticks : « Éjection en cours ». */
+	/** Au plus un son et un paquet d'animation par connecteur dans cet intervalle (ticks), quel que soit le débit. */
+	public static final int EFFECT_INTERVAL = 10;
+	/** Objets éjectés depuis moins de tant de ticks : « Éjection en cours ». */
 	public static final int RECENT_TICKS = 40;
-	/** Tag des entités d'objets éjectées. */
-	public static final String TAG = "spacecraft_ejected";
-	/** Préfixe du tag horodaté : {@code spacecraft_ejected_at:<heure de jeu de l'éjection>}. */
-	public static final String STAMP_PREFIX = TAG + "_at:";
-	private static final double ITEM_HALF_HEIGHT = 0.125;
+	/**
+	 * Délai d'armement : rien n'est détruit pendant ces ticks après le passage en Éjecter (le bouton de réglage passe par Éjecter pour
+	 * revenir à Normal) ni après un chargement (le reste de la construction arrive).
+	 */
+	public static final int ARM_TICKS = 60;
 	private static final double EXIT_BOX = 0.25;
 	private static final long NEVER = Long.MIN_VALUE;
 
@@ -93,8 +77,12 @@ public final class ConnectorEject {
 		DOCKING,
 		/** Port obstrué (un bloc devant, la coque d'un vaisseau, ou point de sortie non chargé). */
 		BLOCKED,
-		/** Trop d'objets : les siens encore en vie, ou au sol autour du point de sortie. */
-		CROWDED
+		/** Une partie de la construction n'est pas chargée : un conteneur qui a de la place peut manquer au réseau. */
+		UNLOADED,
+		/** Un inventaire relié qui prend des dépôts est abîmé ou inachevé ({@link #waitedStorage}) : il a peut-être de la place. */
+		STORAGE,
+		/** Mode choisi, ou connecteur chargé, depuis moins de {@value #ARM_TICKS} ticks. */
+		ARMING
 	}
 
 	private EjectBudget budget = new EjectBudget(ITEMS_PER_SECOND, BURST);
@@ -103,23 +91,30 @@ public final class ConnectorEject {
 	/** Débit réglé lors du calcul des conditions : un réglage changé les refait sans attendre le tick suivant. */
 	private int conditionRate = Integer.MIN_VALUE;
 	private Condition condition = Condition.OFF;
-	/** Entités créées pendant le tick {@link #freshTick}, complétées par les objets de même sorte du même tick. */
-	private final List<ItemEntity> fresh = new ArrayList<>();
-	/** Entités créées par ce connecteur et pas encore retirées (ramassées, fusionnées, disparues, déchargées). */
-	private final List<ItemEntity> owned = new ArrayList<>();
-	private long freshTick = NEVER;
+	private @Nullable SEBlockEntity waitedStorage;
+	/** Début du délai d'armement, ou {@link #NEVER} : à la première lecture des conditions. */
+	private long armedSince = NEVER;
 	private long ejectedTick = NEVER;
-	private long soundTick = NEVER;
+	private long ejectedItems;
+	/** Dernier son et dernier paquet d'animation ; sortes et nombre d'objets à montrer dans le suivant. */
+	private long effectTick = NEVER;
+	private final List<Item> shownKinds = new ArrayList<>(ConnectorEjectPayload.MAX_KINDS);
+	private int shownPieces;
 
 	/** Réserve d'un débit : une demi-seconde, au moins un objet. */
 	public static double burstFor(int perSecond) {
 		return Math.max(1.0, perSecond / 2.0);
 	}
 
-	/** Les conditions du tick sont à recalculer (mode changé). */
-	public void invalidate() {
+	/** Mode changé ou relu : conditions à recalculer, et nouveau délai d'armement ({@code level} null : à la première lecture). */
+	public void rearm(@Nullable Level level) {
 		conditionTick = NEVER;
-		prune();
+		armedSince = level == null ? NEVER : level.getGameTime();
+	}
+
+	/** Inventaire hors service que l'éjection attend ({@link Condition#STORAGE}), ou null. */
+	public @Nullable SEBlockEntity waitedStorage() {
+		return waitedStorage;
 	}
 
 	/** Conditions du tick courant (calculées une fois par tick, et de nouveau si le débit réglé change). */
@@ -146,85 +141,40 @@ public final class ConnectorEject {
 		return budget().available(connector.getLevel().getGameTime());
 	}
 
-	/** Port dégagé mais réserve de débit épuisée pour l'instant ({@code ConveyorSink#conveyorSinkThrottled}). */
+	/** L'éjection reprendra seule : délai d'armement, ou réserve de débit épuisée pour l'instant ({@code ConveyorSink#conveyorSinkThrottled}). */
 	public boolean throttled(ConnectorBlockEntity connector) {
-		return condition(connector) == Condition.CLEAR && budget().available(connector.getLevel().getGameTime()) <= 0;
+		Condition now = condition(connector);
+		return now == Condition.ARMING || now == Condition.CLEAR && budget().available(connector.getLevel().getGameTime()) <= 0;
 	}
 
-	/**
-	 * Éjecte au plus {@code min(room, count)} objets de {@code stack} et rend le reste ({@code ConveyorSink#acceptFromConveyor}). Une
-	 * entité refusée par le niveau n'est ni comptée ni prise sur la réserve : ses objets sont rendus.
-	 */
+	/** Détruit {@code min(room, count)} objets de {@code stack} et rend le reste ({@code ConveyorSink#acceptFromConveyor}). */
 	public ItemStack accept(ConnectorBlockEntity connector, ItemStack stack) {
 		int count = Math.min(room(connector), stack.getCount());
 		GridContext context = connector.gridContext();
-		Level level = connector.getLevel();
-		if (count <= 0 || context == null || level == null) {
+		if (count <= 0 || context == null || !(connector.getLevel() instanceof ServerLevel level)) {
 			return stack.copy();
 		}
 		long now = level.getGameTime();
-		int placed = spawn(connector, context, level, stack.copyWithCount(count), now);
-		if (placed <= 0) {
-			return stack.copy();
+		budget().consume(count, now);
+		if (!ejectedRecently(now)) {
+			// Reste d'une éjection finie depuis longtemps : jamais montré.
+			shownKinds.clear();
+			shownPieces = 0;
 		}
-		budget().consume(placed, now);
 		ejectedTick = now;
-		if (soundTick == NEVER || now < soundTick || now - soundTick >= SOUND_INTERVAL) {
-			soundTick = now;
-			context.playSound(connector.gridPos(), SoundEvents.DISPENSER_LAUNCH, 0.25F, 1.3F + level.getRandom().nextFloat() * 0.2F);
-		}
-		return stack.copyWithCount(stack.getCount() - placed);
+		ejectedItems += count;
+		show(connector, context, level, stack.getItem(), count, now);
+		return stack.copyWithCount(stack.getCount() - count);
 	}
 
-	/** Des objets sont-ils sortis depuis moins de {@value #RECENT_TICKS} ticks ? */
+	/** Des objets ont-ils été éjectés depuis moins de {@value #RECENT_TICKS} ticks ? */
 	public boolean ejectedRecently(long gameTime) {
 		return ejectedTick != NEVER && gameTime >= ejectedTick && gameTime - ejectedTick <= RECENT_TICKS;
 	}
 
-	/** Entités de ce connecteur encore en vie (tests, plafond). */
-	public int ownedAlive() {
-		prune();
-		return owned.size();
-	}
-
-	/** Règle pure : un objet éjecté reste protégé tant que moins de {@value #PROTECTION_TICKS} ticks ont passé depuis l'éjection. */
-	public static boolean freshlyEjected(boolean tagged, long elapsedTicks) {
-		return tagged && elapsedTicks >= 0 && elapsedTicks < PROTECTION_TICKS;
-	}
-
-	/** L'entité est-elle un objet tout juste éjecté par un connecteur (heure de jeu de son étiquette, pas son âge) ? */
-	public static boolean freshlyEjected(Entity entity) {
-		if (!(entity instanceof ItemEntity item)) {
-			return false;
-		}
-		long stamp = ejectedAt(item);
-		return stamp != NEVER && freshlyEjected(true, item.level().getGameTime() - stamp);
-	}
-
-	/**
-	 * L'objet éjecté a-t-il fait son temps ({@value #LIFETIME_TICKS} ticks depuis l'éjection, ou heure de jeu qui a reculé) ? Faux
-	 * pour un objet qui n'a pas été éjecté.
-	 */
-	public static boolean expired(ItemEntity item, long gameTime) {
-		long stamp = ejectedAt(item);
-		return stamp != NEVER && (gameTime < stamp || gameTime - stamp >= LIFETIME_TICKS);
-	}
-
-	/** Heure de jeu de l'éjection lue dans l'étiquette horodatée, ou {@link Long#MIN_VALUE} (pas éjecté, étiquette illisible). */
-	public static long ejectedAt(ItemEntity item) {
-		if (item.entityTags().isEmpty()) {
-			return NEVER;
-		}
-		for (String tag : item.entityTags()) {
-			if (tag.startsWith(STAMP_PREFIX)) {
-				try {
-					return Long.parseLong(tag.substring(STAMP_PREFIX.length()));
-				} catch (NumberFormatException ignored) {
-					return NEVER;
-				}
-			}
-		}
-		return NEVER;
+	/** Objets détruits par ce connecteur depuis son chargement (tests). */
+	public long ejectedItems() {
+		return ejectedItems;
 	}
 
 	/** Point de sortie dans le repère de la grille : au-delà de la face du port. */
@@ -267,11 +217,12 @@ public final class ConnectorEject {
 		return budget;
 	}
 
-	private void prune() {
-		owned.removeIf(Entity::isRemoved);
-	}
-
 	private Condition compute(ConnectorBlockEntity connector, Level level) {
+		waitedStorage = null;
+		long now = level.getGameTime();
+		if (armedSince == NEVER || armedSince > now) {
+			armedSince = now;
+		}
 		BlockState state = connector.getBlockState();
 		GridContext context = connector.gridContext();
 		if (connector.transferMode() != TransferMode.EJECT || !connector.isFunctional() || context == null
@@ -297,63 +248,42 @@ public final class ConnectorEject {
 		if (!exitFree(level, context.ship().orElse(null), exit)) {
 			return Condition.BLOCKED;
 		}
-		prune();
-		if (owned.size() >= CROWD_LIMIT) {
-			return Condition.CROWDED;
+		ConveyorNetwork network = context.grid().conveyorNetwork(connector.gridPos());
+		ConveyorEndpoint missing = network == null ? null : network.unavailableStorage(connector);
+		if (missing instanceof SEBlockEntity storage && !storage.isRemoved() && storage.isContentSaved()) {
+			waitedStorage = storage;
+			return Condition.STORAGE;
 		}
-		double size = 2.0 * CROWD_RADIUS;
-		if (level.getEntitiesOfClass(ItemEntity.class, AABB.ofSize(exit, size, size, size), Entity::isAlive).size() >= CROWD_LIMIT) {
-			return Condition.CROWDED;
+		if (network == null || missing != null || level instanceof ServerLevel serverLevel && UnloadedParts.ofConveyors(serverLevel, context.grid())) {
+			return Condition.UNLOADED;
 		}
-		return Condition.CLEAR;
+		return now - armedSince < ARM_TICKS ? Condition.ARMING : Condition.CLEAR;
 	}
 
-	/** Crée les entités (fusion d'abord dans celles du tick) ; rend le nombre d'objets effectivement sortis. */
-	private int spawn(ConnectorBlockEntity connector, GridContext context, Level level, ItemStack stack, long now) {
-		if (freshTick != now) {
-			fresh.clear();
-			freshTick = now;
+	/**
+	 * Son et animation d'une éjection : les objets d'un même intervalle de {@value #EFFECT_INTERVAL} ticks font un seul son et un seul
+	 * petit paquet (quelques sortes, quelques objets), envoyé aux seuls joueurs à portée du port, ou à portée de leur vue déportée.
+	 */
+	private void show(ConnectorBlockEntity connector, GridContext context, ServerLevel level, Item item, int count, long now) {
+		if (shownKinds.size() < ConnectorEjectPayload.MAX_KINDS && !shownKinds.contains(item)) {
+			shownKinds.add(item);
 		}
-		ItemStack rest = stack;
-		for (ItemEntity entity : fresh) {
-			if (rest.isEmpty()) {
-				break;
-			}
-			ItemStack held = entity.getItem();
-			if (entity.isRemoved() || !ItemStack.isSameItemSameComponents(held, rest)) {
-				continue;
-			}
-			int added = Math.min(rest.getCount(), held.getMaxStackSize() - held.getCount());
-			if (added > 0) {
-				entity.setItem(held.copyWithCount(held.getCount() + added));
-				rest = rest.copyWithCount(rest.getCount() - added);
+		shownPieces = Math.min(ConnectorEjectPayload.MAX_PIECES, shownPieces + count);
+		if (effectTick != NEVER && now >= effectTick && now - effectTick < EFFECT_INTERVAL) {
+			return;
+		}
+		effectTick = now;
+		SESound.CONNECTOR_EJECT.play(context, connector.gridPos());
+		int shipId = context.ship().orElse(null) instanceof ShipEntity ship ? ship.getId() : ConnectorEjectPayload.WORLD;
+		ConnectorEjectPayload payload = new ConnectorEjectPayload(shipId, connector.gridPos().immutable(), List.copyOf(shownKinds), shownPieces);
+		shownKinds.clear();
+		shownPieces = 0;
+		Vec3 at = context.toWorld(Vec3.atCenterOf(connector.gridPos()));
+		for (ServerPlayer player : level.players()) {
+			if (RemoteView.nearestDistanceSqr(at, player.position(), RemoteView.viewEyeOrNull(player)) < ConnectorEjectPayload.RANGE * ConnectorEjectPayload.RANGE
+				&& ServerPlayNetworking.canSend(player, ConnectorEjectPayload.TYPE)) {
+				ServerPlayNetworking.send(player, payload);
 			}
 		}
-		if (rest.isEmpty()) {
-			return stack.getCount();
-		}
-		Direction port = SEBlock.facing(connector.getBlockState());
-		Vec3 gridPoint = exitPoint(connector.gridPos(), port);
-		Vec3 world = context.toWorld(gridPoint);
-		Vec3 forward = context.toWorldDir(port.getUnitVec3()).scale(EXIT_SPEED);
-		Vec3 carried = WeaponGeometry.pointVelocity(context, gridPoint).scale(ShipPhysics.TICK_SECONDS);
-		RandomSource random = level.getRandom();
-		while (!rest.isEmpty()) {
-			int part = Math.min(rest.getCount(), rest.getMaxStackSize());
-			Vec3 velocity = carried.add(forward).add(random.triangle(0.0, SPREAD), random.triangle(0.0, SPREAD), random.triangle(0.0, SPREAD));
-			ItemEntity entity = new ItemEntity(level, world.x, world.y - ITEM_HALF_HEIGHT, world.z, rest.copyWithCount(part), velocity.x,
-				velocity.y, velocity.z);
-			entity.setPickUpDelay(PICKUP_DELAY);
-			entity.addTag(TAG);
-			entity.addTag(STAMP_PREFIX + now);
-			if (!level.addFreshEntity(entity)) {
-				// Refusée par le niveau : ces objets restent au réseau.
-				break;
-			}
-			fresh.add(entity);
-			owned.add(entity);
-			rest = rest.copyWithCount(rest.getCount() - part);
-		}
-		return stack.getCount() - rest.getCount();
 	}
 }

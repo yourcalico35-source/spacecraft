@@ -19,7 +19,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * Trieur de convoyeurs (fiche 10), bloc à empreinte d'une case, 24 orientations : fait passer de son arrière (sud du modèle) vers son
- * avant (nord du modèle, {@link #front}) les objets de sa liste blanche ({@link ConveyorSorterBlockEntity}). C'est une
+ * avant (nord du modèle, {@link #front}) les objets que permet son filtre ({@link ConveyorSorterBlockEntity}). C'est une
  * <b>frontière</b> de réseau ({@link #isConveyorBoundary}) : relié à ses deux voisins (les tubes y prennent un bras), il n'appartient
  * à aucun réseau, si bien que ses deux côtés sont deux réseaux distincts (ni objet hors filtre, ni gaz, ni tirage d'une machine ne
  * traversent, sauf la demande d'une file de fabrication, {@link com.spacecraft.grid.conveyor.ConveyorGate} ; l'énergie, par grille,

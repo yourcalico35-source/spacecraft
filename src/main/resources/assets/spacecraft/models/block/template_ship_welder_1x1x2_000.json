@@ -1,0 +1,2031 @@
+{
+	"__comment": "Gabarit de la case 000 de ship_welder_1x1x2, découpé par tools/multicell_models.py split depuis tools/maquettes/ship_welder_1x1x2.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "torche, poignée 1 [000]",
+			"from": [
+				6.1774,
+				3.6,
+				15.99
+			],
+			"to": [
+				9.8226,
+				12.4,
+				16
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						6.1774,
+						15.99,
+						9.8226,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						6.1774,
+						0,
+						9.8226,
+						0.01
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "torche, poignée 2 [15.99] [000]",
+			"from": [
+				6.1774,
+				3.6,
+				15.99
+			],
+			"to": [
+				9.8226,
+				12.4,
+				16
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					17.045
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						6.1774,
+						15.99,
+						9.8226,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						6.1774,
+						0,
+						9.8226,
+						0.01
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "torche, poignée 3 [15.99] [000]",
+			"from": [
+				6.1774,
+				3.6,
+				15.99
+			],
+			"to": [
+				9.8226,
+				12.4,
+				16
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					17.045
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						6.1774,
+						15.99,
+						9.8226,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						6.1774,
+						0,
+						9.8226,
+						0.01
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "torche, poignée 4 [15.99] [000]",
+			"from": [
+				6.1774,
+				3.6,
+				15.99
+			],
+			"to": [
+				9.8226,
+				12.4,
+				16
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					17.045
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						6.1774,
+						15.99,
+						9.8226,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						6.1774,
+						0,
+						9.8226,
+						0.01
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "torche, corps 1 [000]",
+			"from": [
+				6.1774,
+				3.6,
+				8.59
+			],
+			"to": [
+				9.8226,
+				12.4,
+				15.99
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.6452,
+						7.4
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						3.6452,
+						7.4
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, corps 2 [000]",
+			"from": [
+				6.1774,
+				3.6,
+				8.59
+			],
+			"to": [
+				9.8226,
+				12.4,
+				15.99
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					12.29
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.6452,
+						7.4
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						3.6452,
+						7.4
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, corps 3 [000]",
+			"from": [
+				6.1774,
+				3.6,
+				8.59
+			],
+			"to": [
+				9.8226,
+				12.4,
+				15.99
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					12.29
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.6452,
+						7.4
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						3.6452,
+						7.4
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, corps 4 [000]",
+			"from": [
+				6.1774,
+				3.6,
+				8.59
+			],
+			"to": [
+				9.8226,
+				12.4,
+				15.99
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					12.29
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.6452,
+						7.4
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						3.6452,
+						7.4
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, bague 1 [000]",
+			"from": [
+				5.9289,
+				3,
+				7
+			],
+			"to": [
+				10.0711,
+				13,
+				8.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						11.6789,
+						5.75,
+						15.8211,
+						15.75
+					],
+					"texture": "#torch"
+				},
+				"south": {
+					"uv": [
+						11.6789,
+						5.75,
+						15.8211,
+						15.75
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						0,
+						9.5,
+						4.1422,
+						11.1
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						0,
+						9.5,
+						4.1422,
+						11.1
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, bague 2 [000]",
+			"from": [
+				5.9289,
+				3,
+				7
+			],
+			"to": [
+				10.0711,
+				13,
+				8.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					7.8
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						11.6789,
+						5.75,
+						15.8211,
+						15.75
+					],
+					"texture": "#torch"
+				},
+				"south": {
+					"uv": [
+						11.6789,
+						5.75,
+						15.8211,
+						15.75
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						0,
+						9.5,
+						4.1422,
+						11.1
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						0,
+						9.5,
+						4.1422,
+						11.1
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, bague 3 [000]",
+			"from": [
+				5.9289,
+				3,
+				7
+			],
+			"to": [
+				10.0711,
+				13,
+				8.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					7.8
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						11.6789,
+						5.75,
+						15.8211,
+						15.75
+					],
+					"texture": "#torch"
+				},
+				"south": {
+					"uv": [
+						11.6789,
+						5.75,
+						15.8211,
+						15.75
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						0,
+						9.5,
+						4.1422,
+						11.1
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						0,
+						9.5,
+						4.1422,
+						11.1
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, bague 4 [000]",
+			"from": [
+				5.9289,
+				3,
+				7
+			],
+			"to": [
+				10.0711,
+				13,
+				8.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					7.8
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						11.6789,
+						5.75,
+						15.8211,
+						15.75
+					],
+					"texture": "#torch"
+				},
+				"south": {
+					"uv": [
+						11.6789,
+						5.75,
+						15.8211,
+						15.75
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						0,
+						9.5,
+						4.1422,
+						11.1
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						0,
+						9.5,
+						4.1422,
+						11.1
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, col 1 [000]",
+			"from": [
+				6.1774,
+				3.6,
+				5.6
+			],
+			"to": [
+				9.8226,
+				12.4,
+				7
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.6774,
+						5.35,
+						8.3226,
+						14.15
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						6.1774,
+						5.6,
+						9.8226,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						6.1774,
+						9,
+						9.8226,
+						10.4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "torche, col 2 [000]",
+			"from": [
+				6.1774,
+				3.6,
+				5.6
+			],
+			"to": [
+				9.8226,
+				12.4,
+				7
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					6.3
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.6774,
+						5.35,
+						8.3226,
+						14.15
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						6.1774,
+						5.6,
+						9.8226,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						6.1774,
+						9,
+						9.8226,
+						10.4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "torche, col 3 [000]",
+			"from": [
+				6.1774,
+				3.6,
+				5.6
+			],
+			"to": [
+				9.8226,
+				12.4,
+				7
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					6.3
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.6774,
+						5.35,
+						8.3226,
+						14.15
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						6.1774,
+						5.6,
+						9.8226,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						6.1774,
+						9,
+						9.8226,
+						10.4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "torche, col 4 [000]",
+			"from": [
+				6.1774,
+				3.6,
+				5.6
+			],
+			"to": [
+				9.8226,
+				12.4,
+				7
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					6.3
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.6774,
+						5.35,
+						8.3226,
+						14.15
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						6.1774,
+						5.6,
+						9.8226,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						6.1774,
+						9,
+						9.8226,
+						10.4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "torche, épaulement 1 [000]",
+			"from": [
+				6.3638,
+				4.05,
+				4.3
+			],
+			"to": [
+				9.6362,
+				11.95,
+				5.6
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						4.8638,
+						5.05,
+						8.1362,
+						12.95
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						14,
+						7.7724,
+						15.3
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						14,
+						7.7724,
+						15.3
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, épaulement 2 [000]",
+			"from": [
+				6.3638,
+				4.05,
+				4.3
+			],
+			"to": [
+				9.6362,
+				11.95,
+				5.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					4.95
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.8638,
+						5.05,
+						8.1362,
+						12.95
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						14,
+						7.7724,
+						15.3
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						14,
+						7.7724,
+						15.3
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, épaulement 3 [000]",
+			"from": [
+				6.3638,
+				4.05,
+				4.3
+			],
+			"to": [
+				9.6362,
+				11.95,
+				5.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					4.95
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.8638,
+						5.05,
+						8.1362,
+						12.95
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						14,
+						7.7724,
+						15.3
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						14,
+						7.7724,
+						15.3
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, épaulement 4 [000]",
+			"from": [
+				6.3638,
+				4.05,
+				4.3
+			],
+			"to": [
+				9.6362,
+				11.95,
+				5.6
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					4.95
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4.8638,
+						5.05,
+						8.1362,
+						12.95
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						14,
+						7.7724,
+						15.3
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						14,
+						7.7724,
+						15.3
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, buse 1 [000]",
+			"from": [
+				6.5502,
+				10.2,
+				1.2
+			],
+			"to": [
+				9.4498,
+				11.5,
+				4.32
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						2.8996,
+						13.3
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						0,
+						7.3996,
+						3.12
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						10.8996,
+						3.12
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, buse 2 [000]",
+			"from": [
+				6.5502,
+				10.2,
+				1.2
+			],
+			"to": [
+				9.4498,
+				11.5,
+				4.32
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					1.2
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						2.8996,
+						13.3
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						0,
+						7.3996,
+						3.12
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						10.8996,
+						3.12
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, buse 3 [000]",
+			"from": [
+				6.5502,
+				10.2,
+				1.2
+			],
+			"to": [
+				9.4498,
+				11.5,
+				4.32
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					1.2
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						2.8996,
+						13.3
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						0,
+						7.3996,
+						3.12
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						10.8996,
+						3.12
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, buse 4 [000]",
+			"from": [
+				6.5502,
+				10.2,
+				1.2
+			],
+			"to": [
+				9.4498,
+				11.5,
+				4.32
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					1.2
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						2.8996,
+						13.3
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						0,
+						7.3996,
+						3.12
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						10.8996,
+						3.12
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, buse 5 [000]",
+			"from": [
+				6.5502,
+				10.2,
+				1.2
+			],
+			"to": [
+				9.4498,
+				11.5,
+				4.32
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					1.2
+				],
+				"axis": "z",
+				"angle": 180
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						2.8996,
+						13.3
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						0,
+						7.3996,
+						3.12
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						10.8996,
+						3.12
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, buse 6 [000]",
+			"from": [
+				6.5502,
+				10.2,
+				1.2
+			],
+			"to": [
+				9.4498,
+				11.5,
+				4.32
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					1.2
+				],
+				"axis": "z",
+				"angle": 225
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						2.8996,
+						13.3
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						0,
+						7.3996,
+						3.12
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						10.8996,
+						3.12
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, buse 7 [000]",
+			"from": [
+				6.5502,
+				10.2,
+				1.2
+			],
+			"to": [
+				9.4498,
+				11.5,
+				4.32
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					1.2
+				],
+				"axis": "z",
+				"angle": 270
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						2.8996,
+						13.3
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						0,
+						7.3996,
+						3.12
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						10.8996,
+						3.12
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, buse 8 [000]",
+			"from": [
+				6.5502,
+				10.2,
+				1.2
+			],
+			"to": [
+				9.4498,
+				11.5,
+				4.32
+			],
+			"rotation": {
+				"origin": [
+					8,
+					8,
+					1.2
+				],
+				"axis": "z",
+				"angle": 315
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						2.8996,
+						13.3
+					],
+					"texture": "#torch"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						0,
+						7.3996,
+						3.12
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						8,
+						0,
+						10.8996,
+						3.12
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "torche, fond de buse [000]",
+			"from": [
+				5.6,
+				5.6,
+				4.2
+			],
+			"to": [
+				10.4,
+				10.4,
+				4.31
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5.6,
+						5.6,
+						10.4,
+						10.4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "torche, porte-électrode [000]",
+			"from": [
+				6.9,
+				6.9,
+				2.4
+			],
+			"to": [
+				9.1,
+				9.1,
+				4.22
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6.9,
+						6.9,
+						9.1,
+						9.1
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						11.78,
+						6.9,
+						13.6,
+						9.1
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						2.4,
+						6.9,
+						4.22,
+						9.1
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						6.9,
+						2.4,
+						9.1,
+						4.22
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						6.9,
+						11.78,
+						9.1,
+						13.6
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "torche, électrode [000]",
+			"from": [
+				7.3,
+				7.3,
+				0.3
+			],
+			"to": [
+				8.7,
+				8.7,
+				2.45
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						14,
+						0,
+						15.4,
+						1.4
+					],
+					"texture": "#torch"
+				},
+				"east": {
+					"uv": [
+						12,
+						0,
+						13.4,
+						2.15
+					],
+					"texture": "#torch",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						12,
+						0,
+						13.4,
+						2.15
+					],
+					"texture": "#torch",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						12,
+						0,
+						13.4,
+						2.15
+					],
+					"texture": "#torch"
+				},
+				"down": {
+					"uv": [
+						12,
+						0,
+						13.4,
+						2.15
+					],
+					"texture": "#torch",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "bouteille, oxygène 1 [000]",
+			"from": [
+				13.5372,
+				6.4,
+				11.5
+			],
+			"to": [
+				14.8628,
+				9.6,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						5.0872,
+						0.15,
+						6.4128,
+						3.35
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.3256,
+						4.5
+					],
+					"texture": "#bottle"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1.3256,
+						4.5
+					],
+					"texture": "#bottle",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "bouteille, oxygène 2 [11.5] [000]",
+			"from": [
+				13.5372,
+				6.4,
+				11.5
+			],
+			"to": [
+				14.8628,
+				9.6,
+				16
+			],
+			"rotation": {
+				"origin": [
+					14.2,
+					8,
+					14.8
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						5.0872,
+						0.15,
+						6.4128,
+						3.35
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.3256,
+						4.5
+					],
+					"texture": "#bottle"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1.3256,
+						4.5
+					],
+					"texture": "#bottle",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "bouteille, oxygène 3 [11.5] [000]",
+			"from": [
+				13.5372,
+				6.4,
+				11.5
+			],
+			"to": [
+				14.8628,
+				9.6,
+				16
+			],
+			"rotation": {
+				"origin": [
+					14.2,
+					8,
+					14.8
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						5.0872,
+						0.15,
+						6.4128,
+						3.35
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.3256,
+						4.5
+					],
+					"texture": "#bottle"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1.3256,
+						4.5
+					],
+					"texture": "#bottle",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "bouteille, oxygène 4 [11.5] [000]",
+			"from": [
+				13.5372,
+				6.4,
+				11.5
+			],
+			"to": [
+				14.8628,
+				9.6,
+				16
+			],
+			"rotation": {
+				"origin": [
+					14.2,
+					8,
+					14.8
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						5.0872,
+						0.15,
+						6.4128,
+						3.35
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						1.3256,
+						4.5
+					],
+					"texture": "#bottle"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						1.3256,
+						4.5
+					],
+					"texture": "#bottle",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "robinet, oxygène [000]",
+			"from": [
+				13.5,
+				7.3,
+				10.4
+			],
+			"to": [
+				14.9,
+				8.7,
+				11.55
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.1,
+						7.3,
+						2.5,
+						8.7
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						4.45,
+						7.3,
+						5.6,
+						8.7
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						10.4,
+						7.3,
+						11.55,
+						8.7
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13.5,
+						10.4,
+						14.9,
+						11.55
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						13.5,
+						4.45,
+						14.9,
+						5.6
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "bouteille, gaz 1 [000]",
+			"from": [
+				1.1372,
+				6.4,
+				11.5
+			],
+			"to": [
+				2.4628,
+				9.6,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9.0872,
+						0.15,
+						10.4128,
+						3.35
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						2,
+						0,
+						3.3256,
+						4.5
+					],
+					"texture": "#bottle"
+				},
+				"down": {
+					"uv": [
+						2,
+						0,
+						3.3256,
+						4.5
+					],
+					"texture": "#bottle",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "bouteille, gaz 2 [11.5] [000]",
+			"from": [
+				1.1372,
+				6.4,
+				11.5
+			],
+			"to": [
+				2.4628,
+				9.6,
+				16
+			],
+			"rotation": {
+				"origin": [
+					1.8,
+					8,
+					14.8
+				],
+				"axis": "z",
+				"angle": 45
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9.0872,
+						0.15,
+						10.4128,
+						3.35
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						2,
+						0,
+						3.3256,
+						4.5
+					],
+					"texture": "#bottle"
+				},
+				"down": {
+					"uv": [
+						2,
+						0,
+						3.3256,
+						4.5
+					],
+					"texture": "#bottle",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "bouteille, gaz 3 [11.5] [000]",
+			"from": [
+				1.1372,
+				6.4,
+				11.5
+			],
+			"to": [
+				2.4628,
+				9.6,
+				16
+			],
+			"rotation": {
+				"origin": [
+					1.8,
+					8,
+					14.8
+				],
+				"axis": "z",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9.0872,
+						0.15,
+						10.4128,
+						3.35
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						2,
+						0,
+						3.3256,
+						4.5
+					],
+					"texture": "#bottle"
+				},
+				"down": {
+					"uv": [
+						2,
+						0,
+						3.3256,
+						4.5
+					],
+					"texture": "#bottle",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "bouteille, gaz 4 [11.5] [000]",
+			"from": [
+				1.1372,
+				6.4,
+				11.5
+			],
+			"to": [
+				2.4628,
+				9.6,
+				16
+			],
+			"rotation": {
+				"origin": [
+					1.8,
+					8,
+					14.8
+				],
+				"axis": "z",
+				"angle": 135
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9.0872,
+						0.15,
+						10.4128,
+						3.35
+					],
+					"texture": "#bottle"
+				},
+				"up": {
+					"uv": [
+						2,
+						0,
+						3.3256,
+						4.5
+					],
+					"texture": "#bottle"
+				},
+				"down": {
+					"uv": [
+						2,
+						0,
+						3.3256,
+						4.5
+					],
+					"texture": "#bottle",
+					"rotation": 180
+				}
+			}
+		},
+		{
+			"name": "robinet, gaz [000]",
+			"from": [
+				1.1,
+				7.3,
+				10.4
+			],
+			"to": [
+				2.5,
+				8.7,
+				11.55
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						13.5,
+						7.3,
+						14.9,
+						8.7
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						4.45,
+						7.3,
+						5.6,
+						8.7
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						10.4,
+						7.3,
+						11.55,
+						8.7
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						1.1,
+						10.4,
+						2.5,
+						11.55
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						1.1,
+						4.45,
+						2.5,
+						5.6
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		}
+	]
+}

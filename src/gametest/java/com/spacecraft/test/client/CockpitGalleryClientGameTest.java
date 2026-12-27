@@ -5,7 +5,6 @@ import static com.spacecraft.test.client.MultiCellClientGameTest.pos;
 import com.mojang.authlib.GameProfile;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.ship.ClientSeat;
-import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.content.block.armor.shape.ShapeOrientation;
 import com.spacecraft.content.block.multicell.Footprint;
 import com.spacecraft.content.block.multicell.FootprintEntityBlock;
@@ -31,7 +30,6 @@ import net.minecraft.client.renderer.block.BlockStateModelSet;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.server.MinecraftServer;
@@ -46,7 +44,6 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -55,9 +52,9 @@ import net.minecraft.world.phys.Vec3;
  * (debout et nez en haut, paliers complet, partiel et endommagé) :
  * <ul>
  *   <li>des quads sur chaque case, aucune texture manquante ;</li>
- *   <li>vitrage : chaque quad {@code cockpit_canopy} en couche {@code TRANSLUCENT} (en découpe au palier partiel si sa fenêtre
- *       d'uv tombe dans un trou), tous les autres en {@code SOLID} au palier complet et jamais en translucide (GUIDE_STYLE §6.5) ;</li>
- *   <li>lueurs : feux du nez (case (0,0,0), émission 8) et écran du pupitre (case (0,1,0), émission 10) aux paliers complet et
+ *   <li>vitrage : chaque quad {@code cockpit_verriere} en couche {@code TRANSLUCENT} (en découpe au palier partiel si sa fenêtre
+ *       d'uv tombe dans un trou ; une seule fenêtre du nez y tombe en entier sur un montant opaque), tous les autres en {@code SOLID} au palier complet et jamais en translucide (GUIDE_STYLE §6.5) ;</li>
+ *   <li>lueurs : feux du nez (case (0,0,0), émission 13) et écran du pupitre (case (0,1,0), émission 10) aux paliers complet et
  *       endommagé, rien d'émissif ailleurs ni au palier partiel.</li>
  * </ul>
  * Puis, en jeu : vues de 3/4 avant et arrière et de flanc avec un mannequin, un pilote assis vu de l'extérieur (second joueur fictif),
@@ -132,6 +129,7 @@ public class CockpitGalleryClientGameTest implements FabricClientGameTest {
 		int screen = footprint.part(0, 1, 0);
 		int canopy = 0;
 		int quads = 0;
+		int opaqueGlass = 0;
 		for (ShapeOrientation orientation : new ShapeOrientation[] {UP, ShapeOrientation.UP_SOUTH}) {
 			BlockState main = cockpit().mainState(orientation);
 			for (int part = 0; part < footprint.parts(); part++) {
@@ -140,18 +138,20 @@ public class CockpitGalleryClientGameTest implements FabricClientGameTest {
 					List<BakedQuad> cell = ProvisionalModels.quads(models.get(state));
 					String where = orientation.getSerializedName() + " case " + part + " " + stage;
 					ThrusterGallery.check(!cell.isEmpty(), where + " : modèle vide");
-					int expected = stage == BuildStage.PARTIAL ? 0 : part == lights ? 8 : part == screen ? 10 : 0;
+					int expected = stage == BuildStage.PARTIAL ? 0 : part == lights ? 13 : part == screen ? 10 : 0;
 					int glowing = 0;
 					for (BakedQuad quad : cell) {
 						BakedQuad.MaterialInfo material = quad.materialInfo();
 						String sprite = material.sprite().contents().name().getPath();
 						ThrusterGallery.check(!sprite.contains("missingno"), where + " : texture manquante");
-						boolean glass = sprite.startsWith("block/cockpit_canopy");
+						boolean glass = sprite.startsWith("block/cockpit_verriere");
 						ChunkSectionLayer layer = material.layer();
 						// Palier partiel : une fenêtre d'uv tombée dans un trou de la texture passe en découpe (CUTOUT) ; jamais de
-						// translucide hors du verre, jamais de verre opaque.
-						boolean right = glass ? layer == ChunkSectionLayer.TRANSLUCENT || stage == BuildStage.PARTIAL && layer == ChunkSectionLayer.CUTOUT
-							: stage == BuildStage.COMPLETE ? layer == ChunkSectionLayer.SOLID : layer != ChunkSectionLayer.TRANSLUCENT;
+						// translucide hors du verre. Verre opaque : la seule fenêtre du nez (3 × 0,9 px) qui ne montre qu'un montant.
+						boolean strut = glass && stage == BuildStage.PARTIAL && part == lights && layer == ChunkSectionLayer.SOLID;
+						opaqueGlass += strut ? 1 : 0;
+						boolean right = strut || (glass ? layer == ChunkSectionLayer.TRANSLUCENT || stage == BuildStage.PARTIAL && layer == ChunkSectionLayer.CUTOUT
+							: stage == BuildStage.COMPLETE ? layer == ChunkSectionLayer.SOLID : layer != ChunkSectionLayer.TRANSLUCENT);
 						ThrusterGallery.check(right, where + " : " + sprite + " en couche " + layer);
 						if (material.lightEmission() > 0) {
 							ThrusterGallery.check(material.lightEmission() == expected && !material.shade(), where + " : " + sprite
@@ -169,6 +169,7 @@ public class CockpitGalleryClientGameTest implements FabricClientGameTest {
 			}
 		}
 		ThrusterGallery.check(canopy > 0, "aucun quad de vitrage");
+		ThrusterGallery.check(opaqueGlass == 2, opaqueGlass + " fenêtres de vitrage opaques au palier partiel, attendu une par orientation");
 		SpaceCraft.LOGGER.info("[GalerieCockpit] modèles cuits : {} quads sur 2 orientations × 6 cases × 3 paliers, dont {} de vitrage translucide",
 			quads, canopy);
 	}
@@ -314,16 +315,14 @@ public class CockpitGalleryClientGameTest implements FabricClientGameTest {
 		}
 	}
 
-	/** Clic droit validé côté serveur sur le siège {@code seat} : le joueur s'assoit ; échec sinon. */
+	/** Le joueur s'assoit au siège {@code seat} depuis n'importe où (la vue du siège n'est pas vérifiée : {@code ShipReachGameTests}) ; échec sinon. */
 	static void sit(ServerLevel level, ServerPlayer player, BlockPos seat) {
 		// Accroupi (Maj laissée enfoncée par un test précédent de la suite), le clic ouvrirait les réglages au lieu d'asseoir.
 		player.setShiftKeyDown(false);
-		BlockState state = level.getBlockState(seat);
-		InteractionResult result = ((SEBlock) state.getBlock()).useInGrid(StaticGridManager.get(level).contextAt(seat), state, seat, player,
-			new BlockHitResult(Vec3.atCenterOf(seat), Direction.UP, seat, false));
+		InteractionResult result = WorldSeats.trySeat(player, StaticGridManager.get(level).contextAt(seat), seat);
 		if (!(player.getVehicle() instanceof WorldSeatEntity)) {
 			throw new AssertionError(player.getGameProfile().name() + " n'est pas assis : " + result + ", monture " + player.getVehicle()
-				+ ", accroupi " + player.isShiftKeyDown() + ", mode " + player.gameMode.getGameModeForPlayer() + ", siège " + state);
+				+ ", accroupi " + player.isShiftKeyDown() + ", mode " + player.gameMode.getGameModeForPlayer() + ", siège " + level.getBlockState(seat));
 		}
 	}
 

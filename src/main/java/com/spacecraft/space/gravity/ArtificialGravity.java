@@ -12,8 +12,8 @@ import org.joml.Vector3dc;
  * Gravité artificielle des générateurs (P6B_DESIGN §6) : calculs purs, communs au client et au serveur.
  * <ul>
  *   <li><b>Générateur du monde</b> (station) : seule la composante verticale compte ({@link #verticalSum}), ajoutée au facteur
- *       naturel, total ≥ 0 ({@link #entityFactor}) : un générateur couché n'agit pas, un générateur retourné réduit la gravité sans
- *       l'inverser.</li>
+ *       naturel, total ≥ 0 ({@link #entityFactor}) : un générateur couché n'agit pas, un générateur penché n'agit que pour sa part vers le
+ *       bas, un générateur retourné réduit la gravité sans l'inverser.</li>
  *   <li><b>Générateur d'un vaisseau</b> : vecteur dans le repère local de ce vaisseau ({@link #addLocalSum}), qui agit sur tout ce que
  *       contient sa boîte, à bord ou non.</li>
  * </ul>
@@ -35,13 +35,9 @@ public final class ArtificialGravity {
 		return naturalAttenuation ? Mth.clamp(1.0 - 2.0 * natural, 0.0, 1.0) : 1.0;
 	}
 
-	/** Composante verticale (vers le bas, en g) d'un champ : sa force s'il tire vers le bas, son opposé vers le haut. */
+	/** Composante verticale (vers le bas, en g) d'un champ : sa force s'il tire droit vers le bas, son opposé vers le haut. */
 	public static double vertical(GravityFieldSpec spec) {
-		return switch (spec.down()) {
-			case DOWN -> spec.strength();
-			case UP -> -spec.strength();
-			default -> 0.0;
-		};
+		return spec.strength() * spec.pull().downShare();
 	}
 
 	/** Somme des composantes verticales des champs actifs qui contiennent le point, bornée à [−1, 1]. */
@@ -67,7 +63,7 @@ public final class ArtificialGravity {
 
 	/**
 	 * Ajoute à {@code out} la somme vectorielle (en g, repère de la grille) des champs actifs qui contiennent le point :
-	 * {@code force × bas}, norme bornée à {@link #MAX_TOTAL} pour cette grille. Faux, {@code out} inchangé, hors de tout champ. Sans
+	 * {@code force × attraction}, norme bornée à {@link #MAX_TOTAL} pour cette grille. Faux, {@code out} inchangé, hors de tout champ. Sans
 	 * allocation : lu pour chaque entité à chaque tick.
 	 */
 	public static boolean addLocalSum(List<GravityFieldSpec> specs, double x, double y, double z, Vector3d out) {
@@ -79,9 +75,10 @@ public final class ArtificialGravity {
 			GravityFieldSpec spec = specs.get(i);
 			if (spec.active() && spec.contains(x, y, z)) {
 				any = true;
-				gx += spec.strength() * spec.down().getStepX();
-				gy += spec.strength() * spec.down().getStepY();
-				gz += spec.strength() * spec.down().getStepZ();
+				Vec3 pull = spec.pull().vector();
+				gx += spec.strength() * pull.x;
+				gy += spec.strength() * pull.y;
+				gz += spec.strength() * pull.z;
 			}
 		}
 		if (!any) {

@@ -10,9 +10,12 @@ import com.spacecraft.ship.physics.world.SimBody;
 import com.spacecraft.ship.wheel.WheelService;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.Predicate;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
@@ -43,6 +46,13 @@ public final class ShipDockState {
 	public static final String NBT_KEY = "dock";
 	private static final String LINKS_KEY = "links";
 
+	/** Nature et case d'un lien. */
+	private record Place(DockLink.Kind kind, BlockPos pos) {
+		static Place of(DockLink link) {
+			return new Place(link.kind(), link.selfPos());
+		}
+	}
+
 	/** Physique d'un vaisseau pour le tick, selon son groupe. */
 	public enum PhysicsMode {
 		/** Sa propre physique (vaisseau seul), ou celle de son groupe s'il en est le membre-repère. */
@@ -54,6 +64,11 @@ public final class ShipDockState {
 	}
 
 	private final List<DockLink> links = new ArrayList<>();
+	/**
+	 * Premier lien de la liste pour chaque nature et chaque case ({@link #linkAt}), tenu à jour avec elle : cherché pour chaque lien à chaque
+	 * tick, un parcours de la liste coûtait le carré de leur nombre (audit de sécurité de la 0.3.0).
+	 */
+	private final Map<Place, DockLink> byPlace = new HashMap<>();
 	/** NBT {@code dock} d'un format inconnu, réécrit tel quel ; null sinon. */
 	private @Nullable Tag unknownRaw;
 	/** Groupe courant (transitoire, posé par {@link DockingService}) ; null : hors groupe. */
@@ -127,18 +142,40 @@ public final class ShipDockState {
 	}
 
 	/** Lien porté au bloc local {@code selfPos} de cette nature, ou null. */
-	public @Nullable DockLink linkAt(DockLink.Kind kind, net.minecraft.core.BlockPos selfPos) {
-		for (DockLink link : links) {
-			if (link.kind() == kind && link.selfPos().equals(selfPos)) {
-				return link;
+	public @Nullable DockLink linkAt(DockLink.Kind kind, BlockPos selfPos) {
+		return byPlace.get(new Place(kind, selfPos));
+	}
+
+	/** Lien réciproque de {@code link} (porté par le vaisseau {@code self}) parmi ceux de ce vaisseau, ou null. */
+	@Nullable DockLink reciprocalOf(DockLink link, Endpoint self) {
+		DockLink there = linkAt(link.kind(), link.otherPos());
+		if (there == null || link.isReciprocal(there, self)) {
+			return there;
+		}
+		if (byPlace.size() != links.size()) {
+			// Sauvegarde qui déclare plusieurs liens pour une même case : le bon peut être derrière le premier.
+			for (DockLink candidate : links) {
+				if (link.isReciprocal(candidate, self)) {
+					return candidate;
+				}
 			}
 		}
 		return null;
 	}
 
+	/** Refait {@link #byPlace} : le premier lien d'une case l'emporte. */
+	private void index() {
+		byPlace.clear();
+		for (DockLink link : links) {
+			byPlace.putIfAbsent(Place.of(link), link);
+		}
+	}
+
 	/** Ajoute un lien (un lien de même nature au même bloc est remplacé). */
 	public void addLink(DockLink link) {
-		links.removeIf(existing -> existing.kind() == link.kind() && existing.selfPos().equals(link.selfPos()));
+		if (byPlace.put(Place.of(link), link) != null) {
+			links.removeIf(existing -> existing.kind() == link.kind() && existing.selfPos().equals(link.selfPos()));
+		}
 		links.add(link);
 		version++;
 	}
@@ -153,6 +190,12 @@ public final class ShipDockState {
 			}
 			return false;
 		});
+		for (DockLink link : removed) {
+			byPlace.remove(Place.of(link), link);
+		}
+		if (byPlace.size() != links.size()) {
+			index();
+		}
 		if (!removed.isEmpty()) {
 			version++;
 		}
@@ -182,6 +225,7 @@ public final class ShipDockState {
 			}
 		}
 		if (count > 0) {
+			index();
 			version++;
 		}
 		return count;
@@ -310,6 +354,7 @@ public final class ShipDockState {
 	/** Relit la clé {@value #NBT_KEY} (absente : aucun lien). Le groupe sera recomposé en phase d'amarrage. */
 	public void load(ValueInput input) {
 		links.clear();
+		byPlace.clear();
 		unknownRaw = null;
 		cluster = null;
 		version++;
@@ -326,6 +371,7 @@ public final class ShipDockState {
 			DockLink.CODEC.parse(NbtOps.INSTANCE, entry).resultOrPartial(error ->
 				SpaceCraft.LOGGER.warn("Lien d'amarrage illisible écarté ({}) : {}", error, entry)).ifPresent(links::add);
 		}
+		index();
 	}
 
 	/** Écrit la clé {@value #NBT_KEY} s'il y a des liens (ou un NBT inconnu gardé tel quel). */

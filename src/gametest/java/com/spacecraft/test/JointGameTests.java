@@ -61,6 +61,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.locks.LockSupport;
+import java.util.function.BooleanSupplier;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -512,8 +514,12 @@ public class JointGameTests {
 		double[] worst = {0.0};
 		Vector3d[] start = new Vector3d[1];
 		int[] frozen = {0};
+		int[] lost = {0};
+		int[] lived = {0};
+		// Au front de chargement, le vol dure jusqu'à ce qu'il soit atteint (gel) : la génération peut suivre le vaisseau un moment.
+		BooleanSupplier flown = () -> ticks[0] >= duration && (!expectFreeze || frozen[0] > 0);
 		helper.onEachTick(() -> {
-			if (ticks[0] >= duration) {
+			if (flown.getAsBoolean()) {
 				return;
 			}
 			for (JointBaseBlockEntity base : bases) {
@@ -538,11 +544,23 @@ public class JointGameTests {
 				ship.dock().cluster().frame().setVelocity(velocity);
 				start[0] = new Vector3d(ship.getTransform().position());
 				ticks[0] = 0;
+				lived[0] = ship.tickCount;
 				return;
 			}
-			ticks[0]++;
-			if (ship.isFrozen()) {
-				frozen[0]++;
+			if (expectFreeze && ship.tickCount == lived[0]) {
+				// Entré dans un chunk pas encore simulé, le vaisseau n'est pas tické (ShipChunkTicket) : ce tick n'est pas du vol. Il dure
+				// alors autant qu'en jeu : le serveur de test les enchaîne en une milliseconde, tout le vol passait avant le chargement. Vitesse
+				// réaffirmée telle quelle : ces ticks ne comptent pas non plus dans le délai d'un vaisseau inoccupé.
+				lost[0]++;
+				ShipEntity frame = ship.dock().cluster().frame();
+				frame.setVelocity(new Vector3d(frame.getVelocity()));
+				LockSupport.parkNanos(50_000_000L);
+			} else {
+				lived[0] = ship.tickCount;
+				ticks[0]++;
+				if (ship.isFrozen()) {
+					frozen[0]++;
+				}
 			}
 			// Vol libre : aucun contact avec le monde à aucun sous-pas, sur le corps du groupe (celui de son repère). Échec immédiat,
 			// vaisseaux retirés, comme pour une tête décrochée.
@@ -559,7 +577,7 @@ public class JointGameTests {
 			}
 		});
 		helper.succeedWhen(() -> {
-			helper.assertTrue(ticks[0] >= duration, "ticks : " + ticks[0]);
+			helper.assertTrue(ticks[0] >= duration, "ticks : " + ticks[0] + ", sans simulation : " + lost[0]);
 			// Le front de chargement doit avoir été atteint (gel), sinon le test ne vérifie rien.
 			helper.assertTrue(!expectFreeze || frozen[0] > 0, "front de chargement jamais atteint (aucun tick gelé)");
 			helper.assertTrue(!ship.isRemoved(), "vaisseau de la base présent");
@@ -570,10 +588,10 @@ public class JointGameTests {
 			}
 			double tolerance = 1.0e-6;
 			helper.assertTrue(worst[0] < tolerance, "têtes à leur pose : écart " + worst[0]);
-			double flown = ship.getTransform().position().distance(start[0]);
-			helper.assertTrue(flown > minFlown, "le groupe a volé : " + flown + " blocs, v = " + ship.getVelocity());
-			SpaceCraft.LOGGER.info(String.format(Locale.ROOT, "[Joint] vol rapide à %.0f m/s : %.1f blocs, %d tick(s) gelé(s), écart maximal %.3e bloc",
-				speed, flown, frozen[0], worst[0]));
+			double distance = ship.getTransform().position().distance(start[0]);
+			helper.assertTrue(distance > minFlown, "le groupe a volé : " + distance + " blocs, v = " + ship.getVelocity());
+			SpaceCraft.LOGGER.info(String.format(Locale.ROOT, "[Joint] vol rapide à %.0f m/s : %.1f blocs, %d tick(s), dont %d gelé(s), %d tick(s) sans simulation, "
+				+ "écart maximal %.3e bloc", speed, distance, ticks[0], frozen[0], lost[0], worst[0]));
 			for (JointBaseBlockEntity base : bases) {
 				JointTests.discardHead(helper, base);
 			}
@@ -588,7 +606,8 @@ public class JointGameTests {
 	 * 150 ticks : au-delà de 200 ticks sans activité, un vaisseau inoccupé rend ses chunks (comportement voulu). Vol à 200
 	 * blocs au-dessus de la zone de test : il ne traverse pas les vaisseaux des tests voisins de la grille. Lot seul
 	 * ({@value #FAST_FLIGHT}) : au milieu de 49 autres tests, ticks plus lents et chunks voisins déjà chargés, la génération
-	 * suivait parfois le vaisseau sans qu'il atteigne jamais le front (suite complète du 2026-12-16).
+	 * suivait parfois le vaisseau sans qu'il atteigne jamais le front (suite complète du 2026-12-16). Durée comptée en ticks du
+	 * vaisseau : arrêté faute de chunk simulé, il ne volait plus et le test finissait sans un seul gel (suite du 2026-12-24).
 	 */
 	@GameTest(environment = FAST_FLIGHT, skyAccess = true, maxTicks = 600)
 	public void fastFlightThroughUnloadedChunks(GameTestHelper helper) {

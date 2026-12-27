@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * Projecteur de plans (P9, lot 5) : bibliothèque, dépôt des plans reçus des clients, copies protégées de l'hôtel des ventes
- * (§9.9), index des projections, synchronisation des clients, propriétés du projecteur pour la logique ({@code remaining} :
+ * (§9.9), index des projections, synchronisation des clients, couches montrées, propriétés du projecteur pour la logique ({@code remaining} :
  * blocs restants, {@code conflicts} : cases occupées par un autre bloc, {@code complete} : plan achevé ; marche/arrêt communs) et
  * commandes. Appelé une fois par {@code SpaceCraft#onInitialize}, après le socle logique.
  */
@@ -24,6 +24,7 @@ public final class BlueprintBootstrap {
 		BlueprintTransfer.initialize();
 		ProjectorIndex.initialize();
 		ProjectionSync.initialize();
+		ProjectionLayersService.initialize();
 		PropertyRegistry.register(ModBlockEntities.PROJECTOR, List.of(
 			PropertyDef.number("remaining", be -> be instanceof ProjectorBlockEntity projector && projector.isProjecting()
 				? projector.report().remaining() : 0.0),

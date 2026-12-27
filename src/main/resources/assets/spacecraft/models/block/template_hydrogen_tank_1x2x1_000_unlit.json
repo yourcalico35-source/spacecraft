@@ -1,0 +1,1368 @@
+{
+	"__comment": "Gabarit sans émission de la case 000 de hydrogen_tank_1x2x1, découpé par tools/multicell_models.py split depuis tools/maquettes/hydrogen_tank_1x2x1.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "semelle [000]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				2.5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13.5,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						13.5,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						13.5,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						13.5,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "joint creux [000]",
+			"from": [
+				0.5,
+				2.5,
+				0.5
+			],
+			"to": [
+				15.5,
+				3.5,
+				15.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0.5,
+						12.5,
+						15.5,
+						13.5
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						0.5,
+						12.5,
+						15.5,
+						13.5
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0.5,
+						12.5,
+						15.5,
+						13.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0.5,
+						12.5,
+						15.5,
+						13.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "tablier [000]",
+			"from": [
+				0,
+				3.5,
+				0
+			],
+			"to": [
+				16,
+				4,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12,
+						16,
+						12.5
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						12,
+						16,
+						12.5
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						12,
+						16,
+						12.5
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						12,
+						16,
+						12.5
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "fond avant [000]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				0.5,
+				5
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						0,
+						11,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "fond arrière [000]",
+			"from": [
+				0,
+				0,
+				11
+			],
+			"to": [
+				16,
+				0.5,
+				16
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						5
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "fond ouest [000]",
+			"from": [
+				0,
+				0,
+				5
+			],
+			"to": [
+				5,
+				0.5,
+				11
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						0,
+						5,
+						5,
+						11
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "fond est [000]",
+			"from": [
+				11,
+				0,
+				5
+			],
+			"to": [
+				16,
+				0.5,
+				11
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						11,
+						5,
+						16,
+						11
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "port du dessous [000]",
+			"from": [
+				5,
+				0,
+				5
+			],
+			"to": [
+				11,
+				0.5,
+				11
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "montant avant 1 [000]",
+			"from": [
+				0,
+				4,
+				0
+			],
+			"to": [
+				3.25,
+				16,
+				3.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.75,
+						0,
+						16,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						3.25,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						12.75,
+						0,
+						16,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						3.25,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "montant avant 2 [000]",
+			"from": [
+				12.75,
+				4,
+				0
+			],
+			"to": [
+				16,
+				16,
+				3.25
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.25,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						12.75,
+						0,
+						16,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						12.75,
+						0,
+						16,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						3.25,
+						12
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "montant arrière 1 [000]",
+			"from": [
+				0,
+				4,
+				12.75
+			],
+			"to": [
+				3.25,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.75,
+						0,
+						16,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						3.25,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						3.25,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						12.75,
+						0,
+						16,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "montant arrière 2 [000]",
+			"from": [
+				12.75,
+				4,
+				12.75
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.25,
+						12
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						12.75,
+						0,
+						16,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						3.25,
+						12
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						12.75,
+						0,
+						16,
+						12
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "virole basse 1 [000]",
+			"from": [
+				6.1243,
+				4,
+				1
+			],
+			"to": [
+				9.8757,
+				16,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.7514,
+						12
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						3.7514,
+						12
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "virole basse 2 [000]",
+			"from": [
+				6.1243,
+				4,
+				1
+			],
+			"to": [
+				9.8757,
+				16,
+				15
+			],
+			"rotation": {
+				"origin": [
+					8,
+					4,
+					8
+				],
+				"axis": "y",
+				"angle": 30
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						7.7514,
+						12
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						7.7514,
+						12
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "virole basse 3 [000]",
+			"from": [
+				6.1243,
+				4,
+				1
+			],
+			"to": [
+				9.8757,
+				16,
+				15
+			],
+			"rotation": {
+				"origin": [
+					8,
+					4,
+					8
+				],
+				"axis": "y",
+				"angle": 60
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.7514,
+						12
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						3.7514,
+						12
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "virole basse 4 [000]",
+			"from": [
+				6.1243,
+				4,
+				1
+			],
+			"to": [
+				9.8757,
+				16,
+				15
+			],
+			"rotation": {
+				"origin": [
+					8,
+					4,
+					8
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						7.7514,
+						12
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						7.7514,
+						12
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "virole basse 5 [000]",
+			"from": [
+				6.1243,
+				4,
+				1
+			],
+			"to": [
+				9.8757,
+				16,
+				15
+			],
+			"rotation": {
+				"origin": [
+					8,
+					4,
+					8
+				],
+				"axis": "y",
+				"angle": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						3.7514,
+						12
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						3.7514,
+						12
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "virole basse 6 [000]",
+			"from": [
+				6.1243,
+				4,
+				1
+			],
+			"to": [
+				9.8757,
+				16,
+				15
+			],
+			"rotation": {
+				"origin": [
+					8,
+					4,
+					8
+				],
+				"axis": "y",
+				"angle": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						4,
+						0,
+						7.7514,
+						12
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						4,
+						0,
+						7.7514,
+						12
+					],
+					"texture": "#shell"
+				}
+			}
+		},
+		{
+			"name": "frette basse 1 [000]",
+			"from": [
+				6.0305,
+				12.5,
+				0.65
+			],
+			"to": [
+				9.9695,
+				14,
+				15.35
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				}
+			}
+		},
+		{
+			"name": "frette basse 2 [000]",
+			"from": [
+				6.0305,
+				12.5,
+				0.65
+			],
+			"to": [
+				9.9695,
+				14,
+				15.35
+			],
+			"rotation": {
+				"origin": [
+					8,
+					12.5,
+					8
+				],
+				"axis": "y",
+				"angle": 30
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				}
+			}
+		},
+		{
+			"name": "frette basse 3 [000]",
+			"from": [
+				6.0305,
+				12.5,
+				0.65
+			],
+			"to": [
+				9.9695,
+				14,
+				15.35
+			],
+			"rotation": {
+				"origin": [
+					8,
+					12.5,
+					8
+				],
+				"axis": "y",
+				"angle": 60
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				}
+			}
+		},
+		{
+			"name": "frette basse 4 [000]",
+			"from": [
+				6.0305,
+				12.5,
+				0.65
+			],
+			"to": [
+				9.9695,
+				14,
+				15.35
+			],
+			"rotation": {
+				"origin": [
+					8,
+					12.5,
+					8
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				}
+			}
+		},
+		{
+			"name": "frette basse 5 [000]",
+			"from": [
+				6.0305,
+				12.5,
+				0.65
+			],
+			"to": [
+				9.9695,
+				14,
+				15.35
+			],
+			"rotation": {
+				"origin": [
+					8,
+					12.5,
+					8
+				],
+				"axis": "y",
+				"angle": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				}
+			}
+		},
+		{
+			"name": "frette basse 6 [000]",
+			"from": [
+				6.0305,
+				12.5,
+				0.65
+			],
+			"to": [
+				9.9695,
+				14,
+				15.35
+			],
+			"rotation": {
+				"origin": [
+					8,
+					12.5,
+					8
+				],
+				"axis": "y",
+				"angle": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"south": {
+					"uv": [
+						0,
+						12.5,
+						3.939,
+						14
+					],
+					"texture": "#shell"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						3.939,
+						14.7
+					],
+					"texture": "#gear"
+				}
+			}
+		},
+		{
+			"name": "port arrière [000]",
+			"from": [
+				5,
+				5,
+				13
+			],
+			"to": [
+				11,
+				11,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						9,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						9,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						6,
+						9
+					],
+					"texture": "#se_port"
+				},
+				"down": {
+					"uv": [
+						0,
+						6,
+						6,
+						9
+					],
+					"texture": "#se_port"
+				}
+			}
+		},
+		{
+			"name": "port arrière, platine [000]",
+			"from": [
+				4.5,
+				4.5,
+				13
+			],
+			"to": [
+				11.5,
+				11.5,
+				15.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4.5,
+						4.5,
+						11.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						0.5,
+						4.5,
+						3,
+						11.5
+					],
+					"texture": "#se_chrome"
+				},
+				"west": {
+					"uv": [
+						13,
+						4.5,
+						15.5,
+						11.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						4.5,
+						13,
+						11.5,
+						15.5
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						4.5,
+						0.5,
+						11.5,
+						3
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		},
+		{
+			"name": "plaque de danger [000]",
+			"from": [
+				4.5,
+				5.75,
+				0.5
+			],
+			"to": [
+				11.5,
+				12.25,
+				2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						0,
+						15,
+						6.5
+					],
+					"texture": "#gear"
+				},
+				"east": {
+					"uv": [
+						14,
+						3.75,
+						15.5,
+						10.25
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0.5,
+						3.75,
+						2,
+						10.25
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						8,
+						7,
+						15,
+						8.5
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						8,
+						7,
+						15,
+						8.5
+					],
+					"texture": "#gear"
+				}
+			}
+		},
+		{
+			"name": "niveau [000]",
+			"from": [
+				5,
+				7,
+				0.25
+			],
+			"to": [
+				6,
+				11,
+				0.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						0,
+						16,
+						4
+					],
+					"texture": "#gear"
+				},
+				"east": {
+					"uv": [
+						15,
+						0.5,
+						15.25,
+						4.5
+					],
+					"texture": "#gear"
+				},
+				"west": {
+					"uv": [
+						15,
+						0.5,
+						15.25,
+						4.5
+					],
+					"texture": "#gear"
+				},
+				"up": {
+					"uv": [
+						15,
+						0.5,
+						16,
+						0.75
+					],
+					"texture": "#gear"
+				},
+				"down": {
+					"uv": [
+						15,
+						0.5,
+						16,
+						0.75
+					],
+					"texture": "#gear"
+				}
+			}
+		}
+	]
+}

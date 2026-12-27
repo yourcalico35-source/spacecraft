@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "spacecraft:block/force_field/veil_x"
+    },
+    "axis=y": {
+      "model": "spacecraft:block/force_field/veil_y"
+    },
+    "axis=z": {
+      "model": "spacecraft:block/force_field/veil_z"
+    }
+  }
+}

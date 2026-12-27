@@ -1,0 +1,15 @@
+{
+  "parent": "spacecraft:block/template_gatling_turret_3x3x3_212",
+  "textures": {
+    "base": "spacecraft:block/gatling_turret_base",
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_port": "spacecraft:block/se_port"
+  }
+}

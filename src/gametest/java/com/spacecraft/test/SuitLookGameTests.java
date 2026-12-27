@@ -35,8 +35,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -310,6 +312,49 @@ public class SuitLookGameTests {
 				boolean left = player.hasAttached(ModAttachments.SUIT_STATUS);
 				remove(helper, player);
 				helper.assertTrue(!left, "tenue cachée : plus rien à diffuser");
+			})
+			.thenSucceed();
+	}
+
+	/** Vol au jetpack : annoncé avec ou sans tenue, d'après l'appui vu par le serveur et non le drapeau « au sol » du client. */
+	@GameTest(maxTicks = 80)
+	public void jetpackFlightIsAnnouncedWithoutASuit(GameTestHelper helper) {
+		ServerPlayer player = ShipAttachGameTests.survivalPlayer(helper);
+		BlockPos at = helper.absolutePos(ROOM);
+		helper.getLevel().setBlockAndUpdate(at, Blocks.STONE.defaultBlockState());
+		Vec3 floor = Vec3.atBottomCenterOf(at.above());
+		player.snapTo(floor.x, floor.y, floor.z, 0.0F, 0.0F);
+		SuitRuntime suit = SuitService.runtime(player);
+		suit.set(SuitState.JETPACK_ON, true);
+		suit.set(SuitState.HELMET_CLOSED, true);
+		helper.startSequence()
+			// Posé jetpack allumé, le client s'annonce au sol puis en l'air d'un tick à l'autre : l'état ne suit pas.
+			.thenExecuteFor(8, () -> {
+				player.setOnGround(helper.getTick() % 2L == 0L);
+				helper.assertTrue(!player.hasAttached(ModAttachments.SUIT_STATUS), "posé sans tenue, rien à diffuser");
+			})
+			.thenExecute(() -> player.snapTo(floor.x, floor.y + 2.0, floor.z, 0.0F, 0.0F))
+			.thenExecuteAfter(3, () -> {
+				Byte status = player.getAttached(ModAttachments.SUIT_STATUS);
+				helper.assertTrue(status != null && status == SuitStatus.ONLY_FLYING, "sans tenue, le vol et rien d'autre : " + status);
+				player.setAttached(ModAttachments.SUIT_LOOK, WANTED);
+			})
+			.thenExecuteAfter(3, () -> {
+				Byte status = player.getAttached(ModAttachments.SUIT_STATUS);
+				helper.assertTrue(status != null && SuitStatus.flying(status) && SuitStatus.helmetClosed(status), "en tenue, le vol et le casque : " + status);
+				player.snapTo(floor.x, floor.y, floor.z, 0.0F, 0.0F);
+			})
+			.thenExecuteAfter(3, () -> {
+				Byte status = player.getAttached(ModAttachments.SUIT_STATUS);
+				helper.assertTrue(status != null && !SuitStatus.flying(status) && SuitStatus.helmetClosed(status), "posé, il ne vole plus : " + status);
+				player.setAttached(ModAttachments.SUIT_LOOK, WANTED.withEnabled(false));
+				suit.set(SuitState.JETPACK_ON, false);
+				player.snapTo(floor.x, floor.y + 2.0, floor.z, 0.0F, 0.0F);
+			})
+			.thenExecuteAfter(3, () -> {
+				boolean left = player.hasAttached(ModAttachments.SUIT_STATUS);
+				remove(helper, player);
+				helper.assertTrue(!left, "en chute, jetpack coupé : rien à diffuser");
 			})
 			.thenSucceed();
 	}

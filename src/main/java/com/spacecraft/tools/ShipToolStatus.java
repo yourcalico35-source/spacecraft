@@ -36,7 +36,17 @@ public enum ShipToolStatus {
 	 * Soudeuse : rien à souder que des cases projetées sur un vaisseau à sa taille maximale (réglage {@code ships.max_blocks},
 	 * {@code ShipSettings#growthRefusal}).
 	 */
-	SHIP_SIZE(true);
+	SHIP_SIZE(true),
+	/**
+	 * Soudeuse : rien à souder que des cases projetées sur un bras d'articulation, là où elles entreraient dans le terrain ou dans un autre
+	 * vaisseau ({@code ProjectionService#obstruction}).
+	 */
+	OBSTRUCTED(true),
+	/**
+	 * Soudeuse : rien à faire que des têtes d'articulation que leur base refuse ({@code JointHeads#weldHead} : trop d'articulations, tête déjà
+	 * reliée). L'écran de la base dit pourquoi.
+	 */
+	HEAD_REFUSED(true);
 
 	private final boolean blocked;
 

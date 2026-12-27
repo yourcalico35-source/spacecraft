@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/air_vent"
+    "model": "spacecraft:block/air_vent_item"
   }
 }

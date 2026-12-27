@@ -1,5 +1,6 @@
 package com.spacecraft.blueprint;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -7,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.spacecraft.ship.storage.ShipBlockStorage;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
@@ -20,6 +22,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import net.minecraft.SharedConstants;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.level.block.Blocks;
 import org.junit.jupiter.api.BeforeAll;
@@ -31,7 +35,9 @@ import org.junit.jupiter.api.io.TempDir;
  * du moins récemment utilisé au quota du joueur (plans et octets), plafond du monde sans retrait, ordre des usages tenu en mémoire
  * puis relu après sauvegarde et réouverture, noms lus à l'ouverture, fichier supprimé ou modifié à la main (renvoi sans lecture
  * entre-temps, fichier illisible ou porteur d'un autre plan supprimé), cache, retrait des plans d'un joueur et relecture de
- * l'index, temporaires et noms étrangers à l'ouverture, plafond d'octets d'un plan.
+ * l'index, temporaires et noms étrangers à l'ouverture, plafond d'octets d'un plan. Audit de sécurité de la 0.3.0 : au plafond du
+ * monde, place des plans inutilisés depuis longtemps, dates de fichiers fausses, avertissement espacé ; plans enregistrés avec un nom
+ * brut gardés tels quels.
  */
 class UploadedBlueprintsTest {
 	/** Petit vaisseau, créé après l'amorçage du jeu. */
@@ -145,7 +151,213 @@ class UploadedBlueprintsTest {
 		// Au quota du joueur, son propre retrait libère la place : accepté.
 		UploadedBlueprints.StoreResult.Stored replaced = stored(store(repository, first, plan("E")));
 		assertEquals(List.of("A"), replaced.purged());
+		assertEquals(List.of(), replaced.idle());
 		assertEquals(3, repository.size());
+	}
+
+	// --- Plafond du monde : plans qui ne servent plus (audit de sécurité de la 0.3.0) ---------------------------------------
+
+	/** 1er janvier 2026, heure de départ des dépôts à horloge réglable. */
+	private static final long START = 1_767_225_600_000L;
+	private static final long DAY = 86_400_000L;
+
+	private Path fileOf(UUID owner, BlueprintData data) {
+		return folder.resolve(owner.toString()).resolve(data.id() + ".nbt");
+	}
+
+	/**
+	 * Plafond du monde atteint : le plan le moins récemment utilisé part s'il n'a pas servi depuis {@code uploadIdleDays} jours, pas un
+	 * jour avant, et lui seul ; un plan chargé entre-temps reste, à qui qu'il soit ; l'envoyeur n'apprend pas le nom du plan d'autrui.
+	 */
+	@Test
+	void worldCapGivesThePlaceOfUnusedPlans() throws IOException {
+		long[] now = {START};
+		UploadedBlueprints repository = UploadedBlueprints.open(folder, () -> limits(16, 8L << 20, 3, 256L << 20), true, () -> now[0]);
+		UUID gone = UUID.randomUUID();
+		UUID other = UUID.randomUUID();
+		UUID sender = UUID.randomUUID();
+		BlueprintData oldest = plan("Oublié");
+		BlueprintData used = plan("Utile");
+		BlueprintData recent = plan("Récent");
+		stored(store(repository, gone, oldest));
+		stored(store(repository, gone, used));
+		now[0] = START + 30 * DAY;
+		stored(store(repository, other, recent));
+
+		now[0] = START + BlueprintSettings.uploadIdleDays * DAY - 1;
+		BlueprintData late = plan("Nouveau");
+		assertEquals(new UploadedBlueprints.StoreResult.Refused(UploadedBlueprints.Refusal.WORLD_FULL), store(repository, sender, late),
+			"une milliseconde avant le délai : refus");
+		assertEquals(3, repository.size(), "rien retiré");
+		assertTrue(repository.load(used.id()).isPresent(), "chargé dans un projecteur : il sert encore, son auteur est parti");
+
+		now[0] = START + BlueprintSettings.uploadIdleDays * DAY;
+		UploadedBlueprints.StoreResult.Stored accepted = stored(store(repository, sender, late));
+		assertEquals(List.of(), accepted.purged(), "le nom du plan d'un autre n'est pas annoncé");
+		assertEquals(List.of(), accepted.idle(), "ni comme plan inutilisé");
+		assertFalse(repository.contains(oldest.id()), "le plan oublié laisse sa place");
+		assertFalse(Files.exists(fileOf(gone, oldest)), "son fichier aussi");
+		assertTrue(repository.contains(used.id()) && repository.contains(recent.id()) && repository.contains(late.id()));
+		assertEquals(3, repository.size());
+		assertEquals(repository.entries().stream().mapToLong(UploadedBlueprints.Entry::size).sum(), repository.totalBytes(), "octets tenus à jour");
+
+		// « Utile » a servi il y a un jour, « Récent » il y a trente : plus rien à retirer.
+		assertEquals(new UploadedBlueprints.StoreResult.Refused(UploadedBlueprints.Refusal.WORLD_FULL), store(repository, sender, plan("Encore")));
+		assertEquals(3, repository.size());
+		// Le plus ancien usage d'abord : « Récent », jamais rechargé, part avant « Utile ».
+		now[0] = START + 95 * DAY;
+		stored(store(repository, sender, plan("Encore")));
+		assertFalse(repository.contains(recent.id()));
+		assertTrue(repository.contains(used.id()), "moins récemment utilisé d'abord");
+	}
+
+	/** Plafond d'octets : autant de plans qu'il en faut, ou aucun si les plans inutilisés ne suffisent pas ; les siens sont annoncés. */
+	@Test
+	void unusedPlansGoOnlyIfTheyMakeEnoughRoom() throws IOException {
+		long[] now = {START};
+		BlueprintData first = plan("Premier");
+		BlueprintData second = plan("Deuxième");
+		BlueprintData third = plan("Troisième");
+		ShipBlockStorage wide = new ShipBlockStorage();
+		for (int x = 0; x < 40; x++) {
+			for (int z = 0; z < 40; z++) {
+				if ((x * 31 + z * 17) % 3 != 0) {
+					wide.setBlockState(x, 64, z, (x * z) % 5 == 0 ? Blocks.GLASS.defaultBlockState() : Blocks.IRON_BLOCK.defaultBlockState());
+				}
+			}
+		}
+		BlueprintData big = BlueprintData.capture(UUID.randomUUID(), "Gros", UUID.randomUUID(), "Testeur", 1234L, wide, state -> false);
+		long[] sizes = {BlueprintFiles.encodeTransfer(first).length, BlueprintFiles.encodeTransfer(second).length,
+			BlueprintFiles.encodeTransfer(third).length, BlueprintFiles.encodeTransfer(big).length};
+		assertTrue(sizes[3] > sizes[0] + 1, "le gros plan ne tient pas à la place d'un petit : " + sizes[3] + " contre " + sizes[0]);
+		// Assez pour le gros plan et le troisième, sans un octet de plus.
+		long cap = Math.max(sizes[0] + sizes[1] + sizes[2], sizes[3] + sizes[2]);
+		UploadedBlueprints repository = UploadedBlueprints.open(folder, () -> limits(16, 8L << 20, 1024, cap), true, () -> now[0]);
+		UUID owner = UUID.randomUUID();
+		stored(store(repository, owner, first));
+		now[0] += 20 * DAY;
+		stored(store(repository, owner, second));
+		stored(store(repository, UUID.randomUUID(), third));
+
+		now[0] = START + 61 * DAY;
+		assertEquals(new UploadedBlueprints.StoreResult.Refused(UploadedBlueprints.Refusal.WORLD_FULL), store(repository, owner, big));
+		assertEquals(3, repository.size(), "un seul plan inutilisé ne suffit pas : il reste");
+		assertTrue(Files.exists(fileOf(owner, first)));
+
+		now[0] = START + 81 * DAY;
+		repository.touch(third.id());
+		UploadedBlueprints.StoreResult.Stored accepted = stored(store(repository, owner, big));
+		assertEquals(List.of("Premier", "Deuxième"), accepted.idle(), "ses propres plans retirés sont annoncés, avec leur raison");
+		assertEquals(List.of(), accepted.purged(), "pas au nom du quota du joueur, loin d'être atteint");
+		assertTrue(repository.contains(third.id()) && repository.contains(big.id()));
+		assertTrue(repository.totalBytes() <= cap);
+	}
+
+	/** Le dépôt des copies protégées (sans éviction) ne retire jamais rien, même au plafond du monde et des années après. */
+	@Test
+	void withoutEvictionNothingLeavesAtTheWorldCap() throws IOException {
+		long[] now = {START};
+		UploadedBlueprints repository = UploadedBlueprints.open(folder, () -> limits(16, 8L << 20, 1, 256L << 20), false, () -> now[0]);
+		BlueprintData kept = plan("Vendu");
+		stored(store(repository, UUID.randomUUID(), kept));
+		now[0] += 2000 * DAY;
+		assertEquals(new UploadedBlueprints.StoreResult.Refused(UploadedBlueprints.Refusal.WORLD_FULL), store(repository, UUID.randomUUID(), plan("Autre")));
+		assertTrue(repository.contains(kept.id()));
+		assertEquals(0, repository.fullWarnings(), "ce dépôt a son propre avertissement");
+	}
+
+	/**
+	 * Dates de fichiers qui ne disent rien de l'usage (archive restaurée sans dates, horloge du serveur un temps déréglée) : ces plans
+	 * passent pour servis à l'ouverture, et l'horloge des usages n'est pas entraînée dans le futur, sinon plus aucun plan ne vieillirait.
+	 */
+	@Test
+	void impossibleFileDatesAreNotUses() throws IOException {
+		long[] now = {START};
+		UUID owner = UUID.randomUUID();
+		BlueprintData undated = plan("Sans date");
+		BlueprintData future = plan("Futur");
+		UploadedBlueprints first = UploadedBlueprints.open(folder, () -> limits(16, 8L << 20, 1024, 256L << 20), true, () -> now[0]);
+		stored(store(first, owner, undated));
+		stored(store(first, owner, future));
+		Files.setLastModifiedTime(fileOf(owner, undated), FileTime.fromMillis(315_532_800_000L));
+		Files.setLastModifiedTime(fileOf(owner, future), FileTime.fromMillis(START + 20_000 * DAY));
+
+		UploadedBlueprints reopened = UploadedBlueprints.open(folder, () -> limits(16, 8L << 20, 2, 256L << 20), true, () -> now[0]);
+		assertEquals(START, reopened.entry(undated.id()).orElseThrow().lastUsed(), "1980 : servi maintenant");
+		assertEquals(START, reopened.entry(future.id()).orElseThrow().lastUsed(), "2080 : servi maintenant");
+		assertEquals(new UploadedBlueprints.StoreResult.Refused(UploadedBlueprints.Refusal.WORLD_FULL), store(reopened, UUID.randomUUID(), plan("X")),
+			"aucun des deux n'est retiré sur une date fausse");
+		reopened.saveUses();
+		assertEquals(START, Files.getLastModifiedTime(fileOf(owner, future)).toMillis(), "date corrigée sur le disque");
+
+		now[0] = START + 10 * DAY;
+		reopened.touch(future.id());
+		assertEquals(now[0], reopened.entry(future.id()).orElseThrow().lastUsed(), "les usages suivants sont à l'heure");
+		now[0] = START + 61 * DAY;
+		stored(store(reopened, UUID.randomUUID(), plan("X")));
+		assertFalse(reopened.contains(undated.id()), "inutilisé pour de bon : il laisse sa place");
+		assertTrue(reopened.contains(future.id()));
+	}
+
+	/** Dépôt plein : une ligne au journal par heure au plus, quel que soit le nombre d'envois refusés. */
+	@Test
+	void fullRepositoryWarnsOncePerHour() throws IOException {
+		long[] now = {START};
+		UploadedBlueprints repository = UploadedBlueprints.open(folder, () -> limits(16, 8L << 20, 1, 256L << 20), true, () -> now[0]);
+		stored(store(repository, UUID.randomUUID(), plan("Seul")));
+		assertEquals(0, repository.fullWarnings());
+		for (int i = 0; i < 20; i++) {
+			assertInstanceOf(UploadedBlueprints.StoreResult.Refused.class, store(repository, UUID.randomUUID(), plan("Refusé")));
+			now[0] += 60_000L;
+		}
+		assertEquals(1, repository.fullWarnings(), "vingt refus en vingt minutes");
+		now[0] += 3_600_000L;
+		assertInstanceOf(UploadedBlueprints.StoreResult.Refused.class, store(repository, UUID.randomUUID(), plan("Refusé")));
+		assertEquals(2, repository.fullWarnings());
+	}
+
+	// --- Noms bruts des plans d'avant le filtre (audit de sécurité de la 0.3.0) ------------------------------------------------
+
+	/** Fichier d'un plan tel qu'un ancien serveur l'écrivait : nom et auteur recopiés sans filtre. */
+	private static byte[] rawNamed(BlueprintData data, String name, String author) throws IOException {
+		CompoundTag tag = BlueprintFiles.encode(data);
+		tag.putString("name", name);
+		tag.putString("author_name", author);
+		ByteArrayOutputStream out = new ByteArrayOutputStream();
+		NbtIo.writeCompressed(tag, out);
+		return out.toByteArray();
+	}
+
+	/**
+	 * Plans déjà rangés dont le nom ou l'auteur porte des caractères désormais filtrés : relus avec un nom propre, sans que leur fichier
+	 * soit supprimé, mis de côté ni réécrit, dans les deux dépôts ; renvoyés, ils restent un seul plan.
+	 */
+	@Test
+	void plansSavedWithRawNamesAreKept() throws IOException {
+		for (boolean evict : new boolean[] {true, false}) {
+			Path root = folder.resolve(evict ? "envois" : "copies");
+			UUID owner = UUID.randomUUID();
+			BlueprintData data = plan("Propre");
+			byte[] raw = rawNamed(data, "§cAdmin\n\u2028Vaisseau\u202E", "§4Notch\r\u2029\u0007");
+			Path file = root.resolve(owner.toString()).resolve(data.id() + ".nbt");
+			Files.createDirectories(file.getParent());
+			Files.write(file, raw);
+			UploadedBlueprints repository = UploadedBlueprints.open(root, () -> limits(1, 8L << 20, 1024, 256L << 20), evict);
+			assertEquals("cAdminVaisseau", repository.entry(data.id()).orElseThrow().name(), "nom de l'index, montré par les commandes et le journal");
+			BlueprintData loaded = repository.load(data.id()).orElseThrow();
+			assertEquals("cAdminVaisseau", loaded.name());
+			assertEquals("4Notch", loaded.authorName());
+			assertEquals(data.id(), loaded.id());
+			assertEquals(data.blockCount(), loaded.blockCount());
+			assertArrayEquals(raw, Files.readAllBytes(file), "fichier intact");
+			repository.clearCache();
+			assertTrue(repository.load(data.id()).isPresent(), "relu encore");
+			assertTrue(stored(store(repository, owner, loaded)).existed(), "le même plan renvoyé");
+			assertArrayEquals(raw, Files.readAllBytes(file), "fichier toujours intact");
+			try (var files = Files.list(file.getParent())) {
+				assertEquals(1, files.count(), "rien mis de côté");
+			}
+		}
 	}
 
 	@Test

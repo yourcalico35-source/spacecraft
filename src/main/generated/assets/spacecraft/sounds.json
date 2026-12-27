@@ -1,4 +1,575 @@
 {
+  "air_vent.toggle": {
+    "sounds": [
+      "spacecraft:block/vent_toggle"
+    ],
+    "subtitle": "subtitles.spacecraft.air_vent.toggle"
+  },
+  "block.armored_glass.break": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/window_break_1",
+        "pitch": 1.25,
+        "volume": 0.6087
+      },
+      {
+        "name": "spacecraft:block/window_break_2",
+        "pitch": 1.25,
+        "volume": 0.6087
+      },
+      {
+        "name": "spacecraft:block/window_break_3",
+        "pitch": 1.25,
+        "volume": 0.6087
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.armored_glass.break"
+  },
+  "block.armored_glass.fall": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/window_fall_1",
+        "pitch": 1.3333,
+        "volume": 0.7692
+      },
+      {
+        "name": "spacecraft:block/window_fall_2",
+        "pitch": 1.3333,
+        "volume": 0.7692
+      },
+      {
+        "name": "spacecraft:block/window_fall_3",
+        "pitch": 1.3333,
+        "volume": 0.7692
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.armored_glass.fall"
+  },
+  "block.armored_glass.hit": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/window_hit_1",
+        "pitch": 2.0,
+        "volume": 0.8696
+      },
+      {
+        "name": "spacecraft:block/window_hit_2",
+        "pitch": 2.0,
+        "volume": 0.8696
+      },
+      {
+        "name": "spacecraft:block/window_hit_3",
+        "pitch": 2.0,
+        "volume": 0.8696
+      },
+      {
+        "name": "spacecraft:block/window_hit_4",
+        "pitch": 2.0,
+        "volume": 0.8696
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.armored_glass.hit"
+  },
+  "block.armored_glass.place": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/window_place_1",
+        "pitch": 1.25,
+        "volume": 0.5217
+      },
+      {
+        "name": "spacecraft:block/window_place_2",
+        "pitch": 1.25,
+        "volume": 0.5217
+      },
+      {
+        "name": "spacecraft:block/window_place_3",
+        "pitch": 1.25,
+        "volume": 0.5217
+      },
+      {
+        "name": "spacecraft:block/window_place_4",
+        "pitch": 1.25,
+        "volume": 0.5217
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.armored_glass.place"
+  },
+  "block.armored_glass.step": {
+    "sounds": [
+      "spacecraft:block/window_step_1",
+      "spacecraft:block/window_step_2",
+      "spacecraft:block/window_step_3",
+      "spacecraft:block/window_step_4",
+      "spacecraft:block/window_step_5"
+    ],
+    "subtitle": "subtitles.spacecraft.block.armored_glass.step"
+  },
+  "block.heavy_armor.break": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/heavy_break_1",
+        "pitch": 1.25,
+        "volume": 0.6957
+      },
+      {
+        "name": "spacecraft:block/heavy_break_2",
+        "pitch": 1.25,
+        "volume": 0.6957
+      },
+      {
+        "name": "spacecraft:block/heavy_break_3",
+        "pitch": 1.25,
+        "volume": 0.6957
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.heavy_armor.break"
+  },
+  "block.heavy_armor.fall": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/heavy_fall_1",
+        "pitch": 1.3333,
+        "volume": 0.7692
+      },
+      {
+        "name": "spacecraft:block/heavy_fall_2",
+        "pitch": 1.3333,
+        "volume": 0.7692
+      },
+      {
+        "name": "spacecraft:block/heavy_fall_3",
+        "pitch": 1.3333,
+        "volume": 0.7692
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.heavy_armor.fall"
+  },
+  "block.heavy_armor.hit": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/heavy_hit_1",
+        "pitch": 2.0,
+        "volume": 0.8696
+      },
+      {
+        "name": "spacecraft:block/heavy_hit_2",
+        "pitch": 2.0,
+        "volume": 0.8696
+      },
+      {
+        "name": "spacecraft:block/heavy_hit_3",
+        "pitch": 2.0,
+        "volume": 0.8696
+      },
+      {
+        "name": "spacecraft:block/heavy_hit_4",
+        "pitch": 2.0,
+        "volume": 0.8696
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.heavy_armor.hit"
+  },
+  "block.heavy_armor.place": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/heavy_place_1",
+        "pitch": 1.25,
+        "volume": 0.6087
+      },
+      {
+        "name": "spacecraft:block/heavy_place_2",
+        "pitch": 1.25,
+        "volume": 0.6087
+      },
+      {
+        "name": "spacecraft:block/heavy_place_3",
+        "pitch": 1.25,
+        "volume": 0.6087
+      },
+      {
+        "name": "spacecraft:block/heavy_place_4",
+        "pitch": 1.25,
+        "volume": 0.6087
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.heavy_armor.place"
+  },
+  "block.heavy_armor.step": {
+    "sounds": [
+      "spacecraft:block/heavy_step_1",
+      "spacecraft:block/heavy_step_2",
+      "spacecraft:block/heavy_step_3",
+      "spacecraft:block/heavy_step_4",
+      "spacecraft:block/heavy_step_5"
+    ],
+    "subtitle": "subtitles.spacecraft.block.heavy_armor.step"
+  },
+  "block.metal.break": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/metal_break_1",
+        "pitch": 1.25,
+        "volume": 0.6087
+      },
+      {
+        "name": "spacecraft:block/metal_break_2",
+        "pitch": 1.25,
+        "volume": 0.6087
+      },
+      {
+        "name": "spacecraft:block/metal_break_3",
+        "pitch": 1.25,
+        "volume": 0.6087
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.metal.break"
+  },
+  "block.metal.fall": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/metal_fall_1",
+        "pitch": 1.3333,
+        "volume": 0.7692
+      },
+      {
+        "name": "spacecraft:block/metal_fall_2",
+        "pitch": 1.3333,
+        "volume": 0.7692
+      },
+      {
+        "name": "spacecraft:block/metal_fall_3",
+        "pitch": 1.3333,
+        "volume": 0.7692
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.metal.fall"
+  },
+  "block.metal.hit": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/metal_hit_1",
+        "pitch": 2.0,
+        "volume": 0.8696
+      },
+      {
+        "name": "spacecraft:block/metal_hit_2",
+        "pitch": 2.0,
+        "volume": 0.8696
+      },
+      {
+        "name": "spacecraft:block/metal_hit_3",
+        "pitch": 2.0,
+        "volume": 0.8696
+      },
+      {
+        "name": "spacecraft:block/metal_hit_4",
+        "pitch": 2.0,
+        "volume": 0.8696
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.metal.hit"
+  },
+  "block.metal.place": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/metal_place_1",
+        "pitch": 1.25,
+        "volume": 0.5217
+      },
+      {
+        "name": "spacecraft:block/metal_place_2",
+        "pitch": 1.25,
+        "volume": 0.5217
+      },
+      {
+        "name": "spacecraft:block/metal_place_3",
+        "pitch": 1.25,
+        "volume": 0.5217
+      },
+      {
+        "name": "spacecraft:block/metal_place_4",
+        "pitch": 1.25,
+        "volume": 0.5217
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.block.metal.place"
+  },
+  "block.metal.step": {
+    "sounds": [
+      "spacecraft:block/metal_step_1",
+      "spacecraft:block/metal_step_2",
+      "spacecraft:block/metal_step_3",
+      "spacecraft:block/metal_step_4",
+      "spacecraft:block/metal_step_5"
+    ],
+    "subtitle": "subtitles.spacecraft.block.metal.step"
+  },
+  "button.accept": {
+    "sounds": [
+      "spacecraft:block/button_accept"
+    ],
+    "subtitle": "subtitles.spacecraft.button.accept"
+  },
+  "button.deny": {
+    "sounds": [
+      "spacecraft:block/button_deny"
+    ],
+    "subtitle": "subtitles.spacecraft.button.deny"
+  },
+  "connector.eject": {
+    "sounds": [
+      "spacecraft:block/connector_eject_1",
+      "spacecraft:block/connector_eject_2",
+      "spacecraft:block/connector_eject_3",
+      "spacecraft:block/connector_eject_4"
+    ],
+    "subtitle": "subtitles.spacecraft.connector.eject"
+  },
+  "door.hangar.close": {
+    "sounds": [
+      "spacecraft:block/hangar_close"
+    ],
+    "subtitle": "subtitles.spacecraft.door.hangar.close"
+  },
+  "door.hangar.open": {
+    "sounds": [
+      "spacecraft:block/hangar_open"
+    ],
+    "subtitle": "subtitles.spacecraft.door.hangar.open"
+  },
+  "door.shutter.end": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/shutter_end",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.door.shutter.end"
+  },
+  "door.shutter.loop": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/shutter_loop",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.door.shutter.loop"
+  },
+  "door.shutter.start": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/shutter_start",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.door.shutter.start"
+  },
+  "door.sliding.close": {
+    "sounds": [
+      "spacecraft:block/door_close"
+    ],
+    "subtitle": "subtitles.spacecraft.door.sliding.close"
+  },
+  "door.sliding.open": {
+    "sounds": [
+      "spacecraft:block/door_open"
+    ],
+    "subtitle": "subtitles.spacecraft.door.sliding.open"
+  },
+  "explosion.blast": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/explosion_1",
+        "pitch": 1.4286
+      },
+      {
+        "name": "spacecraft:block/explosion_2",
+        "pitch": 1.4286
+      },
+      {
+        "name": "spacecraft:block/explosion_3",
+        "pitch": 1.4286
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.explosion.blast"
+  },
+  "explosion.collision": {
+    "sounds": [
+      "spacecraft:block/collision_1",
+      "spacecraft:block/collision_2",
+      "spacecraft:block/collision_3"
+    ],
+    "subtitle": "subtitles.spacecraft.explosion.collision"
+  },
+  "explosion.reactor": {
+    "sounds": [
+      "spacecraft:block/reactor"
+    ],
+    "subtitle": "subtitles.spacecraft.explosion.reactor"
+  },
+  "explosion.reactor_fizzle": {
+    "sounds": [
+      "spacecraft:block/reactor_fizzle"
+    ],
+    "subtitle": "subtitles.spacecraft.explosion.reactor_fizzle"
+  },
+  "force_field.off": {
+    "sounds": [
+      "spacecraft:block/field_off"
+    ],
+    "subtitle": "subtitles.spacecraft.force_field.off"
+  },
+  "force_field.on": {
+    "sounds": [
+      "spacecraft:block/field_on"
+    ],
+    "subtitle": "subtitles.spacecraft.force_field.on"
+  },
+  "force_field.pass": {
+    "sounds": [
+      "spacecraft:block/field_pass_1",
+      "spacecraft:block/field_pass_2",
+      "spacecraft:block/field_pass_3"
+    ],
+    "subtitle": "subtitles.spacecraft.force_field.pass"
+  },
+  "force_field.ship": {
+    "sounds": [
+      "spacecraft:block/field_ship_1",
+      "spacecraft:block/field_ship_2"
+    ],
+    "subtitle": "subtitles.spacecraft.force_field.ship"
+  },
+  "force_field.touch": {
+    "sounds": [
+      "spacecraft:block/field_touch_1",
+      "spacecraft:block/field_touch_2",
+      "spacecraft:block/field_touch_3",
+      "spacecraft:block/field_touch_4"
+    ],
+    "subtitle": "subtitles.spacecraft.force_field.touch"
+  },
+  "gas_bottle.empty": {
+    "sounds": [
+      "spacecraft:block/bottle_empty"
+    ],
+    "subtitle": "subtitles.spacecraft.gas_bottle.empty"
+  },
+  "gas_bottle.fill": {
+    "sounds": [
+      "spacecraft:block/bottle_fill"
+    ],
+    "subtitle": "subtitles.spacecraft.gas_bottle.fill"
+  },
+  "landing_gear.break": {
+    "sounds": [
+      "spacecraft:block/gear_break"
+    ],
+    "subtitle": "subtitles.spacecraft.landing_gear.break"
+  },
+  "pressure.blowout": {
+    "sounds": [
+      "spacecraft:block/decompression_1",
+      "spacecraft:block/decompression_2",
+      "spacecraft:block/decompression_3"
+    ],
+    "subtitle": "subtitles.spacecraft.pressure.blowout"
+  },
+  "shield.break": {
+    "sounds": [
+      "spacecraft:block/shield_break_1",
+      "spacecraft:block/shield_break_2"
+    ],
+    "subtitle": "subtitles.spacecraft.shield.break"
+  },
+  "shield.down": {
+    "sounds": [
+      "spacecraft:block/shield_down"
+    ],
+    "subtitle": "subtitles.spacecraft.shield.down"
+  },
+  "shield.full": {
+    "sounds": [
+      "spacecraft:block/shield_full"
+    ],
+    "subtitle": "subtitles.spacecraft.shield.full"
+  },
+  "shield.hit": {
+    "sounds": [
+      "spacecraft:block/shield_hit_1",
+      "spacecraft:block/shield_hit_2",
+      "spacecraft:block/shield_hit_3",
+      "spacecraft:block/shield_hit_4",
+      "spacecraft:block/shield_hit_5"
+    ],
+    "subtitle": "subtitles.spacecraft.shield.hit"
+  },
+  "shield.hum": {
+    "sounds": [
+      {
+        "attenuation_distance": 8,
+        "name": "spacecraft:block/shield_hum"
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.shield.hum"
+  },
+  "shield.raise": {
+    "sounds": [
+      "spacecraft:block/shield_raise"
+    ],
+    "subtitle": "subtitles.spacecraft.shield.raise"
+  },
+  "suit.helmet_fold": {
+    "sounds": [
+      {
+        "name": "minecraft:block/iron_trapdoor/open1",
+        "pitch": 1.9,
+        "volume": 0.45
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/open2",
+        "pitch": 1.9,
+        "volume": 0.45
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/open3",
+        "pitch": 1.9,
+        "volume": 0.45
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/open4",
+        "pitch": 1.9,
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.suit.helmet_fold"
+  },
+  "suit.helmet_unfold": {
+    "sounds": [
+      {
+        "name": "minecraft:block/iron_trapdoor/close1",
+        "pitch": 1.6,
+        "volume": 0.45
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/close2",
+        "pitch": 1.6,
+        "volume": 0.45
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/close3",
+        "pitch": 1.6,
+        "volume": 0.45
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/close4",
+        "pitch": 1.6,
+        "volume": 0.45
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.suit.helmet_unfold"
+  },
   "suit.visor_close": {
     "sounds": [
       {
@@ -120,5 +691,229 @@
         "preload": true
       }
     ]
+  },
+  "tool.hand_drill": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/drill_contact_1",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/drill_contact_2",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/drill_contact_3",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/drill_contact_4",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/drill_contact_5",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.tool.hand_drill"
+  },
+  "tool.hand_grinder": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/grinder_1",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/grinder_2",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/grinder_3",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/grinder_4",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/grinder_5",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.tool.hand_grinder"
+  },
+  "tool.hand_welder": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/welder_1",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/welder_2",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/welder_3",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/welder_4",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/welder_5",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.tool.hand_welder"
+  },
+  "tool.paint": {
+    "sounds": [
+      "spacecraft:block/paint_1",
+      "spacecraft:block/paint_2",
+      "spacecraft:block/paint_3"
+    ],
+    "subtitle": "subtitles.spacecraft.tool.paint"
+  },
+  "tool.ship_drill": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/drill_contact_1",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/drill_contact_2",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/drill_contact_3",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/drill_contact_4",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/drill_contact_5",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.tool.ship_drill"
+  },
+  "tool.ship_grinder": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/grinder_1",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/grinder_2",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/grinder_3",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/grinder_4",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/grinder_5",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.tool.ship_grinder"
+  },
+  "tool.ship_welder": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/welder_1",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/welder_2",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/welder_3",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/welder_4",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/welder_5",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.tool.ship_welder"
+  },
+  "tool.weld_complete": {
+    "sounds": [
+      "spacecraft:block/weld_done_1",
+      "spacecraft:block/weld_done_2",
+      "spacecraft:block/weld_done_3"
+    ],
+    "subtitle": "subtitles.spacecraft.tool.weld_complete"
+  },
+  "ui.click": {
+    "sounds": [
+      "spacecraft:block/ui_click"
+    ]
+  },
+  "weapon.bullet_impact": {
+    "sounds": [
+      "spacecraft:block/bullet_impact_1",
+      "spacecraft:block/bullet_impact_2",
+      "spacecraft:block/bullet_impact_3",
+      "spacecraft:block/bullet_impact_4",
+      "spacecraft:block/bullet_impact_5"
+    ],
+    "subtitle": "subtitles.spacecraft.weapon.bullet_impact"
+  },
+  "weapon.gatling": {
+    "sounds": [
+      {
+        "name": "spacecraft:block/gatling_1",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/gatling_2",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/gatling_3",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/gatling_4",
+        "preload": true
+      },
+      {
+        "name": "spacecraft:block/gatling_5",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.spacecraft.weapon.gatling"
+  },
+  "weapon.gatling_far": {
+    "sounds": [
+      "spacecraft:block/gatling_far_1",
+      "spacecraft:block/gatling_far_2",
+      "spacecraft:block/gatling_far_3",
+      "spacecraft:block/gatling_far_4",
+      "spacecraft:block/gatling_far_5"
+    ],
+    "subtitle": "subtitles.spacecraft.weapon.gatling_far"
+  },
+  "weapon.missile_launch": {
+    "sounds": [
+      "spacecraft:block/missile_launch_1",
+      "spacecraft:block/missile_launch_2",
+      "spacecraft:block/missile_launch_3"
+    ],
+    "subtitle": "subtitles.spacecraft.weapon.missile_launch"
   }
 }

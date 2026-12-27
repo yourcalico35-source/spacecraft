@@ -142,7 +142,8 @@ public final class BlueprintTransfer {
 
 	/**
 	 * Capture d'un joueur distant : plan tiré du vaisseau ({@link BlueprintCapture#prepare}, mêmes conditions), envoyé sur son PC ;
-	 * rien n'est écrit sur le serveur et l'objet reste vierge (D2). Renvoie le message de la barre d'action.
+	 * rien n'est écrit sur le serveur et l'objet reste vierge (D2). Le chat dit ce qu'il en est des parties mobiles. Renvoie le message de la
+	 * barre d'action.
 	 */
 	public static Component captureToClient(ServerPlayer player, ShipEntity ship, @Nullable String name) {
 		BlueprintCapture.Prepared prepared = BlueprintCapture.prepare(player, ship, name);
@@ -151,7 +152,10 @@ public final class BlueprintTransfer {
 			return prepared.refusal();
 		}
 		return switch (sendToClient(player, BlueprintSavePayload.Reason.CAPTURE, data)) {
-			case SENT -> Component.translatable("message.spacecraft.blueprint.captured_remote", data.name(), data.blockCount());
+			case SENT -> {
+				prepared.notes().forEach(player::sendSystemMessage);
+				yield Component.translatable("message.spacecraft.blueprint.captured_remote", data.name(), data.totalBlockCount());
+			}
 			case NO_CHANNEL -> Component.translatable("message.spacecraft.blueprint.no_client_mod");
 			case TOO_BIG -> message(Outcome.TOO_BIG, Limits.current());
 			case ERROR -> Component.translatable("message.spacecraft.blueprint.io_error");
@@ -174,7 +178,8 @@ public final class BlueprintTransfer {
 	 * avant le décodage, il est déjà terminé. Un paquet traité après la déconnexion du joueur est ignoré ({@link Outcome#CANCELLED}) :
 	 * il ne laisse pas d'envoi en cours derrière lui. Les réglages de taille des plans ({@link BlueprintSettings#MAX_BLOCKS},
 	 * {@link BlueprintSettings#MAX_SECTIONS}) sont figés ici, sur le fil du serveur, à la réception : le décodage (fil
-	 * d'entrées-sorties) et le message de refus utilisent ces limites, même si le réglage change entre-temps.
+	 * d'entrées-sorties) et le message de refus utilisent ces limites, même si le réglage change entre-temps. De même pour l'auteur du
+	 * plan : c'est toujours l'envoyeur, à l'identité que le serveur lui connaît, jamais celle qu'annonce le fichier.
 	 */
 	public static CompletableFuture<Outcome> onUpload(ServerPlayer player, BlueprintUploadPayload payload) {
 		if (player.hasDisconnected()) {
@@ -188,6 +193,7 @@ public final class BlueprintTransfer {
 			return done(player, Outcome.RATE_LIMITED);
 		}
 		UUID uploader = player.getUUID();
+		String uploaderName = player.getScoreboardName();
 		if (PENDING.containsKey(uploader)) {
 			return done(player, Outcome.BUSY);
 		}
@@ -203,7 +209,7 @@ public final class BlueprintTransfer {
 		try {
 			decoding = CompletableFuture.supplyAsync(() -> {
 				try {
-					return decode(uploader, bytes, limits);
+					return decode(uploader, uploaderName, bytes, limits);
 				} finally {
 					DECODES.decrementAndGet();
 				}
@@ -239,13 +245,13 @@ public final class BlueprintTransfer {
 	}
 
 	/**
-	 * Décode le plan reçu dans les limites figées à la réception, dérive son identifiant et le réencode ; fil d'entrées-sorties, sans
-	 * état partagé.
+	 * Décode le plan reçu dans les limites figées à la réception, dérive son identifiant, l'attribue à l'envoyeur et le réencode ; fil
+	 * d'entrées-sorties, sans état partagé.
 	 */
-	private static Decoded decode(UUID uploader, byte[] bytes, Limits limits) {
+	private static Decoded decode(UUID uploader, String uploaderName, byte[] bytes, Limits limits) {
 		try {
 			BlueprintFiles.Read read = BlueprintFiles.decodeTransfer(bytes, limits);
-			BlueprintData data = read.data().withId(BlueprintIds.uploadId(uploader, bytes));
+			BlueprintData data = read.data().withId(BlueprintIds.uploadId(uploader, bytes)).withAuthor(uploader, uploaderName);
 			return new Decoded(data, BlueprintFiles.encodeTransfer(data), read.repaired(), null);
 		} catch (BlueprintFiles.PlanFileException e) {
 			return Decoded.refused(switch (e.problem()) {
@@ -312,9 +318,13 @@ public final class BlueprintTransfer {
 				player.sendSystemMessage(Component.translatable("message.spacecraft.blueprint.upload.purged", name, BlueprintSettings.uploadsPerPlayer)
 					.withStyle(ChatFormatting.GRAY));
 			}
+			for (String name : stored.idle()) {
+				player.sendSystemMessage(Component.translatable("message.spacecraft.blueprint.upload.purged_idle", name, BlueprintSettings.uploadIdleDays)
+					.withStyle(ChatFormatting.GRAY));
+			}
 		}
 		BlueprintItem.write(player, hand, player.getItemInHand(hand), BlueprintRef.of(data.info()));
-		player.sendOverlayMessage(Component.translatable("message.spacecraft.blueprint.uploaded", data.name(), data.blockCount()));
+		player.sendOverlayMessage(Component.translatable("message.spacecraft.blueprint.uploaded", data.name(), data.totalBlockCount()));
 		return Outcome.WRITTEN;
 	}
 
@@ -327,7 +337,7 @@ public final class BlueprintTransfer {
 		// Même fichier déjà envoyé vers un objet : il vient de resservir.
 		UploadedBlueprints.get(player.level().getServer()).touch(data.id());
 		BlockConfigService.broadcastState(player, projector);
-		player.sendOverlayMessage(Component.translatable("message.spacecraft.blueprint.loaded", data.name(), data.blockCount()));
+		player.sendOverlayMessage(Component.translatable("message.spacecraft.blueprint.loaded", data.name(), data.totalBlockCount()));
 		return Outcome.LOADED;
 	}
 

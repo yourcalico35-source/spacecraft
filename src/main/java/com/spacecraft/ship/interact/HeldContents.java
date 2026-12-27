@@ -1,5 +1,6 @@
 package com.spacecraft.ship.interact;
 
+import com.spacecraft.content.blockentity.BulkDrops;
 import com.spacecraft.grid.construction.ConstructionRules;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,6 +44,7 @@ public final class HeldContents {
 	 *   <li>Block entity hébergée (nos blocs, qui ont un niveau) : {@code removeItemNoUpdate}, qui garde leurs rappels (aspect du
 	 *       réacteur…).</li>
 	 * </ul>
+	 * Piles identiques regroupées pour un très grand conteneur ({@link BulkDrops}).
 	 */
 	public static List<ItemStack> takeContainer(Container container) {
 		boolean detached = container instanceof BlockEntity blockEntity && !blockEntity.hasLevel();
@@ -53,7 +55,7 @@ public final class HeldContents {
 				contents.add(stack);
 			}
 		}
-		return contents;
+		return BulkDrops.of(container, contents);
 	}
 
 	/**

@@ -26,6 +26,7 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
@@ -51,6 +52,7 @@ public class PlayerImpactGameTests {
 	private static final String ZERO_G = "spacecraft-test:impact_zero_g";
 	private static final String NO_FALL = "spacecraft-test:impact_no_fall";
 	private static final String PVP_OFF = "spacecraft-test:impact_pvp_off";
+	private static final String UNARMED = "spacecraft-test:impact_unarmed";
 	/** Mur (relatif) : plan z = 7, de x = 0 à 7 et de y = 1 à 5. */
 	private static final int WALL_Z = 7;
 	/** Demi-largeur de la boîte d'un joueur. */
@@ -91,7 +93,9 @@ public class PlayerImpactGameTests {
 
 	/**
 	 * Vol vers le point de contact {@code contact} (monde) : {@code samples} ticks à la vitesse {@code velocity} (blocs/tick),
-	 * puis un tick partiel de {@code partial} bloc qui s'arrête au contact, puis deux ticks à l'arrêt.
+	 * puis un tick partiel de {@code partial} bloc qui s'arrête au contact, puis deux ticks à l'arrêt. L'élan de départ est donné par le
+	 * serveur, comme celui d'un vrai joueur (vaisseau quitté, souffle, coup) : en dérive, une vitesse que rien n'explique est refusée
+	 * ({@code DriftGuard}, audit de sécurité de la 0.3.0).
 	 */
 	private static void flyInto(GameTestHelper helper, ServerPlayer player, Vec3 contact, Vec3 velocity, int samples, double partial) {
 		flyInto(helper, player, contact, velocity, samples, partial, () -> {
@@ -104,6 +108,7 @@ public class PlayerImpactGameTests {
 		Vec3 last = contact.subtract(direction.scale(partial));
 		Vec3 start = last.subtract(velocity.scale(samples));
 		player.snapTo(start.x, start.y, start.z, 0.0F, 0.0F);
+		player.connection.send(new ClientboundSetEntityMotionPacket(player.getId(), velocity));
 		for (int i = samples - 1; i >= 0; i--) {
 			view.run();
 			send(helper, player, last.subtract(velocity.scale(i)));
@@ -662,6 +667,59 @@ public class PlayerImpactGameTests {
 	}
 
 	/**
+	 * La plaque de Bob emporte Alice à 25 m/s, puis disparaît : elle dérive jusqu'à un mur, sept blocs plus loin. Armes coupées, ce mur est la
+	 * suite du même choc et ne la blesse pas ; il met fin à l'excuse, et le mur suivant, elle le prend à sa propre vitesse. Armes actives et
+	 * PvP coupé, le mur la blesse comme avant.
+	 */
+	private static void thrownIntoAWall(GameTestHelper helper, boolean spared) {
+		ServerPlayer bob = ConstructionTests.player(helper, GameType.SURVIVAL, new BlockPos(0, 2, 0), uniqueName("h4-bob"));
+		ServerPlayer alice = player(helper, GameType.SURVIVAL, false);
+		fill(helper, 0, 9, 3, 5, 15, 3, Blocks.STONE);
+		ShipEntity ship = hull(helper, new BlockPos(1, 12, 14), bob);
+		TestCleanups.always(helper, () -> {
+			fill(helper, 0, 9, 3, 5, 15, 3, Blocks.AIR);
+			ConstructionTests.remove(helper, alice);
+			ConstructionTests.remove(helper, bob);
+			ship.discard();
+		});
+		double stop = helper.absoluteVec(new Vec3(0.0, 0.0, 4.0 + HALF_WIDTH)).z;
+		helper.startSequence()
+			.thenExecuteAfter(5, () -> {
+				hitByHull(helper, ship, alice);
+				ship.discard();
+				helper.assertValueEqual(alice.getHealth(), 20.0F, "blessée par la coque");
+				helper.assertTrue(PlayerImpacts.stats(alice).foreignRefused == 1, "part de la coque refusée : " + PlayerImpacts.stats(alice).foreignRefused);
+			})
+			.thenExecuteFor(12, () -> {
+				Vec3 at = alice.position();
+				send(helper, alice, new Vec3(at.x, at.y, Math.max(stop, at.z - HULL_SPEED / 20.0)));
+			})
+			.thenExecute(() -> {
+				log("projetée contre un mur par la plaque de Bob", alice);
+				helper.assertTrue(PlayerImpacts.stats(alice).impacts == 2, "chocs relevés : " + PlayerImpacts.stats(alice).impacts);
+				if (!spared) {
+					helper.assertTrue(alice.getHealth() < 17.0F, "mur sans effet : santé " + alice.getHealth());
+					return;
+				}
+				helper.assertValueEqual(alice.getHealth(), 20.0F, "blessée par le mur où la coque l'a envoyée");
+				flyInto(helper, alice, new Vec3(alice.getX(), alice.getY(), stop), new Vec3(0.0, 0.0, -1.25), 3, 0.2);
+				log("puis contre ce mur, d'elle-même", alice);
+				helper.assertTrue(alice.getHealth() < 17.0F, "sa propre vitesse excusée : santé " + alice.getHealth());
+			})
+			.thenSucceed();
+	}
+
+	@GameTest(environment = UNARMED, structure = TopologyTests.WIDE, skyAccess = true, maxTicks = 60)
+	public void aHullThatThrowsYouIntoAWallIsOneCrash(GameTestHelper helper) {
+		thrownIntoAWall(helper, true);
+	}
+
+	@GameTest(environment = PVP_OFF, structure = TopologyTests.WIDE, skyAccess = true, maxTicks = 60)
+	public void withWeaponsOnTheWallStillHurts(GameTestHelper helper) {
+		thrownIntoAWall(helper, false);
+	}
+
+	/**
 	 * Audit 4.H4, PvP coupé (lot {@code impact_pvp_off}) : la plaque de Bob emporte Alice, qui dérivait à 5 m/s à sa rencontre :
 	 * seule la part propre d'Alice (5 m/s, sans danger) compte, elle est indemne (avant : 8,04 points). La plaque de Carol
 	 * emporte Carol (son propre vaisseau, un accident) et une plaque sans propriétaire ni pilote emporte Dave : 8,04 points chacun.
@@ -695,6 +753,53 @@ public class PlayerImpactGameTests {
 				bobs.discard();
 				carols.discard();
 				ownerless.discard();
+			}
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * Armes coupées, PvP permis (lot {@code impact_unarmed}) : la plaque de Bob emporte Alice, une inconnue, qui n'y perd que sa part propre
+	 * (5 m/s, sans danger) ; Eve, de l'équipe de Bob, est blessée. Foncer à 30 m/s dans la coque garée d'un inconnu blesse comme un mur :
+	 * c'est sa propre vitesse. Armes actives : {@link #movingHullHitIsChargedToItsOwner}.
+	 */
+	@GameTest(environment = UNARMED, structure = TopologyTests.WIDE, skyAccess = true, maxTicks = 40)
+	public void movingHullSparesStrangersWhileUnarmed(GameTestHelper helper) {
+		helper.assertTrue(helper.getLevel().isPvpAllowed(), "PvP permis");
+		ServerPlayer bob = ConstructionTests.player(helper, GameType.SURVIVAL, new BlockPos(0, 2, 0), uniqueName("h4-bob"));
+		ServerPlayer alice = player(helper, GameType.SURVIVAL, false);
+		ServerPlayer eve = player(helper, GameType.SURVIVAL, false);
+		ServerPlayer reckless = player(helper, GameType.SURVIVAL, false);
+		var scoreboard = helper.getLevel().getScoreboard();
+		var team = scoreboard.addPlayerTeam(uniqueName("h4-eq"));
+		scoreboard.addPlayerToTeam(bob.getScoreboardName(), team);
+		scoreboard.addPlayerToTeam(eve.getScoreboardName(), team);
+		ShipEntity[] hulls = {hull(helper, new BlockPos(0, 12, 8), bob), hull(helper, new BlockPos(4, 12, 8), bob), hull(helper, new BlockPos(8, 12, 8), bob)};
+		hulls[2].setVelocity(new Vector3d());
+		hulls[2].setAnchored(true);
+		helper.runAfterDelay(5, () -> {
+			try {
+				hitByHull(helper, hulls[0], alice);
+				hitByHull(helper, hulls[1], eve);
+				long now = helper.getLevel().getGameTime();
+				Vec3 face = hulls[2].getTransform().toWorld(rearFace(hulls[2]));
+				flyInto(helper, reckless, new Vec3(face.x, face.y, face.z - HALF_WIDTH), new Vec3(0.0, 0.0, 1.5), 3, 0.2, () -> announce(reckless, hulls[2], now - 3));
+				log("plaque de Bob contre Alice, armes coupées", alice);
+				log("plaque de Bob contre Eve, son alliée, armes coupées", eve);
+				log("à 30 m/s contre la plaque garée de Bob, armes coupées", reckless);
+				float hurt = 20.0F - ImpactModel.damage(30.0);
+				helper.assertValueEqual(alice.getHealth(), 20.0F, "Alice blessée par la coque d'un inconnu");
+				helper.assertTrue(PlayerImpacts.stats(alice).foreignRefused == 1, "part de la coque refusée : " + PlayerImpacts.stats(alice).foreignRefused);
+				helper.assertTrue(Math.abs(eve.getHealth() - hurt) < 0.05F, "coque d'un allié : santé " + eve.getHealth());
+				helper.assertTrue(Math.abs(reckless.getHealth() - hurt) < 0.05F, "sa propre vitesse contre une coque garée : santé " + reckless.getHealth());
+			} finally {
+				scoreboard.removePlayerTeam(team);
+				for (ServerPlayer player : new ServerPlayer[] {alice, eve, reckless, bob}) {
+					ConstructionTests.remove(helper, player);
+				}
+				for (ShipEntity ship : hulls) {
+					ship.discard();
+				}
 			}
 			helper.succeed();
 		});
@@ -738,6 +843,7 @@ public class PlayerImpactGameTests {
 				ShipTransform pose = ship.getTransform();
 				Vec3 high = AttachFrames.worldPosition(pose, deck.add(0.0, 6.5, 0.0), claimer.getEyeHeight());
 				claimer.snapTo(high.x, high.y, high.z, 0.0F, 0.0F);
+				claimer.connection.send(new ClientboundSetEntityMotionPacket(claimer.getId(), new Vec3(0.0, -1.5, 0.0)));
 				for (int i = 1; i <= 4; i++) {
 					send(helper, claimer, high.subtract(0.0, 1.5 * i, 0.0));
 				}

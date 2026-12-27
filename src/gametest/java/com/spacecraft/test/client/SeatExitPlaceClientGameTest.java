@@ -5,6 +5,7 @@ import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.grid.staticgrid.StaticGridManager;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.seat.WorldSeatEntity;
+import com.spacecraft.seat.WorldSeats;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipSettings;
@@ -33,8 +34,6 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.Vec3;
 
 /**
  * Place de sortie d'un poste, vrai client solo en survie, vraie touche Maj (rapport du joueur : « des fois quand tu descends de ton
@@ -224,9 +223,8 @@ public class SeatExitPlaceClientGameTest implements FabricClientGameTest {
 			ServerPlayer player = player(s);
 			player.setGameMode(GameType.SURVIVAL);
 			player.setHealth(player.getMaxHealth());
-			BlockState state = level.getBlockState(seat);
-			InteractionResult result = ((SEBlock) state.getBlock()).useInGrid(StaticGridManager.get(level).contextAt(seat), state, seat, player,
-				new BlockHitResult(Vec3.atCenterOf(seat), Direction.UP, seat, false));
+			// Poste entièrement caché : assis sans clic, qui serait refusé (SeatSight).
+			InteractionResult result = WorldSeats.trySeat(player, StaticGridManager.get(level).contextAt(seat), seat);
 			if (!(player.getVehicle() instanceof WorldSeatEntity)) {
 				throw new AssertionError(label + " : pas assis (" + result + ")");
 			}

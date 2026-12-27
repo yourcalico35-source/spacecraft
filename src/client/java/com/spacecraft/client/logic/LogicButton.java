@@ -1,8 +1,10 @@
 package com.spacecraft.client.logic;
 
+import com.spacecraft.client.sound.UiSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 
 /**
@@ -55,6 +57,11 @@ public class LogicButton extends Button {
 		} else {
 			LogicUi.button(graphics, minecraft.font, getX(), getY(), getWidth(), getHeight(), getMessage(), hovered, lit, active);
 		}
+	}
+
+	@Override
+	public void playDownSound(SoundManager sounds) {
+		UiSounds.click(sounds);
 	}
 
 	@Override

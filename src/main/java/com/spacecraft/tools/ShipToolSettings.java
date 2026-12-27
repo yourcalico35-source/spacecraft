@@ -36,6 +36,16 @@ public final class ShipToolSettings {
 	 * membres visités) : une grande projection refusée ne coûte pas un parcours complet à chaque tick.
 	 */
 	public static int maxBaseRefusals = 16;
+	/**
+	 * Cases de parties mobiles refusées (place prise, tête refusée par sa base) examinées au plus par une soudeuse et par tick, en plus de ses
+	 * {@link #maxTargets} cibles : chacune coûte une recherche d'obstacles dans le terrain et les vaisseaux ({@code CellClearance#blockFits}).
+	 */
+	public static int maxObstructed = 4;
+	/**
+	 * Ticks avant de réessayer une case refusée. Si des bras repliés superposent plus de cases que {@link #maxObstructed} n'en laisse examiner
+	 * dans ce délai, le balayage reprend chaque fois où il s'est arrêté : une case libre derrière des cases prises finit toujours par passer.
+	 */
+	public static int obstructedRetryInterval = 10;
 	/** Intervalle des effets (particules, sons) d'un outil qui travaille (ticks). */
 	public static int effectInterval = 4;
 	/**

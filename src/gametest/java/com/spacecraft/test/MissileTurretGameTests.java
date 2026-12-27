@@ -24,7 +24,9 @@ import com.spacecraft.grid.construction.ConstructionService;
 import com.spacecraft.grid.construction.ConstructionState;
 import com.spacecraft.grid.conveyor.ConveyorConnectable;
 import com.spacecraft.logic.PropertyRegistry;
+import com.spacecraft.logic.config.BlockConfigService;
 import com.spacecraft.logic.config.ConfigValue;
+import com.spacecraft.network.payload.BlockConfigPayload;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.registry.ModItems;
@@ -38,6 +40,7 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -46,11 +49,14 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
@@ -70,7 +76,9 @@ import org.joml.Vector3d;
  *       propriétés logiques, rayon d'explosion une fois chargée ;</li>
  *   <li>tir automatique sur un monstre avec les missiles d'un cargo (missiles guidés vers lui, salve dosée, munitions comptées),
  *       sur un vaisseau étranger et jamais sur un vaisseau allié ni sur l'équipage ;</li>
- *   <li>endermen jamais visés, ni par elle ni par la tourelle gatling ;</li>
+ *   <li>endermen jamais visés, ni par elle ni par la tourelle gatling ; joueurs invisibles visés et blessés par les deux ;</li>
+ *   <li>« Viser les mobs » (2026-12-26) : coupé, les deux tourelles laissent le monstre pour un joueur ou un vaisseau qu'elles ont le
+ *       droit de viser ; actif sur une tourelle neuve ou d'avant le réglage, sauvegardé coupé, réglé par qui peut régler le bloc ;</li>
  *   <li>pas de tir sans munitions, sans énergie, sans ligne de vue (cage de bedrock), ni à travers sa propre coque ;</li>
  *   <li>recherche : un monstre en vue sous la butée basse de la tête est laissé pour un plus lointain qu'elle peut viser ; un
  *       monstre en vue derrière plus de six monstres masqués plus proches est trouvé (reprise de la recherche) ;</li>
@@ -82,6 +90,8 @@ import org.joml.Vector3d;
  */
 public class MissileTurretGameTests {
 	private static final String MISSILE = "spacecraft-test:weapons_missile";
+	private static final String INVISIBLE = "spacecraft-test:weapons_invisible";
+	private static final String MOBS = "spacecraft-test:weapons_mobs";
 	private static final String RANGE = "spacecraft-test:weapons_missile_range";
 	private static final String PERF = "spacecraft-test:weapons_missile_perf";
 	/** Distance (blocs) entre la structure du test et sa zone de tir (vers +z : portée et précision ; vers −z : coût). */
@@ -202,7 +212,8 @@ public class MissileTurretGameTests {
 			&& def.totalOf(ModItems.COMPUTER) == 2, "composants à la SE");
 		helper.assertValueEqual(BlockMass.of(block.defaultBlockState()), 3000.0, "masse");
 		helper.assertValueEqual(BlockDefinitions.MISSILE_TURRET.idleMW(), 0.005, "5 kW");
-		helper.assertTrue(ModBlocks.WEAPONS.contains(block), "palette et onglet des armes");
+		helper.assertTrue(ModBlocks.WEAPONS.contains(ModBlocks.MISSILE_TURRET_3X3X3) && !ModBlocks.WEAPONS.contains(block),
+			"palette et onglet des armes : le successeur, une seule fois");
 		helper.assertTrue(ModBlockEntities.TURRET.isValid(turretState()), "block entity spacecraft:turret");
 
 		BlockPos pos = new BlockPos(2, 1, 2);
@@ -341,6 +352,179 @@ public class MissileTurretGameTests {
 				gatling.setEnabled(false);
 			})
 			.thenSucceed();
+	}
+
+	/**
+	 * Joueur invisible (demande du joueur du 2026-12-23) : l'effet d'invisibilité ne protège pas des tourelles. Un étranger invisible,
+	 * seul en vue des deux tourelles chargées et alimentées, permises sur les joueurs par le serveur et par leur réglage : la gatling et
+	 * le lance-missiles le visent, tirent sur lui et le blessent. Lot seul : son joueur serait une cible pour les tourelles des autres.
+	 */
+	@GameTest(environment = INVISIBLE, maxTicks = 300)
+	public void turretsFireAtInvisiblePlayers(GameTestHelper helper) {
+		WeaponSettings.turretsTargetPlayers = true;
+		TurretBlockEntity missiles = turret(helper, new BlockPos(1, 1, 1), 3, true);
+		BlockPos gatlingPos = new BlockPos(1, 1, 6);
+		turret(helper, gatlingPos, 0, true);
+		helper.getBlockEntity(gatlingPos.below(), CargoContainerBlockEntity.class).setItem(0, new ItemStack(ModItems.GATLING_AMMO, 2));
+		TurretBlockEntity gatling = placed(helper, gatlingPos, ModBlocks.GATLING_TURRET.defaultBlockState().setValue(SEBlock.FACING, Direction.UP));
+		List<TurretBlockEntity> turrets = List.of(gatling, missiles);
+		turrets.forEach(turret -> {
+			turret.setTargetPlayers(true);
+			turret.setEnabled(false);
+		});
+		BlockPos feet = new BlockPos(6, 2, 4);
+		helper.setBlock(feet.below(), Blocks.BEDROCK);
+		ServerPlayer intruder = ConstructionTests.player(helper, GameType.SURVIVAL, feet, "intrus-" + UUID.randomUUID().toString().substring(0, 6));
+		intruder.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, MobEffectInstance.INFINITE_DURATION));
+		intruder.setInvisible(true);
+		// Une tourelle à la fois : chacune doit viser et blesser à elle seule.
+		var sequence = helper.startSequence().thenIdle(20);
+		for (TurretBlockEntity turret : turrets) {
+			sequence = sequence.thenExecute(() -> {
+				intruder.setHealth(intruder.getMaxHealth());
+				turret.setEnabled(true);
+			}).thenWaitUntil(() -> {
+				helper.assertTrue(intruder.isInvisible(), "joueur invisible");
+				helper.assertTrue(turret.shotsFired() >= 1L, turret.kind() + " : pas encore de tir : " + turret.status());
+				helper.assertTrue(turret.target() == null || turret.target() instanceof TurretTargeting.EntityTarget locked && locked.entity() == intruder,
+					turret.kind() + " : cible " + turret.target());
+				helper.assertTrue(intruder.getHealth() < intruder.getMaxHealth(), turret.kind() + " : joueur invisible pas encore blessé");
+			}).thenExecute(() -> turret.setEnabled(false)).thenIdle(20);
+		}
+		sequence.thenExecute(() -> {
+			WeaponSettings.turretsTargetPlayers = false;
+			ConstructionTests.remove(helper, intruder);
+		}).thenSucceed();
+	}
+
+	/**
+	 * « Viser les mobs » coupé en pleine visée (demande du joueur du 2026-12-26), un monstre, un joueur étranger puis un vaisseau étranger en vue,
+	 * du plus proche au plus loin. Chaque tourelle suit et tire le monstre ; coupée, elle le laisse et tire le joueur, que son réglage permet ;
+	 * passée des joueurs aux vaisseaux, elle tire le vaisseau ; remise sur les mobs, elle tire de nouveau le monstre. À aucun tick elle ne suit
+	 * le monstre quand le réglage est coupé. Une tourelle à la fois.
+	 */
+	@GameTest(environment = MOBS, maxTicks = 600)
+	public void turretsWithoutMobsStillTargetPlayersAndShips(GameTestHelper helper) {
+		WeaponSettings.turretsTargetPlayers = true;
+		WeaponSettings.turretsTargetShips = true;
+		TurretBlockEntity missiles = turret(helper, new BlockPos(1, 1, 1), 8, true);
+		BlockPos gatlingPos = new BlockPos(1, 1, 6);
+		turret(helper, gatlingPos, 0, true);
+		helper.getBlockEntity(gatlingPos.below(), CargoContainerBlockEntity.class).setItem(0, new ItemStack(ModItems.GATLING_AMMO, 4));
+		TurretBlockEntity gatling = placed(helper, gatlingPos, ModBlocks.GATLING_TURRET.defaultBlockState().setValue(SEBlock.FACING, Direction.UP));
+		List<TurretBlockEntity> turrets = List.of(gatling, missiles);
+		turrets.forEach(turret -> turret.setEnabled(false));
+		LivingEntity mob = husk(helper, new Vec3(3.5, 4.5, 3.5), true);
+		BlockPos feet = new BlockPos(6, 2, 4);
+		helper.setBlock(feet.below(), Blocks.BEDROCK);
+		ServerPlayer intruder = ConstructionTests.player(helper, GameType.SURVIVAL, feet, "intrus-" + UUID.randomUUID().toString().substring(0, 6));
+		intruder.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1024.0);
+		ShipEntity stranger = cube(helper.getLevel(), Blocks.BEDROCK.defaultBlockState(), 2, helper.absoluteVec(new Vec3(6.0, 6.0, 3.0)), UUID.randomUUID(), "étranger");
+		TestCleanups.always(helper, () -> {
+			WeaponSettings.turretsTargetPlayers = false;
+			WeaponSettings.turretsTargetShips = false;
+			ConstructionTests.remove(helper, intruder);
+			stranger.discard();
+		});
+		helper.onEachTick(() -> turrets.forEach(turret -> helper.assertTrue(turret.targetsMobs()
+			|| !(turret.target() instanceof TurretTargeting.EntityTarget locked && locked.entity() == mob), turret.kind() + " : mob gardé, réglage coupé")));
+		var sequence = helper.startSequence().thenIdle(20);
+		for (TurretBlockEntity turret : turrets) {
+			long[] shots = new long[1];
+			Consumer<Object> firesAt = wanted -> {
+				Object target = switch (turret.target()) {
+					case TurretTargeting.EntityTarget entity -> entity.entity();
+					case TurretTargeting.ShipTarget ship -> ship.ship();
+					case null -> null;
+				};
+				helper.assertTrue(target == wanted && turret.shotsFired() > shots[0], turret.kind() + " : pas encore de tir sur " + wanted + ", cible " + target
+					+ ", " + turret.status());
+			};
+			sequence = sequence.thenExecute(() -> {
+				intruder.setHealth(intruder.getMaxHealth());
+				turret.setTargetPlayers(true);
+				turret.setEnabled(true);
+			}).thenWaitUntil(() -> firesAt.accept(mob)).thenExecute(() -> {
+				intruder.setHealth(intruder.getMaxHealth());
+				shots[0] = turret.shotsFired();
+				turret.setTargetMobs(false);
+			}).thenWaitUntil(() -> {
+				firesAt.accept(intruder);
+				helper.assertTrue(intruder.getHealth() < intruder.getMaxHealth(), turret.kind() + " : joueur pas encore blessé");
+			}).thenExecute(() -> {
+				shots[0] = turret.shotsFired();
+				turret.setTargetPlayers(false);
+				turret.setTargetShips(true);
+			}).thenWaitUntil(() -> firesAt.accept(stranger)).thenExecute(() -> {
+				shots[0] = turret.shotsFired();
+				turret.setTargetShips(false);
+				turret.setTargetMobs(true);
+			}).thenWaitUntil(() -> firesAt.accept(mob)).thenExecute(() -> turret.setEnabled(false)).thenIdle(20);
+		}
+		sequence.thenSucceed();
+	}
+
+	/**
+	 * « Viser les mobs », pour chaque tourelle : actif et non sauvegardé sur une tourelle neuve ; coupé, sauvegardé et relu ; une sauvegarde d'avant le
+	 * réglage, sans la clé, le relit actif. Réglé par l'écran comme les autres : par le poseur ; pas par un étranger (écran refusé, paquet forgé sans
+	 * effet) ni par le poseur dans une zone protégée.
+	 */
+	@GameTest
+	public void mobTargetingIsSavedAndNeedsRights(GameTestHelper helper) {
+		ServerPlayer owner = ConstructionTests.player(helper, GameType.SURVIVAL, new BlockPos(3, 1, 4), "poseur-" + UUID.randomUUID().toString().substring(0, 6));
+		ServerPlayer stranger = ConstructionTests.player(helper, GameType.SURVIVAL, new BlockPos(4, 1, 4), "intrus-" + UUID.randomUUID().toString().substring(0, 6));
+		List<BlockPos> claims = new ArrayList<>();
+		TestCleanups.always(helper, () -> {
+			CameraLinkGameTests.DENIED_USE.removeAll(claims);
+			for (ServerPlayer player : List.of(owner, stranger)) {
+				player.closeContainer();
+				ConstructionTests.remove(helper, player);
+			}
+		});
+		int x = 2;
+		for (Block block : List.of(ModBlocks.GATLING_TURRET, ModBlocks.MISSILE_TURRET)) {
+			BlockPos pos = new BlockPos(x, 1, 2);
+			x += 3;
+			TurretBlockEntity turret = placed(helper, pos, block.defaultBlockState().setValue(SEBlock.FACING, Direction.UP));
+			turret.setPlacer(owner.getUUID(), owner.getScoreboardName());
+			turret.setTargetPlayers(true);
+			helper.assertTrue(turret.targetsMobs(), "une tourelle neuve vise les mobs");
+			CompoundTag legacy = turret.saveWithoutMetadata(helper.getLevel().registryAccess());
+			helper.assertTrue(!legacy.contains(TurretBlockEntity.MOBS_KEY), "réglage d'usine non sauvegardé : " + legacy);
+
+			BlockConfigService.resetRate(owner);
+			BlockConfigService.resetRate(stranger);
+			helper.assertTrue(!BlockConfigService.open(stranger, turret.gridContext(), turret.gridPos()), "écran ouvert par un étranger");
+			helper.assertValueEqual(configureMobs(stranger, false), BlockConfigService.Outcome.NO_MENU, "paquet forgé par un étranger");
+			helper.assertTrue(turret.targetsMobs(), "réglage changé par un étranger");
+			helper.assertTrue(BlockConfigService.open(owner, turret.gridContext(), turret.gridPos()), "écran du poseur");
+			BlockPos claimed = helper.absolutePos(pos);
+			claims.add(claimed);
+			CameraLinkGameTests.DENIED_USE.add(claimed);
+			helper.assertValueEqual(configureMobs(owner, false), BlockConfigService.Outcome.DENIED, "zone protégée");
+			helper.assertTrue(turret.targetsMobs(), "réglage changé dans une zone protégée");
+			CameraLinkGameTests.DENIED_USE.remove(claimed);
+			helper.assertValueEqual(configureMobs(owner, false), BlockConfigService.Outcome.CHANGED, "coupé par le poseur");
+			helper.assertTrue(!turret.targetsMobs() && turret.targetsPlayers() && !turret.targetsShips(), "seul « Viser les mobs » a changé");
+			helper.assertValueEqual(turret.configValue(TurretBlockEntity.FIELD_MOBS), new ConfigValue.Bool(false), "valeur montrée à l'écran");
+			helper.assertValueEqual(configureMobs(owner, false), BlockConfigService.Outcome.UNCHANGED, "déjà coupé");
+
+			CompoundTag saved = turret.saveWithoutMetadata(helper.getLevel().registryAccess());
+			helper.assertValueEqual(saved.getBoolean(TurretBlockEntity.MOBS_KEY), Optional.of(false), "réglage coupé sauvegardé");
+			load(helper, turret, legacy);
+			helper.assertTrue(turret.targetsMobs() && turret.targetsPlayers(), "sauvegarde d'avant le réglage : mobs visés");
+			load(helper, turret, saved);
+			helper.assertTrue(!turret.targetsMobs() && turret.targetsPlayers(), "réglage coupé relu");
+			helper.assertValueEqual(configureMobs(owner, true), BlockConfigService.Outcome.CHANGED, "remis par le poseur");
+			helper.assertTrue(turret.targetsMobs(), "mobs visés de nouveau");
+		}
+		helper.succeed();
+	}
+
+	/** « Viser les mobs » reçu de ce joueur, comme depuis son écran ouvert. */
+	private static BlockConfigService.Outcome configureMobs(ServerPlayer player, boolean value) {
+		return BlockConfigService.onConfig(player, new BlockConfigPayload(player.containerMenu.containerId, TurretBlockEntity.FIELD_MOBS,
+			new ConfigValue.Bool(value)));
 	}
 
 	/**

@@ -15,12 +15,16 @@ import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.game.ClientboundBlockDestructionPacket;
+import net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket;
+import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.network.protocol.game.ClientboundLevelEventPacket;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
+import net.minecraft.network.protocol.game.ClientboundLightUpdatePacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -28,7 +32,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Joueur fictif connecté dont la connexion garde les paquets d'effets qu'il reçoit (fissures, événements de niveau,
- * particules, sons), ses messages système (chat et barre d'action) et les paquets des mods (charges utiles : plans envoyés au
+ * particules, sons, lumière), le contenu des écrans ouverts, ses messages système (chat et barre d'action) et les paquets des mods (charges utiles : plans envoyés au
  * client, 2026-12-05), avec le tick de jeu de l'envoi : ce qu'un client verrait, sans client. Thread du serveur.
  */
 final class PacketProbe {
@@ -50,7 +54,9 @@ final class PacketProbe {
 		public void send(Packet<?> packet, @Nullable ChannelFutureListener listener, boolean flush) {
 			if (packet instanceof ClientboundBlockDestructionPacket || packet instanceof ClientboundLevelEventPacket
 				|| packet instanceof ClientboundLevelParticlesPacket || packet instanceof ClientboundSoundPacket
-				|| packet instanceof ClientboundSystemChatPacket || packet instanceof ClientboundCustomPayloadPacket) {
+				|| packet instanceof ClientboundSystemChatPacket || packet instanceof ClientboundCustomPayloadPacket
+				|| packet instanceof ClientboundLightUpdatePacket || packet instanceof ClientboundContainerSetContentPacket
+				|| packet instanceof ClientboundContainerSetSlotPacket) {
 				synchronized (received) {
 					received.add(new Received(level.getGameTime(), packet));
 				}
@@ -118,6 +124,12 @@ final class PacketProbe {
 	List<Received> chatMessages(String key) {
 		return received().stream().filter(r -> r.packet() instanceof ClientboundSystemChatPacket chat && !chat.overlay()
 			&& chat.content().getContents() instanceof TranslatableContents translatable && translatable.getKey().equals(key)).toList();
+	}
+
+	/** Paquets de lumière reçus pour un chunk qui satisfait {@code where}, dans l'ordre. */
+	List<ClientboundLightUpdatePacket> lightUpdates(Predicate<ChunkPos> where) {
+		return received().stream().filter(r -> r.packet() instanceof ClientboundLightUpdatePacket light && where.test(new ChunkPos(light.getX(), light.getZ())))
+			.map(r -> (ClientboundLightUpdatePacket) r.packet()).toList();
 	}
 
 	/** Charges utiles de ce type reçues (paquets des mods), dans l'ordre. */

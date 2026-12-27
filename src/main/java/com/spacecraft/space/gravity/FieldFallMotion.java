@@ -6,7 +6,9 @@ import net.minecraft.world.phys.Vec3;
  * Un tick de chute dans le champ de gravité d'un vaisseau, pour un joueur qui n'est pas à bord : pur (ni {@code Level} ni entité).
  * C'est {@code LivingEntity#travelInAir} écrit pour une gravité de direction quelconque : pour une gravité vers le bas du monde et un
  * vaisseau immobile, le même résultat que vanilla, à l'attribut {@code AIR_DRAG_MODIFIER} et à {@code shouldDiscardFriction} près
- * (ignorés, comme à bord) ; dans le repère d'un vaisseau penché, le même que la physique à bord ({@code ShipLocalMotion}).
+ * (ignorés, comme à bord) ; dans le repère d'un vaisseau penché, le même que la physique à bord ({@code ShipLocalMotion}), que son
+ * générateur tire droit vers le pont ou de biais : à bord, une chute de biais passe par {@link #fall}. À la poussée des touches près : à
+ * bord, elle reste entière, comme chez vanilla.
  *
  * <p>La traînée freine par rapport au vaisseau qui attire, pas au monde : sinon un joueur qui saute à bord d'un vaisseau lancé perdrait
  * aussitôt sa vitesse et verrait le pont filer sous lui. En travers de la gravité, elle n'emporte que qui partage déjà à peu près la

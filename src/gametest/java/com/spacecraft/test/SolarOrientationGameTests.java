@@ -8,11 +8,13 @@ import com.spacecraft.blueprint.ProjectionCompare;
 import com.spacecraft.content.block.FacingRollBlock;
 import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.content.block.armor.shape.ShapeOrientation;
+import com.spacecraft.content.block.multicell.FootprintBlock;
 import com.spacecraft.content.block.power.SolarPanelBlock;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.blockentity.SolarPanelBlockEntity;
 import com.spacecraft.content.item.ConstructionToolItem;
 import com.spacecraft.core.definition.BlockDefinitions;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.network.payload.ConstructionSelectPayload;
 import com.spacecraft.registry.ModBlocks;
@@ -30,6 +32,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -79,7 +82,8 @@ import org.joml.Quaterniond;
  *   <li>(e) Anciens plans (v1 sans {@code version}, v2) : panneaux figés au lacet et au basculement, aucun conflit avec les
  *       panneaux construits depuis leur projection ; un plan v3 les tourne ; un plan v2 tourne toujours le roulis.</li>
  *   <li>(f) Désassemblage d'un ancien panneau basculé ou en lacet : il garde la direction qu'il avait à bord.</li>
- *   <li>(g) Pose : à la main, toujours l'état par défaut (monde et vaisseau) ; à l'outil, les 24 orientations ; pipette.</li>
+ *   <li>(g) Pose : à la main, l'ancien bloc se tourne toujours vers le haut (monde et vaisseau), et l'objet pose le nouveau panneau, dos au
+ *       support ; à l'outil, les 24 orientations du nouveau ; pipette sur l'un et sur l'autre.</li>
  *   <li>(h) Lacet et miroir vanilla, attendus codés en dur.</li>
  *   <li>(i) Soleil sous l'horizon (environnement {@code solar_below_horizon}, (0,96 ; −0,28 ; 0)) : dans l'espace, sans horizon,
  *       le bas et l'est le voient ; sur une planète (overworld), ni le bas, ni l'est, ni un panneau d'un vaisseau à l'envers.</li>
@@ -515,8 +519,8 @@ public class SolarOrientationGameTests {
 
 	/**
 	 * Pose à la main, dans le monde ({@code BlockPlaceContext}) et à bord ({@code ShipPlaceContext}) : au sol, au plafond et sur
-	 * les quatre murs, regards variés : toujours l'état par défaut (face vers le haut, roulis nul). Une pose réelle avec l'objet
-	 * (créatif, sur un mur, regard de biais) aussi.
+	 * les quatre murs, regards variés : toujours l'état par défaut de l'ancien bloc (face vers le haut, roulis nul). Une pose réelle avec
+	 * l'objet (créatif, sur un mur, regard de biais) donne le nouveau panneau, cellules à l'opposé du mur.
 	 */
 	@GameTest(environment = NO_GRAVITY, maxTicks = 20)
 	public void handPlacementKeepsTheFaceUp(GameTestHelper helper) {
@@ -558,10 +562,8 @@ public class SolarOrientationGameTests {
 				BlockPos absolute = helper.absolutePos(wall);
 				player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
 					new BlockHitResult(Vec3.atCenterOf(absolute).add(0.5, 0.0, 0.0), Direction.EAST, absolute, false)));
-				helper.assertBlockPresent(block, target);
-				BlockState placed = helper.getBlockState(target);
-				helper.assertTrue(placed == block.defaultBlockState().setValue(BuildStage.PROPERTY, BuildStage.of(placed)),
-					"posé à la main : " + placed);
+				helper.assertBlockPresent(BlockSuccessors.successor(block), target);
+				helper.assertValueEqual(FootprintBlock.orientation(helper.getBlockState(target)), ShapeOrientation.EAST_UP, "posé à la main contre un mur");
 				helper.setBlock(target, Blocks.AIR);
 			}
 		} finally {
@@ -572,8 +574,9 @@ public class SolarOrientationGameTests {
 	}
 
 	/**
-	 * Outil de construction : les 24 orientations imposées aux deux panneaux sont gardées telles quelles (pas de forme canonique) et
-	 * posées telles quelles, quel que soit le regard. Pipette : bloc et orientation copiés.
+	 * Outil de construction : les 24 orientations imposées aux deux nouveaux panneaux sont gardées telles quelles (pas de forme canonique)
+	 * et posées telles quelles, quel que soit le regard. Pipette : bloc et orientation copiés ; sur un ancien panneau, le nouveau, sans
+	 * l'orientation, qui n'a pas le même sens.
 	 */
 	@GameTest(maxTicks = 20)
 	public void toolImposesAnyOrientationAndPipetteCopiesIt(GameTestHelper helper) {
@@ -587,7 +590,8 @@ public class SolarOrientationGameTests {
 			BlockPos absoluteBase = helper.absolutePos(base);
 			BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(absoluteBase).add(0.0, 0.5, 0.0), Direction.UP, absoluteBase, false);
 			int placed = 0;
-			for (Block block : panels()) {
+			for (Block legacy : panels()) {
+				Block block = BlockSuccessors.successor(legacy);
 				Identifier id = BuiltInRegistries.BLOCK.getKey(block);
 				for (ShapeOrientation orientation : ShapeOrientation.values()) {
 					helper.assertTrue(ConstructionToolItem.select(player, InteractionHand.MAIN_HAND, id, ConstructionSelectPayload.AUTO,
@@ -596,7 +600,7 @@ public class SolarOrientationGameTests {
 						"orientation gardée telle quelle : " + id);
 					player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
 					helper.assertBlockPresent(block, target);
-					helper.assertValueEqual(SolarPanelBlock.orientation(helper.getBlockState(target)), orientation, "orientation posée : " + id);
+					helper.assertValueEqual(FootprintBlock.orientation(helper.getBlockState(target)), orientation, "orientation posée : " + id);
 					helper.setBlock(target, Blocks.AIR);
 					placed++;
 				}
@@ -604,19 +608,27 @@ public class SolarOrientationGameTests {
 			helper.assertValueEqual(placed, 2 * 24, "poses à l'outil");
 
 			// Pipette (accroupi + clic) sur des panneaux posés à des orientations quelconques : orientation copiée.
-			BlockPos picked = new BlockPos(4, 1, 2);
+			BlockPos picked = new BlockPos(3, 4, 3);
 			Map<Block, ShapeOrientation> pipetted = Map.of(ModBlocks.SOLAR_PANEL, ShapeOrientation.WEST_DOWN, ModBlocks.ADVANCED_SOLAR_PANEL,
 				ShapeOrientation.UP_EAST);
 			for (Map.Entry<Block, ShapeOrientation> entry : pipetted.entrySet()) {
-				helper.setBlock(picked, panel(entry.getKey(), entry.getValue()));
-				BlockPos absolute = helper.absolutePos(picked);
-				player.setShiftKeyDown(true);
-				player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
-					new BlockHitResult(Vec3.atCenterOf(absolute), Direction.UP, absolute, false)));
-				player.setShiftKeyDown(false);
-				helper.assertValueEqual(ConstructionToolItem.selectedBlock(player.getMainHandItem()), entry.getKey(), "bloc copié");
-				helper.assertValueEqual(ConstructionToolItem.selection(player.getMainHandItem()).orientation().orElseThrow(), entry.getValue(),
-					"orientation copiée : " + entry.getKey());
+				Block successor = BlockSuccessors.successor(entry.getKey());
+				for (boolean old : List.of(true, false)) {
+					if (old) {
+						helper.setBlock(picked, panel(entry.getKey(), entry.getValue()));
+					} else {
+						Footprints.place(helper, successor, picked, entry.getValue());
+					}
+					BlockPos absolute = helper.absolutePos(picked);
+					player.setShiftKeyDown(true);
+					player.getMainHandItem().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+						new BlockHitResult(Vec3.atCenterOf(absolute), Direction.UP, absolute, false)));
+					player.setShiftKeyDown(false);
+					helper.assertValueEqual(ConstructionToolItem.selectedBlock(player.getMainHandItem()), successor, "bloc copié");
+					helper.assertValueEqual(ConstructionToolItem.selection(player.getMainHandItem()).orientation(),
+						old ? Optional.empty() : Optional.of(entry.getValue()), "orientation copiée : " + entry.getKey() + (old ? ", ancien" : ", nouveau"));
+					helper.setBlock(picked, Blocks.AIR);
+				}
 			}
 		} finally {
 			ConstructionTests.remove(helper, player);

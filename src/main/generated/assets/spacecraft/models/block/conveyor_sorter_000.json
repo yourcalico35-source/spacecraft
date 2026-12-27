@@ -1,15 +1,16 @@
 {
   "parent": "spacecraft:block/template_conveyor_sorter_000",
   "textures": {
-    "bay": "spacecraft:block/conveyor_sorter_bay",
-    "casing": "spacecraft:block/conveyor_sorter_casing",
     "common": "spacecraft:block/machine_parts",
     "frame": "spacecraft:block/machine_frame",
+    "manchon": "spacecraft:block/conveyor_sorter_manchon",
     "panel": "spacecraft:block/machine_panel",
     "panel_port": "spacecraft:block/machine_panel_port",
-    "particle": "spacecraft:block/conveyor_sorter_casing",
-    "ports": "spacecraft:block/conveyor_sorter_ports",
+    "particle": "spacecraft:block/se_plate",
+    "sas": "spacecraft:block/conveyor_sorter_sas",
+    "se_chrome": "spacecraft:block/se_chrome",
     "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate",
     "se_port": "spacecraft:block/se_port"
   }
 }

@@ -1,0 +1,419 @@
+{
+	"__comment": "Gabarit de la case 100 de refinery, état active=true, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "semelle [100]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				3,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						0,
+						13,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "fond avant [100]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				0.5,
+				16
+			],
+			"faces": {
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "embase [100]",
+			"from": [
+				0,
+				3,
+				1
+			],
+			"to": [
+				15,
+				12,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						4,
+						16,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						4,
+						15,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						15,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "pied avant 2 [100]",
+			"from": [
+				11,
+				3,
+				0
+			],
+			"to": [
+				16,
+				16,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						5,
+						13
+					],
+					"texture": "#se_dark",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						11,
+						0,
+						16,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						11,
+						0,
+						16,
+						13
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						5,
+						13
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "pied du foyer, pan 4 5 [100]",
+			"from": [
+				-3.2154,
+				12,
+				27
+			],
+			"to": [
+				3.2154,
+				16,
+				28
+			],
+			"rotation": {
+				"origin": [
+					0,
+					12,
+					16
+				],
+				"axis": "y",
+				"angle": 120
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						12,
+						6.4308,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "jambage 2 [100]",
+			"from": [
+				7,
+				12,
+				1
+			],
+			"to": [
+				10,
+				16,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						9,
+						4
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						15,
+						4
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						1,
+						0,
+						10,
+						4
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "seuil [100]",
+			"from": [
+				0,
+				12,
+				1
+			],
+			"to": [
+				7,
+				14,
+				5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						9,
+						2,
+						16,
+						4
+					],
+					"texture": "#se_hazard"
+				},
+				"up": {
+					"uv": [
+						0,
+						1,
+						7,
+						5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "fonte lit [16] [100]",
+			"from": [
+				0,
+				14,
+				3.5
+			],
+			"to": [
+				7,
+				16,
+				5
+			],
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						8,
+						7,
+						10
+					],
+					"texture": "#melt"
+				}
+			}
+		},
+		{
+			"name": "barreau [18.75] [100]",
+			"from": [
+				2.75,
+				14,
+				2.25
+			],
+			"to": [
+				3.75,
+				16,
+				3
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12.25,
+						0,
+						13.25,
+						2
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						2.75,
+						0,
+						3.75,
+						2
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						13,
+						0,
+						13.75,
+						2
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						2.25,
+						0,
+						3,
+						2
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "port avant [100]",
+			"from": [
+				5,
+				5,
+				0
+			],
+			"to": [
+				11,
+				11,
+				1
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						7,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						6,
+						7
+					],
+					"texture": "#se_port"
+				},
+				"down": {
+					"uv": [
+						0,
+						6,
+						6,
+						7
+					],
+					"texture": "#se_port"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

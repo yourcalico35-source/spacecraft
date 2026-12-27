@@ -1,0 +1,813 @@
+{
+	"__comment": "Gabarit de la case 111 de refinery, état active=true, découpé par tools/multicell_models.py split depuis tools/maquettes/refinery.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "pied arrière 2 [111]",
+			"from": [
+				11,
+				0,
+				11
+			],
+			"to": [
+				16,
+				1,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						15,
+						5,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						11,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						15,
+						5,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						11,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						11,
+						11,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière est [17], pan 0 1 [111]",
+			"from": [
+				12.4215,
+				1,
+				14.25
+			],
+			"to": [
+				14.0785,
+				16,
+				15.25
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière est [17], pan 1 2 [111]",
+			"from": [
+				12.4215,
+				1,
+				14.25
+			],
+			"to": [
+				14.0785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 45
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière est [17], pan 2 3 [111]",
+			"from": [
+				12.4215,
+				1,
+				14.25
+			],
+			"to": [
+				14.0785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière est [17], pan 3 4 [111]",
+			"from": [
+				12.4215,
+				1,
+				14.25
+			],
+			"to": [
+				14.0785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 135
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière est [17], pan 4 5 [111]",
+			"from": [
+				12.4215,
+				1,
+				14.25
+			],
+			"to": [
+				14.0785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 180
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière est [17], pan 5 6 [111]",
+			"from": [
+				12.4215,
+				1,
+				14.25
+			],
+			"to": [
+				14.0785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 225
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière est [17], pan 6 7 [111]",
+			"from": [
+				12.4215,
+				1,
+				14.25
+			],
+			"to": [
+				14.0785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 270
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						0,
+						12.657,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "conduite arrière est [17], pan 7 8 [111]",
+			"from": [
+				12.4215,
+				1,
+				14.25
+			],
+			"to": [
+				14.0785,
+				16,
+				15.25
+			],
+			"rotation": {
+				"origin": [
+					13.25,
+					1,
+					13.25
+				],
+				"axis": "y",
+				"angle": 315
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						13.5,
+						0,
+						15.157,
+						15
+					],
+					"texture": "#desk"
+				}
+			}
+		},
+		{
+			"name": "foyer, pan 0 1 [111]",
+			"from": [
+				0,
+				0,
+				11
+			],
+			"to": [
+				3.2154,
+				16,
+				12
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						3.2154,
+						0,
+						6.4308,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "foyer, pan 1 2 [111]",
+			"from": [
+				-3.2154,
+				0,
+				11
+			],
+			"to": [
+				3.2154,
+				16,
+				12
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": 30
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6.4308,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "foyer, pan 2 3 [111]",
+			"from": [
+				-3.2154,
+				0,
+				11
+			],
+			"to": [
+				3.2154,
+				16,
+				12
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": 60
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6.4308,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "foyer, pan 3 4 [111]",
+			"from": [
+				-3.2154,
+				0,
+				11
+			],
+			"to": [
+				3.2154,
+				16,
+				12
+			],
+			"rotation": {
+				"origin": [
+					0,
+					0,
+					0
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6.4308,
+						16
+					],
+					"texture": "#forge"
+				}
+			}
+		},
+		{
+			"name": "cerclage 1, morceau 111 [111]",
+			"from": [
+				0,
+				12.5,
+				11.5
+			],
+			"to": [
+				3.4834,
+				15.5,
+				13
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0.5,
+						3.4834,
+						3.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						3.4834
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						3.4834
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cerclage 2 [111]",
+			"from": [
+				-3.4834,
+				12.5,
+				11.5
+			],
+			"to": [
+				3.4834,
+				15.5,
+				13
+			],
+			"rotation": {
+				"origin": [
+					0,
+					12.5,
+					0
+				],
+				"axis": "y",
+				"angle": 30
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0.5,
+						6.9668,
+						3.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cerclage 3 [111]",
+			"from": [
+				-3.4834,
+				12.5,
+				11.5
+			],
+			"to": [
+				3.4834,
+				15.5,
+				13
+			],
+			"rotation": {
+				"origin": [
+					0,
+					12.5,
+					0
+				],
+				"axis": "y",
+				"angle": 60
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0.5,
+						6.9668,
+						3.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "cerclage 4 [111]",
+			"from": [
+				-3.4834,
+				12.5,
+				11.5
+			],
+			"to": [
+				3.4834,
+				15.5,
+				13
+			],
+			"rotation": {
+				"origin": [
+					0,
+					12.5,
+					0
+				],
+				"axis": "y",
+				"angle": 90
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0.5,
+						6.9668,
+						3.5
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				},
+				"down": {
+					"uv": [
+						13,
+						0,
+						14.5,
+						6.9668
+					],
+					"texture": "#forge",
+					"rotation": 90
+				}
+			}
+		},
+		{
+			"name": "vitre est lit [111]",
+			"from": [
+				13.5,
+				1.5,
+				0
+			],
+			"to": [
+				14,
+				9.5,
+				3
+			],
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"east": {
+					"uv": [
+						7.5,
+						0,
+						10.5,
+						8
+					],
+					"texture": "#melt"
+				}
+			}
+		},
+		{
+			"name": "cadre de hublot 2 [111]",
+			"from": [
+				11,
+				1.5,
+				0
+			],
+			"to": [
+				14,
+				9.5,
+				3
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						11,
+						6.5,
+						14,
+						14.5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						11,
+						0,
+						14,
+						3
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						11,
+						13,
+						14,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "trappe du dos, morceau 111 [111]",
+			"from": [
+				0,
+				0,
+				10
+			],
+			"to": [
+				4,
+				6,
+				13.25
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						4,
+						8,
+						8,
+						14
+					],
+					"texture": "#desk"
+				},
+				"east": {
+					"uv": [
+						2.75,
+						10,
+						6,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0,
+						10,
+						4,
+						13.25
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "poignée du dos [111]",
+			"from": [
+				0,
+				1.25,
+				13.25
+			],
+			"to": [
+				2,
+				2.75,
+				14.25
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						13.25,
+						2,
+						14.75
+					],
+					"texture": "#se_chrome"
+				},
+				"east": {
+					"uv": [
+						1.75,
+						13.25,
+						2.75,
+						14.75
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						0,
+						13.25,
+						2,
+						14.25
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						0,
+						1.75,
+						2,
+						2.75
+					],
+					"texture": "#se_chrome"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

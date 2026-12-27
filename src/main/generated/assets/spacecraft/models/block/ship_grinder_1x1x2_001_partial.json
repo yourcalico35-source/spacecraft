@@ -1,0 +1,17 @@
+{
+  "parent": "spacecraft:block/template_ship_grinder_1x1x2_001",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_partial",
+    "disc": "spacecraft:block/ship_grinder_disc_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "guard": "spacecraft:block/ship_grinder_guard_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/se_plate_partial",
+    "se_chrome": "spacecraft:block/se_chrome_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_hazard": "spacecraft:block/se_hazard_partial",
+    "se_plate": "spacecraft:block/se_plate_partial",
+    "se_port": "spacecraft:block/se_port_partial"
+  }
+}

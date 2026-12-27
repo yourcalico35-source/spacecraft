@@ -9,7 +9,9 @@ import org.jspecify.annotations.Nullable;
  * Une fonction pure coûte {@value #CALL_COST} ; une fonction qui interroge le monde par {@link ScriptHost} coûte davantage
  * ({@value #HOST_COST} à {@value #COUNT_COST}, calibré sur son coût réel), plus un par élément de liste produit ou parcouru
  * et un par tranche de 32 caractères produits ; chaque action mise de côté coûte {@value #ACTION_COST} (vérification et
- * exécution). Aucune fonction n'accède au monde autrement que par {@link ScriptHost}.
+ * exécution), chaque bloc visé par une fonction d'écran {@value #SCREEN_COST}. La lecture d'un inventaire de plus de
+ * {@value #SLOTS_PER_COST} emplacements se paie par tranche ({@link #extraSlotCost}). Aucune fonction n'accède au monde autrement que
+ * par {@link ScriptHost}.
  */
 public enum Builtin {
 	// Blocs de la construction.
@@ -30,6 +32,12 @@ public enum Builtin {
 	CRAFT("craft", 3, 3, Builtin.CALL_COST, false),
 	QUEUED("queued", 2, 2, Builtin.CALL_COST, false),
 	FILTERED("filtered", 2, 2, Builtin.HOST_COST, false),
+	// Écrans (2026-12-24) : noms non réservés, pour la même raison.
+	WRITE("write", 2, 9, Builtin.CALL_COST, false),
+	BAR("bar", 2, 2, Builtin.CALL_COST, false),
+	COLOR("color", 2, 2, Builtin.CALL_COST, false),
+	SIZE("size", 2, 2, Builtin.CALL_COST, false),
+	CLEAR("clear", 1, 1, Builtin.CALL_COST, false),
 	// Exécution.
 	ARG("arg", 0, 0),
 	TICK("tick", 0, 0),
@@ -66,8 +74,12 @@ public enum Builtin {
 	public static final int PROPERTY_COST = 20;
 	/** Coût de {@code count} et de {@code queued} par bloc compté (parcours d'un inventaire). */
 	public static final int COUNT_COST = 30;
+	/** Emplacements lus pour le prix d'une lecture : ceux d'un grand coffre. Un inventaire plus grand paie chaque tranche entamée. */
+	public static final int SLOTS_PER_COST = 54;
 	/** Coût de chaque action mise de côté par {@code act} / {@code gridact}. */
 	public static final int ACTION_COST = 20;
+	/** Coût, pour une fonction d'écran, de chaque bloc visé (écran ou non). */
+	public static final int SCREEN_COST = 5;
 
 	private static final Map<String, Builtin> BY_NAME = new HashMap<>();
 
@@ -97,6 +109,14 @@ public enum Builtin {
 		this.maxArgs = maxArgs;
 		this.cost = cost;
 		this.reserved = reserved;
+	}
+
+	/**
+	 * Surplus d'une lecture de coût {@code cost} qui parcourt un inventaire de {@code slots} emplacements : ce coût pour chaque tranche de
+	 * {@value #SLOTS_PER_COST} entamée après la première ; nul jusqu'à {@value #SLOTS_PER_COST} emplacements.
+	 */
+	public static int extraSlotCost(int cost, int slots) {
+		return cost * Math.max(0, Math.ceilDiv(slots, SLOTS_PER_COST) - 1);
 	}
 
 	/** Coût de base d'un appel (instructions). */

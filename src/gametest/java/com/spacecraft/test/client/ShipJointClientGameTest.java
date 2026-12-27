@@ -11,6 +11,7 @@ import com.spacecraft.content.blockentity.BatteryBlockEntity;
 import com.spacecraft.content.blockentity.CargoContainerBlockEntity;
 import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
 import com.spacecraft.core.definition.BlockDefinitions;
+import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.registry.ModItems;
 import com.spacecraft.ship.ShipEntity;
@@ -67,6 +68,8 @@ import org.lwjgl.glfw.GLFW;
  */
 public class ShipJointClientGameTest implements FabricClientGameTest {
 	private static final int SLAB_Y = -58;
+	/** Œil du joueur créatif à côté du plateau, les pieds au-dessus de la dalle : il y tient, qu'il vole encore ou non. */
+	private static final Vec3 SLAB_VIEW = new Vec3(3.5, -55.35, 3.5);
 	private static final BlockPos ROTOR = new BlockPos(0, SLAB_Y + 1, 0);
 	private static final BlockPos PISTON = new BlockPos(-7, SLAB_Y + 1, 0);
 	private static final BlockPos HINGE = new BlockPos(-7, SLAB_Y + 1, 6);
@@ -182,7 +185,31 @@ public class ShipJointClientGameTest implements FabricClientGameTest {
 		context.waitTicks(6);
 		waitForChunks.run();
 		Shots.take(context, "joint_04_charniere");
+		finishedHead(context, server, waitForChunks, pistonHead, "joint_09_piston_tete_finie", new Vec3(1.6, 0.6, -2.6), new Vec3(0.0, -1.0, 0.0));
+		finishedHead(context, server, waitForChunks, hingeHead, "joint_10_charniere_tete_finie", new Vec3(1.4, 0.8, -2.6), new Vec3(0.0, -0.4, 0.0));
 		context.runOnClient(minecraft -> HudVisibility.hide(minecraft, false));
+	}
+
+	/**
+	 * Tête {@code headId} montrée finie (modèle en relief) le temps d'une capture, l'œil à {@code eye} de son centre ; la base la crée en
+	 * squelette, elle y revient ensuite.
+	 */
+	private static void finishedHead(ClientGameTestContext context, TestServerContext server, Runnable waitForChunks, int headId, String name,
+		Vec3 eye, Vec3 target) {
+		setHeadStage(server, headId, BuildStage.COMPLETE);
+		Vec3 center = server.computeOnServer(s -> ship(s, headId).getTransform().toWorld(new Vec3(0.5, 0.5, 0.5)));
+		look(server, center.add(eye), center.add(target));
+		context.waitTicks(10);
+		waitForChunks.run();
+		Shots.take(context, name);
+		setHeadStage(server, headId, BuildStage.FRAME);
+	}
+
+	static void setHeadStage(TestServerContext server, int headId, BuildStage stage) {
+		server.runOnServer(s -> {
+			ShipEntity head = ship(s, headId);
+			head.setBlockState(BlockPos.ZERO, head.getBlockState(BlockPos.ZERO).setValue(BuildStage.PROPERTY, stage));
+		});
 	}
 
 	/** Vaisseau qui monte, rotor en rotation portant un bras : faces confondues en rendu (vaisseau → tête), capture. */
@@ -223,11 +250,13 @@ public class ShipJointClientGameTest implements FabricClientGameTest {
 		}
 		context.runOnClient(minecraft -> HudVisibility.hide(minecraft, true));
 		Shots.take(context, "joint_02_rotor_vol");
-		context.runOnClient(minecraft -> HudVisibility.hide(minecraft, false));
 		server.runOnServer(s -> {
 			ship(s, ids[0]).dock().cluster().frame().stopMotion();
 			((JointBaseBlockEntity) ship(s, ids[0]).blockEntityHost().get(SHIP_BASE)).setVelocity(0.0);
 		});
+		finishedHead(context, server, waitForChunks, headId, "joint_11_rotor_tete_finie", new Vec3(-1.6, 0.4, 2.4), new Vec3(0.0, -0.5, 0.0));
+		finishedHead(context, server, waitForChunks, headId, "joint_12_rotor_tete_finie", new Vec3(1.6, 0.4, -2.4), new Vec3(0.0, -0.5, 0.0));
+		context.runOnClient(minecraft -> HudVisibility.hide(minecraft, false));
 	}
 
 	/** Joueur (survie) debout sur le plateau du rotor au sol qui tourne : attaché, sans dérive locale ; capture. */
@@ -290,7 +319,7 @@ public class ShipJointClientGameTest implements FabricClientGameTest {
 		waitServer(context, server, s -> Math.abs(base(s, ROTOR).turnValue() - Math.toRadians(45.0)) < 1.0e-3 && base(s, ROTOR).rate() == 0.0, 400,
 			"le rotor n'atteint pas 45°");
 		server.runCommand("gamemode creative @a");
-		look(server, new Vec3(3.5, -55.4, 3.5), new Vec3(1.5, -56.5, 0.5));
+		look(server, SLAB_VIEW, new Vec3(1.5, -56.5, 0.5));
 		context.waitTicks(5);
 		waitForChunks.run();
 		context.getInput().lookAt(ROTOR.east());
@@ -329,7 +358,7 @@ public class ShipJointClientGameTest implements FabricClientGameTest {
 		server.runCommand("gamemode creative @a");
 		server.runCommand("item replace entity @a weapon.mainhand with spacecraft:grid_converter");
 		server.runCommand("item replace entity @a weapon.offhand with minecraft:snowball");
-		look(server, new Vec3(3.5, -55.4, 3.5), new Vec3(1.0, -55.5, 1.0));
+		look(server, SLAB_VIEW, new Vec3(1.0, -55.5, 1.0));
 		context.waitTicks(10);
 		BlockPos[] bases = {ROTOR, PISTON, HINGE};
 
@@ -407,8 +436,8 @@ public class ShipJointClientGameTest implements FabricClientGameTest {
 
 	// --- Mise en place (serveur) --------------------------------------------------------------------------------------
 
-	/** Base posée sur la dalle, batterie chargée à l'est, petit cargo à l'ouest avec deux plaques d'acier. */
-	private static void worldBase(ServerLevel level, BlockPos pos, Block block, Direction facing) {
+	/** Base posée sur la dalle, batterie chargée à l'est, petit cargo à l'ouest avec de quoi payer sa tête. */
+	static void worldBase(ServerLevel level, BlockPos pos, Block block, Direction facing) {
 		level.setBlockAndUpdate(pos, block.defaultBlockState().setValue(SEBlock.FACING, facing));
 		level.setBlockAndUpdate(pos.east(), ModBlocks.BATTERY.defaultBlockState());
 		level.setBlockAndUpdate(pos.west(), ModBlocks.SMALL_CARGO_CONTAINER.defaultBlockState());
@@ -451,7 +480,7 @@ public class ShipJointClientGameTest implements FabricClientGameTest {
 		return new int[] {ship.getId()};
 	}
 
-	private static int awaitHead(ClientGameTestContext context, TestServerContext server, BlockPos basePos) {
+	static int awaitHead(ClientGameTestContext context, TestServerContext server, BlockPos basePos) {
 		waitServer(context, server, s -> {
 			UUID head = JointHeads.headShip(base(s, basePos));
 			Entity entity = head == null ? null : s.overworld().getEntity(head);
@@ -498,7 +527,7 @@ public class ShipJointClientGameTest implements FabricClientGameTest {
 	}
 
 	/** Extension de rendu du piston et écart entre le bout du tube (monde) et la face de la base, pire des fractions d'image. */
-	private static double[] tubeCheck(Minecraft minecraft, int headId, Vector3d face) {
+	static double[] tubeCheck(Minecraft minecraft, int headId, Vector3d face) {
 		ClientDocking.PistonHead head = ClientDocking.pistonHead(headId);
 		if (head == null) {
 			throw new AssertionError("tête de piston inconnue du client");
@@ -526,14 +555,14 @@ public class ShipJointClientGameTest implements FabricClientGameTest {
 
 	// --- Outils ---------------------------------------------------------------------------------------------------------
 
-	private static JointBaseBlockEntity base(MinecraftServer server, BlockPos pos) {
+	static JointBaseBlockEntity base(MinecraftServer server, BlockPos pos) {
 		if (!(server.overworld().getBlockEntity(pos) instanceof JointBaseBlockEntity base)) {
 			throw new AssertionError("base absente en " + pos.toShortString());
 		}
 		return base;
 	}
 
-	private static ShipEntity ship(MinecraftServer server, int id) {
+	static ShipEntity ship(MinecraftServer server, int id) {
 		ShipEntity ship = ShipManager.get(server.overworld()).byId(id);
 		if (ship == null) {
 			throw new AssertionError("vaisseau " + id + " introuvable");
@@ -541,7 +570,7 @@ public class ShipJointClientGameTest implements FabricClientGameTest {
 		return ship;
 	}
 
-	private static void waitServer(ClientGameTestContext context, TestServerContext server, java.util.function.Predicate<MinecraftServer> condition,
+	static void waitServer(ClientGameTestContext context, TestServerContext server, java.util.function.Predicate<MinecraftServer> condition,
 			int maxTicks, String failure) {
 		for (int tick = 0; tick < maxTicks; tick++) {
 			if (server.computeOnServer(condition::test)) {

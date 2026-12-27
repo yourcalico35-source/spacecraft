@@ -249,10 +249,7 @@ public class MissileEntity extends Projectile {
 
 	/** La cible verrouillée est-elle encore suivie : vivante (vaisseau non vide), dans le niveau du missile ? */
 	private boolean tracks(TurretTargeting.Target target) {
-		return target.alive() && switch (target) {
-			case TurretTargeting.EntityTarget entity -> entity.entity().level() == level();
-			case TurretTargeting.ShipTarget ship -> ship.ship().level() == level();
-		};
+		return target.alive() && target.level() == level();
 	}
 
 	/** Traînée (client) : fumée le long du dernier pas, une flamme au tube. */

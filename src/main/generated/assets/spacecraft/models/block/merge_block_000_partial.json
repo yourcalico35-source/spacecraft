@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_merge_block_000",
+  "textures": {
+    "back": "spacecraft:block/merge_block_back_partial",
+    "claw": "spacecraft:block/merge_block_claw_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/se_plate_partial",
+    "se_chrome": "spacecraft:block/se_chrome_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_hazard": "spacecraft:block/se_hazard_partial",
+    "se_plate": "spacecraft:block/se_plate_partial"
+  }
+}

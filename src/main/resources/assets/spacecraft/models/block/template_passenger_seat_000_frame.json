@@ -1,0 +1,4 @@
+{
+	"__comment": "Squelette du siège passager : la même forme en treillis, comme sa collision (écrit à la main).",
+	"parent": "spacecraft:block/template_passenger_seat_000"
+}

@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.pressure.PressureSettings;
+import com.spacecraft.registry.SESound;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -136,8 +137,8 @@ public class HangarDoorBlock extends SlidingDoorBlock {
 	}
 
 	@Override
-	public float soundPitch() {
-		return 0.6F;
+	public SESound moveSound(boolean open) {
+		return open ? SESound.HANGAR_DOOR_OPEN : SESound.HANGAR_DOOR_CLOSE;
 	}
 
 	/** Le bloc en {@code pos} est-il au bout du rideau (pas de porte du même groupe dans la direction de remontée) ? */

@@ -37,6 +37,8 @@ public final class SuitRuntime {
 	float throttle;
 	long throttleTick = NEVER;
 	long lastJetEngagedTick = NEVER;
+	/** Dernier tick où le jetpack portait le joueur en l'air, d'après le serveur seul ({@link SuitService#jetpackFlying}). */
+	long lastAirborneTick = NEVER;
 	int asphyxiaTicks;
 	/** Air respirable au tick précédent : à l'arrivée, on le suppose (un joueur qui apparaît dans le vide ferme son casque). */
 	boolean lastBreathable = true;
@@ -51,6 +53,9 @@ public final class SuitRuntime {
 	private int flipsInWindow;
 	private long soundWindowStart = NEVER;
 	private int soundsInWindow;
+
+	/** Poussée observée en apesanteur moins poussée payée (axes·ticks) : au-delà d'une tolérance, elle est due. */
+	private double thrustOwed;
 
 	/** Compteur de remises à zéro anticheat (tests, débogage). */
 	public int flyingResets;
@@ -199,9 +204,41 @@ public final class SuitRuntime {
 
 	/** Consommation du jetpack pour une poussée {@code throttle} (somme des axes, dans [0, 3]) pendant un tick. */
 	public void burnJetpack(double throttle) {
-		double t = Mth.clamp(throttle, 0.0, 3.0);
-		hydrogen = Math.max(0.0, hydrogen - t * SuitSettings.jetpackHydrogenPerTick);
-		energy = Math.max(0.0, energy - t * SuitSettings.jetpackEnergyPerTick);
+		burn(Mth.clamp(throttle, 0.0, 3.0));
+	}
+
+	private void burn(double thrust) {
+		hydrogen = Math.max(0.0, hydrogen - thrust * SuitSettings.jetpackHydrogenPerTick);
+		energy = Math.max(0.0, energy - thrust * SuitSettings.jetpackEnergyPerTick);
+	}
+
+	/**
+	 * Poussée (axes·ticks) que montre un déplacement accepté en apesanteur ({@code DriftGuard}), à comparer à la poussée payée
+	 * ({@link #settleThrust}).
+	 */
+	public void oweThrust(double thrust) {
+		thrustOwed = Math.min(SuitSettings.driftThrustDebt, thrustOwed + Math.max(0.0, thrust));
+	}
+
+	/**
+	 * Tick en apesanteur où {@code paid} (axes) vient d'être brûlé ({@link #burnJetpack}) : la poussée observée qui dépasse nettement ce qui
+	 * a été payé est brûlée à son tour. Un client honnête annonce toujours au moins ce qu'il pousse : seuls des paquets groupés le mettent en
+	 * retard, et il paie alors ce qu'il a réellement poussé. Réservoir vide : le reste attend la prochaine recharge.
+	 */
+	public void settleThrust(double paid) {
+		thrustOwed = Math.max(-SuitSettings.driftThrustCredit, thrustOwed - paid);
+		if (thrustOwed <= SuitSettings.driftThrustTolerance) {
+			return;
+		}
+		double affordable = SuitSettings.jetpackHydrogenPerTick > 0.0 ? hydrogen / SuitSettings.jetpackHydrogenPerTick : thrustOwed;
+		double due = Math.min(thrustOwed, affordable);
+		burn(due);
+		thrustOwed -= due;
+	}
+
+	/** Poussée due (axes·ticks), négative quand le joueur a payé d'avance (tests, débogage). */
+	public double thrustOwed() {
+		return thrustOwed;
 	}
 
 	/** Fixe une jauge (administration, tests), bornée à sa capacité. */

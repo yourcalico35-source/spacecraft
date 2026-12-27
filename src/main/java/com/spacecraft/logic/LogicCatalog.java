@@ -19,11 +19,13 @@ import com.spacecraft.content.blockentity.power.ReactorBlockEntity;
 import com.spacecraft.content.blockentity.ship.ConnectorBlockEntity;
 import com.spacecraft.content.blockentity.ship.ThrusterBlockEntity;
 import com.spacecraft.grid.GridContext;
+import com.spacecraft.logic.screen.TextScreenBlockEntity;
 import com.spacecraft.registry.ModBlockEntities;
 import com.spacecraft.ship.dock.DockingService;
 import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -119,7 +121,7 @@ public final class LogicCatalog {
 			}
 			BlockState toggled = state.cycle(AirVentBlock.DEPRESSURIZE);
 			call.context().setBlockState(call.block().gridPos(), toggled, Block.UPDATE_ALL);
-			call.context().playSound(call.block().gridPos(), SoundEvents.COPPER_TRAPDOOR_CLOSE, 0.8F, toggled.getValue(AirVentBlock.DEPRESSURIZE) ? 0.8F : 1.2F);
+			AirVentBlock.playToggle(call.context(), call.block().gridPos(), toggled);
 			return true;
 		})));
 		PropertyRegistry.register(ModBlockEntities.AIR_VENT, List.of(
@@ -169,6 +171,8 @@ public final class LogicCatalog {
 			PropertyDef.bool("active", be -> be instanceof EventControllerBlockEntity controller && controller.active())));
 		PropertyRegistry.register(ModBlockEntities.INTERIOR_LIGHT, List.of(
 			PropertyDef.bool("lit", be -> be instanceof InteriorLightBlockEntity light && light.lit())));
+		PropertyRegistry.register(ModBlockEntities.SCREEN, List.of(
+			PropertyDef.bool("lit", be -> be instanceof TextScreenBlockEntity screen && screen.lit())));
 
 		// Machines qui assemblent (2026-12-23) : commander un objet (« steel_plate 50 »), vider la file ; reste à fabriquer, avancement, état.
 		for (var type : List.of(ModBlockEntities.SURVIVAL_KIT, ModBlockEntities.ASSEMBLER)) {
@@ -190,7 +194,8 @@ public final class LogicCatalog {
 		}
 
 		// Trieur de convoyeurs (2026-12-16) : marche/arrêt communs ; filtre rempli objet par objet ou vidé, demandes des assembleurs
-		// (2026-12-23 ; droits de l'auteur vérifiés par ActionService) ; objets passés récemment, emplacements remplis du filtre, état.
+		// (2026-12-23 ; droits de l'auteur vérifiés par ActionService), liste noire ou blanche (2026-12-26) ; objets passés récemment,
+		// emplacements remplis du filtre, état.
 		BlockActions.register(ModBlockEntities.CONVEYOR_SORTER, List.of(
 			ActionDef.of("filter_add", ArgType.TEXT, call -> {
 				Item item = ItemOrder.item(((ActionArg.Text) call.arg()).value());
@@ -204,16 +209,26 @@ public final class LogicCatalog {
 			ActionDef.of("requests_off", ArgType.NONE, call -> call.block() instanceof ConveyorSorterBlockEntity sorter && sorter.setRequests(false)),
 			ActionDef.of("requests_toggle", ArgType.NONE, call -> call.block() instanceof ConveyorSorterBlockEntity sorter
 				&& sorter.setRequests(!sorter.requests())),
+			ActionDef.of("blacklist_on", ArgType.NONE, call -> call.block() instanceof ConveyorSorterBlockEntity sorter && sorter.setBlacklist(true)),
+			ActionDef.of("blacklist_off", ArgType.NONE, call -> call.block() instanceof ConveyorSorterBlockEntity sorter && sorter.setBlacklist(false)),
+			ActionDef.of("blacklist_toggle", ArgType.NONE, call -> call.block() instanceof ConveyorSorterBlockEntity sorter
+				&& sorter.setBlacklist(!sorter.filter().blacklist())),
 			ActionDef.of("filter_clear", ArgType.NONE, call -> call.block() instanceof ConveyorSorterBlockEntity sorter && sorter.clearFilter())));
 		PropertyRegistry.register(ModBlockEntities.CONVEYOR_SORTER, List.of(
 			PropertyDef.bool("active", be -> be instanceof ConveyorSorterBlockEntity sorter && sorter.active()),
 			PropertyDef.number("filter_count", be -> be instanceof ConveyorSorterBlockEntity sorter ? sorter.filter().count() : 0.0),
 			PropertyDef.bool("requests", be -> be instanceof ConveyorSorterBlockEntity sorter && sorter.requests()),
+			PropertyDef.bool("blacklist", be -> be instanceof ConveyorSorterBlockEntity sorter && sorter.filter().blacklist()),
 			PropertyDef.number("status", be -> be instanceof ConveyorSorterBlockEntity sorter ? sorter.status().ordinal() : 0.0)));
 
 		// Le poste de pilotage n'a pas de marche/arrêt (comme dans SE) ; sa barre a ses propres emplacements. Le siège passager non plus.
 		BlockActions.excludeOnOff(ModBlockEntities.COCKPIT);
 		BlockActions.excludeOnOff(ModBlockEntities.PASSENGER_SEAT);
+	}
+
+	/** Emplacements d'inventaire que parcourt la lecture de la propriété {@code property} de ce bloc : ceux du contenant pour {@code fill}. */
+	public static int slotsRead(SEBlockEntity blockEntity, String property) {
+		return property.equals("fill") && blockEntity instanceof SEContainerBlockEntity container ? container.getContainerSize() : 0;
 	}
 
 	/** Remplissage d'un contenant : somme des piles rapportées à leur taille maximale, divisée par le nombre d'emplacements. */
@@ -290,10 +305,19 @@ public final class LogicCatalog {
 			return false;
 		}
 		boolean locked = connectorState(call.block().getBlockState()) == 2.0;
-		if (request == ConnectorRequest.LOCK && locked || request == ConnectorRequest.UNLOCK && !locked) {
+		if (request == ConnectorRequest.LOCK && locked) {
 			return false;
 		}
-		DockingService.get(level).requestToggle(call.context(), call.block().gridPos(), call.agent().actingPlayer(level));
+		DockingService docking = DockingService.get(level);
+		BlockPos pos = call.block().gridPos();
+		ServerPlayer author = call.agent().actingPlayer(level);
+		switch (request) {
+			case LOCK -> docking.requestLock(call.context(), pos, author);
+			case TOGGLE -> docking.requestToggle(call.context(), pos, author);
+			case UNLOCK -> {
+				return docking.requestUnlock(call.context(), pos, author, locked);
+			}
+		}
 		return true;
 	}
 }

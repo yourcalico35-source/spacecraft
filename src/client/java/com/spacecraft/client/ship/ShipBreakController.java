@@ -7,6 +7,7 @@ import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipRaycast;
 import com.spacecraft.ship.interact.ShipBlockGetter;
+import com.spacecraft.ship.interact.ShipInteractionRules;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import java.util.ArrayList;
 import java.util.List;
@@ -124,7 +125,7 @@ public final class ShipBreakController {
 			return;
 		}
 		BlockState target = hit.ship().getBlockState(hit.localPos());
-		if (ship != hit.ship() || !hit.localPos().equals(local) || target != state) {
+		if (ship != hit.ship() || !hit.localPos().equals(local) || state == null || !ShipInteractionRules.sameBreakTarget(state, target)) {
 			start(player, hit);
 			player.swing(InteractionHand.MAIN_HAND);
 			return;

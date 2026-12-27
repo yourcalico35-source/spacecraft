@@ -1,6 +1,7 @@
 package com.spacecraft.content.blockentity.door;
 
 import com.spacecraft.content.block.door.DoorObstruction;
+import com.spacecraft.content.block.door.DoorVoice;
 import com.spacecraft.content.block.door.HangarShutterBlock;
 import com.spacecraft.content.block.door.HangarShutterCurtainBlock;
 import com.spacecraft.content.block.door.HangarShutterGroups;
@@ -14,22 +15,27 @@ import com.spacecraft.logic.config.ConfigSchema;
 import com.spacecraft.logic.config.ConfigValue;
 import com.spacecraft.logic.config.Configurable;
 import com.spacecraft.logic.config.CopyableSettings;
+import com.spacecraft.network.payload.ShutterMovePayload;
 import com.spacecraft.pressure.PressureSettings;
 import com.spacecraft.registry.ModBlockEntities;
+import com.spacecraft.registry.SESound;
+import com.spacecraft.remote.RemoteView;
+import com.spacecraft.ship.ShipEntity;
 import java.util.List;
 import java.util.UUID;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -50,9 +56,11 @@ import org.jspecify.annotations.Nullable;
  *       au premier tick dans le monde ; une fermeture due à la perte du signal, refusée ou inversée, reprend d'elle-même quand la
  *       course est libre.</li>
  *   <li>Un caisson hors service (sous son seuil critique ou arrêté) est figé.</li>
+ *   <li>Sons (docs/BLOCK_SOUNDS_DESIGN.md §7) : un seul caisson parle pour le groupe ({@link DoorVoice}) ; au départ d'une course, il
+ *       envoie {@link ShutterMovePayload} aux joueurs à portée, et leur client enchaîne départ, course et arrivée.</li>
  * </ul>
  */
-public class HangarShutterBlockEntity extends SEBlockEntity implements Configurable {
+public class HangarShutterBlockEntity extends SEBlockEntity implements Configurable, DoorVoice {
 	public static final String LENGTH_KEY = "length";
 	public static final String REDSTONE_KEY = "redstone";
 	public static final int FIELD_REDSTONE = ConfigSchema.FIRST_BLOCK_FIELD;
@@ -86,8 +94,12 @@ public class HangarShutterBlockEntity extends SEBlockEntity implements Configura
 	/** Dernier avancement lu ({@code -1} : inconnu) et sa cible : à l'arrêt, le rideau n'est relu que toutes les secondes. */
 	private int lastProgress = -1;
 	private int lastTarget = -1;
-	/** Sens du dernier pas (+1 fermeture, −1 ouverture, 0 arrêt) : un son au départ de chaque mouvement. */
-	private int lastDirection;
+	/** Cible de la course que ce caisson a annoncée aux joueurs, ou −1 : une annonce au départ de chaque mouvement, et si la cible change. */
+	private int announcedTarget = -1;
+	/** Ce caisson joue-t-il les sons de son groupe ? */
+	private boolean voice;
+	/** Le groupe a-t-il élu son caisson depuis la création de cette block entity ? */
+	private boolean elected;
 
 	public HangarShutterBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlockEntities.HANGAR_SHUTTER, pos, state);
@@ -145,6 +157,28 @@ public class HangarShutterBlockEntity extends SEBlockEntity implements Configura
 		this.lastUser = player.getUUID();
 	}
 
+	@Override
+	public void setVoice(boolean voice) {
+		this.voice = voice;
+		elected = true;
+	}
+
+	@Override
+	public boolean speaking() {
+		return announcedTarget >= 0;
+	}
+
+	@Override
+	public boolean moving(GridContext context) {
+		BlockState state = context.getBlockState(gridPos());
+		return state.getBlock() instanceof HangarShutterBlock && HangarShutterBlock.progress(state, gridPos(), context::getBlockState) != target(state);
+	}
+
+	/** Avancement visé (quarts de case). */
+	private int target(BlockState state) {
+		return state.getValue(HangarShutterBlock.OPEN) ? 0 : length * ShutterShapes.QUARTERS;
+	}
+
 	// --- Tick -------------------------------------------------------------------------------------------
 
 	@Override
@@ -168,7 +202,7 @@ public class HangarShutterBlockEntity extends SEBlockEntity implements Configura
 			inheritLength(context, state, pos);
 		}
 		boolean open = state.getValue(HangarShutterBlock.OPEN);
-		int target = open ? 0 : length * ShutterShapes.QUARTERS;
+		int target = target(state);
 		// 3. Avancement lu dans le rideau : à chaque pas, et toutes les secondes à l'arrêt (toutes les demi-secondes si une
 		// fermeture demandée par la redstone attend que la course se libère).
 		boolean idle = lastProgress >= 0 && lastProgress == lastTarget && target == lastTarget;
@@ -194,19 +228,29 @@ public class HangarShutterBlockEntity extends SEBlockEntity implements Configura
 		// 4. Arrêt.
 		if (progress == target || !isWorking()) {
 			timer = 0;
-			lastDirection = 0;
+			if (progress == target && announcedTarget >= 0 && announcedTarget != target) {
+				// Ordre annulé avant le premier pas : le client n'attend plus l'ancienne cible.
+				announce(context, pos, target);
+			}
+			announcedTarget = -1;
 			if (!open && progress == target) {
 				// Fermée : une fermeture demandée par la redstone est accomplie.
 				redstoneClose = false;
 			}
 			return;
 		}
+		int direction = target > progress ? 1 : -1;
+		// Dès l'ordre, avant le premier pas. Une fermeture qui va buter n'est pas annoncée (relue à chaque tick jusqu'au pas), ni le retour
+		// du seul quart fait par un caisson pendant qu'un autre butait.
+		if (target != announcedTarget && speaks(context, pos)
+			&& (direction > 0 ? !groupBlocked(context, pos) : progress > 1 || announcedTarget >= 0)) {
+			announce(context, pos, target);
+		}
 		if (++timer < PressureSettings.hangarShutterStepTicks) {
 			return;
 		}
 		timer = 0;
 		ShutterOrientation orientation = HangarShutterBlock.orientation(state);
-		int direction = target > progress ? 1 : -1;
 		if (direction > 0) {
 			// 5. Fermeture : quart suivant.
 			int next = progress + 1;
@@ -214,8 +258,7 @@ public class HangarShutterBlockEntity extends SEBlockEntity implements Configura
 			int extent = next - ShutterShapes.QUARTERS * (k - 1);
 			BlockPos cell = pos.relative(orientation.exit(), k);
 			if (extent == 1) {
-				if (k > HangarShutterBlock.MAX_LENGTH || !HangarShutterGroups.cellFree(context, cell) || obstructed(context, cell, orientation)
-					|| !HangarShutterGroups.mayFill(context, pos, cell)) {
+				if (cellBlocked(context, pos, k, orientation)) {
 					// Inversion « porte d'ascenseur » de tout le groupe ; une fermeture due à la redstone reste demandée.
 					HangarShutterGroups.setTarget(context, HangarShutterGroups.collect(context, pos), true, null, true);
 					notifyObstructed(context);
@@ -242,11 +285,66 @@ public class HangarShutterBlockEntity extends SEBlockEntity implements Configura
 			}
 		}
 		lastProgress = progress + direction;
-		// 7. Sons au départ d'un mouvement.
-		if (direction != lastDirection) {
-			context.playSound(pos, direction > 0 ? SoundEvents.IRON_DOOR_CLOSE : SoundEvents.IRON_DOOR_OPEN, 0.6F, 0.6F);
+		// 7. Arrivée : la course annoncée est finie.
+		if (lastProgress == target) {
+			announcedTarget = -1;
 		}
-		lastDirection = direction;
+	}
+
+	/** La case {@code k} de la course du caisson {@code caisson} arrête-t-elle sa fermeture ? */
+	private static boolean cellBlocked(GridContext context, BlockPos caisson, int k, ShutterOrientation orientation) {
+		BlockPos cell = caisson.relative(orientation.exit(), k);
+		return k > HangarShutterBlock.MAX_LENGTH || !HangarShutterGroups.cellFree(context, cell) || obstructed(context, cell, orientation)
+			|| !HangarShutterGroups.mayFill(context, caisson, cell);
+	}
+
+	/** Un caisson du groupe va-t-il buter au pas suivant ? Toute la porte se rouvrirait. */
+	private static boolean groupBlocked(GridContext context, BlockPos start) {
+		for (BlockPos member : HangarShutterGroups.collect(context, start)) {
+			if (!(context.getBlockEntity(member) instanceof HangarShutterBlockEntity shutter) || !shutter.isWorking()) {
+				continue;
+			}
+			BlockState state = context.getBlockState(member);
+			int progress = HangarShutterBlock.progress(state, member, context::getBlockState);
+			// Au milieu d'une case, la suite est déjà libre.
+			if (progress < shutter.target(state) && progress % ShutterShapes.QUARTERS == 0
+				&& cellBlocked(context, member, progress / ShutterShapes.QUARTERS + 1, HangarShutterBlock.orientation(state))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Ce caisson parle-t-il ? Celui qui a annoncé une course en dit aussi les changements, même si un autre a été élu depuis (deux groupes
+	 * réunis en route) : sinon le client garderait l'ancienne cible.
+	 */
+	private boolean speaks(GridContext context, BlockPos pos) {
+		if (!elected) {
+			HangarShutterGroups.electVoice(context, pos);
+		}
+		return voice || announcedTarget >= 0;
+	}
+
+	/**
+	 * Annonce le départ du rideau vers {@code target} aux joueurs que le son peut atteindre : la portée et le nombre de paquets d'un son
+	 * vanilla joué ici, pour un seul caisson du groupe.
+	 */
+	private void announce(GridContext context, BlockPos pos, int target) {
+		announcedTarget = target;
+		if (!(context.level() instanceof ServerLevel level)) {
+			return;
+		}
+		int shipId = context.ship().orElse(null) instanceof ShipEntity ship ? ship.getId() : ShutterMovePayload.WORLD;
+		ShutterMovePayload payload = new ShutterMovePayload(shipId, pos.immutable(), target, Math.max(1, PressureSettings.hangarShutterStepTicks));
+		Vec3 at = context.toWorld(Vec3.atCenterOf(pos));
+		double range = SESound.SHUTTER_LOOP.event().getRange(SESound.SHUTTER_LOOP.volume());
+		for (ServerPlayer player : level.players()) {
+			if (RemoteView.nearestDistanceSqr(at, player.position(), RemoteView.viewEyeOrNull(player)) < range * range
+				&& ServerPlayNetworking.canSend(player, ShutterMovePayload.TYPE)) {
+				ServerPlayNetworking.send(player, payload);
+			}
+		}
 	}
 
 	/**

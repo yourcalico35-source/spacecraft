@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
  * faces sont des accès de convoyeur (munitions de l'arme : caisses de gatling ou missiles). L'arme ({@link WeaponKind}) vient du
  * bloc, comme pour {@link WeaponBlock} ; les deux tourelles partagent la block entity {@code spacecraft:turret}.
  */
-public class TurretBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock {
+public class TurretBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock, WeaponHolder {
 	private final WeaponKind kind;
 	private final MapCodec<TurretBlock> codec;
 
@@ -38,6 +38,7 @@ public class TurretBlock extends SEEntityBlock implements ConveyorConnectable, F
 	}
 
 	/** Arme de la tourelle : {@link WeaponKind#GATLING_TURRET} ou {@link WeaponKind#MISSILE_TURRET}. */
+	@Override
 	public WeaponKind kind() {
 		return kind;
 	}

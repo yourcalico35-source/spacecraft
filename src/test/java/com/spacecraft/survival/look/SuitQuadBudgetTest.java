@@ -29,6 +29,8 @@ class SuitQuadBudgetTest {
 	private static final int WORN = 1_250;
 	/** La même, vue à plus de 48 blocs. */
 	private static final int FAR = 350;
+	/** Moments comptés d'un repli de casque : ses plaques ne se cachent pas toutes en même temps. */
+	private static final int FOLD_STEPS = 100;
 
 	private static int budget(SuitSlot slot) {
 		return switch (slot) {
@@ -42,8 +44,21 @@ class SuitQuadBudgetTest {
 		};
 	}
 
+	/** Faces de chaque modèle, au pire moment : formé, ou à n'importe quel instant du repli du casque repliable. */
 	private static int[] quads(SuitSlot slot) {
-		return IntStream.range(0, slot.models()).map(model -> SuitModels.get(slot, model).quads()).toArray();
+		return IntStream.range(0, slot.models()).map(model -> most(SuitModels.get(slot, model)::quads)).toArray();
+	}
+
+	private static int[] farQuads(SuitSlot slot) {
+		return IntStream.range(0, slot.models()).map(model -> most(SuitModels.get(slot, model)::farQuads)).toArray();
+	}
+
+	private static int most(FoldCount count) {
+		return IntStream.rangeClosed(0, FOLD_STEPS).map(step -> count.at((float) step / FOLD_STEPS)).max().orElseThrow();
+	}
+
+	private interface FoldCount {
+		int at(float open);
 	}
 
 	private static int heaviest(SuitSlot slot) {
@@ -56,7 +71,7 @@ class SuitQuadBudgetTest {
 		for (SuitSlot slot : SuitSlot.ALL) {
 			int[] quads = quads(slot);
 			System.out.println("[quota des tenues] " + slot + " : " + Arrays.toString(quads) + ", borne " + budget(slot) + ", de loin "
-				+ Arrays.toString(IntStream.range(0, slot.models()).map(model -> SuitModels.get(slot, model).farQuads()).toArray()));
+				+ Arrays.toString(farQuads(slot)));
 			for (int model = 0; model < quads.length; model++) {
 				assertTrue(quads[model] > 0, slot + " " + model + " n'a aucune face");
 				if (quads[model] > budget(slot)) {
@@ -65,6 +80,17 @@ class SuitQuadBudgetTest {
 			}
 		}
 		assertTrue(tooHeavy.isEmpty(), String.join("\n", tooHeavy));
+	}
+
+	/** Casque repliable : le quota tient formé, replié et à chaque pas entre les deux. */
+	@Test
+	void foldingHelmetStaysWithinTheBudgetAllAlong() {
+		PieceModel helmet = SuitModels.get(SuitSlot.HELMET, SuitSlot.HELMET.models() - 1);
+		int most = most(helmet::quads);
+		System.out.println("[quota des tenues] casque repliable : " + helmet.quads() + " faces formé, " + most + " au plus pendant le repli, "
+			+ helmet.quads(1.0F) + " replié ; de loin " + helmet.farQuads() + ", " + most(helmet::farQuads) + " au plus (borne " + HELMET + ")");
+		assertTrue(helmet.quads() <= HELMET && most <= HELMET, helmet.quads() + " faces formé, " + most + " pendant le repli");
+		assertEquals(helmet.fixed().quads(), helmet.quads(1.0F), "replié, il ne reste que les boîtiers");
 	}
 
 	@Test
@@ -94,9 +120,8 @@ class SuitQuadBudgetTest {
 			}
 			int max = 0;
 			for (int model = 0; model < slot.models(); model++) {
-				int quads = SuitModels.get(slot, model).farQuads();
-				assertTrue(quads > 0, slot + " " + model + " disparaît de loin");
-				max = Math.max(max, quads);
+				assertTrue(SuitModels.get(slot, model).farQuads() > 0, slot + " " + model + " disparaît de loin");
+				max = Math.max(max, farQuads(slot)[model]);
 			}
 			far += max;
 		}

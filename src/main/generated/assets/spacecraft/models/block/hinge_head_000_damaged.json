@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_hinge_head_000",
+  "textures": {
+    "common": "spacecraft:block/machine_parts_damaged",
+    "frame": "spacecraft:block/machine_frame_damaged",
+    "knuckle": "spacecraft:block/hinge_head_knuckle_damaged",
+    "panel": "spacecraft:block/machine_panel_damaged",
+    "panel_port": "spacecraft:block/machine_panel_port_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "ring": "spacecraft:block/hinge_head_ring_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
+    "se_port": "spacecraft:block/se_port_damaged",
+    "tongue": "spacecraft:block/hinge_head_tongue_damaged"
+  }
+}

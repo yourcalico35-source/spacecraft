@@ -2,13 +2,14 @@
 
 Mod Fabric pour **Minecraft 26.2** qui reprend les mécaniques de *Space Engineers* : industrie (raffinage, assemblage de composants), énergie sans câbles, logistique par convoyeurs, **vaisseaux pilotables sur 6 axes**, **survie spatiale** (combinaison, oxygène et hydrogène, jetpack, apesanteur, salle médicale, pièces pressurisées et portes étanches) et **l'espace** au-dessus de la planète (on y monte en vaisseau, réacteurs à uranium, gravité artificielle, balises GPS). Un vaisseau est un vrai corps rigide : il a une masse, il subit la gravité, il entre en collision avec le terrain et il se pose sur ses trains d'atterrissage.
 
-- Identifiant du mod : `spacecraft`. Version : `0.3.0`.
-- Numérotation : une mise à jour par semaine. Chaque mise à jour qui ajoute du contenu augmente le chiffre du milieu (`0.3.0`, puis `0.4.0`). Un build qui ne corrige que des bugs de la mise à jour en cours augmente le dernier chiffre (`0.3.1`). La version est réglée par `version` dans `gradle.properties`.
-- Les assets sont originaux, sauf ceux de la peinture et des tenues (voir ci-dessous). Les textures sont générées par `tools/gen_textures.py` et les sons sont ceux de Minecraft, sauf ceux des propulseurs, synthétisés par `tools/thruster_sounds.py`. Aucun asset ni texte de Space Engineers n'est repris.
+- Identifiant du mod : `spacecraft`. Version : `0.4.0`.
+- Numérotation : une mise à jour par semaine. Chaque mise à jour qui ajoute du contenu augmente le chiffre du milieu (`0.4.0`, puis `0.5.0`). Un build qui ne corrige que des bugs de la mise à jour en cours augmente le dernier chiffre (`0.4.1`). La version est réglée par `version` dans `gradle.properties`.
+- Les assets sont originaux, sauf ceux de la peinture, des tenues, du bouclier et du champ de force (voir ci-dessous). Les textures sont générées par `tools/gen_textures.py` et les sons (propulseurs, blocs, portes, outils, armes, explosions, bouclier, champ de force, écrans) sont synthétisés par `tools/thruster_sounds.py`, `tools/block_sounds*.py` et `tools/shield_sounds.py`. Restent ceux de Minecraft pour les minerais, la combinaison et quelques avis (`docs/BLOCK_SOUNDS_DESIGN.md`, §7.4). Aucun asset ni texte de Space Engineers n'est repris.
 - **Peinture** : d'après le mod [SC Painter](https://github.com/g0shtj0sh/spacecraft-addon) de **g0shtj0sh**, sous licence MIT. Les textures des finitions et l'icône du pistolet viennent de ce mod ; le texte de sa licence est dans `LICENSE_SC_PAINTER`, livré dans le jar.
 - Ce mod n'est ni affilié à Keen Software House ni approuvé par ce studio. *Space Engineers* est une marque de Keen Software House.
-- **Tenues** : d'après l'addon [SpaceCraft Suit](https://github.com/g0shtj0sh/spacecraft-addon/tree/main/communaute/spacecraft-suit) de **Maxou**, sous licence MIT. Leurs modèles, leur rendu et leur écran viennent de cet addon ; le texte de sa licence est dans `LICENSE_SPACECRAFT_SUIT`, livré dans le jar.
-- Licence : tous droits réservés (`fabric.mod.json`), sauf les éléments repris de SC Painter et de SpaceCraft Suit, qui restent sous licence MIT.
+- **Tenues** : d'après l'addon [SpaceCraft Suit](https://github.com/g0shtj0sh/spacecraft-addon/tree/main/communaute/spacecraft-suit) de **Maxou**, sous licence MIT. Leurs modèles, leur rendu, leur écran et l'animation de vol au jetpack viennent de cet addon ; le texte de sa licence est dans `LICENSE_SPACECRAFT_SUIT`, livré dans le jar.
+- **Bouclier et champs de force** : d'après l'addon « Bouclier et champ de force » de **Maxou**, sous licence MIT. Les modèles, les textures, le rendu et l'écran viennent de cet addon ; le texte de sa licence est dans `LICENSE_SHIELDFIELD`, livré dans le jar.
+- Licence : tous droits réservés (`fabric.mod.json`), sauf les éléments repris de SC Painter, de SpaceCraft Suit et de « Bouclier et champ de force », qui restent sous licence MIT.
 
 ![Planche des textures](docs/textures_preview.png)
 
@@ -45,7 +46,7 @@ Mod Fabric pour **Minecraft 26.2** qui reprend les mécaniques de *Space Enginee
 | Java | 25 ou plus récent (exigé par Minecraft 26.2) |
 
 1. Installez Fabric Loader pour Minecraft 26.2.
-2. Copiez `fabric-api-0.161.0+26.2.jar` et `spacecraft-0.3.0.jar` dans le dossier `mods` de l'instance.
+2. Copiez `fabric-api-0.161.0+26.2.jar` et `spacecraft-0.4.0.jar` dans le dossier `mods` de l'instance.
 3. En multijoueur, installez le mod **sur le serveur et sur chaque client** : il ajoute des blocs, des objets et une entité.
 
 **Copie automatique.** La tâche Gradle `deployToInstance` copie le jar dans le dossier `mods` indiqué par `instance_mods_dir` dans `gradle.properties` (à régler sur votre instance de jeu).
@@ -74,7 +75,7 @@ Le fer et l'or sont ceux de vanilla. Les sept minerais du mod apparaissent dans 
 | Cobalt, magnésium, argent | moyen | 6 filons par chunk, taille 8 | y −64 à 32, surtout vers y −16 | fer | Lingot de cobalt, Poudre de magnésium, Lingot d'argent |
 | Platine, uranium | rare | 3 ou 4 filons par chunk (3,67 en moyenne), taille 5 ; la moitié des blocs exposés à l'air sont retirés | y −64 à 0, surtout vers y −32 | fer | Lingot de platine, Lingot d'uranium |
 
-**Blocs de minerai brut.** Pour gagner de la place, 9 minerais bruts d'une même sorte donnent un bloc à l'établi, et le bloc rend les 9 minerais, comme le bloc de fer brut de Minecraft. Il se mine à la pioche de son minerai (pierre ou fer, voir le tableau), sans expérience. Il ne se raffine pas : décomposez-le d'abord.
+**Blocs de minerai brut.** Pour gagner de la place, 9 minerais bruts d'une même sorte donnent un bloc à l'établi, et le bloc rend les 9 minerais, comme le bloc de fer brut de Minecraft. Il se mine à la pioche de son minerai (pierre ou fer, voir le tableau), sans expérience. Il se raffine aussi tel quel, comme les blocs de fer, d'or et de cuivre bruts de Minecraft (voir [Raffinerie](#4-raffinerie)).
 
 **Expérience.** Comme le charbon ou le diamant, les minerais du mod donnent de l'expérience quand on les mine, d'autant plus qu'ils sont rares dans les astéroïdes (la version des abîmes donne autant que la version pierre) :
 
@@ -110,7 +111,7 @@ Le kit de survie est la première machine. Il se fabrique avec des objets vanill
 - il raffine lentement : vitesse ×0,25 et rendement 70 % (10 minerais donnent 7 lingots ; les fractions s'accumulent d'un minerai à l'autre) ;
 - il assemble les composants « de base » à vitesse ×0,5 (voir la colonne « Kit » du tableau d'assemblage).
 
-Il consomme 50 kW pendant qu'il travaille, avec la priorité « Survie ». Sans énergie, il s'arrête : il lui faut des panneaux solaires qui le touchent, et une batterie pour la nuit (4 panneaux et 1 batterie le font tourner jour et nuit, voir [Énergie](#énergie)).
+Il consomme 50 kW pendant qu'il travaille, avec la priorité « Survie ». Sans énergie, il s'arrête : il lui faut des panneaux solaires qui le touchent, et une batterie pour la nuit (8 panneaux et 1 batterie le font tourner jour et nuit, voir [Énergie](#énergie)).
 
 Son interface comporte un emplacement de minerai, 6 emplacements de lingots et 3 sorties de composants. Les lingots raffinés servent directement à l'assemblage. Dans la liste des recettes, un **clic** ajoute 1 composant à la file d'attente et **Maj + clic** en ajoute 10. Dans la file, un **clic** retire 1 composant et **Maj + clic** retire l'entrée entière.
 
@@ -140,7 +141,10 @@ La raffinerie raffine à vitesse ×1 avec un rendement de 100 %. Elle consomme 1
 | Platine / uranium | Lingot de platine / Lingot d'uranium | 3 s |
 | Fer brut, minerai de fer | Lingot de fer | 2 s |
 | Or brut, minerai d'or | Lingot d'or | 2,5 s |
+| Cuivre brut, minerai de cuivre | Lingot de cuivre | 2 s |
 | Roche (`stone`, `cobblestone`, `deepslate`, `cobbled_deepslate`) | Gravier raffiné, 1 pour 2 blocs | 1 s |
+
+Un **bloc de minerai brut** (ceux du mod, et les blocs de fer, d'or et de cuivre bruts) donne le produit de ses 9 minerais, en 9 fois plus de temps : 18 s pour un bloc de fer brut, 27 s pour un bloc d'uranium brut. Le débit est le même qu'avec des minerais séparés, mais une pile en contient 9 fois plus.
 
 ### 5. Assembleur
 
@@ -182,27 +186,35 @@ Dans ce tableau, « silicium » désigne la plaquette de silicium. Les composant
 | Bloc | Rôle |
 |---|---|
 | Petit conteneur cargo | 27 emplacements (3 rangées) |
-| Grand conteneur cargo | 54 emplacements (6 rangées) |
+| Grand conteneur cargo | 3 × 3 × 3 blocs, 729 emplacements ; la fenêtre en montre 54 et défile (molette, barre, flèches, Page ↑ et Page ↓) |
 | Tube convoyeur | se raccorde sur ses 6 faces ; un bras est dessiné vers chaque face reliée |
 | Jonction de convoyeurs | bloc plein raccordé sur ses 6 faces |
-| Trieur de convoyeurs | fait passer de l'arrière vers l'avant les seuls objets de sa liste, et coupe le réseau en deux |
+| Trieur de convoyeurs | fait passer de l'arrière vers l'avant les seuls objets de sa liste, ou tous sauf eux, et coupe le réseau en deux |
 
-Les tubes, les jonctions, les conteneurs et les machines se relient **par simple contact**, sur toutes leurs faces, sauf la face avant des blocs orientés qui n'y servent pas (bouche d'une arme, port d'un connecteur, tuyère d'un propulseur à hydrogène, face de travail d'un outil de vaisseau, sortie d'une bouche d'aération, monture d'une tourelle, liaison d'une articulation). Ils forment alors un réseau de convoyeurs, et les transferts y sont instantanés, comme dans Space Engineers. Un tube montre un bras vers une face exactement quand le réseau y passe : un tube en squelette, qui ne relie encore rien, n'en a aucun, et ses bras apparaissent quand il est soudé à 100 %. Toutes les 0,5 s, chaque machine échange avec le réseau :
+Les tubes, les jonctions, les conteneurs et les machines se relient **par simple contact**, sur toutes leurs faces, sauf la face avant des blocs orientés qui n'y servent pas (bouche d'une arme, port d'un connecteur, tuyère d'un propulseur à hydrogène, face de travail d'un outil de vaisseau, sortie d'une bouche d'aération, monture d'une tourelle, liaison d'une articulation). Les blocs de plusieurs cases ne se relient, eux, que par les ports dessinés sur leur modèle (voir [Les blocs de plusieurs cases](#les-blocs-de-plusieurs-cases)). Tous forment alors un réseau de convoyeurs, et les transferts y sont instantanés, comme dans Space Engineers. Un tube montre un bras vers une face exactement quand le réseau y passe : un tube en squelette, qui ne relie encore rien, n'en a aucun, et ses bras apparaissent quand il est soudé à 100 %. Toutes les 0,5 s, chaque machine échange avec le réseau :
 
-- les raffineries et le kit de survie tirent du minerai depuis les conteneurs ;
+- les raffineries et le kit de survie tirent du minerai depuis les conteneurs (une fois par seconde seulement tant qu'ils n'ont rien à raffiner) ;
 - l'assembleur tire les lingots dont la tête de sa file d'attente a besoin, garde ce qui servira à la suite de la file et renvoie le reste ; file finie et écran fermé, tout ce qui n'a pas servi repart vers les conteneurs ;
-- les machines poussent leurs sorties vers les conteneurs. Seuls les conteneurs cargo acceptent les dépôts du réseau, avec un recours quand ils sont pleins : un connecteur en mode Éjecter jette le trop-plein dehors (voir [Amarrer : le connecteur](#amarrer--le-connecteur-p8)).
+- les machines poussent leurs sorties vers les conteneurs. Seuls les conteneurs cargo acceptent les dépôts du réseau, avec un recours quand ils sont pleins : un connecteur en mode Éjecter détruit le trop-plein (voir [Amarrer : le connecteur](#amarrer--le-connecteur-p8)).
+
+**Voir tous ses conteneurs d'un coup.** Clic droit sur un conteneur cargo : à gauche de son écran, le panneau « Conteneurs reliés » montre tous ceux du même réseau, qu'ils se touchent, soient joints par des tubes, se trouvent de l'autre côté d'un trieur (quel que soit son filtre) ou à bord d'un vaisseau verrouillé à un connecteur. Une ligne donne l'objet le plus abondant, le nom et le remplissage (vert, orange à partir des trois quarts des cases, rouge quand elles sont toutes prises) ; l'infobulle ajoute les cases occupées et la position.
+
+- **Un clic sur une ligne ouvre ce conteneur à la place**, même hors de portée de main : on y prend et on y dépose normalement. La pile tenue au curseur suit : prenez dans l'un, cliquez sur l'autre, déposez.
+- La **molette** ou la barre fait défiler une longue liste. Elle montre 128 conteneurs au plus ; une dernière ligne compte les autres. Les noms donnés dans le terminal (**K**) servent à s'y retrouver : la liste est triée par nom, « Cargo 2 » avant « Cargo 10 ».
+- L'écran d'un conteneur éloigné reste ouvert tant que vous restez près du premier que vous avez ouvert et que le réseau les relie : un tube cassé entre les deux le ferme.
+- Un conteneur que vous n'avez pas le droit d'ouvrir n'est pas dans la liste. Un conteneur seul n'a pas de panneau. Sur un écran très étroit, le panneau se réduit aux icônes.
 
 On obtient donc une chaîne automatique : minerai déposé dans un conteneur, puis raffinerie, puis conteneur, puis assembleur, puis conteneur. Les entonnoirs fonctionnent aussi : ils remplissent les entrées des machines et vident leurs sorties. En multijoueur, une machine n'échange qu'avec les conteneurs de son propriétaire et de son équipe (voir [Multijoueur](#multijoueur--casser-oui-fouiller-non)).
 
-**Le trieur de convoyeurs.** C'est un bloc de 1 × 1 × 1 avec deux ports, l'arrière et l'avant (le côté vers lequel il regarde à la pose). Il travaille en **liste blanche** : clic droit pour ouvrir son écran, puis on règle ses 18 cases. Chaque case est un **fantôme** : on clique dessus avec un objet en main et elle en garde une copie, sans rien prendre. Un clic avec la main vide ou avec Maj vide la case, et Maj-clic sur un objet de l'inventaire l'ajoute à la première case libre. Le bouton « Vider le filtre » efface tout.
+**Le trieur de convoyeurs.** C'est un bloc de 1 × 1 × 1 avec deux ports, l'arrière et l'avant (le côté vers lequel il regarde à la pose). Clic droit pour ouvrir son écran, puis on règle ses 18 cases. Chaque case est un **fantôme** : on clique dessus avec un objet en main et elle en garde une copie, sans rien prendre. Un clic avec la main vide ou avec Maj vide la case, et Maj-clic sur un objet de l'inventaire l'ajoute à la première case libre. Le bouton « Vider le filtre » efface tout.
 
-- **Sens unique.** Le trieur tire lui-même, sur le réseau de l'arrière, les objets de sa liste : dans les conteneurs, dans les sorties des machines (raffineries, assembleur, kit de survie), et dans les entrées d'un assembleur pour ce qui ne sert plus à sa file. Il les pousse vers les conteneurs du réseau de l'avant, puis, s'ils sont pleins, vers un connecteur en mode Éjecter de ce réseau. Il ne pousse rien dans l'autre sens. Le débit est de 32 objets toutes les 0,5 s, soit 64 par seconde. Une sorte que l'avant refuse ne bloque pas les suivantes : chaque passage reprend là où le précédent s'est arrêté.
-- **Frontière.** Le trieur coupe le réseau en deux. Les objets hors de la liste, les gaz (oxygène, hydrogène) et le tirage des machines ne traversent pas : une raffinerie posée devant le trieur ne voit pas les conteneurs de derrière. Seule exception : les demandes des assembleurs (ci-dessous). L'énergie, elle, passe, car elle circule par grille et non par les convoyeurs. Les tubes collés aux deux ports y dessinent un bras, ceux collés aux flancs n'en dessinent pas.
-- **Demandes des assembleurs.** Vous pouvez trier toute votre base et continuer à fabriquer. Quand un assembleur (ou un kit de survie) manque d'un ingrédient sur son propre réseau, il va le chercher dans les conteneurs triés, à travers les trieurs dont la liste contient cet objet : dans les deux sens, et à travers plusieurs trieurs à la suite. Il ne prend que ce que sa file demande, et le trieur ne lui reprend rien de ce qui sert à la file, sauf quand il ne reste plus de place pour l'élément en cours. Une fois la file vide et l'écran fermé, ce qui reste repart dans les tubes et le trieur le range, même sans conteneur du côté de l'assembleur. Une demande fouille 64 réseaux au plus, du plus proche au plus lointain ; si l'objet n'est nulle part, l'assembleur redemande toutes les 2 secondes. Le bouton « Demandes assembleurs : oui » de l'écran du trieur (ou son écran de réglages, ou les actions `requests_on` et `requests_off`) les bloque ; un trieur à l'arrêt, sans énergie ou d'une autre équipe n'en laisse passer aucune.
-- **Énergie.** Il consomme 2 kW quand il est en marche avec un filtre non vide. Sans énergie, à l'arrêt ou filtre vide, rien ne passe.
-- **Pertes.** Il n'en a aucune. Si l'avant est plein, les objets restent à l'arrière (état « Côté avant plein »). Si rien à l'avant ne peut les recevoir (ni conteneur de l'équipe qui les accepte, ni connecteur Éjecter), l'état est « Aucune destination à l'avant ». Si l'avant n'a plus qu'un connecteur Éjecter dont le débit est épuisé, le trieur attend son tour sans alerte (« Débit limité par l'éjection à l'avant »). Si un tube relie aussi l'arrière à l'avant, les deux côtés ne forment qu'un réseau : le trieur ne fait rien et le signale (« Avant et arrière sur le même réseau »).
-- **Réglage.** Seul l'équipage règle le filtre : le propriétaire et son équipe, comme pour le réglage des blocs (voir [Multijoueur](#multijoueur--casser-oui-fouiller-non)). Le filtre est gardé à la sauvegarde, à l'assemblage et au désassemblage. Les cases fantômes ne contiennent jamais d'objet : un entonnoir, le meulage ou la casse du bloc n'en rendent aucun.
+- **Laisser passer ou bloquer.** Deux boutons au-dessus de la liste en choisissent le sens. « Laisser passer » (liste blanche, réglage de départ) : seuls les objets de la liste passent ; liste vide, rien ne passe. « Bloquer » (liste noire, cadre rouge) : tout passe, sauf les objets de la liste ; liste vide, tout passe. Changer de sens garde les 18 cases. Devant un connecteur en mode Éjecter, réglez d'abord la liste, puis « Bloquer » : une liste noire vide détruit tout le cargo, sans récupération.
+- **Sens unique.** Le trieur tire lui-même, sur le réseau de l'arrière, les objets qu'il laisse passer : dans les conteneurs, dans les sorties des machines (raffineries, assembleur, kit de survie), et dans les entrées d'un assembleur pour ce qui ne sert plus à sa file. Il les pousse vers les conteneurs du réseau de l'avant, puis, s'ils sont pleins, vers un connecteur en mode Éjecter de ce réseau. Il ne pousse rien dans l'autre sens. Le débit vers les conteneurs est de 32 objets toutes les 0,5 s, soit 64 par seconde. Vers un connecteur Éjecter, seul le débit d'éjection compte : 1 280 par seconde par défaut. Une sorte que l'avant refuse ne bloque pas les suivantes : chaque passage reprend là où le précédent s'est arrêté, ou juste après le dernier emplacement servi quand le débit d'éjection est atteint.
+- **Frontière.** Le trieur coupe le réseau en deux. Les objets qu'il ne laisse pas passer, les gaz (oxygène, hydrogène) et le tirage des machines ne traversent pas : une raffinerie posée devant le trieur ne voit pas les conteneurs de derrière. Seule exception : les demandes des assembleurs (ci-dessous). L'énergie, elle, passe, car elle circule par grille et non par les convoyeurs. Les tubes collés aux deux ports y dessinent un bras, ceux collés aux flancs n'en dessinent pas.
+- **Demandes des assembleurs.** Vous pouvez trier toute votre base et continuer à fabriquer. Quand un assembleur (ou un kit de survie) manque d'un ingrédient sur son propre réseau, il va le chercher dans les conteneurs triés, à travers les trieurs qui laissent passer cet objet (dans leur liste blanche, ou hors de leur liste noire) : dans les deux sens, et à travers plusieurs trieurs à la suite. Il ne prend que ce que sa file demande, et le trieur ne lui reprend rien de ce qui sert à la file, sauf quand il ne reste plus de place pour l'élément en cours. Une fois la file vide et l'écran fermé, ce qui reste repart dans les tubes et le trieur le range, même sans conteneur du côté de l'assembleur. Une demande fouille 64 réseaux au plus, du plus proche au plus lointain ; si l'objet n'est nulle part, l'assembleur redemande toutes les 2 secondes. Le bouton « Demandes assembleurs : oui » de l'écran du trieur (ou son écran de réglages, ou les actions `requests_on` et `requests_off`) les bloque ; un trieur à l'arrêt, sans énergie ou d'une autre équipe n'en laisse passer aucune.
+- **Énergie.** Il consomme 2 kW quand il est en marche, sauf avec une liste blanche vide. Sans énergie, à l'arrêt ou avec une liste blanche vide, rien ne passe.
+- **Pertes.** Il n'en a aucune, sauf ce qui part par un connecteur Éjecter à l'avant : c'est détruit. Si l'avant est plein, ou si son connecteur Éjecter attend, les objets restent à l'arrière (état « Côté avant plein »). Si rien à l'avant ne peut les recevoir (ni conteneur de l'équipe qui les accepte, ni connecteur Éjecter), l'état est « Aucune destination à l'avant ». Si l'avant n'a plus qu'un connecteur Éjecter dont le débit est épuisé, ou réglé sur ce mode depuis moins de 3 s, le trieur attend son tour sans alerte (« Débit limité par l'éjection à l'avant »). Si un tube relie aussi l'arrière à l'avant, les deux côtés ne forment qu'un réseau : le trieur ne fait rien et le signale (« Avant et arrière sur le même réseau »).
+- **Réglage.** Seul l'équipage règle le filtre : le propriétaire et son équipe, comme pour le réglage des blocs (voir [Multijoueur](#multijoueur--casser-oui-fouiller-non)). La liste et son sens sont gardés à la sauvegarde, à l'assemblage, au désassemblage, à la scission et à la fusion. Les cases fantômes ne contiennent jamais d'objet : un entonnoir, le meulage ou la casse du bloc n'en rendent aucun.
 
 ---
 
@@ -273,7 +285,7 @@ Le HUD de construction, à droite du réticule, affiche avec la soudeuse ou la m
   Un choc violent fait une explosion (particules et son, sans dégât au terrain). Un **réservoir d'hydrogène** (rempli à plus de 5 %) ou un **lance-missiles chargé** (ou une tourelle lance-missiles chargée) détruit par un choc explose pour de bon : il abîme les blocs autour (comme une TNT pour un réservoir plein) et blesse les créatures proches, sans toucher au terrain ; son contenu part dans l'explosion. Au plus 16 explosions par choc.
 - **Cratères** : un crash creuse le terrain, comme une explosion de TNT à l'endroit du choc et de même force que lui (petit vaisseau à 100 m/s : une TNT ; grand vaisseau de 288 blocs : une explosion de puissance 10, un cratère de 8 blocs de rayon dans la terre ; à 20 m/s presque rien). Les dégâts du vaisseau n'en dépendent pas. La pierre résiste bien (une entaille), la bedrock n'est pas touchée ; l'obsidienne, l'obsidienne pleureuse et le coffre de l'Ender ont, partout dans le jeu (TNT, creepers, Wither, crashs), la résistance aux explosions de la pierre de l'End (9 au lieu de 1 200 et 600) ; au fond de l'eau, rien ; les blocs du mod (stations) ne sont pas creusés ; personne n'est blessé ni repoussé par le cratère. Les objets tombent comme pour une TNT (règle `tnt_explosion_drop_decay`), regroupés en au plus 64 piles. Les zones protégées sont respectées (pilote, sinon propriétaire) ; sur un serveur, un vaisseau sans propriétaire ni pilote ne creuse rien. Règle de jeu : `/gamerule spacecraft:collision_terrain_damage false` pour désactiver les cratères. Partout : Overworld, Nether, End, astéroïdes.
 - **Ce qui ne s'abîme pas** : un vaisseau posé, ou qui pousse de tous ses propulseurs contre le sol, un mur ou une épave ; un vaisseau qui apparaît imbriqué dans quelque chose (chargement, passage d'une dimension à l'autre) et s'en dégage.
-- **Éperonnage** : éperonner abîme les deux vaisseaux, mais le vaisseau éperonné suit les règles des armes : un vaisseau allié (même joueur, même équipe) n'est pas abîmé quand le tir ami est coupé (actif par défaut), un vaisseau protégé d'un autre joueur l'est (la propriété ne protège pas contre la destruction), ses occupants ne sont blessés que si le PvP est permis (l'éperonneur est alors l'attaquant), et sur un serveur un vaisseau sans propriétaire ni pilote n'abîme rien chez les autres (ni vaisseau, ni station). L'éperonneur subit toujours sa propre part.
+- **Éperonnage** : éperonner abîme les deux vaisseaux, mais le vaisseau éperonné suit les règles des armes : un vaisseau allié (même joueur, même équipe) n'est pas abîmé quand le tir ami est coupé (actif par défaut), un vaisseau protégé d'un autre joueur l'est (la propriété ne protège pas contre la destruction), ses occupants ne sont blessés que si le PvP est permis (l'éperonneur est alors l'attaquant), et sur un serveur un vaisseau sans propriétaire ni pilote n'abîme rien chez les autres (ni vaisseau, ni station). Sur un serveur où les armes sont coupées (le défaut), l'éperonneur n'abîme ni ne blesse un joueur non allié, son vaisseau ou sa base : chacun n'y perd que ce que fait sa propre vitesse (voir [Armes](#armes-p9)). L'éperonneur subit toujours sa propre part.
 - **Occupants d'un vaisseau qui s'écrase** (passagers assis, joueurs debout à bord, créatures embarquées) : blessés selon la décélération, comme une chute (l'armure ne protège pas, les enchantements de protection oui ; rien pour les joueurs si la règle `fall_damage` est désactivée) ; indemnes jusqu'à environ 12 m/s, quelques cœurs à 18–20 m/s, mortel vers 32 m/s, un crash à 100 m/s tue. Une station ancrée accostée doucement, une rotation régulière ou une articulation qui démarre ne blessent personne.
 - **Explosions** : une TNT ou un creeper retire des points d'intégrité aux blocs du mod, dans le monde comme à bord d'un vaisseau (une TNT : 500 points au centre, plus rien à 6 blocs) ; un bloc détruit ne laisse qu'environ 30 % de ses composants (son contenu est répandu, comme en vanilla). Un vaisseau protégé est abîmé comme un autre ; seules les zones protégées (point d'apparition, mods de protection) sont épargnées.
 
@@ -287,12 +299,13 @@ Dans l'ordre de montage ; « * » marque le groupe dont la dernière unité est 
 | Pente d'armure légère | plaque d'acier ×1 | 100 % | 1,5 s |
 | Armure lourde | plaque d'acier ×4, grille métallique ×2, plaque d'acier ×2 | 100 % | 6 s |
 | Fenêtre blindée | poutrelle ×1, verre pare-balles ×2 | 100 % | 3 s |
+| Cadre de champ de force | plaque d'acier, composant de construction, petit tube, supraconducteur, ordinateur*, plaque d'acier | 67 % | 6 s |
 | Forme en vitre (pente, coin, demi-bloc…) | poutrelle ×1, verre pare-balles ×1 (×2 pour les trois plus grandes : coin inversé, base de pente 2×1, base de coin inversé 2×1) | 100 % | 1,5 à 3 s |
 | Tube convoyeur | plaque intérieure, composant de construction, petit tube | 100 % | 1,5 s |
 | Jonction de convoyeurs | plaque intérieure ×2, composant de construction ×2, petit tube ×2, moteur | 100 % | 3 s |
 | Trieur de convoyeurs | plaque intérieure ×3, composant de construction ×3, petit tube ×3, moteur, ordinateur ×2*, plaque intérieure | 94 % | 4 s |
 | Petit conteneur cargo | plaque intérieure ×3, composant de construction ×3, petit tube, ordinateur*, plaque intérieure | 91 % | 4 s |
-| Grand conteneur cargo | plaque intérieure ×6, composant de construction ×6, grille ×2, petit tube ×2, moteur, ordinateur*, plaque intérieure ×2 | 93 % | 8 s |
+| Grand conteneur cargo | plaque intérieure ×30, composant de construction ×8, grille ×4, petit tube ×5, moteur ×2, ordinateur ×2*, plaque intérieure ×6 | 91 % | 24 s |
 | Kit de survie | fer ×3, établi, fourneau*, redstone ×2, fer ×2 | 68 % | 5 s |
 | Raffinerie | plaque d'acier ×3, composant de construction ×2, grand tube ×2, moteur ×2, grille, ordinateur*, plaque d'acier | 86 % | 15 s |
 | Assembleur | plaque d'acier ×3, composant de construction ×2, moteur ×2, grille, écran, ordinateur*, plaque d'acier | 83 % | 12 s |
@@ -303,23 +316,49 @@ Dans l'ordre de montage ; « * » marque le groupe dont la dernière unité est 
 | Poste de pilotage | plaque d'acier, plaque intérieure, composant de construction, écran ×2, ordinateur, verre pare-balles ×3, plaque d'acier | 100 % | 8 s |
 | Siège passager | plaque intérieure ×2, composant de construction ×2, plaque d'acier | 100 % | 4 s |
 | Cabine passager | plaque d'acier, plaque intérieure ×2, composant de construction, écran, verre pare-balles ×3, plaque d'acier | 100 % | 7 s |
-| Train d'atterrissage | plaque d'acier ×2, composant de construction ×2, grand tube, moteur, plaque d'acier | 100 % | 6 s |
+| Train d'atterrissage | plaque d'acier ×8, composant de construction ×2, grand tube, moteur, plaque d'acier ×4 | 100 % | 12 s |
 | Propulseur atmosphérique | plaque d'acier ×3, composant de construction ×2, grand tube ×2, grille, moteur ×3*, plaque d'acier | 86 % | 10 s |
 | Propulseur ionique | plaque d'acier ×3, composant de construction ×2, grand tube, composant de propulseur ×4*, plaque d'acier | 88 % | 12 s |
 | Gyroscope | plaque d'acier ×3, composant de construction ×2, grille, grand tube, moteur ×2, supraconducteur ×2, ordinateur*, plaque d'acier | 87 % | 10 s |
-| Salle médicale | plaque intérieure ×3, grille ×2, petit tube, écran, composant médical*, plaque intérieure | 93 % | 10 s |
+| Salle médicale | plaque intérieure ×18, composant de construction ×7, grille ×5, petit tube ×2, écran, ordinateur, composant médical ×2*, plaque intérieure ×2 | 96 % | 20 s |
 | Générateur O2/H2 | plaque d'acier ×3, composant de construction, grand tube, moteur ×2, ordinateur*, plaque d'acier | 82 % | 10 s |
-| Réservoir d'oxygène | plaque d'acier ×3, grand tube ×2, petit tube ×2, ordinateur*, plaque d'acier | 82 % | 8 s |
-| Réservoir d'hydrogène | plaque d'acier ×3, grand tube ×4, ordinateur*, plaque d'acier | 84 % | 10 s |
+| Réservoir d'oxygène | plaque d'acier ×6, grand tube ×4, petit tube ×4, ordinateur ×2*, plaque d'acier ×2 | 82 % | 16 s |
+| Réservoir d'hydrogène | plaque d'acier ×6, grand tube ×8, ordinateur ×2*, plaque d'acier ×2 | 84 % | 20 s |
 | Moteur à hydrogène | plaque d'acier ×3, grand tube, moteur ×2, cellule d'énergie, ordinateur*, plaque d'acier | 83 % | 10 s |
 | Propulseur à hydrogène | plaque d'acier ×3, composant de construction, grille, grand tube ×3*, plaque d'acier | 84 % | 10 s |
 | Bouche d'aération | plaque d'acier ×3, composant de construction ×4, moteur ×2, ordinateur ×2*, plaque d'acier | 83 % | 6 s |
 | Porte coulissante | plaque intérieure ×4, composant de construction ×4, petit tube, moteur, ordinateur*, plaque d'acier ×2 | 54 % | 4 s |
 | Petit réacteur | plaque d'acier ×3, composant de construction ×2, grand tube ×2, grille, ordinateur, composant de réacteur ×4*, plaque d'acier ×2 | 77 % | 15 s |
 | Grand réacteur | plaque d'acier ×6, composant de construction ×4, grand tube ×4, grille ×4, moteur ×2, ordinateur ×2, supraconducteur ×2, composant de réacteur ×12*, plaque d'acier ×4 | 81 % | 30 s |
+| Générateur de bouclier | plaque d'acier ×8, composant de construction ×10, moteur ×4, cellule d'énergie ×12, supraconducteur ×16, composant de propulseur ×4, ordinateur ×8, composant de gravité ×8*, verre pare-balles ×4, plaque d'acier ×4 | 93 % | 30 s |
 | Générateur de gravité | plaque d'acier ×3, composant de construction ×3, grand tube, moteur ×2, ordinateur, composant de gravité ×2*, plaque d'acier | 95 % | 15 s |
-| Antenne | plaque d'acier ×2, grand tube ×2, petit tube ×3, composant de construction ×2, ordinateur, composant radio ×3*, plaque d'acier | 84 % | 10 s |
-| Balise | plaque d'acier ×2, composant de construction ×2, petit tube ×2, ordinateur, composant radio ×2*, plaque d'acier | 78 % | 6 s |
+| Antenne | plaque d'acier ×5, grand tube ×3, petit tube ×5, composant de construction ×3, ordinateur, composant radio ×4*, plaque d'acier ×2 | 83 % | 15 s |
+| Balise | plaque d'acier ×5, composant de construction ×3, grand tube ×2, ordinateur, composant radio ×3*, plaque d'acier ×2 | 80 % | 10 s |
+
+### Les blocs de plusieurs cases
+
+Dix-huit blocs ont leur taille de Space Engineers. Ils se posent d'un coup, se soudent et se meulent comme un seul bloc, et s'ouvrent depuis n'importe laquelle de leurs cases.
+
+| Bloc | Taille (largeur × hauteur × longueur) | Par rapport à l'ancien modèle d'une case | Convoyeurs |
+|---|---|---|---|
+| Grand conteneur cargo | 3 × 3 × 3 | 729 emplacements au lieu de 54, plus cher, plus lourd | au centre de chaque face, sauf l'avant |
+| Réservoirs d'oxygène et d'hydrogène | 1 × 2 × 1 | contenance, prix et masse doublés | au dos en bas, dessus et dessous |
+| Générateur O2/H2 | 1 × 2 × 1 | rien ne change | au dos et dessous |
+| Moteur à hydrogène | 1 × 1 × 2 | rien ne change | flancs et dessous à l'avant, dos à l'arrière |
+| Panneaux solaires, simple et avancé | 4 × 2, sur pieds | même production au total ; à l'ombre, elle suit la part du panneau qui voit le soleil | aucun |
+| Salle médicale | 2 × 1 × 2 | plus chère, 3 t | au dos |
+| Balise | 1 × 2 × 1 | même portée, plus chère, 1,6 t | aucun |
+| Antenne | 1 × 6 × 2 | même portée, plus chère, 3 t | aucun |
+| Foreuse de vaisseau | 1 × 1 × 3 | même travail devant la tête, plus chère, 5 t | bloc du fond |
+| Soudeuse et meuleuse de vaisseau | 1 × 1 × 2 | rien ne change | bloc du fond |
+| Lance-missiles | 1 × 1 × 2 | mêmes tirs, plus cher | bloc du fond |
+| Train d'atterrissage | 1 × 2 × 3 | un seul verrou par train, plus cher, 2 t | aucun |
+| Piston | 1 × 1 × 2 | mêmes vitesse, force et course | à l'arrière |
+| Tourelles gatling et lance-missiles | 3 × 3 × 3 | mêmes tirs, tête qui s'abaisse plus, plus chères | en bas du socle |
+
+**Vos anciens blocs restent.** Ceux que vous avez posés avant gardent leur taille, leur contenu et leurs réglages ; leur nom porte « (ancien modèle) ». On ne les construit plus que par un plan qui en contient.
+
+**Étanchéité.** L'antenne et les tourelles ne ferment une coque que par-dessous. La place devant l'écran de la salle médicale laisse passer l'air.
 
 ---
 
@@ -330,7 +369,7 @@ Dans l'ordre de montage ; « * » marque le groupe dont la dernière unité est 
 Une **grille** est un ensemble de blocs membres qui **se touchent par une face**. Ces blocs portent le tag `spacecraft:grid_member` :
 
 - tous les blocs du mod ;
-- de nombreux blocs vanilla de construction : verre et vitres (y compris teintés), blocs de fer et de cuivre, cuivre taillé et ses dalles et escaliers, grille en cuivre, barreaux, chaîne et trappe en fer, briques, briques de pierre, pierre lisse, ardoise des abîmes polie, briques et carreaux d'ardoise des abîmes, quartz, planches, **toutes les dalles et tous les escaliers**, laine, tapis, trappes, béton, terre cuite émaillée, lanternes, lanterne aquatique, lampe à redstone, ampoule en cuivre et tonneau.
+- de nombreux blocs vanilla de construction : verre et vitres (y compris teintés), blocs de fer et de cuivre, cuivre taillé et ses dalles et escaliers, grille en cuivre, barreaux, chaîne et trappe en fer, briques, briques de pierre, pierre lisse, ardoise des abîmes polie, briques et carreaux d'ardoise des abîmes, quartz, planches, **toutes les dalles et tous les escaliers**, laine, tapis, trappes, béton, terre cuite émaillée, lanternes, lanterne aquatique, lampe à redstone, ampoule en cuivre, tonneau, établi, four, haut fourneau et fumoir.
 
 Le terrain naturel (terre, pierre, minerais) n'en fait jamais partie, pas plus que les coffres, les portes ou les lits.
 
@@ -346,8 +385,8 @@ Classes utilisées : Survie (kit de survie, salle médicale, bouches d'aération
 
 | Bloc | Valeur | Remarques |
 |---|---|---|
-| Panneau solaire | 40 kW au maximum | Seule sa face supérieure compte. Sa production dépend de la hauteur du soleil (maximale à midi, nulle la nuit) et de l'exposition au ciel (pleine sous un ciel dégagé, même derrière du verre ; réduite à l'ombre). La pluie la réduit de 50 % et l'orage de 75 %, sauf dans les biomes sans précipitations. Dans l'espace, le soleil est fixe : voir [Solaire dans l'espace](#solaire-dans-lespace). **Dans le Nether, et dans toute dimension sans ciel d'un autre mod, il ne produit rien.** Sur un vaisseau, sa propre coque lui fait de l'ombre. Un clic droit affiche la production actuelle. |
-| Panneau solaire avancé | 100 kW au maximum | Mêmes règles que le panneau de base, 2,5 fois plus de puissance. |
+| Panneau solaire | 20 kW au maximum | 4 × 2 blocs. Seule sa face vitrée compte, case par case : à moitié à l'ombre, il produit moitié moins. Sa production dépend de la hauteur du soleil (maximale à midi, nulle la nuit) et de l'exposition au ciel (pleine sous un ciel dégagé, même derrière du verre ; réduite à l'ombre). La pluie la réduit de 50 % et l'orage de 75 %, sauf dans les biomes sans précipitations. Dans l'espace, le soleil est fixe : voir [Solaire dans l'espace](#solaire-dans-lespace). **Dans le Nether, et dans toute dimension sans ciel d'un autre mod, il ne produit rien.** Sur un vaisseau, sa propre coque lui fait de l'ombre. Un clic droit affiche la production actuelle. |
+| Panneau solaire avancé | 40 kW au maximum | Mêmes règles que le panneau de base, deux fois plus de puissance. |
 | Batterie | 40 kWh ; 500 kW en entrée et 1 MW en sortie | Elle est vide à la pose. Sa charge est sauvegardée, et **conservée quand on casse le bloc** : l'objet récupéré la porte (affichée dans son infobulle) et la rend quand on le repose. Sa face avant affiche une jauge de 3 cellules. |
 | Batterie avancée | 960 kWh ; 8 MW en entrée et 16 MW en sortie | Comme la batterie de base. |
 | Kit de survie | 50 kW | priorité Survie |
@@ -356,27 +395,30 @@ Classes utilisées : Survie (kit de survie, salle médicale, bouches d'aération
 | Propulseur atmosphérique | 280 kW à plein régime | priorité Propulsion, consommation proportionnelle à la poussée |
 | Propulseur ionique | 450 kW à plein régime | priorité Propulsion |
 | Gyroscope | 20 kW à pleine sollicitation | priorité Propulsion |
-| Petit réacteur | 1,5 MW | Source à carburant : brûle ses lingots d'uranium (0,5 MWh chacun) en proportion de la puissance tirée. |
-| Grand réacteur | 12 MW | Comme le petit, 8 fois plus puissant. |
+| Moteur à hydrogène | 500 kW | Source à carburant : brûle 10 L d'hydrogène par tick à pleine puissance. |
+| Petit réacteur | 1 MW | Source à carburant : brûle ses lingots d'uranium (83 kWh chacun) en proportion de la puissance tirée, soit un lingot toutes les 5 minutes à pleine puissance. |
+| Grand réacteur | 5 MW | Comme le petit, 5 fois plus puissant : un lingot par minute à pleine puissance. |
 | Générateur de gravité | 2 kW + selon le champ (19 kW par défaut, 252 kW au maximum) | priorité Utilitaires |
 | Balise / antenne | 1 à 20 kW / 2 à 13,6 kW selon la portée | priorité Utilitaires |
+| Générateur de bouclier | 20 kW + 0,4 kW par bloc une fois plein ; 300 kW + 1 kW par bloc en charge | voir [Bouclier](#bouclier) |
+| Champ de force | 1 kW par case de voile | voir [Champ de force](#champ-de-force) |
 
 Les machines ne consomment que pendant qu'elles travaillent. Les infobulles des batteries et des panneaux affichent leur charge, leurs puissances ou leur production maximale.
 
 ### Ordres de grandeur
 
-Les kWh sont comptés en temps réel (20 ticks = 1 s). Une journée Minecraft dure 20 minutes, dont environ 11 minutes de soleil ; sur la journée entière, un panneau produit en moyenne 38 % de sa puissance maximale, soit 5,1 kWh par jour pour un panneau de base. Comme dans Space Engineers, le solaire est lent et suffit à une base modeste, tandis que les vaisseaux vivent sur leurs batteries, qui délivrent beaucoup de puissance mais se vident en quelques minutes. Par temps clair :
+Les kWh sont comptés en temps réel (20 ticks = 1 s). Une journée Minecraft dure 20 minutes, dont environ 11 minutes de soleil ; sur la journée entière, un panneau produit en moyenne 38 % de sa puissance maximale, soit 2,5 kWh par jour pour un panneau de base. Comme dans Space Engineers, le solaire est lent et suffit à une base modeste, tandis que les vaisseaux vivent sur leurs batteries, qui délivrent beaucoup de puissance mais se vident en quelques minutes. Par temps clair :
 
 | Installation | Ce qu'il faut |
 |---|---|
-| Kit de survie en continu, jour et nuit | 4 panneaux et 1 batterie (dès la première nuit si vous l'installez le matin). Avec 3 panneaux, ou sans batterie, il s'arrête la nuit. |
-| Raffinerie et assembleur en continu | 14 panneaux et 1 batterie, ou 6 panneaux avancés et 1 batterie. |
-| Recharger une batterie vide | 8 panneaux la remplissent en une journée, avant le coucher du soleil. |
+| Kit de survie en continu, jour et nuit | 8 panneaux et 1 batterie (dès la première nuit si vous l'installez le matin ; 7 suffisent les jours suivants). Avec 6 panneaux, ou sans batterie, il s'arrête la nuit. |
+| Raffinerie et assembleur en continu | 27 panneaux et 1 batterie, ou 14 panneaux avancés et 1 batterie. |
+| Recharger une batterie vide | 16 panneaux la remplissent en une journée, avant le coucher du soleil. |
 | Petit vaisseau (≈ 100 blocs, 60 t), propulseurs atmosphériques commandés à 30–40 % en moyenne | 4 propulseurs et 1 batterie : 5 à 7 minutes de vol. 6 propulseurs et 2 batteries : 7 à 9 minutes. En vol stationnaire seul, une batterie tient 13 minutes. |
-| Base industrielle (kit, 2 raffineries, 2 assembleurs, générateur O2/H2, salle médicale, générateur de gravité ≈ 640 kW) | 1 petit réacteur ; un lingot d'uranium dure 47 minutes réelles. |
-| Vaisseau de 250 t en vol stationnaire (0,75 MW) | 1 petit réacteur ; 40 minutes par lingot. |
-| Plus gros vaisseau (4 096 blocs ≈ 3,4 kt) en vol stationnaire au sol (≈ 10 MW) | 1 grand réacteur ; 3 minutes par lingot (presque rien dans l'espace hors accélération). |
-| Kit de survie dans l'espace | 2 panneaux posés à plat, sans batterie (pas de nuit). |
+| Base industrielle (kit, 2 raffineries, 2 assembleurs, générateur O2/H2, salle médicale, générateur de gravité ≈ 640 kW) | 1 petit réacteur ; un lingot d'uranium dure un peu moins de 8 minutes réelles. |
+| Vaisseau de 250 t en vol stationnaire (0,75 MW) | 1 petit réacteur ; un peu moins de 7 minutes par lingot. À plein régime (1,14 MW), ajoutez une batterie. |
+| Plus gros vaisseau (4 096 blocs ≈ 3,4 kt) en vol stationnaire au sol (≈ 10 MW) | 3 grands réacteurs ; un lingot toutes les 30 secondes en tout (presque rien dans l'espace hors accélération). |
+| Kit de survie dans l'espace | 4 panneaux posés à plat, sans batterie (pas de nuit). |
 
 Le détail des calculs se trouve dans `docs/ARCHITECTURE.md`, §7. Sous la pluie, la production est divisée par deux : prévoyez des panneaux ou des batteries en plus.
 
@@ -398,6 +440,11 @@ Un vaisseau est une structure de blocs du monde **convertie en entité**. Elle s
 L'assemblage part du bloc visé et embarque **tous les blocs de grille reliés par une face** (le même tag `spacecraft:grid_member` que pour l'énergie), dans la limite de **4 096 blocs** (réglages du serveur `ships.max_assembly_blocks` et `ships.max_blocks`, voir [Réglages du serveur](#réglages-du-serveur-spacecraft-config)).
 
 - **Les autres blocs restent dans le monde** : coffres, portes, lits, panneaux, terre, pierre, etc. Pour stocker des objets à bord, utilisez des conteneurs cargo (ou des tonneaux, dont le contenu est conservé mais qu'on ne peut pas ouvrir à bord).
+- **Établi, four, haut fourneau et fumoir de Minecraft** : ils partent avec le vaisseau, et se posent aussi directement à bord, tournés vers vous. Clic droit pour les ouvrir, en vol comme à l'arrêt.
+  - Les fours cuisent comme au sol : mêmes recettes, combustibles, durées et expérience. La cuisson continue quand le vaisseau vole ou reste garé, tant que sa zone est chargée. Ils ne se raccordent ni aux convoyeurs, ni à l'électricité, ni aux entonnoirs.
+  - En multijoueur, seuls le propriétaire du vaisseau, son équipe et les opérateurs ouvrent ses fours, comme ses cargos. L'établi est ouvert à tous.
+  - Au désassemblage, un four redevient un four ordinaire, avec son contenu et sa cuisson en cours. S'il touche encore la structure quand vous la réassemblez, il repart avec elle, toujours plein ; un four posé contre votre base en fait partie, comme des planches ou un tonneau.
+  - Une machine isolée avec un four ou un établi collé contre elle fait deux blocs : elle compte alors comme une base dans la [limite de vaisseaux et de bases](#administrateurs--limite-de-vaisseaux-par-joueur), comme avec une planche.
 - **Séparez le vaisseau de votre base et du sol construit** par au moins un bloc qui n'est pas membre de grille (air, terre, pierre). Un plancher en planches ou en demi-dalles, ou une plateforme en briques de pierre, qui touche le vaisseau serait embarqué avec lui, de même que toute la base si elle est reliée.
 - Le contenu des blocs voyage avec le vaisseau et revient au désassemblage : inventaires, charge des batteries, files d'attente.
 - Un bloc immergé est embarqué sans son eau, qui reste sur place.
@@ -405,7 +452,8 @@ L'assemblage part du bloc visé et embarque **tous les blocs de grille reliés p
   - la structure dépasse 4 096 blocs (ou ce que règle le serveur) ;
   - une partie de la zone n'est pas active (chunk trop loin des joueurs) ;
   - un bloc du lot est indéplaçable (incassable, ou porteur du tag `c:relocation_not_supported`) ;
-  - le joueur n'a pas le droit de construire à cet endroit (mode aventure, protection du spawn).
+  - le joueur n'a pas le droit de construire à cet endroit (mode aventure, protection du spawn) ;
+  - en multijoueur, un bloc à contenu collé à la structure (four, tonneau, cargo) appartient à un joueur hors de votre équipe.
 
 ### Les blocs de vaisseau
 
@@ -417,15 +465,16 @@ L'assemblage part du bloc visé et embarque **tous les blocs de grille reliés p
 | Commande à distance | Poste sans siège : on pilote le vaisseau de loin, à portée d'une de ses antennes, et elle porte son pilote automatique (voir [Commande à distance et caméra](#commande-à-distance-et-caméra)). | 0,14 t |
 | Propulseur atmosphérique | Poussée de 920 kN × densité de l'air. | 2 t |
 | Propulseur ionique | Poussée de 600 kN × (1 − 0,7 × densité de l'air). | 1,5 t |
-| Gyroscope | Couple de 2,5 MN·m par gyroscope. Il fait tourner le vaisseau et freine sa rotation. | 1,5 t |
-| Train d'atterrissage | Son patin gare le vaisseau quand il touche le sol, ou le verrouille sur le pont d'un autre vaisseau. | 0,7 t |
+| Gyroscope | Couple de 0,75 MN·m par gyroscope. Il fait tourner le vaisseau et freine sa rotation. | 1,5 t |
+| Train d'atterrissage | Ses trois patins garent le vaisseau quand l'un d'eux touche le sol, ou le verrouillent sur le pont d'un autre vaisseau. | 2 t |
 | Plaque magnétique | Patin plat : même rôle que le train. | 0,5 t |
 | Connecteur | Verrouille deux vaisseaux, ou un vaisseau et une station, et partage leurs réseaux (énergie, convoyeurs, gaz). | 1,5 t |
 | Bloc de fusion | Fusion définitive de deux vaisseaux : deux blocs de fusion face à face, alignés et immobiles l'un par rapport à l'autre pendant 0,5 s, réunissent les deux vaisseaux en un seul (P8). | 1,2 t |
 | Batterie | Réserve d'énergie du vaisseau. | 1 t |
-| Foreuse de vaisseau | Creuse un tunnel de 3 × 3 blocs devant elle, en vol comme à l'arrêt ; le butin va dans les cargos par les convoyeurs (P9). 150 kW en service. | 2,5 t |
+| Foreuse de vaisseau | Creuse un tunnel de 3 × 3 blocs devant elle, en vol comme à l'arrêt ; le butin va dans les cargos par les convoyeurs (P9). 150 kW en service. | 5 t |
 | Soudeuse de vaisseau | Construit et répare les blocs devant elle avec les composants des cargos (P9). 100 kW en service. | 1,5 t |
 | Meuleuse de vaisseau | Démonte les blocs d'autres grilles devant elle et range leurs composants dans les cargos (P9). 100 kW en service. | 1,5 t |
+| Générateur de bouclier | Encaisse tirs, explosions et chocs à la place de la coque (voir [Bouclier](#bouclier)). | 4 t |
 | Rotor, charnière, piston | Articulations (P9) : elles portent une tête, sur laquelle on construit une sous-grille qui tourne ou coulisse. | 1,8 t, 1,5 t, 2 t (tête 0,6 t) |
 
 Les autres masses sont les suivantes : armure légère 0,5 t, armure lourde 3,3 t, fenêtre blindée 0,4 t, tube convoyeur 0,2 t, jonction 0,45 t, trieur 0,8 t, ancienne pente d'armure légère (en escalier) 0,3 t. Une forme (pente, coin…) pèse une part de son cube, environ la moitié pour une pente (0,21 t en vitre). Les autres blocs du mod sans masse propre (batterie, panneaux solaires, conteneurs, kit de survie) pèsent 1 t par case. L'infobulle de la palette (**G**) donne le poids de chaque bloc.
@@ -488,7 +537,8 @@ Toutes les touches se reconfigurent dans Options > Commandes > Touches, catégor
 | Marqueurs GPS (afficher ou masquer) | N | N |
 | Interfaces du mod (masquer ou afficher tout le HUD du mod, voir [HUD](#hud)) | F7 | F7 |
 | Terminal de grille (P9) : bloc visé, vaisseau du poste ou drone commandé à distance ; sans bloc visé, écran des [commandes à distance](#commande-à-distance-et-caméra) | K | K |
-| Barre d'outils du poste (P9), assis ou aux commandes d'un drone, barre non vide | 1 à 9 | & é " ' ( - è _ ç |
+| Barre d'outils du poste (P9), assis ou aux commandes d'un drone, si l'une des six barres est réglée | 1 à 9 | & é " ' ( - è _ ç |
+| Changer de [barre d'outils](#la-barre-doutils-du-poste-touches-1-à-9-p9), assis ou aux commandes d'un drone (sur Mac, Cmd marche aussi) | Ctrl + 1 à 6 | Ctrl + & é " ' ( - |
 | Caméras : suivante / précédente (assis, aux commandes d'un drone, ou dans une vue de caméra) | ] / [ | $ / ^ |
 | Caméras : verrouiller la cible (dans une vue de caméra) | R | R |
 | Zoom d'une vue de caméra | Molette | Molette |
@@ -502,7 +552,7 @@ Pendant le pilotage, et en vol libre en jetpack en apesanteur, les touches de ro
 
 #### HUD
 
-**Masquer les interfaces du mod : F7.** Un appui masque tout ce que le mod dessine par-dessus le jeu : panneaux de la combinaison et du vaisseau, panneau de navigation de l'espace, marqueurs GPS (balises, points personnels, Terre et Soleil), alertes de la combinaison, indications près du réticule (construction, projection, panneau de boutons) et barre d'outils du poste, remplacée alors par la barre vanilla (les chiffres 1 à 9 déclenchent toujours les emplacements du poste). Un second appui les rend. Un message au-dessus de la barre confirme (« Interfaces du mod masquées / affichées »). Le HUD de Minecraft, les écrans (inventaire, terminal…) et ce qui est dessiné dans le monde (aperçu de l'outil de construction, hologrammes des projecteurs) ne changent pas ; F1 masque toujours tout, comme dans Minecraft. Les alertes de la combinaison disparaissent aussi (c'est votre choix), mais le **bip des alertes critiques** (asphyxie, oxygène critique, air irrespirable casque ouvert, hydrogène épuisé jetpack allumé, énergie critique) continue : écoutez-le. Le choix est gardé d'une partie à l'autre et après un redémarrage du jeu (fichier `config/spacecraft-client.properties`, clé `hudHidden`) ; tant qu'elles sont masquées, un rappel « Interfaces du mod masquées (F7 pour les afficher) » s'affiche en arrivant dans une partie. La touche marche à pied, en jetpack et au poste de pilotage, mais pas dans un écran ni pendant la saisie d'un texte (sur certains portables, il faut Fn + F7). Elle est indépendante de N : des marqueurs GPS masqués par N le restent quand les interfaces reviennent.
+**Masquer les interfaces du mod : F7.** Un appui masque tout ce que le mod dessine par-dessus le jeu : panneaux de la combinaison et du vaisseau, panneau de navigation de l'espace, marqueurs GPS (balises, points personnels, Terre et Soleil), alertes de la combinaison, indications près du réticule (construction, projection, panneau de boutons) et barre d'outils du poste, remplacée alors par la barre vanilla (les chiffres 1 à 9 déclenchent toujours les emplacements du poste, et Ctrl + 1 à 6 montre deux secondes le numéro de la barre choisie). Un second appui les rend. Un message au-dessus de la barre confirme (« Interfaces du mod masquées / affichées »). Le HUD de Minecraft, les écrans (inventaire, terminal…) et ce qui est dessiné dans le monde (aperçu de l'outil de construction, hologrammes des projecteurs) ne changent pas ; F1 masque toujours tout, comme dans Minecraft. Les alertes de la combinaison disparaissent aussi (c'est votre choix), mais le **bip des alertes critiques** (asphyxie, oxygène critique, air irrespirable casque ouvert, hydrogène épuisé jetpack allumé, énergie critique) continue : écoutez-le. Le choix est gardé d'une partie à l'autre et après un redémarrage du jeu (fichier `config/spacecraft-client.properties`, clé `hudHidden`) ; tant qu'elles sont masquées, un rappel « Interfaces du mod masquées (F7 pour les afficher) » s'affiche en arrivant dans une partie. La touche marche à pied, en jetpack et au poste de pilotage, mais pas dans un écran ni pendant la saisie d'un texte (sur certains portables, il faut Fn + F7). Elle est indépendante de N : des marqueurs GPS masqués par N le restent quand les interfaces reviennent.
 
 **Changer la taille des interfaces du mod : menu Options, bouton « SpaceCraft... ».** Deux réglages, indépendants de la « Taille de l'interface » de Minecraft (Options, puis « Graphismes... ») :
 
@@ -528,7 +578,7 @@ Le HUD du vaisseau s'affiche en haut à gauche de l'écran tant que vous êtes a
 - La **face avant d'un propulseur est sa tuyère**. La poussée en sort et **le vaisseau est poussé dans le sens opposé**.
 - Comme pour tous les blocs orientables du mod, **la tuyère est tournée vers vous au moment de la pose**. Pour un propulseur de sustentation, posez-le sous la coque en regardant vers le haut. Pour avancer, posez-le à l'arrière, tuyère vers l'arrière.
 - Les propulseurs sont regroupés selon les 6 directions du vaisseau, et leur poussée s'applique au **centre de masse**. Leur position ne crée donc aucune rotation : seuls les gyroscopes font tourner le vaisseau. Ce qui se trouve devant la tuyère n'a pas d'influence.
-- La poussée est multipliée par l'énergie disponible. Une batterie (1 MW en sortie) alimente trois propulseurs atmosphériques à plein régime (840 kW), ou deux propulseurs ioniques (900 kW) ; une batterie avancée, le double. Au-delà, la propulsion est rationnée, ce qu'indique la ligne « Alim. propulsion » sous 100 %. Une batterie de 40 kWh se vide en 2 min 24 s à 1 MW : pour voler longtemps, embarquez plusieurs batteries.
+- La poussée est multipliée par l'énergie disponible. Une batterie (1 MW en sortie) alimente trois propulseurs atmosphériques à plein régime (840 kW), ou deux propulseurs ioniques (900 kW) ; une batterie avancée (16 MW) délivre seize fois plus. Au-delà, la propulsion est rationnée, ce qu'indique la ligne « Alim. propulsion » sous 100 %. Une batterie de 40 kWh se vide en 2 min 24 s à 1 MW : pour voler longtemps, embarquez plusieurs batteries.
 - **Limite de puissance** : chaque propulseur se règle de 0 à 100 % (100 % à la pose), depuis le [terminal de grille](#le-terminal-de-grille-touche-k-p9) ou son écran de configuration. À 40 %, il pousse au plus à 40 % de sa poussée et consomme 40 % de son électricité ou de son hydrogène ; sa flamme, ses dégâts, son hélice et son bruit suivent. À 0 %, il est éteint. Les autres propulseurs de la même direction gardent toute leur poussée.
 
 ### Gyroscopes
@@ -564,7 +614,7 @@ Les propulseurs atmosphériques servent donc près du sol et les propulseurs ion
 
 ### Se poser : le train d'atterrissage
 
-- Le **patin est la face avant** du train d'atterrissage. Il regarde à l'opposé de la face contre laquelle on pose le bloc : posé sous une coque, il regarde le sol.
+- Les **trois patins sont à l'avant** du train d'atterrissage. Ils regardent à l'opposé de la face contre laquelle on pose le bloc : posé sous une coque, il regarde le sol. Un seul patin au contact suffit.
 - Quand un patin touche le terrain, les amortisseurs cessent de compenser la gravité et le vaisseau s'appuie sur son train. Si le vaisseau reste ensuite presque immobile pendant 0,25 s (moins de 0,1 m/s et de 0,05 rad/s), il se **gare** : sa position est figée et il n'est plus simulé.
 - Pour décoller, donnez n'importe quelle commande de vol, par exemple Espace. Un pilote assis qui ne touche à rien ne libère pas le vaisseau.
 - Sans train d'atterrissage, un vaisseau se pose quand même sur sa coque et s'immobilise grâce aux collisions avec le terrain.
@@ -579,7 +629,7 @@ Les propulseurs atmosphériques servent donc près du sol et les propulseurs ion
 - **S'arracher** : le pilote du vaisseau saisi peut forcer la prise en poussant ses propulseurs. Chaque patin tient **3 000 kN** par défaut (réglage `docking.grab_break_force_kn`, 0 : incassable), et tous les patins posés sur le vaisseau saisi ou ses têtes, ceux de la coque du remorqueur comme ceux des têtes de ses rotors, charnières et pistons, tiennent ensemble (leurs tenues s'additionnent) et cèdent ensemble : détacher puis rattacher une tête du remorqueur ne remet pas l'arrachement à zéro ; il faut par exemple, pour une seule plaque, 4 propulseurs atmosphériques au sol (920 kN chacun), 3 à hydrogène, 6 ioniques dans l'espace (600 kN chacun) ou un seul grand propulseur. Seule compte la poussée qui l'éloigne du remorqueur ou qui glisse le long du patin ; pousser contre le remorqueur ne compte pas, ni le poids ni les accélérations du remorqueur (on remorque à 20 m/s sans rien lâcher). Au-delà de la tenue pendant 1 s d'affilée, la prise cède : étincelles, bruit de chaîne qui casse, « Arraché » aux deux équipages. Pendant la lutte, le pilote saisi lit l'avancement (ou « poussée insuffisante : x % de la prise ») et l'équipage du remorqueur est alerté. Aucun patin du remorqueur, de sa coque ou de ses têtes (même ceux qui ne tenaient pas), ne peut ressaisir ce vaisseau ni ses têtes pendant 5 s (un autre remorqueur peut le saisir aussitôt). Sans pilote, ou sans propulseur fonctionnel, rien ne cède ; avec une tenue réglée à 0, rien ne cède jamais et le pilote saisi ne lit ni « poussez fort » ni pourcentage. Le pilote assis sur une tête du vaisseau saisi peut s'arracher lui aussi : chaque pilote saisi pousse avec les propulseurs de son propre vaisseau, et leurs poussées s'additionnent. Écarts à Space Engineers : pendant la lutte, les propulseurs ne consomment rien et ne crachent pas de flammes, et ceux d'un vaisseau de la construction saisie sans pilote ne comptent pas.
 - **Ce qui libère aussi** : désassembler le vaisseau saisi à l'arrêt, ou fusionner avec un autre vaisseau le vaisseau saisi ou l'une de ses têtes (qu'il absorbe l'autre ou soit absorbé), même si le vaisseau saisi est public ; côté remorqueur, un remorqueur absorbé par un autre vaisseau (rentré et fusionné dans son vaisseau-mère, par exemple) lâche aussi sa prise ; un remorqueur qui absorbe un vaisseau la garde. Meuler son propre bloc touché ne libère rien. Tant qu'il est saisi, le vaisseau ne s'amarre à rien hors de sa construction, même à un vaisseau de son équipage : ni tout seul en route (verrouillage automatique de ses connecteurs et de ses trains coupé), ni à la main par connecteur ou par patin, que ce soit avec P, d'un clic ou par un automate (« l'un de ces vaisseaux est saisi par un autre vaisseau ») ; et ses rotors, charnières et pistons sans tête ne rattachent aucune tête libre.
 - Le HUD peut afficher « train au contact » contre un vaisseau qu'on ne peut pas saisir : P libère alors ce qui est verrouillé, ou annonce le refus. Votre propre vaisseau, une station publique ou un vaisseau public se verrouillent à la main avec P, comme avant, sans ces conditions.
-- **Administrateurs** : la saisie permet d'emporter un vaisseau garé, comme le meulage permet de le démonter ; elle est encadrée par la même règle de jeu, les claims (utilisation et casse), la protection du point d'apparition et le mode aventure. Sur un serveur sans PvP (règle de jeu `pvp` fausse, ou règle des armes `damage_players` coupée : `/spacecraft weapons rule damage_players false`), un vaisseau occupé par un joueur d'un autre équipage ne se saisit pas, et une prise est relâchée dès qu'un tel joueur monte à bord : personne n'est emporté contre son gré là où on ne peut pas se battre ; avec le PvP, il se saisit, et l'équipage saisi peut s'arracher. Avec un remorqueur public, le pilote saisi peut piloter le groupe et libérer la prise : c'est la règle du vaisseau public. Une épave lâchée en vol par un remorqueur répond ensuite de ses chocs au nom de son propre propriétaire (voir docs/BACKLOG.md).
+- **Administrateurs** : la saisie permet d'emporter un vaisseau garé, comme le meulage permet de le démonter ; elle est encadrée par la même règle de jeu, les claims (utilisation et casse), la protection du point d'apparition et le mode aventure. Sur un serveur sans PvP (règle de jeu `pvp` fausse, ou règle des armes `damage_players` coupée : `/spacecraft weapons rule damage_players false`), un vaisseau occupé par un joueur d'un autre équipage ne se saisit pas, et une prise est relâchée dès qu'un tel joueur monte à bord : personne n'est emporté contre son gré là où on ne peut pas se battre ; avec le PvP, il se saisit, et l'équipage saisi peut s'arracher. Avec un remorqueur public, le pilote saisi peut piloter le groupe et libérer la prise : c'est la règle du vaisseau public. Sur un serveur où les armes sont coupées, un vaisseau saisi puis lâché en vol répond ensuite de ses chocs avec son remorqueur, comme après un éperonnage : le lancer contre une base, ou contre un mur, vaut un choc du remorqueur. Armes actives, il s'écrase à son propre compte.
 
 ### Amarrer : le connecteur (P8)
 
@@ -598,18 +648,21 @@ Les propulseurs atmosphériques servent donc près du sol et les propulseurs ion
 - **Droits** : le transfert ne prend rien à une grille dont le connecteur n'est pas en mode Vider et ne remplit pas une grille dont le connecteur n'est pas en mode Recevoir. En multijoueur (protection des vaisseaux active), il faut en plus que le propriétaire de chaque côté ait le droit de commander le connecteur d'en face (même joueur ou même équipe `/team` ; un vaisseau ou un connecteur sans propriétaire n'a aucun droit sur ceux d'un joueur) : un inconnu qui verrouille son connecteur Recevoir contre votre vaisseau garé en Vider (le verrouillage automatique ne vérifie pas l'équipage) ne reçoit rien, et l'écran affiche « Refusé : autre propriétaire ». De même, seuls les cargos que chaque propriétaire peut commander sont vidés ou remplis (une base du monde peut toucher les blocs d'un voisin). Le réglage du mode suit les règles de l'écran de réglage : à bord, l'équipage du vaisseau ; dans le monde, les mods de protection (claims), pas le joueur qui a posé le connecteur. Le mode est sauvegardé avec le bloc.
 - L'écran de réglage et le terminal (K) donnent l'état du transfert : « Transfert en cours », « Connecté : rien à transférer », et en rouge « Cargos de réception pleins » (plus rien n'est passé depuis 2 s), « Aucun cargo relié » (à ce connecteur, ou « … au connecteur d'en face »), « Refusé : autre propriétaire », « Transfert désactivé sur ce serveur », ou « En attente d'un connecteur en mode Recevoir » (« … en mode Vider » pour un connecteur qui reçoit) quand rien n'est verrouillé en face ou que le connecteur d'en face n'est pas dans le bon mode.
 - **Exemple : un vaisseau minier qui se vide à la base.** Réglez une fois pour toutes le connecteur du vaisseau sur **Vider** et celui de la base (relié par des convoyeurs aux cargos de la base) sur **Recevoir**. À chaque retour, posez le vaisseau port contre port et verrouillez (P, ou verrouillage automatique) : le minerai de ses cargos part dans ceux de la base pendant que vous descendez ; déverrouillez et repartez à vide. Pour charger un vaisseau depuis la base (composants, munitions), inversez les rôles : base en Vider, vaisseau en Recevoir — mais sans filtre, une base en Vider envoie **tout** son stock relié à ce connecteur, jusqu'à remplir le vaisseau. Évitez deux paires en sens opposés entre les deux mêmes réseaux (un connecteur Vider et un connecteur Recevoir de chaque côté) : les objets feraient l'aller-retour sans fin.
-- **Éjecter** (même réglage « Transfert ») : le connecteur devient le **dernier recours** de son réseau de convoyeurs. Il ne tire jamais rien lui-même. Quand quelque chose est poussé dans le réseau et que les cargos sont pleins, il jette le trop-plein dehors, devant son port. Les cargos passent toujours d'abord, et rien n'est éjecté tant qu'ils ont de la place.
-  - Ce qui peut être éjecté : tout ce qui est poussé dans le réseau. Ce sont les sorties des machines, les entrées que l'assembleur rend, le butin des foreuses, les composants et contenus récupérés par les meuleuses (démontage compris), le remboursement d'une tête d'articulation et ce qu'un trieur pousse vers son avant. Seulement par un connecteur du même propriétaire ou de son équipe : la foreuse d'un autre joueur n'éjecte rien par votre connecteur, elle attend.
-  - Il éjecte au plus 64 objets par seconde, par rafales d'une demi-seconde (32 objets). Le serveur règle ce débit (`connectors.eject_items_per_second`, voir [Réglages du serveur](#réglages-du-serveur-spacecraft-config)) ; à 0, le mode Éjecter est désactivé. Les objets d'une même sorte éjectés dans le même tick sortent en une seule pile.
-  - Les objets éjectés disparaissent au bout de 60 s (au lieu de 5 minutes) s'ils ne sont pas ramassés. Un joueur qui les ramasse avant les garde normalement.
+- **Éjecter** (même réglage « Transfert ») : le connecteur devient le **dernier recours** de son réseau de convoyeurs. Il ne tire jamais rien lui-même. Quand sa construction pousse quelque chose dans ce réseau et que les cargos sont pleins, il **détruit** le trop-plein : **rien n'est récupérable**. Les cargos passent toujours d'abord, et rien n'est éjecté tant qu'un cargo du réseau auquel vous avez droit a de la place, même s'il est abîmé ou pas chargé. Le menu K et l'écran de réglage le rappellent en toutes lettres, et le survol du réglage le dit avant même de le choisir.
+  - Ce qui peut être éjecté : tout ce que sa construction (sa grille et ses pièces articulées par piston, rotor ou charnière) pousse dans le réseau. Ce sont les sorties des machines, les entrées que l'assembleur rend, le butin des foreuses, les composants et contenus récupérés par les meuleuses (démontage compris), le remboursement d'une tête d'articulation et ce qu'un trieur pousse vers son avant. En multijoueur, seulement par un connecteur du même propriétaire ou de son équipe : la foreuse d'un autre joueur n'éjecte rien par votre connecteur, elle attend. Un connecteur sans propriétaire n'éjecte rien de ce qui est à un joueur.
+  - **Un vaisseau amarré garde ses affaires.** Les cargos restent partagés, mais le connecteur Éjecter d'une station ne détruit jamais ce qu'un vaisseau amarré contient ou pousse, même par un trieur, et celui du vaisseau ne touche pas à la station.
+  - Il éjecte 1 280 objets par seconde (une pile de 64 par tick), quel que soit ce qui traîne devant le port. Un grand conteneur plein (729 piles) se vide en moins de 40 s par un trieur et un connecteur Éjecter ; deux connecteurs au bout du même réseau vont deux fois plus vite. Le serveur règle ce débit (`connectors.eject_items_per_second`, voir [Réglages du serveur](#réglages-du-serveur-spacecraft-config)) ; à 0, le mode Éjecter est désactivé.
+  - **Ce qu'on voit n'est qu'une image** : quelques objets, avec leur vrai modèle, sortent du port, tournent, puis rétrécissent et disparaissent en une à deux secondes. Ils tombent près d'une planète et dérivent dans l'espace, avec la vitesse du vaisseau. Il n'y a rien à ramasser, et le serveur ne crée aucun objet au sol : cela l'allège. Leur nombre est borné et suit l'option « Particules » de Minecraft (moins en « Réduites », aucun en « Minimales »).
   - Il s'arrête, sans rien perdre (le reste attend à bord), dans ces cas :
     - **Port obstrué** : un bloc devant le port, du vaisseau comme du monde, la coque d'un autre vaisseau au point de sortie, ou un point de sortie dans un chunk non chargé.
-    - **Trop d'objets** : 24 de ses objets encore au sol, comptés par connecteur où qu'ils soient, ou 24 piles au sol à moins de 3 blocs du port.
-    - **Connecteur verrouillé ou prêt face à un autre connecteur** : l'éjection est suspendue, il ne jette rien dans le connecteur d'en face. Verrouillé, il ne vide ni ne reçoit rien. Pensez-y si le verrouillage automatique est actif.
+    - **Connecteur verrouillé ou prêt face à un autre connecteur** : l'éjection est suspendue. Verrouillé, il ne vide ni ne reçoit rien. Pensez-y si le verrouillage automatique est actif.
     - **Hors service** (endommagé), ou **mode Éjecter désactivé** sur le serveur.
-  - Dans l'espace, les objets partent avec la vitesse du vaisseau plus 4 m/s vers l'extérieur. Un vaisseau ne réembarque pas un objet qu'il vient d'éjecter. Tournez le port vers l'arrière : un vaisseau qui accélère droit devant rattraperait ce qu'il jette par l'avant.
-  - États : « Éjection en cours », « Rien à éjecter », et en rouge « Port obstrué », « Trop d'objets devant le port », « Verrouillé : éjection suspendue », « Connecteur prêt en face : éjection suspendue », « Hors service : n'éjecte rien », « Éjection désactivée sur ce serveur ».
-  - **Exemple : un vaisseau minier qui jette la pierre.** Foreuse, cargo, puis un trieur réglé sur la pierre taillée (voir [Conteneurs et convoyeurs](#6-conteneurs-et-convoyeurs)), puis un connecteur Éjecter. La foreuse remplit le cargo, le trieur en sort la pierre taillée et la pousse au connecteur, qui la jette : les minerais restent dans le cargo. Sans trieur, un connecteur Éjecter relié directement aux cargos jette tout le trop-plein, minerais compris.
+    - **Cargo ou réacteur relié abîmé ou inachevé** : il a peut-être de la place. L'état nomme le bloc à souder.
+    - **Construction pas entièrement chargée** : un bout de la base, une pièce articulée ou un vaisseau amarré est trop loin. Un cargo peut s'y trouver.
+    - **Mode choisi depuis moins de 3 secondes**, ou connecteur tout juste chargé : passer de « Recevoir » à « Normal » en traversant « Éjecter » ne détruit donc rien.
+  - États : « Éjection en cours », « Rien à éjecter », « Éjection dans quelques secondes », et en rouge « Port obstrué », « Verrouillé : éjection suspendue », « Connecteur prêt en face : éjection suspendue », « Hors service : n'éjecte rien », « Éjection désactivée sur ce serveur », « À souder avant d'éjecter : (bloc) », « Partie non chargée : éjection en attente ».
+  - **Exemple : un vaisseau minier qui se débarrasse de la pierre.** Foreuse, cargo, puis un trieur réglé sur la pierre taillée (voir [Conteneurs et convoyeurs](#6-conteneurs-et-convoyeurs)), puis un connecteur Éjecter. La foreuse remplit le cargo, le trieur en sort la pierre taillée et la pousse au connecteur, qui la détruit : les minerais restent dans le cargo. Pour jeter tout sauf quelques objets, réglez le trieur sur « Bloquer » et mettez dans sa liste ce que vous gardez. Sans trieur, un connecteur Éjecter relié directement aux cargos détruit tout le trop-plein, minerais et composants d'un bloc meulé compris.
+  - **Exemple : vider un coffre.** Posez un trieur avec l'arrière contre le conteneur et un connecteur Éjecter contre son avant. Alimentez le trieur (une batterie contre lui suffit) : sans énergie, il ne trie pas. Puis mettez dans le filtre du trieur ce qui doit disparaître. Le reste ne bouge pas.
 - Logique et programmes : actions « Transfert : normal », « Transfert : vider », « Transfert : recevoir », « Transfert : éjecter » (`transfer_normal`, `transfer_drain`, `transfer_receive`, `transfer_eject`) et propriété `transfer_mode` (0 normal, 1 vider, 2 recevoir, 3 éjecter). Exemple : « Transfert : vider » et « Transfert : recevoir » dans la barre d'outils du poste de pilotage, pour choisir à chaque escale.
 
 ### Objets et créatures à bord (P8)
@@ -664,7 +717,7 @@ Limites (voir aussi [Limites connues](#limites-connues)) : la pluie ne fait pas 
 - **Scission** : quand un bloc retiré (meulé, cassé, détruit par un choc, foré) coupe un vaisseau en plusieurs morceaux, chaque morceau devient un vaisseau à part. Le plus grand garde l'identité du vaisseau ; chaque morceau part avec la vitesse qu'avait son centre (un vaisseau qui tourne se disperse comme on s'y attend) et emporte tout ce qu'il porte : machines et inventaires, blocs en construction ou endommagés, oxygène de ses pièces, pilote assis à son poste (commandes reprises), joueurs debout dessus, objets et créatures posés sur son pont, balises GPS, stations de réapparition (les joueurs liés réapparaissent sur le morceau), liens d'amarrage (un connecteur verrouillé reste verrouillé à son partenaire). Rien n'est perdu ni dupliqué ; un menu ouvert sur une machine du morceau se ferme.
 - Un morceau sans aucune forme de collision (torche, levier, fleur) ne devient pas un vaisseau : il tombe en objets.
 - **Fusion** : deux blocs de fusion de vaisseaux différents, faces avant l'une contre l'autre (moins de 0,35 bloc entre leurs centres, orientations à 5° près d'un quart de tour), presque immobiles l'un par rapport à l'autre : la face s'allume et le HUD affiche « Amarrage : fusion… ». Au bout de 0,5 s, les deux vaisseaux n'en font plus qu'un : le plus grand (ou celui qui est ancré) absorbe l'autre, recalé au quart de tour près, avec ses blocs, ses contenus, ses occupants (pilote rassis, joueurs debout gardés à leur place), ses objets posés, ses balises, ses stations de réapparition, ses liens d'amarrage et l'oxygène de ses pièces. Le vaisseau fusionné garde la quantité de mouvement des deux.
-- La fusion est refusée, avec un message aux occupants, si des blocs se chevaucheraient, si un bloc ne peut pas être tourné (fusion basculée d'un vaisseau qui porte un escalier, par exemple), au-delà de 16 384 blocs (réglage `ships.max_blocks` ; 0 : pas de limite), si quelqu'un à bord se retrouverait dans un bloc, si les vaisseaux sont amarrés l'un à l'autre, ou, protection active, s'ils n'ont pas le même équipage.
+- La fusion est refusée, avec un message aux occupants, si des blocs se chevaucheraient, si un bloc ne peut pas être tourné (fusion basculée d'un vaisseau qui porte un escalier, ou un four dont l'avant pointerait vers le haut ou le bas, par exemple), au-delà de 16 384 blocs (réglage `ships.max_blocks` ; 0 : pas de limite), si quelqu'un à bord se retrouverait dans un bloc, si les vaisseaux sont amarrés l'un à l'autre, ou, protection active, s'ils n'ont pas le même équipage.
 - **À l'écran**, ni la scission ni la fusion ne clignotent : un morceau détaché part exactement d'où il était, avec le mouvement qu'il avait (même vu depuis le poste d'un vaisseau piloté qui se coupe en vol : il rejoint alors en une seconde au plus sa vraie position) ; un vaisseau absorbé reste affiché le temps que le survivant ait redessiné ses blocs.
 
 ### Régler un bloc : nom, marche/arrêt, groupes (P9)
@@ -672,8 +725,11 @@ Limites (voir aussi [Limites connues](#limites-connues)) : la pluie ne fait pas 
 - **Clic droit accroupi, main vide**, sur un bloc fonctionnel (dans le monde ou à bord) : l'écran de configuration s'ouvre. Un clic simple sur un bloc qui n'a pas d'écran propre (propulseur, gyroscope, bloc de fusion) l'ouvre aussi. La bouche d'aération garde son clic accroupi (mode) ; celui du connecteur ouvre cet écran.
 - On y donne un **nom** au bloc (32 caractères, Entrée ou « Appliquer »), on le **met en marche ou l'arrête**, et on le range dans des **groupes** (8 au plus ; « × » retire, les groupes déjà utilisés sur la grille et les grilles amarrées par connecteur sont proposés). Les réglages propres au bloc suivent : pour une batterie, le **mode de charge** (automatique, recharge seule, décharge seule) ; pour un connecteur, le **verrouillage automatique** et le **mode de transfert** (normal, vider, recevoir).
 - **Appliquer à tous** : réglez un bloc une fois, puis cliquez « Appliquer à tous » en bas de l'écran. Tous les blocs **du même type** de la **même grille** prennent ses réglages, et un message dit combien ont changé. Survolez le bouton pour voir ce qui est reporté. Le nom, les groupes et la marche/arrêt ne changent jamais, et un vaisseau amarré n'est pas touché. Ce qui dépend de la place du bloc n'est pas reporté non plus : le rôle d'une roue, la longueur d'une porte de hangar, le mode de transfert d'un connecteur. Un clic modifie 1 024 blocs au plus ; recliquez pour la suite.
-- **Copier, Coller** : « Copier » retient **tous** les réglages du bloc, « Coller » les pose sur un autre bloc du même type, même sur une autre base ou un autre vaisseau. Votre copie est gardée jusqu'à votre déconnexion.
-- Boutons présents pour les roues, tourelles, batteries (clic droit accroupi), propulseurs, portes coulissantes, portes de hangar, connecteurs et trieurs de convoyeurs (pour un trieur, « Laisser passer les demandes des assembleurs » ; sa liste d'objets n'est pas copiée). En multijoueur, seuls changent les blocs que vous avez le droit de régler.
+- **Copier, Coller** : « Copier » retient les réglages du bloc, « Coller » les pose sur un autre bloc du même type, même sur une autre base ou un autre vaisseau. Les deux boutons sont dans l'écran du bloc. Survolez « Coller » pour voir ce qui sera repris. Votre copie est gardée jusqu'à votre déconnexion.
+- **Coller ne démarre rien.** Un rotor, une charnière ou un piston est **verrouillé** par le collage : déverrouillez-le quand la voie est libre. Un programme est **arrêté** jusqu'à « Exécuter », une minuterie jusqu'à « Démarrer », même si elle était en marche. Un capteur ne joue pas ses actions. Un trieur dont la liste vide ne laissait rien passer est **éteint** : rallumez-le quand tout est prêt. Le mode Éjecter d'un connecteur ne se colle pas, puisqu'il détruit des objets : choisissez-le à la main.
+- **Un bloc déjà en marche suit tout de suite ses nouveaux réglages** : un trieur allumé trie selon la liste collée, un générateur de gravité allumé change son champ, un pilote automatique engagé prend la vitesse et le mode collés. Arrêtez le bloc avant de coller si vous voulez vérifier d'abord.
+- **Listes d'actions** (minuterie, capteur, contrôleur, boutons) : elles sont copiées avec le bloc. Sur une autre base ou un autre vaisseau, les actions sur un **groupe** marchent si un groupe du même nom y existe ; une action sur un bloc précis s'affiche comme une cible disparue. Les actions que vous n'avez pas le droit de choisir ne sont pas collées, et un message le dit.
+- **Où** : « Copier » et « Coller » existent pour tous les blocs qui ont des réglages : roues, tourelles, batteries, propulseurs, portes, connecteurs, trieurs (avec leur liste d'objets et son sens, laisser passer ou bloquer), rotors, charnières, pistons, minuteries, capteurs, contrôleurs d'événements, panneaux de boutons, blocs programmables, projecteurs (place du plan, pas le plan), commandes à distance (mode et vitesse, pas les points), générateurs de gravité (champ, intensité et inclinaison), balises et antennes (portée, pas le nom). « Appliquer à tous » n'existe que pour les roues, tourelles, batteries, propulseurs, portes, connecteurs et trieurs (demandes des assembleurs seulement), par **clic droit accroupi**. En multijoueur, seuls changent les blocs que vous avez le droit de régler.
 - **Exemple, un véhicule à roues** : réglez la suspension d'une roue (force, amortissement, course, hauteur, adhérence, puissance, vitesse et braquage max), puis « Appliquer à tous ». Le rôle de chaque roue reste le sien : motrice ou non, directrice ou non, sens inversés, freins et forçages. Pour recopier aussi ce rôle, par exemple de la roue avant gauche à la roue avant droite, prenez « Copier » puis « Coller ». Les roues 1x1, 2x2 et 3x3 sont trois types différents.
 - **À l'arrêt**, un bloc ne travaille plus et ne demande plus d'énergie : propulseur sans poussée, gyroscope inerte, machine qui ne raffine plus, batterie qui ne charge ni ne décharge, porte qui ne bouge plus, bouche d'aération arrêtée, réacteur sans production. Le cargo et le connecteur n'ont pas de marche/arrêt.
 - Nom, groupes et état sont sauvegardés avec le bloc et le suivent partout : assemblage, désassemblage, scission, fusion, transit orbital. Chaque bloc fonctionnel a un identifiant stable (affiché en bas de l'écran) : les minuteries, capteurs, boutons et barres d'outils le retrouvent après une scission, une fusion ou un transit.
@@ -691,6 +747,7 @@ Les blocs logiques (catégorie « Logique » de la palette) agissent sur les blo
 - **Contrôleur d'événements** : surveille une propriété (charge d'une batterie, remplissage d'un cargo, porte ouverte…) sur 8 cibles au plus, la compare à un seuil (≥ ou ≤) pour « une cible au moins » ou « toutes », et lance une liste quand la condition se remplit, une autre quand elle se lève. Exemple : charge ≤ 20 % sur la batterie → « Mettre en marche » le réacteur ; condition levée → « Arrêter ».
 - **Panneau de boutons** : quatre boutons sur la face avant (1 et 2 en haut, 3 et 4 en bas, tels qu'ils sont dessinés, quelle que soit l'orientation du panneau : mur, sol, plafond, vaisseau penché). En visant un bouton, « Bouton 2 » s'affiche sous le réticule, suivi de son libellé s'il en a un. Un clic droit ne lance que la liste du bouton visé : ce bouton s'enfonce et s'allume seul un instant, avec un clic. Un clic sur le bord du panneau, sur la croix entre les boutons ou sur une autre face ne lance rien. Chaque bouton a sa propre liste de 9 actions, qui partent **toutes ensemble** à chaque appui : les 9 lignes ne sont pas 9 boutons. Pour deux commandes séparées (ouvrir, fermer), prenez deux boutons (onglets « Bouton 1 » à « Bouton 4 » de l'écran). Accroupi : libellés, listes et « utilisable par tous » (sinon, seuls ceux qui peuvent régler le panneau appuient). Un visiteur qui appuie sur un panneau « utilisable par tous » déclenche sa liste avec les droits du propriétaire du panneau, jamais plus : rien sur les blocs d'un tiers.
 - **Lampe intérieure** : éclaire (lumière 15, aussi à bord des vaisseaux) quand elle est en marche et alimentée ; une cible simple pour essayer la logique.
+- **Écrans** (1×1, 2×1 et 3×2) : des panneaux minces qui affichent le texte et les barres d'un bloc programmable. Voir « Afficher sur un écran », plus bas.
 - Les actions qui relancent de la logique (démarrer une minuterie, déclencher maintenant) partent au tick suivant ; une même cible ne part qu'une fois par tick, 128 actions de ce genre au plus en attente par construction, et 256 actions au plus par construction et par tick : une boucle ne peut pas bloquer le serveur. Une action demandée par un joueur qui se déconnecte avant le tick suivant n'a pas lieu.
 
 ### Le terminal de grille (touche K, P9)
@@ -703,8 +760,11 @@ Les blocs logiques (catégorie « Logique » de la palette) agissent sur les blo
 - Le bloc choisi montre son état sous son nom : « En marche », « À l'arrêt », « Sous le seuil critique », et pour les outils de vaisseau l'état précis (« Au travail », « En service : rien devant », « Arrêté : cargo plein », « Manque : Plaque d'acier »…) ; pour un connecteur en mode Vider ou Recevoir, l'état du transfert.
 - Cliquez un bloc pour le **renommer**, le **ranger dans des groupes** (ou l'en retirer), le **mettre en marche ou l'arrêter**, lancer ses actions, ou **« Configurer… »** : son écran s'ouvre même s'il est à l'autre bout du vaisseau.
 - **Groupes en un clic** : sous « Groupes », tous les groupes de la construction s'affichent en pastilles, par ordre alphabétique. Cadre ambre et « × » rouge : le bloc y est, un clic l'en retire. Cadre gris et « + » vert : il n'y est pas, un clic l'y ajoute, sans rien taper. Pour un nouveau groupe, tapez son nom dans le champ à côté de « Groupes », puis « Ajouter » ou Entrée ; un nom qui existe déjà à la casse près reprend le groupe existant (« foreuses » range le bloc dans « Foreuses »). Le texte tapé filtre aussi les pastilles ; quand tout ne tient pas, un repère « +N » dit combien sont cachées.
-- **Plusieurs blocs à la fois** : **Ctrl+clic** ajoute une ligne à la sélection ou l'en retire (Cmd+clic sur macOS) ; **Maj+clic** prend toute la plage depuis le dernier bloc choisi par un clic simple ou un Ctrl+clic, et Ctrl+Maj l'ajoute à la sélection. Le panneau affiche alors « N blocs choisis » et les groupes seuls (et la puissance, pour des propulseurs) : « × » quand tous les blocs y sont (un clic les en retire tous), cadre et « + » ambre quand certains y sont, « + » vert quand aucun n'y est (un clic les y ajoute tous). Renommer, marche/arrêt, « Configurer… » et actions demandent un bloc seul. La sélection suit la liste affichée : un bloc que le filtre cache, ou qui disparaît, en sort.
-- **Puissance des propulseurs** : choisissez un propulseur, ou plusieurs (une sélection qui ne contient que des propulseurs). « − » et « + » changent la limite de 10 %, un clic sur la jauge la règle directement (de 5 en 5). Si leurs limites diffèrent, le terminal montre l'intervalle (« 40–100 % ») : « − » et « + » décalent chacun, la jauge leur donne à tous la même valeur. Pour retrouver vos propulseurs d'un coup, rangez-les dans un groupe et filtrez la liste par son nom.
+- **Choisir un groupe entier** : à l'ouverture du terminal, cliquez son nom à droite (le filtre de la liste trie aussi ces groupes). Si un bloc est déjà choisi, **Maj+clic** sur la pastille du groupe : tous ses blocs sont choisis à la place.
+- **Plusieurs blocs à la fois** : **Ctrl+clic** ajoute une ligne à la sélection ou l'en retire (Cmd+clic sur macOS) ; **Maj+clic** prend toute la plage depuis le dernier bloc choisi par un clic simple ou un Ctrl+clic, et Ctrl+Maj l'ajoute à la sélection. Le panneau affiche alors « N blocs choisis », leurs commandes communes et les groupes : « × » quand tous les blocs y sont (un clic les en retire tous), cadre et « + » ambre quand certains y sont, « + » vert quand aucun n'y est (un clic les y ajoute tous). Renommer et « Configurer… » demandent un bloc seul. La sélection suit la liste affichée : un bloc que le filtre cache, ou qui disparaît, en sort.
+- **Tout allumer, tout éteindre** : avec plusieurs blocs choisis, le panneau dit combien sont allumés (« 3 sur 8 allumés ») et deux boutons les allument ou les éteignent tous. Le voyant est rouge si l'un des blocs allumés ne fonctionne pas. Les blocs sans marche/arrêt (cargo, connecteur) sont ignorés. Exemple, tous vos propulseurs : cliquez leur groupe, puis « Tout éteindre ».
+- **Actions pour tous** : les actions que tous les blocs choisis ont en commun sont proposées aussi, comme verrouiller des connecteurs ou ouvrir des portes ; un clic vaut pour tous. S'il y en a trop pour le panneau (suspensions), la molette fait défiler la liste. Au plus 256 blocs par clic : au-delà, un message dit combien de blocs restent ; recliquez pour finir d'allumer ou d'éteindre, choisissez le reste à part pour une autre action. Sur une très grande construction, la liste s'arrête à 1 024 blocs : le panneau prévient qu'un groupe peut en avoir d'autres. Un administrateur peut monter cette limite jusqu'à 4 000 (`/spacecraft config terminal.max_blocks 4000`).
+- **Puissance des propulseurs** : choisissez un propulseur, ou plusieurs (une sélection qui ne contient que des propulseurs). « − » et « + » changent la limite de 10 %, un clic sur la jauge la règle directement (de 5 en 5). Si leurs limites diffèrent, le terminal montre l'intervalle (« 40–100 % ») : « − » et « + » décalent chacun, la jauge leur donne à tous la même valeur. Pour retrouver vos propulseurs d'un coup, rangez-les dans un groupe et choisissez-le en entier.
 - **Énergie** : l'onglet **« Énergie »** montre ce que consomme toute la construction, grilles reliées comprises.
   - En haut, le bilan : **production** du moment et disponible (soleil, combustible), **consommation** du moment et maximum (tout en marche, à pleine charge), **batteries** (recharge ou décharge, et remplissage).
   - Dessous, une ligne par **type d'appareil**, du plus gourmand au moins gourmand : « Propulseur ionique ×8 », combien consomment en ce moment (« actifs »), leur part de la consommation, leur puissance du moment et leur maximum. **Cliquez un type** pour voir chacun de ses appareils, puis un appareil pour l'ouvrir dans l'onglet « Blocs ». Sous la souris, les lignes gardent leur place ; l'ordre se refait quand elle quitte la liste.
@@ -717,18 +777,20 @@ Les blocs logiques (catégorie « Logique » de la palette) agissent sur les blo
 
 ### La barre d'outils du poste (touches 1 à 9, P9)
 
-- Ouvrez le terminal **assis** (K) et prenez l'onglet **« Barre d'outils »** : 9 emplacements, réglés comme les listes des blocs logiques. Chaque poste a sa barre, sauvegardée avec le vaisseau.
-- La **commande à distance** a la sienne, comme un poste, réglée par le terminal ouvert aux commandes du drone : à distance, la barre et la gâchette sont celles de sa commande (un drone armé tire comme un vaisseau piloté). Ses actions propres (pilote automatique, « Attaquer la cible verrouillée », « Prendre la main »…) et celles de la caméra (« Vue de la caméra », « Balayer », « Verrouiller ») sont décrites dans [Commande à distance et caméra](#commande-à-distance-et-caméra).
-- Assis à un poste dont la barre n'est pas vide, elle remplace la barre vanilla au bas de l'écran (icône du bloc visé, code court de l'action, pastille verte si la cible est en marche, voile rouge si elle a disparu). Les touches **1 à 9** la déclenchent, sans changer l'emplacement vanilla ni, en créatif, sauvegarder une barre ; F3 + chiffre reste au débogage. Le nom complet de l'action s'affiche un instant au-dessus de la barre.
+- Ouvrez le terminal **assis** (K) et prenez l'onglet **« Barre d'outils »** : 9 emplacements, réglés comme les listes des blocs logiques. Chaque poste a **six barres**, sauvegardées avec le vaisseau ; les petits onglets 1 à 6 choisissent celle que vous réglez (un trait sous le numéro : barre déjà réglée).
+- **Changer de barre : Ctrl + 1 à 6**, dès que vous êtes aux commandes. Le numéro s'affiche à gauche de la barre (« 2/6 ») avec six repères, clairs pour les barres réglées. Une barre vide montre neuf cases vides. Chaque joueur commence sur la barre 1 en s'asseyant, et garde ensuite la barre qu'il a choisie, même si le vaisseau change de dimension, se coupe en deux ou fusionne avec un autre. La barre d'un poste d'avant la 0.4.0 est sa barre 1.
+- Si vous avez donné une touche Ctrl à une commande de vol ou à « S'accroupir », elle garde ce rôle : changez de barre avec l'autre Ctrl.
+- La **commande à distance** a les siennes, comme un poste, réglées par le terminal ouvert aux commandes du drone : à distance, la barre et la gâchette sont celles de sa commande (un drone armé tire comme un vaisseau piloté). Ses actions propres (pilote automatique, « Attaquer la cible verrouillée », « Prendre la main »…) et celles de la caméra (« Vue de la caméra », « Balayer », « Verrouiller ») sont décrites dans [Commande à distance et caméra](#commande-à-distance-et-caméra).
+- Assis à un poste dont l'une des six barres est réglée, la barre choisie remplace la barre vanilla au bas de l'écran (icône du bloc visé, code court de l'action, pastille verte si la cible est en marche, voile rouge si elle a disparu). Les touches **1 à 9** la déclenchent, sans changer l'emplacement vanilla ni, en créatif, sauvegarder une barre ; F3 + chiffre reste au débogage. Le nom complet de l'action s'affiche un instant au-dessus de la barre.
 - Les emplacements « amortisseurs » et « verrouiller » de la grille réagissent aussi vite que les touches Z et P.
-- **Équiper** (outils de vaisseau et armes) : un emplacement « Équiper » visant une foreuse, une soudeuse, une meuleuse ou un groupe (par exemple « Foreuses ») les prend en main (cadre ambre) ; le clic gauche tenu devient alors la gâchette — les outils équipés travaillent tant qu'il est tenu — et ne casse plus de bloc. Réappuyer sur le chiffre range l'équipement.
+- **Équiper** (outils de vaisseau et armes) : un emplacement « Équiper » visant une foreuse, une soudeuse, une meuleuse ou un groupe (par exemple « Foreuses ») les prend en main (cadre ambre) ; le clic gauche tenu devient alors la gâchette — les outils équipés travaillent tant qu'il est tenu — et ne casse plus de bloc. Réappuyer sur le chiffre range l'équipement. Il reste en main quand vous changez de barre : son nom, au-dessus de la barre, dit alors sur laquelle il se trouve.
 
 ### Programmer : le bloc programmable (P9)
 
 Le **bloc programmable** (catégorie « Logique » de la palette) exécute un petit programme écrit dans le langage du mod, **GS** : il lit l'état des blocs de sa construction (charge des batteries, remplissage des cargos, capteurs, portes, vitesse du vaisseau…) et agit sur eux comme une minuterie ou un bouton, mais avec des conditions, des boucles et des calculs. Il consomme 0,5 kW et ne tourne qu'en marche et alimenté ; son écran s'allume quand son programme est prêt.
 
 **Écrire un programme.**
-- **Clic droit** sur le bloc : l'éditeur s'ouvre (il faut avoir le droit de régler le bloc). Numéros de ligne, couleurs et indentation automatique aident à écrire ; **les erreurs s'affichent pendant la frappe**, en rouge dans le panneau du bas, la ligne fautive surlignée (un clic sur le message y mène). « Vérifier » confirme qu'il n'y en a aucune.
+- **Clic droit** sur le bloc : l'éditeur s'ouvre (il faut avoir le droit de régler le bloc). Numéros de ligne, couleurs et indentation automatique aident à écrire ; **les erreurs s'affichent pendant la frappe**, en rouge dans le panneau du bas, la ligne fautive surlignée (un clic sur le message y mène). « Vérifier » confirme qu'il n'y en a aucune. La **molette** fait défiler le programme, **Maj + molette** le décale sur les côtés.
 - **Enregistrer** (ou **Ctrl + S**) envoie le programme au bloc, qui le vérifie à son tour. Un programme qui contient une erreur est gardé, mais ne s'exécute pas.
 - Le panneau de droite liste les **groupes**, les **blocs nommés** et les **types** de blocs de la construction : un clic insère `group("…")`, `block("…")` ou `blocks("…")` à l'emplacement du curseur. Onglet **Var.** : les variables persistantes et leur valeur ; onglet **Aide** : toutes les fonctions.
 - Pour viser un bloc par son nom, nommez-le (écran de configuration, clic accroupi, ou terminal K).
@@ -760,10 +822,11 @@ for b in group("Batteries") do echo(name(b)) end  # parcours d'une liste
 ```
 
 - Opérateurs : `+ - * / %`, `..` (met bout à bout du texte et des nombres), `== != < <= > >=`, `and or not`, `liste[1]` (le premier élément). `nil` et `false` sont faux, tout le reste est vrai. `break`, `continue`, `return` (fin du programme).
-- Trouver des blocs : `block("Nom")` (un bloc par son nom, ou `nil`), `group("Nom")` (une liste), `blocks("battery")` (tous les blocs d'un type : `battery`, `thruster`, `cargo_container`, `ship_drill`, `ship_tool` (les trois outils), `rotor`, `joint_base` (rotors, charnières et pistons), `projector`, `interior_light`, `conveyor_sorter`…), `me()` (le bloc programmable lui-même), `name(b)`, `kind(b)`, `exists(b)`.
-- Lire : `get(bloc, "charge")` — les propriétés du contrôleur d'événements : `charge`, `fill`, `active`, `open`, `thrust`, `running`, `enabled`, `working`, `integrity`… ; rotors, charnières et pistons : `value` (angle en degrés, ou extension en blocs pour un piston ; rotor sans limite : angle dans un tour, de −180° à 180°), `rate` (tr/min, ou m/s), `locked`, `attached`, `blocked` ; foreuses, soudeuses et meuleuses : `active` (en service), `blocked` (en service mais empêchée : cargo plein, composant manquant, sans énergie, sans propriétaire, limite de vaisseaux et de bases du propriétaire, vaisseau à sa taille maximale), `status` (0 arrêtée, 1 en attente, 2 sans énergie, 3 rien devant, 4 au travail, 5 cargo plein, 6 composant manquant, 7 sans propriétaire, 8 limite de vaisseaux et de bases du propriétaire atteinte, 9 vaisseau à sa taille maximale) ; projecteur : `remaining` (blocs restants), `conflicts` (mauvais blocs), `complete` (projection achevée ; bilan refait chaque seconde) ; gatlings et lance-missiles : `ammo` (coups chargés dans l'arme, sans les cargos), `firing` (tire), `status` (0 à l'arrêt, 1 prête, 2 tir, 3 sans munitions, 4 désactivées sur ce serveur) ; tourelles : `ammo`, `has_target`, `status` (mêmes rangs, plus 5 sans énergie, 6 en veille, 7 sur une cible, 8 tir masqué) ; `count(cargo, "minecraft:iron_ingot")` (objets dans un inventaire ou dans tous ceux d'une liste) ; `queued(assembleur, "steel_plate")` (exemplaires encore à fabriquer dans la file, ou dans celles d'une liste) ; `filtered(trieur, "iron_ingot")` (l'objet est-il dans la liste du trieur ?) ; `grid("speed")` — et `mass`, `altitude`, `gravity`, `dampeners`, `docked`, `power_satisfaction`, `stored_mwh`.
-- Lire aussi (même `get` ; une propriété que le bloc n'a pas rend `nil`) : tout bloc du mod, `enabled`, `functional`, `working`, `integrity` (0 à 1) ; batteries, `charge` (0 à 1), `stored_mwh`, `input_mw` (puissance reçue), `output_mw` (puissance fournie) ; réacteurs, `output_mw` et `fill` ; cargos et machines, `fill` ; réservoirs d'oxygène et d'hydrogène, `fill` (0 à 1) et `litres` ; propulseurs, `thrust` (0 à 1, poussée donnée) et `thrust_limit` (0 à 1, limite de puissance réglée) ; portes coulissantes, `open` et `redstone` (réglage « Réagit à la redstone ») ; portes de hangar, `open`, `closed` (toute la porte est fermée, rideaux déroulés), `length` (longueur du rideau, en blocs) et `redstone` ; bouches d'aération, `depressurize` (réglée pour vider la pièce) et `status` (0 pressurisation en cours, 1 pièce pleine, 2 dépressurisation en cours, 3 pièce vide, 4 aspire l'oxygène de l'atmosphère, 5 pièce non étanche, 6 pièce trop grande, 7 sortie obstruée, 8 calcul de la pièce, 9 aucune réserve d'oxygène reliée, 10 réservoirs d'oxygène vides, 11 réservoirs d'oxygène pleins, 12 en attente d'énergie, 13 non fonctionnelle, 14 à l'arrêt) ; connecteurs, `state` (0 libre, 1 prêt, 2 verrouillé), `auto_lock` et `transfer_mode` (0 normal, 1 vider, 2 recevoir, 3 éjecter) ; trieurs de convoyeurs, `active` (des objets sont passés dans la dernière seconde), `filter_count` (nombre de cases remplies du filtre), `requests` (les demandes des assembleurs passent) et `status` (0 hors service, 1 à l'arrêt, 2 filtre vide, 3 sans énergie, 4 non relié, 5 avant et arrière sur le même réseau, 6 aucune destination à l'avant, 7 avant plein, 8 débit limité par l'éjection, 9 tri en cours, 10 rien à trier) ; assembleurs et kits de survie, `queue` (exemplaires encore à fabriquer, tous objets) ; assembleurs, kits de survie et raffineries, `progress` (0 à 1) et `status` (0 rien à faire ou à l'arrêt, 1 au travail, 2 sortie pleine, 3 ingrédients manquants, 4 sans énergie) ; minuteries, `running`, `remaining_s` (secondes restantes) et `error` (sa liste a échoué : arrêtée jusqu'à ce qu'un joueur la relance ; ni un programme ni une autre minuterie ne la relancent) ; blocs programmables, `running` (prêt à se lancer) et `error` (arrêté sur une erreur) ; capteurs et contrôleurs d'événements, `active` ; lampes intérieures, `lit` (allumée) ; suspensions à roue, `speed` (m/s), `compression`, `grounded`, `steer` (degrés), `power` (kW), `braking`, `obstructed` ; commandes à distance, `autopilot` (pilote automatique engagé), `mode` (0 aller simple, 1 aller-retour, 2 patrouille, 3 cible), `speed_limit` (m/s), `waypoints` (nombre de points), `waypoint` (point courant : 1 pour le premier, 0 sans point), `waypoint_distance` (m, −1 sans point), `arrived` (parcours fini), `has_target` (cible verrouillée valable), `target_distance`, `target_speed`, `target_x`, `target_y`, `target_z`, `controlled` (un joueur tient le drone à distance depuis elle), `x`, `y`, `z` (position de la commande) ; caméras, `scan_range` (portée de balayage disponible, m), `scan_hit`, `scan_kind` (0 rien, 1 bloc, 2 vaisseau, 3 joueur, 4 créature), `scan_distance` (−1 avant le premier balayage), `scan_x`, `scan_y`, `scan_z` (point touché, ou bout du rayon), `scan_vx`, `scan_vy`, `scan_vz` (vitesse de ce qui est touché, m/s), `scan_relation` (0 sans propriétaire, 1 votre équipage, 2 autre : jamais un nom), `scan_tick` (tick du balayage, −1 aucun), `locked` (verrou de la caméra valable). Positions dans le monde ; dans l'espace, Y global, comme on tape un point.
-- Agir : `act(bloc, "on")` — toutes les actions des listes : `on`, `off`, `onoff`, `open`, `close`, `start`, `use_on`, `use_off`, `lock`, `run`… ; articulations, dans les mêmes unités que leurs propriétés : `act(rotor, "set_target", 90)` (degrés, ou blocs pour un piston), `set_velocity` (tr/min, ou m/s), `reverse`, `lock_toggle`, `attach`, `detach` ; armes : `shoot_once` (un coup), `shoot_on`, `shoot_off`, `shoot_toggle` (tir continu) — sur un serveur où les armes sont désactivées, `act` rend faux et rien ne tire (cesser le tir reste permis) ; `act(group("Portes"), "open")` agit sur tout le groupe en une fois ; `act(bloc, "run", "texte")` lance un autre programme avec un argument ; `craft(machine, "steel_plate", 50)` commande 50 plaques à un assembleur ou à un kit de survie (à une liste de machines : la quantité est partagée entre elles ; faux si aucune ne sait les fabriquer ou si la quantité n'est pas positive ; une file tient 8 lignes de 999, ce qui n'y entre pas est abandonné, donc relisez `queued` au lancement suivant), et `act(machine, "queue_clear")` vide la file ; `act(trieur, "filter_add", "iron_ingot")` et `filter_remove` ajoutent ou retirent un objet du filtre d'un trieur de convoyeurs, `filter_clear` le vide, `requests_on` et `requests_off` laissent passer ou bloquent les demandes des assembleurs ; `act(connecteur, "transfer_eject")` met un connecteur en mode Éjecter ; propulseurs : `act(p, "set_thrust_limit", 40)` (limite de puissance en %, de 0 à 100, alors que la propriété `thrust_limit` va de 0 à 1 : pour recopier celle d'un autre, `act(p, "set_thrust_limit", get(q, "thrust_limit") * 100)`), `thrust_limit_inc`, `thrust_limit_dec` (de 10 en 10) ; `gridact("dampeners_toggle")` (et `lock_toggle`, comme la touche P mais pour la seule grille du programme : pas les connecteurs des têtes de ses articulations, qu'on vise par `act(connecteur, "lock")` ; et `handbrake_toggle`, qui serre ou desserre le frein à main des roues du vaisseau, sans effet sur une base). Commandes à distance : `autopilot_on`, `autopilot_off`, `autopilot_toggle`, `mode_one_way`, `mode_round_trip`, `mode_patrol`, `act(rc, "speed_limit", 20)` (1 à 100 m/s), `act(rc, "waypoint_add", "x y z")` (aussi « x,y,z » et « GPS:nom:x:y:z: » ; Y global dans l'espace ; `act` rend faux tout de suite pour un point illisible ou hors du niveau du drone ; une liste qui a déjà 32 points ne se juge qu'à la fin du lancement : le point de trop n'est pas ajouté), `waypoints_clear`, `act(rc, "goto", "x y z")` (ce seul point, en aller simple, pilote engagé ; faux, sans rien changer, pour un point illisible ou hors du niveau), `attack` (fonce sur la cible verrouillée ; sans effet si le drone attaque déjà), `target_clear`. `act` ne rend faux tout de suite que pour ce qu'un lancement ne peut pas changer : un point illisible ou hors du niveau, et les actions qui engagent (`autopilot_on`, `autopilot_toggle` qui engagerait, `goto`, `attack`) quand la commande à distance est désactivée sur le serveur. Le reste se juge à la fin du lancement, dans l'ordre des actions : rien n'est engagé quand un autre joueur tient le drone, au plafond de pilotes automatiques du propriétaire, sans énergie ; pour `attack`, sans cible valable ou sur une grille de votre équipage quand le tir ami est coupé. Un lancement peut donc vider la liste puis ajouter des points et engager, ou changer de cible d'un coup (`target_clear`, `lock`, `attack`) ; le résultat se lit au lancement suivant (`autopilot`, `mode`, `waypoints`). Caméras : `act(cam, "scan", 2000)` (un balayage d'au plus 2 000 m, borné par la charge de la caméra), `act(cam, "lock", 2000)` (balayage, puis verrouille le vaisseau ou le bloc vu et le copie dans les commandes à distance de la construction) ; refusés sans charge, si la caméra a déjà balayé ce tick, ou quand le serveur est occupé : les automatismes (programmes, minuteries…) se partagent au plus 4 balayages par tick sur tout le serveur, 2 au plus par propriétaire, les 4 autres places étant gardées aux joueurs ; un propriétaire refusé faute de place a une place gardée au tick suivant. Ce plafond n'est connu qu'au moment de `act` : au-delà (un troisième balayage du même propriétaire dans un lancement), `act` rend vrai, puis le balayage est refusé à la fin du lancement, sans effet. Une caméra qu'un programme fait balayer à chaque tick n'a plus de balayage libre ce tick : un joueur qui verrouille par cette même caméra est refusé (« caméra occupée »), pas par une autre. Les actions partent à la fin du lancement : le résultat d'un balayage se lit au lancement suivant. Un programme ne voit que sa construction : ni une caméra liée par antenne, ni un autre drone. Ne se lancent pas d'un programme : `add_head` (poser une tête sur une articulation), réservée aux joueurs car la tête est payée par leur inventaire (terminal, barre d'outils d'un poste, panneau de boutons) — un programme qui l'appelle s'arrête sur « Action « add_head » réservée aux joueurs » ; `take_control` (prendre la main d'un drone) et `view` (regarder par une caméra), réservées aux joueurs de la même façon : un programme ne prend jamais un drone et n'ouvre jamais de vue ; « Équiper » n'existe que dans la barre d'outils d'un poste (`act(b, "equip")` : « Action inconnue »).
+- Trouver des blocs : `block("Nom")` (un bloc par son nom, ou `nil`), `group("Nom")` (une liste), `blocks("battery")` (tous les blocs d'un type : `battery`, `thruster`, `cargo_container`, `ship_drill`, `ship_tool` (les trois outils), `rotor`, `joint_base` (rotors, charnières et pistons), `projector`, `interior_light`, `screen` (les trois écrans), `conveyor_sorter`…), `me()` (le bloc programmable lui-même), `name(b)`, `kind(b)`, `exists(b)`.
+- Lire : `get(bloc, "charge")` — les propriétés du contrôleur d'événements : `charge`, `fill`, `active`, `open`, `thrust`, `running`, `enabled`, `working`, `integrity`… ; rotors, charnières et pistons : `value` (angle en degrés, ou extension en blocs pour un piston ; rotor sans limite : angle dans un tour, de −180° à 180°), `rate` (tr/min, ou m/s), `locked`, `attached`, `blocked` ; foreuses, soudeuses et meuleuses : `active` (en service), `blocked` (en service mais empêchée : cargo plein, composant manquant, sans énergie, sans propriétaire, limite de vaisseaux et de bases du propriétaire, vaisseau à sa taille maximale), `status` (0 arrêtée, 1 en attente, 2 sans énergie, 3 rien devant, 4 au travail, 5 cargo plein, 6 composant manquant, 7 sans propriétaire, 8 limite de vaisseaux et de bases du propriétaire atteinte, 9 vaisseau à sa taille maximale, 10 place prise sur un bras d'articulation projeté, 11 tête d'articulation refusée par sa base) ; projecteur : `remaining` (blocs restants), `conflicts` (mauvais blocs), `complete` (projection achevée ; bilan refait chaque seconde) ; gatlings et lance-missiles : `ammo` (coups chargés dans l'arme, sans les cargos), `firing` (tire), `status` (0 à l'arrêt, 1 prête, 2 tir, 3 sans munitions, 4 désactivées sur ce serveur) ; tourelles : `ammo`, `has_target`, `status` (mêmes rangs, plus 5 sans énergie, 6 en veille, 7 sur une cible, 8 tir masqué) ; `count(cargo, "minecraft:iron_ingot")` (objets dans un inventaire ou dans tous ceux d'une liste) ; `queued(assembleur, "steel_plate")` (exemplaires encore à fabriquer dans la file, ou dans celles d'une liste) ; `filtered(trieur, "iron_ingot")` (l'objet est-il dans la liste du trieur, blanche ou noire ?) ; `grid("speed")` — et `mass`, `altitude`, `gravity`, `dampeners`, `docked`, `power_satisfaction`, `stored_mwh`.
+- Lire aussi (même `get` ; une propriété que le bloc n'a pas rend `nil`) : tout bloc du mod, `enabled`, `functional`, `working`, `integrity` (0 à 1) ; batteries, `charge` (0 à 1), `stored_mwh`, `input_mw` (puissance reçue), `output_mw` (puissance fournie) ; réacteurs, `output_mw` et `fill` ; cargos et machines, `fill` ; réservoirs d'oxygène et d'hydrogène, `fill` (0 à 1) et `litres` ; propulseurs, `thrust` (0 à 1, poussée donnée) et `thrust_limit` (0 à 1, limite de puissance réglée) ; portes coulissantes, `open` et `redstone` (réglage « Réagit à la redstone ») ; portes de hangar, `open`, `closed` (toute la porte est fermée, rideaux déroulés), `length` (longueur du rideau, en blocs) et `redstone` ; bouches d'aération, `depressurize` (réglée pour vider la pièce) et `status` (0 pressurisation en cours, 1 pièce pleine, 2 dépressurisation en cours, 3 pièce vide, 4 aspire l'oxygène de l'atmosphère, 5 pièce non étanche, 6 pièce trop grande, 7 sortie obstruée, 8 calcul de la pièce, 9 aucune réserve d'oxygène reliée, 10 réservoirs d'oxygène vides, 11 réservoirs d'oxygène pleins, 12 en attente d'énergie, 13 non fonctionnelle, 14 à l'arrêt) ; connecteurs, `state` (0 libre, 1 prêt, 2 verrouillé), `auto_lock` et `transfer_mode` (0 normal, 1 vider, 2 recevoir, 3 éjecter) ; trieurs de convoyeurs, `active` (des objets sont passés dans la dernière seconde), `filter_count` (nombre de cases remplies du filtre), `requests` (les demandes des assembleurs passent), `blacklist` (les objets de la liste sont bloqués, et non les seuls à passer) et `status` (0 hors service, 1 à l'arrêt, 2 liste blanche vide, 3 sans énergie, 4 non relié, 5 avant et arrière sur le même réseau, 6 aucune destination à l'avant, 7 avant plein, 8 débit limité par l'éjection, 9 tri en cours, 10 rien à trier) ; assembleurs et kits de survie, `queue` (exemplaires encore à fabriquer, tous objets) ; assembleurs, kits de survie et raffineries, `progress` (0 à 1) et `status` (0 rien à faire ou à l'arrêt, 1 au travail, 2 sortie pleine, 3 ingrédients manquants, 4 sans énergie) ; minuteries, `running`, `remaining_s` (secondes restantes) et `error` (sa liste a échoué : arrêtée jusqu'à ce qu'un joueur la relance ; ni un programme ni une autre minuterie ne la relancent) ; blocs programmables, `running` (prêt à se lancer) et `error` (arrêté sur une erreur) ; capteurs et contrôleurs d'événements, `active` ; lampes intérieures, `lit` (allumée) ; suspensions à roue, `speed` (m/s), `compression`, `grounded`, `steer` (degrés), `power` (kW), `braking`, `obstructed` ; commandes à distance, `autopilot` (pilote automatique engagé), `mode` (0 aller simple, 1 aller-retour, 2 patrouille, 3 cible), `speed_limit` (m/s), `waypoints` (nombre de points), `waypoint` (point courant : 1 pour le premier, 0 sans point), `waypoint_distance` (m, −1 sans point), `arrived` (parcours fini), `has_target` (cible verrouillée valable), `target_distance`, `target_speed`, `target_x`, `target_y`, `target_z`, `controlled` (un joueur tient le drone à distance depuis elle), `x`, `y`, `z` (position de la commande) ; caméras, `scan_range` (portée de balayage disponible, m), `scan_hit`, `scan_kind` (0 rien, 1 bloc, 2 vaisseau, 3 joueur, 4 créature), `scan_distance` (−1 avant le premier balayage), `scan_x`, `scan_y`, `scan_z` (point touché, ou bout du rayon), `scan_vx`, `scan_vy`, `scan_vz` (vitesse de ce qui est touché, m/s), `scan_relation` (0 sans propriétaire, 1 votre équipage, 2 autre : jamais un nom), `scan_tick` (tick du balayage, −1 aucun), `locked` (verrou de la caméra valable). Positions dans le monde ; dans l'espace, Y global, comme on tape un point.
+- Agir : `act(bloc, "on")` — toutes les actions des listes : `on`, `off`, `onoff`, `open`, `close`, `start`, `use_on`, `use_off`, `lock`, `run`… ; articulations, dans les mêmes unités que leurs propriétés : `act(rotor, "set_target", 90)` (degrés, ou blocs pour un piston), `set_velocity` (tr/min, ou m/s), `reverse`, `lock_toggle`, `attach`, `detach` ; armes : `shoot_once` (un coup), `shoot_on`, `shoot_off`, `shoot_toggle` (tir continu) — sur un serveur où les armes sont désactivées, `act` rend faux et rien ne tire (cesser le tir reste permis) ; `act(group("Portes"), "open")` agit sur tout le groupe en une fois ; `act(bloc, "run", "texte")` lance un autre programme avec un argument ; `craft(machine, "steel_plate", 50)` commande 50 plaques à un assembleur ou à un kit de survie (à une liste de machines : la quantité est partagée entre elles ; faux si aucune ne sait les fabriquer ou si la quantité n'est pas positive ; une file tient 8 lignes de 999, ce qui n'y entre pas est abandonné, donc relisez `queued` au lancement suivant), et `act(machine, "queue_clear")` vide la file ; `act(trieur, "filter_add", "iron_ingot")` et `filter_remove` ajoutent ou retirent un objet du filtre d'un trieur de convoyeurs, `filter_clear` le vide, `blacklist_on` bloque les objets de sa liste, `blacklist_off` ne laisse passer qu'eux, `requests_on` et `requests_off` laissent passer ou bloquent les demandes des assembleurs ; `act(connecteur, "transfer_eject")` met un connecteur en mode Éjecter ; propulseurs : `act(p, "set_thrust_limit", 40)` (limite de puissance en %, de 0 à 100, alors que la propriété `thrust_limit` va de 0 à 1 : pour recopier celle d'un autre, `act(p, "set_thrust_limit", get(q, "thrust_limit") * 100)`), `thrust_limit_inc`, `thrust_limit_dec` (de 10 en 10) ; `gridact("dampeners_toggle")` (et `lock_toggle`, comme la touche P mais pour la seule grille du programme : pas les connecteurs des têtes de ses articulations, qu'on vise par `act(connecteur, "lock")` ; et `handbrake_toggle`, qui serre ou desserre le frein à main des roues du vaisseau, sans effet sur une base). Commandes à distance : `autopilot_on`, `autopilot_off`, `autopilot_toggle`, `mode_one_way`, `mode_round_trip`, `mode_patrol`, `act(rc, "speed_limit", 20)` (1 à 100 m/s), `act(rc, "waypoint_add", "x y z")` (aussi « x,y,z » et « GPS:nom:x:y:z: » ; Y global dans l'espace ; `act` rend faux tout de suite pour un point illisible ou hors du niveau du drone ; une liste qui a déjà 32 points ne se juge qu'à la fin du lancement : le point de trop n'est pas ajouté), `waypoints_clear`, `act(rc, "goto", "x y z")` (ce seul point, en aller simple, pilote engagé ; faux, sans rien changer, pour un point illisible ou hors du niveau), `attack` (fonce sur la cible verrouillée ; sans effet si le drone attaque déjà), `target_clear`. `act` ne rend faux tout de suite que pour ce qu'un lancement ne peut pas changer : un point illisible ou hors du niveau, et les actions qui engagent (`autopilot_on`, `autopilot_toggle` qui engagerait, `goto`, `attack`) quand la commande à distance est désactivée sur le serveur. Le reste se juge à la fin du lancement, dans l'ordre des actions : rien n'est engagé quand un autre joueur tient le drone, au plafond de pilotes automatiques du propriétaire, sans énergie ; pour `attack`, sans cible valable ou sur une grille de votre équipage quand le tir ami est coupé. Un lancement peut donc vider la liste puis ajouter des points et engager, ou changer de cible d'un coup (`target_clear`, `lock`, `attack`) ; le résultat se lit au lancement suivant (`autopilot`, `mode`, `waypoints`). Caméras : `act(cam, "scan", 2000)` (un balayage d'au plus 2 000 m, borné par la charge de la caméra), `act(cam, "lock", 2000)` (balayage, puis verrouille le vaisseau ou le bloc vu et le copie dans les commandes à distance de la construction) ; refusés sans charge, si la caméra a déjà balayé ce tick, ou quand le serveur est occupé : les automatismes (programmes, minuteries…) se partagent au plus 4 balayages par tick sur tout le serveur, 2 au plus par propriétaire, les 4 autres places étant gardées aux joueurs ; un propriétaire refusé faute de place a une place gardée au tick suivant. Ce plafond n'est connu qu'au moment de `act` : au-delà (un troisième balayage du même propriétaire dans un lancement), `act` rend vrai, puis le balayage est refusé à la fin du lancement, sans effet. Une caméra qu'un programme fait balayer à chaque tick n'a plus de balayage libre ce tick : un joueur qui verrouille par cette même caméra est refusé (« caméra occupée »), pas par une autre. Les actions partent à la fin du lancement : le résultat d'un balayage se lit au lancement suivant. Un programme ne voit que sa construction : ni une caméra liée par antenne, ni un autre drone. Ne se lancent pas d'un programme : `add_head` (poser une tête sur une articulation), réservée aux joueurs car la tête est payée par leur inventaire (terminal, barre d'outils d'un poste, panneau de boutons) — un programme qui l'appelle s'arrête sur « Action « add_head » réservée aux joueurs » ; `take_control` (prendre la main d'un drone) et `view` (regarder par une caméra), réservées aux joueurs de la même façon : un programme ne prend jamais un drone et n'ouvre jamais de vue ; « Équiper » n'existe que dans la barre d'outils d'un poste (`act(b, "equip")` : « Action inconnue »).
+- Écrire sur un écran : `write`, `bar`, `color`, `size`, `clear` (voir « Afficher sur un écran », après les exemples).
 - Divers : `arg()` (l'argument du lancement), `tick()` (temps de jeu), `echo(...)` (sortie : les 20 dernières lignes s'affichent dans l'éditeur) ; calcul : `abs min max floor ceil round sqrt pow sin cos tan atan2 pi clamp` ; texte : `len str num sub find split typeof`.
 
 **Exemples** (ils sont vérifiés tels quels par les tests du mod).
@@ -916,6 +979,7 @@ if trieur == nil then
   return
 end
 act(trieur, "filter_clear")
+act(trieur, "blacklist_off")
 for objet in split("iron_ingot gold_ingot nickel_ingot cobalt_ingot", " ") do
   act(trieur, "filter_add", objet)
 end
@@ -932,17 +996,75 @@ tours = tours + 1
 echo("Tour", tours, "au tick", tick())
 ```
 
-**Limites et erreurs.** Pour que le serveur reste fluide, chaque lancement a droit à **10 000 instructions** (une boucle sans fin s'arrête net ; lire une propriété en coûte 20, `count` et `queued` 5 plus 30 par bloc compté, `act`, `gridact` et `craft` 5 plus 20 par action), **64 actions** (visez des groupes), des textes de 256 caractères et des listes de 1 024 éléments ; le serveur exécute au plus 100 000 instructions par tick pour tous les programmes réunis, les autres attendent le tick suivant. Une erreur (« Trop d'instructions », « Variable inconnue », « Division par zéro », « Action inconnue »…) arrête le programme et s'affiche avec sa ligne ; **rien n'est fait** : les actions d'un lancement ne partent qu'à la fin, s'il s'est terminé sans erreur. Corrigez puis enregistrez, ou réinitialisez. Un programme agit au nom du propriétaire du vaisseau (ou du joueur qui a posé le bloc), seulement sur sa construction, et ne voit que les blocs que ce propriétaire a le droit de commander : un bloc d'un autre joueur (grille amarrée, base voisine collée à la vôtre) lui est invisible — `block` et `blocks` ne le trouvent pas, `group` l'omet, `get` rend `nil`, `count` 0, `act` faux. Une action refusée (cible absente) compte quand même dans les 64 actions, et vérifier une action sur un groupe coûte une instruction par bloc du groupe. Le serveur sert les programmes des joueurs à tour de rôle (chacun sa part des 100 000 instructions du tick, 512 blocs en attente au plus par joueur) et compte au moins 50 instructions par lancement, même pour un programme vide. Les lancements en attente survivent à une scission, une fusion ou un rechargement du monde. Un serveur peut désactiver les programmes (`ProgramSettings.mode`).
+**Afficher sur un écran.** Un programme écrit du texte et des barres sur les écrans de sa construction : `block("Nom")` pour un seul, `group("Nom")` pour ceux d'un groupe, `blocks("screen")` pour tous.
+
+- **Trois écrans** dans la catégorie « Logique » de la palette : **1×1**, **2×1** et **3×2** (largeur × hauteur). Ce sont des panneaux minces qui se plaquent contre la face visée : au mur, au sol ou au plafond, et debout si on les tourne. Ils consomment 0,1, 0,2 et 0,6 kW. Sans courant ou à l'arrêt, la dalle s'éteint et la page est gardée.
+- Le texte se lit de face, jusqu'à 32 blocs. Trop large, une ligne est coupée et finit par « … ». Devant un mur de grands écrans pleins, seuls les plus proches montrent leur texte (8 000 caractères à la fois). Clic droit à main vide : nom, groupes, marche/arrêt, et ce que montre l'écran.
+- **Quand le programme s'arrête, plante ou est détruit**, la dernière page reste, grisée, avec le bandeau « Programme arrêté » ou « Programme en erreur ». Il disparaît dès que le programme est de nouveau prêt. « Réinitialiser », dans l'éditeur, vide aussi les écrans que ce programme a écrits.
+- Plusieurs programmes sur un même écran : la dernière page écrite remplace l'autre en entier. Un programme n'écrit que sur les écrans qu'il a le droit de commander.
+- `write(ecran, "Fer :", 12)` ajoute une ligne : 1 à 8 valeurs, séparées par une espace (`\n` dans un texte passe à la ligne suivante). `bar(ecran, 0.5)` ajoute une barre, de 0 (vide) à 1 (pleine), comme les propriétés `charge` et `fill`.
+- `size(ecran, 2)` règle la taille des lignes suivantes (1, 2 ou 3), `color(ecran, "green")` leur couleur : `white` (au départ), `gray`, `red`, `orange`, `yellow`, `green`, `cyan` ou `blue`. `clear(ecran)` vide la page et remet la taille 1 et le blanc.
+- **Chaque lancement repart d'une page blanche** : le programme écrit toute la page à chaque fois. Elle part à la fin du lancement, comme les actions ; après une erreur, rien n'est écrit.
+- Un écran 1×1 ou 2×1 a 8 lignes, un 3×2 en a 18 ; une ligne de taille 2 en prend 2, une de taille 3 en prend 3. Une ligne qui ne tient plus est perdue, et `write` rend faux.
+
+Le stock de minerais bruts, sur tous les écrans — à lancer toutes les 100 ticks :
+
+```
+# Stock de minerais sur tous les écrans
+var ecran = blocks("screen")
+var coffres = blocks("cargo_container")
+size(ecran, 2)
+write(ecran, "Minerais")
+size(ecran, 1)
+write(ecran, "Fer :", count(coffres, "raw_iron"))
+write(ecran, "Cuivre :", count(coffres, "raw_copper"))
+write(ecran, "Or :", count(coffres, "raw_gold"))
+write(ecran, "Nickel :", count(coffres, "raw_nickel"))
+write(ecran, "Cobalt :", count(coffres, "raw_cobalt"))
+write(ecran, "Silicium :", count(coffres, "raw_silicon"))
+```
+
+La charge des batteries, en rouge sous 25 %, sur l'écran nommé « Énergie » — à lancer toutes les 100 ticks :
+
+```
+# Charge des batteries sur l'écran « Énergie »
+var ecran = block("Énergie")
+if ecran == nil then
+  echo("Aucun bloc nommé Énergie")
+  return
+end
+var total = 0
+var n = 0
+for b in blocks("battery") do
+  total = total + get(b, "charge")
+  n = n + 1
+end
+write(ecran, "Batteries :", n)
+if n > 0 then
+  var charge = total / n
+  if charge < 0.25 then
+    color(ecran, "red")
+  else
+    color(ecran, "green")
+  end
+  bar(ecran, charge)
+  write(ecran, round(charge * 100), "%")
+end
+```
+
+Limites : 32 écrans par lancement, 64 caractères par ligne (une ligne plus longue finit par « … ») et 2 048 octets de texte par page. Chacune de ces fonctions coûte 5 instructions, plus 5 par bloc visé et 1 par tranche de 32 caractères. Dans une liste, les blocs qui ne sont pas des écrans sont ignorés ; un nom introuvable (`nil`) ou un bloc qui n'est pas un écran arrête le programme avec un message. L'exemple des minerais compte six objets dans chaque conteneur : avec 10 000 instructions, il va jusqu'à 53 conteneurs sur une petite base, 48 si elle a 500 autres blocs du mod. Au-delà, il s'arrête sur « Trop d'instructions » : comptez moins de minerais, ou partagez-les entre deux programmes et deux écrans.
+
+**Limites et erreurs.** Pour que le serveur reste fluide, chaque lancement a droit à **10 000 instructions** (une boucle sans fin s'arrête net ; lire une propriété en coûte 20, `count` et `queued` 5 plus 30 par bloc compté ; pour le grand conteneur de 729 emplacements, `count` et la lecture de `fill` se paient par tranche de 54 emplacements, donc 14 fois ; `act`, `gridact` et `craft` 5 plus 20 par action), **64 actions** (visez des groupes), des textes de 256 caractères et des listes de 1 024 éléments ; le serveur exécute au plus 100 000 instructions par tick pour tous les programmes réunis, les autres attendent le tick suivant. Une erreur (« Trop d'instructions », « Variable inconnue », « Division par zéro », « Action inconnue »…) arrête le programme et s'affiche avec sa ligne ; **rien n'est fait** : les actions d'un lancement ne partent qu'à la fin, s'il s'est terminé sans erreur. Corrigez puis enregistrez, ou réinitialisez. Un programme agit au nom du propriétaire du vaisseau (ou du joueur qui a posé le bloc), seulement sur sa construction, et ne voit que les blocs que ce propriétaire a le droit de commander : un bloc d'un autre joueur (grille amarrée, base voisine collée à la vôtre) lui est invisible — `block` et `blocks` ne le trouvent pas, `group` l'omet, `get` rend `nil`, `count` 0, `act` faux. Une action refusée (cible absente) compte quand même dans les 64 actions, et vérifier une action sur un groupe coûte une instruction par bloc du groupe. Le serveur sert les programmes des joueurs à tour de rôle (chacun sa part des 100 000 instructions du tick, 512 blocs en attente au plus par joueur) et compte au moins 50 instructions par lancement, même pour un programme vide. Les lancements en attente survivent à une scission, une fusion ou un rechargement du monde. Un serveur peut désactiver les programmes (`ProgramSettings.mode`).
 
 ### Miner, souder et meuler au vaisseau (P9)
 
-Trois blocs de vaisseau (catégorie « vaisseau » de la palette) travaillent dans une **sphère de 1,5 bloc de rayon juste devant leur face avant** : deux couches de 5 blocs en croix à l'arrêt, davantage pendant qu'on avance. Posés, ils regardent à l'opposé de la face cliquée : on les pose sur l'avant de la coque, tête vers l'extérieur. Toutes leurs autres faces sont des accès de convoyeur : reliez-les à des **conteneurs cargo** (par contact ou par tubes) et à une **batterie** sur la même grille. Ils marchent aussi posés dans le monde, sur une station.
+Trois blocs de vaisseau (catégorie « vaisseau » de la palette) travaillent dans une **sphère de 1,5 bloc de rayon juste devant leur face avant** : deux couches de 5 blocs en croix à l'arrêt, davantage pendant qu'on avance. Posés, ils regardent à l'opposé de la face cliquée : on les pose sur l'avant de la coque, tête vers l'extérieur. Les convoyeurs se raccordent au **bloc du fond**, sur toutes ses faces libres : reliez-le à des **conteneurs cargo** (par contact ou par tubes) et à une **batterie** sur la même grille. Ils marchent aussi posés dans le monde, sur une station.
 
 - **Les mettre en service** : clic droit à main vide sur l'outil, puis **Marche continue** dans l'écran de configuration (ou les actions « Utilisation marche/arrêt », « Utiliser », « Cesser d'utiliser » d'une minuterie, d'un contrôleur d'événements, d'un bouton ou de la barre d'outils du poste). Ou, assis au poste, **à la main** : rangez les outils dans un groupe (terminal, K), mettez « Équiper » sur ce groupe dans la barre d'outils, appuyez sur son chiffre, puis tenez le clic gauche : ils travaillent tant qu'il est tenu. L'écran de l'outil et le terminal affichent l'état : au travail, rien devant, sans énergie, **cargo plein**, **manque : plaque d'acier**… Assis au poste, le HUD du pilote ajoute « Foreuses : actives » (ou en attente, bloquées) et le remplissage des cargos.
 - **Foreuse** : mine tout ce que mine la foreuse à main, avec la même règle et le même butin : la pierre, la terre, les minerais (redstone et débris antiques compris), la glace (rendue entière, pour le générateur O2/H2), l'obsidienne (en un temps qui suit sa dureté), les blocs de construction isolés, les conteneurs… ; jamais la bedrock ni les autres blocs incassables, les fluides, ni un bloc de vaisseau ou de station. Elle fore une **zone carrée de 3 × 3 blocs** sur 2 de profondeur devant sa tête, orientée comme elle (vaisseau incliné ou tourné compris) : en avançant, elle creuse un **tunnel de 3 × 3**, coins compris. Environ 16 blocs de pierre par seconde, tranche par tranche depuis la tête, le centre de chaque tranche en dernier : poussée contre la roche (vaisseau qui pousse, piston), elle n'avance qu'une fois la tranche entière dégagée, et le tunnel reste carré. Seule, elle avance ainsi d'environ 1,8 bloc par seconde dans la pierre (moins dans les minerais, plus durs). Plusieurs foreuses : espacées de 3 blocs, leurs tunnels se jouxtent sans se recouvrir ; plus serrées, elles se partagent la roche commune sans gaspiller de travail (chaque bloc n'est foré et compté qu'une fois). Le butin doit **entrer en entier** dans les cargos, contenu d'un conteneur compris (le coffre et tout ce qu'il contient, ou rien) : sinon le bloc reste en place, avec son contenu, et la foreuse attend qu'on fasse de la place (elle réessaie deux fois par seconde). Le contenu d'un conteneur qui appartient à un joueur ni propriétaire de la foreuse ni de son équipe tombe au sol, comme à la pioche (le conteneur, lui, va au cargo) ; une boîte de Shulker garde son contenu (celle d'un tel joueur tombe au sol, pleine) ; une porte ou un lit est foré une seule fois. Rien d'autre n'est lâché au sol (exceptions : [Limites connues](#limites-connues)). Elle ne fore pas derrière un bloc qu'elle épargne : une armure devant elle protège ce qui est derrière. L'expérience des minerais va au pilote assis aux commandes ; sans pilote, en orbes regroupées devant la foreuse (une fois par seconde au plus). En vol, elle ouvre le passage avant que le vaisseau n'arrive : un vaisseau étroit (une rangée de blocs derrière la foreuse) traverse un astéroïde à 1,5 m/s sans ralentir ni s'abîmer ; plus vite que son rythme, il bute sur la roche (sans dégât sous 5 m/s) et avance ensuite au rythme du forage s'il pousse. Elle ne touche jamais un bloc de vaisseau ni de station (blocs du mod, et blocs de construction vanilla reliés à une station). Au plus 8 blocs par tick et par foreuse, même dans des blocs sans dureté (plantes en pot, slime). Le bloc attaqué se fissure comme sous une pioche (cargo plein : il reste fissuré, prêt à partir) et chaque bloc foré se brise en éclats avec son bruit de casse. Une foreuse qui abat plusieurs blocs tendres par tick (terre, neige) ne fait entendre qu'une casse par tick, les autres blocs n'ont que leurs éclats : une flotte de foreuses ne sature ni le son ni les particules.
 - **Soudeuse** : soude jusqu'à 4 blocs à la fois, 1,5 fois plus vite que la soudeuse à main : squelettes, blocs partiels, blocs endommagés, sur son propre vaisseau (réparation), sur la station ou sur un autre vaisseau. Les composants sont tirés des cargos de sa grille, un par un.
 - **Meuleuse** : démonte jusqu'à 4 blocs à la fois, 3 fois plus vite que la soudure de référence, mais **seulement ceux d'autres grilles** (le monde ou un autre vaisseau), jamais ceux de son vaisseau ni des vaisseaux amarrés par connecteur. Composants démontés et contenu des conteneurs vont aux cargos ; cargos pleins, elle s'arrête (un conteneur dont le contenu n'aurait pas de place n'est pas retiré).
-- **Jeter la pierre, garder les minerais** : posez un trieur de convoyeurs contre le cargo de la foreuse (arrière contre le cargo), puis un connecteur en mode **Éjecter** contre son avant, port vers l'extérieur (vers l'arrière du vaisseau dans l'espace). Mettez dans le filtre du trieur la **pierre taillée**, car c'est ce que donne la pierre forée, et aussi, au besoin, la terre, le gravier, la roche profonde taillée… La foreuse remplit le cargo, le trieur en retire la pierre taillée et le connecteur la jette dehors : les minerais restent au cargo. La foreuse pousse directement dans les cargos ; le trieur doit donc tirer d'un cargo, du côté de son arrière (voir [Conteneurs et convoyeurs](#6-conteneurs-et-convoyeurs) et [Amarrer : le connecteur](#amarrer--le-connecteur-p8)).
+- **Se débarrasser de la pierre, garder les minerais** : posez un trieur de convoyeurs contre le cargo de la foreuse (arrière contre le cargo), puis un connecteur en mode **Éjecter** contre son avant, port dégagé vers l'extérieur. Mettez dans le filtre du trieur la **pierre taillée**, car c'est ce que donne la pierre forée, et aussi, au besoin, la terre, le gravier, la roche profonde taillée… La foreuse remplit le cargo, le trieur en retire la pierre taillée et le connecteur la détruit : les minerais restent au cargo. La foreuse pousse directement dans les cargos ; le trieur doit donc tirer d'un cargo, du côté de son arrière (voir [Conteneurs et convoyeurs](#6-conteneurs-et-convoyeurs) et [Amarrer : le connecteur](#amarrer--le-connecteur-p8)).
 - **Protections** : un outil agit au nom du propriétaire du vaisseau (ou du joueur qui l'a posé dans le monde) ; les mods de protection (claims) et la protection du point d'apparition sont consultés comme pour lui, et revus au moins une fois par seconde tant qu'il travaille. Protection des vaisseaux active, la soudeuse ne touche qu'aux vaisseaux de son équipage ; la meuleuse démonte aussi ceux des autres, mais le contenu d'un conteneur d'un autre joueur tombe au sol au lieu d'entrer dans vos cargos. En multijoueur, un outil **sans propriétaire** (vaisseau assemblé par commande) ne travaille pas hors de sa grille : foreuse et meuleuse s'arrêtent, la soudeuse ne répare que son propre vaisseau (état « Arrêté : sans propriétaire »).
 
 ### Plans et projecteur (P9)
@@ -956,6 +1078,10 @@ l'hologramme, que les soudeuses construisent.
   plus, répartis sur 256 sections de 16 × 16 × 16 au plus (un vaisseau très étiré est refusé ; réglages du serveur
   `blueprints.max_blocks` et `blueprints.max_sections`), 32 plans par joueur. Le plan est enregistré **sur le serveur** et l'objet, devenu brillant, n'en porte que la référence : on
   peut le copier, le donner, le perdre, le plan reste dans la bibliothèque (`/spacecraft blueprint list`).
+- **Rotors, charnières et pistons** : le plan garde aussi ce qu'ils portent, 32 parties mobiles au plus, comptées dans les blocs et les
+  sections. Elles sont enregistrées au repos (rotor à 0°, charnière à plat, piston rentré). Le chat dit combien sont copiées et ce qui est
+  laissé de côté : bras d'un autre joueur, hors de la zone chargée, plan trop gros… Un vaisseau amarré n'est jamais copié. Viser un bras ne
+  copie que lui et ce qu'il porte. Le projecteur construit ces parties, et l'impression en créatif les pose (voir plus bas).
 - **Projeter** : posez un **projecteur** (catégorie « utilitaires » de la palette ; 10 kW) sur une grille alimentée, puis clic droit
   dessus avec le plan écrit : il en garde une copie (même si le plan est supprimé ensuite). Clic droit à main vide : son écran
   (décalage par axe, ±5 avec Maj ; quarts de tour autour de X, Y, Z ; marche/arrêt ; « Retirer le plan ») et le bilan : construits,
@@ -970,14 +1096,26 @@ l'hologramme, que les soudeuses construisent.
 - **Construire à la soudeuse à main** : visez une case bleue (contour blanc, panneau « Projection » à droite du réticule : bloc prévu,
   première unité, blocs restants) et tenez le clic droit : le squelette est posé avec la première unité de votre inventaire (en
   créatif, le bloc complet), puis soudé comme d'habitude.
+- **Construire ce que porte une articulation** : tant que sa **tête** manque, ce que porte un rotor, une charnière ou un piston se montre
+  en gris, à sa place au repos, et ne se vise pas. Soudez la base : la case de la tête devient bleue, et se demande avec l'une ou l'autre
+  soudeuse pour une plaque d'acier. Une tête détachée restée en face est rattachée, sans rien prendre. La tête vient aussi d'elle-même si
+  des plaques d'acier arrivent à la base par convoyeur, ou par le bouton « Ajouter la tête » de ses réglages. Dès qu'elle est là,
+  l'hologramme passe dessus et la suit quand elle bouge. Il se construit comme le reste, avec les deux soudeuses, et ainsi de suite pour
+  une articulation posée sur une autre. En attendant, l'écran du projecteur et le panneau « Projection » disent « 2 parties attendent
+  leur tête », et leurs blocs comptent dans ce qui reste. Si un bloc du bras entrait dans un mur, dans un autre
+  vaisseau ou dans sa propre base, la soudeuse refuse (« Place prise ») et ne prend rien : bougez l'articulation. Ces blocs vont dans le
+  vaisseau de la tête : il faut avoir le droit de le modifier.
 - **Couche par couche** : pour suivre le plan étage par étage, soudeuse à main tenue, **Page ↑** et **Page ↓** montrent la couche du
   dessus ou du dessous, **Début** passe de tout l'hologramme à une seule couche, puis à toutes les couches jusqu'à elle. Mêmes
   réglages dans l'écran du projecteur, rangée « Couches » (±5 avec Maj). La couche 1 est la plus basse ; à bord, les couches suivent
   les ponts du vaisseau. Le panneau « Projection » donne la couche et ce qu'il y reste à construire. Un bloc à plusieurs cases est
-  montré en entier avec sa case la plus basse. Une couche masquée ne se vise pas : la soudeuse à main ne construit que ce que vous
-  voyez. Le réglage est à vous seul (les autres joueurs gardent le leur) et dure jusqu'à la déconnexion ; un autre plan dans le
-  projecteur, ou la base devenue vaisseau, le remet à « Tout ». Les **soudeuses de vaisseau** ne connaissent pas les couches : elles construisent toute la
-  projection à leur portée.
+  montré en entier avec sa case la plus basse. Un bras compte dans les couches comme s'il était au repos : le faire tourner n'y change
+  rien. Une couche masquée ne se vise pas : la soudeuse à main ne construit que ce que vous voyez. Les **soudeuses de vaisseau** aussi ne construisent que les couches montrées : remettez « Tout » pour qu'elles fassent le reste.
+  Un bloc déjà commencé se soude et se répare toujours, même dans une couche masquée.
+  Le réglage est celui du projecteur, **commun à tous** : quand un équipier change de couche, elle change pour tout le monde, y compris
+  pour ceux qui arrivent ensuite. Peut la changer qui peut construire avec ce projecteur : son propriétaire, son équipe ou son groupe.
+  Il est sauvegardé, et gardé quand la base devient un vaisseau, quand le vaisseau se casse en deux ou change de dimension. Un autre
+  plan, le plan retiré, ou un vaisseau posé (ou fusionné) couché sur le côté ou à l'envers, le remet à « Tout ».
 - **Construire à la soudeuse de vaisseau** : ses squelettes et soudures viennent des cargos. Sa sphère de travail est petite :
   alignez plusieurs soudeuses en « mur » face à la projection, ou faites passer la projection devant elles. Les protections sont
   celles de ses soudures (claims, vaisseaux d'autrui).
@@ -995,8 +1133,9 @@ l'hologramme, que les soudeuses construisent.
   `print hand <position> [<rotation>]` le pose sur une case d'appui (couche du bas juste au-dessus, centrée) ; `print <plan> …`
   prend un plan de la bibliothèque du serveur, désigné comme pour `load`. Rotation : `none`, `clockwise_90`, `180`,
   `counterclockwise_90`. Le vaisseau imprimé est **complet** (tous les blocs soudés, intégrité pleine), **vide** (cargos, batteries,
-  réservoirs et réacteurs vides), **à vous**, nommé comme le plan ; les têtes des rotors, charnières et pistons sont recréées,
-  complètes et nues (rien n'est construit dessus : un plan ne contient jamais les têtes). Rien n'est pris dans l'inventaire.
+  réservoirs et réacteurs vides), **à vous**, nommé comme le plan. Ce que portent les rotors, charnières et pistons est imprimé aussi,
+  au repos (angle nul, piston rentré) et relié à sa base ; le chat dit combien de parties. Le tout compte pour **un seul** vaisseau dans
+  votre limite. Une base que le plan laisse sans rien reçoit une tête nue. Rien n'est pris dans l'inventaire.
   - Il faut être **en mode créatif**, opérateur ou non ; survie, aventure et spectateur sont refusés, même pour un opérateur. Seul
     un joueur qui tape la commande imprime : ni console, ni bloc de commande, ni **aucune fonction** (pas même `/function` lancé
     par vous, ni une récompense de progrès) ; avec `/execute as`, c'est le joueur qui l'a tapé qui imprime (son mode, sa main, sa
@@ -1009,10 +1148,11 @@ l'hologramme, que les soudeuses construisent.
     plan ») ; rien ne change en survie (l'acheteur d'une copie protégée la projette et la soude comme avant).
   - **Près de vous** (sauf opérateur) : le vaisseau apparaît dans votre dimension, le bord le plus proche de sa boîte à 32 blocs
     au plus de vous et aucune de ses parties à plus de 160 blocs ; il peut être aussi grand que les réglages le permettent. Le
-    plan doit être **d'un seul tenant** et tenir dans une boîte de 64 × 64 × 64 cases.
-  - **Rien n'est jamais écrasé** : toute la boîte du vaisseau, creux compris, et la case de chaque tête doivent être libres (aucun
-    bloc solide, aucun autre vaisseau, aucune créature, joueur, objet au sol ou véhicule) ; si vous êtes vous-même dans la zone,
-    le message le dit ; sinon « place occupée », sans détail (un opérateur apprend ce qui gêne : vaisseau, entité nommée, position
+    plan doit être **d'un seul tenant** (chaque partie mobile aussi) et tenir dans une boîte de 64 × 64 × 64 cases ; avec des parties
+    mobiles, c'est la somme de leurs boîtes qui compte. Il est refusé si deux de ses parties se chevauchent au repos.
+  - **Rien n'est jamais écrasé** : toute la boîte du vaisseau et celle de chaque partie mobile, creux compris, et la case de chaque
+    tête nue doivent être libres (aucun bloc solide, aucun autre vaisseau, aucune créature, joueur, objet au sol ou véhicule) ; si vous êtes
+    vous-même dans la zone, le message le dit ; sinon « place occupée », sans détail (un opérateur apprend ce qui gêne : vaisseau, entité nommée, position
     du bloc). La position d'une zone protégée n'est donnée qu'à 64 blocs au plus de vous, sinon « une zone protégée gêne ».
     Refusé aussi : hors de la hauteur ou de la bordure du monde, chunk non chargé, zone protégée
     (point d'apparition, mods de protection : jugée comme une vraie pose, casse et clic droit avec un bloc en main), à moins de
@@ -1031,24 +1171,45 @@ l'hologramme, que les soudeuses construisent.
 - **Automatiser** : minuteries, contrôleurs d'événements, boutons, barre d'outils d'un poste, terminal (K) et bloc programmable (exemple « Tourelle » plus haut) proposent les actions marche/arrêt, « Inverser », « Verrouiller », « Augmenter / Diminuer la vitesse », « Régler la vitesse » (tr/min ou m/s), « Régler la cible » (degrés ou blocs), « Attacher / Détacher la tête ». Un contrôleur d'événements lit l'angle en degrés (ou l'extension en mètres), la vitesse, « verrouillée », « attachée », « bloquée » : par exemple, arrêter un rotor à 90°. Le terminal liste les blocs de la base et de toute la sous-grille (la tête et ce qui est construit dessus font partie de la même construction), avec l'angle de chaque articulation.
 - **Ressources** : rotors, charnières et pistons font passer l'énergie, les objets et les gaz entre la base et la tête (objets et gaz : base fonctionnelle et tête soudée, comme un tube de convoyeur). Un cargo, un réservoir ou une machine de la sous-grille est dans le même réseau de convoyeurs que ceux de la base : reliez la base à vos cargos par des convoyeurs (sur une face autre que l'avant) et la tête à ce qui est construit dessus.
 - **Foreuse sur un bras** : une foreuse de vaisseau posée sur une tête de piston ou de rotor creuse devant elle ; l'articulation, arrêtée par la roche, avance à mesure que la foreuse la dégage, une tranche de 3 × 3 entière à la fois (le tunnel reste carré). Le butin passe par l'articulation jusqu'aux cargos reliés à la base (ou à ceux de la sous-grille).
-- **Plans** : un plan ne garde que le vaisseau visé. Celui du vaisseau de la base contient la base, pas la tête ni la sous-grille (ce sont d'autres vaisseaux : capturez-les à part) ; construite par les soudeuses, la base refait sa tête elle-même. Une tête n'est jamais posée par une soudeuse : dans l'hologramme, sa case est grise (indicative).
+- **Plans** : le plan du vaisseau de la base garde aussi les têtes et ce qu'elles portent. Construite par les soudeuses, la base refait sa tête elle-même ; l'hologramme de ce que la tête porte apparaît alors dessus et se construit (voir [Plans et projecteur](#plans-et-projecteur-p9)). Une soudeuse qui vise la case bleue de la tête la demande à la base, puis la finit.
 - 32 articulations au plus par groupe (réglage serveur) : au-delà, la tête est refusée (« Tête refusée : trop d'articulations dans le groupe »).
 - L'articulation **s'arrête** devant un obstacle (terrain, autre vaisseau, joueur debout sur une autre partie) : elle ne pousse rien. Trop chargée, elle refuse de lever, mais tient toujours en place. Verrouillée, sans énergie ou à l'arrêt, elle est rigide.
 - **Plug rétractable** : un connecteur posé sur la tête d'un piston s'amarre à celui d'une base au sol ou d'une station ancrée. Sortez le piston jusqu'à ce que les ports se touchent : un vaisseau libre recule un peu pendant la sortie, il faut donc sortir le piston un peu plus que l'écart. Le HUD du poste affiche « connecteur prêt » : verrouillez avec la touche P du poste (elle vaut aussi pour les connecteurs des têtes ; l'action de grille « Verrouiller/déverrouiller » d'un bouton ou d'un programme, non : visez alors le connecteur de la tête), par un clic droit sur le connecteur de la tête, ou par son verrouillage automatique. La tête reste alors fixée à la base et le piston reste commandable : le rentrer tire le vaisseau jusqu'à la base. P déverrouille ensuite la tête avec le reste du vaisseau, s'il n'y a plus rien de prêt (sinon P verrouille d'abord ce qui l'est). Ne posez pas le vaisseau sur ses trains pendant la manœuvre : au sol, le sol arrête le piston (« Bloquée ») ; sur une station, des trains verrouillés ferment une boucle et le piston ne bouge plus (« En conflit (boucle) »). P libère alors tout, trains et tête, et les trains, toujours posés, ne se reverrouillent pas. Un piston posé dans le monde dont la tête est verrouillée sur une station ancrée tient la tête entre deux points fixes : il ne bouge pas (« En conflit (boucle) »).
 - Sur un vaisseau en vol, une sous-grille qui tourne fait **tourner la coque en sens inverse**, comme dans Space Engineers (moment cinétique conservé). Un joueur debout sur une tête qui tourne reste à sa place.
-- L'énergie traverse l'articulation (la tête est alimentée par la base), ainsi que les objets et les gaz une fois la tête soudée. Meuler la base libère la tête ; une tête libre bien alignée devant une base se **rattache** (action `attach`, ou automatiquement). Une tête déjà reliée à la construction de la base reste libre, et aucune autre n'apparaît à sa place (« Tête refusée : déjà reliée à cette construction ») : reliée au vaisseau de la base par un connecteur, un train d'atterrissage, une plaque magnétique ou une autre articulation, directement ou par un vaisseau tiers amarré au vôtre, ou bien fixée au monde ou à une station ancrée alors que la base l'est aussi (posée dans le monde, ou sur un vaisseau amarré au monde ou ancré). Libérez d'abord ce lien. Tout survit à une sauvegarde, à une scission et à un passage en orbite.
+- L'énergie traverse l'articulation (la tête est alimentée par la base), ainsi que les objets et les gaz une fois la tête soudée. Meuler la base libère la tête ; une tête libre bien alignée devant une base se **rattache** (action `attach`, ou automatiquement) ; celle d'une charnière se rattache aussi pliée, et garde son angle. Pour qu'une tête détachée reste libre, coupez d'abord la tête automatique de sa base. Une tête déjà reliée à la construction de la base reste libre, et aucune autre n'apparaît à sa place (« Tête refusée : déjà reliée à cette construction ») : reliée au vaisseau de la base par un connecteur, un train d'atterrissage, une plaque magnétique ou une autre articulation, directement ou par un vaisseau tiers amarré au vôtre, ou bien fixée au monde ou à une station ancrée alors que la base l'est aussi (posée dans le monde, ou sur un vaisseau amarré au monde ou ancré). Libérez d'abord ce lien. Tout survit à une sauvegarde, à une scission et à un passage en orbite.
 
 ### Armes (P9)
 
 Quatre blocs de la catégorie « Armes » de la palette : la **gatling**, le **lance-missiles**, la **tourelle gatling** et la
 **tourelle lance-missiles**. Ils se posent comme les outils de vaisseau : sur l'avant de la coque, bouche vers l'extérieur (les
-tourelles, sur un sol ou un mur). Toutes
-leurs autres faces sont des accès de convoyeur : reliez-les aux **conteneurs cargo** de la grille, d'où viennent les munitions.
+tourelles, socle contre un sol, un mur ou un plafond). Reliez-les aux **conteneurs cargo** de la grille, d'où viennent les
+munitions : la gatling par toutes ses faces sauf la bouche, le lance-missiles par le bloc du fond, les tourelles par le bas du socle.
 
 - **Sur un serveur, les armes sont coupées par défaut.** Elles tirent en solo, mais pas sur un serveur dédié ni dans une partie
   ouverte au réseau local : l'arme affiche « Armes désactivées sur ce serveur » et ne consomme rien. Un administrateur les active
   par `/spacecraft weapons mode on` (`off` : coupées partout ; `auto` : le défaut). Le réglage est gardé avec le monde ;
   `/spacecraft weapons` affiche l'état et les règles ci-dessous, `/spacecraft weapons reset` revient aux défauts.
+- **Armes coupées, les autres joueurs et leurs biens sont épargnés** (multijoueur) : les chocs, l'éperonnage, les flammes des propulseurs et les
+  explosions de réacteurs, de réservoirs ou de lance-missiles n'abîment plus le vaisseau ni la base d'un joueur qui n'est pas un
+  allié (même groupe ou équipe) du responsable, et « Attaquer » du pilote automatique est refusé (une attaque en cours s'arrête).
+  Ils ne blessent ni ne repoussent plus ce joueur non plus, à pied comme à bord, même si le PvP est permis. Le responsable et son
+  équipage restent blessés par leurs propres accidents, et chacun, coque comprise, par sa propre vitesse : foncer dans le vaisseau
+  garé d'un autre fait aussi mal qu'un mur, et un vaisseau à peine poussé qui s'écrase ensuite s'écrase à son compte. Lancé par une
+  poussée, même sans choc, il est traité comme éperonné ; un joueur à pied projeté par une coque est épargné aussi par le mur où elle
+  l'envoie. Le vaisseau du responsable encaisse le choc comme d'habitude ; ses biens, ceux de ses alliés, les épaves sans
+  propriétaire et le terrain s'abîment comme avant, et un opérateur n'est pas limité. Dans une base, un bloc fonctionnel est à son poseur ; l'armure est épargnée dès qu'un joueur à épargner a posé un bloc fonctionnel de la
+  construction, **même face au propriétaire de la base** : si un joueur hors de votre équipe a posé une batterie chez vous, votre
+  vaisseau n'abîme plus votre propre armure en la heurtant (la meuleuse marche toujours). Des blocs d'armure seuls, sans aucun bloc
+  fonctionnel, ne sont à personne et ne sont pas épargnés. Les wagonnets, les bateaux et les cadres, qui n'ont pas de propriétaire,
+  restent destructibles (les protections de zone les gardent). Un vaisseau éperonné est épargné par ce qu'il heurte ensuite, à
+  sa propre vitesse près, pendant **5 secondes s'il est piloté**, **10 secondes s'il vole sur sa lancée**, pas plus ; ensuite, il
+  s'abîme de nouveau, explosions de ses propres réservoirs comprises. Un vaisseau remorqué épargné passe son choc à celui
+  qui le remorque ; saisi par un autre équipage puis lâché en vol, il est traité comme s'il venait d'être éperonné par son remorqueur.
+- **Armes coupées, l'écrasement sous une coque épargne aussi les autres joueurs** (multijoueur) : coincé sous le vaisseau d'un joueur qui n'est
+  pas votre allié (même groupe ou équipe), à pied ou en selle, vous ne perdez pas de vie ; au bout de trois secondes, le serveur vous
+  pose à côté, de votre côté du vaisseau, s'il y a une place libre. Votre propre vaisseau, celui d'un allié ou une épave sans
+  propriétaire vous étouffent comme en solo. Pour des vaisseaux amarrés ou reliés entre eux, c'est celui qui conduit l'ensemble qui
+  compte, pas le propriétaire de chaque morceau.
 - **Règles** (`/spacecraft weapons rule <règle> true|false`, administrateurs) :
 
   | Règle | Défaut | Effet |
@@ -1097,9 +1258,17 @@ leurs autres faces sont des accès de convoyeur : reliez-les aux **conteneurs ca
   et les soudeuses les reconstruisent depuis la projection.
 - **Tourelle gatling** : alimentée (2 kW) et chargée en munitions de gatling, elle vise seule les **monstres** à portée (sauf les endermen, qui esquivent tout projectile), anticipe
   leur mouvement et compense celui de son vaisseau en vol. Elle ne tire jamais à travers une coque, la sienne comprise : placez-la
-  à découvert. Sa tête tourne dans la case au-dessus de la monture : laissez-la libre. Joueurs (jamais son équipage) et vaisseaux
+  à découvert ; un bloc collé devant elle bloque le tir. Joueurs (jamais son équipage) et vaisseaux
   seulement si la règle du serveur **et** la case de la tourelle (« Viser les joueurs », « Viser les vaisseaux ») le permettent.
   Animaux, villageois et porte-armures sont ignorés.
+  - **Laisser les mobs** : dans l'écran de la tourelle (clic droit à main vide, ou depuis le menu K), mettez « **Viser les mobs** » sur
+    Non. Elle lâche aussitôt le monstre qu'elle suivait et garde ses munitions pour les joueurs et les vaisseaux, si vous les avez
+    permis. Un missile déjà parti finit sa course, et une balle perdue peut encore toucher un monstre. Actif par défaut ; vos tourelles
+    déjà posées ne changent pas. « Appliquer à tous » le donne à toutes les tourelles du même type de la grille. « Viser les vaisseaux »
+    est sur la seconde page des réglages (« > »).
+  - **Vers le bas** : elle fait 3 × 3 × 3 blocs et son canon s'abaisse de 43°, celui de la tourelle lance-missiles de 58° (10° pour
+    les anciens modèles d'une case). Un monstre arrivé au pied est tiré, même petit. Trop bas pour être visé au milieu, il est visé au
+    haut du corps ; hors d'atteinte, il ne retient pas la tourelle si une autre cible peut être touchée.
   - **Portée** : 96 m par défaut, réglable de **16 à 1 000 m** dans son écran (clic droit à main vide) : boutons − et + par 10 m
     (Maj : 100 m), ou tapez la valeur dans la case (au mètre près) puis Entrée. C'est aussi la distance que parcourent ses
     balles : une tourelle réglée à 300 m ne touche rien au-delà de 300 m. Une tourelle posée avant ce réglage garde sa portée.
@@ -1115,9 +1284,9 @@ leurs autres faces sont des accès de convoyeur : reliez-les aux **conteneurs ca
     tourelle.
 - **Tourelle lance-missiles** : même socle et mêmes réglages que la tourelle gatling, mais une tête en caisson à **six tubes**
   qui lance les **missiles** du lance-missiles (un par seconde, mêmes dégâts), tirés des cargos reliés. Alimentée (5 kW), elle
-  vise seule les monstres (sauf les endermen), et joueurs ou vaisseaux selon les mêmes cases et règles du serveur ; jamais son équipage ni les
-  vaisseaux de son équipe, jamais à travers une coque (la sienne comprise). Construction : 4 plaques d'acier, 3 composants de
-  construction, 1 grille métallique, 2 grands tubes, 3 moteurs, 2 ordinateurs (762 points, fonctionnelle à 662), 3 t.
+  vise seule les monstres (sauf les endermen, ou aucun si « Viser les mobs » est sur Non), et joueurs ou vaisseaux selon les mêmes cases et règles du serveur ; jamais son équipage ni les
+  vaisseaux de son équipe, jamais à travers une coque (la sienne comprise). Construction : 6 plaques d'acier, 4 composants de
+  construction, 2 grilles métalliques, 2 grands tubes, 4 moteurs, 2 ordinateurs (1 062 points, fonctionnelle à 862), 3 t.
   - **Portée** : 800 m par défaut, réglable de **16 à 2 000 m** dans son écran (case de saisie, ou − et + par 10 m, Maj : 100 m).
     Ses missiles s'éteignent sans exploser au bout de la portée réglée (10 s de vol à 2 000 m).
   - **Visée et guidage** : la tourelle vise le point où sera la cible en tenant compte de l'accélération du missile (50 m/s plus
@@ -1160,6 +1329,21 @@ leurs autres faces sont des accès de convoyeur : reliez-les aux **conteneurs ca
   réacteur allumé chargé d'uranium sert de missile, guidé par une caméra (voir
   [Drones-missiles](#drones-missiles-sans-ogive)).
 
+### Bouclier
+
+Un **générateur de bouclier** posé sur un vaisseau encaisse les coups à la place de la coque. Il se pose coupé : clic droit pour ouvrir son
+écran et l'allumer. Il lui faut 60 secondes pour se charger.
+
+- **Réserve** : 4 000 points d'arme, plus 10 par bloc du vaisseau. Il consomme 300 kW + 1 kW par bloc pendant la charge, puis 20 kW + 0,4 kW par bloc.
+- **Ce qu'il arrête** : les tirs, les flammes des propulseurs d'un autre vaisseau, les explosions et les chocs subis par la coque. Au-dessus de la
+  moitié de sa réserve, il arrête tout ; en dessous, de moins en moins.
+- **Vidé, il cède** et ne repart que 20 secondes plus tard. Chaque coup retarde aussi la charge de 4 secondes.
+- **Ce qu'il n'arrête pas** : les joueurs et les créatures, qui passent au travers, les outils (meuleuse, foreuse), et l'explosion d'un bloc du
+  vaisseau lui-même. L'équipage n'est pas protégé, seule la coque l'est. Les autres vaisseaux passent aussi : seul le choc est amorti.
+- **Un seul par vaisseau** : un deuxième générateur attend son tour. Il couvre aussi ce que portent vos rotors, charnières et pistons ; un vaisseau
+  amarré garde le sien. Sur une base au sol, il ne fait rien.
+- **Au poste** : sa réserve s'affiche avec les jauges du vaisseau. Sa coque ne se voit que quand on la touche, avec des fissures quand elle faiblit.
+
 ### Désassembler
 
 Le désassemblage reconvertit le vaisseau en blocs du monde, à sa position actuelle :
@@ -1177,7 +1361,7 @@ Le désassemblage est refusé dans les cas suivants :
 | Cas | Message affiché |
 |---|---|
 | Le vaisseau bouge encore (plus de 0,5 m/s ou de 0,05 rad/s) | « Le vaisseau doit d'abord être à l'arrêt » |
-| Un bloc ne peut pas être posé dans l'orientation obtenue | « … redressez d'abord le vaisseau » |
+| Un bloc ne peut pas être posé dans l'orientation obtenue : vaisseau basculé qui porte un escalier, ou un four dont l'avant pointerait vers le haut ou le bas | « … redressez d'abord le vaisseau » |
 | Un emplacement est occupé par un bloc non remplaçable ou par un bloc à contenu | « Emplacement occupé ou hors du monde » |
 | Un emplacement est hors des limites du monde (au-dessus de la hauteur maximale de construction, par exemple) ou hors de la bordure | « Emplacement occupé ou hors du monde » |
 | Une source de fluide gêne | « Une source de fluide gêne » |
@@ -1251,7 +1435,7 @@ commander n'apparaît pas dans la liste, pas même son nom. En solo, rien n'est 
 **Pendant la session :**
 
 - Vous voyez depuis la commande à distance, jusqu'à la portée de l'antenne, et vous pilotez avec les touches habituelles :
-  déplacements, roulis, souris, amortisseurs (Z), verrouillage (P), frein à main, barre d'outils du drone (1 à 9) et gâchette. F5
+  déplacements, roulis, souris, amortisseurs (Z), verrouillage (P), frein à main, barres d'outils du drone (1 à 9, Ctrl + 1 à 6) et gâchette. F5
   tourne autour du drone. Vous entendez les sons autour du drone.
 - Un panneau en haut de l'écran donne « À DISTANCE : nom du drone », le signal, la portée et la distance de l'antenne ; le HUD du
   vaisseau est celui du drone.
@@ -1314,7 +1498,8 @@ Le clic droit sur la commande à distance ouvre l'écran « Pilote automatique �
 - **Charge de balayage** : comme dans Space Engineers, une caméra en marche et alimentée accumule de la portée, 2 000 m par
   seconde, jusqu'à 2 000 m (réglable). Chaque balayage dépense la longueur balayée.
 - **Verrouiller (R)**, dans une vue de caméra : un balayage droit devant, sur toute la charge et 2 km au plus. Le vaisseau ou le
-  bloc touché est verrouillé (« Cible verrouillée : vaisseau à 850 m ») ; une créature ou un joueur ne se verrouille pas. Le
+  bloc touché est verrouillé (« Cible verrouillée : vaisseau à 850 m ») ; une créature ou un joueur ne se verrouille pas, un
+  joueur hors de votre équipage n'est pas nommé, et la caméra ne voit pas un joueur invisible hors de son équipage. Le
   verrou est copié dans les commandes à distance que vous pouvez commander : celles de la construction de la caméra et celles
   d'où vous regardez (poste ou drone), 64 au plus, les plus proches d'abord.
 - Un verrou dure **60 s** ; chaque balayage qui retouche la cible le renouvelle. Il est perdu si la cible passe à plus de 2 km,
@@ -1366,8 +1551,9 @@ ne freine jamais et fonce jusqu'au choc, à sa vitesse max. On peut aussi le pil
 
 - **Refus** : aucune cible ou verrou expiré, vaisseau disparu, cible dans une autre dimension, à plus de 2 km ou hors de la zone
   chargée (« verrouillez-le de nouveau de plus près »), cible qui fait partie de la construction du drone, ou grille de votre
-  équipage quand le tir ami est coupé (`friendly_fire`). Le mode des armes du serveur (`/spacecraft weapons mode`) n'entre pas
-  dans ce jugement. La cible est rejugée chaque seconde pendant l'attaque.
+  équipage quand le tir ami est coupé (`friendly_fire`). L'attaque est aussi refusée quand les armes sont désactivées sur le serveur
+  (`/spacecraft weapons mode` ; le défaut en multijoueur) ; le vol vers des points, le retour et l'arrêt restent permis. La cible est
+  rejugée chaque seconde pendant l'attaque. En solo, armes coupées ou non, « Attaquer » reste permis, comme les dégâts des chocs.
 - **Fin de l'attaque** : quand la cible ne vaut plus (perdue, verrou expiré faute de nouveau balayage, à plus de 2 km, devenue
   alliée avec le tir ami coupé), l'attaque s'arrête, la raison est dite dans le chat et les amortisseurs se rallument ; « Couper »
   ou « Oublier la cible » l'arrêtent aussi. Le drone retrouve son mode de parcours : « Engager » reprend les points là où ils en
@@ -1393,7 +1579,14 @@ Engineers :
   éperonnages et les explosions des blocs volatils épargnent un vaisseau allié (même joueur, même groupe ou équipe) quand le tir ami est coupé (`/spacecraft weapons rule friendly_fire false`) ; il est actif par défaut.
   **Serveur coopératif** : `/gamerule spacecraft:break_others_property false` réserve de nouveau la casse d'un vaisseau à son
   équipage et aux opérateurs (main, meuleuses, armes, éperonnage, explosions) ; les stations se protègent par un mod de
-  protection.
+  protection. Sans cette règle, tant que les armes sont coupées sur le serveur (le défaut), les chocs, les flammes et les explosions
+  épargnent déjà les joueurs non alliés, leurs vaisseaux et leurs bases (voir [Armes](#armes-p9)).
+- **S'asseoir demande de voir le siège** : un siège, un poste ou une cabine derrière un mur, une vitre ou un vaisseau ne se prend pas de
+  l'extérieur, à bord d'un vaisseau comme dans une station ; par une porte ouverte, si.
+- **Déplacement en apesanteur contrôlé par le serveur** : un gain de vitesse que rien n'explique (ni jetpack, ni poussée, ni contact) est
+  refusé et le joueur garde sa vitesse d'avant. Avec un mod qui déplace le joueur sans passer par le serveur (un grappin par exemple),
+  coupez ce contrôle : `/gamerule spacecraft:zero_gravity_movement_check false` (actif par défaut, gardé avec le monde ; les contrôles
+  de Minecraft ne changent pas).
 - **Fouiller : le propriétaire, son groupe (ou son équipe), les opérateurs.** Le propriétaire d'un bloc est celui du vaisseau à bord, sinon le
   joueur qui l'a posé. Les autres ne peuvent ni ouvrir ni lire : cargos, machines, réacteurs, réservoirs (bouteilles comprises),
   salle médicale, écrans de réglage, terminal de grille (touche K), portes coulissantes, moteurs à hydrogène, bouches
@@ -1520,14 +1713,15 @@ Famille « amarrage » :
 | Réglage | Défaut | Bornes |
 |---|---|---|
 | `docking.grab_break_force_kn` | 3000 | 0 (incassable) à 1000000 |
-| `connectors.eject_items_per_second` | 64 | 0 (mode Éjecter désactivé) à 1024 |
+| `connectors.eject_items_per_second` | 1280 | 0 (mode Éjecter désactivé) à 12800 |
 
 Tenue, en kN, de chaque train ou plaque magnétique sur un vaisseau saisi (voir
 [Remorquer](#remorquer--saisir-un-vaisseau-p8)) : le pilote du vaisseau saisi s'arrache quand la poussée de ses propulseurs la
 dépasse pendant 1 s. Elle s'additionne patin par patin ; 0 rend la prise incassable.
 
-Débit d'un connecteur en mode Éjecter (voir [Amarrer : le connecteur](#amarrer--le-connecteur-p8)), en objets par seconde, avec
-une réserve d'une demi-seconde. À 0, le mode Éjecter est désactivé : les connecteurs dans ce mode n'éjectent plus rien et le
+Débit d'un connecteur en mode Éjecter (voir [Amarrer : le connecteur](#amarrer--le-connecteur-p8)), en objets détruits par
+seconde, avec une réserve d'une demi-seconde. Le défaut était de 64 en 0.3.0 : un serveur qui n'avait pas touché à ce réglage prend
+le nouveau, une autre valeur choisie est gardée. À 0, le mode Éjecter est désactivé : les connecteurs dans ce mode n'éjectent plus rien et le
 signalent (« Éjection désactivée sur ce serveur »), le trop-plein attend à bord.
 
 Baisser un réglage de taille ne supprime rien : un vaisseau plus grand reste entier (on peut le souder, le meuler, le casser, il se
@@ -1589,6 +1783,36 @@ borne aussitôt la charge ; 0 interdit tout balayage et tout verrouillage. Un ba
 2000, la charge sert de réserve pour plusieurs balayages d'affilée. `cameras.linked_view_radius` est le rayon, en chunks, chargé
 sans simulation autour d'une caméra liée par antenne, borné par la distance de vue du serveur ; 0 coupe les vues liées (les vues
 ouvertes finissent au contrôle suivant).
+
+Famille « bouclier » (voir [Bouclier](#bouclier)) :
+
+| Réglage | Défaut | Bornes |
+|---|---|---|
+| `shield.points` | 4000 | 1 à 10000000 |
+| `shield.points_per_block` | 10 | 0 à 100000 |
+| `shield.idle_kw` | 20 | 0 à 1000000 |
+| `shield.idle_watts_per_block` | 400 | 0 à 1000000 |
+| `shield.charge_kw` | 300 | 0 à 1000000 |
+| `shield.charge_watts_per_block` | 1000 | 0 à 1000000 |
+| `shield.charge_seconds` | 60 | 1 à 3600 |
+
+Famille « champ de force » (voir [Champ de force](#champ-de-force)) :
+
+| Réglage | Défaut | Bornes |
+|---|---|---|
+| `force_field.watts_per_block` | 1000 | 0 à 1000000 |
+| `force_field.max_side` | 48 | 1 à 64 |
+| `force_field.reserve_seconds` | 3 | 0 à 60 |
+
+Famille « terminal » :
+
+| Réglage | Défaut | Bornes |
+|---|---|---|
+| `terminal.max_blocks` | 1024 | 1 à 4000 |
+
+C'est le nombre de blocs listés dans le menu K, et proposés comme cibles dans les écrans des blocs logiques. Au-delà, l'écran affiche
+« liste limitée à N ». La liste est refaite deux fois par seconde pour chaque menu ouvert : plus la limite est haute, plus elle coûte au
+serveur, pour les seules constructions qui ont autant de blocs. Un terminal déjà ouvert suit le changement.
 
 ### Points GPS personnels
 
@@ -1663,7 +1887,7 @@ Une jauge passe au rouge sous 10 % et clignote entre 10 et 25 %. Une alerte s'af
 - **Amortisseurs (Z hors d'un poste).** Sans touche enfoncée, ils arrêtent le mouvement et compensent la gravité : vol stationnaire. Coupés, vous gardez votre vitesse.
 - **Performances** : 1,5 fois la gravité normale par axe (48 m/s²), 20 m/s au plus par la poussée (un élan plus grand est conservé).
 - **Consommation** : 0,04 L d'hydrogène par tick et par axe à pleine poussée. Un vol stationnaire en 1 g dure environ 3 minutes sur un plein d'hydrogène et 15 minutes sur une charge d'énergie. Le serveur facture toujours le maintien contre la gravité quand vous êtes en l'air, d'après sa propre vérification de ce qui vous porte.
-- **À bord d'un vaisseau**, vous volez dans son repère : on peut voler dans un hangar en mouvement, les amortisseurs vous immobilisent par rapport au vaisseau. Vous vous y attachez en entrant dans ses limites (sans contact, à moins de 10 m/s de vitesse relative) et vous vous en détachez en sortant.
+- **À bord d'un vaisseau**, vous volez dans son repère : on peut voler dans un hangar en mouvement, les amortisseurs vous immobilisent par rapport au vaisseau. Vous vous y attachez en entrant dans ses limites (sans contact, à moins de 10 m/s de vitesse relative) et vous vous en détachez en sortant. Devant la porte ouverte d'un vaisseau penché, votre corps s'aligne sur lui dès que vous poussez vers elle, en jetpack comme en vol créatif : visez le milieu de la porte, comme pour un vaisseau droit.
 - **Amortisseurs relatifs.** En quittant en jetpack un vaisseau qui bouge, vos amortisseurs suivent ce vaisseau (affichage RELATIFS). Ils redeviennent absolus si vous basculez les amortisseurs ou le jetpack, si vous touchez le sol, si vous vous attachez ailleurs ou si le vaisseau s'éloigne à plus de 128 blocs.
 - **Chocs** : en jetpack, ou en dérivant en apesanteur, heurter un bloc, le sol ou la coque d'un vaisseau blesse selon votre vitesse par rapport à ce que vous touchez (pour une coque qui bouge, la vitesse relative), comme dans Space Engineers, mais en plus doux : indemne jusqu'à 12 m/s ; 15 m/s, un demi-cœur ; 20 m/s (pleine vitesse du jetpack, par exemple **C enfoncée jusqu'au sol**), un cœur et demi ; 25 m/s, 2 cœurs et demi ; 30 m/s, 4 cœurs ; 35 m/s, presque 6 cœurs ; 40 m/s, presque 8 cœurs ; mortel à 45 m/s. Au-delà de 20 m/s, l'élan vient d'ailleurs : chute amortisseurs coupés en gravité (on tombe sans freiner), vaisseau quitté en marche, recul d'une explosion, ou, en apesanteur amortisseurs coupés, des poussées sur plusieurs axes tour à tour (le plafond de 20 m/s vaut par direction de poussée : jusqu'à 35 m/s sur trois axes). Seule compte la vitesse vers la surface : frôler un mur ne blesse pas. Le slime annule le choc d'un atterrissage, le foin et le miel le réduisent à 20 %, un lit de moitié. C'est une chute : l'armure ne protège pas, la chute amortie et la protection oui, et rien ne blesse si la règle `fall_damage` est désactivée, ni en créatif ou en spectateur. **Jetpack éteint en gravité, vous êtes un joueur Minecraft ordinaire** : coupé (ou à sec) en l'air, c'est la chute vanilla, comptée depuis l'endroit de la coupure (ou depuis le sommet si vous montiez encore), et une descente rapide compte comme la hauteur qui donne cette vitesse (couper le jetpack juste avant le sol n'efface pas la vitesse) ; les autres dégâts (coups, flèches, feu) arrivent comme d'habitude. Les téléportations, les changements de tranche ou de dimension, la réapparition, l'attache et le détachement d'un vaisseau, la descente d'un siège et le souffle d'une décompression ne blessent pas. Calcul fait par le serveur, d'après les positions qu'il accepte.
 - **Touché en vol**, vous ne tombez pas : comme dans Space Engineers, un coup (créature, flèche, explosion, feu, asphyxie, choc, `/damage`) vous pousse seulement, le jetpack reste allumé et les amortisseurs vous arrêtent (un coup de zombie vous déplace d'un peu plus d'un demi-bloc, sans perte d'altitude). Amortisseurs coupés en apesanteur, le recul s'ajoute à votre vitesse et vous dérivez ; en dérive sans jetpack, de même. Jetpack éteint en gravité (ou coupé en vol : vous tombez), le recul est celui de Minecraft.
@@ -1691,7 +1915,7 @@ Les joueurs, les créatures, les objets et les projectiles suivent le même prof
 ### Gaz
 
 **Réservoirs.**
-- Réservoir d'oxygène : 20 000 L (200 pleins de combinaison). Réservoir d'hydrogène : 50 000 L.
+- Réservoir d'oxygène : 40 000 L (400 pleins de combinaison). Réservoir d'hydrogène : 100 000 L. Les anciens réservoirs d'une case en contiennent la moitié.
 - Clic droit : contenu du réservoir.
 - Les réservoirs reliés par un même réseau de convoyeurs (tubes, jonctions, contact direct) forment une **réserve commune**, dans le monde comme à bord.
 - Un réservoir cassé perd son contenu.
@@ -1714,9 +1938,9 @@ Les joueurs, les créatures, les objets et les projectiles suivent le même prof
 - Il se relie aux réservoirs du vaisseau par toutes ses faces sauf la tuyère. Sans hydrogène, ou relié à rien, il ne pousse pas.
 
 **Moteur à hydrogène.**
-- Jusqu'à 1 MW, source à carburant (sollicitée après le solaire). Il brûle 10 L d'hydrogène par tick à pleine puissance, en proportion.
+- Jusqu'à 500 kW, source à carburant (sollicitée après le solaire). Il brûle 10 L d'hydrogène par tick à pleine puissance, en proportion.
 - Clic droit : marche ou arrêt.
-- Un générateur à pleine puissance l'alimente : la glace devient le combustible.
+- Un générateur O2/H2 à pleine puissance (120 kW) l'alimente : il reste environ 380 kW, et la glace devient le combustible.
 
 ### Stations de soin et réapparition
 
@@ -1736,12 +1960,14 @@ Les joueurs, les créatures, les objets et les projectiles suivent le même prof
 
 La salle médicale sert aussi à s'habiller : son bouton **« Personnaliser la tenue »** ouvre l'écran des tenues, et le soin continue pendant ce temps. **Échap** revient à la salle.
 
-- **Pièces** : casque (14 modèles), torse, bras, jambes et bottes (12 séries, chaque côté à part si l'on veut), sac dorsal (12) et jusqu'à **4 accessoires** parmi 14.
+- **Pièces** : casque (15 modèles), torse, bras, jambes et bottes (12 séries, chaque côté à part si l'on veut), sac dorsal (12) et jusqu'à **4 accessoires** parmi 14.
 - **Couleurs** : une couleur de base et une de détail par pièce, 4 finitions (mat, métal, usé, camo), et « Peindre tout pareil ».
 - **Visière** transparente, opaque ou colorée ; **nom ou numéro** de 10 caractères sur le torse et dans le dos ; **lumières**, qui passent à l'orange puis au rouge quand l'oxygène baisse.
 - **Mes tenues** : 12 emplacements gardés sur votre ordinateur. **Ctrl+Z** annule la dernière retouche.
 - Cliquez sur une partie du corps dans l'aperçu pour aller à sa rubrique ; glissez pour tourner le personnage.
+- Le **casque repliable** n'a pas de visière : il se replie plaque par plaque derrière les oreilles. Ses yeux prennent la couleur de la visière, ou restent rouges si elle est transparente.
 - En jeu, la visière s'ouvre et se ferme avec votre casque. Les autres joueurs vous voient ainsi, jetpack et cabine compris.
+- **En vol au jetpack**, avec ou sans tenue, le corps penche dans le sens du mouvement, se couche dans les virages et tend les jambes pour se poser. En apesanteur, seuls les bras et les jambes bougent. Votre vitesse et vos commandes ne changent pas.
 - La tenue ne change que l'apparence : armure et combinaison gardent leurs effets. « Visible : non » rend votre apparence normale, armure comprise.
 - La station doit être en marche et alimentée, et vous à 3 blocs au plus : on ne se change pas par le terminal à distance.
 - **Vous aviez l'addon SpaceCraft Suit ?** Retirez son jar (les deux ne se lancent pas ensemble). Votre tenue est reprise à votre arrivée et vos tenues gardées aussi. Les porte-scaphandres posés disparaissent : enfilez avant la tenue exposée que vous voulez garder.
@@ -1782,7 +2008,7 @@ L'espace est au-dessus de la planète : un vide noir traversé par **la Voie lac
 
 - Un **cube de 2 km** flotte dans l'espace, centré en (−2 048, −512, −2 048) : c'est la Terre. On la voit de partout, de loin comme de près, avec son **halo bleuté** d'atmosphère et une couche de nuages.
 - **Sa surface est une carte de votre Overworld**, au 1:8, calculée d'après les vrais biomes du monde (océans, plages, forêts, déserts, neiges, badlands, jungles…) : le dessus montre le carré de 16 km centré sur le point d'apparition, les quatre faces les 16 km suivants au nord, au sud, à l'est et à l'ouest, le dessous les quatre coins (au 1:16). La carte est calculée **une seule fois**, au premier lancement du monde (environ une seconde, en arrière-plan, sans charger aucun chunk), puis gardée avec le monde. Elle suit le point d'apparition **du premier lancement** ; `/spacecraft earth regenerate recenter` la recentre sur le point d'apparition actuel.
-- Les faces sont **éclairées par le Soleil** : le dessus et la face est en plein jour, la face ouest et le dessous dans la nuit.
+- Elle est **éclairée par le Soleil** : le dessus et la face est, tournés vers lui, sont nettement plus clairs, d'une lumière un peu chaude, plus forte de son côté, sans changer les couleurs de la carte ; les faces nord et sud passent du jour au crépuscule ; la face ouest et le dessous restent dans la nuit. De tout près, la lumière redevient neutre.
 - Avant que la carte n'arrive du serveur, la Terre montre des continents génériques.
 - **Ce qui est derrière elle est caché, au pixel près** (astéroïdes, constructions, vaisseaux et leurs fantômes, joueurs, créatures, particules) ; ce qui est devant passe devant. Un vaisseau à cheval sur une arête est coupé net par l'arête. Les LOD lointains de Distant Horizons, eux, peuvent encore passer devant la Terre ; avec un pack de shaders Iris, ce masquage n'est pas vérifié.
 - **Entrer dans la Terre est le seul moyen de rejoindre l'Overworld** : on arrive au-dessus du point qu'elle montre (le panneau Navigation l'annonce), la vitesse convertie (entrer par une face latérale, c'est descendre). En montant depuis l'Overworld (y ≥ 1 200), on arrive juste au-dessus du point correspondant de la Terre, en s'en éloignant.
@@ -1791,7 +2017,7 @@ L'espace est au-dessus de la planète : un vide noir traversé par **la Voie lac
 
 ### Le Soleil
 
-Un **cube lumineux**, blanc-jaune au cœur, orange-rouge aux arêtes, entouré d'un halo, à 50° au-dessus de l'horizon est. C'est la direction exacte qu'utilisent les panneaux solaires. Le disque du soleil vanilla et la lune ne sont plus dessinés dans l'espace.
+Un **cube de lave** en gros pixels, aux arêtes incandescentes, entouré d'une couronne de flammes, à 50° au-dessus de l'horizon est. C'est la direction exacte qu'utilisent les panneaux solaires. Le disque du soleil vanilla et la lune ne sont plus dessinés dans l'espace.
 
 ### Le ciel : la Voie lactée
 
@@ -1799,6 +2025,7 @@ Un **cube lumineux**, blanc-jaune au cœur, orange-rouge aux arêtes, entouré d
 - **11 000 étoiles** de tailles et de couleurs variées (bleu-blanc, blanc, jaune, orangé) : beaucoup de faibles, une cinquantaine de très brillantes (avec un léger halo), les faibles serrées dans la bande. Elles remplacent les étoiles vanilla dans l'espace.
 - Le ciel est **fixe** (comme le Soleil) et **le même depuis toutes les tranches** et pour tous les joueurs. La Terre, le Soleil, les astéroïdes et les vaisseaux passent devant.
 - Tout est **calculé par le jeu** (aucune image fournie) au premier passage dans l'espace, en arrière-plan : quelques secondes (≈ 3 s sur 6 cœurs) pendant lesquelles on voit d'abord les étoiles seules. Ensuite il ne coûte presque rien à l'affichage (un seul dessin, moins de 0,01 ms par image). Mémoire graphique : ≈ 33 Mo, rendus en quittant le monde.
+- Une fois calculée, elle est **gardée sur le disque**, dans le dossier `spacecraft-cache` de votre jeu (environ 10 Mo par palette essayée). Quand vous rouvrez un monde ou relancez le jeu, elle est relue en moins d'une demi-seconde au lieu d'être recalculée. Chaque mise à jour du mod la fait recalculer une fois. Vous pouvez effacer ce dossier sans rien perdre. Pour ne rien garder, ajoutez aux arguments Java de l'instance `-Dspacecraft.galaxyCache=false`.
 - **Trois palettes** : `classique` (par défaut : cœur crème et orangé, franges bleues), `nebuleuse` (dominante violette et bleue), `braise` (rouges, magentas et orangés). Pour en essayer une autre sans recompiler, ajoutez aux arguments Java de l'instance `-Dspacecraft.galaxyPalette=nebuleuse` (ou `braise`). Aperçus : `gradlew test` les écrit dans `build/sky_previews/` (panoramiques et vues du cœur).
 - Avec un pack de shaders Iris ou Distant Horizons, ce ciel n'a pas été vérifié (sans pack, Sodium et Iris donnent le même rendu que vanilla).
 
@@ -1848,11 +2075,11 @@ L'espace est fait de **tranches empilées** (dimensions de 4 064 blocs de haut, 
 
 ### Solaire dans l'espace
 
-Pas de nuit, pas de météo : un panneau **posé à plat reçoit 76,6 %** de sa puissance (30,6 kW pour un panneau de base, deux fois sa moyenne dans l'Overworld), **100 % tourné vers le soleil**. Un astéroïde (jusqu'à 256 blocs), une construction ou un autre vaisseau entre le panneau et le soleil lui fait de l'ombre. **La Terre aussi, à n'importe quelle distance et depuis toutes les tranches** : le Soleil étant haut à l'est, son ombre tombe vers l'ouest et vers le bas, jusque dans les tranches inférieures (un panneau de la tranche −7 peut être dans l'ombre de la Terre, à plus de 20 km). Sur un vaisseau, sa propre coque aussi, dans toutes les dimensions. Deux panneaux à plat suffisent à un kit de survie, sans batterie. Le calcul se refait toutes les 10 s pour une base de l'espace, toutes les secondes sur un vaisseau qui bouge.
+Pas de nuit, pas de météo : un panneau **posé à plat reçoit 76,6 %** de sa puissance (15,3 kW pour un panneau de base, deux fois sa moyenne dans l'Overworld), **100 % tourné vers le soleil**. Un astéroïde (jusqu'à 256 blocs), une construction ou un autre vaisseau entre le panneau et le soleil lui fait de l'ombre. **La Terre aussi, à n'importe quelle distance et depuis toutes les tranches** : le Soleil étant haut à l'est, son ombre tombe vers l'ouest et vers le bas, jusque dans les tranches inférieures (un panneau de la tranche −7 peut être dans l'ombre de la Terre, à plus de 20 km). Sur un vaisseau, sa propre coque aussi, dans toutes les dimensions. Quatre panneaux à plat suffisent à un kit de survie, sans batterie. Le calcul se refait toutes les 10 s pour une base de l'espace, toutes les secondes sur un vaisseau qui bouge.
 
 ### Réacteurs
 
-- **Petit réacteur** (1,5 MW, 3 emplacements) et **grand réacteur** (12 MW, 9 emplacements) : ils brûlent des **lingots d'uranium** (0,5 MWh chacun) en proportion de la puissance que la grille leur tire ; le surplus recharge les batteries. Sans uranium, ils ne produisent rien.
+- **Petit réacteur** (1 MW, 3 emplacements) et **grand réacteur** (5 MW, 9 emplacements) : ils brûlent des **lingots d'uranium** (83 kWh chacun) en proportion de la puissance que la grille leur tire, soit un lingot toutes les 5 minutes pour le petit et un par minute pour le grand à pleine puissance ; le surplus recharge les batteries. Sans uranium, ils ne produisent rien.
 - L'uranium se dépose à la main, par entonnoir, arrive tout seul d'une raffinerie reliée, ou est **tiré des conteneurs par les convoyeurs**. Le réseau ne reprend rien à un réacteur.
 - Son écran affiche la sortie, le lingot entamé, le nombre de lingots, l'autonomie au débit actuel, et un bouton marche/arrêt. Le cœur de la face avant s'allume quand il produit.
 - Cassé, il répand ses lingots ; le lingot entamé est perdu. Il fonctionne aussi à bord d'un vaisseau.
@@ -1860,12 +2087,16 @@ Pas de nuit, pas de météo : un panneau **posé à plat reçoit 76,6 %** de sa 
 ### Gravité artificielle
 
 - Le **générateur de gravité** crée un champ en forme de boîte centrée sur lui : 21 × 11 × 21 blocs à 1 g par défaut, jusqu'à 65 × 65 × 65, réglable dans son écran (dimensions, intensité, marche). **Sa face avant regarde vers le haut du champ**. Il se pose toujours face vers le haut, donc il tire vers le bas, où que vous regardiez ; pour l'orienter autrement, tournez-le avec l'outil de construction (attention, l'outil garde l'orientation que vous avez imposée au bloc précédent).
+- **Angle de la gravité** : dans l'écran, deux réglages penchent l'attraction, vers l'avant ou l'arrière et vers la gauche ou la droite. 5° par clic, 15° avec **Maj**, « Redresser » pour revenir à 0°. À 90° ou 180°, elle change de face sans tourner le bloc. Pour un bloc posé au sol, l'avant est la direction où vous regardiez en le posant ; pour un bloc tourné contre un mur ou un plafond, fiez-vous à la flèche.
+  - Une flèche montre où ça tire, et l'écran le dit en mots : « Tire vers le bas, 30° vers l'avant ». Seule la direction change, pas la boîte du champ ni la consommation.
+  - Dans le champ d'un vaisseau, on tient debout et on marche normalement jusqu'à 45° entre la gravité et le pont. Au-delà, on glisse, puis on tombe, dans le sens de la flèche. Les objets et les créatures aussi. Un véhicule à roues ressent une pente.
+  - Jetpack éteint, tomber de côté ou vers le plafond de son vaisseau ne blesse pas.
 - Il ne fonctionne que **pleinement alimenté** (19 kW par défaut). La gravité naturelle l'atténue : il n'a plus d'effet à partir de 0,5 g, donc pas au sol de l'Overworld (l'écran affiche « SANS EFFET : gravité naturelle ») ; c'est un équipement de l'espace.
-- **Dans le monde** (station posée sur un astéroïde), seule sa composante vers le bas compte : couché, il n'a pas d'effet ; retourné, il réduit la gravité sans jamais l'inverser (l'écran prévient dans les deux cas). Joueurs, créatures et objets dans le champ marchent, sautent et tombent normalement.
+- **Dans le monde** (station posée sur un astéroïde), seule sa composante vers le bas compte : couché, il n'a pas d'effet ; penché de 30°, il garde 87 % de sa force, droit vers le bas ; retourné, il réduit la gravité sans jamais l'inverser (l'écran prévient dans tous les cas, et donne la part qui agit vraiment, atténuation comprise). Joueurs, créatures et objets dans le champ marchent, sautent et tombent normalement.
 - **Sur un vaisseau**, il attire tout ce qui se trouve dans son champ, comme dans Space Engineers : joueurs, créatures, objets, projectiles, qu'ils soient à bord, sur une tête de rotor, sur un vaisseau amarré ou voisin, dans une station ou en train de flotter. On tombe vers le bas du générateur, même si le vaisseau est penché, sur le flanc ou retourné ; l'image se redresse en arrivant sur le pont. Intensité de −1 à 1 g.
 - **On ne marche que sur le pont d'un vaisseau ou sur un sol du monde.** Plaqué contre une paroi, on y reste sans pouvoir marcher ni sauter : allumez le jetpack. Les bateaux, les wagonnets et les montures ne sentent que la part verticale du champ d'un vaisseau ; le sable et le gravier ne changent pas.
 - **Plusieurs champs** s'additionnent, 1 g au plus en tout : un vaisseau à générateur garé dans une station à générateur ne double pas la gravité.
-- Les dimensions du champ tournent avec le vaisseau quand il est désassemblé ou fusionné.
+- Les dimensions et l'angle du champ tournent avec le vaisseau quand il est désassemblé ou fusionné. Un plan ne les garde pas : réglez-les après la construction.
 - **Il attire aussi les véhicules à roues** : dans une station de l'espace, un rover tient au sol, roule et freine comme sur Terre. Il suffit d'une roue ; les rotors, pistons et charnières du véhicule suivent. Un vaisseau **sans roue** n'est pas attiré ; si un rover y est amarré, il ne subit que le poids du rover.
   - Un véhicule n'est pas attiré par son propre générateur, ni par celui d'un vaisseau auquel il est amarré.
   - Garé au frein à main, il reste en place même si le générateur s'arrête. Sans frein à main, il se met à flotter.
@@ -1907,10 +2138,14 @@ les pièces d'un vaisseau sont dans son repère et ne dépendent pas de sa posit
 L'étanchéité se décide **face par face**, case par case :
 
 - un bloc plein (armure, machine, pierre, verre…) ferme ses six faces ;
-- un bloc à forme ne ferme que ses faces pleines : une dalle basse ferme le dessous, une porte vanilla fermée ferme la face
-  contre laquelle elle est plaquée, une pente (en armure ou en vitre) son dos et sa base. Un coin n'a aucune face pleine : seul, il
-  ne ferme rien. Deux demi-faces voisines qui se complètent (dalle
-  basse contre dalle haute) ferment aussi le passage ;
+- un bloc à forme ferme ses faces pleines : une dalle basse ferme le dessous, une porte vanilla fermée ferme la face contre
+  laquelle elle est plaquée, une pente (en armure ou en vitre) son dos et sa base. Un coin n'a aucune face pleine : seul, il ne
+  ferme rien ;
+- **deux blocs à forme qui se touchent ferment ensemble quand leurs parties pleines couvrent toute la face** : demi-bloc bas
+  contre demi-bloc haut, flanc d'une pente contre celui de la pente inverse, armure contre vitre, ou contre une dalle ou un
+  escalier de Minecraft. S'il reste un trou entre eux, même d'un quart de face, l'air passe ;
+- le piège classique : sous un plafond en demi-blocs, une bande de demi-blocs **debout** en haut d'un mur est ouverte sur le
+  dessus, et la fente ne se voit pas de l'intérieur. Posez un bloc par-dessus ;
 - **un bloc en construction (squelette ou partiel) est un trou** ; un bloc endommagé mais complet reste étanche ;
 - les vitres sont étanches (tag `spacecraft:airtight`) ; feuilles, tapis, échelles et échafaudages ne le sont pas
   (`spacecraft:not_airtight`) ; l'eau et la lave comptent comme des parois. Ces tags se changent par datapack ;
@@ -1930,12 +2165,13 @@ remplissent une pièce par commande (`/spacecraft room fill <pourcent>`).
 
 ### Porte coulissante
 
-Une porte de passage = deux portes coulissantes empilées dans la paroi ; des portes voisines de même orientation s'ouvrent
-ensemble. Un clic (même objet en main) ouvre ou ferme tout le groupe en un peu moins d'une demi-seconde. Fermée, elle est
-étanche ; elle ne se referme pas sur un joueur (elle se rouvre, « Porte obstruée »). Sous son seuil de fonctionnement, elle
-refuse le clic ; tant qu'elle n'est pas complète, elle n'est pas étanche. Dans ses réglages (clic droit accroupi, main vide),
-« Réagit à la redstone » (désactivé par défaut) lui fait suivre un signal de redstone, dans le monde seulement : tout le groupe
-s'ouvre sous tension et se referme sans.
+Une porte coulissante fait **2 blocs de haut** et 1 de large : elle se pose en une fois, comme une porte de Minecraft, et il
+faut les deux cases libres. Une porte d'un bloc posée avec une ancienne version le reste. Des portes voisines de même
+orientation s'ouvrent ensemble. Un clic (même objet en main) ouvre ou ferme tout le groupe en un peu moins d'une
+demi-seconde. Fermée, elle est étanche ; elle ne se referme pas sur un joueur (elle se rouvre, « Porte obstruée »). Sous son
+seuil de fonctionnement, elle refuse le clic ; tant qu'elle n'est pas complète, elle n'est pas étanche. Dans ses réglages
+(clic droit accroupi, main vide), « Réagit à la redstone » (désactivé par défaut) lui fait suivre un signal de redstone, dans
+le monde seulement : tout le groupe s'ouvre sous tension et se referme sans.
 
 ### Porte de hangar
 
@@ -1954,6 +2190,19 @@ se pilote comme la porte coulissante par la logique (minuterie, capteur, bouton,
 `open`, `close`, `toggle`, `redstone_toggle`, `set_length` (longueur du rideau, de 1 à 12 blocs, pour toute la porte), propriétés
 `open`, `closed` (toute la porte fermée), `length`, `redstone`). Les anciennes portes de hangar en grille de blocs des mondes
 existants fonctionnent toujours, mais ne se posent plus.
+
+### Champ de force
+
+Des **cadres de champ de force** posés tout autour d'un passage plat y tendent un **voile** qui retient l'air et l'eau. Il peut faire jusqu'à
+48 blocs de côté, debout ou couché, dans le monde comme à bord. L'intérieur doit être vide et le tour fait seulement de cadres ; les coins sont
+facultatifs.
+
+- **Il laisse passer** les joueurs, les créatures, les objets, les tirs et les vaisseaux, amis ou ennemis. **Ce n'est pas une porte** : pour
+  empêcher d'entrer, posez une porte derrière.
+- **Un clic** sur un cadre allume ou coupe tout le tour. Un bouton, une minuterie, un capteur ou un programme peuvent le faire aussi.
+- **Énergie** : 1 kW par case. Sans courant, il tient encore 3 secondes, puis il tombe et la pièce se vide.
+- La pièce derrière lui suit les règles habituelles : au-delà de 4 096 m³, elle est trop grande pour garder son air.
+- Le voile n'est pas un bloc à construire : il ne coûte rien, ne pèse rien et ne compte pas dans la taille du vaisseau.
 
 ### Brèche et souffle
 
@@ -2005,7 +2254,9 @@ que pour respirer casque ouvert.
   ouvert (voir [Respirer](#respirer)) ; dans un air irrespirable, une pièce qui fuit ou sous 50 % déclenche l'alerte
   « PIÈCE DÉPRESSURISÉE » et le casque se ferme seul.
 - Pour les opérateurs, `/spacecraft pressure debug on` colore les pièces proches (du rouge au cyan selon l'O2, rouge si elle
-  fuit, avec un marqueur orange sur la brèche) et affiche « #12 · 87% · 75 m³ » au-dessus de chacune.
+  fuit) et affiche « #12 · 87% · 75 m³ » au-dessus de chacune. La brèche a un cube orange et sa position,
+  « Brèche : 12 65 -30 → 12 66 -30 » (de la case de la pièce vers celle du dehors), visibles à travers les murs. Une pièce trop
+  grande n'a pas de brèche.
 
 ---
 
@@ -2032,15 +2283,16 @@ Toutes les commandes commencent par `/spacecraft`. Le niveau « opérateur » co
 | `construction info <x> <y> <z>` | Palier, unités montées, intégrité, seuil et fonctionnement du bloc (monde, ou bloc de vaisseau à cette position). | opérateur |
 | `construction weld\|grind\|damage <x> <y> <z> <points>` | Soude, meule ou endommage le bloc de tant de points ; souder et meuler par commande ne consomme ni ne rend rien. | opérateur |
 | `construction set <x> <y> <z> <unités> <intégrité>` | Impose l'état de construction (borné à la liste du bloc). | opérateur |
-| `pressure info [<x> <y> <z>]` | Pièce à cette position (bloc de vaisseau compris), calculée tout de suite si besoin ; sans position, celle où vous respirez : statut, volume, litres, pourcentage, graine. | opérateur |
+| `pressure info [<x> <y> <z>]` | Pièce à cette position (bloc de vaisseau compris), calculée tout de suite si besoin ; sans position, celle où vous respirez : statut, volume, litres, pourcentage, graine. Si elle fuit : la position de la brèche et le bloc qui s'y trouve, ou « aucune brèche » si le volume est trop grand. | opérateur |
 | `pressure set <pourcent> [<x> <y> <z>]` | Fixe l'O2 d'une pièce étanche (aussi `room fill <pourcent> [<x> <y> <z>]`). | opérateur |
-| `pressure debug on\|off` | Superposition de débogage des pièces proches. | opérateur |
+| `pressure debug on\|off` | Superposition de débogage des pièces proches, avec la brèche et sa position à travers les murs. | opérateur |
 | `pressure recompute` | Refait toutes les pièces du niveau et des vaisseaux chargés. | opérateur |
 | `pressure stats` | Pièces, dépôts en attente, parcours, lectures, temps, O2 perdu. | opérateur |
 | `suit [<joueurs>] info` | État exact de la combinaison (jauges, casque, jetpack, amortisseurs). | opérateur |
 | `suit [<joueurs>] fill` / `empty` | Remplit ou vide la combinaison. | opérateur |
 | `suit [<joueurs>] set energy\|oxygen\|hydrogen <valeur>` | Fixe une jauge (énergie de 0 à 1, gaz en litres). | opérateur |
 | `suit [<joueurs>] toggle helmet\|jetpack\|dampeners` | Bascule le casque, le jetpack ou les amortisseurs. | opérateur |
+| `gas fill oxygen\|hydrogen [<rayon>]` | Remplit les réservoirs de ce gaz autour de vous, au sol et sur les vaisseaux (16 blocs par défaut, 128 au plus). Un réservoir à l'arrêt est rempli aussi, un réservoir en construction non. | opérateur |
 | `gas set <x> <y> <z> <litres>` | Fixe le contenu d'un réservoir (ou des tampons d'un générateur), dans le monde ou à bord. | opérateur |
 | `space [<joueurs>]` / `space return [<joueurs>]` | Téléporte sur l'astéroïde de départ (tranche 0), ou ramène au point de réapparition de l'Overworld. | opérateur |
 | `space slice <n> [<joueurs>]` | Place aux mêmes coordonnées locales dans la tranche n (−7 à 7). | opérateur |
@@ -2065,14 +2317,15 @@ Toutes les commandes commencent par `/spacecraft`. Le niveau « opérateur » co
 | `blueprint protected prune <jours> [confirm]` | Copies protégées inutilisées depuis au moins `jours` (30 au minimum) et citées par aucune annonce : liste seule, puis suppression avec `confirm`. | opérateur |
 | `blueprint protected rescan` | Relit sur le disque l'index des copies protégées. | opérateur |
 | `blueprint preview` | Aperçu 3D du plan écrit tenu en main, dans un coffre d'essai (comme à l'hôtel des ventes). L'objet tenu ne change pas. | opérateur |
-| `blueprint print [hand \| <plan>] [<position>] [<rotation>]` | Fait apparaître d'un coup le vaisseau du plan tenu en main (ou d'un plan de la bibliothèque) : complet, vide, à vous, têtes d'articulation recréées. Devant vous, ou posé sur la case d'appui `<position>` ; refusé si la place n'est pas entièrement libre. Voir [Plans et projecteur](#plans-et-projecteur-p9). | joueur en mode créatif (opérateur ou non) ; ni console, ni bloc de commande, ni fonction |
+| `blueprint print [hand \| <plan>] [<position>] [<rotation>]` | Fait apparaître d'un coup le vaisseau du plan tenu en main (ou d'un plan de la bibliothèque) : complet, vide, à vous, avec ce que portent ses rotors, charnières et pistons. Devant vous, ou posé sur la case d'appui `<position>` ; refusé si la place n'est pas entièrement libre. Voir [Plans et projecteur](#plans-et-projecteur-p9). | joueur en mode créatif (opérateur ou non) ; ni console, ni bloc de commande, ni fonction |
 | `ship name [<nom>]` | Renomme le vaisseau qui vous porte ou que vous visez (sans nom : nom retiré). | équipage du vaisseau, opérateur |
-| `ship limit [<joueur>]` | Vos vaisseaux et bases comptés, votre limite et la liste des vaisseaux et des bases comptés (voir [Limite de vaisseaux par joueur](#administrateurs--limite-de-vaisseaux-par-joueur)) ; avec `<joueur>`, ceux d'un autre joueur, même hors ligne. Un opérateur voit aussi l'identifiant de chaque base. | tous ; opérateur avec `<joueur>` |
+| `ship limit [<joueur>]` | Vos vaisseaux et bases comptés, votre limite et la liste des vaisseaux et des bases comptés (voir [Limite de vaisseaux par joueur](#administrateurs--limite-de-vaisseaux-par-joueur)), avec l'identifiant de chacun ; avec `<joueur>`, ceux d'un autre joueur, même hors ligne. | tous ; opérateur avec `<joueur>` |
+| `ship limit delete <id> [confirm]` | Supprime pour toujours un de vos vaisseaux ou une de vos bases comptés, par exemple un débris qui vous bloque à votre limite. La grille part avec tout son contenu et ses têtes de rotor, de charnière et de piston : rien n'est rendu. D'une base, seuls partent les blocs du mod. La première commande décrit ce qui sera perdu ; `confirm`, dans les 60 secondes, supprime (voir [Limite de vaisseaux par joueur](#administrateurs--limite-de-vaisseaux-par-joueur)). | tous |
 | `ship limit forget_base <id>` | Oublie une base fantôme du compte (son bloc a disparu dans un chunk qui ne se charge plus, ou sa dimension n'existe plus). Une base encore chargée revient aussitôt sous un nouveau numéro, et le compte ne change pas ; déchargée mais encore là, elle revient au prochain chargement de ses chunks. | administrateur (niveau 3) |
 | `remote take <x> <y> <z>` | Prend la main du vaisseau dont la commande à distance occupe cette case du monde, aux mêmes conditions que l'écran des commandes à distance (antenne, droits, énergie…) ; un refus s'affiche dans le chat. | opérateur |
 | `remote release` | Rend la main du drone commandé à distance. | opérateur |
 | `weapons` | Mode des armes (`auto`, `on`, `off`), actives ou non sur ce serveur, règles. | opérateur |
-| `weapons mode auto\|on\|off` | Active ou coupe les armes (`auto` : en solo seulement) ; gardé avec le monde. | administrateur (niveau 3) |
+| `weapons mode auto\|on\|off` | Active ou coupe les armes (`auto` : en solo seulement) ; coupées en multijoueur, les chocs, les flammes et les explosions épargnent aussi les joueurs non alliés et leurs biens, et « Attaquer » est refusé ; gardé avec le monde. | administrateur (niveau 3) |
 | `weapons rule <règle> true\|false` / `weapons reset` | Change une règle des armes (voir [Armes](#armes-p9)), ou revient aux défauts. | administrateur (niveau 3) |
 
 Les commandes `park`, `velocity` et `spin` sont refusées sur une station ancrée. Libérez-la d'abord avec `anchor <cible> off`.
@@ -2138,7 +2391,7 @@ couvrent les deux.
   donne le nombre dans le journal).
 - **Une grille d'un seul bloc ne compte pas**, vaisseau ou base : les petits débris d'un vaisseau ne pénalisent pas son
   propriétaire. Un bloc de plusieurs cases (réacteur, propulseur, porte) est un seul bloc ; une armure posée contre une
-  batterie en fait deux. À la limite, donner un **deuxième bloc** à une telle grille est refusé (« … ; une grille d'un seul
+  batterie en fait deux, de même une planche, un four ou un établi. À la limite, donner un **deuxième bloc** à une telle grille est refusé (« … ; une grille d'un seul
   bloc ne compte pas, avec un bloc de plus elle compterait »), sinon on construirait autant de vaisseaux qu'on veut, bloc
   par bloc. Commencer une grille (bloc fonctionnel isolé, assemblage) reste refusé à la limite. Un rotor, une charnière ou un
   piston seul, à bord ou au sol, compte pour un dès qu'il porte une tête, avec tout ce qui est construit dessus ; à la
@@ -2171,19 +2424,45 @@ couvrent les deux.
   au-dessus de sa limite et ne peut plus rien créer tant qu'il n'y repasse pas dessous.
 - **Où en est un joueur** : `/spacecraft ship limit` (le vôtre) et `/spacecraft ship limit <joueur>` (opérateurs, même
   hors ligne) : « Alex : 4/8 vaisseaux et bases, limite du grade (dans le monde : 2 vaisseaux, 1 base ; Hangard : 1) »,
-  puis la liste des vaisseaux comptés (dimension, position arrondie, nombre de blocs, ou « déchargé » ; 20 au plus, puis «
-  … et N autres »), celle des bases (dimension, position d'un de leurs blocs fonctionnels, nombre de blocs fonctionnels ;
-  20 au plus) et une ligne par mod qui en range. Un opérateur voit aussi l'identifiant de chaque base. Hors ligne, la méta
-  et l'exemption sont demandées à LuckPerms sans bloquer le serveur, puis notées comme ses dernières valeurs connues ;
-  sans réponse en 5 secondes, les dernières valeurs connues s'appliquent (sinon le réglage du serveur, sans exemption), et
-  la réponse le signale.
-- **Débris qui comptent** : les morceaux d'une scission de plus d'un bloc comptent pour le propriétaire du vaisseau, même
-  quand c'est un adversaire qui les a arrachés (armes, explosion, éperonnage) ; un joueur peut ainsi se retrouver à sa
-  limite sans l'avoir voulu. Recours : retrouver le débris dans la liste de `/spacecraft ship limit`, puis le meuler ou le
-  désassembler ; pour un administrateur, relever la méta du joueur ou lui donner l'exemption. Il n'y a volontairement pas de
-  commande pour oublier un vaisseau (la garde contre la duplication en dépend). De même pour une base : un adversaire qui
-  coupe la liaison entre deux parties de la base d'une victime (armure meulée, explosion) en fait deux bases, soit + 1 pour
-  elle. Elle ne perd rien, et refaire le lien n'est jamais refusé (le compte redescend).
+  puis la liste des vaisseaux comptés (dimension, position arrondie, nombre de blocs, ou « déchargé » ; 20 au plus, puis
+  « … et N autres »), celle des bases (dimension, position d'un de leurs blocs fonctionnels, nombre de blocs
+  fonctionnels ; 20 au plus) et une ligne par mod qui en range. Chaque ligne finit par l'identifiant de la grille : le
+  numéro d'une base, ou les 8 premiers caractères de l'UUID d'un vaisseau (plus, si deux des vôtres commencent pareil).
+  Dans votre propre liste, cliquer dessus prépare la commande de suppression. Hors ligne, la méta et l'exemption sont
+  demandées à LuckPerms sans bloquer le serveur, puis notées comme ses dernières valeurs connues ; sans réponse en 5
+  secondes, les dernières valeurs connues s'appliquent (sinon le réglage du serveur, sans exemption), et la réponse le
+  signale.
+- **Débris qui comptent** : les morceaux d'une scission de plus d'un bloc comptent pour le propriétaire du vaisseau,
+  même quand c'est un adversaire qui les a arrachés (armes, explosion, éperonnage) ; un joueur peut ainsi se retrouver à
+  sa limite sans l'avoir voulu. Recours : retrouver le débris dans la liste de `/spacecraft ship limit`, puis le
+  supprimer (point suivant), le meuler ou le désassembler ; pour un administrateur, relever la méta du joueur ou lui
+  donner l'exemption. Il n'y a volontairement pas de commande pour oublier un vaisseau sans le retirer du monde (la
+  garde contre la duplication en dépend). De même pour une base : un adversaire qui coupe la liaison entre deux parties
+  de la base d'une victime (armure meulée, explosion) en fait deux bases, soit + 1 pour elle. Elle ne perd rien, et
+  refaire le lien n'est jamais refusé (le compte redescend).
+- **Supprimer une de ses grilles** : `/spacecraft ship limit delete <id>`, ouvert à tous, pour une grille de son propre compte
+  seulement. La commande décrit la grille (dimension, position, blocs retirés, têtes d'articulation, objets perdus) ;
+  `… delete <id> confirm`, ou un clic sur le bouton, la supprime dans les 60 secondes. **C'est définitif** : ni blocs, ni
+  contenu, ni composants rendus. Une grosse base disparaît en quelques ticks (512 blocs par tick au plus pour tout le
+  serveur).
+  - **Ce qui part** : le vaisseau entier, ou les blocs du mod de la base, avec les constructions portées par ses rotors, ses
+    charnières et ses pistons. Un vaisseau seulement amarré (connecteur, train d'atterrissage, aimant) reste.
+  - **Ce qui reste d'une base** : les blocs de Minecraft et des autres mods qui la touchent (murs, coffres et leur contenu).
+    Sans bloc fonctionnel du mod, ils ne comptent plus dans la limite.
+  - **Elle a changé depuis** : si la grille a plus de blocs, de têtes ou d'objets que ce qui a été décrit (un débris relié à
+    une base, par exemple), rien n'est supprimé ; elle est décrite de nouveau, avec un nouveau bouton. Arrêtez d'abord une
+    base dont les machines ou les foreuses remplissent les conteneurs.
+  - **Refusé** si un joueur est à bord, aux commandes même à distance, ou tout près d'une base (vous compris) ; si un bloc
+    fonctionnel ou un conteneur a été posé par un joueur hors de votre équipage ; si un conteneur sans poseur connu n'est pas
+    vide (videz-le d'abord ; à bord de votre propre vaisseau, son contenu est à vous) ; si une tête d'articulation est à
+    quelqu'un d'autre ; si un mod de protection interdit de casser un seul des blocs à retirer d'une base ; si la grille est
+    illisible ou vient de changer de dimension. Un vaisseau posé dans la zone protégée d'un autre joueur reste à vous : vous
+    pouvez l'effacer.
+  - **Grille déchargée** : ses chunks sont chargés avant de la décrire, et de nouveau à la confirmation, 10 secondes au plus.
+    Le serveur cherche deux grilles à la fois au plus : au-delà, réessayez dans quelques secondes. Introuvable, elle n'est
+    pas oubliée : prévenez un administrateur.
+  - Un point de réapparition ou une position GPS de la grille disparaissent avec elle. Chaque suppression est écrite dans le
+    journal du serveur (joueur, grille, position, blocs, objets).
 
 #### Les bases comptent aussi
 
@@ -2217,7 +2496,7 @@ couvrent les deux.
   exemptés.
 - **Bases fantômes** : une base dont le bloc a disparu pendant que son chunk n'était pas chargé reste comptée jusqu'au
   prochain chargement de ce chunk. Si ce chunk ne se charge plus, un administrateur l'oublie avec
-  `/spacecraft ship limit forget_base <id>` (identifiant donné à un opérateur par `/spacecraft ship limit <joueur>`). Une
+  `/spacecraft ship limit forget_base <id>` (identifiant donné par `/spacecraft ship limit <joueur>`). Une
   base oubliée par erreur n'est pas perdue : encore chargée, elle revient aussitôt sous un nouveau numéro, et le compte ne
   change pas ; déchargée, elle revient au prochain chargement de ses chunks.
 - **Dimension absente au démarrage** : le mod ne retire rien de lui-même. Les bases notées dans une dimension absente (mod
@@ -2254,6 +2533,7 @@ La feuille de route complète se trouve dans `docs/ARCHITECTURE.md`, §10.
 | P10 | Petites grilles (`ShipEntity` à l'échelle 0,5) | reporté (évaluation : `docs/P9_DESIGN.md` §11) |
 | Social | Onglets « GPS » et « Groupe » de l'inventaire : groupes de joueurs sans opérateur (alliance de tout le mod), points GPS personnels (HUD, format de Space Engineers, partage au groupe) | fait (`docs/SOCIAL_DESIGN.md`) ; reste : essai réel à deux clients, Xaero (absent de l'instance) |
 | 0.3.0 | Tenues, peinture, formes en vitre, coques d'un seul tenant, siège et cabine passager, tri et fabrication, projecteur par couches ; commande à distance et caméra : prise en main d'un drone par antenne, vue déportée, pilote automatique, caméras (vue, zoom, balayage, verrouillage), caméras liées par antenne, drones-missiles sans ogive, programmes | fait, tests automatiques (`docs/REMOTE_CONTROL_DESIGN.md`) ; reste : essai en jeu, et sur serveur dédié avec deux clients |
+| 0.4.0 | Blocs en relief : modèles détaillés pour les blocs du mod, dix-huit blocs à leur taille de Space Engineers (anciens modèles gardés), grand conteneur de 729 emplacements, tourelles de 3 × 3 × 3 ; écrans pour programmes, bouclier et champs de force, angle de la gravité, six barres d'outils par poste, réglages copiés d'un bloc à l'autre, menu K à plusieurs blocs, établi et fours à bord, sons du mod | fait, tests automatiques (`docs/REFONTE_BLOCS_PLAN.md`) ; reste : essai en jeu par des joueurs |
 
 Les documents de conception cités ici et dans le code (`docs/ARCHITECTURE.md`, `docs/P9_DESIGN.md`…) ne sont pas publiés.
 Ce qui reste, en quatre points principaux : vitesses, altitudes et puissances fixées dans le code, conflit de la touche G (palette de construction et « actions
@@ -2278,7 +2558,7 @@ Ces fonctions sont couvertes par des tests automatiques (JUnit et GameTests) :
 - L'eau, la lave et les cultures de l'espace : sources et écoulements figés, ni mélange ni feu de lave, seaux conservés, glace qui fond en source immobile ; plantes qui ne poussent, d'elles-mêmes ou par la poudre d'os (joueur, distributeur), que dans une pièce pressurisée à 50 % ou plus, et qui gardent leur stade quand la pièce fuit ou n'est plus chargée ; tout reste vanilla dans l'Overworld.
 - La scission et la fusion de vaisseaux (P8) : un vaisseau coupé en deux devient deux vaisseaux (masses, vitesses et quantité de mouvement conservées, contenus, construction, oxygène, pilote, joueurs debout, objets posés, balises, liens de réapparition et d'amarrage), un morceau sans collision tombe en objets ; deux blocs de fusion alignés réunissent deux vaisseaux sans perte (objets et créatures de l'absorbé compris), refus motivés ; sauvegarde et rechargement, garde anti-duplication ; à l'écran, aucune image sans le morceau ni sans l'absorbé, aucun saut du morceau.
 - L'amarrage (P8) : connecteurs prêts puis verrouillés par P (jamais prêts dans une même construction articulée : tête de piston, de rotor ou de charnière face à son vaisseau, tête d'un piston du monde face au monde), groupe qui vole d'un bloc (rigide aussi à l'image), réseaux partagés, trains et plaques sur un autre vaisseau (pas de reverrouillage après P tant qu'ils touchent ; verrou posé avec P qui tient en vol), remorquage (saisie du vaisseau d'un autre équipage à 20 m/s en virage, refus motivés (tête d'articulation, contre-saisie, y compris contre un tiers, automate, étranger à bord sans PvP, assis ou debout, épave déjà saisie), sauvegarde, arrachement au-delà de la tenue réglée, remorqueur tourné à deux patins, patins de la coque et d'une tête de rotor additionnés, pilote assis sur une tête, groupe statique, prise relâchée par un étranger monté à bord sans PvP, tête libre jamais rattachée au vaisseau saisi, fusion du vaisseau saisi ou d'une de ses têtes, connecteur automatique coupé, amarrage à la main refusé par connecteur et par patin, remorqueur endormi qui saisit une seconde épave), touche P et HUD sur toute la construction articulée (plug rétractable au sol et sur une station, plusieurs paires en un appui, droits des propriétaires, `lock_toggle` limité à sa grille), transit orbital d'un groupe avec ses objets et créatures, en solo et sur serveur dédié.
-- Le trieur de convoyeurs et le connecteur Éjecter : seuls les objets de la liste passent, de l'arrière vers l'avant, 32 par cycle au plus, sans énergie ni à l'arrêt rien ne passe ; ni gaz ni tirage d'une machine à travers le trieur, sauf les demandes de la file d'un assembleur (dans les deux sens, à travers plusieurs trieurs, à bord d'un vaisseau ; bloquées par le réglage, l'arrêt, le manque d'énergie, un objet hors du filtre ou un bloc d'un autre joueur) ; entrées gardées jusqu'à la fin de la file, puis retriées ; rien ne repart écran ouvert ; l'énergie passe ; avant plein, aucune destination à l'avant, débit de l'éjecteur épuisé et boucle sans perte ; sortes refusées qui n'affament pas les suivantes ; filtre gardé à la sauvegarde, à l'assemblage et au désassemblage ; cases fantômes qui ne créent ni ne consomment rien (tous les clics de l'écran, paquets d'indice invalide ou périmés, entonnoirs, meulage) ; filtre réservé à l'équipage, zone protégée comprise ; droits d'échange sous protection active (cargo d'un autre joueur derrière ou devant, connecteur Éjecter d'un autre joueur au bout du réseau d'une foreuse) ; objets éjectés devant le port au sol et dans l'espace (vitesse du vaisseau plus 4 m/s, pas réembarqués), cargos remplis d'abord, débit réglable (0 : désactivé), plafond de 24 objets vivants par connecteur et de 24 piles au sol, disparition 60 s après l'éjection, port obstrué (bloc, coque d'un autre vaisseau, chunk non chargé), connecteur verrouillé ou prêt en face, hors service, sans rien perdre ; de bout en bout, un vaisseau minier qui fore un mur de pierre et de fer, jette la pierre taillée et garde le fer brut.
+- Le trieur de convoyeurs et le connecteur Éjecter : seuls les objets de la liste passent (ou, en liste noire, tous sauf eux), de l'arrière vers l'avant, 32 par cycle au plus vers les conteneurs, sans énergie ni à l'arrêt rien ne passe ; ni gaz ni tirage d'une machine à travers le trieur, sauf les demandes de la file d'un assembleur (dans les deux sens, à travers plusieurs trieurs, à bord d'un vaisseau ; bloquées par le réglage, l'arrêt, le manque d'énergie, un objet hors du filtre ou un bloc d'un autre joueur) ; entrées gardées jusqu'à la fin de la file, puis retriées ; rien ne repart écran ouvert ; l'énergie passe ; avant plein, aucune destination à l'avant, débit de l'éjecteur épuisé et boucle sans perte ; sortes refusées qui n'affament pas les suivantes ; filtre gardé à la sauvegarde, à l'assemblage et au désassemblage ; cases fantômes qui ne créent ni ne consomment rien (tous les clics de l'écran, paquets d'indice invalide ou périmés, entonnoirs, meulage) ; filtre réservé à l'équipage, zone protégée comprise ; droits d'échange sous protection active (cargo d'un autre joueur derrière ou devant, connecteur Éjecter d'un autre joueur au bout du réseau d'une foreuse) ; objets éjectés détruits sans aucune entité au sol ni dans l'espace, annonce bornée aux seuls joueurs proches, cargos remplis d'abord, débit réglable (0 : désactivé), grand conteneur de 729 piles vidé en moins de 40 s, coût d'un passage, port obstrué (bloc, coque d'un autre vaisseau, chunk non chargé), connecteur verrouillé ou prêt en face, hors service, sans rien perdre ; de bout en bout, un vaisseau minier qui fore un mur de pierre et de fer, détruit la pierre taillée et garde le fer brut.
 - Les objets et créatures à bord (P8) : ils suivent le vaisseau en translation, rotation et accélération, à travers une sauvegarde et un passage en orbite, plafonds respectés.
 - La pluie et la neige sous les vaisseaux : cabine en vol stationnaire et posée, vol à 20 m/s en tournant, incliné de 30° ; joueur et enderman au sec, feu non éteint, trident Impulsion refusé sous la coque ; ni neige, ni glace, ni chaudron rempli dessous, vaisseau garé pas réveillé par la neige sous sa coque ; rien dans l'espace ; des vaisseaux géants éloignés ne coûtent rien. Côté client, pas de pluie dessinée sous un toit (contre une référence exacte, aussi en vol et incliné), son étouffé dans la cabine, pas d'éclaboussures sous la coque ; mêmes résultats avec Sodium et Iris ; coûts bornés.
 - La prédiction du vaisseau piloté (P8) : réponse au tick qui suit l'appui sous 200 ms de latence simulée dans chaque sens (contre 12 ticks sans), aucune correction en vol régulier, atterrissage et scission en vol sans saut visible, coupée amarrée puis reprise au déverrouillage, en solo et sur serveur dédié.
@@ -2290,6 +2570,7 @@ Ces fonctions sont couvertes par des tests automatiques (JUnit et GameTests) :
 - Le projecteur de plans (P9) : capture d'un vaisseau à l'objet (droits, quotas, taille), fichier de bibliothèque écrit atomiquement et relu, copie gardée par le projecteur ; hologramme aligné dans le monde et sur un vaisseau en vol (mêmes captures avec Sodium et Iris), un vaisseau qui projette son propre plan se répare avec sa soudeuse et ses cargos ; soudeuse à main qui pose puis soude les squelettes projetés depuis l'inventaire ; douze soudeuses qui construisent une projection de 50 blocs avec exactement 100 plaques ; mauvais blocs et blocs en trop signalés ; hologramme de 4 096 blocs maillé en 19 ms.
 - Les articulations (P9) : tête payée sans duplication, rotor à la vitesse demandée au sol et en vol, contre-rotation de la coque (moment cinétique conservé), limites, piston, verrou, arrêt sans énergie, arrêt devant un mur, le terrain, un autre vaisseau ou un joueur, calage sous charge, joueur debout sur une tête qui tourne, scission de la tête, sauvegarde, transit orbital ; pilotées par une minuterie, un contrôleur d'événements (angle en degrés), un bouton, la barre d'un poste et le terminal ; foreuse sur une tête de piston qui avance à mesure que la roche est dégagée ; plan d'un vaisseau à articulation ; vaisseau basculé portant des blocs logiques qui se désassemble ; limite d'articulations par groupe ; tête libre déjà reliée à la construction de la base (connecteur verrouillé sur le vaisseau de la base, sur un vaisseau amarré à lui, ou deux côtés fixés au monde ou à une station ancrée) jamais rattachée, aucune autre créée, rattachée une fois déverrouillée ; à l'écran, base et tête jointives à toute fraction d'image (aussi avec Sodium et Iris).
 - Le bloc programmable (P9) : programme qui lit une batterie et allume des propulseurs, réagit à un capteur, se lance par minuterie, bouton ou argument, garde ses variables à travers une sauvegarde, une scission et une fusion ; boucle sans fin arrêtée au quota sans aucun effet ; 50 programmes lourds étalés sur 5 ticks dans le budget du serveur ; 10 000 programmes aléatoires sans plantage ; éditeur (saisie, erreur en direct, sortie) ; rotor orienté à l'angle demandé en degrés, aussi après plusieurs tours, soudeuses coupées quand la projection est achevée.
+- Les écrans des programmes : les trois tailles posées sur les six faces, soudées, meulées, assemblées et désassemblées couchées ; exemples du README avec de vrais conteneurs ; dernière page gardée et bandeau (erreur, arrêt, coupure, destruction), aucun faux bandeau après un assemblage, une scission ou un rechargement ; page absente des plans et des copies créatives ; écran d'un autre joueur intouchable ; paquets hors bornes refusés ; rien n'est envoyé pour un écran inchangé ni à un joueur éloigné ; même image dans le monde et à bord.
 - La revue de sécurité de P9 : un joueur qui colle ses blocs contre la base d'un autre (ou s'amarre à son vaisseau) ne commande, ne lit et ne liste aucun de ses blocs (minuterie, terminal, programme, édition des listes) ; bouton « utilisable par tous » aux droits de son propriétaire ; base d'articulation qui ne capture pas la tête du vaisseau d'un autre ; files des programmes par joueur ; quota de la file différée ; blocs désassemblés au propriétaire du vaisseau ; outils et armes sans propriétaire inertes en multijoueur ; animaux et villageois épargnés par défaut ; plans bornés et partagés en mémoire ; écran ouvert à distance revérifié.
 - Casser oui, fouiller non (multijoueur) : un joueur non allié casse à la main, meule et abîme aux armes ou à la TNT le vaisseau protégé et la station d'un autre, mais n'ouvre ni ses cargos, ni ses écrans, ni son terminal, ni ses coffres, tonneaux, fours et boîtes de shulker vanilla (refus affiché, aucun menu reçu, couvercle fermé, vérifié côté client sur un vrai serveur dédié) ; coéquipier et opérateur les ouvrent ; conteneur généré public ; double coffre à la règle la plus stricte ; contenu au sol quand on détruit, jamais avalé par la meuleuse ; entonnoirs, wagonnets-entonnoirs, convoyeurs et connecteurs qui n'échangent qu'entre alliés ; zones protégées et mode aventure respectés.
 - Les chocs du personnage : jetpack lancé contre un mur à 5, 15, 25, 35 et 50 m/s (rien, 0,9, 5,1, 11,5 points, mort), piqué et descente du jetpack (2,7 points à 20 m/s), jetpack coupé en l'air (chute vanilla exacte à 5,5, 10,5 et 20,5 blocs, depuis le sommet en montée, élan compté en descente, coups reçus aussitôt), dérive contre une coque immobile et contre une coque qui s'éloigne (vitesse relative), et les faux positifs (atterrissage doux, décollage, frôlement, marche, téléportations, passage de tranche, changement de dimension, réapparition, siège, attache et détachement, vaisseau qui accélère avec le joueur à bord, poussée par un vaisseau lent, décompression), en solo et sur serveur dédié.
@@ -2302,7 +2583,7 @@ Ces fonctions sont couvertes par des tests automatiques (JUnit et GameTests) :
 Points importants pour un joueur dans la version actuelle :
 
 - **Multijoueur et compatibilité non éprouvés en conditions réelles.** Aucune partie à deux vrais clients sur un serveur dédié avec de la latence n'a été jouée : les tests vérifient un client réel (et des joueurs simulés) sur un vrai serveur dédié, sans expulsion. Distant Horizons et les packs de shaders Iris n'ont pas été essayés dans une vraie instance (Sodium et Iris sans pack le sont, par les tests).
-- **Vie à bord.** Pas de forces fictives : une forte accélération ou un choc ne projette pas les joueurs debout. À bord, les blocs vanilla qui ont un inventaire ou un écran (tonneau, fourneau…) sont inertes (leur contenu est gardé et rendu à la casse) ; portes, trappes et portillons s'actionnent ; les plantes n'y poussent pas (prévu plus tard). Pour passer à pied d'un vaisseau à un autre vaisseau amarré, il faut sauter.
+- **Vie à bord.** Pas de forces fictives : une forte accélération ou un choc ne projette pas les joueurs debout. À bord, l'établi, le four, le haut fourneau et le fumoir fonctionnent, portes, trappes et portillons s'actionnent ; les autres blocs vanilla qui ont un inventaire ou un écran (tonneau…) sont inertes (leur contenu est gardé et rendu à la casse) ; les plantes n'y poussent pas (prévu plus tard). Pour passer à pied d'un vaisseau à un autre vaisseau amarré, il faut sauter.
 - **Touche G.** La palette de l'outil de construction partage la touche G avec les « actions rapides » de Minecraft (depuis 26.1) : réassignez l'une des deux.
 - **Dégâts de collision.** Les chocs abîment les blocs du mod (vaisseau et station heurtée), usent et cassent les blocs vanilla embarqués (sauf les blocs immunisés, bedrock ou barrière, qui transmettent le choc sans s'abîmer ; une porte ou un lit embarqué ne casse qu'à moitié, et une TNT écrasée n'explose pas) et creusent le terrain (cratère, sauf règle de jeu désactivée) ; le vaisseau s'écrase sur place, il ne laboure pas le terrain ; un choc ne se propage pas dans une station ni d'un vaisseau amarré à l'autre. Un réservoir d'hydrogène ou un lance-missiles détruit par une TNT n'explose pas encore (seulement par un choc ou une arme).
 - **Collisions entre vaisseaux** (P8) : les vaisseaux se heurtent, s'abîment des deux côtés et se posent les uns sur les autres (un groupe amarré par les coques de tous ses membres) ; mais une forme plus fine qu'un demi-bloc peut passer entre deux points de la coque de l'autre, et une pile de plus de huit vaisseaux se stabilise lentement.
@@ -2314,17 +2595,23 @@ Points importants pour un joueur dans la version actuelle :
 - **Mondes existants.** Les batteries chargées avec l'ancien équilibrage (1 MWh) sont ramenées à la nouvelle capacité au chargement.
 - **Réglages fixés dans le code.** Les vitesses, les altitudes, les puissances et les masses ne se changent ni en jeu ni par un fichier (`ShipSettings`, `BlockDefinitions`). Les autres réglages se changent en jeu et se gardent avec le monde : les règles des armes avec `/spacecraft weapons` ; la taille des vaisseaux et des plans, la limite par joueur, les groupes, l'amarrage, les blocs vanilla, la commande à distance et les caméras avec [`/spacecraft config`](#réglages-du-serveur-spacecraft-config).
 - **Programmes** (P9) : pas de fonctions écrites par le joueur ni de listes modifiables ; une action ne prend effet qu'à la fin du lancement (une propriété relue juste après ne la voit pas encore) ; 64 actions par lancement ; la sortie n'est pas traduite.
-- **Armes.** Les munitions n'arrivent que par les convoyeurs ; une tourelle ne voit que les chunks chargés par le serveur (160 m autour d'un joueur sur un serveur par défaut), même réglée à 1 000 m (gatling) ou 2 000 m (lance-missiles), et un missile disparaît au bord des chunks chargés ; la tête d'une tourelle occupe la case au-dessus de sa monture sans y avoir de collision ; un traceur peut s'arrêter à l'écran sur un membre d'équipage que la balle traverse en réalité ; non testées sur un vrai serveur dédié avec plusieurs joueurs.
+- **Armes.** Les munitions n'arrivent que par les convoyeurs ; une tourelle ne voit que les chunks chargés par le serveur (160 m autour d'un joueur sur un serveur par défaut), même réglée à 1 000 m (gatling) ou 2 000 m (lance-missiles), et un missile disparaît au bord des chunks chargés ; la tête d'une ancienne tourelle d'une case occupe la case au-dessus de sa monture sans y avoir de collision ; un traceur peut s'arrêter à l'écran sur un membre d'équipage que la balle traverse en réalité ; non testées sur un vrai serveur dédié avec plusieurs joueurs.
 - **Espace.** Balise et antenne ne font que signaler leur grille au GPS (portée 2 km au plus) ; l'antenne diffuse le nom du vaisseau qui la porte, et relie la commande à distance et les caméras de sa construction. Pas de relais d'antennes ni d'inventaire à distance, choix voulu. Une balise ne reçoit pas : on voit toutes les balises actives dont on est à portée. Les blocs (astéroïdes, constructions) de la tranche voisine ne sont jamais visibles à travers une frontière, ni ses objets et créatures ; pas de collision ni de tir à travers une frontière. Le joueur qui change de tranche voit 2 images d'écran de chargement. Les LOD de Distant Horizons ne sont pas masqués par la Terre ; la Voie lactée n'est pas vérifiée avec Distant Horizons ni avec un pack de shaders. Au-delà de 16 chunks de vue, l'espace coûte cher au client (voir [L'espace](#lespace)).
 - **Survie.** Pas de lampe de casque ni d'horizon artificiel. Le jetpack des autres joueurs n'a pas d'effet visuel.
 - **Chocs du personnage.** Seuls les blocs et les coques de vaisseaux comptent (pas les bateaux, shulkers ou créatures) ; le même message de mort (« s'est écrasé contre un mur ») vaut pour le sol et les coques ; un vaisseau qui s'arrête net sans heurter quoi que ce soit ne projette pas les joueurs à bord (pas de forces fictives). Sur un serveur, le serveur rejoue aussi les coques en mouvement autour d'un joueur qui n'est pas à bord (à pied, en jetpack, en planeur) : un client modifié ne les traverse plus, et une coque qui passe sur un joueur immobile le pousse, jamais à travers un bloc du monde (vitre, porte fermée, mur), ni à travers la coque elle-même, même arrêtée, ni dans un autre vaisseau : il sort par un autre côté, ou reste. **Écrasé** (un vaisseau se pose sur vous, sur un sol plat comme dans un creux, apparaît sur vous — plan imprimé, vaisseau restauré —, ou vous plaque contre un mur, le terrain ou un autre vaisseau, sans aucune sortie) : vous restez à votre place, jamais dans le vaisseau, et vous suffoquez comme dans un mur (un demi-cœur par demi-seconde, message de mort de vanilla) jusqu'à vous dégager : creusez sous vos pieds et descendez, meulez le bloc qui vous écrase, ou attendez que le vaisseau reparte ; si la coque laisse au moins 0,6 bloc sous elle, vous passez accroupi ou allongé, comme sous un plafond, et ne suffoquez plus (vous n'entrez pas pour autant dans la coque, et restez baissé tant qu'elle vous couvre, même si elle repart) ; impossible de monter à travers la coque, ni de vous attacher au vaisseau au travers. Dans le doute (le serveur n'a pas vu l'écrasement commencer : vous vous connectez sous un vaisseau posé), vous êtes coincé de même ; il retient 5 minutes, d'une connexion à l'autre, de quel côté le vaisseau est arrivé. Dans un bateau, un wagonnet ou à cheval, votre monture reste coincée sous le vaisseau, ne saute pas au travers, et vous suffoquez de même ; vous n'en descendez jamais dans une coque ni au travers d'une porte ou d'une trappe (vous restez à sa place) ; sous une coque basse, vous en descendez accroupi, ou allongé, comme sous un plafond, et vous le restez tant que la coque vous couvre. Assis sur un siège posé dans le monde, vous n'êtes pas écrasé tant que vous y restez ; à la descente, vous restez à sa place, coincé si une coque l'occupe. Une porte ou une trappe du vaisseau qui se ferme sur vous dans l'embrasure vous laisse sortir d'elle, comme dans vanilla, vaisseau arrêté ou en mouvement ; seules les cases du vaisseau dont la forme vient de grandir suivent cette règle (en pratique les portes, trappes et portillons, ainsi que les blocs d'autres mods qui changent d'état sans vérifier que la place est libre), chacune à son tour (une porte double refermée en deux clics vous laisse sortir aussi) : le reste de la coque qui vous recouvre garde la règle de l'écrasement (une trappe refermée ne libère pas un joueur coincé sous un plancher). Rien en créatif ni en spectateur ; en solo aussi. Les créatures ne sont pas concernées. Un joueur que le serveur ne peut plus suivre près d'un vaisseau (plus de 3 s sans nouvelles pendant une correction, vaisseau très rapide arrêté net) est sorti de l'emprise de ce vaisseau, une fois, plutôt que d'y rester. Un élément mince lancé assez vite peut encore passer à travers un joueur, pour tous les clients : vitre ou barreaux au-delà d'environ 14 m/s, porte au-delà de 15 m/s, paroi d'un bloc au-delà de 30 m/s (vitesse du point de la coque).
 - **Orientation libre** (roulis en apesanteur) : la boîte de collision du joueur ne tourne pas (tête en bas, vos jambes traversent visuellement un plafond bas ; pas de passage « couché » dans un conduit d'un bloc) ; quand le regard passe par la verticale, le lacet vu par Minecraft saute de 180° (sans effet dans le mod ; un autre mod qui le lit peut s'en étonner) ; pendant la demi-seconde où le corps se remet droit (entrée en apesanteur, redressement), la souris agit comme d'habitude et le tangage est borné à ±89° de l'horizontale (le regard reste à au moins 1° de la verticale) ; en apesanteur jetpack allumé, on ne marche plus sur une surface ; le roulis est perdu à la reconnexion. Les blocs orientables se posent selon le regard comme d'habitude.
 - **Foreuses.** Les blocs qui tiennent à un bloc foré hors de la zone (torche, rail, tapis, canne à sucre…) tombent au sol, comme à la pioche ; le contenu d'un conteneur d'autrui aussi ; l'expérience des recettes d'un four foré reste en orbes au bloc. Une foreuse posée dans le monde ne fore pas les blocs de construction vanilla collés à sa propre station. Un bloc relié à une station reste forable le temps que la station le compte : un tick en général, au moins une demi-seconde quand il relie deux parties d'une station (fusion), touche une partie pas encore comptée ou s'étend dans un chunk qui vient de se charger ; une station de plus de 32 768 blocs laisse ses débords forables. Sur un vaisseau tourné de biais (par exemple à 45°), un bloc épargné ne protège pas toujours ce qui est derrière lui : seuls les blocs de la zone de forage font écran, et le chemin de la tête vers un bloc en diagonale peut passer à côté. Un conteneur d'un autre mod est foré comme à la pioche : ce qu'il lâche en disparaissant tombe au sol, puis son objet va aux cargos (ou à l'inventaire). Les foreuses ne forent pas les blocs d'un chunk dont un voisin n'est pas chargé (bord de la zone chargée du monde, au-delà de ce qu'un vaisseau garde chargé autour de lui) : elles attendent, pour ne pas charger le chunk voisin ; seule une longue chaîne de redstone ou de rails reliée au bloc foré pourrait encore en charger un, comme en vanilla.
-- **Trieur et connecteur Éjecter.** Le trieur ne prend que dans des inventaires où l'on peut puiser : conteneurs, sorties des machines (raffineries, assembleur, kit de survie), et entrées d'un assembleur qui ne servent plus à sa file. La poussée d'une foreuse, d'une machine ou d'un autre trieur ne le traverse pas directement : il faut un cargo ou une machine du côté de son arrière, et deux trieurs collés l'un à l'autre ne se relient pas. Pas de liste noire ni de filtre par étiquette. Dans l'espace, un connecteur Éjecter dont le port regarde vers l'avant d'un vaisseau qui accélère rattrape ses propres objets (ils ne sont pas réembarqués pendant 5 s, puis le sont comme tout objet posé). Sans trieur, un connecteur Éjecter relié directement aux cargos jette tout le trop-plein, minerais compris.
+- **Trieur et connecteur Éjecter.** Le trieur ne prend que dans des inventaires où l'on peut puiser : conteneurs, sorties des machines (raffineries, assembleur, kit de survie), et entrées d'un assembleur qui ne servent plus à sa file. La poussée d'une foreuse, d'une machine ou d'un autre trieur ne le traverse pas directement : il faut un cargo ou une machine du côté de son arrière, et deux trieurs collés l'un à l'autre ne se relient pas. Pas de filtre par étiquette. Sans trieur, un connecteur Éjecter relié directement aux cargos détruit tout le trop-plein, minerais et composants récupérés à la meuleuse compris. Les objets montrés à la sortie du port sont une image : ils traversent les vaisseaux, et un objet teint, enchanté ou décoré y prend son aspect ordinaire.
 - **Commande à distance et caméra.** Depuis le drone, en première personne, on ne voit pas son propre corps. La caméra n'est jamais étanche. Pas de relais d'antennes ni d'inventaire à distance. Une grande station jointe ne montre que les caméras des chunks chargés autour de son antenne, et un vaisseau hors zone n'a aucune caméra listée. L'état d'une antenne déchargée est le dernier connu : « Joindre » peut échouer sur une antenne éteinte depuis. Loin de tout joueur de son équipage (2 km par défaut), un drone sous pilote automatique se décharge et attend. Une station dont aucun chunk n'est simulé est figée.
 - **Pressurisation.** Pas de pièce mêlant le monde et un vaisseau, ni de sas étanche entre deux grilles amarrées (voir [Assembler, scinder, fusionner](#assembler-scinder-fusionner)). Les bouches n'ont pas de voyant d'état, et la redstone ne commande les portes que dans le monde, une fois leur réglage « Réagit à la redstone » activé : à bord d'un vaisseau, utilisez la logique du mod. Dans l'espace, les abeilles font encore avancer une culture hors d'une pièce (comme les accélérateurs des mods qui la font pousser directement), et les plantes des mods qui n'héritent d'aucune plante vanilla poussent encore (voir [Cultures](#cultures)). Hors d'une pièce, un bloc d'un autre mod qui accepte la poudre d'os sans être une plante (machine, cristal) ne reçoit plus de tic aléatoire et refuse la poudre d'os.
 
 ---
+
+## Venir de l'addon « Bouclier et champ de force »
+
+Retirez son jar : les deux mods ne se lancent pas ensemble. Les générateurs, les cadres et les voiles de vos mondes sont convertis au
+chargement. Les réglages de son fichier de configuration ne sont pas repris : refaites-les avec `/spacecraft config`. Faites une copie du monde
+avant.
 
 ## Pour les développeurs
 
@@ -2340,7 +2627,7 @@ Sous PowerShell, lancez `.\gradlew <tâche>` ; sous bash, `./gradlew <tâche>`.
 
 | Commande | Effet |
 |---|---|
-| `gradlew build` | Compile et assemble `build/libs/spacecraft-0.3.0.jar`. Lance aussi `check`, c'est-à-dire les tests JUnit et les GameTests serveur (`runGameTest` et `runGameTestLimitDefaults` sont rattachés à `check`). |
+| `gradlew build` | Compile et assemble `build/libs/spacecraft-0.4.0.jar`. Lance aussi `check`, c'est-à-dire les tests JUnit et les GameTests serveur (`runGameTest` et `runGameTestLimitDefaults` sont rattachés à `check`). |
 | `gradlew test` | Tests JUnit seuls : physique, énergie, collisions, orientations, stockage. |
 | `gradlew runDatagen` | Régénère `src/main/generated` : modèles, langues fr et en, recettes, tags, loot et génération du monde. Ces JSON ne se modifient pas à la main. Les traductions, par exemple, se modifient dans `ModLanguageProvider`. |
 | `gradlew runClient` | Client de développement, dans le dossier `run/`. |
@@ -2380,7 +2667,9 @@ public static void hidePreview(ServerPlayer player);
   `hidePreview` le retire.
   Sous la maquette, une bande résume la composition du vaisseau par rôle (armes, propulsion, énergie…, nombre de blocs, un
   bloc de plusieurs cases compté une fois) ; le bouton à droite de l'en-tête remplace la maquette par la grille des blocs du
-  plan (molette pour défiler). Côté client seul : rien à faire côté serveur.
+  plan (molette pour défiler). Côté client seul : rien à faire côté serveur. Ce que portent rotors, charnières et pistons est dans
+  la maquette, au repos (« dont 2 parties mobiles »), et dans la composition. La souris sur le nombre de blocs de l'en-tête donne les
+  composants à souder pour tout le plan ; sur un bloc de la grille, les siens.
 - Fil du serveur exigé, sauf pour `version`, `plan` et `setPinnedSource`. Aucune exception pour un objet inattendu : la réponse
   est un statut.
 

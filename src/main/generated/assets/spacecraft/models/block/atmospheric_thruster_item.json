@@ -2,13 +2,13 @@
   "parent": "spacecraft:block/template_atmospheric_thruster_item",
   "textures": {
     "common": "spacecraft:block/machine_parts",
-    "cowl": "spacecraft:block/atmospheric_thruster_cowl",
-    "dark": "spacecraft:block/atmospheric_thruster_dark",
-    "fan": "spacecraft:block/atmospheric_thruster_fan",
     "frame": "spacecraft:block/machine_frame",
-    "lip": "spacecraft:block/atmospheric_thruster_lip",
+    "nacelle": "spacecraft:block/atmospheric_thruster_nacelle",
     "panel": "spacecraft:block/machine_panel",
     "panel_port": "spacecraft:block/machine_panel_port",
-    "particle": "spacecraft:block/atmospheric_thruster_cowl"
+    "particle": "spacecraft:block/atmospheric_thruster_nacelle",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "tuyere": "spacecraft:block/atmospheric_thruster_tuyere"
   }
 }

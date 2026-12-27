@@ -17,7 +17,7 @@ public final class ScriptError extends RuntimeException {
 		COMPILE,
 		/** Erreur d'exécution (type, division par zéro, action inconnue…). */
 		RUNTIME,
-		/** Quota dépassé (instructions, actions, mémoire). */
+		/** Quota dépassé (instructions, actions, écrans, mémoire). */
 		QUOTA,
 		/** Erreur inattendue de l'interpréteur ou de l'hôte (journalisée par l'appelant). */
 		INTERNAL
@@ -69,9 +69,14 @@ public final class ScriptError extends RuntimeException {
 	/** Action déclarée mais réservée aux joueurs (terminal, barre d'outils, panneau de boutons) : {@code add_head}. */
 	public static final String PLAYER_ONLY_ACTION = "player_only_action";
 	public static final String PERSIST_TYPE = "persist_type";
+	/** Écran {@code nil} : en général, le nom donné à {@code block} n'est celui d'aucun bloc. */
+	public static final String SCREEN_MISSING = "screen_missing";
+	public static final String NOT_A_SCREEN = "not_a_screen";
+	public static final String UNKNOWN_COLOR = "unknown_color";
 	// --- Quotas ----------------------------------------------------------------------------------------------------
 	public static final String TOO_MANY_STEPS = "too_many_steps";
 	public static final String TOO_MANY_ACTIONS = "too_many_actions";
+	public static final String TOO_MANY_SCREENS = "too_many_screens";
 	public static final String OUT_OF_MEMORY = "out_of_memory";
 	// --- Interne ---------------------------------------------------------------------------------------------------
 	public static final String INTERNAL_ERROR = "internal";
@@ -81,8 +86,8 @@ public final class ScriptError extends RuntimeException {
 		LITERAL_TOO_LONG, BAD_NUMBER, IDENTIFIER_TOO_LONG, EXPECTED, UNEXPECTED_END, UNCLOSED, STATEMENT_EXPECTED, NAME_EXPECTED, EXPRESSION_EXPECTED,
 		TOO_DEEP, TOO_COMPLEX, UNDECLARED, ALREADY_DECLARED, RESERVED_NAME, UNKNOWN_FUNCTION, ARITY, PERSIST_TOP_LEVEL, TOO_MANY_PERSIST,
 		TOO_MANY_VARIABLES, OUTSIDE_LOOP, CHAINED_COMPARISON, TYPE_MISMATCH, BAD_ARGUMENT, DIVISION_BY_ZERO, NOT_FINITE, STRING_TOO_LONG,
-		BAD_STEP, NOT_INDEXABLE, BAD_INDEX, NOT_ITERABLE, UNKNOWN_ACTION, BAD_ACTION_ARG, PLAYER_ONLY_ACTION, PERSIST_TYPE, TOO_MANY_STEPS, TOO_MANY_ACTIONS,
-		OUT_OF_MEMORY, INTERNAL_ERROR);
+		BAD_STEP, NOT_INDEXABLE, BAD_INDEX, NOT_ITERABLE, UNKNOWN_ACTION, BAD_ACTION_ARG, PLAYER_ONLY_ACTION, PERSIST_TYPE, SCREEN_MISSING, NOT_A_SCREEN,
+		UNKNOWN_COLOR, TOO_MANY_STEPS, TOO_MANY_ACTIONS, TOO_MANY_SCREENS, OUT_OF_MEMORY, INTERNAL_ERROR);
 
 	private final Kind kind;
 	private final int line;

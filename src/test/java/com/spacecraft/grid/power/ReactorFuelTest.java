@@ -143,7 +143,7 @@ class ReactorFuelTest {
 		return ticks / 1200.0 / 2.0;
 	}
 
-	/** Cible (e) : base industrielle autonome (≈ 639 kW) sur un petit réacteur, un lingot pour ≈ 47 min réelles. */
+	/** Cible (e) : base industrielle autonome (≈ 639 kW) sur un petit réacteur, un lingot pour ≈ 7,8 min réelles. */
 	@Test
 	void smallReactorRunsAnIndustrialBase() {
 		double base = BlockDefinitions.SURVIVAL_KIT.powerMW() + 2 * BlockDefinitions.REFINERY.powerMW() + 2 * BlockDefinitions.ASSEMBLER.powerMW()
@@ -153,27 +153,35 @@ class ReactorFuelTest {
 		assertEquals(0.639, base, 0.001, "base industrielle (MW)");
 		assertTrue(base < BlockDefinitions.SMALL_REACTOR.maxOutputMW());
 		double minutes = minutesPerIngot(BlockDefinitions.SMALL_REACTOR, base);
-		assertEquals(47.0, minutes, 1.0, String.format(Locale.ROOT, "minutes par lingot : %.1f", minutes));
+		assertEquals(7.8, minutes, 0.1, String.format(Locale.ROOT, "minutes par lingot : %.1f", minutes));
 	}
 
-	/** Cible (f) : vaisseau de référence (250 t) en vol stationnaire (0,75 MW) et à plein régime (1,14 MW) sur un petit réacteur. */
+	/** Cible (f) : vaisseau de référence (250 t) en vol stationnaire (0,75 MW) sur un petit réacteur ; le plein régime (1,14 MW) demande une batterie en plus. */
 	@Test
 	void smallReactorPowersTheReferenceShip() {
 		double full = 4 * BlockDefinitions.ATMOSPHERIC_THRUSTER.maxPowerMW() + BlockDefinitions.GYROSCOPE.maxPowerMW();
 		assertEquals(1.14, full, 1.0e-9);
-		assertTrue(full < BlockDefinitions.SMALL_REACTOR.maxOutputMW());
+		assertTrue(full > BlockDefinitions.SMALL_REACTOR.maxOutputMW());
+		assertTrue(full < BlockDefinitions.SMALL_REACTOR.maxOutputMW() + BlockDefinitions.BATTERY.maxOutputMW());
 		double minutes = minutesPerIngot(BlockDefinitions.SMALL_REACTOR, 0.75);
-		assertEquals(40.0, minutes, 0.5, String.format(Locale.ROOT, "vol stationnaire, minutes par lingot : %.1f", minutes));
+		assertEquals(6.67, minutes, 0.1, String.format(Locale.ROOT, "vol stationnaire, minutes par lingot : %.1f", minutes));
 	}
 
-	/** Cible (g) : plus gros vaisseau (≈ 3,4 kt, 48 propulseurs à 0,76) en vol stationnaire au sol sur un grand réacteur. */
+	/** Cible (g) : plus gros vaisseau (≈ 3,4 kt, 48 propulseurs à 0,76) en vol stationnaire au sol sur trois grands réacteurs. */
 	@Test
-	void largeReactorPowersTheLargestShip() {
+	void threeLargeReactorsPowerTheLargestShip() {
 		double hover = 48 * BlockDefinitions.ATMOSPHERIC_THRUSTER.maxPowerMW() * 0.76;
 		assertEquals(10.2, hover, 0.05);
-		assertTrue(hover < BlockDefinitions.LARGE_REACTOR.maxOutputMW());
-		double minutes = minutesPerIngot(BlockDefinitions.LARGE_REACTOR, hover);
-		assertEquals(2.94, minutes, 0.1, String.format(Locale.ROOT, "minutes par lingot : %.2f", minutes));
-		assertEquals(8.0, BlockDefinitions.LARGE_REACTOR.maxOutputMW() / BlockDefinitions.SMALL_REACTOR.maxOutputMW(), 1.0e-9);
+		assertTrue(hover > 2 * BlockDefinitions.LARGE_REACTOR.maxOutputMW() && hover < 3 * BlockDefinitions.LARGE_REACTOR.maxOutputMW());
+		double minutes = minutesPerIngot(BlockDefinitions.LARGE_REACTOR, hover / 3);
+		assertEquals(1.47, minutes, 0.05, String.format(Locale.ROOT, "minutes par lingot : %.2f", minutes));
+		assertEquals(5.0, BlockDefinitions.LARGE_REACTOR.maxOutputMW() / BlockDefinitions.SMALL_REACTOR.maxOutputMW(), 1.0e-9);
+	}
+
+	/** À pleine sortie : un lingot toutes les 5 min pour un petit réacteur, un par minute pour un grand. */
+	@Test
+	void fullOutputBurnsAnIngotEveryFiveMinutesOrEveryMinute() {
+		assertEquals(5.0, minutesPerIngot(BlockDefinitions.SMALL_REACTOR, BlockDefinitions.SMALL_REACTOR.maxOutputMW()), 0.01);
+		assertEquals(1.0, minutesPerIngot(BlockDefinitions.LARGE_REACTOR, BlockDefinitions.LARGE_REACTOR.maxOutputMW()), 0.01);
 	}
 }

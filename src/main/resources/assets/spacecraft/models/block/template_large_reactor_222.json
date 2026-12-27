@@ -1,152 +1,131 @@
 {
 	"__comment": "Gabarit de la case 222 de large_reactor, découpé par tools/multicell_models.py split depuis tools/maquettes/large_reactor.json (ne pas modifier à la main).",
 	"textures": {
-		"particle": "#cradle"
+		"particle": "#se_plate"
 	},
 	"elements": [
 		{
-			"name": "pan +33.75/123.75 [222]",
+			"name": "ventre haut 2 [222]",
 			"from": [
-				1.789,
-				-1.1552,
-				0.3733
+				-11.841,
+				-10.7276,
+				7.456
 			],
 			"to": [
-				9.519,
-				7.1002,
-				1.8733
+				-4.159,
+				-2.5736,
+				8.056
 			],
 			"rotation": {
 				"origin": [
-					5.654,
-					2.9725,
-					1.1233
+					-8,
+					0,
+					-8
 				],
-				"x": 33.75,
-				"y": -123.75,
+				"x": -33.7485,
+				"y": 33.75,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						8.135,
-						0.1223,
-						15.865,
-						8.3777
+						0,
+						0,
+						7.682,
+						8.154
 					],
-					"texture": "#console"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
-						16,
-						0.1223,
 						14.5,
-						8.3777
+						0,
+						15.1,
+						8.154
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						8.154
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"up": {
 					"uv": [
-						14.5,
-						0.385,
-						16,
-						8.115
+						0,
+						0,
+						7.682,
+						0.6
 					],
-					"texture": "#sphere",
-					"rotation": 90
-				},
-				"down": {
-					"uv": [
-						16,
-						0.385,
-						14.5,
-						8.115
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		},
 		{
-			"name": "pan +33.75/146.25 [222]",
+			"name": "ventre haut 3 [222]",
 			"from": [
-				-2.7417,
-				-1.1552,
-				4.904
+				-11.841,
+				-10.7276,
+				7.456
 			],
 			"to": [
-				4.9883,
-				7.1002,
-				6.404
+				-4.159,
+				-2.5736,
+				8.056
 			],
 			"rotation": {
 				"origin": [
-					1.1233,
-					2.9725,
-					5.654
+					-8,
+					0,
+					-8
 				],
-				"x": 33.75,
-				"y": -146.25,
+				"x": -33.7485,
+				"y": 56.25,
 				"z": 0
 			},
 			"faces": {
-				"north": {
+				"south": {
 					"uv": [
-						8.135,
-						0.1223,
-						15.865,
-						8.3777
+						0,
+						0,
+						7.682,
+						8.154
 					],
-					"texture": "#console"
+					"texture": "#shell"
 				},
 				"east": {
 					"uv": [
-						16,
-						0.1223,
 						14.5,
-						8.3777
+						0,
+						15.1,
+						8.154
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"west": {
 					"uv": [
 						14.5,
-						0.1223,
-						16,
-						8.3777
+						0,
+						15.1,
+						8.154
 					],
-					"texture": "#sphere"
+					"texture": "#shell"
 				},
 				"up": {
 					"uv": [
-						14.5,
-						0.385,
-						16,
-						8.115
+						0,
+						0,
+						7.682,
+						0.6
 					],
-					"texture": "#sphere",
-					"rotation": 90
-				},
-				"down": {
-					"uv": [
-						16,
-						0.385,
-						14.5,
-						8.115
-					],
-					"texture": "#sphere",
-					"rotation": 90
+					"texture": "#shell"
 				}
 			}
 		}
-	]
+	],
+	"ambientocclusion": false
 }

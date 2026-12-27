@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:all_of",
+	"definitions": [
+		{
+			"type": "spacecraft-test:ship_gravity_off"
+		},
+		{
+			"type": "spacecraft-test:setting",
+			"setting": "ship_protection"
+		}
+	]
+}

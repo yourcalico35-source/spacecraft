@@ -37,6 +37,7 @@ public class ZeroGravityDriftDedicatedClientGameTest implements FabricClientGame
 			// À bord : seule la téléportation qui pose le joueur sur le pont (commande), pas de correction.
 			int aboard = FreeOrientationScenario.teleports(server) - teleports;
 			SpaceCraft.LOGGER.info("[DriftTest] serveur dédié : {} téléportation(s) serveur au total (dont 1 commandée vers le pont)", aboard);
+			DriftWitness.assertHonest(server, "dérive");
 			ZeroGravityDriftScenario.expect(aboard == 1, aboard + " téléportation(s) serveur au total, 1 attendue (commande)");
 		}
 	}

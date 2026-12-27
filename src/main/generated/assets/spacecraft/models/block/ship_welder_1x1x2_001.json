@@ -1,0 +1,17 @@
+{
+  "parent": "spacecraft:block/template_ship_welder_1x1x2_001",
+  "textures": {
+    "bottle": "spacecraft:block/ship_welder_bottle",
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_hazard": "spacecraft:block/se_hazard",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_port": "spacecraft:block/se_port",
+    "torch": "spacecraft:block/ship_welder_torch"
+  }
+}

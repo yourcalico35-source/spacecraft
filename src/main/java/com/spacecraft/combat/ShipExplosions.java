@@ -11,6 +11,7 @@ import com.spacecraft.grid.construction.ExplosionDamage;
 import com.spacecraft.grid.construction.GridDamage;
 import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.logic.GridAgent;
+import com.spacecraft.shield.ShieldGuard;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipOwnership;
@@ -143,9 +144,10 @@ public final class ShipExplosions {
 			BlockPos pos = targets.get(i);
 			BlockPos world = ShipProtection.worldPos(ship, pos);
 			boolean allowed = claims.computeIfAbsent(world.asLong(), key -> GridDamage.worldDamageAllowed(level, agent, world));
-			if (allowed) {
-				CrashBlasts.Blast blast = CrashBlasts.prepare(context, pos, amounts.get(i), chain, true);
-				ConstructionRules.DamageResult result = ConstructionService.damage(context, pos, amounts.get(i), level.getRandom(),
+			float points = allowed ? ShieldGuard.blast(ship, null, local, amounts.get(i)) : 0.0F;
+			if (points > 0.0F) {
+				CrashBlasts.Blast blast = CrashBlasts.prepare(context, pos, points, chain, true);
+				ConstructionRules.DamageResult result = ConstructionService.damage(context, pos, points, level.getRandom(),
 					ConstructionSettings.explosionSalvageRatio);
 				if (blast != null && result != null && result.destroyed()) {
 					chain.get().push(blast);

@@ -1,17 +1,17 @@
 {
   "parent": "spacecraft:block/template_advanced_battery_001_charge_2",
   "textures": {
-    "casing": "spacecraft:block/advanced_battery_casing_damaged",
+    "cell": "spacecraft:block/advanced_battery_cell_damaged",
     "common": "spacecraft:block/machine_parts_damaged",
-    "flank": "spacecraft:block/advanced_battery_flank_damaged",
     "frame": "spacecraft:block/machine_frame_damaged",
-    "gauge": "spacecraft:block/advanced_battery_gauge_damaged",
-    "lid": "spacecraft:block/advanced_battery_lid_damaged",
+    "meter": "spacecraft:block/advanced_battery_meter_damaged",
     "panel": "spacecraft:block/machine_panel_damaged",
     "panel_port": "spacecraft:block/machine_panel_port_damaged",
-    "particle": "spacecraft:block/advanced_battery_flank_damaged",
+    "particle": "spacecraft:block/se_plate_damaged",
+    "se_copper": "spacecraft:block/se_copper_damaged",
     "se_dark": "spacecraft:block/se_dark_damaged",
+    "se_plate": "spacecraft:block/se_plate_damaged",
     "se_vent": "spacecraft:block/se_vent_damaged",
-    "spine": "spacecraft:block/advanced_battery_spine_damaged"
+    "top": "spacecraft:block/advanced_battery_top_damaged"
   }
 }

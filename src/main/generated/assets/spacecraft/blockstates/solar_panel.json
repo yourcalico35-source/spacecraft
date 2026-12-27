@@ -1,220 +1,268 @@
 {
   "variants": {
     "build_stage=complete,orientation=down_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 90,
       "y": 90
     },
     "build_stage=complete,orientation=down_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 90
     },
     "build_stage=complete,orientation=down_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 90,
       "y": 180
     },
     "build_stage=complete,orientation=down_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 90,
       "y": 270
     },
     "build_stage=complete,orientation=east_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 180,
       "y": 270
     },
     "build_stage=complete,orientation=east_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 90,
       "z": 270
     },
     "build_stage=complete,orientation=east_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 270,
       "z": 90
     },
     "build_stage=complete,orientation=east_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "y": 90
     },
     "build_stage=complete,orientation=north_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "z": 180
     },
     "build_stage=complete,orientation=north_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "z": 90
     },
     "build_stage=complete,orientation=north_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel"
     },
     "build_stage=complete,orientation=north_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "z": 270
     },
     "build_stage=complete,orientation=south_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 180
     },
     "build_stage=complete,orientation=south_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "y": 180,
       "z": 90
     },
     "build_stage=complete,orientation=south_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "y": 180
     },
     "build_stage=complete,orientation=south_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "y": 180,
       "z": 270
     },
     "build_stage=complete,orientation=up_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 270,
       "y": 270
     },
     "build_stage=complete,orientation=up_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 270,
       "y": 180
     },
     "build_stage=complete,orientation=up_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 270
     },
     "build_stage=complete,orientation=up_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 270,
       "y": 90
     },
     "build_stage=complete,orientation=west_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 180,
       "y": 90
     },
     "build_stage=complete,orientation=west_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 90,
       "z": 90
     },
     "build_stage=complete,orientation=west_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "x": 270,
       "z": 270
     },
     "build_stage=complete,orientation=west_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel",
       "y": 270
     },
     "build_stage=damaged,orientation=down_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 90,
       "y": 90
     },
     "build_stage=damaged,orientation=down_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 90
     },
     "build_stage=damaged,orientation=down_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 90,
       "y": 180
     },
     "build_stage=damaged,orientation=down_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 90,
       "y": 270
     },
     "build_stage=damaged,orientation=east_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 180,
       "y": 270
     },
     "build_stage=damaged,orientation=east_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 90,
       "z": 270
     },
     "build_stage=damaged,orientation=east_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 270,
       "z": 90
     },
     "build_stage=damaged,orientation=east_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "y": 90
     },
     "build_stage=damaged,orientation=north_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "z": 180
     },
     "build_stage=damaged,orientation=north_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "z": 90
     },
     "build_stage=damaged,orientation=north_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged"
     },
     "build_stage=damaged,orientation=north_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "z": 270
     },
     "build_stage=damaged,orientation=south_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 180
     },
     "build_stage=damaged,orientation=south_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "y": 180,
       "z": 90
     },
     "build_stage=damaged,orientation=south_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "y": 180
     },
     "build_stage=damaged,orientation=south_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "y": 180,
       "z": 270
     },
     "build_stage=damaged,orientation=up_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 270,
       "y": 270
     },
     "build_stage=damaged,orientation=up_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 270,
       "y": 180
     },
     "build_stage=damaged,orientation=up_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 270
     },
     "build_stage=damaged,orientation=up_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 270,
       "y": 90
     },
     "build_stage=damaged,orientation=west_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 180,
       "y": 90
     },
     "build_stage=damaged,orientation=west_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 90,
       "z": 90
     },
     "build_stage=damaged,orientation=west_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "x": 270,
       "z": 270
     },
     "build_stage=damaged,orientation=west_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_damaged",
       "y": 270
     },
@@ -328,111 +376,135 @@
       "y": 270
     },
     "build_stage=partial,orientation=down_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 90,
       "y": 90
     },
     "build_stage=partial,orientation=down_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 90
     },
     "build_stage=partial,orientation=down_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 90,
       "y": 180
     },
     "build_stage=partial,orientation=down_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 90,
       "y": 270
     },
     "build_stage=partial,orientation=east_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 180,
       "y": 270
     },
     "build_stage=partial,orientation=east_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 90,
       "z": 270
     },
     "build_stage=partial,orientation=east_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 270,
       "z": 90
     },
     "build_stage=partial,orientation=east_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "y": 90
     },
     "build_stage=partial,orientation=north_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "z": 180
     },
     "build_stage=partial,orientation=north_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "z": 90
     },
     "build_stage=partial,orientation=north_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial"
     },
     "build_stage=partial,orientation=north_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "z": 270
     },
     "build_stage=partial,orientation=south_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 180
     },
     "build_stage=partial,orientation=south_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "y": 180,
       "z": 90
     },
     "build_stage=partial,orientation=south_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "y": 180
     },
     "build_stage=partial,orientation=south_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "y": 180,
       "z": 270
     },
     "build_stage=partial,orientation=up_east": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 270,
       "y": 270
     },
     "build_stage=partial,orientation=up_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 270,
       "y": 180
     },
     "build_stage=partial,orientation=up_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 270
     },
     "build_stage=partial,orientation=up_west": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 270,
       "y": 90
     },
     "build_stage=partial,orientation=west_down": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 180,
       "y": 90
     },
     "build_stage=partial,orientation=west_north": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 90,
       "z": 90
     },
     "build_stage=partial,orientation=west_south": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "x": 270,
       "z": 270
     },
     "build_stage=partial,orientation=west_up": {
+      "fabric:type": "spacecraft:multicell_part",
       "model": "spacecraft:block/solar_panel_partial",
       "y": 270
     }

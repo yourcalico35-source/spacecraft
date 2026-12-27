@@ -1,0 +1,18 @@
+{
+  "parent": "spacecraft:block/template_hydrogen_engine_1x1x2_001",
+  "textures": {
+    "block": "spacecraft:block/hydrogen_engine_block",
+    "common": "spacecraft:block/machine_parts",
+    "console": "spacecraft:block/hydrogen_engine_console",
+    "cooler": "spacecraft:block/hydrogen_engine_cooler",
+    "frame": "spacecraft:block/machine_frame",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_chrome": "spacecraft:block/se_chrome",
+    "se_copper": "spacecraft:block/se_copper",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate",
+    "se_port": "spacecraft:block/se_port"
+  }
+}

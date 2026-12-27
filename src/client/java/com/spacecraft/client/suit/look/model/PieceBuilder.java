@@ -1,7 +1,9 @@
 package com.spacecraft.client.suit.look.model;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.core.Direction;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -20,11 +22,15 @@ final class PieceBuilder {
 	private static final float BURIED = 0.005F;
 	/** Surface (unités²) de la plus grande face d'un pavé à partir de laquelle il se dessine encore de loin. */
 	private static final float FAR_AREA = 21.0F;
+	/** Surface (unités²) à partir de laquelle une face qui se replie est découpée, et largeur visée de ses plaques (unités). */
+	private static final float SPLIT_AREA = 40.0F;
+	private static final float PLATE = 3.7F;
 
-	/** Pavé posé, dans son repère droit ; {@code tilt} le mène au repère de l'os. */
-	private record Box(Material material, float x0, float y0, float z0, float x1, float y1, float z1, @Nullable Matrix4f tilt, @Nullable Matrix4f untilt) {
+	/** Pavé posé, dans son repère droit ; {@code tilt} le mène au repère de l'os, {@code sides} dit quelles faces se dessinent. */
+	private record Box(Material material, float x0, float y0, float z0, float x1, float y1, float z1, @Nullable Matrix4f tilt, @Nullable Matrix4f untilt,
+		Set<Direction> sides) {
 		boolean hides() {
-			return material != Material.GLASS && material != Material.FLAME;
+			return sides.size() > 1 && material != Material.GLASS && material != Material.FLAME;
 		}
 
 		/** Ce point du repère de l'os est-il à l'intérieur ? {@code work} est un vecteur de travail. */
@@ -49,6 +55,7 @@ final class PieceBuilder {
 	private final boolean mirrored;
 	private final List<Box> fixed = new ArrayList<>();
 	private final List<Box> moving = new ArrayList<>();
+	private final List<Box> folding = new ArrayList<>();
 	private final List<Box> flames = new ArrayList<>();
 	private List<Box> target = fixed;
 	private @Nullable Matrix4f tilt;
@@ -62,6 +69,12 @@ final class PieceBuilder {
 	/** Les pavés suivants bougent avec la visière, ou avec la cape. */
 	PieceBuilder moving() {
 		target = moving;
+		return this;
+	}
+
+	/** Les pavés suivants se replient vers l'oreille, plaque par plaque ({@link HelmetFold}). */
+	PieceBuilder folding() {
+		target = folding;
 		return this;
 	}
 
@@ -101,18 +114,74 @@ final class PieceBuilder {
 		return straight();
 	}
 
+	/** Le même disque à plat, vu de l'avant seulement : quatre faces au lieu de vingt-quatre. */
+	PieceBuilder flatDisc(Material material, float cx, float cy, float z, float radius) {
+		float half = radius * 0.4142F;
+		for (int i = 0; i < 4; i++) {
+			tilt(cx, cy, 0, 0, 0, i * 45);
+			flat(material, Direction.NORTH, cx - radius, cy - half, z - i * 0.012F, radius * 2, half * 2, 0.1F);
+		}
+		return straight();
+	}
+
+	/** Un pavé dont une seule face se dessine : un relief trop fin pour en montrer les côtés. */
+	PieceBuilder flat(Material material, Direction side, float x, float y, float z, float w, float h, float d) {
+		target.add(new Box(material, x, y, z, x + w, y + h, z + d, tilt, untilt, EnumSet.of(side)));
+		return this;
+	}
+
 	/** Le même pavé des deux côtés du corps. */
 	PieceBuilder pair(Material material, float x, float y, float z, float w, float h, float d) {
 		return box(material, x, y, z, w, h, d).box(material, -x - w, y, z, w, h, d);
 	}
 
 	PieceBuilder box(Material material, float x, float y, float z, float w, float h, float d) {
-		target.add(new Box(material, x, y, z, x + w, y + h, z + d, tilt, untilt));
+		target.add(new Box(material, x, y, z, x + w, y + h, z + d, tilt, untilt, EnumSet.allOf(Direction.class)));
 		return this;
 	}
 
+	/** Le dernier pavé, sans ces faces : tournées vers la tête, elles ne se verraient jamais. */
+	PieceBuilder without(Direction... hidden) {
+		for (Direction side : hidden) {
+			target.getLast().sides.remove(side);
+		}
+		return this;
+	}
+
+	/** Les deux derniers pavés, posés par {@link #pair}, sans leurs faces tournées vers la tête. */
+	PieceBuilder hollow() {
+		target.get(target.size() - 2).sides.remove(Direction.EAST);
+		return without(Direction.WEST);
+	}
+
 	PieceModel build() {
-		return new PieceModel(part(fixed), part(moving), List.copyOf(quads(flames)));
+		PieceModel.Part formed = part(folding);
+		List<FoldPlate> plates = plates(formed.solid(), true);
+		List<FoldPlate> farPlates = plates(formed.solid().subList(0, formed.farSolid()), false);
+		return new PieceModel(part(fixed), part(moving), new PieceModel.Fold(formed, plates, farPlates), List.copyOf(quads(flames)));
+	}
+
+	/** Plaques de ces faces ; seules les grandes sont découpées, sinon le repli coûterait bien plus que le casque formé. */
+	private static List<FoldPlate> plates(List<Quad> faces, boolean split) {
+		List<FoldPlate> plates = new ArrayList<>();
+		for (Quad face : faces) {
+			float w = side(face, 1);
+			float h = side(face, 3);
+			boolean large = split && w * h >= SPLIT_AREA;
+			int columns = large ? Math.max(1, Math.round(w / PLATE)) : 1;
+			int rows = large ? Math.max(1, Math.round(h / PLATE)) : 1;
+			for (int column = 0; column < columns; column++) {
+				for (int row = 0; row < rows; row++) {
+					plates.add(new FoldPlate(face, column, columns, row, rows, plates.size()));
+				}
+			}
+		}
+		return List.copyOf(plates);
+	}
+
+	/** Longueur (unités) du côté qui va du premier coin à celui-ci. */
+	private static float side(Quad face, int corner) {
+		return Vector3f.distance(face.x(0), face.y(0), face.z(0), face.x(corner), face.y(corner), face.z(corner)) * 16.0F;
 	}
 
 	private PieceModel.Part part(List<Box> boxes) {
@@ -145,7 +214,7 @@ final class PieceBuilder {
 		Vector3f work = new Vector3f();
 		for (Direction side : SIDES) {
 			// Une flamme n'a pas de bout net : ni dessus ni dessous.
-			if (only != null && only != side || box.material == Material.FLAME && side.getAxis() == Direction.Axis.Y) {
+			if (!box.sides.contains(side) || only != null && only != side || box.material == Material.FLAME && side.getAxis() == Direction.Axis.Y) {
 				continue;
 			}
 			Vector3f[] corners = corners(box, side);

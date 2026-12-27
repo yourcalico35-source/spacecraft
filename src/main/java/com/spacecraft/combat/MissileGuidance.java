@@ -141,11 +141,13 @@ public final class MissileGuidance {
 	public static Vec3 aimPoint(Vec3 from, Vec3 fromVelocity, Vec3 target, Vec3 targetVelocity, double speed, double accel, double cap,
 		double maxTime) {
 		Vec3 relativeVelocity = targetVelocity.subtract(fromVelocity);
+		return target.add(relativeVelocity.scale(aimTime(from, relativeVelocity, target, speed, accel, cap, maxTime)));
+	}
+
+	/** Temps de vol (s) de {@link #aimPoint}, la cible allant à {@code relativeVelocity} par rapport au tireur. */
+	static double aimTime(Vec3 from, Vec3 relativeVelocity, Vec3 target, double speed, double accel, double cap, double maxTime) {
 		double t = interceptTime(target.subtract(from), relativeVelocity, speed, accel, cap, maxTime);
-		if (Double.isNaN(t)) {
-			return TurretAim.lead(from, fromVelocity, target, targetVelocity, Math.max(cap, speed), 4);
-		}
-		return target.add(relativeVelocity.scale(t));
+		return Double.isNaN(t) ? TurretAim.leadTime(from, relativeVelocity, target, Math.max(cap, speed), 4) : t;
 	}
 
 	/**

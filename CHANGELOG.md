@@ -1,5 +1,161 @@
 # Journal des versions
 
+## SpaceCraft 0.4.0
+
+> **Mise à jour obligatoire des deux côtés.** Le serveur et chaque joueur doivent avoir la 0.4.0, sinon la connexion est refusée. Retirez l'ancien jar `spacecraft-0.3.0.jar` du dossier `mods`.
+
+### Nouveautés
+
+**Dix-huit blocs à leur taille de Space Engineers**
+- Vos blocs déjà posés ne changent pas : même taille, même contenu. Vos vieux plans construisent toujours les anciens modèles.
+- Les convoyeurs se raccordent aux ports dessinés sur ces blocs, et seulement là. La balise, l'antenne, les panneaux solaires et le train d'atterrissage n'en ont pas.
+- **Grand conteneur** (3 × 3 × 3) : 729 emplacements au lieu de 54, dans une fenêtre qui défile à la molette, à la barre ou au clavier. Plus cher et plus lourd.
+- **Réservoirs d'oxygène et d'hydrogène** (2 de haut) : contenance doublée, 40 000 et 100 000 L, pour deux fois plus de composants.
+- **Panneaux solaires** (4 × 2, sur pieds) : même prix, et autant que les anciens en plein soleil (voir Changements). À moitié à l'ombre, un panneau produit moitié moins. Il se pose face au ciel sur le sol, dos au mur sur un mur.
+- **Générateur O2/H2** (2 de haut), **moteur à hydrogène** et **piston** (2 de long) : même prix, et mêmes performances que les anciens. Le piston se raccorde aux convoyeurs par l'arrière.
+- **Balise** (2 de haut), **antenne** (6 de haut, 2 de profondeur) et **salle médicale** (2 × 2) : même portée et mêmes services, mais plus chères et plus lourdes.
+- **Foreuse** (3 de long), **soudeuse**, **meuleuse** et **lance-missiles** (2 de long) : ils travaillent et tirent comme avant. Les convoyeurs se raccordent au bloc du fond. La foreuse et le lance-missiles coûtent plus cher, et la foreuse pèse 5 t au lieu de 2,5 t.
+- **Train d'atterrissage** (3 de long, 2 de haut) : plus cher, et 2 t au lieu de 0,7 t. Il s'accroche toujours à une seule chose à la fois. Entre deux vaisseaux, **P** choisit d'abord le vôtre.
+- **Tourelles gatling et lance-missiles** (3 × 3 × 3) : mêmes dégâts, cadence, portée et masse, mais plus chères. Elles se posent au sol, au mur ou au plafond. Leur tête s'abaisse assez pour tirer un monstre arrivé au pied. Un bloc collé devant elles bloque le tir.
+- Étanchéité : l'antenne et les tourelles ne ferment une coque que par-dessous. La place devant l'écran de la salle médicale laisse passer l'air.
+- Programmes : compter les objets du grand conteneur, ou lire son remplissage, coûte plus d'instructions que pour un petit.
+
+**Écrans pour vos programmes**
+- Trois écrans minces (1×1, 2×1 et 3×2) à poser au mur, au sol ou au plafond. Un bloc programmable y affiche du texte et des barres : stock de minerais, charge des batteries… Exemples prêts à copier dans le README.
+- Si le programme s'arrête ou plante, sa dernière page reste, grisée, avec un bandeau qui le dit.
+
+**Nouveaux modèles en relief**
+- 24 blocs d'une case (conteneur, connecteur, gyroscope, articulations, suspensions, blocs logiques…) et l'assembleur ont un modèle détaillé. Les portes et les tubes sont repeints.
+- Les blocs déjà détaillés sont redessinés dans le même style : cockpit, cabine, sièges, commande à distance, caméra, trieur, batteries, raffinerie, réacteurs, kit de survie et propulseurs.
+- Vos blocs déjà posés prennent le nouvel aspect. Taille, prix et raccords restent les mêmes.
+
+**Tous les coffres depuis un clic droit**
+- **Conteneurs reliés** : clic droit sur un conteneur cargo, et un panneau à gauche montre tous ceux du même réseau, collés, reliés par des tubes, derrière un trieur ou à bord d'un vaisseau amarré. Chaque ligne donne le nom, l'objet le plus présent et le remplissage.
+- Un clic sur une ligne ouvre ce conteneur à la place, même loin : plus besoin du menu K. La pile que vous tenez au curseur vous suit de l'un à l'autre.
+- En multijoueur, les conteneurs que vous n'avez pas le droit d'ouvrir n'apparaissent pas.
+
+**Limite de vaisseaux : supprimer ses débris**
+- `/spacecraft ship limit` donne l'identifiant de chaque vaisseau et de chaque base qui compte pour vous.
+- **Nouvelle commande** `/spacecraft ship limit delete <identifiant>` : supprime pour toujours une de vos grilles, même loin de vous. Un clic sur l'identifiant prépare la commande, et il faut confirmer.
+- La commande décrit d'abord ce qui sera perdu. Si la grille a grandi entre-temps, elle est décrite de nouveau au lieu d'être supprimée.
+- Tout le contenu est perdu, rien n'est rendu. Personne ne doit être à bord, et tous les blocs fonctionnels doivent être à votre équipage.
+- Autour d'une base, les blocs de Minecraft (murs, coffres et leur contenu) restent en place.
+
+**Angle de la gravité**
+- **Générateur de gravité** : penchez la gravité vers l'avant, l'arrière, la gauche ou la droite, dans son écran. 5° par clic, 15° avec Maj ; à 90° ou 180°, elle change de face sans tourner le bloc.
+- Une flèche dans le monde et une phrase dans l'écran disent où ça tire.
+- À bord, on tient debout et on marche normalement jusqu'à 45°. Au-delà, on glisse, puis on tombe. Les rovers ressentent une pente.
+- Dans une station, seule la part vers le bas agit ; l'écran en donne le pourcentage.
+- Vos générateurs déjà posés ne changent pas.
+
+**Six barres d'outils par poste**
+- **Ctrl + 1 à 6** change de barre dès que vous êtes aux commandes : poste, siège de pilotage ou drone à distance. Cela fait 54 emplacements au lieu de 9. Votre barre actuelle devient la barre 1.
+- Elles se règlent dans le menu K, onglet « Barre d'outils ». Une arme ou un outil équipé reste en main quand vous changez de barre.
+
+**Copier et coller les réglages de tous les blocs**
+- « Copier » et « Coller » marchent maintenant aussi pour les rotors, charnières, pistons, minuteries, capteurs, contrôleurs d'événements, panneaux de boutons, blocs programmables, projecteurs, commandes à distance, générateurs de gravité, balises et antennes. Les listes d'actions, le texte d'un programme et la liste d'objets d'un trieur sont copiés aussi.
+- Coller ne démarre rien : une articulation est verrouillée, un programme et une minuterie sont arrêtés, jusqu'à ce que vous les relanciez. Un trieur ou un générateur de gravité allumé, ou un pilote automatique engagé, suit tout de suite ses nouveaux réglages ; un trieur qui ne laissait rien passer est éteint. Le mode Éjecter d'un connecteur, qui détruit des objets, ne se colle pas.
+
+**Combinaisons**
+- **Pose de vol au jetpack** : avec ou sans tenue, le corps penche dans le sens du mouvement, se couche dans les virages et tend les jambes avant de se poser. Tout le monde vous voit ainsi. En apesanteur, seuls les bras et les jambes bougent. D'après l'addon SpaceCraft Suit de **Maxou**.
+- **Casque repliable**, quinzième casque des tenues : il se replie plaque par plaque derrière les oreilles quand vous l'ouvrez. D'après l'addon SpaceCraft Suit de **Maxou**.
+
+**Trieur : liste noire**
+- Au-dessus de la liste du trieur, deux boutons : « Laisser passer » (seuls ces objets passent, comme avant) ou « Bloquer » (tout passe, sauf eux). Changer de sens garde vos 18 cases.
+- Les demandes des assembleurs suivent la même règle : un objet bloqué ne traverse pas le trieur.
+- Vos trieurs déjà posés ne changent pas. Attention : en « Bloquer », une liste vide laisse tout passer.
+- Programmes : actions `blacklist_on`, `blacklist_off`, `blacklist_toggle` et propriété `blacklist`.
+
+**Établi et fours à bord**
+- L'établi, le four, le haut fourneau et le fumoir de Minecraft se posent sur un vaisseau, s'y ouvrent d'un clic droit et partent avec lui à l'assemblage.
+- Les fours cuisent comme au sol, en vol comme à l'arrêt : mêmes recettes, combustibles, durées et expérience. Ils ne se raccordent ni aux convoyeurs ni à l'électricité.
+- En multijoueur, seuls le propriétaire du vaisseau, son équipe et les opérateurs ouvrent ses fours. L'établi est ouvert à tous.
+- Un établi ou un four posé contre une base ou un vaisseau à assembler en fait maintenant partie, comme des planches ou un tonneau. Laissez un bloc d'air pour le garder à part.
+- Une machine isolée avec un établi ou un four collé contre elle compte donc comme une base dans la limite de vaisseaux et de bases. En multijoueur, le four d'un joueur hors de votre équipe, collé au vaisseau, fait refuser l'assemblage.
+- Un vaisseau basculé ne se désassemble pas si l'avant d'un four pointe vers le haut ou le bas : redressez-le d'abord.
+
+**Bouclier et champs de force**, d'après l'addon de **Maxou**
+- **Générateur de bouclier** : à poser sur un vaisseau, il encaisse tirs, explosions et chocs à la place de la coque. Plus le vaisseau est grand, plus il a de réserve et plus il consomme. Il couvre aussi ce que portent vos rotors, charnières et pistons, mais pas un vaisseau amarré.
+- Au-dessus de la moitié de sa réserve, il arrête tout ; en dessous, de moins en moins. Vidé, il cède et repart 20 secondes plus tard. Sa réserve s'affiche au poste de pilotage.
+- **Cadre de champ de force** : faites-en le tour d'un passage, et un voile retient l'air et l'eau. Joueurs, créatures, objets, tirs et vaisseaux passent au travers : ce n'est pas une porte. Un clic l'allume ou le coupe. Sans courant, il tient 3 secondes.
+- **Leurs propres sons**, lourds et mats, à la place de ceux de l'addon : le bouclier se lève, encaisse, cède, ronronne ; le voile s'allume, s'éteint et répond à ce qui le traverse. Même en plein combat, ils ne couvrent pas les autres sons.
+- Vous aviez l'addon ? Retirez son jar : vos blocs sont convertis au chargement. Faites une copie du monde avant.
+
+**Menu K : commander plusieurs blocs**
+- Plusieurs blocs choisis (Maj+clic, Ctrl+clic) : **« Tout allumer »** et **« Tout éteindre »**, avec le nombre de blocs allumés. Pratique pour couper tous ses propulseurs.
+- Les actions qu'ils ont en commun sont là aussi : verrouiller des connecteurs, ouvrir des portes… Un clic vaut pour tous.
+- **Choisir un groupe entier** : cliquez son nom à l'ouverture du menu, ou Maj+clic sur sa pastille.
+- Les noms d'actions s'affichent en entier, et les blocs qui en ont beaucoup, comme les suspensions, les montrent toutes : la molette fait défiler.
+- Très grandes constructions : la liste s'arrête à 1 024 blocs, et un administrateur peut maintenant la monter jusqu'à 4 000 : `/spacecraft config terminal.max_blocks 4000`.
+
+**Sons et raffinage**
+- **Nouveaux sons** : poser, démonter ou frapper un bloc du mod, ou marcher dessus, sonne maintenant lourd et mat, selon sa matière (les minerais ne changent pas). Portes, boutons, outils, armes, explosions, réacteurs et écrans ont aussi leurs propres sons, à la place de ceux de Minecraft.
+- La raffinerie et le kit de survie raffinent les blocs de minerai brut, ceux du mod comme les blocs de fer, d'or et de cuivre bruts de Minecraft. Un bloc donne autant que ses 9 minerais, en 9 fois plus de temps. Les machines en prennent aussi dans les conteneurs reliés par des tubes, comme pour les minerais.
+
+### Changements
+
+- **Production d'électricité en baisse**, pour les blocs déjà posés aussi : panneau solaire 20 kW (au lieu de 40), panneau avancé 40 kW (au lieu de 100), moteur à hydrogène 500 kW (au lieu de 1 MW), petit réacteur 1 MW (au lieu de 1,5), grand réacteur 5 MW (au lieu de 12). À pleine puissance, un lingot d'uranium dure 5 minutes dans le petit réacteur et 1 minute dans le grand. Les batteries ne changent pas. Vérifiez vos gros vaisseaux avant de décoller.
+- Les blocs en relief laissent passer la lumière : une base fermée par des connecteurs ou des bouches d'aération n'est plus noire à l'intérieur. Son étanchéité ne change pas.
+- Le bloc programmable, la minuterie, le contrôleur d'événements, le panneau de boutons et le projecteur se posent debout, face à vous, même quand vous visez le sol ou le plafond. L'outil de construction les tourne toujours dans tous les sens.
+- La forme solide des deux sièges et de la caméra suit leur nouveau dessin : on ne bute plus tout à fait aux mêmes endroits.
+- Toutes les tourelles, anciennes comprises, visent le haut du corps d'un monstre trop bas pour être visé au milieu. Elles laissent une cible hors d'atteinte dès qu'une autre peut être touchée.
+- **Tourelles : bouton « Viser les mobs »**, dans l'écran de chaque tourelle. Sur Non, elle ne tire plus sur les monstres et ne vise que les joueurs ou les vaisseaux que vous avez permis. Vos tourelles déjà posées continuent de viser les monstres tant que vous n'y touchez pas. « Viser les vaisseaux » passe sur la seconde page des réglages.
+- Les missiles guidés anticipent la course d'un joueur, au lieu de viser l'endroit où il se trouve.
+- **Bloc programmable** : la molette fait défiler le programme, et Maj + molette le décale sur les côtés.
+- **Opérateurs** : `/spacecraft gas fill hydrogen 20` remplit tous les réservoirs d'hydrogène à 20 blocs ou moins de vous, au sol et sur les vaisseaux (`oxygen` pour l'oxygène).
+- **Espace** : le Soleil est maintenant un cube de lave entouré de flammes. Il éclaire la Terre d'une lumière un peu chaude, plus forte sur les faces tournées vers lui, sans changer les couleurs de la carte ; l'autre côté reste dans la nuit.
+- **Plans, rotors, charnières et pistons** : un plan garde maintenant ce que portent les articulations d'un vaisseau, et le projecteur le construit. Le bras se montre d'abord en gris. Soudez la base, puis la tête, en bleu devant elle : l'hologramme du bras passe dessus, la suit quand elle bouge, et se construit avec la soudeuse à main ou les soudeuses de vaisseau. Cela marche aussi pour une articulation posée sur une autre. L'écran du projecteur dit combien de parties attendent leur tête. Recopiez vos anciens plans pour y ajouter les bras. En créatif, `/blueprint print` les pose avec le vaisseau.
+- **Aperçu d'un plan** : la maquette montre aussi les bras, et la composition les compte. Passez la souris sur le nombre de blocs pour voir les composants à souder pour tout le plan.
+- **Projecteur, couches communes à tous** : quand un joueur change la couche affichée, elle change pour tous ceux qui voient la projection, et pour ceux qui arrivent ensuite. Il faut avoir le droit de construire avec ce projecteur. La couche est gardée dans la sauvegarde, et quand la base devient un vaisseau.
+- **Connecteur en mode Éjecter : ce qu'il éjecte est maintenant détruit**, rien n'est récupérable. Le menu K et l'écran de réglage le disent. Quelques objets sortent du port en animation, sans rien laisser au sol : le serveur est allégé, et il n'y a plus de limite de piles devant le port.
+- **Éjecter est 20 fois plus rapide** : 1 280 objets par seconde au lieu de 64. Un grand conteneur plein se vide en moins de 40 secondes. Le trieur suit cette vitesse vers un connecteur Éjecter, et garde la sienne vers les conteneurs.
+- **Serveurs** : le réglage `connectors.eject_items_per_second` vaut maintenant 1 280 par défaut. Un serveur qui avait 64, l'ancien défaut, passe à 1 280 ; pour garder 64, il faut le régler de nouveau après la mise à jour. Une autre valeur choisie est gardée.
+- **Éjecter attend au moindre doute**, et le menu K dit pourquoi : 3 secondes après le choix du mode, tant qu'un cargo relié est abîmé ou inachevé, et tant qu'une partie de la construction n'est pas chargée. Il ne détruit jamais ce que contient ou pousse un vaisseau amarré, ni l'inverse. En multijoueur, un connecteur sans propriétaire n'éjecte plus rien de ce qui est à un joueur.
+
+### Corrections
+
+- **Caméra F5 d'un grand vaisseau** : elle ne traverse plus la roche et s'arrête devant. Elle reste aussi du côté du joueur quand le centre du vaisseau est dans la roche, et devant le mur dans le Nether. En altitude et dans l'espace, le recul ne change pas ; près du sol, un grand vaisseau peut avoir un recul plus court, surtout avec une faible distance d'affichage.
+- **Suffocation dans son vaisseau** : revenir à bord par `/home`, se reconnecter, réapparaître ou être détaché dans un vaisseau qui a un peu bougé, tourné ou penché ne fait plus suffoquer. Le serveur vous remet à la place libre la plus proche, à bord de votre vaisseau ou d'un vaisseau de votre équipage, ou dehors pour celui d'un inconnu ; dans l'espace ou sans air, il vous renvoie plutôt d'où vous veniez, si l'endroit est sûr. Déjà coincé sous votre vaisseau, un `/home` à bord vous en sort. En solo, une téléportation dans un vaisseau penché ne fait plus tomber à travers son plancher, et une téléportation au moment où vous montez à bord n'est plus annulée. Un vaisseau qui se pose sur vous vous écrase toujours, sauf armes coupées (voir Multijoueur). Le journal du serveur écrit maintenant une ligne à chaque mort par étouffement, avec sa cause.
+- **On ne passe plus à travers les blocs près d'un vaisseau** : à côté ou à bord d'un vaisseau penché, qui bouge ou qui tourne, le sol et les parois vous arrêtent toujours. Debout sur le sol près d'un grand vaisseau, votre vue reste droite. Quand votre vaisseau vous amène contre la roche, même penché, elle vous retient à bord et vous reculez sur le pont ; sans place entre les deux, il vous écrase toujours.
+- **Portes d'un vaisseau penché** : dans l'espace, en jetpack ou en vol créatif, on entre et on sort par une porte, une trappe ou un trou quelle que soit l'inclinaison du vaisseau. Avant, on restait bloqué devant la porte ouverte, ou on suffoquait en sortant. En vol créatif, la vue pivote en douceur quand vous montez à bord d'un vaisseau penché, et frôler sa coque ne coupe plus le vol.
+- **Échelles et rampes** : descendre une échelle à bord d'un vaisseau ne blesse plus. On monte à pied sur un vaisseau penché par son bord bas, en multijoueur aussi, sans perdre de vie.
+- Un vaisseau qui passe de la Terre à l'espace, ou d'une tranche de l'espace à l'autre, n'arrive plus à l'intérieur d'un autre vaisseau dont la zone n'avait pas fini de se charger : il attend quelques instants, puis se place à côté.
+- **Étanchéité** : deux demi-faces d'armure ou de vitre qui se complètent ferment enfin la pièce, comme les dalles de Minecraft. Un rebord en demi-blocs contre la tranche d'un plafond en demi-blocs, ou deux pentes tête-bêche, ne fuient plus. Rien à refaire : une pièce déjà étanche le reste, avec son oxygène.
+- **Trouver une fuite** : `/spacecraft pressure debug on` montre la brèche à travers les murs, avec sa position, et `/spacecraft pressure info` donne le bloc par où l'air sort.
+- **Batterie avancée** : son écran montre enfin ses vraies puissances, 16 MW en sortie et 8 MW en charge. Il s'arrêtait à 3,28 MW, alors que la batterie fournissait bien 16 MW.
+- **Menu K** : fermer un écran au moment même où un bloc s'ouvre depuis la liste ne laisse plus un écran bloqué.
+- **Charnières** : une tête de charnière détachée se rattache à sa base, comme celle d'un rotor ou d'un piston. Pliée, elle garde son angle, et une nouvelle tête tourne du même côté que l'ancienne, même si une conversion en blocs ou une fusion a tourné la charnière. Pour détacher une tête sans que la base la reprenne, coupez d'abord sa tête automatique.
+- **Rotors, charnières et pistons** : si la tête ne peut pas être ajoutée parce que celle qui est en face est à un autre joueur, le message le dit, au lieu de « la place est occupée ». La raison d'un refus ne reste plus affichée pour toujours sur l'écran de la base.
+- **Projecteur** : la soudeuse à main et les soudeuses de vaisseau ne commencent plus de blocs dans une couche masquée. Remettez « Tout » pour qu'elles fassent le reste. Un bloc déjà commencé se termine et se répare partout.
+- **Aperçu d'un plan** : cliquer entre la fenêtre et l'aperçu, ou y relâcher le bouton, ne jette plus la pile tenue au curseur.
+
+**Multijoueur**
+- Quand les armes sont coupées, les chocs, les flammes et les explosions épargnent les joueurs non alliés, leurs vaisseaux et leurs bases. « Attaquer » du pilote automatique est alors refusé.
+- **Armes coupées en multijoueur, l'écrasement sous une coque épargne aussi les autres joueurs** : coincé sous le vaisseau d'un joueur qui n'est pas votre allié, vous ne perdez plus de vie, et au bout de trois secondes le serveur vous pose à côté, s'il y a une place libre de votre côté. Votre propre vaisseau, celui d'un allié, une épave sans propriétaire, le solo et les serveurs aux armes actives ne changent pas.
+- L'hydrogène et l'oxygène d'une base ou d'un vaisseau ne servent plus qu'à leur propriétaire et à ses alliés, vaisseaux amarrés compris. Pour partager, soyez dans la même équipe ; un vaisseau sans propriétaire a besoin de ses propres réservoirs.
+- Il faut voir un siège pour s'y asseoir, à bord comme dans une station.
+- Les caméras ne nomment plus un joueur hors de votre équipage et ne voient plus un joueur invisible hors équipage.
+- Désassembler un vaisseau respecte les zones protégées par les mods de protection.
+- Les vaisseaux, missiles et sièges ne peuvent plus être créés par un objet ou un bloc du jeu de base.
+- Le serveur contrôle le déplacement en apesanteur ; règle `spacecraft:zero_gravity_movement_check` pour le couper.
+
+**Plans**
+- L'auteur d'un plan envoyé est toujours le joueur qui l'envoie.
+- Dépôt de plans plein : les plans inutilisés depuis 60 jours laissent leur place. Le message dit maintenant pourquoi un de vos plans a été retiré du serveur ; renvoyez-le depuis votre PC si besoin.
+
+**Amarrage et fusion**
+- Un vaisseau ne peut plus s'amarrer si l'un de ses blocs doit entrer dans un autre, bords en pente compris. Une échelle, un échafaudage, une trappe ou deux couches de neige bloquent aussi : retirez-les, l'amarrage est accepté aussitôt. Le message donne la position du bloc gênant. Les vaisseaux déjà amarrés le restent.
+- Un verrouillage long à vérifier peut prendre quelques instants (« Verrouillage en attente… ») ; appuyez de nouveau pour l'annuler.
+- Après une fusion refusée, deux vaisseaux attendent une seconde avant de réessayer par un autre bloc.
+
+### Performances
+
+- Serveurs plus fluides quand des vaisseaux volent près du sol, se posent ou s'échouent, surtout les grands. Leur comportement ne change pas.
+- Serveur plus léger quand beaucoup de vaisseaux sont amarrés, ou quand beaucoup de raffineries et de kits de survie attendent du minerai sur un même réseau de convoyeurs. Seule différence en jeu : une raffinerie ou un kit de survie qui n'a rien à raffiner met jusqu'à une seconde, au lieu d'une demi-seconde, pour prendre le minerai qui arrive.
+- Serveurs plus fluides quand des vaisseaux portent beaucoup de connecteurs ou de blocs de fusion.
+- Vol dans l'espace plus fluide : l'image ne saccade plus tous les 16 blocs parcourus.
+- Dans l'espace, la Voie lactée s'affiche presque tout de suite quand vous rouvrez un monde ou relancez le jeu. Elle est calculée la première fois, puis une fois après chaque mise à jour du mod, et gardée dans le dossier `spacecraft-cache` de votre jeu (environ 10 Mo, que vous pouvez effacer sans rien perdre).
+
 ## SpaceCraft 0.3.0
 
 > **Mise à jour obligatoire des deux côtés.** Le serveur et chaque joueur doivent avoir la 0.3.0, sinon la connexion est refusée. Retirez l'ancien jar `spacecraft-0.2.0.jar` du dossier `mods`.

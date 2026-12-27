@@ -13,6 +13,7 @@ import com.spacecraft.grid.construction.ConstructionRules;
 import com.spacecraft.grid.construction.ConstructionSettings;
 import com.spacecraft.grid.staticgrid.StaticGridManager;
 import com.spacecraft.registry.ModDamageTypes;
+import com.spacecraft.shield.ShieldGuard;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.control.ShipController;
@@ -904,7 +905,11 @@ public final class ThrusterFlames {
 				damageGrid(state, context, pos, (float) base, new Deferred(carrier, shooter, burn, seconds, tick));
 			}
 		} else if (!VanillaBlockDamage.immune(block, new ShipBlockGetter(target.getStorage()), pos)) {
-			VanillaBlockDamage.damageShip(level, target, pos, block, vanillaPoints(block, base), shooter, false);
+			float points = ShieldGuard.shot(target, pos, vanillaPoints(block, base), shooter);
+			if (points <= 0.0F) {
+				return;
+			}
+			VanillaBlockDamage.damageShip(level, target, pos, block, points, shooter, false);
 			burnedBlocks++;
 			record(level, target, pos, null, block);
 		}
@@ -934,6 +939,12 @@ public final class ThrusterFlames {
 				state.deferred.addLast(hit);
 			}
 			return;
+		}
+		if (hit.burn().ship() != null) {
+			points = ShieldGuard.shot(hit.burn().ship(), pos, points, hit.shooter());
+			if (points <= 0.0F) {
+				return;
+			}
 		}
 		BlockState block = TestHooks.recordFlameHits() ? context.getBlockState(pos) : null;
 		ConstructionRules.DamageResult result = WeaponBlasts.damage(state.level, context, pos, points, ConstructionSettings.destroySalvageRatio,

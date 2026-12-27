@@ -9,10 +9,12 @@ import java.nio.file.DirectoryStream;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.nio.file.attribute.FileTime;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -26,6 +28,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.LongSupplier;
 import java.util.function.Supplier;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.nbt.CompoundTag;
@@ -52,21 +55,24 @@ import org.jspecify.annotations.Nullable;
  * des plans sont ensuite lus hors du fil du serveur, sans décoder leurs blocs. Le dernier usage (enregistrement, envoi du même
  * fichier, chargement dans un projecteur) est une horloge strictement croissante, tenue en mémoire et recopiée dans la date de
  * modification des fichiers à chaque sauvegarde du monde et à l'arrêt : l'ordre survit au redémarrage (au pire, celui de la
- * dernière sauvegarde après un arrêt brutal).
+ * dernière sauvegarde après un arrêt brutal). Une date de fichier qui n'en est pas une ({@link #usedAt}) vaut maintenant.
  *
  * <p><b>Lecture</b> : cache LRU de {@link BlueprintSettings#cacheSize} plans décodés, comme la bibliothèque ; un fichier illisible,
  * forgé ou qui porte un autre plan est oublié et supprimé ; un plan dont le fichier a disparu est réécrit au prochain envoi.
  *
  * <p><b>Quotas</b> ({@link Quota}, {@link BlueprintSettings}) : au-delà des plans ou des octets d'un joueur, ses plans les moins
- * récemment utilisés sont retirés et il en est prévenu ; au plafond du monde, un nouvel envoi est refusé sans rien retirer à
- * personne. Aucune expiration : un plan reste utilisable après le départ de son auteur (D5). Les copies des projecteurs ne
- * dépendent pas du dépôt. Écriture dans un temporaire du même dossier, puis publication sans jamais écraser un fichier. Fil du
- * serveur.
+ * récemment utilisés sont retirés et il en est prévenu. Au plafond du monde, et seulement là, un nouvel envoi prend la place des plans
+ * qui n'ont pas servi depuis {@link BlueprintSettings#uploadIdleDays} jours, à qui qu'ils soient, les moins récemment utilisés
+ * d'abord ; s'ils ne suffisent pas, il est refusé sans rien retirer à personne, et une ligne WARN dit à l'admin comment faire de la
+ * place. Sous le plafond, aucune expiration : un plan reste utilisable après le départ de son auteur (D5). Les copies des
+ * projecteurs ne dépendent pas du dépôt. Écriture dans un temporaire du même dossier, puis publication sans jamais écraser un
+ * fichier. Fil du serveur.
  *
  * <p><b>Politique sans éviction</b> (P9_DESIGN §9.9) : le même moteur porte le dépôt des copies protégées de l'hôtel des ventes
  * ({@link ProtectedBlueprints}), ouvert avec {@code evictOwnerLru = false} : au quota d'un propriétaire, un nouvel enregistrement
- * est refusé ({@link Refusal#OWNER_FULL}) et rien n'est retiré. Un fichier illisible, forgé, modifié ou qui porte un autre plan
- * n'y est pas supprimé mais mis de côté ({@code <uuid>.nbt}{@value #REJECTED}{@code <date>}, ignoré par l'index) : l'admin décide.
+ * est refusé ({@link Refusal#OWNER_FULL}) et rien n'est retiré, pas plus qu'au plafond du monde. Un fichier illisible, forgé, modifié
+ * ou qui porte un autre plan n'y est pas supprimé mais mis de côté ({@code <uuid>.nbt}{@value #REJECTED}{@code <date>}, ignoré par
+ * l'index) : l'admin décide.
  * Le dépôt des envois ({@link #get}) garde l'éviction et la suppression.
  */
 public final class UploadedBlueprints {
@@ -76,6 +82,12 @@ public final class UploadedBlueprints {
 	static final int SCAN_FACTOR = 4;
 	/** Suffixe d'un fichier mis de côté par un dépôt sans éviction, suivi de la date en millisecondes. */
 	public static final String REJECTED = ".rejected-";
+	/** Avance tolérée d'une date de fichier sur l'heure du système (horloge un peu corrigée) ; au-delà, la date est fausse. */
+	private static final long DATE_TOLERANCE_MILLIS = Duration.ofDays(1).toMillis();
+	/** Une date de fichier antérieure (1er janvier 2000) n'est pas un usage : archive restaurée sans dates, horloge à zéro. */
+	private static final long OLDEST_DATE_MILLIS = 946_684_800_000L;
+	/** Intervalle minimal entre deux lignes WARN « dépôt plein » : une par heure au plus, même si les envois se répètent. */
+	private static final long FULL_WARNING_MILLIS = Duration.ofHours(1).toMillis();
 
 	/** Bornes du dépôt (D4) ; celles de {@link BlueprintSettings}, sauf dans les tests sur un dépôt isolé. */
 	public record Quota(int plansPerPlayer, long bytesPerPlayer, long bytesPerPlan, int plansPerWorld, long bytesPerWorld) {
@@ -95,10 +107,10 @@ public final class UploadedBlueprints {
 	/** Résultat d'un enregistrement. */
 	public sealed interface StoreResult {
 		/**
-		 * Plan rangé ({@code existed} : déjà présent, seul son dernier usage a changé). {@code purged} : noms des plans du joueur
-		 * retirés pour lui faire de la place, à lui annoncer.
+		 * Plan rangé ({@code existed} : déjà présent, seul son dernier usage a changé). Noms des plans du joueur retirés, à lui
+		 * annoncer : {@code purged}, à son quota ; {@code idle}, au plafond du monde, parce qu'ils ne servaient plus.
 		 */
-		record Stored(Entry entry, boolean existed, List<String> purged) implements StoreResult {
+		record Stored(Entry entry, boolean existed, List<String> purged, List<String> idle) implements StoreResult {
 		}
 
 		record Refused(Refusal reason) implements StoreResult {
@@ -108,7 +120,7 @@ public final class UploadedBlueprints {
 	public enum Refusal {
 		/** Plus d'octets que {@link Quota#bytesPerPlan} ou que {@link Quota#bytesPerPlayer}. */
 		TOO_BIG,
-		/** Plafond du monde atteint, même après le retrait des plans du joueur. */
+		/** Plafond du monde atteint, même après le retrait des plans du joueur et de ceux qui ne servent plus. */
 		WORLD_FULL,
 		/**
 		 * Quota du propriétaire atteint, dans un dépôt sans éviction ({@link ProtectedBlueprints}) : rien n'est retiré. Le dépôt des
@@ -127,6 +139,8 @@ public final class UploadedBlueprints {
 	private final boolean evictOwnerLru;
 	/** Début des lignes du journal (« Plans reçus », « Plans protégés »). */
 	private final String logLabel;
+	/** Heure du système en millisecondes : seule référence d'une ancienneté ; {@link #clock}, elle, ne donne qu'un ordre. */
+	private final LongSupplier wallClock;
 	private final Map<UUID, Entry> entries = new HashMap<>();
 	/** Plans décodés, du moins au plus récemment lu. */
 	private final Map<UUID, BlueprintData> cache = new LinkedHashMap<>(16, 0.75F, true);
@@ -135,19 +149,27 @@ public final class UploadedBlueprints {
 	private long bytes;
 	private long clock;
 	private boolean truncated;
+	/** Heure de la dernière ligne WARN « dépôt plein » ({@link Long#MIN_VALUE} : aucune), et leur nombre (tests). */
+	private long lastFullWarning = Long.MIN_VALUE;
+	private int fullWarnings;
+	/** Une date de fichier n'a pas pu être écrite : dit une seule fois au journal. */
+	private boolean dateWarned;
 	/** Numéro de la lecture de l'index : les noms lus en arrière-plan pour une lecture remplacée depuis sont ignorés. */
 	private int generation;
 
 	/**
 	 * Dépôt sur {@code root} ; {@code evictOwnerLru} : politique au quota d'un propriétaire (retrait des moins récemment utilisés,
-	 * ou refus {@link Refusal#OWNER_FULL}) ; {@code logLabel} : début des lignes du journal. L'index n'est pas lu : {@link #open}.
+	 * ou refus {@link Refusal#OWNER_FULL}) ; {@code logLabel} : début des lignes du journal ; {@code wallClock} : heure du système.
+	 * L'index n'est pas lu : {@link #open}.
 	 */
-	UploadedBlueprints(@Nullable MinecraftServer server, Path root, Supplier<Quota> limits, boolean evictOwnerLru, String logLabel) {
+	private UploadedBlueprints(@Nullable MinecraftServer server, Path root, Supplier<Quota> limits, boolean evictOwnerLru, String logLabel,
+		LongSupplier wallClock) {
 		this.server = server;
 		this.root = root.toAbsolutePath().normalize();
 		this.limits = limits;
 		this.evictOwnerLru = evictOwnerLru;
 		this.logLabel = logLabel;
+		this.wallClock = wallClock;
 	}
 
 	public static void initialize() {
@@ -187,12 +209,22 @@ public final class UploadedBlueprints {
 
 	/** Comme {@link #open(Path, Supplier)}, avec la politique au quota d'un propriétaire : tests du dépôt sans éviction. */
 	public static UploadedBlueprints open(Path directory, Supplier<Quota> limits, boolean evictOwnerLru) {
-		return open(null, directory, limits, evictOwnerLru, evictOwnerLru ? "Plans reçus" : "Plans protégés");
+		return open(directory, limits, evictOwnerLru, System::currentTimeMillis);
+	}
+
+	/** Comme {@link #open(Path, Supplier, boolean)}, à l'heure {@code wallClock} : tests de l'ancienneté des plans. */
+	static UploadedBlueprints open(Path directory, Supplier<Quota> limits, boolean evictOwnerLru, LongSupplier wallClock) {
+		return open(null, directory, limits, evictOwnerLru, evictOwnerLru ? "Plans reçus" : "Plans protégés", wallClock);
 	}
 
 	/** Dépôt ouvert et son index lu. */
 	static UploadedBlueprints open(@Nullable MinecraftServer server, Path root, Supplier<Quota> limits, boolean evictOwnerLru, String logLabel) {
-		UploadedBlueprints repository = new UploadedBlueprints(server, root, limits, evictOwnerLru, logLabel);
+		return open(server, root, limits, evictOwnerLru, logLabel, System::currentTimeMillis);
+	}
+
+	private static UploadedBlueprints open(@Nullable MinecraftServer server, Path root, Supplier<Quota> limits, boolean evictOwnerLru,
+		String logLabel, LongSupplier wallClock) {
+		UploadedBlueprints repository = new UploadedBlueprints(server, root, limits, evictOwnerLru, logLabel, wallClock);
 		repository.scan();
 		return repository;
 	}
@@ -302,8 +334,8 @@ public final class UploadedBlueprints {
 	}
 
 	/**
-	 * Nom du plan, lu dans son fichier sans décoder ses blocs (seul le champ {@code name} est gardé du NBT parcouru, quota du disque) ;
-	 * null si le fichier est illisible ou n'en a pas.
+	 * Nom du plan, lu dans son fichier sans décoder ses blocs (seul le champ {@code name} est gardé du NBT parcouru, quota du disque),
+	 * filtré comme celui d'un plan relu ({@link BlueprintData#sanitizeName}) ; null si le fichier est illisible ou n'en a pas.
 	 */
 	static @Nullable String readName(Path file) {
 		try {
@@ -312,7 +344,7 @@ public final class UploadedBlueprints {
 			}
 			CollectFields visitor = new CollectFields(new FieldSelector(StringTag.TYPE, "name"));
 			NbtIo.parseCompressed(file, visitor, NbtAccounter.create(BlueprintFiles.READ_QUOTA));
-			return visitor.getResult() instanceof CompoundTag tag ? tag.getString("name").orElse(null) : null;
+			return visitor.getResult() instanceof CompoundTag tag ? tag.getString("name").map(BlueprintData::sanitizeName).orElse(null) : null;
 		} catch (IOException | RuntimeException e) {
 			return null;
 		}
@@ -352,7 +384,7 @@ public final class UploadedBlueprints {
 					truncated = true;
 					return false;
 				}
-				Entry entry = new Entry(id, owner, attributes.size(), attributes.lastModifiedTime().toMillis(), null);
+				Entry entry = new Entry(id, owner, attributes.size(), usedAt(id, attributes.lastModifiedTime().toMillis()), null);
 				entries.put(id, entry);
 				bytes += entry.size();
 				clock = Math.max(clock, entry.lastUsed());
@@ -361,6 +393,21 @@ public final class UploadedBlueprints {
 			SpaceCraft.LOGGER.warn("{} : lecture du dossier {} impossible", logLabel, directory, e);
 		}
 		return true;
+	}
+
+	/**
+	 * Dernier usage d'un plan d'après la date de son fichier. Une date impossible (en avance de plus d'un jour : horloge du serveur un
+	 * temps déréglée ; d'avant l'an 2000 : archive restaurée sans dates) ne dit rien de l'usage : le plan passe pour servi maintenant,
+	 * et sa date est corrigée à la prochaine sauvegarde. Sinon il serait retiré à tort, ou l'horloge des usages, entraînée dans le
+	 * futur, ne donnerait plus jamais d'ancienneté.
+	 */
+	private long usedAt(UUID id, long modified) {
+		long now = wallClock.getAsLong();
+		if (modified >= OLDEST_DATE_MILLIS && modified <= now + DATE_TOLERANCE_MILLIS) {
+			return modified;
+		}
+		unsavedUses.add(id);
+		return now;
 	}
 
 	private void deleteTemporary(Path file) {
@@ -425,9 +472,12 @@ public final class UploadedBlueprints {
 		return root.resolve(owner.toString()).resolve(id + BlueprintFileNames.EXTENSION);
 	}
 
-	/** Horloge des usages : strictement croissante, même dans la même milliseconde ou si l'heure du système recule. */
+	/**
+	 * Horloge des usages : strictement croissante, même dans la même milliseconde ou si l'heure du système recule. Elle peut donc être
+	 * en avance sur l'heure : une ancienneté se mesure contre {@link #wallClock}, jamais contre elle.
+	 */
 	private long nextUse() {
-		clock = Math.max(System.currentTimeMillis(), clock + 1);
+		clock = Math.max(wallClock.getAsLong(), clock + 1);
 		return clock;
 	}
 
@@ -437,9 +487,10 @@ public final class UploadedBlueprints {
 	 * Range le plan {@code data} reçu de {@code owner} ; {@code encoded} : ses octets réencodés ({@link BlueprintFiles#encodeTransfer}),
 	 * écrits tels quels. Déjà présent, son fichier en place et de la bonne taille : seul son dernier usage change ; fichier disparu
 	 * ou modifié à la main : il est oublié (supprimé s'il est là) puis réécrit comme un nouveau plan. Sinon, les plans du joueur les
-	 * moins récemment utilisés qu'il faut retirer pour tenir son quota sont choisis, le plafond du monde est vérifié (refus sans rien
-	 * retirer), le fichier est publié sans écraser, puis les plans choisis sont supprimés et leurs noms renvoyés. Sans éviction
-	 * ({@link #evictsOwnerLru} faux) : au quota du propriétaire, refus {@link Refusal#OWNER_FULL} sans rien retirer.
+	 * moins récemment utilisés qu'il faut retirer pour tenir son quota sont choisis, puis, au plafond du monde, ceux qui ne servent plus
+	 * à personne ({@link #idleToEvict} ; s'ils ne suffisent pas, refus sans rien retirer), le fichier est publié sans écraser, enfin
+	 * les plans choisis sont supprimés et les noms de ceux du joueur renvoyés. Sans éviction ({@link #evictsOwnerLru} faux) : au quota
+	 * du propriétaire, refus {@link Refusal#OWNER_FULL} ; au plafond du monde, refus ; rien n'est jamais retiré.
 	 */
 	public StoreResult store(UUID owner, BlueprintData data, byte[] encoded) {
 		Entry existing = entries.get(data.id());
@@ -447,7 +498,7 @@ public final class UploadedBlueprints {
 			Path file = file(existing.owner(), existing.id());
 			if (intact(file, existing.size())) {
 				Entry used = touch(existing);
-				return new StoreResult.Stored(used.name() != null ? used : remember(used, data.name()), true, List.of());
+				return new StoreResult.Stored(used.name() != null ? used : remember(used, data.name()), true, List.of(), List.of());
 			}
 			SpaceCraft.LOGGER.warn("{} : fichier {} disparu ou modifié, réécrit", logLabel, file);
 			reject(existing);
@@ -479,7 +530,9 @@ public final class UploadedBlueprints {
 		for (Entry entry : purge) {
 			freed += entry.size();
 		}
-		if (entries.size() - purge.size() + 1 > bounds.plansPerWorld() || bytes - freed + size > bounds.bytesPerWorld()) {
+		List<Entry> idle = idleToEvict(purge, entries.size() - purge.size() + 1 - bounds.plansPerWorld(), bytes - freed + size - bounds.bytesPerWorld());
+		if (idle == null) {
+			warnFull(bounds);
 			return new StoreResult.Refused(Refusal.WORLD_FULL);
 		}
 		Path target = file(owner, data.id());
@@ -490,7 +543,9 @@ public final class UploadedBlueprints {
 			SpaceCraft.LOGGER.error("{} : écriture de {} impossible", logLabel, target, e);
 			return new StoreResult.Refused(Refusal.IO_ERROR);
 		}
-		setModified(target, used);
+		if (!setModified(target, used)) {
+			unsavedUses.add(data.id());
+		}
 		Entry entry = new Entry(data.id(), owner, size, used, data.name());
 		entries.put(entry.id(), entry);
 		bytes += size;
@@ -498,7 +553,68 @@ public final class UploadedBlueprints {
 		for (Entry old : purge) {
 			purged.add(evict(old));
 		}
-		return new StoreResult.Stored(entry, false, purged);
+		// Le joueur n'apprend que le retrait de ses propres plans, pas le nom de ceux des autres.
+		List<String> ownIdle = new ArrayList<>();
+		for (Entry old : idle) {
+			String name = evict(old);
+			SpaceCraft.LOGGER.info("{} : plafond du monde atteint, plan {} « {} » de {} retiré, inutilisé depuis {} jours", logLabel, old.id(), name,
+				old.owner(), Duration.ofMillis(wallClock.getAsLong() - old.lastUsed()).toDays());
+			if (old.owner().equals(owner)) {
+				ownIdle.add(name);
+			}
+		}
+		return new StoreResult.Stored(entry, false, purged, ownIdle);
+	}
+
+	/**
+	 * Plans à retirer pour que le dépôt repasse sous son plafond, qu'il dépasse de {@code plans} plans et de {@code octets} octets (au
+	 * plus 0 : pas de dépassement) : les moins récemment utilisés, à qui qu'ils soient, tant qu'ils n'ont pas servi depuis
+	 * {@link BlueprintSettings#uploadIdleDays} jours et autant qu'il en faut, pas plus. Null si cela ne suffit pas, ou si le dépôt ne
+	 * retire jamais rien : l'enregistrement est refusé. {@code purge} : plans déjà choisis au quota du joueur.
+	 */
+	private @Nullable List<Entry> idleToEvict(List<Entry> purge, long plans, long octets) {
+		if (plans <= 0 && octets <= 0) {
+			return List.of();
+		}
+		if (!evictOwnerLru) {
+			return null;
+		}
+		long limit = wallClock.getAsLong() - Duration.ofDays(BlueprintSettings.uploadIdleDays).toMillis();
+		List<Entry> idle = new ArrayList<>();
+		for (Entry entry : entries()) {
+			if (entry.lastUsed() > limit) {
+				// Du moins au plus récemment utilisé : les suivants ont servi plus récemment encore.
+				return null;
+			}
+			if (purge.contains(entry)) {
+				continue;
+			}
+			idle.add(entry);
+			plans--;
+			octets -= entry.size();
+			if (plans <= 0 && octets <= 0) {
+				return idle;
+			}
+		}
+		return null;
+	}
+
+	/** Dépôt des envois plein et aucun plan à retirer : l'admin est prévenu, une fois par heure au plus. */
+	private void warnFull(Quota bounds) {
+		long now = wallClock.getAsLong();
+		if (!evictOwnerLru || lastFullWarning != Long.MIN_VALUE && Math.abs(now - lastFullWarning) < FULL_WARNING_MILLIS) {
+			return;
+		}
+		lastFullWarning = now;
+		fullWarnings++;
+		SpaceCraft.LOGGER.warn("{} : dépôt plein ({} plans sur {}, {} octets sur {}), les envois de plans sont refusés et aucun plan n'est "
+			+ "inutilisé depuis {} jours. Pour faire de la place : /spacecraft blueprint uploads list, puis /spacecraft blueprint uploads "
+			+ "purge <joueur>", logLabel, entries.size(), bounds.plansPerWorld(), bytes, bounds.bytesPerWorld(), BlueprintSettings.uploadIdleDays);
+	}
+
+	/** Lignes WARN « dépôt plein » écrites depuis l'ouverture (tests). */
+	int fullWarnings() {
+		return fullWarnings;
 	}
 
 	/** Le fichier du plan est là, ordinaire, de la taille indexée. */
@@ -547,8 +663,8 @@ public final class UploadedBlueprints {
 	}
 
 	/**
-	 * Retire un plan du dépôt (quota du joueur) ; renvoie son nom, celui de l'index (connu depuis l'enregistrement, la lecture des
-	 * noms à l'ouverture ou un chargement), sinon lu dans le fichier sans décoder ses blocs ({@link #readName}).
+	 * Retire un plan du dépôt (quota du joueur, plafond du monde) ; renvoie son nom, celui de l'index (connu depuis l'enregistrement,
+	 * la lecture des noms à l'ouverture ou un chargement), sinon lu dans le fichier sans décoder ses blocs ({@link #readName}).
 	 */
 	private String evict(Entry entry) {
 		String name = entry.name();
@@ -673,23 +789,29 @@ public final class UploadedBlueprints {
 
 	/**
 	 * Recopie les derniers usages tenus en mémoire dans les dates des fichiers (sauvegarde du monde, arrêt du serveur, relecture de
-	 * l'index) : l'ordre des retraits survit au redémarrage.
+	 * l'index) : l'ordre des retraits et l'ancienneté des plans survivent au redémarrage. Une date qui n'a pas pu être écrite est
+	 * réessayée à la sauvegarde suivante.
 	 */
 	public void saveUses() {
-		for (UUID id : unsavedUses) {
+		unsavedUses.removeIf(id -> {
 			Entry entry = entries.get(id);
-			if (entry != null) {
-				setModified(file(entry.owner(), entry.id()), entry.lastUsed());
-			}
-		}
-		unsavedUses.clear();
+			return entry == null || setModified(file(entry.owner(), entry.id()), entry.lastUsed());
+		});
 	}
 
-	private void setModified(Path file, long millis) {
+	/** Date du fichier écrite ? Faux si elle a été refusée (dit une fois au journal) ; vrai si le fichier n'est plus là. */
+	private boolean setModified(Path file, long millis) {
 		try {
 			Files.setLastModifiedTime(file, FileTime.fromMillis(millis));
+			return true;
+		} catch (NoSuchFileException e) {
+			return true;
 		} catch (IOException e) {
-			SpaceCraft.LOGGER.debug("{} : date de {} non mise à jour", logLabel, file, e);
+			if (!dateWarned) {
+				dateWarned = true;
+				SpaceCraft.LOGGER.warn("{} : date de {} non mise à jour, le plan paraîtra moins récemment utilisé après un redémarrage", logLabel, file, e);
+			}
+			return false;
 		}
 	}
 

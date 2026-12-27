@@ -1,5 +1,6 @@
 package com.spacecraft.test;
 
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.spacecraft.content.block.SEBlock;
 import com.spacecraft.content.block.life.GasTankBlock;
 import com.spacecraft.content.blockentity.BatteryBlockEntity;
@@ -32,11 +33,13 @@ import com.spacecraft.ship.assembly.ShipAssembler;
 import com.spacecraft.ship.assembly.ShipOperationResult;
 import com.spacecraft.ship.control.PilotInput;
 import com.spacecraft.ship.grid.ShipBlockEntityHost;
+import com.spacecraft.ship.storage.ShipBlockStorage;
 import com.spacecraft.survival.SuitService;
 import com.spacecraft.survival.SuitSettings;
 import java.util.List;
 import java.util.Locale;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -53,6 +56,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Quaterniond;
+import org.joml.Vector3d;
 
 /**
  * Gaz (P5, étapes 5 à 8) : réserve d'un réseau de convoyeurs (grilles statiques et vaisseaux), bouteilles, générateur
@@ -666,6 +671,73 @@ public class GasGameTests {
 				helper.assertTrue(pool(helper, hydrogen).available(GasType.OXYGEN) > 1_000.0, "réservoir d'O2 de nouveau dans la réserve");
 			})
 			.thenSucceed();
+	}
+
+	// --- Commande de remplissage --------------------------------------------------------------------
+
+	/** {@code /spacecraft gas fill hydrogen <rayon>} depuis cette position du monde : nombre de réservoirs pleins. */
+	private static int fillAround(GameTestHelper helper, Vec3 center, int radius) {
+		CommandSourceStack source = helper.getLevel().getServer().createCommandSourceStack().withSuppressedOutput().withLevel(helper.getLevel())
+			.withPosition(center);
+		try {
+			return source.getServer().getCommands().getDispatcher().execute("spacecraft gas fill hydrogen " + radius, source);
+		} catch (CommandSyntaxException e) {
+			throw helper.assertionException("commande refusée : " + e.getMessage());
+		}
+	}
+
+	/**
+	 * Au sol : les réservoirs d'hydrogène du rayon sont pleins, même à l'arrêt ; celui d'oxygène, celui en construction et celui
+	 * qui est trop loin gardent leur contenu.
+	 */
+	@GameTest(maxTicks = 40)
+	public void fillCommandFillsTanksAround(GameTestHelper helper) {
+		BlockPos near = new BlockPos(1, 1, 1);
+		BlockPos stopped = new BlockPos(3, 1, 1);
+		BlockPos oxygen = new BlockPos(1, 1, 3);
+		BlockPos unfinished = new BlockPos(3, 1, 3);
+		BlockPos far = new BlockPos(6, 1, 1);
+		helper.setBlock(near, ModBlocks.HYDROGEN_TANK);
+		helper.setBlock(stopped, ModBlocks.HYDROGEN_TANK);
+		helper.setBlock(oxygen, ModBlocks.OXYGEN_TANK);
+		partial(helper, unfinished, ModBlocks.HYDROGEN_TANK, new ConstructionState(8, 440.0F));
+		helper.setBlock(far, ModBlocks.HYDROGEN_TANK);
+		tank(helper, near).setGasAmount(GasType.HYDROGEN, 1_000);
+		tank(helper, stopped).setEnabled(false);
+		helper.runAfterDelay(3, () -> {
+			helper.assertValueEqual(fillAround(helper, Vec3.atCenterOf(helper.absolutePos(near)), 4), 2, "réservoirs remplis");
+			double capacity = tank(helper, near).capacity();
+			helper.assertValueEqual(tank(helper, near).litres(), capacity, "réservoir proche");
+			helper.assertValueEqual(tank(helper, stopped).litres(), capacity, "réservoir à l'arrêt");
+			helper.assertValueEqual(tank(helper, oxygen).litres(), 0.0, "réservoir d'oxygène");
+			helper.assertValueEqual(tank(helper, unfinished).litres(), 0.0, "réservoir en construction");
+			helper.assertValueEqual(tank(helper, far).litres(), 0.0, "réservoir trop loin");
+			helper.succeed();
+		});
+	}
+
+	/** À bord : le réservoir d'un vaisseau tourné de 45° est rempli selon sa vraie position dans le monde. */
+	@GameTest(maxTicks = 40)
+	public void fillCommandReachesShipTanks(GameTestHelper helper) {
+		BlockPos close = new BlockPos(0, 0, 0);
+		BlockPos away = new BlockPos(5, 0, 0);
+		ShipBlockStorage storage = new ShipBlockStorage();
+		for (int x = 0; x <= 5; x++) {
+			storage.setBlockState(new BlockPos(x, 0, 0), ModBlocks.LIGHT_ARMOR_BLOCK.defaultBlockState());
+		}
+		storage.setBlockState(close, ModBlocks.HYDROGEN_TANK.defaultBlockState());
+		storage.setBlockState(away, ModBlocks.HYDROGEN_TANK.defaultBlockState());
+		ShipEntity ship = ShipEntity.create(helper.getLevel(), storage, helper.absolutePos(new BlockPos(1, 3, 3)));
+		ship.setAnchored(true);
+		helper.assertTrue(helper.getLevel().addFreshEntity(ship), "ajout du vaisseau");
+		ship.setPose(new Vector3d(ship.getTransform().position()), new Quaterniond().rotationY(Math.PI / 4.0));
+		helper.runAfterDelay(3, () -> {
+			helper.assertValueEqual(fillAround(helper, ship.getTransform().toWorld(Vec3.atCenterOf(close)), 3), 1, "réservoirs remplis à bord");
+			helper.assertValueEqual(hostedTank(helper, ship, close).litres(), hostedTank(helper, ship, close).capacity(), "réservoir proche");
+			helper.assertValueEqual(hostedTank(helper, ship, away).litres(), 0.0, "réservoir trop loin");
+			ship.discard();
+			helper.succeed();
+		});
 	}
 
 	/** Bloc partiel avec l'état de construction donné (sous son seuil critique). */

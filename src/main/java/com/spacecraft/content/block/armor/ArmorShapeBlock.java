@@ -15,6 +15,7 @@ import com.spacecraft.content.block.armor.shape.ShapeSampling;
 import com.spacecraft.content.block.armor.shape.ShapeVoxels;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.pressure.AirtightBlock;
+import com.spacecraft.pressure.AirtightFace;
 import com.spacecraft.ship.math.AxisRotation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,6 +32,7 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Bloc d'armure de forme (ARMOR_SHAPES_DESIGN §5.2) : pente, coin, coin inversé, demi-bloc, pentes 2×1… en armure légère ou
@@ -210,10 +212,17 @@ public class ArmorShapeBlock extends SEBlock implements AirtightBlock, OrientedB
 		return super.skipRendering(state, adjacent, direction);
 	}
 
-	/** Étanche sur ses faces pleines seulement (« étanche seulement sur ses deux faces arrière », comme dans SE). */
+	/** Faces étanches à elles seules : les faces pleines. */
 	@Override
 	public int airtightFaces(BlockState state) {
 		return ShapeProfiles.fullFaceMask(shape, orientation(state));
+	}
+
+	/** Partie pleine exacte des autres faces (flanc d'une pente, tranche d'un demi-bloc) : elle ferme avec ce qui la complète. */
+	@Override
+	public @Nullable AirtightFace partialFace(BlockState state, Direction direction) {
+		int profile = ShapeProfiles.profile(shape, orientation(state), direction);
+		return profile == ShapeProfiles.NONE || profile == ShapeProfiles.FULL ? null : AirtightFace.of(ShapeProfiles.polygon(profile));
 	}
 
 	/** Profil exact de la face {@code direction} d'un état de forme, ou {@link ShapeProfiles#NONE} pour un autre bloc. */

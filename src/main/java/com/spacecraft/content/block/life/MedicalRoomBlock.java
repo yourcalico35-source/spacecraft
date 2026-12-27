@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Salle médicale (P5_DESIGN §8.1) : soin et recharge de la combinaison tant que son menu est ouvert, point de
@@ -61,6 +62,15 @@ public class MedicalRoomBlock extends SEEntityBlock implements ConveyorConnectab
 
 	@Override
 	public InteractionResult useInGrid(GridContext context, BlockState state, BlockPos gridPos, Player player, BlockHitResult hitResult) {
+		InteractionResult result = useStation(context, state, gridPos, player);
+		return result != null ? result : super.useInGrid(context, state, gridPos, player, hitResult);
+	}
+
+	/**
+	 * Clic propre à la salle médicale, à l'une ou l'autre taille ({@code gridPos} porte la block entity) : bouteille en main ; null
+	 * pour laisser le clic commun ouvrir le menu.
+	 */
+	static @Nullable InteractionResult useStation(GridContext context, BlockState state, BlockPos gridPos, Player player) {
 		if (openConfigOnSneak(context, gridPos, player)) {
 			return InteractionResult.SUCCESS;
 		}
@@ -76,13 +86,14 @@ public class MedicalRoomBlock extends SEEntityBlock implements ConveyorConnectab
 				return InteractionResult.SUCCESS;
 			}
 			ConveyorNetwork network = context.grid().conveyorNetwork(gridPos);
-			if (network != null) {
-				GasBottleItem.fillFrom(held, network.gas(), player);
+			if (network != null && context.getBlockEntity(gridPos) instanceof MedicalRoomBlockEntity station) {
+				// Au nom de la station, comme un tirage d'objets : jamais le gaz d'un non-allié relié au même réseau.
+				GasBottleItem.fillFrom(held, network.gasFor(station), player);
 			}
 			player.sendOverlayMessage(Component.translatable("message.spacecraft.gas_bottle.filled",
 				Component.translatable("gas.spacecraft." + bottle.gas().id()), GasFormat.litresOf(GasBottleItem.litres(held), GasBottleItem.capacity())));
 			return InteractionResult.SUCCESS;
 		}
-		return super.useInGrid(context, state, gridPos, player, hitResult);
+		return null;
 	}
 }

@@ -18,6 +18,7 @@ import com.spacecraft.ship.wheel.WheelService;
 import com.spacecraft.ship.wheel.WheelSize;
 import com.spacecraft.space.gravity.ArtificialGravityIndex;
 import com.spacecraft.space.gravity.GravityFieldSpec;
+import com.spacecraft.space.gravity.GravityPull;
 import com.spacecraft.test.WheelGameTests.Script;
 import com.spacecraft.test.WheelVehicles.Lane;
 import com.spacecraft.test.WheelVehicles.Plan;
@@ -348,6 +349,71 @@ public class VehicleGravityGameTests {
 					}
 					s.check(s.tick < 400, "les deux s'endorment : vaisseau %s à %.4f m/s, rover %s à %.4f m/s", carrier[0].getMotionState(),
 						carrier[0].getVelocity().length(), rover[0].ship().getMotionState(), rover[0].ship().getVelocity().length());
+				}
+				default -> {
+				}
+			}
+		});
+	}
+
+	/**
+	 * Sol plat, champ d'un vaisseau incliné de 20° vers le nord : le rover y ressent une pente. Arrêté, il tient et s'endort ; au frein à main,
+	 * il est garé et ne bouge plus ; tout relâché, il descend vers le nord. Le client prédit la même attraction. Incliné de même, un
+	 * générateur de station ne donne que sa part vers le bas.
+	 */
+	@GameTest(environment = STATION, maxTicks = 700)
+	public void aTiltedFieldIsASlope(GameTestHelper helper) {
+		Vehicle[] rover = new Vehicle[1];
+		Vector3d[] mark = new Vector3d[1];
+		Vector3d expected = new Vector3d(0.0, -G * Math.cos(Math.toRadians(20.0)), -G * Math.sin(Math.toRadians(20.0)));
+		new Script(helper, Lane.of(helper, 44, 8, 40), s -> {
+			switch (s.phase) {
+				case 0 -> {
+					Plan plan = WheelVehicles.rover(RoverOptions.PLAIN);
+					rover[0] = s.lane.spawn(plan, 0.0, 6.0, plan.restClearance());
+					GravityPull pull = GravityPull.of(Direction.DOWN, Direction.NORTH, 20, 0);
+					ShipEntity ship = rover[0].ship();
+					BlockPos station = new BlockPos(s.lane.x0(), s.lane.floorY() + 5, s.lane.worldZ(8));
+					ArtificialGravityIndex.put(s.lane.level(), station, new GravityFieldSpec(station, pull, 10, 10, 10, 1.0F, true));
+					Vector3d felt = VehicleGravity.predicted(s.lane.level(), ship, true).at(ship.getX(), ship.getY(), ship.getZ(), new Vector3d());
+					ArtificialGravityIndex.remove(s.lane.level(), station);
+					s.check(felt.distance(0.0, expected.y, 0.0) < 1.0e-9, "générateur de station incliné : vers le bas seulement, %s", felt);
+					ShipEntity source = ship(s.lane, box(new BlockPos(1, 1, 1), ModBlocks.LIGHT_ARMOR_BLOCK), s.lane.x0(), s.lane.floorY() + 14, s.lane.worldZ(20));
+					source.gravityFields().put(BlockPos.ZERO, new GravityFieldSpec(BlockPos.ZERO, pull, 10, 20, 30, 1.0F, true));
+					s.next();
+				}
+				case 1 -> {
+					ShipEntity ship = rover[0].ship();
+					if (s.tick == 5) {
+						s.check(ship.vehicleGravity().field().distance(expected) < 1.0e-9, "attiré de biais : %s", ship.vehicleGravity().field());
+						Vector3d predicted = VehicleGravity.predicted(s.lane.level(), ship, true).at(ship.getX(), ship.getY(), ship.getZ(), new Vector3d());
+						s.check(predicted.distance(expected) < 1.0e-9, "prédiction du client : %s", predicted);
+					}
+					if (s.tick > 20 && ship.isAsleep()) {
+						WheelService.toggleHandbrake(ship);
+						mark[0] = position(ship);
+						s.next();
+					}
+					s.check(s.tick < 200, "arrêté et endormi sur la pente ressentie : %.3f m/s", rover[0].horizontalSpeed());
+				}
+				case 2 -> {
+					s.check(position(rover[0].ship()).distance(mark[0]) < 0.01, "le frein à main tient (tick %d) : %.4f bloc", s.tick,
+						position(rover[0].ship()).distance(mark[0]));
+					s.check(s.tick < 20 || rover[0].ship().isParked(), "garé au frein à main");
+					if (s.tick == 100) {
+						WheelService.toggleHandbrake(rover[0].ship());
+						rover[0].ship().control().setDampeners(false);
+						rover[0].ship().wakeUp();
+						mark[0] = position(rover[0].ship());
+						s.next();
+					}
+				}
+				case 3 -> {
+					if (s.tick == 60) {
+						Vector3d moved = position(rover[0].ship()).sub(mark[0]);
+						s.check(moved.z < -0.5 && Math.abs(moved.x) < 0.2 && Math.abs(moved.y) < 0.2, "freins relâchés, il descend vers le nord : %s", moved);
+						s.succeed();
+					}
 				}
 				default -> {
 				}

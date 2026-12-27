@@ -64,7 +64,7 @@ public final class ShipOccupancy {
 	public static AABB localBox(ShipEntity ship, Player player) {
 		ShipAttachment attachment = ShipAttachable.of(player);
 		if (attachment != null && attachment.shipId == ship.getId()) {
-			return AttachFrames.localBox(player, attachment.feet);
+			return AttachFrames.localBox(player, attachment.actualFeet());
 		}
 		AABB world = player.getBoundingBox();
 		double minX = Double.POSITIVE_INFINITY;

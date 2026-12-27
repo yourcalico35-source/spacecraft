@@ -133,6 +133,27 @@ class CarriedItemMotionTest {
 		}
 	}
 
+	/** Dans le champ d'un vaisseau, l'objet tient jusqu'à 45°, puis glisse sans quitter le pont. */
+	@Test
+	void fieldGripHoldsUpTo45Degrees() {
+		ShipBlockStorage storage = floor(Blocks.STONE.defaultBlockState());
+		for (double degrees : new double[] {30.0, 45.0, 50.0, 60.0}) {
+			ShipAttachment state = item(0.5, FLOOR_TOP, 0.5);
+			state.onGround = true;
+			CarriedItemMotion.Params params = new CarriedItemMotion.Params(0.25F, 0.25F, tilted(degrees), AttachSettings.grip(1.0));
+			for (int tick = 0; tick < 40; tick++) {
+				CarriedItemMotion.step(storage, state, params);
+			}
+			if (degrees <= 45.0) {
+				assertEquals(0.5, state.feet.z, 1.0e-12, "immobile sur " + degrees + "°");
+			} else {
+				assertTrue(state.feet.z > 1.0, "glisse sur " + degrees + "° : " + state.feet.z);
+			}
+			assertTrue(state.onGround);
+		}
+		assertEquals(AttachSettings.stiction, AttachSettings.grip(0.0), 0.0, "champ annulé par la gravité naturelle : adhérence habituelle");
+	}
+
 	@Test
 	void slimeBouncesAndStoneStops() {
 		// Chute de 3 blocs : sur la pierre, arrêt net ; sur le slime, rebond à 0,8 de la vitesse d'arrivée (non-vivant).

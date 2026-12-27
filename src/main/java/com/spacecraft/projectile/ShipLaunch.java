@@ -132,14 +132,14 @@ public final class ShipLaunch {
 
 	/**
 	 * Centre de la boîte du tireur dans le repère du vaisseau (contre-revue, I-a) : pour une entité attachée, celui de sa boîte locale
-	 * (pieds de l'attache plus la demi-hauteur, le long du haut local) ; sinon (assise, ou sur une monture embarquée), le centre de sa
+	 * (pieds de son dernier placement plus la demi-hauteur, le long du haut local) ; sinon (assise, ou sur une monture embarquée), le centre de sa
 	 * boîte du monde ramené dans ce repère. Pas le point de départ du projectile : l'œil moins 0,1 bloc vers le bas du monde sort de la
 	 * boîte du tireur sur un vaisseau penché, et la boîte réduite centrée là entrait dans la paroi contre laquelle il se tenait.
 	 */
 	static Vec3 launchCenter(Entity source, ShipTransform pose) {
 		ShipAttachment attachment = ShipAttachable.of(source);
 		if (attachment != null && attachment.shipId >= 0) {
-			return AttachFrames.localBox(source, attachment.feet).getCenter();
+			return AttachFrames.localBox(source, attachment.placedFeet()).getCenter();
 		}
 		return pose.toLocal(source.getBoundingBox().getCenter());
 	}

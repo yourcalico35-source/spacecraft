@@ -85,6 +85,12 @@ final class CrushArchive {
 		SAVED.put(player, new Saved(level, tick, List.copyOf(entries)));
 	}
 
+	/** Le joueur parti était-il écrasé par un vaisseau arrivé sur lui, mémoire pas encore rendue ? */
+	static boolean arrived(UUID player) {
+		Saved saved = SAVED.get(player);
+		return saved != null && saved.entries().stream().anyMatch(entry -> entry.memory().kind() == HullPath.Crush.ARRIVED);
+	}
+
 	/**
 	 * Mémoires gardées pour ce joueur rendues à sa vue {@code view} (une mémoire déjà tenue pour le vaisseau l'emporte) ; vrai s'il en
 	 * reste à rendre plus tard (vaisseau pas encore chargé). Expirées ou d'un autre niveau : oubliées. L'entrée n'est réécrite que si

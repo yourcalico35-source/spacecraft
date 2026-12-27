@@ -9,9 +9,13 @@ plusieurs axes, crédit).
 
 Usage : python -I tools/test_blockbench_maquette.py
 """
+import contextlib
 import copy
+import io
+import json
 import os
 import sys
+import tempfile
 import unittest
 
 sys.dont_write_bytecode = True
@@ -323,6 +327,101 @@ class RoundTripTest(unittest.TestCase):
         text = bm.dumps_maquette(bm.from_java(export, project))
         self.assertIn('"from": [0, 0, 0]', text)
         self.assertIn('"north": {"texture": "#shell", "uv": "proj"}', text)
+
+    def test_mobile_pieces_are_whole_models(self):
+        source = maquette([
+            {"name": "lacet, bras", "from": [20, 14, 20], "to": [24, 20, 24], "faces": faces("#se_dark")},
+            {"name": "tangage, canon", "from": [22, 36, 1], "to": [26, 40, 20], "rotation": {"origin": [24, 38, 24], "axis": "x", "angle": 22.5},
+             "faces": {"north": {"uv": [0, 0, 4, 4], "texture": "#barrel"}}}], size=(3, 3, 3), particle="se_plate")
+        prefixes = {"yaw": "lacet", "pitch": "tangage"}
+        pieces = bm.mobile_pieces(source, prefixes)
+        # Uv projetées : coupées au joint comme par split, sans les faces de coupe.
+        yaw = pieces["yaw"]["elements"]
+        self.assertEqual([([4, -2, 4], [8, 0, 8]), ([4, 0, 4], [8, 4, 8])], [(el["from"], el["to"]) for el in yaw])
+        self.assertEqual([5, 5], [len(el["faces"]) for el in yaw])
+        self.assertEqual([8, 0, 12, 2], yaw[0]["faces"]["north"]["uv"])
+        # Uv explicites : élément entier, dans le repère de la case centrale.
+        barrel, = pieces["pitch"]["elements"]
+        self.assertEqual(([6, 20, -15], [10, 24, 4], [8, 22, 8]), (barrel["from"], barrel["to"], barrel["rotation"]["origin"]))
+        self.assertEqual({"particle": "#se_plate"}, pieces["pitch"]["textures"])
+        with self.assertRaises(ValueError):
+            bm.mobile_pieces(maquette([{"name": "socle", "from": [0, 0, 0], "to": [4, 4, 4], "faces": faces("#a")}], size=(3, 3, 3)), prefixes)
+        with self.assertRaises(ValueError):
+            bm.mobile_pieces(maquette(source["elements"]), prefixes)
+
+    def test_successor_maquette_takes_the_sized_identifier(self):
+        # --as : même maquette, à l'identifiant du successeur ; un identifiant d'une autre taille est refusé, rien n'est écrit.
+        m = maquette([{"name": "c", "from": [0, 0, 0], "to": [2, 2, 2], "faces": faces("#shell")}])
+        export, project = fake_blockbench(bm.to_java(m))
+        name = "%s_%dx%dx%d" % ((m["block"],) + tuple(m["size"]))
+        self.assertEqual(name, bm.successor_id(m))
+        with tempfile.TemporaryDirectory() as folder:
+            paths = {key: os.path.join(folder, key + ".json") for key in ("export", "project", "out", "refused")}
+            for key, data in (("export", export), ("project", project)):
+                with open(paths[key], "w", encoding="utf-8") as fh:
+                    json.dump(data, fh)
+            command = ["maquette", m["block"], "--export", paths["export"], "--bbmodel", paths["project"]]
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(0, bm.main(command + ["--as", name, "--out", paths["out"]]))
+                self.assertEqual(2, bm.main(command + ["--as", m["block"] + "_9x9x9", "--out", paths["refused"]]))
+            self.assertFalse(os.path.exists(paths["refused"]))
+            with open(paths["out"], encoding="utf-8") as fh:
+                written = json.load(fh)
+        self.assertEqual(name, written.pop("block"))
+        expected = bm.from_java(export, project)
+        expected.pop("block")
+        self.assertEqual(expected, written)
+
+
+class ProjectTest(unittest.TestCase):
+    """Projet .bbmodel et export écrits depuis une maquette, sans Blockbench."""
+    ELEMENTS = [{"name": "caisson", "from": [2, 0, 1], "to": [9, 7, 30], "faces": faces("#se_plate")},
+                {"name": "bras", "from": [3, 5, 4], "to": [10.5, 8, 9], "rotation": {"origin": [7, 7, 5], "axis": "z", "angle": 67.5},
+                 "faces": faces("#shell", north={"uv": [1, 2, 8.5, 5], "texture": "#shell", "rotation": 90})},
+                {"name": "lampe", "from": [3, 3, 3], "to": [4, 4, 4], "rotation": {"origin": [3, 3, 3], "axis": "x", "angle": 12},
+                 "shade": False, "light_emission": 13, "when": [True],
+                 "faces": {"up": {"uv": [0, 0, 1, 1], "texture": "#glow", "tintindex": 9}}}]
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.png("se_plate", 1), self.png("bloc_shell", 2), self.png("bloc_glow", 3)
+
+    def png(self, name, size):
+        """En-tête d'un PNG : seules ses dimensions sont lues."""
+        with open(os.path.join(self.folder.name, name + ".png"), "wb") as fh:
+            fh.write(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + size.to_bytes(4, "big") * 2)
+
+    def test_same_export_as_blockbench(self):
+        m = maquette(self.ELEMENTS, ambientocclusion=False, state={"property": "active", "values": [False, True], "item": True})
+        project, export = bm.to_project(m, textures=self.folder.name)
+        expected, _ = fake_blockbench(bm.to_java(m))
+        self.assertEqual(expected, export)
+        self.assertEqual(9, project["elements"][2]["faces"]["up"]["tint"])
+        self.assertEqual([0, 0, 67.5], project["elements"][1]["rotation"])
+        self.assertIs(False, project["ambientocclusion"])
+        diffs, templates = bm.compare(m, bm.from_java(export, project))
+        self.assertEqual([], templates, diffs)
+
+    def test_large_block_fits_the_workspace_without_losing_a_position(self):
+        # 4 cases : échelle 2, l'espace de travail s'arrête à 32 px ; une cote de quatre décimales survit à l'aller-retour.
+        cube = {"name": "c", "from": [0.0005, 1, 40.3333], "to": [6.2217, 5, 63.9999], "faces": faces("#shell", ("up",), up={"uv": [0, 0, 6, 8],
+                                                                                                                             "texture": "#shell"})}
+        m = maquette([cube], size=(1, 1, 4))
+        project, export = bm.to_project(m, textures=self.folder.name)
+        self.assertEqual({"scale": 2, "offset": [0, 0, 0]}, export["blockbench"])
+        self.assertLessEqual(max(export["elements"][0]["to"]), 32)
+        back = bm.from_java(export, project)["elements"][0]
+        self.assertEqual((cube["from"], cube["to"]), (back["from"], back["to"]))
+        self.assertEqual((1.0, (0.0, 0.0, 16.0)), bm.workspace(maquette([cube], size=(1, 2, 3))))
+
+    def test_textures_are_embedded_and_reloaded(self):
+        project, _ = bm.to_project(maquette(self.ELEMENTS), textures=self.folder.name)
+        self.assertEqual([("se_plate.png", 1), ("bloc_shell.png", 2), ("bloc_glow.png", 3)], [(t["name"], t["width"]) for t in project["textures"]])
+        self.assertEqual([], bm.reload_textures(project, self.folder.name))
+        self.png("bloc_shell", 32)
+        self.assertEqual(["bloc_shell.png"], bm.reload_textures(project, self.folder.name))
+        self.assertEqual(32, project["textures"][1]["width"])
 
 
 if __name__ == "__main__":

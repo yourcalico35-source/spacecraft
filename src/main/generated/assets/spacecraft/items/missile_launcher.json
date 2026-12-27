@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/missile_launcher"
+    "model": "spacecraft:block/missile_launcher_1x1x2_item"
   }
 }

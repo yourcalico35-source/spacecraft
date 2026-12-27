@@ -16,7 +16,7 @@ Tous les visuels sont originaux (aucun asset copié). Identifiants : docs/CONTEN
 Usage    : python tools/gen_textures.py   (fonctionne depuis n'importe quel dossier)
 Sorties  : src/main/resources/assets/spacecraft/textures/{block,item}/*.png
            src/main/resources/assets/spacecraft/textures/environment/*.png (ciel de l'espace :
-           Soleil, halo, atmosphère, nuages et Terre de repli ; dégradés lisses, plus grands)
+           atmosphère, nuages et Terre de repli ; dégradés lisses, plus grands)
            docs/textures_preview.png (planche x6 pour relecture visuelle)
            src/main/resources/assets/spacecraft/textures/particle/*.png (8x8, blanches à alpha : la couleur vient de la
            particule ; effets de poussée, THRUSTER_EFFECTS_DESIGN §4.3) ; seules : python tools/gen_textures.py --particles
@@ -84,6 +84,12 @@ SCREEN = rgba(25, 80, 120)
 SCREEN_L = rgba(84, 184, 226)
 SCREEN_G = rgba(178, 240, 255)
 
+# Tôle claire et hublots bleu nuit des blocs repeints (art_common.LI_*, art_portes.NUIT_*), pour les icônes de portes.
+HULL_W = rgba(234, 235, 230)
+HULL = rgba(214, 216, 212)
+HULL_D = rgba(152, 156, 158)
+NIGHT = rgba(22, 42, 74)
+NIGHT_L = rgba(128, 172, 208)
 # Verre translucide (window_block) ; hublots opaques teintés des anciennes textures 16 × 16 (portes coulissantes, porte de hangar). Le vitrage translucide
 # du cockpit (GUIDE_STYLE §6.5) est peint par tools/block_art.py, mêmes CANOPY_*.
 GLASS = rgba(98, 206, 226, 104)
@@ -863,20 +869,6 @@ def large_cargo_top(t, rng):
     corner_brackets(t)
 
 
-def conveyor_tube(t, rng):
-    """Tube : enveloppe acier, bouche centrale cerclée d'ambre, rouleaux."""
-    rect(t, 0, 0, 15, 15, STEEL_2)
-    box(t, 0, 0, 15, 15, STEEL_0)
-    bevel(t, 1, 1, 14, 14, STEEL_4, STEEL_1)
-    panel(t, 4, 4, 11, 11, AMBER, AMBER_L, AMBER_D)
-    inset(t, 5, 5, 10, 10, STEEL_0, INK, STEEL_2)
-    for y in (6, 8):
-        hline(t, 6, 9, y, STEEL_2)
-        t.set(6, y, STEEL_3)
-    for x, y in ((2, 2), (12, 2), (2, 12), (12, 12)):
-        rivet(t, x, y, STEEL_5, STEEL_1)
-
-
 def conveyor_junction(t, rng):
     """Jonction : châssis machine, grande bouche ambre, moyeu de tri."""
     machine_frame(t)
@@ -1084,295 +1076,42 @@ def air_vent_front(t, rng):
     t.set(12, 3, OXY_L)
 
 
-def sliding_door_front(t, rng):
-    """Deux vantaux biseautés, hublots, rayures de danger, voyants d'ouverture."""
-    rect(t, 0, 0, 15, 15, STEEL_3)
-    box(t, 0, 0, 15, 15, STEEL_0)
-    bevel(t, 1, 1, 7, 14, STEEL_5, STEEL_1)
-    bevel(t, 8, 1, 14, 14, STEEL_5, STEEL_1)
-    for x0 in (4, 10):
-        rect(t, x0, 3, x0 + 1, 6, CANOPY_D)
-        t.set(x0, 3, CANOPY_L)
-        t.set(x0 + 1, 6, CANOPY)
-    hazard(t, 2, 10, 6, 11)
-    hazard(t, 9, 10, 13, 11, flip=True)
-    t.set(6, 8, LED_GREEN)
-    t.set(9, 8, LED_GREEN)
-
-
-def sliding_door_side(t, rng):
-    """Chant de l'encadrement : rails et fente de coulissement."""
-    rect(t, 0, 0, 15, 15, STEEL_2)
-    box(t, 0, 0, 15, 15, STEEL_0)
-    bevel(t, 1, 1, 14, 14, STEEL_4, STEEL_1)
-    vline(t, 7, 1, 14, INK)
-    vline(t, 8, 1, 14, STEEL_0)
-    vline(t, 6, 1, 14, STEEL_4)
-    vline(t, 9, 1, 14, STEEL_4)
-    hazard(t, 2, 2, 5, 3)
-    hazard(t, 10, 12, 13, 13)
-
-
-def sliding_door_top(t, rng):
-    """Dessus : rail horizontal à galets."""
-    rect(t, 0, 0, 15, 15, STEEL_2)
-    box(t, 0, 0, 15, 15, STEEL_0)
-    bevel(t, 1, 1, 14, 14, STEEL_4, STEEL_1)
-    hline(t, 1, 14, 7, INK)
-    hline(t, 1, 14, 8, STEEL_0)
-    for x in (3, 7, 11):
-        t.set(x, 7, STEEL_4)
-    for x, y in ((3, 3), (12, 3), (3, 11), (12, 11)):
-        rivet(t, x, y, STEEL_5, STEEL_1)
-
-
-class HalfView:
-    """Moitié d'une toile 16x32 (porte de 2 blocs, P7_DESIGN §9.6) : y de 0 à 31, seules les lignes de la moitié choisie
-    (0-15 pour le haut, 16-31 pour le bas) sont écrites dans la texture 16x16 ; le dessin franchit la jonction sans couture."""
-    __slots__ = ("t", "offset")
-
-    def __init__(self, t, half):
-        self.t = t
-        self.offset = 0 if half == "upper" else SIZE
-
-    def get(self, x, y):
-        return self.t.get(x, y - self.offset) if self.offset <= y < self.offset + SIZE else CLEAR
-
-    def set(self, x, y, c):
-        if self.offset <= y < self.offset + SIZE:
-            self.t.set(x, y - self.offset, c)
-
-
-def tall_sliding_door_front(c):
-    """Panneau de la porte de 2 blocs (16x32) : deux vantaux biseautés sur toute la hauteur, longs hublots en haut, voyants
-    à hauteur de main, rainure et rayures de danger en bas ; encadrement continu, aucune ligne à la jonction des blocs."""
-    tall = 2 * SIZE - 1
-    rect(c, 0, 0, 15, tall, STEEL_3)
-    box(c, 0, 0, 15, tall, STEEL_0)
-    bevel(c, 1, 1, 7, tall - 1, STEEL_5, STEEL_1)
-    bevel(c, 8, 1, 14, tall - 1, STEEL_5, STEEL_1)
-    for x0 in (4, 10):
-        # Hublot étroit et haut, reflet en haut, lèvre en bas.
-        rect(c, x0, 4, x0 + 1, 12, CANOPY_D)
-        vline(c, x0, 4, 7, CANOPY)
-        c.set(x0, 4, CANOPY_L)
-        c.set(x0 + 1, 12, CANOPY)
-        hline(c, x0, x0 + 1, 13, STEEL_1)
-    # Voyants d'ouverture près du joint des vantaux, à hauteur de main (haut du bloc du bas).
-    c.set(6, 18, LED_GREEN)
-    c.set(9, 18, LED_GREEN)
-    c.set(6, 19, LED_GREEN_D)
-    c.set(9, 19, LED_GREEN_D)
-    # Rainure de renfort, puis plinthe à rayures de danger.
-    hline(c, 2, 6, 22, STEEL_1)
-    hline(c, 9, 13, 22, STEEL_1)
-    hline(c, 2, 6, 23, STEEL_4)
-    hline(c, 9, 13, 23, STEEL_4)
-    hazard(c, 2, 26, 6, 27)
-    hazard(c, 9, 26, 13, 27, flip=True)
-
-
-def sliding_door_front_tall(t, rng, half):
-    tall_sliding_door_front(HalfView(t, half))
-
-
-def tall_sliding_door_side(c):
-    """Chant de la porte de 2 blocs (16x32) : rails et fente de coulissement continus, repères de danger aux deux bouts."""
-    tall = 2 * SIZE - 1
-    rect(c, 0, 0, 15, tall, STEEL_2)
-    box(c, 0, 0, 15, tall, STEEL_0)
-    bevel(c, 1, 1, 14, tall - 1, STEEL_4, STEEL_1)
-    vline(c, 7, 1, tall - 1, INK)
-    vline(c, 8, 1, tall - 1, STEEL_0)
-    vline(c, 6, 1, tall - 1, STEEL_4)
-    vline(c, 9, 1, tall - 1, STEEL_4)
-    hazard(c, 2, 2, 5, 3)
-    hazard(c, 10, tall - 3, 13, tall - 2)
-
-
-def sliding_door_side_tall(t, rng, half):
-    tall_sliding_door_side(HalfView(t, half))
-
-
 def sliding_door_item(t, rng):
-    """Icône de la porte de 2 blocs entière : encadrement, deux vantaux, hublots, voyants, plinthe rayée."""
-    rect(t, 3, 0, 12, 15, STEEL_3)
-    box(t, 3, 0, 12, 15, STEEL_0)
-    bevel(t, 4, 1, 7, 14, STEEL_5, STEEL_1)
-    bevel(t, 8, 1, 11, 14, STEEL_5, STEEL_1)
+    """Icône de la porte de 2 blocs entière, au style de tools/art_portes.py : cadre sombre, deux vantaux de tôle claire, hublots bleu
+    nuit, poignées à voyant vert, bas rayé."""
+    rect(t, 3, 0, 12, 15, STEEL_1)
+    box(t, 3, 0, 12, 15, INK)
+    bevel(t, 4, 1, 7, 14, HULL_W, HULL_D)
+    bevel(t, 8, 1, 11, 14, HULL_W, HULL_D)
+    rect(t, 5, 2, 6, 12, HULL)
+    rect(t, 9, 2, 10, 12, HULL)
     for x in (5, 10):
-        vline(t, x, 2, 6, CANOPY_D)
-        t.set(x, 2, CANOPY_L)
-    t.set(6, 8, LED_GREEN)
-    t.set(9, 8, LED_GREEN)
+        vline(t, x, 3, 6, NIGHT)
+        t.set(x, 3, NIGHT_L)
+    for x in (6, 9):
+        t.set(x, 8, LED_GREEN)
+        t.set(x, 9, STEEL_1)
     hazard(t, 5, 11, 6, 12)
     hazard(t, 9, 11, 10, 12, flip=True)
 
 
-def hangar_door_front(t, rng):
-    """Rideau à lames horizontales (porte de hangar) : lames biseautées, fentes sombres, bord inférieur rayé, voyant."""
-    rect(t, 0, 0, 15, 15, STEEL_3)
-    for y0 in range(0, 13, 3):
-        hline(t, 0, 15, y0, STEEL_5)
-        hline(t, 0, 15, y0 + 1, STEEL_3)
-        hline(t, 0, 15, y0 + 2, STEEL_1)
-    for y0 in range(2, 13, 3):
-        t.set(3, y0, INK)
-        t.set(12, y0, INK)
-    hazard(t, 0, 14, 15, 15)
-    vline(t, 0, 0, 13, STEEL_2)
-    vline(t, 15, 0, 13, STEEL_0)
-    t.set(8, 7, LED_AMBER)
-
-
-def hangar_door_side(t, rng):
-    """Chant du rideau : tranche des lames dans le rail latéral."""
-    rect(t, 0, 0, 15, 15, STEEL_2)
-    for y0 in range(0, 13, 3):
-        hline(t, 1, 14, y0, STEEL_4)
-        hline(t, 1, 14, y0 + 2, STEEL_0)
-    vline(t, 6, 0, 15, INK)
-    vline(t, 9, 0, 15, INK)
-    hazard(t, 0, 14, 15, 15)
-
-
-def hangar_door_top(t, rng):
-    """Dessus et dessous du rideau : lame de bout avec joint d'étanchéité."""
-    rect(t, 0, 0, 15, 15, STEEL_2)
-    box(t, 0, 0, 15, 15, STEEL_0)
-    bevel(t, 1, 1, 14, 14, STEEL_4, STEEL_1)
-    hline(t, 1, 14, 7, INK)
-    hline(t, 1, 14, 8, INK)
-    for x in (2, 6, 10, 13):
-        t.set(x, 7, STEEL_1)
-
-
-def hangar_door_housing(t, rng):
-    """Caisson d'enroulement : tôle rivetée, fente du rideau, feu de manœuvre."""
-    rect(t, 0, 0, 15, 15, STEEL_2)
-    box(t, 0, 0, 15, 15, STEEL_0)
-    bevel(t, 1, 1, 14, 14, STEEL_4, STEEL_1)
-    hline(t, 1, 14, 12, INK)
-    hline(t, 1, 14, 13, STEEL_0)
-    hazard(t, 2, 3, 6, 4)
-    hazard(t, 9, 3, 13, 4, flip=True)
-    for x, y in ((2, 7), (13, 7)):
-        rivet(t, x, y, STEEL_5, STEEL_0)
-    t.set(7, 8, LED_AMBER)
-    t.set(8, 8, LED_RED)
-
-
-def hangar_shutter_front(t, rng):
-    """Caisson de la porte de hangar, faces de la normale : carter riveté de l'enrouleur, bande à rayures de danger au-dessus
-    de la fente de sortie (bas de la texture = côté du rideau), feu de manœuvre ambre."""
-    rect(t, 0, 0, 15, 15, STEEL_2)
-    box(t, 0, 0, 15, 15, STEEL_0)
-    bevel(t, 1, 1, 14, 14, STEEL_4, STEEL_1)
-    # Carter de l'enrouleur : tôle bombée, joint central.
-    panel(t, 2, 2, 13, 9, STEEL_3, STEEL_5, STEEL_1)
-    hline(t, 3, 12, 5, STEEL_4)
-    hline(t, 3, 12, 6, STEEL_2)
-    for x, y in ((3, 3), (12, 3), (3, 8), (12, 8)):
-        rivet(t, x, y, STEEL_5, STEEL_1)
-    t.set(7, 3, LED_AMBER)
-    t.set(8, 3, AMBER_D)
-    # Bande de danger, puis lèvre de la fente.
-    hazard(t, 1, 11, 14, 13)
-    hline(t, 1, 14, 10, STEEL_0)
-    hline(t, 1, 14, 14, INK)
-
-
-def hangar_shutter_side(t, rng):
-    """Caisson, faces de la largeur : flasque du moteur d'enroulement (moyeu boulonné), repères de danger aux coins bas."""
-    rect(t, 0, 0, 15, 15, STEEL_2)
-    box(t, 0, 0, 15, 15, STEEL_0)
-    bevel(t, 1, 1, 14, 14, STEEL_4, STEEL_1)
-    lit_ring(t, 7.5, 6.5, 2.2, 4.6, STEEL_5, STEEL_3, STEEL_1)
-    shaded_disc(t, 7.5, 6.5, 2.0, STEEL_4, STEEL_2, STEEL_0)
-    t.set(7, 6, INK)
-    t.set(8, 7, INK)
-    for x, y in ((2, 2), (12, 2)):
-        bolt(t, x, y)
-    hazard(t, 1, 12, 4, 13)
-    hazard(t, 11, 12, 14, 13, flip=True)
-    hline(t, 1, 14, 14, INK)
-
-
-def hangar_shutter_top(t, rng):
-    """Caisson, face du support : platine de fixation boulonnée, nervures."""
-    rect(t, 0, 0, 15, 15, STEEL_2)
-    box(t, 0, 0, 15, 15, STEEL_0)
-    bevel(t, 1, 1, 14, 14, STEEL_4, STEEL_1)
-    panel(t, 3, 3, 12, 12, STEEL_3, STEEL_4, STEEL_1)
-    hline(t, 4, 11, 7, STEEL_1)
-    hline(t, 4, 11, 8, STEEL_4)
-    for x, y in ((1, 1), (13, 1), (1, 13), (13, 13)):
-        bolt(t, x, y)
-
-
-def hangar_shutter_slot(t, rng):
-    """Caisson, face de sortie : fente du rideau sur toute la largeur (lignes 6 à 9, au droit du panneau), brosses
-    d'étanchéité, rayures de danger de part et d'autre."""
-    rect(t, 0, 0, 15, 15, STEEL_2)
-    box(t, 0, 0, 15, 15, STEEL_0)
-    bevel(t, 1, 1, 14, 14, STEEL_4, STEEL_1)
-    hazard(t, 1, 2, 14, 3)
-    hazard(t, 1, 12, 14, 13, flip=True)
-    rect(t, 0, 5, 15, 10, STEEL_1)
-    rect(t, 0, 6, 15, 9, INK)
-    for x in range(0, 16, 2):
-        t.set(x, 6, STEEL_0)
-        t.set(x + 1, 9, STEEL_0)
-    hline(t, 0, 15, 5, STEEL_4)
-    hline(t, 0, 15, 10, STEEL_0)
-
-
-def hangar_shutter_curtain(t, rng):
-    """Rideau : lames d'acier horizontales d'une période de 4 px (un rideau qui se déroule par quarts de case montre toujours
-    des lames entières, sans saut entre deux cases) : arête claire, corps, ombre, rainure ; verrous de vent aux bouts, guides
-    latéraux."""
-    for y0 in range(0, SIZE, 4):
-        hline(t, 0, 15, y0, STEEL_6)
-        hline(t, 0, 15, y0 + 1, STEEL_4)
-        hline(t, 0, 15, y0 + 2, STEEL_3)
-        hline(t, 0, 15, y0 + 3, STEEL_1)
-        for x in (2, 13):
-            t.set(x, y0 + 1, STEEL_2)
-            t.set(x, y0 + 2, STEEL_1)
-    vline(t, 0, 0, 15, STEEL_2)
-    vline(t, 15, 0, 15, STEEL_2)
-
-
-def hangar_shutter_curtain_edge(t, rng):
-    """Chant et dessus du rideau : tranches des lames (même période de 4 px) ; la ligne 3 (rainure) sert de joint entre deux
-    cases entièrement déroulées."""
-    for y0 in range(0, SIZE, 4):
-        hline(t, 0, 15, y0, STEEL_5)
-        hline(t, 0, 15, y0 + 1, STEEL_3)
-        hline(t, 0, 15, y0 + 2, STEEL_2)
-        hline(t, 0, 15, y0 + 3, STEEL_0)
-
-
-def hangar_shutter_seal(t, rng):
-    """Barre de joint au bord mobile du rideau : rayures de danger ambre et encre (dessus et dessous), lisière en caoutchouc."""
-    hazard(t, 0, 0, 15, 15)
-    hline(t, 0, 15, 5, STEEL_0)
-    hline(t, 0, 15, 10, STEEL_0)
-
-
 def hangar_shutter_item(t, rng):
-    """Icône : caisson à rayures de danger et rideau à lames à demi déroulé."""
-    rect(t, 1, 1, 14, 5, STEEL_2)
-    box(t, 1, 1, 14, 5, STEEL_0)
-    hline(t, 2, 13, 2, STEEL_4)
-    hazard(t, 2, 3, 13, 4)
-    t.set(12, 2, LED_AMBER)
-    for y0 in range(6, 13, 2):
-        hline(t, 3, 12, y0, STEEL_5)
-        hline(t, 3, 12, y0 + 1, STEEL_1)
-    vline(t, 2, 6, 13, STEEL_0)
-    vline(t, 13, 6, 13, STEEL_0)
-    hazard(t, 3, 14, 12, 14)
+    """Icône, au style de tools/art_portes.py : caisson de tôle claire à regard sur le rouleau et bande de danger, rideau de lames
+    claires à joints sombres à demi déroulé."""
+    rect(t, 1, 0, 14, 6, HULL)
+    box(t, 1, 0, 14, 6, INK)
+    hline(t, 2, 13, 1, HULL_W)
+    rect(t, 4, 2, 11, 3, STEEL_4)
+    hline(t, 4, 11, 2, STEEL_6)
+    vline(t, 3, 2, 3, STEEL_0)
+    vline(t, 12, 2, 3, STEEL_0)
+    hazard(t, 2, 4, 13, 5)
+    for y0 in range(7, 13, 2):
+        hline(t, 3, 12, y0, HULL_W)
+        hline(t, 3, 12, y0 + 1, HULL_D)
+    vline(t, 2, 7, 13, INK)
+    vline(t, 13, 7, 13, INK)
+    hazard(t, 3, 13, 12, 14)
     hline(t, 2, 13, 15, INK)
 
 
@@ -1938,17 +1677,6 @@ def joint_head_side(t, rng, kind):
         disc(t, 7.5, 10.5, 2.4, INK)
         lit_ring(t, 7.5, 10.5, 1.2, 2.4, AMBER_L, AMBER, AMBER_D)
     wear(t, rng, 1, 7, 14, 14, 3, STEEL_2, STEEL_3)
-
-
-def piston_tube(t, rng):
-    """Tube de piston (pièce animée, sans palier) : acier poli, reflets longitudinaux, bagues tous les 8 pixels."""
-    for x in range(16):
-        c = (STEEL_3, STEEL_4, STEEL_5, STEEL_6, STEEL_5, STEEL_4, STEEL_3, STEEL_2,
-             STEEL_3, STEEL_4, STEEL_5, STEEL_6, STEEL_5, STEEL_4, STEEL_3, STEEL_2)[x]
-        vline(t, x, 0, 15, c)
-    for y in (0, 8):
-        hline(t, 0, 15, y, STEEL_1)
-        hline(t, 0, 15, y + 1, COPPER_D)
 
 
 # --------------------------------------------------------------------------------------
@@ -2917,8 +2645,8 @@ def stage_damaged(base, name):
 
 
 STATE_VARIANTS = ("_idle", "_ready", "_locked", "_active", "_on", "_lit")
-# Textures de pièces animées (P9) : jamais sur un bloc posé, donc sans paliers.
-NO_STAGE = {"piston_tube"}
+# Textures sans paliers (blocs simples : ajoutés plus bas).
+NO_STAGE = set()
 # Textures de blocs internes de rendu (P9, lot 4 : têtes de tourelle, missile) : jamais posés, donc sans paliers.
 NO_STAGE_PREFIXES = ("gatling_turret_head_", "missile_turret_head_", "missile_body")
 
@@ -3088,8 +2816,8 @@ TEXTURES = (
         B("large_cargo_container_front", large_cargo_front),
         B("large_cargo_container_side", cargo_side, large=True),
         B("large_cargo_container_top", large_cargo_top),
-        B("conveyor_tube", conveyor_tube),
         B("conveyor_junction", conveyor_junction),
+        # Tube de convoyeur, portes (coulissante, hangar, hangar à caisson) et tige de piston : 32 × 32, tools/art_portes.py.
         # Vaisseaux (P2) ; cockpit : modèle Blockbench (tools/block_art.py, refonte M8)
         B("gyroscope_side", gyroscope_side),
         B("gyroscope_top", gyroscope_top),
@@ -3117,26 +2845,6 @@ TEXTURES = (
         B("air_vent_front", air_vent_front),
         B("air_vent_side", machine_side, tag=OXY),
         B("air_vent_top", machine_top, style="fan", tag=OXY),
-        B("sliding_door_front", sliding_door_front),
-        B("sliding_door_side", sliding_door_side),
-        B("sliding_door_top", sliding_door_top),
-        # Porte de 2 blocs (P7_DESIGN §9.6) : panneau et chant dessinés d'un seul tenant sur 16x32, coupés en deux textures.
-        B("sliding_door_front_upper", sliding_door_front_tall, half="upper"),
-        B("sliding_door_front_lower", sliding_door_front_tall, half="lower"),
-        B("sliding_door_side_upper", sliding_door_side_tall, half="upper"),
-        B("sliding_door_side_lower", sliding_door_side_tall, half="lower"),
-        B("hangar_door_front", hangar_door_front),
-        B("hangar_door_side", hangar_door_side),
-        B("hangar_door_top", hangar_door_top),
-        B("hangar_door_housing", hangar_door_housing),
-        # Porte de hangar à caisson (HANGAR_SHUTTER_DESIGN) : caisson et rideau.
-        B("hangar_shutter_front", hangar_shutter_front),
-        B("hangar_shutter_side", hangar_shutter_side),
-        B("hangar_shutter_top", hangar_shutter_top),
-        B("hangar_shutter_slot", hangar_shutter_slot),
-        B("hangar_shutter_curtain", hangar_shutter_curtain),
-        B("hangar_shutter_curtain_edge", hangar_shutter_curtain_edge),
-        B("hangar_shutter_seal", hangar_shutter_seal),
         B("antenna_front", antenna_front),
         B("antenna_side", antenna_side),
         B("antenna_top", machine_top, style="dish", tag=ION),
@@ -3213,7 +2921,6 @@ TEXTURES = (
         B("piston_head_front", joint_head_front, kind="piston"),
         B("piston_head_side", joint_head_side, kind="piston"),
         B("piston_head_back", joint_head_back, kind="piston"),
-        B("piston_tube", piston_tube),
         # Bloc programmable (P9, lot 6)
         B("programmable_block_front", programmable_block_front, on=False),
         B("programmable_block_front_on", programmable_block_front, on=True),
@@ -3373,16 +3080,6 @@ def lerp_color(a, b, k):
     return tuple(a[i] + (b[i] - a[i]) * k for i in range(len(a)))
 
 
-def ramp(stops, k):
-    """Dégradé par paliers [(position, couleur)], positions croissantes."""
-    if k <= stops[0][0]:
-        return stops[0][1]
-    for (k0, c0), (k1, c1) in zip(stops, stops[1:]):
-        if k <= k1:
-            return lerp_color(c0, c1, (k - k0) / (k1 - k0))
-    return stops[-1][1]
-
-
 def smoothstep(e0, e1, x):
     t = (x - e0) / (e1 - e0)
     t = 0.0 if t < 0.0 else 1.0 if t > 1.0 else t
@@ -3429,45 +3126,6 @@ class PeriodicNoise:
 
 def rgba_px(c, a=255):
     return (clamp8(c[0]), clamp8(c[1]), clamp8(c[2]), clamp8(a))
-
-
-def sun_face(size=64):
-    """Face du Soleil cube : coeur blanc-jaune, puis jaune, orange, bords orange-rouge ; granulation légère."""
-    rng = rng_for("environment/sun_face")
-    noise = PeriodicNoise(rng, 8, octaves=3)
-    stops = [(0.0, (255, 255, 246)), (0.42, (255, 246, 196)), (0.7, (255, 204, 104)),
-             (0.94, (247, 134, 52)), (1.18, (218, 76, 34)), (1.42, (186, 44, 24))]
-    im = Image.new("RGBA", (size, size))
-    px = im.load()
-    for y in range(size):
-        for x in range(size):
-            u = (x + 0.5) / size * 2.0 - 1.0
-            v = (y + 0.5) / size * 2.0 - 1.0
-            r = math.sqrt(u * u + v * v)
-            c = ramp(stops, r)
-            grain = (noise((x + 0.5) / size, (y + 0.5) / size) - 0.5) * 22.0
-            px[x, y] = rgba_px((c[0] + grain * 0.4, c[1] + grain, c[2] + grain * 0.6))
-    return im
-
-
-def sun_halo(size=128):
-    """Halo du Soleil (mélange additif) : intensité dans l'alpha, décroissance douce, nulle au bord du disque."""
-    im = Image.new("RGBA", (size, size))
-    px = im.load()
-    for y in range(size):
-        for x in range(size):
-            u = (x + 0.5) / size * 2.0 - 1.0
-            v = (y + 0.5) / size * 2.0 - 1.0
-            r = math.sqrt(u * u + v * v)
-            if r >= 1.0:
-                px[x, y] = (0, 0, 0, 0)
-                continue
-            falloff = (1.0 - r) ** 1.9
-            core = math.exp(-r * r * 24.0)
-            alpha = min(1.0, falloff * 0.95 + core * 0.7)
-            c = lerp_color((255, 236, 190), (255, 150, 72), r)
-            px[x, y] = rgba_px(c, alpha * 255.0)
-    return im
 
 
 def earth_atmosphere(size=128):
@@ -3546,8 +3204,6 @@ def earth_fallback(cell=256):
 
 
 ENVIRONMENT = [
-    ("sun_face", sun_face),
-    ("sun_halo", sun_halo),
     ("earth_atmosphere", earth_atmosphere),
     ("earth_clouds", earth_clouds),
     ("earth_fallback", earth_fallback),

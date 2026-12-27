@@ -1,0 +1,523 @@
+{
+	"__comment": "Gabarit sans émission de la case 201 de large_ion_thruster, découpé par tools/multicell_models.py split depuis tools/maquettes/large_ion_thruster.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#coque"
+	},
+	"elements": [
+		{
+			"name": "nacelle, avant, flanc 1 [201]",
+			"from": [
+				0,
+				11,
+				1.51
+			],
+			"to": [
+				15.4,
+				16,
+				1.5105
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0.6,
+						0,
+						16,
+						5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "nacelle, avant, A bas est [201]",
+			"from": [
+				-0.278,
+				-8.4,
+				1.52
+			],
+			"to": [
+				9.278,
+				2.4,
+				1.5205
+			],
+			"rotation": {
+				"origin": [
+					4.5,
+					2.4,
+					1.52
+				],
+				"axis": "z",
+				"angle": 199.5731
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5.2,
+						9.556,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "nacelle, avant, B bas est [201]",
+			"from": [
+				7.4556,
+				-3.3,
+				1.53
+			],
+			"to": [
+				16.9444,
+				7.5,
+				1.5305
+			],
+			"rotation": {
+				"origin": [
+					12.2,
+					7.5,
+					1.53
+				],
+				"axis": "z",
+				"angle": 227.5638
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5.2,
+						9.4888,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "tronçon avant, facette A bas est [201]",
+			"from": [
+				-0.278,
+				2.3995,
+				1.5
+			],
+			"to": [
+				9.278,
+				2.4,
+				16
+			],
+			"rotation": {
+				"origin": [
+					4.5,
+					2.4,
+					1.5
+				],
+				"axis": "z",
+				"angle": 199.5731
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						3.222,
+						0,
+						12.778,
+						14.5
+					],
+					"texture": "#dessus"
+				}
+			}
+		},
+		{
+			"name": "tronçon avant, facette B bas est [201]",
+			"from": [
+				7.4556,
+				7.4995,
+				1.5
+			],
+			"to": [
+				16.9444,
+				7.5,
+				16
+			],
+			"rotation": {
+				"origin": [
+					12.2,
+					7.5,
+					1.5
+				],
+				"axis": "z",
+				"angle": 227.5638
+			},
+			"faces": {
+				"up": {
+					"uv": [
+						0.1306,
+						0,
+						9.6194,
+						14.5
+					],
+					"texture": "#coque"
+				}
+			}
+		},
+		{
+			"name": "marche avant, A bas est [201]",
+			"from": [
+				-0.278,
+				1,
+				15.9795
+			],
+			"to": [
+				9.278,
+				2.4,
+				15.98
+			],
+			"rotation": {
+				"origin": [
+					4.5,
+					2.4,
+					15.9795
+				],
+				"axis": "z",
+				"angle": 199.5731
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6.444,
+						13.6,
+						16,
+						15
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "marche avant, B bas est [201]",
+			"from": [
+				7.4556,
+				6.1,
+				15.9695
+			],
+			"to": [
+				16.9444,
+				7.5,
+				15.97
+			],
+			"rotation": {
+				"origin": [
+					12.2,
+					7.5,
+					15.9695
+				],
+				"axis": "z",
+				"angle": 227.5638
+			},
+			"faces": {
+				"south": {
+					"uv": [
+						6.5112,
+						8.5,
+						16,
+						9.9
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "raie avant, B bas est [201]",
+			"from": [
+				7.5172,
+				7.5796,
+				1.3
+			],
+			"to": [
+				14.5212,
+				8.5796,
+				1.3005
+			],
+			"rotation": {
+				"origin": [
+					11.0192,
+					8.5796,
+					1.3
+				],
+				"axis": "z",
+				"angle": 227.5638
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						7.998,
+						11.5,
+						15.002,
+						12.5
+					],
+					"texture": "#emission"
+				}
+			}
+		},
+		{
+			"name": "niche, fond 1 [201]",
+			"from": [
+				11.4995,
+				11,
+				1.5
+			],
+			"to": [
+				11.5,
+				16,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						0,
+						14.5,
+						5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche, bout avant 1 [201]",
+			"from": [
+				11.5,
+				11,
+				1.51
+			],
+			"to": [
+				15.4,
+				16,
+				1.5105
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						11.5,
+						0,
+						15.4,
+						5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche, rive avant [-5] 1 [201]",
+			"from": [
+				11.4,
+				11,
+				1.51
+			],
+			"to": [
+				15.4,
+				11.9,
+				15.95
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						11.4,
+						4.1,
+						15.4,
+						5
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						10,
+						0,
+						10.9,
+						14.44
+					],
+					"texture": "#coque",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						10,
+						0,
+						14,
+						14.44
+					],
+					"texture": "#coque"
+				}
+			}
+		},
+		{
+			"name": "conduite [-3.6] 1 [201]",
+			"from": [
+				12.2,
+				12.4,
+				1.6
+			],
+			"to": [
+				14.2,
+				14.4,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						1.6,
+						14.4,
+						3.6
+					],
+					"texture": "#se_chrome"
+				},
+				"up": {
+					"uv": [
+						12.2,
+						1.6,
+						14.2,
+						16
+					],
+					"texture": "#se_chrome"
+				},
+				"down": {
+					"uv": [
+						12.2,
+						0,
+						14.2,
+						14.4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "niche, lumière [17.6] 1 [201]",
+			"from": [
+				11.7495,
+				15.5,
+				1.6
+			],
+			"to": [
+				11.75,
+				16,
+				16
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						15.5,
+						14.4,
+						16
+					],
+					"texture": "#emission"
+				}
+			}
+		},
+		{
+			"name": "collier [20] 1 [201]",
+			"from": [
+				11.5,
+				11.95,
+				4
+			],
+			"to": [
+				14.9,
+				16,
+				6.2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.1,
+						0,
+						4.5,
+						4.05
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						11.5,
+						0,
+						14.9,
+						4.05
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						9.8,
+						0,
+						12,
+						4.05
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						11.5,
+						9.8,
+						14.9,
+						12
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "collier [29] 1 [201]",
+			"from": [
+				11.5,
+				11.95,
+				13
+			],
+			"to": [
+				14.9,
+				16,
+				15.2
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.1,
+						0,
+						4.5,
+						4.05
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						11.5,
+						0,
+						14.9,
+						4.05
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0.8,
+						0,
+						3,
+						4.05
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						11.5,
+						0.8,
+						14.9,
+						3
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	],
+	"ambientocclusion": false
+}

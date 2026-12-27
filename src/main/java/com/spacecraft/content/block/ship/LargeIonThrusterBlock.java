@@ -5,9 +5,9 @@ import com.spacecraft.content.block.multicell.MultiCellSpecs;
 import com.spacecraft.core.definition.BlockDefinitions;
 
 /**
- * Gros propulseur ionique (fiche 08b) : 3 de large × 2 de haut × 4 de long, grande tuyère ronde au fond lumineux, carter riveté,
- * arceaux cuivre massifs, radiateurs à ailettes, faisceaux de câbles, échelle et bandes de danger. Dix fois la poussée du petit
- * (comme dans SE). Panache : {@link ThrusterVisuals#LARGE_ION}. Règles communes : {@link FootprintThrusterBlock}.
+ * Gros propulseur ionique (fiche 08b) : 3 de large × 2 de haut × 4 de long, nacelle claire à facettes, grande tuyère ronde
+ * chromée à grille bleue. Dix fois la poussée du petit (comme dans SE). Panache : {@link ThrusterVisuals#LARGE_ION}. Règles communes :
+ * {@link FootprintThrusterBlock}.
  */
 public class LargeIonThrusterBlock extends FootprintThrusterBlock {
 	public static final MapCodec<LargeIonThrusterBlock> CODEC = simpleCodec(LargeIonThrusterBlock::new);

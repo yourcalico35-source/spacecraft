@@ -1,0 +1,419 @@
+{
+	"block": "projector",
+	"size": [1, 1, 1],
+	"particle": "se_plate",
+	"state": {
+		"property": "active",
+		"values": [
+			false,
+			true
+		],
+		"item": true
+	},
+	"elements": [
+		{
+			"name": "socle",
+			"from": [0, 0, 0],
+			"to": [16, 2, 16],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"},
+				"up": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "caisson",
+			"from": [1, 2, 7],
+			"to": [15, 16, 12.5],
+			"faces": {
+				"north": {"texture": "#se_plate", "uv": "proj"},
+				"south": {"texture": "#se_plate", "uv": "proj"},
+				"east": {"texture": "#se_plate", "uv": "proj"},
+				"west": {"texture": "#se_plate", "uv": "proj"},
+				"up": {"texture": "#se_plate", "uv": "proj"}
+			}
+		},
+		{
+			"name": "flasque 1",
+			"from": [15, 4, 8],
+			"to": [16, 14, 11.5],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"up": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "flasque 2",
+			"from": [0, 4, 8],
+			"to": [1, 14, 11.5],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"south": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"},
+				"up": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "cœur de cuivre",
+			"from": [2, 2, 12.5],
+			"to": [14, 14, 13.5],
+			"faces": {
+				"south": {"texture": "#se_copper", "uv": "proj"},
+				"up": {"texture": "#se_copper", "uv": "proj"}
+			}
+		},
+		{
+			"name": "ailette 1",
+			"from": [1.5, 2, 12.5],
+			"to": [3, 14.5, 16],
+			"faces": {
+				"south": {"texture": "#se_plate", "uv": [1, 1.5, 2.5, 14]},
+				"east": {"texture": "#optic", "uv": [12.5, 2, 16, 14.5]},
+				"west": {"texture": "#optic", "uv": [12.5, 2, 16, 14.5]},
+				"up": {"texture": "#se_plate", "uv": [1, 11.5, 2.5, 15]}
+			}
+		},
+		{
+			"name": "ailette 2",
+			"from": [4.375, 2, 12.5],
+			"to": [5.875, 14.5, 16],
+			"faces": {
+				"south": {"texture": "#se_plate", "uv": [1, 1.5, 2.5, 14]},
+				"east": {"texture": "#optic", "uv": [12.5, 2, 16, 14.5]},
+				"west": {"texture": "#optic", "uv": [12.5, 2, 16, 14.5]},
+				"up": {"texture": "#se_plate", "uv": [1, 11.5, 2.5, 15]}
+			}
+		},
+		{
+			"name": "ailette 3",
+			"from": [7.25, 2, 12.5],
+			"to": [8.75, 14.5, 16],
+			"faces": {
+				"south": {"texture": "#se_plate", "uv": [1, 1.5, 2.5, 14]},
+				"east": {"texture": "#optic", "uv": [12.5, 2, 16, 14.5]},
+				"west": {"texture": "#optic", "uv": [12.5, 2, 16, 14.5]},
+				"up": {"texture": "#se_plate", "uv": [1, 11.5, 2.5, 15]}
+			}
+		},
+		{
+			"name": "ailette 4",
+			"from": [10.125, 2, 12.5],
+			"to": [11.625, 14.5, 16],
+			"faces": {
+				"south": {"texture": "#se_plate", "uv": [1, 1.5, 2.5, 14]},
+				"east": {"texture": "#optic", "uv": [12.5, 2, 16, 14.5]},
+				"west": {"texture": "#optic", "uv": [12.5, 2, 16, 14.5]},
+				"up": {"texture": "#se_plate", "uv": [1, 11.5, 2.5, 15]}
+			}
+		},
+		{
+			"name": "ailette 5",
+			"from": [13, 2, 12.5],
+			"to": [14.5, 14.5, 16],
+			"faces": {
+				"south": {"texture": "#se_plate", "uv": [1, 1.5, 2.5, 14]},
+				"east": {"texture": "#optic", "uv": [12.5, 2, 16, 14.5]},
+				"west": {"texture": "#optic", "uv": [12.5, 2, 16, 14.5]},
+				"up": {"texture": "#se_plate", "uv": [1, 11.5, 2.5, 15]}
+			}
+		},
+		{
+			"name": "platine d'objectif",
+			"from": [3, 4, 6],
+			"to": [13, 14, 7],
+			"faces": {
+				"north": {"texture": "#se_dark", "uv": "proj"},
+				"east": {"texture": "#se_dark", "uv": "proj"},
+				"west": {"texture": "#se_dark", "uv": "proj"},
+				"up": {"texture": "#se_dark", "uv": "proj"},
+				"down": {"texture": "#se_dark", "uv": "proj"}
+			}
+		},
+		{
+			"name": "entonnoir 1",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"axis": "x",
+				"angle": 21.3886
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "entonnoir 2",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"x": 21.3886,
+				"y": 0,
+				"z": 30
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "entonnoir 3",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"x": 21.3886,
+				"y": 0,
+				"z": 60
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "entonnoir 4",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"x": 21.3886,
+				"y": 0,
+				"z": 90
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "entonnoir 5",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"x": 21.3886,
+				"y": 0,
+				"z": 120
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "entonnoir 6",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"x": 21.3886,
+				"y": 0,
+				"z": 150
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "entonnoir 7",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"x": 21.3886,
+				"y": 0,
+				"z": 180
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "entonnoir 8",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"x": 21.3886,
+				"y": 0,
+				"z": 210
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "entonnoir 9",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"x": 21.3886,
+				"y": 0,
+				"z": 240
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "entonnoir 10",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"x": 21.3886,
+				"y": 0,
+				"z": 270
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "entonnoir 11",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"x": 21.3886,
+				"y": 0,
+				"z": 300
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "entonnoir 12",
+			"from": [6.1913, 14.6851, -2.2117],
+			"to": [9.8087, 15.2851, 4.2321],
+			"rotation": {
+				"origin": [8, 9, 0.25],
+				"x": 21.3886,
+				"y": 0,
+				"z": 330
+			},
+			"faces": {
+				"north": {"texture": "#optic", "uv": [8, 8.5, 11.6174, 9.1]},
+				"east": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [1, 8.5, 1.5, 14.9438], "rotation": 270},
+				"up": {"texture": "#optic", "uv": [0, 8.5, 3.6174, 14.9438]},
+				"down": {"texture": "#optic", "uv": [4, 8.5, 7.6174, 14.9438]}
+			}
+		},
+		{
+			"name": "lentille off",
+			"from": [5, 6, 4.5],
+			"to": [11, 12, 6],
+			"when": [
+				false
+			],
+			"faces": {
+				"north": {"texture": "#optic", "uv": [6.5, 0, 12.5, 6]},
+				"east": {"texture": "#optic", "uv": [0, 6.5, 6, 8], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [0, 6.5, 6, 8], "rotation": 90},
+				"up": {"texture": "#optic", "uv": [0, 6.5, 6, 8]},
+				"down": {"texture": "#optic", "uv": [0, 6.5, 6, 8]}
+			}
+		},
+		{
+			"name": "voyant off",
+			"from": [2, 14, 6.5],
+			"to": [3, 15, 7],
+			"when": [
+				false
+			],
+			"faces": {
+				"north": {"texture": "#optic", "uv": [14.5, 0, 15.5, 1]},
+				"east": {"texture": "#se_dark", "uv": [9, 1, 9.5, 2]},
+				"west": {"texture": "#se_dark", "uv": [6.5, 1, 7, 2]},
+				"up": {"texture": "#se_dark", "uv": [2, 6.5, 3, 7]},
+				"down": {"texture": "#se_dark", "uv": [2, 9, 3, 9.5]}
+			}
+		},
+		{
+			"name": "lentille on",
+			"from": [5, 6, 4.5],
+			"to": [11, 12, 6],
+			"light_emission": 14,
+			"shade": false,
+			"when": [
+				true
+			],
+			"faces": {
+				"north": {"texture": "#optic", "uv": [0, 0, 6, 6]},
+				"east": {"texture": "#optic", "uv": [0, 6.5, 6, 8], "rotation": 90},
+				"west": {"texture": "#optic", "uv": [0, 6.5, 6, 8], "rotation": 90},
+				"up": {"texture": "#optic", "uv": [0, 6.5, 6, 8]},
+				"down": {"texture": "#optic", "uv": [0, 6.5, 6, 8]}
+			}
+		},
+		{
+			"name": "voyant on",
+			"from": [2, 14, 6.5],
+			"to": [3, 15, 7],
+			"light_emission": 15,
+			"shade": false,
+			"when": [
+				true
+			],
+			"faces": {
+				"north": {"texture": "#optic", "uv": [13, 0, 14, 1]},
+				"east": {"texture": "#se_dark", "uv": [9, 1, 9.5, 2]},
+				"west": {"texture": "#se_dark", "uv": [6.5, 1, 7, 2]},
+				"up": {"texture": "#se_dark", "uv": [2, 6.5, 3, 7]},
+				"down": {"texture": "#se_dark", "uv": [2, 9, 3, 9.5]}
+			}
+		}
+	]
+}

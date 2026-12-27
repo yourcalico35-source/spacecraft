@@ -2,7 +2,9 @@ package com.spacecraft.logic.terminal;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.spacecraft.logic.CommonFields;
 import com.spacecraft.network.payload.TerminalGroupsPayload;
 import io.netty.buffer.Unpooled;
 import java.util.ArrayList;
@@ -45,6 +47,10 @@ class TerminalGroupsPayloadTest {
 		assertEquals(remove, decoded);
 		assertEquals(TerminalGroupsPayload.MAX_BLOCKS, decoded.blockIds().size());
 		assertEquals(0, buf.readableBytes(), "tampon entièrement lu");
+		// Lot le plus gros, nom de groupe le plus long : tient dans un paquet du client (32 767 octets, au-delà il est coupé de force).
+		RegistryFriendlyByteBuf largest = buffer();
+		TerminalGroupsPayload.CODEC.encode(largest, new TerminalGroupsPayload(Integer.MAX_VALUE, ids, true, "€".repeat(CommonFields.GROUP_NAME_MAX)));
+		assertTrue(largest.readableBytes() <= 32_767 - 64, "taille du lot : " + largest.readableBytes());
 		// Le paquet garde sa propre liste.
 		ids.clear();
 		assertEquals(TerminalGroupsPayload.MAX_BLOCKS, remove.blockIds().size(), "liste copiée à la construction");

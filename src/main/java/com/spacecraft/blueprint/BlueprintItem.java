@@ -106,6 +106,7 @@ public class BlueprintItem extends Item implements ShipTool {
 		if (result.saved() != null) {
 			write(serverPlayer, hand, stack, BlueprintRef.of(result.saved()));
 			serverPlayer.sendSystemMessage(savedTo(result.fileName()));
+			result.notes().forEach(serverPlayer::sendSystemMessage);
 		}
 		return InteractionResult.SUCCESS_SERVER;
 	}

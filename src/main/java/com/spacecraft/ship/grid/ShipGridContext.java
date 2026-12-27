@@ -1,5 +1,6 @@
 package com.spacecraft.ship.grid;
 
+import com.spacecraft.content.blockentity.BulkDrops;
 import com.spacecraft.grid.BlockGrid;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.grid.construction.ConstructionState;
@@ -152,6 +153,15 @@ public final class ShipGridContext implements GridContext {
 
 	@Override
 	public void dropOrGive(BlockPos gridPos, ItemStack stack, @Nullable Player to) {
+		dropOrGive(gridPos, stack, to, false);
+	}
+
+	@Override
+	public void dropWholeOrGive(BlockPos gridPos, ItemStack stack, @Nullable Player to) {
+		dropOrGive(gridPos, stack, to, true);
+	}
+
+	private void dropOrGive(BlockPos gridPos, ItemStack stack, @Nullable Player to, boolean whole) {
 		if (stack.isEmpty()) {
 			return;
 		}
@@ -164,7 +174,11 @@ public final class ShipGridContext implements GridContext {
 			}
 		}
 		Vec3 center = worldCenter(gridPos);
-		Containers.dropItemStack(ship.level(), center.x, center.y, center.z, rest);
+		if (whole) {
+			BulkDrops.drop(ship.level(), center, rest);
+		} else {
+			Containers.dropItemStack(ship.level(), center.x, center.y, center.z, rest);
+		}
 	}
 
 	@Override

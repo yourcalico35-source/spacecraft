@@ -585,7 +585,10 @@ public final class OrbitTransitions {
 			return null;
 		}
 		AABB world = planned.toWorldAabb(bounds);
-		if (!LevelOccupancyProbe.chunksReady(dest, world.inflate(16.0))) {
+		// Puis les vaisseaux de toute la zone préchargée : un grand vaisseau dont le chunk n'est pas encore lu serait invisible.
+		ChunkPos preloaded = tracker.preload.chunk();
+		if (!LevelOccupancyProbe.chunksReady(dest, world.inflate(16.0))
+			|| preloaded != null && !LevelOccupancyProbe.shipsReady(dest, preloaded, tracker.preload.radius())) {
 			tracker.state = OrbitState.WAITING;
 			return null;
 		}

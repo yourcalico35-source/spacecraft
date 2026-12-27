@@ -4,6 +4,8 @@ import com.spacecraft.client.space.ClientEarth;
 import java.util.OptionalInt;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.util.Mth;
+import net.minecraft.world.attribute.EnvironmentAttributes;
 
 /**
  * Données du ciel de l'espace pour l'image en cours (P6C_DESIGN §H), relevées à {@code LevelRenderEvents.END_EXTRACTION}
@@ -41,7 +43,9 @@ public final class SpaceSkyState {
 		cameraY = camera.pos.y;
 		cameraZ = camera.pos.z;
 		depthFar = camera.depthFar;
-		sunAngle = context.levelState().skyRenderState.sunAngle;
+		// L'angle du niveau lui-même, celui du solaire : skyRenderState.sunAngle glisse pendant un tick depuis l'angle du monde quitté
+		// (EnvironmentAttributeProbe), et chaque changement fait réécrire les tampons éclairés (SpaceSkyRenderer#ensureBuffers).
+		sunAngle = context.level().environmentAttributes().getValue(EnvironmentAttributes.SUN_ANGLE, camera.pos) * Mth.DEG_TO_RAD;
 	}
 
 	/** L'image en cours est dans une tranche de l'espace. */
@@ -69,7 +73,7 @@ public final class SpaceSkyState {
 		return depthFar;
 	}
 
-	/** Angle {@code visual/sun_angle} de l'image, en radians (celui de la passe du ciel vanilla). */
+	/** Angle {@code visual/sun_angle} du niveau, en radians : fixe dans l'espace dès la première image. */
 	public static float sunAngle() {
 		return sunAngle;
 	}

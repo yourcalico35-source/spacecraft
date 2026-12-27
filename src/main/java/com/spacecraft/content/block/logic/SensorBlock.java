@@ -21,6 +21,12 @@ public class SensorBlock extends LogicBlock {
 		return ACTIVE;
 	}
 
+	/** Sans socle : appliqué sur la face visée, l'œil vers le joueur. */
+	@Override
+	protected boolean standsUpright() {
+		return false;
+	}
+
 	@Override
 	protected MapCodec<SensorBlock> codec() {
 		return CODEC;

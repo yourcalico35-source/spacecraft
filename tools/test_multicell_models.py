@@ -390,6 +390,18 @@ class CompositeTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mm.composite("bloc", mm.Footprint(2, 4, 2), models)
 
+    def test_composite_takes_the_mobile_pieces(self):
+        with tempfile.TemporaryDirectory() as models:
+            cube = {"elements": [{"name": "tête", "from": [0, 0, -15], "to": [16, 16, 16], "faces": {"up": {"uv": [0, 0, 16, 16], "texture": "#t"}}}]}
+            fp = mm.Footprint(3, 3, 3)
+            for cell in fp.cells():
+                if not fp.interior(cell):
+                    mm.write_json(mm.template_path("bloc", cell, models=models), {"textures": {}, "elements": []})
+            mm.write_json(os.path.join(models, "template_tete_yaw.json"), cube)
+            self.assertEqual(cube["elements"], mm.composite("bloc", fp, models, attached=["template_tete_yaw"])["elements"])
+            with self.assertRaises(ValueError):
+                mm.composite("bloc", mm.Footprint(1, 1, 2), models, attached=["template_tete_yaw"])
+
     def test_composite_keeps_euler_rotation(self):
         with tempfile.TemporaryDirectory() as models:
             fp = mm.Footprint(1, 1, 2)

@@ -47,7 +47,7 @@ Commandes
         l'icône} ; un élément à "when": [valeurs] n'existe que dans ces valeurs. Le gabarit de base dessine le repos ; chaque
         autre valeur v donne template_<bloc>_<ijk>_<p>_<v>.json sur les seules cases qui diffèrent du repos (sans _unlit : le
         palier partiel montre le repos) ; une variante devenue inutile est retirée.
-  item <bloc> --size X Y Z [--state PROPRIÉTÉ=VALEUR] [--half]
+  item <bloc> --size X Y Z [--state PROPRIÉTÉ=VALEUR] [--half] [--with GABARIT ...]
         écrit template_<bloc>_item.json : toutes les cases assemblées en un modèle (dimensions de 3 cases au plus), centré
         (décalage 16·(case − (s − 1)/2) : dans [−16, 32]), affichages de block/block mis à l'échelle 1/s_max (icône : le bloc
         tient dans la case, voir gui_scale). Au-delà de 3 cases, ou avec --half : maquette au 1/2 tirée de
@@ -55,7 +55,9 @@ Commandes
         que l'icône composite à l'échelle 1 ne peut pas décrire dans [−16, 32] ; gros réacteur). Bloc à
         état visible : l'icône montre la valeur « item » de la maquette (défaut : le repos), ou celle de --state. Bloc tourné
         après validation de son icône (ITEM_TURN : les atmosphériques, retournés de 180°) : vues de l'objet tournées d'autant,
-        l'icône, l'objet en main, au sol et en cadre restent ceux d'avant.
+        l'icône, l'objet en main, au sol et en cadre restent ceux d'avant. --with : gabarits (sans .json) ajoutés tels quels à
+        l'icône composite d'un bloc de 3 × 3 × 3 cases, dans le repère de sa case centrale : les pièces mobiles que le client
+        dessine en jeu (tête de tourelle, blockbench_maquette.py pieces).
   debug <bloc> --size X Y Z [--slab i,j,k ...] [--state P=REPOS,V1,... [--visual i,j,k ...]] [--textures dossier]
         écrit les gabarits de débogage (bloc de test) : un cube par case (demi-dalle basse pour --slab, et son _frame), faces
         de l'enveloppe seulement, numéro de la case sur chaque face, face avant (nord du modèle) ambre, dessus marqué d'une
@@ -901,8 +903,11 @@ def _cell_template(block, cell, suffix, models):
     return template_path(block, cell, models=models)
 
 
-def composite(block, footprint, models=MODELS, suffix=""):
-    """Icône composite (cases assemblées) ; {@code suffix} : état visible montré (variantes des cases qui en ont)."""
+def composite(block, footprint, models=MODELS, suffix="", attached=()):
+    """Icône composite (cases assemblées) ; {@code suffix} : état visible montré (variantes des cases qui en ont) ;
+    {@code attached} : gabarits de pièces mobiles ajoutés, repère de la case centrale d'un bloc de 3 × 3 × 3 cases."""
+    if attached and tuple(footprint.size) != (3, 3, 3):
+        raise ValueError("pièces ajoutées à l'icône : bloc de 3 × 3 × 3 cases seulement")
     if max(footprint.size) > 3:
         raise ValueError("bloc de plus de 3 cases dans une dimension : l'icône est une maquette au 1/2 écrite à la main")
     elements = []
@@ -930,6 +935,9 @@ def composite(block, footprint, models=MODELS, suffix=""):
             for face in el.get("faces", {}).values():
                 face.pop("cullface", None)
             elements.append(el)
+    for name in attached:
+        with open(os.path.join(models, name + ".json"), "r", encoding="utf-8") as fh:
+            elements.extend(json.load(fh)["elements"])
     display = item_display(footprint.size, ITEM_TURN.get(block, 0))
     out = {"__comment": "Icône composite de %s, générée par tools/multicell_models.py item (ne pas modifier à la main)." % block,
            "display": display, "elements": elements}
@@ -1599,6 +1607,8 @@ def main(argv=None):
         if name == "item":
             p.add_argument("--state", default=None, metavar="PROPRIÉTÉ=VALEUR",
                            help="état visible montré par l'icône (variantes de la maquette), défaut : le repos")
+            p.add_argument("--with", dest="attached", nargs="*", default=(), metavar="GABARIT",
+                           help="gabarits de pièces mobiles ajoutés à l'icône composite (bloc de 3 × 3 × 3 cases)")
             p.add_argument("--half", action="store_true",
                            help="maquette au 1/2 même pour un bloc de 3 cases au plus (icône composite hors de [−16, 32])")
         if name == "check":
@@ -1691,11 +1701,13 @@ def main(argv=None):
         if args.half and maquette is None:
             raise SystemExit("item --half : maquette introuvable : %s.json dans %s" % (args.block, args.maquettes))
         half = maquette is not None and (args.half or max(footprint.size) > 3)
+        if half and args.attached:
+            raise SystemExit("item --with : icône composite seulement")
         if half:
             refuse_obsolete(args.block, maquette)
         try:
             value, suffix = item_state(maquette, args.state)
-            model = half_item(maquette, value, footprint.absent) if half else composite(args.block, footprint, args.models, suffix)
+            model = half_item(maquette, value, footprint.absent) if half else composite(args.block, footprint, args.models, suffix, args.attached)
         except ValueError as exc:
             print(str(exc))
             return 2

@@ -29,7 +29,7 @@ public final class FreeFlightRules {
 	 */
 	public static double feltGravity(Player player, @Nullable ShipAttachment attachment, @Nullable ShipEntity ship, @Nullable ShipTransform pose) {
 		if (attachment != null && ship != null && pose != null) {
-			return ShipLocalGravity.at(ship, pose, player, attachment.feet).length();
+			return ShipLocalGravity.at(ship, pose, player, attachment.actualFeet()).length();
 		}
 		return EntityGravity.feltStrength(player);
 	}

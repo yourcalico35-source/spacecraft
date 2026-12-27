@@ -4,8 +4,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Block entity qui porte des listes d'actions éditables (P9_DESIGN §6.7) : minuterie (1), capteur (2 : détection, perte),
- * contrôleur d'événements (2 : condition remplie, levée), panneau de boutons (4, une par bouton), poste de pilotage (1 :
- * barre d'outils). Éditées par {@code ActionListEditPayload}, validé par {@code ActionListService}.
+ * contrôleur d'événements (2 : condition remplie, levée), panneau de boutons (4, une par bouton), poste de pilotage (6
+ * barres d'outils). Éditées par {@code ActionListEditPayload}, validé par {@code ActionListService}.
  */
 public interface ActionListHolder {
 	/** Nombre de listes. */

@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 
 /** Conteneur cargo orientable, de 3 (petit) ou 6 (grand) rangées de 9 emplacements. */
-public class CargoContainerBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock {
+public class CargoContainerBlock extends SEEntityBlock implements ConveyorConnectable, FacingRollBlock, CargoContainer {
 	private final int rows;
 	private final MapCodec<CargoContainerBlock> codec;
 
@@ -24,6 +24,7 @@ public class CargoContainerBlock extends SEEntityBlock implements ConveyorConnec
 		registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
 	}
 
+	@Override
 	public int rows() {
 		return rows;
 	}

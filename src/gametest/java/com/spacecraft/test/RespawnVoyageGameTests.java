@@ -26,6 +26,7 @@ import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -40,8 +41,20 @@ import org.joml.Vector3d;
  */
 public class RespawnVoyageGameTests {
 	private static final int AWAY = 640;
+	/**
+	 * Écart entre les points d'arrivée de deux essais. Ceux d'un même lot tournent ensemble : au même endroit, celui qui rend ses chunks
+	 * (vaisseau déchargé, fin de test) déchargeait le vaisseau d'un autre avec son pilote assis, que {@code /kill} ne tue plus.
+	 */
+	private static final int APART = 512;
+	/** Vitesse verticale (m/s) et durée (ticks) du vol avant la mort. */
+	private static final double CLIMB = 20.0;
+	private static final int BEFORE_DEATH = 25;
 
-	private enum Case { LOADED, FLYING, UNLOADED }
+	/** {@code FROZEN} : chunk du vaisseau chargé sans être simulé, le vaisseau lancé ne tourne pas. */
+	private enum Case { LOADED, FLYING, TILTED, FROZEN, UNLOADED }
+
+	/** Essais créés jusqu'ici : chacun a son point d'arrivée. */
+	private static int voyages;
 
 	/** Où est le joueur quand il meurt : resté au point de départ, debout à bord, ou assis aux commandes. */
 	private enum Death { LEFT_BEHIND, ABOARD, SEATED }
@@ -65,7 +78,7 @@ public class RespawnVoyageGameTests {
 			this.helper = helper;
 			dest = nether ? OrbitGameTests.nether(helper) : helper.getLevel();
 			BlockPos here = helper.absolutePos(RespawnMoveGameTests.STATION);
-			target = nether ? new Vec3(here.getX() + 0.5, 200.0, here.getZ() + 0.5) : new Vec3(here.getX() + AWAY + 0.5, 100.0, here.getZ() + 0.5);
+			target = new Vec3(here.getX() + AWAY + APART * voyages++ + 0.5, nether ? 200.0 : 100.0, here.getZ() + 0.5);
 		}
 
 		void force() {
@@ -76,6 +89,16 @@ public class RespawnVoyageGameTests {
 		void release() {
 			TopologyTests.releaseChunks(dest, forced);
 			forced = new LongOpenHashSet();
+		}
+
+		/** Rend tous les chunks sauf un, à deux chunks du vaisseau : le sien reste chargé, sans être simulé. */
+		void freeze() {
+			LongSet all = forced;
+			BlockPos near = BlockPos.containing(target).offset(32, 0, 0);
+			long kept = ChunkPos.pack(near);
+			helper.assertTrue(all.remove(kept), "chunk gardé forcé par cet essai");
+			TopologyTests.releaseChunks(dest, all);
+			forced = new LongOpenHashSet(new long[] {kept});
 		}
 
 		ShipEntity current() {
@@ -137,17 +160,38 @@ public class RespawnVoyageGameTests {
 			}
 		}
 
-		/** Premier échec gardé : la séquence continue après un échec, et n'afficherait que le dernier. */
-		void checkAboard(String label) {
+		/** Étape de l'essai. Premier échec gardé : la séquence continue après un échec, et n'afficherait que le dernier. */
+		void step(Runnable step) {
 			if (failure == null) {
 				try {
-					assertAboard(label);
+					step.run();
 				} catch (GameTestAssertException e) {
 					failure = e;
 				}
 			}
 			if (failure != null) {
 				throw failure;
+			}
+		}
+
+		void checkAboard(String label) {
+			step(() -> assertAboard(label));
+		}
+
+		/** L'essai est bien celui qui est décrit : sinon le joueur ne meurt pas là où le test le croit. */
+		void assertReadyToDie(Case kind, Death where) {
+			if (kind != Case.UNLOADED) {
+				helper.assertTrue(!ship.isRemoved() && current() == ship, "vaisseau resté chargé avant la mort : retrait " + ship.getRemovalReason());
+			}
+			helper.assertTrue(!player.isRemoved(), "joueur présent avant la mort : retrait " + player.getRemovalReason());
+			helper.assertTrue(where != Death.ABOARD || ShipAttachable.isAttached(player), "joueur encore à bord avant la mort");
+			helper.assertTrue(where != Death.SEATED || player.getVehicle() == ship, "joueur encore assis avant la mort");
+			double climbed = ship.getTransform().position().y() - target.y;
+			if (kind == Case.FLYING) {
+				helper.assertTrue(climbed > CLIMB / 20.0 * BEFORE_DEATH / 2.0, "vaisseau en vol : monté de " + climbed + " blocs");
+			}
+			if (kind == Case.FROZEN) {
+				helper.assertTrue(climbed == 0.0 && !dest.isPositionEntityTicking(ship.blockPosition()), "vaisseau figé : monté de " + climbed + " blocs");
 			}
 		}
 
@@ -195,39 +239,39 @@ public class RespawnVoyageGameTests {
 				OrbitGameTests.letLoadersWork();
 				helper.assertTrue(v.dest.isPositionEntityTicking(BlockPos.containing(v.target)), "chunks d'arrivée");
 			})
-			.thenExecute(() -> {
+			.thenExecute(() -> v.step(() -> {
 				if (nether) {
 					v.ship = ShipTransfer.transfer(v.ship, v.dest, v.target, null);
 					helper.assertTrue(v.ship != null, "transfert");
 				} else {
-					v.ship.teleportPose(new Vector3d(v.target.x, v.target.y, v.target.z), new Quaterniond().rotationY(Math.PI / 2.0));
+					v.ship.teleportPose(new Vector3d(v.target.x, v.target.y, v.target.z), kind == Case.TILTED
+						? new Quaterniond().rotationZ(Math.toRadians(35.0)) : new Quaterniond().rotationY(Math.PI / 2.0));
 				}
-				if (kind == Case.FLYING) {
-					// À la verticale : à l'horizontale, il percuterait le vaisseau du test voisin.
-					v.ship.setVelocity(new Vector3d(0.0, 20.0, 0.0));
+				if (kind == Case.FLYING || kind == Case.TILTED || kind == Case.FROZEN) {
+					// À la verticale : à l'horizontale, il quitterait les chunks forcés.
+					v.ship.setVelocity(new Vector3d(0.0, CLIMB, 0.0));
 				}
 				if (kind == Case.UNLOADED) {
 					v.release();
 				}
-			})
-			.thenExecuteAfter(25, () -> {
-				helper.assertTrue(kind == Case.UNLOADED || v.current() != null, "vaisseau arrivé");
-				helper.assertTrue(where != Death.ABOARD || ShipAttachable.isAttached(v.player), "joueur encore à bord avant la mort");
-				helper.assertTrue(where != Death.SEATED || v.player.getVehicle() == v.ship, "joueur encore assis avant la mort");
-			})
+				if (kind == Case.FROZEN) {
+					v.freeze();
+				}
+			}))
+			.thenExecuteAfter(BEFORE_DEATH, () -> v.step(() -> v.assertReadyToDie(kind, where)))
 			.thenWaitUntil(() -> helper.assertTrue(kind != Case.UNLOADED || v.ship.isRemoved() && v.current() == null, "vaisseau pas encore déchargé"))
-			.thenExecute(() -> {
+			.thenExecute(() -> v.step(() -> {
 				if (flooded) {
 					Vec3 cell = v.ship.getTransform().toWorld(new Vec3(v.station.getX() + 0.5, v.station.getY() + 0.05, v.station.getZ() - 0.5));
 					v.dest.setBlockAndUpdate(BlockPos.containing(cell), Blocks.WATER.defaultBlockState());
 				}
 				v.dieAndRespawn();
-			})
+			}))
 			.thenWaitUntil(() -> v.restored(kind))
 			.thenExecute(() -> v.checkAboard("première mort"))
 			.thenExecuteAfter(30, () -> {
 				v.checkAboard("une seconde et demie après");
-				v.dieAndRespawn();
+				v.step(v::dieAndRespawn);
 			})
 			.thenWaitUntil(() -> v.restored(kind))
 			.thenExecute(() -> v.checkAboard("seconde mort"))
@@ -266,10 +310,22 @@ public class RespawnVoyageGameTests {
 		voyage(helper, false, Case.FLYING, Death.ABOARD, RespawnMoveGameTests.ROOM, GameType.SURVIVAL, false);
 	}
 
+	/** Mort debout à bord, le vaisseau en vol et penché de 35° : sa boîte droite recouperait le pont, son corps non. */
+	@GameTest(environment = TopologyTests.NO_GRAVITY, maxTicks = 400)
+	public void dyingAboardATiltedFlyingShip(GameTestHelper helper) {
+		voyage(helper, false, Case.TILTED, Death.ABOARD, RespawnMoveGameTests.ROOM, GameType.SURVIVAL, false);
+	}
+
 	/** Mort assis aux commandes, le vaisseau en vol. */
 	@GameTest(environment = TopologyTests.NO_GRAVITY, maxTicks = 400)
 	public void dyingInThePilotSeat(GameTestHelper helper) {
 		voyage(helper, false, Case.FLYING, Death.SEATED, RespawnMoveGameTests.ROOM, GameType.SURVIVAL, false);
+	}
+
+	/** Mort assis aux commandes d'un vaisseau chargé mais figé : le joueur est encore à l'ancienne place du siège, il réapparaît à bord. */
+	@GameTest(environment = TopologyTests.NO_GRAVITY, maxTicks = 400)
+	public void dyingInThePilotSeatOfAFrozenShip(GameTestHelper helper) {
+		voyage(helper, false, Case.FROZEN, Death.SEATED, RespawnMoveGameTests.ROOM, GameType.SURVIVAL, false);
 	}
 
 	/** Kit de survie, mort à bord. */

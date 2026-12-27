@@ -1,0 +1,16 @@
+{
+  "parent": "spacecraft:block/template_programmable_block_000",
+  "textures": {
+    "code": "spacecraft:block/programmable_block_code_partial",
+    "common": "spacecraft:block/machine_parts_partial",
+    "frame": "spacecraft:block/machine_frame_partial",
+    "panel": "spacecraft:block/machine_panel_partial",
+    "panel_port": "spacecraft:block/machine_panel_port_partial",
+    "particle": "spacecraft:block/se_plate_partial",
+    "rack": "spacecraft:block/programmable_block_rack_partial",
+    "se_dark": "spacecraft:block/se_dark_partial",
+    "se_grate": "spacecraft:block/se_grate_partial",
+    "se_plate": "spacecraft:block/se_plate_partial",
+    "se_vent": "spacecraft:block/se_vent_partial"
+  }
+}

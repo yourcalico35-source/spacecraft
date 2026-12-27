@@ -1,0 +1,7 @@
+{
+	"__comment": "Gabarit de la case 112 de missile_turret_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/missile_turret_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": []
+}

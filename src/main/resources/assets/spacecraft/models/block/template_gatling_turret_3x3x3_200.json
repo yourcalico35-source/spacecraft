@@ -1,0 +1,145 @@
+{
+	"__comment": "Gabarit de la case 200 de gatling_turret_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/gatling_turret_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "dalle [200]",
+			"from": [
+				0,
+				0.3,
+				0
+			],
+			"to": [
+				16,
+				2.6,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13.4,
+						16,
+						15.7
+					],
+					"texture": "#se_plate",
+					"cullface": "north"
+				},
+				"east": {
+					"uv": [
+						0,
+						13.4,
+						16,
+						15.7
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "massif, gradin bas [200]",
+			"from": [
+				0,
+				2.6,
+				8
+			],
+			"to": [
+				8,
+				7,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						9,
+						16,
+						13.4
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						0,
+						9,
+						8,
+						13.4
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						8,
+						16
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "massif, gradin haut [200]",
+			"from": [
+				0,
+				7,
+				12
+			],
+			"to": [
+				4,
+				11,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						5,
+						16,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						0,
+						5,
+						4,
+						9
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						12,
+						4,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		}
+	]
+}

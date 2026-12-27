@@ -51,6 +51,7 @@ import org.jspecify.annotations.Nullable;
  * joueur ordinaire, {@value #RETRY_TICKS} ticks dès que son plan est résolu (même si l'impression est ensuite refusée : un refus
  * coûte au serveur) et {@value #COOLDOWN_TICKS} ticks après une impression réussie. Un joueur ordinaire n'imprime qu'à sa portée
  * ({@link BlueprintPrinter.Request#trusted}). Les règles du monde (place, limites, espace) sont celles de {@link BlueprintPrinter}.
+ * Les parties mobiles du plan s'impriment avec lui, au repos ; le message en donne le nombre.
  * Chaque impression, chaque refus d'accès d'un plan tenu en main et chaque refus d'une pile muette (personne ne lit sa réponse) vont au
  * journal (refus limités en rafale).
  */
@@ -158,7 +159,9 @@ public final class BlueprintPrintCommand {
 					GATES.put(id, new Gate(now, now + COOLDOWN_TICKS));
 				}
 				int shipId = printed.ship().getId();
-				source.sendSuccess(() -> Component.translatable(KEY + "done", plan.name(), plan.blockCount(), shipId), true);
+				int parts = printed.parts().size();
+				source.sendSuccess(() -> parts > 1 ? Component.translatable(KEY + "done_parts", plan.name(), plan.totalBlockCount(), parts, shipId)
+					: Component.translatable(KEY + (parts == 1 ? "done_part" : "done"), plan.name(), plan.totalBlockCount(), shipId), true);
 				if (printed.headsMissing() > 0) {
 					source.sendFailure(Component.translatable(KEY + "heads_missing", printed.headsMissing()));
 				}

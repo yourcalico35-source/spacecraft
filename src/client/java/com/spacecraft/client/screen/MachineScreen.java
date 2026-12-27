@@ -10,6 +10,7 @@ import com.spacecraft.content.recipe.MachineRecipes;
 import com.spacecraft.core.PowerFormat;
 import com.spacecraft.grid.power.PowerReport;
 import com.spacecraft.network.payload.GridInfoPayload;
+import com.spacecraft.registry.SESound;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -18,7 +19,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -320,7 +320,7 @@ public class MachineScreen extends SEScreen<MachineMenu> {
 		if (minecraft == null || minecraft.gameMode == null) {
 			return false;
 		}
-		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+		minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SESound.UI_CLICK.event(), 1.0F));
 		minecraft.gameMode.handleInventoryButtonClick(menu.containerId, buttonId);
 		return true;
 	}

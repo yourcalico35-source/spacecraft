@@ -62,7 +62,9 @@ public enum AutopilotStop implements StringRepresentable {
 	/** Mode cible : la cible est une grille du même équipage et le tir ami est désactivé sur le serveur. */
 	TARGET_FRIENDLY,
 	/** Mode cible : la cible fait partie de la construction du drone (lui-même, ou un vaisseau amarré). */
-	TARGET_SELF;
+	TARGET_SELF,
+	/** Mode cible : les armes sont désactivées sur le serveur (multijoueur ; jamais en solo). */
+	WEAPONS_OFF;
 
 	public static final Codec<AutopilotStop> CODEC = StringRepresentable.fromEnum(AutopilotStop::values);
 

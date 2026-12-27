@@ -58,8 +58,8 @@ public final class LegacySlopeConversion {
 	/**
 	 * Bilan : nombre d'anciennes pentes par nature, dont immergées (l'eau est perdue à la conversion), entrées de construction
 	 * reportées, blocs dont les faces étanches pleines changent (aucun pour les correspondances du catalogue : mêmes faces pleines),
-	 * vaisseaux traités et vaisseaux ignorés (illisibles ou sans grille). Toujours, en plus : un escalier ferme aussi par l'union
-	 * de ses demi-faces avec celles du voisin, une forme seulement par ses faces pleines (message du comptage).
+	 * vaisseaux traités et vaisseaux ignorés (illisibles ou sans grille). En plus, les flancs en marches deviennent des
+	 * triangles : un voisin qui complétait la marche peut ne plus suffire (message du comptage).
 	 */
 	public record Report(int straight, int outer, int inner, int waterlogged, int entries, int airtightChanged, int ships, int skippedShips) {
 		public int total() {
@@ -228,7 +228,7 @@ public final class LegacySlopeConversion {
 			BlockState original = planned.original();
 			Kind kind = kind(original);
 			boolean wet = original.hasProperty(BlockStateProperties.WATERLOGGED) && original.getValue(BlockStateProperties.WATERLOGGED);
-			// Faces étanches pleines comparées ; les demi-faces d'escalier (union avec la demi-face voisine) disparaissent toujours.
+			// Faces étanches pleines comparées ; les flancs, eux, changent toujours de découpe (marche, puis triangle).
 			boolean airtightChanged = Airtightness.profile(original).sealedMask() != Airtightness.profile(planned.target()).sealedMask();
 			report = report.plus(new Report(kind == Kind.STRAIGHT ? 1 : 0, kind == Kind.OUTER ? 1 : 0, kind == Kind.INNER ? 1 : 0, wet ? 1 : 0,
 				planned.entry() != null ? 1 : 0, airtightChanged ? 1 : 0, 0, 0));

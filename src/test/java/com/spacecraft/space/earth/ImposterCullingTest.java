@@ -5,21 +5,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.spacecraft.space.earth.EarthMapping.Imposter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.SplittableRandom;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4d;
-import org.joml.Vector3fc;
+import org.joml.Vector3f;
 import org.joml.Vector4d;
 import org.junit.jupiter.api.Test;
 
 /**
  * Élimination des faces arrière du ciel de l'espace (P6C_DESIGN, « Dessins du ciel regroupés (2026-12-04) ») : la Terre, ses
  * nuages et ses couches d'atmosphère sont dessinés d'un coup (le cube entier, {@code SpaceSkyRenderer}) et le pipeline élimine les
- * faces arrière. Chaque coque est reconstruite comme dans le rendu : coins et enroulement de {@link EarthFace#corner}, échelle des
- * sommets et demi-arête de la matrice d'{@link EarthShells}, en float comme dans les tampons et la pile. Une face doit être vue de
- * face (aire signée positive à l'écran, sens direct, après rognage au plan proche) exactement quand le CPU la compte tournée vers
- * l'œil : {@link Imposter#isVisible} pour l'imposteur, {@link EarthShells#facesTowardEye} pour les coques. Une face vue par la
+ * faces arrière. Chaque coque est reconstruite comme dans le rendu : faces en cases ({@link EarthLight#GRID},
+ * {@link EarthLight#ATMOSPHERE_GRID}), sommets ({@link EarthFace#point}) dans l'ordre de {@link EarthFace#corner}, échelle des sommets et demi-arête de la matrice
+ * d'{@link EarthShells}, en float comme dans les tampons et la pile. Chaque case d'une face doit être vue de face (aire signée
+ * positive à l'écran, sens direct, après rognage au plan proche) exactement quand le CPU compte la face tournée vers l'œil : {@link Imposter#isVisible} pour l'imposteur, {@link EarthShells#facesTowardEye} pour les coques. Une face vue par la
  * tranche (aire négligeable devant ses termes) ne couvre aucun pixel : elle n'est pas jugée, sauf quand l'œil est exactement dans
  * son plan, où elle doit l'être.
  *
@@ -37,6 +38,8 @@ class ImposterCullingTest {
 	private static final double NEAR = 0.05;
 	/** Face vue par la tranche : aire à l'écran sous cette fraction de la somme de ses termes (le signe n'y est pas significatif). */
 	private static final double EDGE_ON = 1.0e-6;
+	/** Cases jugées de chaque face, en fraction de son côté : ses quatre coins et une au milieu. */
+	private static final double[][] CELLS = {{0.0, 0.0}, {1.0, 0.0}, {0.0, 1.0}, {1.0, 1.0}, {0.5, 0.5}};
 	/** Coques dans l'ordre du rendu : Terre (imposteur), nuages, puis les couches d'atmosphère. */
 	private static final int SHELLS = 2 + EarthShells.ATMOSPHERE_LAYERS;
 
@@ -166,13 +169,17 @@ class ImposterCullingTest {
 					tally.widestEdgeOn = Math.max(tally.widestEdgeOn, Math.abs(delta) / NEAR);
 					continue;
 				}
-				double[] area = screenArea(mvp, face, geometry.vertexScale());
-				if (area == null || Math.abs(area[0]) <= EDGE_ON * area[1]) {
-					continue;
+				boolean judged = false;
+				for (double[] cell : CELLS) {
+					double[] area = screenArea(mvp, face, cell, geometry);
+					if (area == null || Math.abs(area[0]) <= EDGE_ON * area[1]) {
+						continue;
+					}
+					assertEquals(cpu, area[0] > 0.0, () -> what + ", case " + Arrays.toString(cell) + " : aire à l'écran " + area[0] + " pour l'imposteur " + imposter);
+					judged = true;
 				}
-				assertEquals(cpu, area[0] > 0.0, () -> what + " : aire à l'écran " + area[0] + " pour l'imposteur " + imposter);
-				tally.judged++;
-				tally.front += cpu ? 1 : 0;
+				tally.judged += judged ? 1 : 0;
+				tally.front += judged && cpu ? 1 : 0;
 			}
 		}
 		return towardEye;
@@ -189,15 +196,18 @@ class ImposterCullingTest {
 	}
 
 	/**
-	 * Aire signée de la face à l'écran (coordonnées normalisées, positive dans le sens direct) et somme des valeurs absolues de ses
-	 * termes, après rognage au plan proche ({@code w > NEAR}) ; null si la face est entièrement derrière lui. Sommets
-	 * {@code vertexScale · coin} en float, comme dans les tampons.
+	 * Aire signée d'une case de la face à l'écran (coordonnées normalisées, positive dans le sens direct) et somme des valeurs
+	 * absolues de ses termes, après rognage au plan proche ({@code w > NEAR}) ; null si la case est entièrement derrière lui. Sommets
+	 * {@code vertexScale · point} en float, comme dans les tampons.
 	 */
-	private static double[] screenArea(Matrix4d mvp, EarthFace face, float vertexScale) {
+	private static double[] screenArea(Matrix4d mvp, EarthFace face, double[] cell, Shell geometry) {
+		int grid = geometry.grid();
 		List<Vector4d> polygon = new ArrayList<>(EarthFace.CORNERS);
 		for (int corner = 0; corner < EarthFace.CORNERS; corner++) {
-			Vector3fc position = face.corner(corner);
-			polygon.add(mvp.transform(new Vector4d(vertexScale * position.x(), vertexScale * position.y(), vertexScale * position.z(), 1.0)));
+			int i = (int) (cell[0] * (grid - 1)) + (EarthFace.cornerA(corner) + 1) / 2;
+			int j = (int) (cell[1] * (grid - 1)) + (EarthFace.cornerB(corner) + 1) / 2;
+			Vector3f position = face.point(2.0F * i / grid - 1.0F, 2.0F * j / grid - 1.0F).mul(geometry.vertexScale());
+			polygon.add(mvp.transform(new Vector4d(position.x, position.y, position.z, 1.0)));
 		}
 		List<Vector4d> clipped = new ArrayList<>(8);
 		for (int k = 0; k < polygon.size(); k++) {
@@ -232,19 +242,19 @@ class ImposterCullingTest {
 	private record Level(double distance, int planeOf) {
 	}
 
-	/** Une coque telle que dessinée : échelle des sommets, demi-arête de la matrice et faces tournées vers l'œil selon le CPU. */
-	private record Shell(String name, float vertexScale, double matrixHalfSize, int towardEye) {
+	/** Une coque telle que dessinée : cases par côté de face, échelle des sommets, demi-arête de la matrice et faces tournées vers l'œil selon le CPU. */
+	private record Shell(String name, int grid, float vertexScale, double matrixHalfSize, int towardEye) {
 		static Shell of(Imposter imposter, int shell) {
 			if (shell == 0) {
-				return new Shell("Terre", 1.0F, imposter.halfSize(), imposter.visibleFaces());
+				return new Shell("Terre", EarthLight.GRID, 1.0F, imposter.halfSize(), imposter.visibleFaces());
 			}
 			if (shell == 1) {
 				double half = EarthShells.cloudHalfSize(imposter);
-				return new Shell("nuages", 1.0F, half, EarthShells.facesTowardEye(imposter, half));
+				return new Shell("nuages", EarthLight.GRID, 1.0F, half, EarthShells.facesTowardEye(imposter, half));
 			}
 			int layer = shell - 2;
-			return new Shell("atmosphère " + (layer + 1), EarthShells.atmosphereVertexScale(layer), imposter.halfSize(),
-				EarthShells.facesTowardEye(imposter, EarthShells.atmosphereHalfSize(imposter, layer)));
+			return new Shell("atmosphère " + (layer + 1), EarthLight.ATMOSPHERE_GRID, EarthShells.atmosphereVertexScale(layer),
+				imposter.halfSize(), EarthShells.facesTowardEye(imposter, EarthShells.atmosphereHalfSize(imposter, layer)));
 		}
 	}
 

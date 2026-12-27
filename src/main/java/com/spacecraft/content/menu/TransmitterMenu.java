@@ -8,10 +8,8 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
-import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -19,7 +17,7 @@ import org.jspecify.annotations.Nullable;
  * ({@link Opening}, menu étendu Fabric) ; portée (m), marche, état actif et puissance demandée (0,1 kW) en données. Les
  * réglages repartent par {@code TransmitterConfigPayload}, validé côté serveur (menu ouvert et valide, débit, bornes).
  */
-public class TransmitterMenu extends SEMenu {
+public class TransmitterMenu extends OwnBlockMenu {
 	public static final int DATA_RANGE = 0;
 	public static final int DATA_ENABLED = 1;
 	public static final int DATA_ACTIVE = 2;
@@ -76,10 +74,5 @@ public class TransmitterMenu extends SEMenu {
 
 	public double demandMW() {
 		return data.get(DATA_DEMAND) / 10000.0;
-	}
-
-	@Override
-	public ItemStack quickMoveStack(Player player, int slotIndex) {
-		return ItemStack.EMPTY;
 	}
 }

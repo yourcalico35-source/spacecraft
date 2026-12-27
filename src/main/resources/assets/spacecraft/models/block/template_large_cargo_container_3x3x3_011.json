@@ -1,0 +1,221 @@
+{
+	"__comment": "Gabarit de la case 011 de large_cargo_container_3x3x3, découpé par tools/multicell_models.py split depuis tools/maquettes/large_cargo_container_3x3x3.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "coffre [011]",
+			"from": [
+				4,
+				0,
+				0
+			],
+			"to": [
+				16,
+				16,
+				16
+			],
+			"faces": {
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#wall"
+				}
+			}
+		},
+		{
+			"name": "arceau 1, flanc 1 [011]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				4,
+				16,
+				1
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						4,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						1,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "arceau 2, flanc 1 [011]",
+			"from": [
+				0,
+				0,
+				15
+			],
+			"to": [
+				4,
+				16,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						15,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "west"
+				}
+			}
+		},
+		{
+			"name": "platine de flanc 1 [011]",
+			"from": [
+				2.5,
+				2,
+				2
+			],
+			"to": [
+				4,
+				14,
+				14
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						12,
+						2,
+						13.5,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						2.5,
+						2,
+						4,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						2,
+						2,
+						14,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						2.5,
+						2,
+						4,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						2.5,
+						2,
+						4,
+						14
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "port ouest [011]",
+			"from": [
+				0,
+				5,
+				5
+			],
+			"to": [
+				4,
+				11,
+				11
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						6,
+						0,
+						10,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"south": {
+					"uv": [
+						6,
+						0,
+						10,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						6,
+						0,
+						10,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"down": {
+					"uv": [
+						6,
+						0,
+						10,
+						6
+					],
+					"texture": "#se_port"
+				}
+			}
+		}
+	]
+}

@@ -8,13 +8,16 @@ import com.spacecraft.blueprint.ProjectorMenu;
 import com.spacecraft.client.input.ModKeyMappings;
 import com.spacecraft.client.logic.ClientBlockScreens;
 import com.spacecraft.client.logic.LogicUi;
+import com.spacecraft.client.logic.SettingsCopyBar;
 import com.spacecraft.client.screen.SEScreen;
 import com.spacecraft.client.tabs.RowList;
 import com.spacecraft.logic.config.BlockConfigService;
 import com.spacecraft.logic.config.CommonConfig;
 import com.spacecraft.logic.config.ConfigValue;
+import com.spacecraft.network.payload.BlockSettingsPayload;
 import com.spacecraft.network.payload.BlueprintUploadPayload;
 import com.spacecraft.network.payload.ProjectionPayload;
+import com.spacecraft.registry.SESound;
 import com.spacecraft.ship.math.AxisRotation;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,37 +30,38 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Écran du projecteur (P9_DESIGN §9.4) : plan chargé (nom, auteur, blocs), bilan plan ↔ réalité (construits, à souder, à
- * construire, en attente d'appui, conflits, blocs en trop, blocs vanilla), décalage par axe (±1, ±5 avec Maj), rotation par
+ * construire, en attente d'appui, conflits, blocs en trop, blocs vanilla, parties mobiles qui attendent leur tête), décalage par axe (±1, ±5 avec Maj), rotation par
  * quarts de tour autour de chaque axe, marche/arrêt et retrait du plan. Tout part par {@code BlockConfigPayload} et l'écran
  * suit l'état renvoyé par le serveur : rien n'est appliqué localement. Sans plan, il rappelle comment en charger un.
  *
- * <p>Seule exception, la rangée « Couches » (P9_DESIGN §9.11) : elle règle l'affichage de ce joueur
- * ({@link ClientProjections#setLayers}) et n'envoie rien ; grisée tant que ce client n'a pas la projection (à l'arrêt, sans énergie,
- * trop loin).
+ * <p>Seule exception, la rangée « Couches » (P9_DESIGN §9.11), commune à tous : elle répond aussitôt et passe par
+ * {@link ClientProjections#setLayers}, avec le droit de bâtir la projection et non de configurer le bloc ; grisée tant que ce client
+ * n'a pas la projection (à l'arrêt, sans énergie, trop loin).
  *
  * <p>Sur un serveur distant (bibliothèque côté client, 2026-12-05, D1-B), un bouton « Bibliothèque » ouvre dans l'écran même un
  * panneau des plans du PC (recherche, liste, « Charger ») : le plan choisi part au serveur pour ce projecteur
  * ({@link ClientBlueprintLibrary#upload}), sans fermer le menu ; le panneau garde les touches tapées dans sa recherche (la
  * touche de l'inventaire ne ferme pas l'écran). En solo, le dossier est celui du serveur intégré : pas de bouton.
  */
-public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBlockScreens.StateListener {
+public class ProjectorScreen extends SEScreen<ProjectorMenu> implements SettingsCopyBar.Host {
 	private static final int WIDTH = 256;
-	private static final int HEIGHT = 230;
+	private static final int HEIGHT = 233;
 	private static final int PAD = 8;
-	private static final int PLAN_Y = 32;
-	private static final int REPORT_Y = 58;
-	private static final int OFFSET_Y = 132;
-	private static final int ROTATION_Y = 152;
-	private static final int LAYER_LABEL_Y = 168;
-	private static final int LAYER_Y = 178;
-	private static final int BUTTONS_Y = 196;
-	private static final int HINT_Y = 214;
+	/** « Copier » et « Coller » ({@link SettingsCopyBar}), en haut à droite, sur la ligne de l'état. */
+	private static final int COPY_X = WIDTH - PAD - SettingsCopyBar.WIDTH;
+	private static final int PLAN_Y = 35;
+	private static final int REPORT_Y = 61;
+	private static final int OFFSET_Y = 135;
+	private static final int ROTATION_Y = 155;
+	private static final int LAYER_LABEL_Y = 171;
+	private static final int LAYER_Y = 181;
+	private static final int BUTTONS_Y = 199;
+	private static final int HINT_Y = 217;
 	private static final int AXIS_W = 78;
 	/** Rangée des couches, relative à {@link #PAD} : début et largeur du bouton de chaque affichage, puis « − », numéro et « + ». */
 	private static final int[] MODE_X = {0, 40, 108};
@@ -75,6 +79,7 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 	private CompoundTag state = new CompoundTag();
 	private CompoundTag custom = new CompoundTag();
 	private boolean hasState;
+	private final SettingsCopyBar settings;
 	/** Panneau « Bibliothèque » ouvert (serveur distant). */
 	private boolean libraryOpen;
 	private boolean libraryReading;
@@ -83,6 +88,7 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 
 	public ProjectorScreen(ProjectorMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title, WIDTH, HEIGHT);
+		settings = new SettingsCopyBar(menu.containerId, COPY_X, 17, new SettingsCopyBar.NoticeArea(4, 17, COPY_X - 9, 1));
 		CompoundTag known = ClientBlockScreens.state(menu.containerId);
 		if (known != null) {
 			read(known);
@@ -119,7 +125,13 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 	}
 
 	@Override
+	public SettingsCopyBar settingsCopy() {
+		return settings;
+	}
+
+	@Override
 	public void onState(CompoundTag newState) {
+		settings.read(newState);
 		read(newState);
 	}
 
@@ -149,6 +161,11 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 		return custom.contains(ProjectorBlockEntity.PLAN_NAME);
 	}
 
+	/** Position et rotation se règlent sur un plan : sans lui, le serveur refuse le collage. */
+	private @Nullable Component beforeCopy(BlockSettingsPayload.Op op) {
+		return op == BlockSettingsPayload.Op.PASTE && !hasPlan() ? Component.translatable("gui.spacecraft.config.no_plan") : null;
+	}
+
 	private @Nullable ConfigValue value(int fieldId) {
 		for (BlockConfigService.FieldValue value : BlockConfigService.values(state)) {
 			if (value.id() == fieldId) {
@@ -169,7 +186,7 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 
 	private void playClick() {
 		if (minecraft != null) {
-			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+			minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SESound.UI_CLICK.event(), 1.0F));
 		}
 	}
 
@@ -185,6 +202,7 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 	protected void extractPanelContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 		int x = leftPos;
 		int y = topPos;
+		settings.extract(graphics, font, x, y, mouseX, mouseY);
 		graphics.fill(x + PAD, y + PLAN_Y - 3, x + WIDTH - PAD, y + PLAN_Y - 2, AMBER_DIM);
 		if (!hasState) {
 			return;
@@ -201,11 +219,11 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 				line++;
 			}
 		} else {
-			extractPlan(graphics, x, y);
+			extractPlan(graphics, x, y, mouseX, mouseY);
 		}
 		boolean plan = hasPlan();
-		graphics.fill(x + PAD, y + OFFSET_Y - 5, x + WIDTH - PAD, y + OFFSET_Y - 4, AMBER_DIM);
-		graphics.text(font, Component.translatable("gui.spacecraft.projector.offset"), x + PAD, y + OFFSET_Y - 14 + 3, TEXT_DIM, false);
+		graphics.fill(x + PAD, y + OFFSET_Y - 12, x + WIDTH - PAD, y + OFFSET_Y - 11, AMBER_DIM);
+		graphics.text(font, Component.translatable("gui.spacecraft.projector.offset"), x + PAD, y + OFFSET_Y - 10, TEXT_DIM, false);
 		String[] axes = {"X", "Y", "Z"};
 		for (int i = 0; i < 3; i++) {
 			int ax = x + PAD + i * (AXIS_W + 4);
@@ -227,7 +245,7 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 		extractBottomButtons(graphics, x, y, mouseX, mouseY);
 	}
 
-	/** Couches montrées à ce joueur : affichage, numéro et ce qu'il y reste à construire ; les touches en infobulle du libellé. */
+	/** Couches montrées : affichage, numéro et ce qu'il y reste à construire ; les touches en infobulle du libellé. */
 	private void extractLayers(GuiGraphicsExtractor graphics, int x, int y, int mouseX, int mouseY) {
 		ClientProjections.Projection projection = projection();
 		boolean known = projection != null;
@@ -305,7 +323,7 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 		graphics.text(font, blocks, x + width - blocksWidth, y, RowList.ink(TEXT_DIM, selected), false);
 	}
 
-	private void extractPlan(GuiGraphicsExtractor graphics, int x, int y) {
+	private void extractPlan(GuiGraphicsExtractor graphics, int x, int y, int mouseX, int mouseY) {
 		String name = custom.getStringOr(ProjectorBlockEntity.PLAN_NAME, "");
 		Component blocks = Component.translatable("gui.spacecraft.projector.blocks", custom.getIntOr(ProjectorBlockEntity.PLAN_BLOCKS, 0));
 		graphics.text(font, LogicUi.trim(font, Component.translatable("gui.spacecraft.projector.plan", name).getString(), 160), x + PAD, y + PLAN_Y,
@@ -336,6 +354,16 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 		if (unknown > 0) {
 			line(graphics, x + PAD, ry + 44, "gui.spacecraft.projector.unknown", unknown, TEXT_DIM);
 		}
+		int waiting = report.getIntOr("waiting_parts", 0);
+		if (waiting > 0) {
+			// Parties mobiles (P9_DESIGN §9.12) : à la place des cases non chargées, ou à leur droite s'il y a les deux.
+			int left = PAD + (unknown > 0 ? 120 : 0);
+			String text = LogicUi.trim(font, ProjectionHud.waiting(waiting).getString(), WIDTH - PAD - left);
+			graphics.text(font, text, x + left, ry + 44, AMBER, false);
+			if (inArea(left, REPORT_Y + 9 + 43, font.width(text), 10, mouseX, mouseY)) {
+				graphics.setTooltipForNextFrame(font, font.split(Component.translatable("gui.spacecraft.projector.waiting_tooltip"), 200), mouseX, mouseY);
+			}
+		}
 	}
 
 	/** Ligne « libellé : n », colorée si n > 0. */
@@ -349,6 +377,9 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 		graphics.text(font, name.isEmpty() ? title : Component.literal(name), titleLabelX, titleLabelY, AMBER, false);
 		if (!hasState) {
 			graphics.text(font, Component.translatable("gui.spacecraft.config.loading"), PAD, 18, TEXT_DIM, false);
+			return;
+		}
+		if (settings.showsNotice()) {
 			return;
 		}
 		Component status;
@@ -367,13 +398,16 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 			color = custom.getBooleanOr(BlockConfigService.STATUS_BAD, false) ? BAD : custom.getBooleanOr(ProjectorBlockEntity.PROJECTING, false)
 				? GOOD : TEXT_DIM;
 		}
-		graphics.text(font, status, PAD, 18, color, false);
+		graphics.text(font, LogicUi.trim(font, status.getString(), COPY_X - PAD - 5), PAD, 18, color, false);
 	}
 
 	// --- Interactions ----------------------------------------------------------------------------------------
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (settings.mouseClicked(event, this::beforeCopy)) {
+			return true;
+		}
 		if (event.button() == 0 && hasState && click(event)) {
 			return true;
 		}
@@ -430,7 +464,7 @@ public class ProjectorScreen extends SEScreen<ProjectorMenu> implements ClientBl
 		return clickLayers(mx, my, step);
 	}
 
-	/** Rangée des couches : réglage de ce client, rien n'est envoyé. */
+	/** Rangée des couches. */
 	private boolean clickLayers(double mx, double my, int step) {
 		ClientProjections.Projection projection = projection();
 		if (projection == null) {

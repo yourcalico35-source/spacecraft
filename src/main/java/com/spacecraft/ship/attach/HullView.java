@@ -115,6 +115,8 @@ public final class HullView {
 	final List<ShipEntity> near = new ArrayList<>();
 	/** Candidats retenus d'un jugement, réutilisée. */
 	final List<ShipEntity> candidates = new ArrayList<>();
+	/** Vaisseaux qui coincent le joueur ou sa monture ce tick ({@code HullGuard#crushTick}), réutilisée ; vide entre deux appels. */
+	final List<ShipEntity> pins = new ArrayList<>(2);
 	/**
 	 * Vaisseaux autour du joueur ({@code HullGuard#shipsAround}, M-12.1), réutilisée, et sa requête dans l'index. Gardée jusqu'au
 	 * prochain appel (mémo du tick) ou à l'effacement de l'état.
@@ -196,6 +198,16 @@ public final class HullView {
 		out.appeared = appeared;
 	}
 
+	/** Une mémoire d'un vaisseau arrivé sur le joueur (écrasement vrai) ? */
+	boolean arrived() {
+		for (int i = 0; i < crushSize; i++) {
+			if (crushKeys[i] >= 0 && crushes[i].kind() == HullPath.Crush.ARRIVED) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/** Une mémoire de l'écrasement est-elle gardée pour la clé {@code key} ? */
 	boolean hasCrush(int key) {
 		for (int i = 0; i < crushSize; i++) {
@@ -227,6 +239,13 @@ public final class HullView {
 		crushKeys[crushSize] = key;
 		crushes[crushSize].set(memory);
 		crushSize++;
+	}
+
+	/** Oublie toutes les mémoires d'écrasement. */
+	void forgetCrushes() {
+		while (crushSize > 0) {
+			forgetCrush(crushSize - 1);
+		}
 	}
 
 	void forgetCrush(int index) {
@@ -458,9 +477,7 @@ public final class HullView {
 		aroundManager = null;
 		Arrays.fill(candidatePaths, null);
 		Arrays.fill(candidatePoses, null);
-		while (crushSize > 0) {
-			forgetCrush(crushSize - 1);
-		}
+		forgetCrushes();
 		rescuedSize = 0;
 		resendOnConfirm = false;
 		moved = false;

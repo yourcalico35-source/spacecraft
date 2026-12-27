@@ -4,7 +4,9 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.spacecraft.content.block.FacingRoll;
+import com.spacecraft.content.block.armor.shape.ShapeOrientation;
 import com.spacecraft.ship.dock.LocalTransform;
+import com.spacecraft.ship.math.AxisRotation;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,7 +31,8 @@ import org.joml.Vector3dc;
  *       l'axe d'avant le roulis au roulis 0, tourné avec le roulis (FACING_ROLL_DESIGN) ;</li>
  *   <li>piston : {@code O = B + ½ + ½f}, {@code a = f}.</li>
  * </ul>
- * Une articulation déjà reliée garde l'axe sauvegardé dans son lien.
+ * Une articulation déjà reliée garde l'axe sauvegardé dans son lien. {@link #hingeAxis(Direction, int)} ne tourne pas avec le bloc : une
+ * base de charnière tournée avec sa grille note donc si son axe lui est opposé ({@link #hingeReversedAfter}).
  */
 public record JointAxis(JointKind kind, Vector3dc origin, Vector3dc axis) {
 	private static final Codec<Vector3dc> VECTOR = Codec.DOUBLE.listOf().comapFlatMap(list -> {
@@ -63,6 +66,16 @@ public record JointAxis(JointKind kind, Vector3dc origin, Vector3dc axis) {
 		return FacingRoll.rolled(facing, roll, hingeAxis(facing));
 	}
 
+	/**
+	 * Charnière de face avant {@code facing} et de roulis {@code roll}, d'axe opposé à {@link #hingeAxis(Direction, int)} si
+	 * {@code reversed}, tournée par {@code rotation} avec sa grille : son axe, tourné aussi, est-il opposé à celui de sa nouvelle
+	 * orientation ?
+	 */
+	public static boolean hingeReversedAfter(Direction facing, int roll, boolean reversed, AxisRotation rotation) {
+		ShapeOrientation turned = FacingRoll.orientation(facing, roll).then(rotation);
+		return reversed != (rotation.apply(hingeAxis(facing, roll)) != hingeAxis(turned.north(), FacingRoll.roll(turned)));
+	}
+
 	/** Géométrie d'une tête créée par la base en {@code base}, face avant {@code facing}, au roulis 0. */
 	public static JointAxis spawn(JointKind kind, BlockPos base, Direction facing) {
 		return spawn(kind, base, facing, 0);
@@ -94,6 +107,11 @@ public record JointAxis(JointKind kind, Vector3dc origin, Vector3dc axis) {
 		// t = O − R·O : la droite (O, a) est fixe.
 		Vector3d translation = rotation.transform(new Vector3d(origin)).negate().add(origin);
 		return new LocalTransform(rotation, translation);
+	}
+
+	/** Même droite, sens opposé : une valeur {@code θ} y devient {@code −θ}. */
+	public JointAxis reversed() {
+		return new JointAxis(kind, origin, new Vector3d(axis).negate());
 	}
 
 	/** Même géométrie après réindexation de la base ({@code mapping} : ancien repère local de la base → nouveau). */

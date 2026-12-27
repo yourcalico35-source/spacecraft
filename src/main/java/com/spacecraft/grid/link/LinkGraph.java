@@ -22,6 +22,12 @@ public interface LinkGraph<K> {
 	/** Connecteur en face, ou null. */
 	@Nullable K partner(K connector);
 
+	/**
+	 * Ce lien réunit-il deux pièces d'une même construction (base et tête d'une articulation), et non deux constructions amarrées
+	 * (connecteurs verrouillés) ?
+	 */
+	boolean sameConstruction(K connector);
+
 	/** Grille courante du connecteur, ou null (non chargée, pas encore construite). */
 	@Nullable BlockGrid gridOf(K connector);
 

@@ -61,6 +61,8 @@ public abstract class AbstractWeaponBlockEntity extends SEBlockEntity implements
 	private @Nullable UUID shooterPlayer;
 	/** Coups tirés depuis la création (statistiques, tests). */
 	private long shotsFired;
+	/** Tick de jeu du dernier son de tir (non sauvegardé). */
+	private long shotSoundTick = Long.MIN_VALUE;
 
 	protected AbstractWeaponBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, WeaponKind kind) {
 		super(type, pos, state);
@@ -91,6 +93,18 @@ public abstract class AbstractWeaponBlockEntity extends SEBlockEntity implements
 
 	public long shotsFired() {
 		return shotsFired;
+	}
+
+	/**
+	 * Le coup qui part doit-il porter le son ? Un fichier porte deux coups ({@code SESound#GATLING}) : le premier d'une rafale, puis un sur
+	 * deux. Au plus un son tous les deux coups, comme avec un compte de parité, mais une rafale ne commence jamais muette.
+	 */
+	boolean takeShotSound(long gameTime) {
+		if (shotSoundTick <= gameTime && gameTime - shotSoundTick < 2L * definition().cooldownTicks() && shotSoundTick != Long.MIN_VALUE) {
+			return false;
+		}
+		shotSoundTick = gameTime;
+		return true;
 	}
 
 	// --- Munitions ----------------------------------------------------------------------------------------------

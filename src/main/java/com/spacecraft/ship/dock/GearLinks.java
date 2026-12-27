@@ -1,7 +1,8 @@
 package com.spacecraft.ship.dock;
 
-import com.spacecraft.content.block.ship.LandingGearBlock;
+import com.spacecraft.content.block.ship.LandingPad;
 import com.spacecraft.grid.construction.BuildStage;
+import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.ShipSettings;
@@ -32,12 +33,14 @@ import org.jspecify.annotations.Nullable;
  * remorqueur arrêté s'endort sous son pilote, membre ou repère de son groupe, et la touche P doit encore trouver l'épave qu'il
  * touche), les mêmes cinq points sondés que pour le garage ({@code LandingGears}), juste devant
  * chaque patin, sont ramenés dans le repère local des vaisseaux dont l'AABB recoupe la sienne et testés contre leurs
- * blocs. Patin au contact, vitesse relative sous {@link ShipSettings#parkMaxLinearSpeed} et
- * {@link ShipSettings#parkMaxAngularSpeed} pendant {@link ShipSettings#parkTicks} ticks : verrouillage automatique (lien
+ * blocs. Un train de plusieurs cases est sondé devant chacune de ses cases de patin, mais compte pour un seul patin, désigné par sa
+ * case principale : un contact et un compteur par vaisseau touché, un lien au plus. Patin au contact, vitesse relative sous
+ * {@link ShipSettings#parkMaxLinearSpeed} et {@link ShipSettings#parkMaxAngularSpeed} pendant {@link ShipSettings#parkTicks} ticks : verrouillage automatique (lien
  * {@code GEAR} avec la transformation relative courante, sans recalage). Déverrouillage d'un verrou automatique : entrée fraîche
  * non nulle d'un pilote du vaisseau qui porte le patin (pas celle du porteur), touche P, patin cassé ou non fonctionnel ; un
  * verrou posé avec P ne saute pas à la commande, seulement à la touche, au patin cassé ou à l'arrachement ({@link GearBreakaway}).
- * Le verrouillage automatique est ensuite suspendu pour cette paire tant qu'un patin la touche encore. La suspension tombe quand
+ * Le verrouillage automatique est ensuite suspendu pour cette paire tant qu'un patin la touche encore, et pour un train à cheval sur ce
+ * vaisseau et sur un autre : libéré de l'un, il ne saisit pas le second. La suspension tombe quand
  * le vaisseau du train, balayé, ne trouve plus la paire au contact, quand les deux vaisseaux sont hors de portée l'un de l'autre
  * (boîte du vaisseau du train gonflée d'un bloc, même si celui-ci n'est pas balayé : ancré, endormi hors de toute construction
  * pilotée), ou quand l'un des deux n'est plus chargé dans ce niveau (déchargement, changement de dimension,
@@ -52,7 +55,7 @@ final class GearLinks {
 	private static final double PROBE_DEPTH = 0.06;
 	private static final double PROBE_SPREAD = 0.3;
 
-	/** Patin {@code gearPos} de {@code gearShip} au contact du bloc {@code touched} de {@code carrier}. */
+	/** Patin {@code gearPos} (case principale du train) de {@code gearShip} au contact du bloc {@code touched} de {@code carrier}. */
 	record GearContact(ShipEntity gearShip, BlockPos gearPos, ShipEntity carrier, BlockPos touched, boolean slow) {
 	}
 
@@ -113,7 +116,7 @@ final class GearLinks {
 	 */
 	static boolean isPadSide(ShipEntity ship, DockLink link) {
 		return link.side() == DockLink.GearSide.PAD
-			|| link.side() == DockLink.GearSide.UNKNOWN && ship.getBlockState(link.selfPos()).getBlock() instanceof LandingGearBlock;
+			|| link.side() == DockLink.GearSide.UNKNOWN && LandingPad.at(ship.getBlockState(link.selfPos()));
 	}
 
 	/**
@@ -128,7 +131,7 @@ final class GearLinks {
 	/** Patin fonctionnel au bloc local {@code pos} (P4 : complet ou endommagé sans perte). */
 	static boolean isOperationalGear(ShipEntity ship, BlockPos pos) {
 		BlockState state = ship.getBlockState(pos);
-		return state.getBlock() instanceof LandingGearBlock && BuildStage.isOperational(state);
+		return LandingPad.at(state) && BuildStage.isOperational(state);
 	}
 
 	/**
@@ -183,21 +186,28 @@ final class GearLinks {
 				continue;
 			}
 			List<GearContact> found = new ArrayList<>();
+			// Un contact par train et par vaisseau touché : à cheval sur deux, il se verrouille au premier qui l'accepte.
+			Set<PairKey> kept = new HashSet<>();
 			for (int gear = 0; gear < hull.gearCount(); gear++) {
-				BlockPos gearPos = new BlockPos(hull.gearX(gear), hull.gearY(gear), hull.gearZ(gear));
+				BlockPos padPos = new BlockPos(hull.gearX(gear), hull.gearY(gear), hull.gearZ(gear));
+				BlockPos gearPos = MultiCellBlock.mainOf(ship.getBlockState(padPos), padPos);
 				if (ship.dock().linkAt(DockLink.Kind.GEAR, gearPos) != null) {
 					continue;
 				}
 				for (ShipEntity other : others) {
-					BlockPos touched = probe(ship, gearPos, hull.gearFacing(gear), other);
+					BlockPos touched = probe(ship, padPos, hull.gearFacing(gear), other);
 					if (touched != null) {
+						// Paire notée pour chaque case : une suspension tient tant qu'une case du train touche encore l'autre vaisseau.
+						touchingPairs.add(new ShipPair(ship.getUUID(), other.getUUID()));
+						PairKey key = new PairKey(ship.getUUID(), gearPos, other.getUUID());
+						if (!kept.add(key)) {
+							continue;
+						}
 						boolean slow = slowRelative(ship, other, gearPos);
 						found.add(new GearContact(ship, gearPos, other, touched, slow));
-						touchingPairs.add(new ShipPair(ship.getUUID(), other.getUUID()));
 						if (slow) {
-							touching.add(new PairKey(ship.getUUID(), gearPos, other.getUUID()));
+							touching.add(key);
 						}
-						break;
 					}
 				}
 			}
@@ -229,15 +239,23 @@ final class GearLinks {
 			return scanned.contains(pair.gearShip()) && !excluded.contains(pair);
 		});
 		for (List<GearContact> list : fresh.values()) {
+			// Trains dont un contact est suspendu : libres tant qu'il dure, quel que soit l'autre vaisseau touché.
+			Set<BlockPos> suspended = new HashSet<>();
+			if (!inhibited.isEmpty()) {
+				for (GearContact contact : list) {
+					if (inhibited.contains(new ShipPair(contact.gearShip().getUUID(), contact.carrier().getUUID()))) {
+						suspended.add(contact.gearPos());
+					}
+				}
+			}
 			for (GearContact contact : list) {
 				if (!contact.slow()) {
 					continue;
 				}
 				PairKey key = new PairKey(contact.gearShip().getUUID(), contact.gearPos(), contact.carrier().getUUID());
 				int ticks = counters.merge(key, 1, Integer::sum);
-				ShipPair pair = new ShipPair(key.gearShip(), key.carrier());
 				// Patin déjà lié testé avant les droits (qui parcourent les constructions) : un vaisseau garé ne paie rien.
-				if (ticks >= ShipSettings.parkTicks && !inhibited.contains(pair)
+				if (ticks >= ShipSettings.parkTicks && !suspended.contains(contact.gearPos())
 					&& contact.gearShip().dock().linkAt(DockLink.Kind.GEAR, contact.gearPos()) == null
 					&& DockPermissions.gearAutoLockAllowed(contact.gearShip(), contact.carrier())) {
 					service.lockGear(contact, null, DockLink.LockMode.AUTO);
@@ -252,8 +270,8 @@ final class GearLinks {
 		return cluster != null && cluster.contains(b);
 	}
 
-	/** Bloc de {@code other} touché par l'un des cinq points sondés devant le patin, ou null. */
-	private static @Nullable BlockPos probe(ShipEntity ship, BlockPos gearPos, Direction facing, ShipEntity other) {
+	/** Bloc de {@code other} touché par l'un des cinq points sondés devant la case de patin {@code padPos}, ou null. */
+	private static @Nullable BlockPos probe(ShipEntity ship, BlockPos padPos, Direction facing, ShipEntity other) {
 		ShipTransform pose = ship.getTransform();
 		ShipTransform otherPose = other.getTransform();
 		ShipShapes shapes = new ShipShapes(other.getStorage());
@@ -261,9 +279,9 @@ final class GearLinks {
 		int u = (axis + 1) % 3;
 		int v = (axis + 2) % 3;
 		double[] center = {
-			gearPos.getX() + 0.5 + facing.getStepX() * (0.5 + PROBE_DEPTH),
-			gearPos.getY() + 0.5 + facing.getStepY() * (0.5 + PROBE_DEPTH),
-			gearPos.getZ() + 0.5 + facing.getStepZ() * (0.5 + PROBE_DEPTH)};
+			padPos.getX() + 0.5 + facing.getStepX() * (0.5 + PROBE_DEPTH),
+			padPos.getY() + 0.5 + facing.getStepY() * (0.5 + PROBE_DEPTH),
+			padPos.getZ() + 0.5 + facing.getStepZ() * (0.5 + PROBE_DEPTH)};
 		double[] local = new double[3];
 		Vector3d world = new Vector3d();
 		Vector3d inOther = new Vector3d();

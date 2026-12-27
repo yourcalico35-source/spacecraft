@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/wheel_suspension_1x1"
+    "model": "spacecraft:block/wheel_suspension_1x1_item"
   }
 }

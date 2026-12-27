@@ -18,14 +18,19 @@ import com.spacecraft.content.block.logic.EventControllerBlock;
 import com.spacecraft.content.block.logic.InteriorLightBlock;
 import com.spacecraft.content.block.logic.ProgrammableBlock;
 import com.spacecraft.content.block.logic.SensorBlock;
+import com.spacecraft.content.block.logic.TextScreenBlock;
 import com.spacecraft.content.block.logic.TimerBlock;
 import com.spacecraft.content.block.machine.RefineryBlock;
+import com.spacecraft.content.block.mech.JointBase;
 import com.spacecraft.content.block.power.BatteryBlock;
 import com.spacecraft.content.block.power.ReactorBlock;
 import com.spacecraft.content.block.ship.ConnectorBlock;
 import com.spacecraft.content.block.ship.MergeBlock;
 import com.spacecraft.content.blockentity.SEBlockEntity;
 import com.spacecraft.content.blockentity.life.GravityGeneratorBlockEntity;
+import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
+import com.spacecraft.forcefield.ForceFieldBlock;
+import com.spacecraft.forcefield.ForceFieldFrameBlock;
 import com.spacecraft.grid.GridMembership;
 import com.spacecraft.grid.construction.BuildStage;
 import com.spacecraft.grid.construction.ChunkConstructionStore;
@@ -44,6 +49,7 @@ import com.spacecraft.ship.ShipSettings;
 import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.attach.ShipAttachable;
 import com.spacecraft.ship.attach.ShipAttachment;
+import com.spacecraft.ship.interact.ShipProtection;
 import com.spacecraft.ship.joint.JointConversion;
 import com.spacecraft.ship.joint.JointHeads;
 import com.spacecraft.ship.limit.SingleBlockGrids;
@@ -94,8 +100,9 @@ import org.jspecify.annotations.Nullable;
 /**
  * Vaisseau → monde. L'orientation est ramenée à la plus proche des 24 orientations axiales, tout est
  * pré-validé (orientation représentable, place libre, zone active, droits du joueur, aucune créature dans un bloc
- * posé), puis les blocs sont posés en une fois, l'entité est supprimée, et enfin le contenu des block entities est
- * restauré. En cas de refus, rien n'est modifié ; à aucun moment les blocs posés et le vaisseau ne coexistent.
+ * posé, aucune case dans une zone protégée par un mod), puis les blocs sont posés en une fois, l'entité est supprimée, et enfin le
+ * contenu des block entities est restauré. En cas de refus, rien n'est modifié ; à aucun moment les blocs posés et le vaisseau ne
+ * coexistent.
  *
  * <p>Une construction articulée est convertie en entier ({@link JointConversion}), quelle que soit la partie visée : les blocs de la
  * grille qui porte la première base reviennent dans le monde, et les têtes des pistons, rotors et charnières restent des vaisseaux
@@ -108,7 +115,7 @@ public final class ShipDisassembler {
 	 * P8 (lot C) : aussi les états visibles de nos blocs (fusion, connecteur, charge, réacteur, raffinerie, bouche, phase de porte),
 	 * sans quoi deux vaisseaux basculés l'un par rapport à l'autre ne pourraient jamais fusionner (leurs blocs de fusion
 	 * seraient « non tournables »). P9 : états visibles des blocs logiques (lot 2 : minuterie en cours, capteur et contrôleur
-	 * actifs, panneau appuyé et son bouton allumé, lampe allumée), du projecteur (lot 5) et du bloc programmable (lot 6 : écran allumé) ; leur
+	 * actifs, panneau appuyé et son bouton allumé, lampe allumée), du projecteur (lot 5), du bloc programmable (lot 6 : écran allumé) et des écrans (dalle allumée) ; leur
 	 * orientation ({@code facing}) est tournée comme celle de tout bloc. P7 (étape 11) : caisson de la porte de hangar
 	 * ({@code housing}, recalculé par sa block entity après un basculement). Le roulis ({@code SEBlock#ROLL}) n'en fait pas partie :
 	 * c'est une orientation, tournée avec la face par {@code FacingRollBlock#rotated} (branche {@link OrientedBlock}). {@code Property#equals}
@@ -120,7 +127,9 @@ public final class ShipDisassembler {
 		MergeBlock.MERGE, ConnectorBlock.LINK, BatteryBlock.CHARGE, ReactorBlock.ACTIVE, RefineryBlock.ACTIVE, AirVentBlock.DEPRESSURIZE,
 		SlidingDoorBlock.PHASE,
 		HangarDoorBlock.HOUSING, TimerBlock.RUNNING, SensorBlock.ACTIVE, EventControllerBlock.ACTIVE, ButtonPanelBlock.PRESSED, InteriorLightBlock.LIT,
-		ButtonPanelBlock.BUTTON, ProjectorBlock.ACTIVE, ProgrammableBlock.RUNNING).collect(Collectors.toUnmodifiableSet());
+		ButtonPanelBlock.BUTTON, ProjectorBlock.ACTIVE, ProgrammableBlock.RUNNING, TextScreenBlock.LIT,
+		// Tubes d'un cadre de champ de force : relevés par sa block entity.
+		ForceFieldFrameBlock.LINKS[0], ForceFieldFrameBlock.LINKS[1], ForceFieldFrameBlock.LINKS[2], ForceFieldFrameBlock.LINKS[3]).collect(Collectors.toUnmodifiableSet());
 
 	/** Propriété de connexion par face → sa face ({@code PipeBlock#PROPERTY_BY_DIRECTION} inversée). */
 	private static final Map<Property<?>, Direction> PIPE_DIRECTIONS = pipeDirections();
@@ -141,14 +150,19 @@ public final class ShipDisassembler {
 		float vanillaWear, int paint) {
 	}
 
-	/** Désassemblage administrateur (commande) : aucune vérification de droits de construction, ni de limite de vaisseaux. */
+	/**
+	 * Désassemblage administrateur (commande) : aucune vérification de droits de construction, de zone protégée, ni de limite de
+	 * vaisseaux. Les données des blocs réservés aux opérateurs ne sont pas rechargées pour autant ({@link #loadBlockEntity}) :
+	 * l'opérateur n'a pas écrit ce que le vaisseau transporte.
+	 */
 	public static ShipOperationResult disassemble(ShipEntity ship) {
 		return disassemble(ship, null);
 	}
 
 	/**
 	 * Désassemblage au nom d'un joueur : il doit pouvoir modifier le vaisseau ({@link ShipOwnership}), construire et
-	 * interagir à chaque position posée ; et le compte de l'héritier des blocs après l'opération (vaisseau retiré, nouvelle base
+	 * interagir à chaque position posée, mods de protection consultés pour chacune ({@link ShipProtection#firstDeniedPlacement} : un
+	 * seul refus refuse tout) ; et le compte de l'héritier des blocs après l'opération (vaisseau retiré, nouvelle base
 	 * formée par les blocs posés, avec ses têtes d'articulation) ne doit pas dépasser sa limite de vaisseaux et de bases
 	 * ({@link JointHeads#disassembleRefusal}). {@code ship} est une partie quelconque de la construction articulée : c'est
 	 * la grille qui la porte ({@link JointConversion#rootOf}) qui est posée. Si {@code ship} est une tête, il reste donc un vaisseau
@@ -208,6 +222,9 @@ public final class ShipDisassembler {
 			return ShipOperationResult.failure(Component.translatable("message.spacecraft.ship.disassemble.cannot_rotate",
 				unrotatable[0].getBlock().getName()));
 		}
+		// Voile d'un champ de force : il ne remplace rien, et n'empêche rien ; le cadre posé le retend s'il le peut.
+		placements.removeIf(placement -> ForceFieldBlock.is(placement.state()) && level.isInValidBounds(placement.target())
+			&& ShipAssembler.isBlockTicking(level, placement.target()) && !level.getBlockState(placement.target()).isAir());
 
 		// 2) Pré-validation : dans le monde et la bordure, zone active, droits, place libre (les blocs remplaçables
 		// sont écrasés, sauf ceux qui contiennent une source de fluide ou une block entity).
@@ -225,7 +242,8 @@ public final class ShipDisassembler {
 				return ShipOperationResult.failure(Component.translatable("message.spacecraft.ship.protected", target.toShortString()));
 			}
 			BlockState current = level.getBlockState(target);
-			if (!current.isAir()) {
+			// Un voile de champ de force ne retient pas un vaisseau : le bloc posé prend sa case, et le cadre s'en aperçoit.
+			if (!current.isAir() && !ForceFieldBlock.is(current)) {
 				if (!current.canBeReplaced() || current.hasBlockEntity()) {
 					return ShipOperationResult.failure(Component.translatable("message.spacecraft.ship.disassemble.obstructed", target.toShortString()));
 				}
@@ -269,9 +287,11 @@ public final class ShipDisassembler {
 		Map<ServerPlayer, Vec3> landings = new LinkedHashMap<>();
 		for (ServerPlayer player : ServerShipAttachments.attachedTo(ship)) {
 			ShipAttachment attachment = ShipAttachable.of(player);
-			Vec3 eye = snappedPoint(attachment.feet.add(0.0, player.getEyeHeight(), 0.0), rotation, anchors[0], anchors[1]);
-			Vec3 feet = eye.subtract(0.0, player.getEyeHeight(), 0.0);
-			BlockPos blocking = blockingPlacement(level, byTarget, player.getDimensions(player.getPose()).makeBoundingBox(feet));
+			Vec3 eye = snappedPoint(attachment.actualFeet().add(0.0, player.getEyeHeight(), 0.0), rotation, anchors[0], anchors[1]);
+			// Un mur l'en sépare : il reste où il est. Sans place où tenir debout, il gêne la pose.
+			Vec3 feet = ServerShipAttachments.disassemblyPlace(player, ship, eye.subtract(0.0, player.getEyeHeight(), 0.0));
+			BlockPos blocking = feet == null ? BlockPos.containing(player.getEyePosition())
+				: blockingPlacement(level, byTarget, player.getDimensions(player.getPose()).makeBoundingBox(feet));
 			if (blocking != null) {
 				return ShipOperationResult.failure(Component.translatable("message.spacecraft.ship.disassemble.entity",
 					player.getDisplayName(), blocking.toShortString()));
@@ -286,6 +306,20 @@ public final class ShipDisassembler {
 			if (blocking != null) {
 				return ShipOperationResult.failure(Component.translatable("message.spacecraft.ship.disassemble.entity",
 					entity.getDisplayName(), blocking.toShortString()));
+			}
+		}
+
+		// Zones protégées (mods de claims) : chaque case remplie et chaque case de tête, jugées comme autant de poses du joueur. Dernier
+		// contrôle, le plus coûteux : une seule passe, arrêtée au premier refus. L'usage de l'objet n'a consulté que la case visée.
+		if (actor instanceof ServerPlayer player) {
+			List<BlockPos> cells = new ArrayList<>(placements.size());
+			for (Placement placement : placements) {
+				cells.add(placement.target());
+			}
+			cells.addAll(joints.headCells());
+			BlockPos denied = ShipProtection.firstDeniedPlacement(player, level, cells);
+			if (denied != null) {
+				return ShipOperationResult.failure(Component.translatable("message.spacecraft.ship.protected", denied.toShortString()));
 			}
 		}
 
@@ -328,7 +362,7 @@ public final class ShipDisassembler {
 		}
 		try {
 			return finishDisassembly(level, ship, placements, previous, landings, oxygen, joints, toWorld, contents,
-				heir == null ? null : heir.id(), heir == null ? null : heir.name());
+				heir == null ? null : heir.id(), heir == null ? null : heir.name(), actor != null && actor.canUseGameMasterBlocks());
 		} finally {
 			// 8) Têtes d'articulation liées à leur base posée, même si une étape échoue. Puis blocs posés et retrait du vaisseau écrits dans
 			// ce tick : les blocs n'atteignent pas le disque avant le retrait du vaisseau (sauvegarde anticipée du terrain), un arrêt
@@ -341,17 +375,20 @@ public final class ShipDisassembler {
 		}
 	}
 
-	/** Étapes 5 (fin) à 7 du désassemblage, une fois l'état de persistance du vaisseau détaché. */
+	/**
+	 * Étapes 5 (fin) à 7 du désassemblage, une fois l'état de persistance du vaisseau détaché. {@code operator} : le désassemblage est
+	 * fait par un opérateur ({@link #loadBlockEntity}).
+	 */
 	private static ShipOperationResult finishDisassembly(ServerLevel level, ShipEntity ship, List<Placement> placements, List<BlockState> previous,
 		Map<ServerPlayer, Vec3> landings, RoomOxygenList oxygen, JointConversion.Disassembly joints, LocalMapping toWorld,
-		List<BlockPos> contents, @Nullable UUID heir, @Nullable String heirName) {
+		List<BlockPos> contents, @Nullable UUID heir, @Nullable String heirName, boolean operator) {
 		// Avant le retrait : le vaisseau retiré rompt les liens qu'il porte encore.
 		joints.release(ship);
 		ship.discard();
 		RoomTransfer.commitDisassembly(level, oxygen);
 		for (Map.Entry<ServerPlayer, Vec3> landing : landings.entrySet()) {
 			ServerPlayer player = landing.getKey();
-			Vec3 feet = landing.getValue();
+			Vec3 feet = ServerShipAttachments.settled(player, landing.getValue());
 			player.connection.teleport(feet.x, feet.y, feet.z, player.getYRot(), player.getXRot());
 			player.setDeltaMovement(Vec3.ZERO);
 			player.resetFallDistance();
@@ -376,7 +413,7 @@ public final class ShipDisassembler {
 		}
 		for (Placement placement : placements) {
 			if (placement.blockEntityData() != null
-				&& !loadBlockEntity(level, placement.target(), level.getBlockState(placement.target()), placement.blockEntityData())) {
+				&& !loadBlockEntity(level, placement.target(), level.getBlockState(placement.target()), placement.blockEntityData(), operator)) {
 				failures++;
 			}
 			if (heir != null && level.getBlockEntity(placement.target()) instanceof SEBlockEntity blockEntity && !heir.equals(blockEntity.placer())
@@ -446,7 +483,7 @@ public final class ShipDisassembler {
 		int functional = 0;
 		LongArrayList members = new LongArrayList(placements.size());
 		for (Placement placement : placements) {
-			if (placement.state().getBlock() instanceof SEEntityBlock) {
+			if (SEEntityBlock.isFunctional(placement.state())) {
 				functional++;
 			}
 			if (GridMembership.isMember(placement.state())) {
@@ -479,8 +516,13 @@ public final class ShipDisassembler {
 	 * Recharge le contenu d'une block entity posée à {@code pos}. Renvoie false (et journalise en erreur, NBT
 	 * complet compris pour pouvoir le récupérer) si la block entity est absente ou si le chargement échoue ; un NBT
 	 * d'un autre type de block entity est ignoré avec un avertissement.
+	 *
+	 * <p>{@code operatorData} faux : le contenu d'un bloc réservé aux opérateurs ({@code BlockEntityType#onlyOpCanSetNbt} : bloc de
+	 * commande, générateur…) est ignoré avec un avertissement, comme vanilla quand un joueur ordinaire pose un tel bloc avec ses
+	 * données. Aucun vaisseau construit en jeu n'en porte (absents du tag des grilles, ou refusés par {@code
+	 * ShipAssembler#isEmbeddable}) : défense en profondeur, un vaisseau au contenu fabriqué n'en fait pas des commandes dans le monde.
 	 */
-	static boolean loadBlockEntity(ServerLevel level, BlockPos pos, BlockState state, CompoundTag data) {
+	static boolean loadBlockEntity(ServerLevel level, BlockPos pos, BlockState state, CompoundTag data, boolean operatorData) {
 		BlockEntity blockEntity = level.getBlockEntity(pos);
 		if (blockEntity == null) {
 			SpaceCraft.LOGGER.error("Block entity absente après pose en {} ({}) : contenu non restauré : {}", pos.toShortString(), state, data);
@@ -491,6 +533,11 @@ public final class ShipDisassembler {
 		if (savedType != null && !savedType.equals(actualType)) {
 			SpaceCraft.LOGGER.warn("NBT de block entity {} ignoré en {} : le bloc posé ({}) porte une block entity {} ; contenu : {}",
 				savedType, pos.toShortString(), state, actualType, data);
+			return true;
+		}
+		if (!operatorData && blockEntity.getType().onlyOpCanSetNbt()) {
+			SpaceCraft.LOGGER.warn("Données de block entity {} ignorées en {} : réservées aux opérateurs, et le désassemblage n'est pas fait par l'un d'eux",
+				actualType, pos.toShortString());
 			return true;
 		}
 		ProblemReporter.Collector reporter = new ProblemReporter.Collector(blockEntity.problemPath());
@@ -569,8 +616,9 @@ public final class ShipDisassembler {
 
 	/**
 	 * Réglages d'un bloc tourné avec sa grille (désassemblage, fusion), {@code state} étant son état d'avant le tour : ceux qui sont en
-	 * axes de grille tournent aussi, c'est-à-dire les dimensions du champ d'un générateur de gravité, et le décalage et la rotation d'un
-	 * projecteur. La boîte du capteur, dans le repère de son modèle, suit déjà le bloc. {@code data} n'est jamais modifié.
+	 * axes de grille tournent aussi, c'est-à-dire les dimensions du champ d'un générateur de gravité, le décalage et la rotation d'un
+	 * projecteur, et le sens de l'axe d'une charnière. La boîte du capteur, dans le repère de son modèle, suit déjà le bloc.
+	 * {@code data} n'est jamais modifié.
 	 */
 	public static @Nullable CompoundTag rotateData(BlockState state, @Nullable CompoundTag data, AxisRotation rotation) {
 		if (data == null) {
@@ -581,6 +629,9 @@ public final class ShipDisassembler {
 		}
 		if (state.getBlock() instanceof ProjectorBlock) {
 			return ProjectorBlockEntity.rotated(data, SEBlock.facing(state), rotation);
+		}
+		if (state.getBlock() instanceof JointBase) {
+			return JointBaseBlockEntity.rotated(data, state, rotation);
 		}
 		return data;
 	}

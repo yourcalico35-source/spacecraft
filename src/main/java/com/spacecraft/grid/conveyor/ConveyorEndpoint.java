@@ -16,4 +16,12 @@ public interface ConveyorEndpoint {
 
 	/** Le réseau peut-il déposer cet objet dans cet emplacement ? */
 	boolean canConveyorInsert(int slot, ItemStack stack);
+
+	/**
+	 * Le réseau peut-il y déposer quelque chose ({@link #canConveyorInsert} parfois vrai) ? Tant qu'un tel inventaire est hors service,
+	 * rien n'est éjecté ({@link ConveyorNetwork#unavailableStorage}). Faux pour les machines, qui tirent elles-mêmes leurs entrées.
+	 */
+	default boolean takesDeposits() {
+		return true;
+	}
 }

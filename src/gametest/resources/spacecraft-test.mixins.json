@@ -4,6 +4,7 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"AsteroidDensityMixin",
+		"ChatMessagesAccessor",
 		"FrameProbeAsteroidMixin",
 		"FrameProbeClientLevelMixin",
 		"FrameProbeGalaxyMixin",
@@ -12,11 +13,14 @@
 		"FrameProbePacketMixin",
 		"FrameProbeRenderMixin",
 		"FrameProbeRenderSystemMixin",
+		"FrameProbeSectionsMixin",
 		"FrameProbeSkyMixin",
+		"GalaxyUploadMixin",
 		"HarnessHaltMixin",
 		"HarnessStartMixin",
 		"HudOverlayAccessor",
 		"LoadingOverlayAccessor",
+		"SectionCompilerProbeMixin",
 		"SimpleCachedUnbakedRootAccessor",
 		"SteadyBlockLightMixin",
 		"UiScaleProbeMixin"

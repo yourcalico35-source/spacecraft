@@ -41,6 +41,7 @@ import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.assembly.ShipAssembler;
 import com.spacecraft.ship.assembly.ShipDisassembler;
 import com.spacecraft.ship.assembly.ShipOperationResult;
+import com.spacecraft.ship.dock.ConnectorEject;
 import com.spacecraft.ship.storage.ShipBlockStorage;
 import com.spacecraft.tools.ShipToolStatus;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -73,7 +74,6 @@ import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -715,8 +715,8 @@ public class ConveyorSorterGameTests {
 
 	/**
 	 * Vaisseau minier : foreuse face à un mur de pierre et de minerai de fer, cargo, trieur réglé sur la pierre taillée (et la pierre),
-	 * connecteur Éjecter vers l'extérieur. La pierre taillée part au sol devant le port et quitte les cargos ; le fer brut reste au
-	 * cargo, aucun n'est éjecté.
+	 * connecteur Éjecter vers l'extérieur. La pierre taillée est détruite et quitte les cargos, rien ne tombe au sol ; le fer brut reste
+	 * au cargo, aucun n'est éjecté.
 	 */
 	@GameTest(environment = NO_GRAVITY, maxTicks = 600)
 	public void miningShipDrillSorterEject(GameTestHelper helper) {
@@ -748,22 +748,14 @@ public class ConveyorSorterGameTests {
 		sorter.setFilterSlot(1, new ItemStack(Items.STONE));
 		ConnectorBlockEntity connector = TopologyTests.hosted(helper, rig.ship(), connectorLocal, ConnectorBlockEntity.class);
 		connector.setTransferMode(TransferMode.EJECT);
-		helper.onEachTick(() -> helper.assertValueEqual(ground(helper, Items.RAW_IRON), 0, "aucun minerai éjecté"));
-		BlockPos portWorld = helper.absolutePos(new BlockPos(2, 3, 4));
+		helper.onEachTick(() -> helper.assertValueEqual(ground(helper, Items.COBBLESTONE) + ground(helper, Items.RAW_IRON), 0, "rien au sol"));
 		helper.startSequence()
 			.thenWaitUntil(() -> {
 				helper.assertValueEqual(count(rig.cargo(), Items.RAW_IRON), expectedOres, "fer brut au cargo");
-				helper.assertValueEqual(ground(helper, Items.COBBLESTONE), expectedStones, "pierre taillée au sol");
+				helper.assertValueEqual(connector.ejectedItems(), (long) expectedStones, "pierre taillée détruite, et elle seule");
 				helper.assertValueEqual(count(rig.cargo(), Items.COBBLESTONE), 0, "plus de pierre taillée dans le cargo");
 			})
-			.thenExecute(() -> {
-				helper.assertValueEqual(ground(helper, Items.RAW_IRON), 0, "aucun minerai au sol");
-				// Devant le port (au nord du connecteur), jamais derrière lui ni sur le vaisseau.
-				for (ItemEntity item : helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(2.0))) {
-					helper.assertTrue(item.getZ() < portWorld.getZ(), "objet éjecté hors de l'avant du port : " + item.position());
-				}
-				rig.ship().discard();
-			})
+			.thenExecute(() -> rig.ship().discard())
 			.thenSucceed();
 	}
 
@@ -883,15 +875,17 @@ public class ConveyorSorterGameTests {
 	public void sorterPacedByEjectorIsNotFrontFull(GameTestHelper helper) {
 		List<ConveyorSorterBlockEntity> sorters = new java.util.ArrayList<>();
 		List<CargoContainerBlockEntity> backs = new java.util.ArrayList<>();
+		int full = 0;
 		for (int x : new int[] {2, 12}) {
 			BlockPos sorterPos = new BlockPos(x, 1, 5);
 			helper.setBlock(sorterPos.south(), ModBlocks.SMALL_CARGO_CONTAINER);
 			Footprints.place(helper, ModBlocks.CONVEYOR_SORTER, sorterPos, ShapeOrientation.NORTH_UP);
 			ShipToolGameTests.placeBattery(helper, sorterPos.above());
 			CargoContainerBlockEntity back = helper.getBlockEntity(sorterPos.south(), CargoContainerBlockEntity.class);
-			for (int slot = 0; slot < 4; slot++) {
+			for (int slot = 0; slot < back.getContainerSize(); slot++) {
 				back.setItem(slot, new ItemStack(Items.COBBLESTONE, 64));
 			}
+			full += 64 * back.getContainerSize();
 			ConveyorSorterBlockEntity sorter = helper.getBlockEntity(sorterPos, ConveyorSorterBlockEntity.class);
 			sorter.setFilterSlot(0, new ItemStack(Items.COBBLESTONE));
 			sorters.add(sorter);
@@ -902,20 +896,12 @@ public class ConveyorSorterGameTests {
 		}
 		BlockPos connectorPos = new BlockPos(7, 1, 3);
 		helper.setBlock(connectorPos, DockingTests.connector(Direction.NORTH));
-		helper.getBlockEntity(connectorPos, ConnectorBlockEntity.class).setTransferMode(TransferMode.EJECT);
-		int[] ejected = {0};
-		// Ramasse et compte les objets éjectés : chaque tick, et encore au début du bilan. Le harnais lance les tâches d'un même tick
-		// (celles d'onEachTick, le bilan de runAfterDelay) dans l'ordre de sa table de hachage, donc au hasard : sans ce dernier
-		// ramassage, un cycle du trieur tombé sur le tick du bilan laisse ses 32 objets au sol, pas encore comptés (480 au lieu de 512).
-		Runnable sweep = () -> {
-			for (ItemEntity entity : helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(4.0))) {
-				ejected[0] += entity.getItem().getCount();
-				entity.discard();
-			}
-		};
-		helper.onEachTick(sweep);
-		helper.runAfterDelay(45, () -> {
-			sweep.run();
+		ConnectorBlockEntity connector = helper.getBlockEntity(connectorPos, ConnectorBlockEntity.class);
+		connector.setTransferMode(TransferMode.EJECT);
+		long before = full;
+		// Depuis la fin du délai d'armement (un multiple du cycle), un ou deux cycles sont passés, selon leur phase (la position du montage). Au troisième, le premier cargo (27 piles, dix par
+		// cycle) ne prendrait plus toute la réserve, et le second trieur passerait aussi.
+		helper.runAfterDelay(ConnectorEject.ARM_TICKS + 18, () -> {
 			List<String> states = sorters.stream().map(sorter -> sorter.status().name()).toList();
 			helper.assertTrue(states.contains("EJECT_PACED"), "un trieur attend la réserve de l'éjecteur : " + states);
 			helper.assertTrue(!states.contains(SorterStatus.FRONT_FULL.name()), "jamais « Côté avant plein » : " + states);
@@ -923,7 +909,8 @@ public class ConveyorSorterGameTests {
 				helper.assertTrue(!sorter.statusDetail().bad(), "pas d'alerte : " + sorter.status());
 			}
 			int left = count(backs.get(0), Items.COBBLESTONE) + count(backs.get(1), Items.COBBLESTONE);
-			helper.assertValueEqual(left + ejected[0], 512, "rien perdu");
+			helper.assertTrue(left > 0 && connector.ejectedItems() > 0, "éjection en cours : " + left + " restants");
+			helper.assertValueEqual(left + connector.ejectedItems(), before, "rien perdu");
 			helper.succeed();
 		});
 	}
@@ -933,7 +920,7 @@ public class ConveyorSorterGameTests {
 	 * B, refusé ; connecteur Éjecter de B collé au réseau plein d'une foreuse de A, la foreuse attend et rien n'est éjecté ; même
 	 * montage avec un connecteur de A (témoin), la pierre part.
 	 */
-	@GameTest(environment = PROTECTION, structure = TopologyTests.WIDE, maxTicks = 100)
+	@GameTest(environment = PROTECTION, structure = TopologyTests.WIDE, maxTicks = 160)
 	public void sorterAndEjectRespectExchangeRights(GameTestHelper helper) {
 		UUID ownerA = ShipToolGameTests.TOOL_OWNER;
 		UUID ownerB = UUID.randomUUID();
@@ -958,9 +945,9 @@ public class ConveyorSorterGameTests {
 		BlockPos ownTool = new BlockPos(2, 1, 10);
 		ShipToolGameTests.WorldRig blocked = drillLine(helper, strangerTool, ownerB);
 		ShipToolGameTests.WorldRig witness = drillLine(helper, ownTool, ownerA);
-		AABB strangerExit = new AABB(helper.absolutePos(strangerTool.west().south())).inflate(3.0);
-		AABB ownExit = new AABB(helper.absolutePos(ownTool.west().south())).inflate(3.0);
-		helper.runAfterDelay(60, () -> {
+		ConnectorBlockEntity strangerConnector = helper.getBlockEntity(strangerTool.west().south(), ConnectorBlockEntity.class);
+		ConnectorBlockEntity ownConnector = helper.getBlockEntity(ownTool.west().south(), ConnectorBlockEntity.class);
+		helper.runAfterDelay(ConnectorEject.ARM_TICKS + 60, () -> {
 			helper.assertValueEqual(count(stranger.back(), Items.COBBLESTONE), 20, "cargo arrière d'un autre : rien pris");
 			helper.assertValueEqual(count(stranger.front(), Items.COBBLESTONE), 0, "rien passé");
 			helper.assertValueEqual(count(refusedFront.back(), Items.COBBLESTONE), 20, "cargo avant d'un autre : rien pris");
@@ -968,9 +955,9 @@ public class ConveyorSorterGameTests {
 			helper.assertValueEqual(refusedFront.sorter().status(), SorterStatus.NO_DESTINATION, "aucune destination permise à l'avant");
 			helper.assertBlockPresent(Blocks.STONE, strangerTool.east());
 			helper.assertValueEqual(blocked.tool().status(), ShipToolStatus.CARGO_FULL, "la foreuse attend");
-			helper.assertValueEqual(TopologyTests.droppedItems(helper, strangerExit, Items.COBBLESTONE), 0, "rien éjecté par le connecteur d'un autre");
+			helper.assertValueEqual(strangerConnector.ejectedItems(), 0L, "rien éjecté par le connecteur d'un autre");
 			helper.assertBlockNotPresent(Blocks.STONE, ownTool.east());
-			helper.assertTrue(TopologyTests.droppedItems(helper, ownExit, Items.COBBLESTONE) >= 1, "témoin : la pierre taillée est éjectée");
+			helper.assertTrue(ownConnector.ejectedItems() >= 1, "témoin : la pierre taillée est éjectée");
 			helper.succeed();
 		});
 	}

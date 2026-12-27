@@ -71,10 +71,12 @@ public final class FrameProbe {
 	public static final int CHUNKS = 6;
 	public static final int SKY = 7;
 	public static final int GALAXY_UPLOAD = 8;
-	private static final int SEGMENTS = 9;
+	/** Recentrage des sections sur la caméra ({@code RotatingSectionStorage#repositionCenter}, M25), dans l'extraction et le rendu. */
+	public static final int REPOSITION = 9;
+	private static final int SEGMENTS = 10;
 	private static final String[] SEGMENT_NAMES = {"tick", "lumière", "extraction", "rendu", "échange", "tâches GPU", "paquets de chunks", "ciel",
-		"envoi Voie lactée"};
-	/** Segments disjoints dont la somme est retirée du net pour obtenir « autre » (le ciel et l'envoi sont dans le rendu). */
+		"envoi Voie lactée", "recentrage des sections"};
+	/** Segments disjoints dont la somme est retirée du net pour obtenir « autre » (ciel, envoi et recentrage sont dans les autres). */
 	private static final int[] TOP_LEVEL = {TICK, LIGHT, EXTRACT, RENDER, FLIP, PENDING, CHUNKS};
 	private static final int CAPACITY = 1 << 18;
 	private static final int SERVER_CAPACITY = 1 << 14;
@@ -101,6 +103,10 @@ public final class FrameProbe {
 	private static long harnessInFrame;
 	private static final long[] SEGMENT_IN_FRAME = new long[SEGMENTS];
 	private static int chunkPacketsInFrame;
+	/** Recentrages des sections (la caméra a changé de section) : nombre, durée totale et la plus longue (ns). */
+	private static int repositions;
+	private static long repositionNanos;
+	private static long repositionMax;
 	/** Paquets de chunks traités depuis le lancement, sonde armée ou non (attente du calme avant une mesure). */
 	private static volatile long chunkPacketsTotal;
 	private static int frames;
@@ -225,6 +231,16 @@ public final class FrameProbe {
 		if (armed && frameStart != 0L && Thread.currentThread() == renderThread) {
 			SEGMENT_IN_FRAME[CHUNKS] += nanos;
 			chunkPacketsInFrame++;
+		}
+	}
+
+	/** Un recentrage d'un stockage de sections, la caméra ayant changé de section (deux par changement en vanilla, un avec Sodium). */
+	public static void reposition(long nanos) {
+		if (armed && frameStart != 0L && Thread.currentThread() == renderThread) {
+			SEGMENT_IN_FRAME[REPOSITION] += nanos;
+			repositions++;
+			repositionNanos += nanos;
+			repositionMax = Math.max(repositionMax, nanos);
 		}
 	}
 
@@ -353,6 +369,9 @@ public final class FrameProbe {
 		harnessStart = 0L;
 		serverTicks = 0;
 		serverTickStart = 0L;
+		repositions = 0;
+		repositionNanos = 0L;
+		repositionMax = 0L;
 		FILLS.reset();
 		FILL_NANOS.reset();
 		FILL_MAX.set(0L);
@@ -449,6 +468,10 @@ public final class FrameProbe {
 		public double fillMaxMillis;
 		public int chunkPackets;
 		public double galaxyUploadMax;
+		/** Recentrages des sections de rendu : nombre, durée moyenne et la plus longue (ms). */
+		public int repositions;
+		public double repositionAverageMillis;
+		public double repositionMaxMillis;
 		/** Mo alloués par tous les fils pendant la mesure. */
 		public double allocatedMb;
 		/** Mo alloués par le serveur intégré et les fils de fond (génération, sauvegarde, régions ; maillage en vanilla). */
@@ -543,6 +566,9 @@ public final class FrameProbe {
 			fillsNonEmpty = FILLS_NON_EMPTY.sum();
 			fillAverageMillis = fills == 0 ? 0.0 : FILL_NANOS.sum() / 1.0e6 / fills;
 			fillMaxMillis = FILL_MAX.get() / 1.0e6;
+			repositions = FrameProbe.repositions;
+			repositionAverageMillis = repositions == 0 ? 0.0 : repositionNanos / 1.0e6 / repositions;
+			repositionMaxMillis = repositionMax / 1.0e6;
 			allocatedMb = (THREADS.getTotalThreadAllocatedBytes() - totalAllocatedBefore) / 1048576.0;
 			long background = 0L;
 			for (Map.Entry<Long, Long> entry : backgroundAllocations().entrySet()) {
@@ -621,11 +647,13 @@ public final class FrameProbe {
 			return String.format(Locale.ROOT, "%s : %d images en %.1f s (%.0f i/s) ; net p50 %.2f, p99 %.2f, p99,9 %.2f, max %.1f ms (hors écran de"
 					+ " chargement %.1f, hors GC %.1f) ; > 33 ms : %d (dont GC %d, Voie lactée en génération %d, écran de chargement %d), > 50 ms : %d ; GC : %d pauses,"
 					+ " %.0f ms, au plus %.0f ms %s ; serveur : %d ticks, MSPT moy %.2f, p99 %.2f, max %.1f ms, > 50 ms : %d ; chunks d'astéroïdes remplis"
-					+ " %d (non vides %d), moy %.2f ms, max %.1f ms ; %d paquets de chunks ; envoi Voie lactée au plus %.2f ms par image ; alloué %.0f Mo"
+					+ " %d (non vides %d), moy %.2f ms, max %.1f ms ; %d paquets de chunks ; envoi Voie lactée au plus %.2f ms par image ; %d recentrages"
+					+ " des sections, moy %.3f ms, max %.2f ms ; alloué %.0f Mo"
 					+ " (%.2f Go/s), dont serveur et fils de fond %.0f Mo (%.2f Mo par chunk rempli)",
 				scenario, frames, seconds, frames / Math.max(1.0e-9, seconds), p50, p99, p999, max, maxOutsideLoading, maxWithoutGc, over33, over33WithGc,
 				over33GalaxyPending, over33Loading, over50, gcPauses, gcTotalMillis, gcMaxMillis, gcByCollector, serverTicks, msptAverage, msptP99,
-				msptMax, serverTicksOver50, fills, fillsNonEmpty, fillAverageMillis, fillMaxMillis, chunkPackets, galaxyUploadMax, allocatedMb,
+				msptMax, serverTicksOver50, fills, fillsNonEmpty, fillAverageMillis, fillMaxMillis, chunkPackets, galaxyUploadMax, repositions,
+				repositionAverageMillis, repositionMaxMillis, allocatedMb,
 				allocatedMb / 1024.0 / Math.max(1.0e-9, seconds), backgroundAllocatedMb, backgroundMbPerFill);
 		}
 
@@ -671,7 +699,7 @@ public final class FrameProbe {
 				String prefix = FabricLoader.getInstance().isModLoaded("sodium") ? "compat_" : "";
 				String name = prefix + slug(scenario);
 				try (Writer out = Files.newBufferedWriter(dir.resolve(name + "_images.csv"), StandardCharsets.UTF_8)) {
-					out.write("t_ms;net_ms;brut_ms;tick;lumiere;extraction;rendu;echange;taches_gpu;paquets_chunks;ciel;envoi_voie_lactee;nb_paquets;gc_ms;"
+					out.write("t_ms;net_ms;brut_ms;tick;lumiere;extraction;rendu;echange;taches_gpu;paquets_chunks;ciel;envoi_voie_lactee;recentrage;nb_paquets;gc_ms;"
 						+ "espace;voie_lactee_en_generation;ecran_chargement\n");
 					for (int i = 0; i < frameCount; i++) {
 						StringBuilder line = new StringBuilder(String.format(Locale.ROOT, "%.3f;%.3f;%.3f", (START[i] - START[0]) / 1.0e6, NET[i] / 1000.0,

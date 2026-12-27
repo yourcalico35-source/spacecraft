@@ -8,7 +8,7 @@
 		"mathi"
 	],
 	"contributors": [
-		"Maxou (SpaceCraft Suit)",
+		"Maxou (SpaceCraft Suit, Bouclier et champ de force)",
 		"g0shtj0sh (SC Painter)"
 	],
 	"license": "All-Rights-Reserved",
@@ -41,6 +41,8 @@
 	"breaks": {
 		"spaceeng": "*",
 		"spacecraft_suit": "*",
-		"sc_painter": "*"
+		"sc_painter": "*",
+		"shieldfield": "*",
+		"spaceshield": "*"
 	}
 }

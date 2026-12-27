@@ -1,0 +1,449 @@
+{
+	"__comment": "Gabarit de la case 021 de landing_gear_1x3x2, découpé par tools/multicell_models.py split depuis tools/maquettes/landing_gear_1x3x2.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "corps de vérin ouest [021]",
+			"from": [
+				2,
+				2,
+				12
+			],
+			"to": [
+				6,
+				6,
+				23.4829
+			],
+			"rotation": {
+				"origin": [
+					0,
+					4,
+					12
+				],
+				"axis": "x",
+				"angle": -162.8015
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						10,
+						11.4829,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						4.5171,
+						10,
+						16,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						2,
+						4.5171,
+						6,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						2,
+						0,
+						6,
+						11.4829
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "presse-étoupe ouest [021]",
+			"from": [
+				1.75,
+				8.25,
+				0
+			],
+			"to": [
+				6.25,
+				12.75,
+				1.9829
+			],
+			"rotation": {
+				"origin": [
+					0,
+					10.5,
+					-9
+				],
+				"axis": "x",
+				"angle": 17.1985
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						9.75,
+						3.25,
+						14.25,
+						7.75
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						1.75,
+						3.25,
+						6.25,
+						7.75
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						14.0171,
+						3.25,
+						16,
+						7.75
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						3.25,
+						1.9829,
+						7.75
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						1.75,
+						0,
+						6.25,
+						1.9829
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						1.75,
+						14.0171,
+						6.25,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "corps de vérin est [021]",
+			"from": [
+				10,
+				2,
+				12
+			],
+			"to": [
+				14,
+				6,
+				23.4829
+			],
+			"rotation": {
+				"origin": [
+					0,
+					4,
+					12
+				],
+				"axis": "x",
+				"angle": -162.8015
+			},
+			"faces": {
+				"east": {
+					"uv": [
+						0,
+						10,
+						11.4829,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						4.5171,
+						10,
+						16,
+						14
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						10,
+						4.5171,
+						14,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						10,
+						0,
+						14,
+						11.4829
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "presse-étoupe est [021]",
+			"from": [
+				9.75,
+				8.25,
+				0
+			],
+			"to": [
+				14.25,
+				12.75,
+				1.9829
+			],
+			"rotation": {
+				"origin": [
+					0,
+					10.5,
+					-9
+				],
+				"axis": "x",
+				"angle": 17.1985
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						1.75,
+						3.25,
+						6.25,
+						7.75
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						9.75,
+						3.25,
+						14.25,
+						7.75
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						14.0171,
+						3.25,
+						16,
+						7.75
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						0,
+						3.25,
+						1.9829,
+						7.75
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						9.75,
+						0,
+						14.25,
+						1.9829
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						9.75,
+						14.0171,
+						14.25,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "carter d'embase [021]",
+			"from": [
+				2.5,
+				0,
+				8.5
+			],
+			"to": [
+				13.5,
+				8,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						2.5,
+						8,
+						13.5,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						8,
+						7.5,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						8.5,
+						8,
+						11.5,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						2.5,
+						8.5,
+						13.5,
+						11.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "ceinture d'embase [021]",
+			"from": [
+				1,
+				0,
+				11
+			],
+			"to": [
+				15,
+				8.5,
+				13.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						7.5,
+						15,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						2.5,
+						7.5,
+						5,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						11,
+						7.5,
+						13.5,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						1,
+						11,
+						15,
+						13.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "platine [021]",
+			"from": [
+				0,
+				0,
+				13
+			],
+			"to": [
+				16,
+				9.5,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						6.5,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						6.5,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						6.5,
+						3,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						13,
+						6.5,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						13,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		}
+	]
+}

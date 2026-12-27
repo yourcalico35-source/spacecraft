@@ -6,11 +6,13 @@ import it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2LongMap;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongIterator;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
+import it.unimi.dsi.fastutil.longs.LongSets;
 import it.unimi.dsi.fastutil.objects.ObjectIterator;
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ReferenceLinkedOpenHashSet;
@@ -78,6 +80,11 @@ public abstract class RoomManager {
 	private final Long2LongOpenHashMap seedRetry = new Long2LongOpenHashMap();
 	/** O2 relu d'une sauvegarde, en attente de sa pièce : graine de l'ancienne pièce → litres. */
 	private final Long2DoubleOpenHashMap deposits = new Long2DoubleOpenHashMap();
+	/**
+	 * Dépôts écrits avant la 0.4.0, à partager entre les pièces d'aujourd'hui ({@link #shareOldDeposits}) → chunks inaccessibles
+	 * que leur volume d'alors attend (vide : pas encore parcouru).
+	 */
+	private final Long2ObjectOpenHashMap<LongSet> oldDeposits = new Long2ObjectOpenHashMap<>();
 	/** Pièces et graines en attente d'un chunk (clé {@code ChunkPos#pack}). */
 	private final Long2ObjectOpenHashMap<Set<Room>> roomWaiters = new Long2ObjectOpenHashMap<>();
 	private final Long2ObjectOpenHashMap<LongSet> seedWaiters = new Long2ObjectOpenHashMap<>();
@@ -96,6 +103,11 @@ public abstract class RoomManager {
 
 	/** Vue des cases pour un passage (elle peut garder des chunks en cache : ne pas la conserver d'un tick à l'autre). */
 	protected abstract RoomSpace openSpace();
+
+	/** Même vue avec la règle d'avant la 0.4.0 ({@link Airtightness#oldProfile}). */
+	protected RoomSpace openOldSpace() {
+		return openSpace();
+	}
 
 	/** Une pièce entre dans l'index (le monde l'indexe aussi par chunk). */
 	protected void roomAdded(Room room) {
@@ -283,15 +295,40 @@ public abstract class RoomManager {
 
 	/** Dépôt d'O2 (relu d'une sauvegarde) : absorbé par la région étanche qui contient sa case. Idempotent par graine. */
 	public void putDeposit(long seed, double litres) {
+		putDeposit(seed, litres, false);
+	}
+
+	/**
+	 * @param old écrit avant la 0.4.0 : une demi-face d'armure n'y fermait rien, donc deux pièces d'aujourd'hui pouvaient n'en
+	 *            faire qu'une. Le dépôt est partagé entre elles avant d'être absorbé ({@link #shareOldDeposits}).
+	 */
+	public void putDeposit(long seed, double litres, boolean old) {
 		if (litres > EPSILON) {
 			deposits.put(seed, litres);
 			seedRetry.remove(seed);
+			if (old) {
+				oldDeposits.put(seed, LongSets.EMPTY_SET);
+			} else {
+				oldDeposits.remove(seed);
+			}
 		}
+	}
+
+	/** Ajoute de l'O2 au dépôt de cette graine et l'enregistre ; la somme reste à partager si l'une des deux parts l'est. */
+	public void addDeposit(long seed, double litres, boolean old) {
+		putDeposit(seed, deposits.getOrDefault(seed, 0.0) + litres, old || isOldDeposit(seed));
+		rewriteRecord(seed);
+	}
+
+	/** Le dépôt de cette graine attend-il encore son partage ? */
+	protected boolean isOldDeposit(long seed) {
+		return oldDeposits.containsKey(seed);
 	}
 
 	/** Oublie le dépôt de cette graine (son enregistrement reste là où il est). */
 	protected void forgetDeposit(long seed) {
 		deposits.remove(seed);
+		oldDeposits.remove(seed);
 		seedRetry.remove(seed);
 	}
 
@@ -337,6 +374,7 @@ public abstract class RoomManager {
 		ventSeeds.clear();
 		seedRetry.clear();
 		deposits.clear();
+		oldDeposits.clear();
 		roomWaiters.clear();
 		seedWaiters.clear();
 		decompressions.clear();
@@ -370,6 +408,9 @@ public abstract class RoomManager {
 			return;
 		}
 		long start = System.nanoTime();
+		if (!oldDeposits.isEmpty()) {
+			shareOldDeposits();
+		}
 		List<Job> jobs = new ArrayList<>();
 		for (Room room : rooms) {
 			if (now >= room.checkTick) {
@@ -379,6 +420,10 @@ public abstract class RoomManager {
 		LongOpenHashSet freeSeeds = new LongOpenHashSet();
 		for (Long2DoubleMap.Entry entry : deposits.long2DoubleEntrySet()) {
 			long seed = entry.getLongKey();
+			if (isOldDeposit(seed)) {
+				// Il attend son volume d'alors, et sa pièce avec lui (awaitedChunks) : rien à refaire d'ici là.
+				continue;
+			}
 			Room room = roomByCell.get(seed);
 			if (room != null) {
 				// Dépôt dans une pièce déjà connue : elle est refaite tout de suite et l'absorbe.
@@ -430,6 +475,78 @@ public abstract class RoomManager {
 	}
 
 	/**
+	 * Partage chaque dépôt d'avant la 0.4.0 entre les pièces d'aujourd'hui que son volume d'alors contient, au prorata de leurs
+	 * cases : sans cela, tout irait à celle de sa graine, et le surplus serait perdu. La règle d'aujourd'hui ferme tout ce que
+	 * l'ancienne fermait : une pièce étanche d'alors ne peut qu'être coupée, jamais s'ouvrir. Un volume resté d'un seul tenant,
+	 * ou qui fuyait, garde son dépôt tel quel ; un volume à cheval sur un chunk inaccessible attend, et la pièce de sa graine avec
+	 * lui ({@link #awaitedChunks}). Hors budget : une seule fois par pièce, au premier chargement après la mise à jour.
+	 */
+	private void shareOldDeposits() {
+		RoomSpace before = openOldSpace();
+		RoomSpace today = openSpace();
+		for (long seed : oldDeposits.keySet().toLongArray()) {
+			if (now < seedRetry.getOrDefault(seed, Long.MIN_VALUE)) {
+				continue;
+			}
+			RoomSolver.RoomScan old = RoomSolver.scan(before, seed, PressureSettings.maxRoomCells, cell -> false);
+			if (old != null && old.status() == RoomSolver.Status.INCOMPLETE) {
+				oldDeposits.put(seed, old.frontier());
+				deferIncomplete(Set.of(), LongArrayList.of(seed), old.frontier());
+				continue;
+			}
+			oldDeposits.remove(seed);
+			if (old == null || old.status() != RoomSolver.Status.SEALED) {
+				continue;
+			}
+			List<LongOpenHashSet> parts = new ArrayList<>();
+			LongOpenHashSet seen = new LongOpenHashSet();
+			int total = 0;
+			LongIterator cells = old.cells().iterator();
+			while (cells.hasNext()) {
+				long cell = cells.nextLong();
+				if (!seen.contains(cell)) {
+					RoomSolver.RoomScan part = RoomSolver.scan(today, cell, PressureSettings.maxRoomCells, other -> false);
+					if (part != null) {
+						parts.add(part.cells());
+						seen.addAll(part.cells());
+						total += part.cells().size();
+					}
+				}
+			}
+			if (parts.size() < 2) {
+				continue;
+			}
+			double litres = deposits.get(seed);
+			forgetDeposit(seed);
+			rewriteRecord(seed);
+			for (LongOpenHashSet part : parts) {
+				long partSeed = Long.MAX_VALUE;
+				LongIterator iterator = part.iterator();
+				while (iterator.hasNext()) {
+					partSeed = Math.min(partSeed, iterator.nextLong());
+				}
+				addDeposit(partSeed, litres * part.size() / total, false);
+			}
+		}
+	}
+
+	/**
+	 * Chunks qu'attend un dépôt d'avant la 0.4.0 resté entier dans cette région étanche, ou null. L'absorber ici donnerait tout à
+	 * une seule des pièces de son volume d'alors, et le surplus serait perdu : la région attend ces chunks avec lui, comme la pièce
+	 * d'alors les aurait attendus.
+	 */
+	private @Nullable LongSet awaitedChunks(RoomSolver.RoomScan scan) {
+		if (scan.status() == RoomSolver.Status.SEALED) {
+			for (Long2ObjectMap.Entry<LongSet> entry : oldDeposits.long2ObjectEntrySet()) {
+				if (scan.cells().contains(entry.getLongKey())) {
+					return entry.getValue();
+				}
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * Calcule tout de suite la pièce de cette case si besoin (commandes, tests), sans budget mais borné par le plafond de
 	 * volume. Null : paroi, ou parcours incomplet.
 	 */
@@ -438,6 +555,9 @@ public abstract class RoomManager {
 		Room room = roomByCell.get(cell);
 		if (room != null && !room.isDirty()) {
 			return room;
+		}
+		if (!oldDeposits.isEmpty()) {
+			shareOldDeposits();
 		}
 		Job job = new Job();
 		if (room != null) {
@@ -491,7 +611,7 @@ public abstract class RoomManager {
 		List<Region> regions = new ArrayList<>();
 		Long2IntOpenHashMap regionOf = new Long2IntOpenHashMap();
 		regionOf.defaultReturnValue(-1);
-		LongOpenHashSet frontier = null;
+		LongSet frontier = null;
 		int visited = 0;
 		int breachHead = 0;
 		int head = 0;
@@ -522,8 +642,8 @@ public abstract class RoomManager {
 			stats.probes += scan.probes();
 			stats.cells += scan.cells().size();
 			visited += scan.cells().size();
-			if (scan.status() == RoomSolver.Status.INCOMPLETE) {
-				frontier = scan.frontier();
+			frontier = scan.status() == RoomSolver.Status.INCOMPLETE ? scan.frontier() : awaitedChunks(scan);
+			if (frontier != null) {
 				break;
 			}
 			absorb(regions, regionOf, scan);
@@ -825,7 +945,7 @@ public abstract class RoomManager {
 			roomByCell.remove(cells.nextLong(), room);
 		}
 		if (eraseRecord && !Double.isNaN(room.recordedOxygen)) {
-			store.erase(room.seed());
+			rewriteRecord(room.seed());
 		}
 		room.recordedOxygen = Double.NaN;
 		roomRemoved(room);
@@ -836,17 +956,33 @@ public abstract class RoomManager {
 	 * fuit ou se vide. Une pièce en attente garde le sien.
 	 */
 	private void writeRecord(Room room, boolean force) {
-		if (room.status() == RoomStatus.LEAKING || room.oxygen() <= EPSILON) {
-			if (!Double.isNaN(room.recordedOxygen)) {
-				store.erase(room.seed());
-				room.recordedOxygen = Double.NaN;
-			}
-			return;
-		}
-		if (force || Double.isNaN(room.recordedOxygen)
+		boolean recorded = !Double.isNaN(room.recordedOxygen);
+		if (!holdsOxygen(room) ? recorded : force || !recorded
 			|| Math.abs(room.oxygen() - room.recordedOxygen) >= PressureSettings.recordQuantum(room.capacity())) {
-			store.write(room.seed(), room.oxygen());
-			room.recordedOxygen = room.oxygen();
+			rewriteRecord(room.seed());
+		}
+	}
+
+	private static boolean holdsOxygen(Room room) {
+		return room.status() != RoomStatus.LEAKING && room.oxygen() > EPSILON;
+	}
+
+	/**
+	 * Réécrit l'enregistrement d'une graine : l'O2 de sa pièce, plus le dépôt de même graine pas encore absorbé (l'une effacerait
+	 * l'autre). Relue, la somme est un seul dépôt : rien n'est compté deux fois. Elle reste à partager si le dépôt l'était.
+	 */
+	private void rewriteRecord(long seed) {
+		double litres = deposits.getOrDefault(seed, 0.0);
+		Room room = roomByCell.get(seed);
+		if (room != null && room.seed() == seed) {
+			boolean holds = holdsOxygen(room);
+			litres += holds ? room.oxygen() : 0.0;
+			room.recordedOxygen = holds ? room.oxygen() : Double.NaN;
+		}
+		if (litres > EPSILON) {
+			store.write(seed, litres, isOldDeposit(seed));
+		} else {
+			store.erase(seed);
 		}
 	}
 

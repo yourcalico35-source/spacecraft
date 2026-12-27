@@ -3,6 +3,7 @@ package com.spacecraft.test.client;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.logic.BlockConfigScreen;
 import com.spacecraft.client.logic.ClientBlockScreens;
+import com.spacecraft.client.logic.SettingsCopyBar;
 import com.spacecraft.content.blockentity.mech.WheelSuspensionBlockEntity;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.logic.config.BlockConfigService;
@@ -36,7 +37,8 @@ import org.lwjgl.glfw.GLFW;
  *   <li>les mêmes boutons en français, dont les libellés sont plus longs ({@code 05_fr_applique}, {@code 06_fr_infobulle}).</li>
  * </ul>
  * Dans les deux langues, chaque libellé doit tenir dans son bouton. Les boutons et les cases sont trouvés par les accès de test de
- * {@link BlockConfigScreen}, jamais par des coordonnées écrites ici.
+ * {@link SettingsCopyBar} et de {@link BlockConfigScreen}, jamais par des coordonnées écrites ici. Les écrans à mise en page propre sont
+ * dans {@link SettingsCopyScreensClientGameTest}.
  */
 public class SettingsCopyClientGameTest implements FabricClientGameTest {
 	private static final int FLOOR_Y = -60;
@@ -53,7 +55,7 @@ public class SettingsCopyClientGameTest implements FabricClientGameTest {
 	/** Libellé d'un bouton et son opération, dont l'écran donne la largeur. */
 	private record Label(String key, Op op) {
 		int width() {
-			return BlockConfigScreen.settingsButtonWidth(op);
+			return SettingsCopyBar.buttonWidth(op);
 		}
 	}
 
@@ -135,7 +137,7 @@ public class SettingsCopyClientGameTest implements FabricClientGameTest {
 	}
 
 	/** Attend une condition côté serveur (évaluée depuis le fil du test, un tick à la fois). */
-	private static void waitServer(ClientGameTestContext context, TestServerContext server, Predicate<MinecraftServer> condition, String what) {
+	static void waitServer(ClientGameTestContext context, TestServerContext server, Predicate<MinecraftServer> condition, String what) {
 		for (int i = 0; i < 100; i++) {
 			if (server.computeOnServer(condition::test)) {
 				return;
@@ -166,6 +168,14 @@ public class SettingsCopyClientGameTest implements FabricClientGameTest {
 		return screen;
 	}
 
+	/** « Copier », « Coller » et leur bandeau dans l'écran ouvert. */
+	static SettingsCopyBar bar(Minecraft minecraft) {
+		if (!(minecraft.gui.screen() instanceof SettingsCopyBar.Host host)) {
+			throw new AssertionError("écran sans « Copier » ni « Coller » : " + minecraft.gui.screen());
+		}
+		return host.settingsCopy();
+	}
+
 	/** Ouvre l'écran de la roue en {@code pos}, l'écran précédent fermé, et attend ses champs. */
 	private static void open(ClientGameTestContext context, TestServerContext server, BlockPos pos) {
 		close(context);
@@ -181,11 +191,11 @@ public class SettingsCopyClientGameTest implements FabricClientGameTest {
 		int containerId = context.computeOnClient(minecraft -> minecraft.player.containerMenu.containerId);
 		context.waitFor(minecraft -> ClientBlockScreens.state(containerId) != null
 			&& screen(minecraft).numberFieldCenter(WheelSuspensionBlockEntity.FIELD_STRENGTH) != null
-			&& screen(minecraft).settingsButtonCenter(Op.APPLY_ALL) != null, 100);
+			&& bar(minecraft).buttonCenter(Op.APPLY_ALL) != null, 100);
 		context.waitTicks(2);
 	}
 
-	private static void close(ClientGameTestContext context) {
+	static void close(ClientGameTestContext context) {
 		if (context.computeOnClient(minecraft -> minecraft.gui.screen() == null)) {
 			return;
 		}
@@ -195,14 +205,14 @@ public class SettingsCopyClientGameTest implements FabricClientGameTest {
 	}
 
 	/** Clic gauche au point d'interface ({@code guiX}, {@code guiY}). */
-	private static void click(ClientGameTestContext context, double guiX, double guiY) {
+	static void click(ClientGameTestContext context, double guiX, double guiY) {
 		hover(context, guiX, guiY);
 		context.getInput().pressMouse(GLFW.GLFW_MOUSE_BUTTON_LEFT);
 		context.waitTicks(2);
 	}
 
 	/** Curseur au point d'interface ({@code guiX}, {@code guiY}), sans clic. */
-	private static void hover(ClientGameTestContext context, double guiX, double guiY) {
+	static void hover(ClientGameTestContext context, double guiX, double guiY) {
 		double[] window = context.computeOnClient(minecraft -> new double[] {
 			guiX * minecraft.getWindow().getScreenWidth() / minecraft.getWindow().getGuiScaledWidth(),
 			guiY * minecraft.getWindow().getScreenHeight() / minecraft.getWindow().getGuiScaledHeight()});
@@ -211,14 +221,14 @@ public class SettingsCopyClientGameTest implements FabricClientGameTest {
 	}
 
 	private static int[] buttonCenter(ClientGameTestContext context, Op op) {
-		int[] center = context.computeOnClient(minecraft -> screen(minecraft).settingsButtonCenter(op));
+		int[] center = context.computeOnClient(minecraft -> bar(minecraft).buttonCenter(op));
 		if (center == null) {
 			throw new AssertionError("bouton absent de l'écran : " + op);
 		}
 		return center;
 	}
 
-	private static void clickButton(ClientGameTestContext context, Op op) {
+	static void clickButton(ClientGameTestContext context, Op op) {
 		int[] center = buttonCenter(context, op);
 		click(context, center[0], center[1]);
 	}
@@ -239,7 +249,7 @@ public class SettingsCopyClientGameTest implements FabricClientGameTest {
 	}
 
 	/** Attend ce texte, entier, dans le bandeau. */
-	private static void waitNotice(ClientGameTestContext context, String expected) {
+	static void waitNotice(ClientGameTestContext context, String expected) {
 		String shown = null;
 		for (int i = 0; i < 60; i++) {
 			shown = notice(context);
@@ -251,26 +261,26 @@ public class SettingsCopyClientGameTest implements FabricClientGameTest {
 		throw new AssertionError("bandeau : « " + shown + " » au lieu de « " + expected + " »");
 	}
 
-	private static @Nullable String notice(ClientGameTestContext context) {
+	static @Nullable String notice(ClientGameTestContext context) {
 		return context.computeOnClient(minecraft -> {
-			Component text = screen(minecraft).settingsNotice();
+			Component text = bar(minecraft).notice();
 			return text == null ? null : text.getString();
 		});
 	}
 
-	private static boolean canPaste(ClientGameTestContext context) {
-		return context.computeOnClient(minecraft -> screen(minecraft).canPaste());
+	static boolean canPaste(ClientGameTestContext context) {
+		return context.computeOnClient(minecraft -> bar(minecraft).canPaste());
 	}
 
 	/** Capture, curseur écarté (aucun bouton survolé). */
-	private static void shot(ClientGameTestContext context, String name) {
+	static void shot(ClientGameTestContext context, String name) {
 		hover(context, 0, 0);
 		context.waitTicks(3);
 		Shots.take(context, name);
 	}
 
 	/** Capture de l'infobulle d'un bouton. */
-	private static void tooltipShot(ClientGameTestContext context, Op op, String name) {
+	static void tooltipShot(ClientGameTestContext context, Op op, String name) {
 		int[] center = buttonCenter(context, op);
 		hover(context, center[0], center[1]);
 		context.waitTicks(3);
@@ -380,7 +390,7 @@ public class SettingsCopyClientGameTest implements FabricClientGameTest {
 	}
 
 	/** Change la langue du client et attend la fin du rechargement, écran de chargement parti (il avale les clics). */
-	private static void setLanguage(ClientGameTestContext context, String code) {
+	static void setLanguage(ClientGameTestContext context, String code) {
 		if (context.computeOnClient(minecraft -> minecraft.getLanguageManager().getSelected().equals(code))) {
 			return;
 		}

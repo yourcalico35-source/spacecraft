@@ -15,7 +15,8 @@ import org.spongepowered.asm.mixin.gen.Invoker;
  * <ul>
  *   <li>écriture d'un chunk de terrain, celle de la sauvegarde anticipée de vanilla ({@code saveChunkIfNeeded}) sans son délai de
  *       10 s. Sert à {@code ShipSaves}, qui écrit tout de suite les blocs posés ou retirés par un assemblage ou un désassemblage, en
- *       même temps que les entités (audit de sécurité du 2026-12-05, 3.H2) ;</li>
+ *       même temps que les entités (audit de sécurité du 2026-12-05, 3.H2) ; {@code ReliefLight} y prend les chunks qui attendent
+ *       leur lumière avant d'être envoyés ;</li>
  *   <li>vue déportée (REMOTE_CONTROL_DESIGN, lot 3 : {@code RemoteView}) : suivi des chunks d'un joueur recentré tout de suite
  *       ({@code updateChunkTracking}), sa distance de vue effective ({@code getPlayerViewDistance}), et les entités suivies du
  *       niveau (réévaluées pour lui par {@link ChunkMapTrackedEntityAccessor}).</li>

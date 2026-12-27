@@ -1,27 +1,17 @@
 {
   "parent": "spacecraft:block/template_large_ion_thruster_003",
   "textures": {
-    "chrome": "spacecraft:block/large_ion_thruster_chrome_damaged",
-    "chrome_in": "spacecraft:block/large_ion_thruster_chrome_in_damaged",
+    "buse": "spacecraft:block/large_ion_thruster_buse_damaged",
     "common": "spacecraft:block/machine_parts_damaged",
-    "dark": "spacecraft:block/large_ion_thruster_dark_damaged",
-    "detail": "spacecraft:block/large_ion_thruster_detail_damaged",
+    "coque": "spacecraft:block/large_ion_thruster_coque_damaged",
+    "dessus": "spacecraft:block/large_ion_thruster_dessus_damaged",
+    "emission": "spacecraft:block/large_ion_thruster_emission_damaged",
     "frame": "spacecraft:block/machine_frame_damaged",
-    "glow_00": "spacecraft:block/large_ion_thruster_glow_00_damaged",
-    "glow_01": "spacecraft:block/large_ion_thruster_glow_01_damaged",
-    "glow_10": "spacecraft:block/large_ion_thruster_glow_10_damaged",
-    "glow_11": "spacecraft:block/large_ion_thruster_glow_11_damaged",
-    "glow_20": "spacecraft:block/large_ion_thruster_glow_20_damaged",
-    "glow_21": "spacecraft:block/large_ion_thruster_glow_21_damaged",
-    "light": "spacecraft:block/large_ion_thruster_light_damaged",
     "panel": "spacecraft:block/machine_panel_damaged",
     "panel_port": "spacecraft:block/machine_panel_port_damaged",
-    "particle": "spacecraft:block/large_ion_thruster_shell_damaged",
-    "pipe": "spacecraft:block/large_ion_thruster_pipe_damaged",
-    "plate": "spacecraft:block/large_ion_thruster_plate_damaged",
-    "plate_dark": "spacecraft:block/large_ion_thruster_plate_dark_damaged",
-    "plate_side": "spacecraft:block/large_ion_thruster_plate_side_damaged",
-    "shell": "spacecraft:block/large_ion_thruster_shell_damaged",
-    "trim": "spacecraft:block/large_ion_thruster_trim_damaged"
+    "particle": "spacecraft:block/large_ion_thruster_coque_damaged",
+    "queue": "spacecraft:block/large_ion_thruster_queue_damaged",
+    "se_chrome": "spacecraft:block/se_chrome_damaged",
+    "se_dark": "spacecraft:block/se_dark_damaged"
   }
 }

@@ -68,6 +68,22 @@ class ContactCostTest {
 	/** Îlot de deux vaisseaux de 2 048 blocs (16 × 8 × 16) l'un sur l'autre, sur le sol : coût d'un tick d'îlot (cible 1,5 ms en jeu). */
 	@Test
 	void twoStackedLargeShipsIsland() {
+		stackedIsland("");
+	}
+
+	/** Le même îlot quand les poussées entre vaisseaux sont relevées (armes coupées en multijoueur, {@link ShipPushes}). */
+	@Test
+	void twoStackedLargeShipsIslandWithPushes() {
+		ShipPushes.listen((ship, pusher, impulse) -> {
+		});
+		try {
+			stackedIsland(", poussées relevées");
+		} finally {
+			ShipPushes.listen(null);
+		}
+	}
+
+	private static void stackedIsland(String label) {
 		TestShip bottom = new TestShip(new SectionFloor()).box(0, 0, 0, 15, 7, 15, Blocks.STONE.defaultBlockState()).place(0, 64.0, 0);
 		TestShip top = new TestShip(new SectionFloor()).box(0, 0, 0, 15, 7, 15, Blocks.STONE.defaultBlockState()).place(0, 72.0, 0);
 		IslandSolver.PairCaches caches = new IslandSolver.PairCaches();
@@ -85,8 +101,8 @@ class ContactCostTest {
 			caches.sweep();
 		}
 		double perTick = (System.nanoTime() - start) / 1.0e6 / runs;
-		System.out.printf(Locale.ROOT, "[collisions] îlot 2 × 2 048 blocs en appui : %.3f ms/tick (%d contacts entre vaisseaux, %d au sol)%n", perTick, pairs,
-			bottom.body.lastContactCount());
+		System.out.printf(Locale.ROOT, "[collisions] îlot 2 × 2 048 blocs en appui%s : %.3f ms/tick (%d contacts entre vaisseaux, %d au sol)%n", label, perTick,
+			pairs, bottom.body.lastContactCount());
 		assertTrue(Math.abs(top.minSampleY() - 72.0) < 0.05, "le dessus repose sur le dessous : " + top.minSampleY());
 		assertTrue(perTick < 20.0, "coût anormal : " + perTick);
 	}

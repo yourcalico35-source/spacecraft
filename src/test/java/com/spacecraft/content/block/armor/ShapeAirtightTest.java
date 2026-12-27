@@ -9,8 +9,8 @@ import net.minecraft.core.Direction;
 import org.junit.jupiter.api.Test;
 
 /**
- * Étanchéité des formes (ARMOR_SHAPES_DESIGN, décision 4) : seules les faces pleines ferment, comme dans SE (« étanche
- * seulement sur ses deux faces arrière ») ; le masque suit l'orientation.
+ * Étanchéité des formes (ARMOR_SHAPES_DESIGN, décision 4) : faces étanches à elles seules, les faces pleines ; le masque suit
+ * l'orientation. Les autres faces ferment avec ce qui les complète : {@code AirtightFaceTest}.
  */
 class ShapeAirtightTest {
 	private static int bit(Direction direction) {

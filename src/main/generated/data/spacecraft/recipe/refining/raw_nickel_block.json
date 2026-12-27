@@ -1,0 +1,9 @@
+{
+  "type": "spacecraft:refining",
+  "ingredient": "spacecraft:raw_nickel_block",
+  "result": {
+    "id": "spacecraft:nickel_ingot"
+  },
+  "time": 360,
+  "yield": 9.0
+}

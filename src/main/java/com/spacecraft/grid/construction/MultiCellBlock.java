@@ -1,5 +1,6 @@
 package com.spacecraft.grid.construction;
 
+import com.spacecraft.forcefield.ForceFieldBlock;
 import com.spacecraft.grid.GridContext;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -89,9 +90,12 @@ public interface MultiCellBlock {
 
 	// --- Outils ------------------------------------------------------------------------------------------
 
-	/** L'état est-il celui d'une case rattachée (rideau), quelle que soit la présence de sa case principale ? */
+	/**
+	 * L'état est-il celui d'une case rattachée (rideau), quelle que soit la présence de sa case principale ? Le voile d'un champ de force,
+	 * que son cadre pose et reprend de même, en est une.
+	 */
 	static boolean isAttached(BlockState state) {
-		return state.getBlock() instanceof MultiCellBlock multi && multi.isAttachedCell(state);
+		return state.getBlock() instanceof MultiCellBlock multi && multi.isAttachedCell(state) || ForceFieldBlock.is(state);
 	}
 
 	/** L'état est-il celui d'une case secondaire (quelle que soit la présence de sa case principale) ? */

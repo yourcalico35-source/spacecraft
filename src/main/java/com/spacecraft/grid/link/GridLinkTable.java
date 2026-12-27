@@ -34,12 +34,10 @@ public final class GridLinkTable implements LinkGraph<GridLinkTable.Side> {
 	/**
 	 * Deux connecteurs verrouillés, ou la base et la tête d'une articulation (P9, lot 1) ; {@code conveyors} : la paire partage
 	 * aussi les convoyeurs (connecteurs ; articulations selon {@code JointSettings#shareConveyors}, vrai par défaut, et seulement
-	 * base fonctionnelle et tête soudée). L'énergie est toujours partagée.
+	 * base fonctionnelle et tête soudée). L'énergie est toujours partagée. {@code joint} : articulation, les deux côtés sont une même
+	 * construction ; faux pour deux connecteurs.
 	 */
-	public record Pair(Side a, Side b, boolean conveyors) {
-		public Pair(Side a, Side b) {
-			this(a, b, true);
-		}
+	public record Pair(Side a, Side b, boolean conveyors, boolean joint) {
 	}
 
 	private static final Map<Level, GridLinkTable> TABLES = new IdentityHashMap<>();
@@ -127,7 +125,8 @@ public final class GridLinkTable implements LinkGraph<GridLinkTable.Side> {
 			return false;
 		}
 		for (Pair pair : other) {
-			if (partners.get(pair.a()) == null || !partners.get(pair.a()).equals(pair.b()) || pairOf.get(pair.a()).conveyors() != pair.conveyors()) {
+			if (partners.get(pair.a()) == null || !partners.get(pair.a()).equals(pair.b()) || pairOf.get(pair.a()).conveyors() != pair.conveyors()
+				|| pairOf.get(pair.a()).joint() != pair.joint()) {
 				return false;
 			}
 		}
@@ -162,6 +161,12 @@ public final class GridLinkTable implements LinkGraph<GridLinkTable.Side> {
 	@Override
 	public @Nullable Side partner(Side side) {
 		return partners.get(side);
+	}
+
+	@Override
+	public boolean sameConstruction(Side side) {
+		Pair pair = pairOf.get(side);
+		return pair != null && pair.joint();
 	}
 
 	/** Grille du connecteur (celle du vaisseau, ou la grille statique qui contient le bloc), ou null. */

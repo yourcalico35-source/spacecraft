@@ -7544,19 +7544,19 @@
     },
     "active=true,build_stage=complete,orientation=down_east,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 90,
       "y": 90
     },
     "active=true,build_stage=complete,orientation=down_east,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 90,
       "y": 90
     },
     "active=true,build_stage=complete,orientation=down_east,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 90,
       "y": 90
     },
@@ -7616,7 +7616,7 @@
     },
     "active=true,build_stage=complete,orientation=down_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 90,
       "y": 90
     },
@@ -7639,17 +7639,17 @@
     },
     "active=true,build_stage=complete,orientation=down_north,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 90
     },
     "active=true,build_stage=complete,orientation=down_north,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 90
     },
     "active=true,build_stage=complete,orientation=down_north,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 90
     },
     "active=true,build_stage=complete,orientation=down_north,part=12": {
@@ -7699,7 +7699,7 @@
     },
     "active=true,build_stage=complete,orientation=down_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 90
     },
     "active=true,build_stage=complete,orientation=down_north,part=8": {
@@ -7720,19 +7720,19 @@
     },
     "active=true,build_stage=complete,orientation=down_south,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 90,
       "y": 180
     },
     "active=true,build_stage=complete,orientation=down_south,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 90,
       "y": 180
     },
     "active=true,build_stage=complete,orientation=down_south,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 90,
       "y": 180
     },
@@ -7792,7 +7792,7 @@
     },
     "active=true,build_stage=complete,orientation=down_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 90,
       "y": 180
     },
@@ -7816,19 +7816,19 @@
     },
     "active=true,build_stage=complete,orientation=down_west,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 90,
       "y": 270
     },
     "active=true,build_stage=complete,orientation=down_west,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 90,
       "y": 270
     },
     "active=true,build_stage=complete,orientation=down_west,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 90,
       "y": 270
     },
@@ -7888,7 +7888,7 @@
     },
     "active=true,build_stage=complete,orientation=down_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 90,
       "y": 270
     },
@@ -7912,19 +7912,19 @@
     },
     "active=true,build_stage=complete,orientation=east_down,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 180,
       "y": 270
     },
     "active=true,build_stage=complete,orientation=east_down,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 180,
       "y": 270
     },
     "active=true,build_stage=complete,orientation=east_down,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 180,
       "y": 270
     },
@@ -7984,7 +7984,7 @@
     },
     "active=true,build_stage=complete,orientation=east_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 180,
       "y": 270
     },
@@ -8008,19 +8008,19 @@
     },
     "active=true,build_stage=complete,orientation=east_north,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 90,
       "z": 270
     },
     "active=true,build_stage=complete,orientation=east_north,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 90,
       "z": 270
     },
     "active=true,build_stage=complete,orientation=east_north,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 90,
       "z": 270
     },
@@ -8080,7 +8080,7 @@
     },
     "active=true,build_stage=complete,orientation=east_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 90,
       "z": 270
     },
@@ -8104,19 +8104,19 @@
     },
     "active=true,build_stage=complete,orientation=east_south,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 270,
       "z": 90
     },
     "active=true,build_stage=complete,orientation=east_south,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 270,
       "z": 90
     },
     "active=true,build_stage=complete,orientation=east_south,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 270,
       "z": 90
     },
@@ -8176,7 +8176,7 @@
     },
     "active=true,build_stage=complete,orientation=east_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 270,
       "z": 90
     },
@@ -8199,17 +8199,17 @@
     },
     "active=true,build_stage=complete,orientation=east_up,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "y": 90
     },
     "active=true,build_stage=complete,orientation=east_up,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "y": 90
     },
     "active=true,build_stage=complete,orientation=east_up,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "y": 90
     },
     "active=true,build_stage=complete,orientation=east_up,part=12": {
@@ -8259,7 +8259,7 @@
     },
     "active=true,build_stage=complete,orientation=east_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "y": 90
     },
     "active=true,build_stage=complete,orientation=east_up,part=8": {
@@ -8279,17 +8279,17 @@
     },
     "active=true,build_stage=complete,orientation=north_down,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "z": 180
     },
     "active=true,build_stage=complete,orientation=north_down,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "z": 180
     },
     "active=true,build_stage=complete,orientation=north_down,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "z": 180
     },
     "active=true,build_stage=complete,orientation=north_down,part=12": {
@@ -8339,7 +8339,7 @@
     },
     "active=true,build_stage=complete,orientation=north_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "z": 180
     },
     "active=true,build_stage=complete,orientation=north_down,part=8": {
@@ -8359,17 +8359,17 @@
     },
     "active=true,build_stage=complete,orientation=north_east,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "z": 90
     },
     "active=true,build_stage=complete,orientation=north_east,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "z": 90
     },
     "active=true,build_stage=complete,orientation=north_east,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "z": 90
     },
     "active=true,build_stage=complete,orientation=north_east,part=12": {
@@ -8419,7 +8419,7 @@
     },
     "active=true,build_stage=complete,orientation=north_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "z": 90
     },
     "active=true,build_stage=complete,orientation=north_east,part=8": {
@@ -8438,15 +8438,15 @@
     },
     "active=true,build_stage=complete,orientation=north_up,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100"
+      "model": "spacecraft:block/refinery_100_active_true"
     },
     "active=true,build_stage=complete,orientation=north_up,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011"
+      "model": "spacecraft:block/refinery_011_active_true"
     },
     "active=true,build_stage=complete,orientation=north_up,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111"
+      "model": "spacecraft:block/refinery_111_active_true"
     },
     "active=true,build_stage=complete,orientation=north_up,part=12": {
       "fabric:type": "spacecraft:multicell_part",
@@ -8486,7 +8486,7 @@
     },
     "active=true,build_stage=complete,orientation=north_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130"
+      "model": "spacecraft:block/refinery_130_active_true"
     },
     "active=true,build_stage=complete,orientation=north_up,part=8": {
       "fabric:type": "spacecraft:multicell_part",
@@ -8503,17 +8503,17 @@
     },
     "active=true,build_stage=complete,orientation=north_west,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "z": 270
     },
     "active=true,build_stage=complete,orientation=north_west,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "z": 270
     },
     "active=true,build_stage=complete,orientation=north_west,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "z": 270
     },
     "active=true,build_stage=complete,orientation=north_west,part=12": {
@@ -8563,7 +8563,7 @@
     },
     "active=true,build_stage=complete,orientation=north_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "z": 270
     },
     "active=true,build_stage=complete,orientation=north_west,part=8": {
@@ -8583,17 +8583,17 @@
     },
     "active=true,build_stage=complete,orientation=south_down,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 180
     },
     "active=true,build_stage=complete,orientation=south_down,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 180
     },
     "active=true,build_stage=complete,orientation=south_down,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 180
     },
     "active=true,build_stage=complete,orientation=south_down,part=12": {
@@ -8643,7 +8643,7 @@
     },
     "active=true,build_stage=complete,orientation=south_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 180
     },
     "active=true,build_stage=complete,orientation=south_down,part=8": {
@@ -8664,19 +8664,19 @@
     },
     "active=true,build_stage=complete,orientation=south_east,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "y": 180,
       "z": 90
     },
     "active=true,build_stage=complete,orientation=south_east,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "y": 180,
       "z": 90
     },
     "active=true,build_stage=complete,orientation=south_east,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "y": 180,
       "z": 90
     },
@@ -8736,7 +8736,7 @@
     },
     "active=true,build_stage=complete,orientation=south_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "y": 180,
       "z": 90
     },
@@ -8759,17 +8759,17 @@
     },
     "active=true,build_stage=complete,orientation=south_up,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "y": 180
     },
     "active=true,build_stage=complete,orientation=south_up,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "y": 180
     },
     "active=true,build_stage=complete,orientation=south_up,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "y": 180
     },
     "active=true,build_stage=complete,orientation=south_up,part=12": {
@@ -8819,7 +8819,7 @@
     },
     "active=true,build_stage=complete,orientation=south_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "y": 180
     },
     "active=true,build_stage=complete,orientation=south_up,part=8": {
@@ -8840,19 +8840,19 @@
     },
     "active=true,build_stage=complete,orientation=south_west,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "y": 180,
       "z": 270
     },
     "active=true,build_stage=complete,orientation=south_west,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "y": 180,
       "z": 270
     },
     "active=true,build_stage=complete,orientation=south_west,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "y": 180,
       "z": 270
     },
@@ -8912,7 +8912,7 @@
     },
     "active=true,build_stage=complete,orientation=south_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "y": 180,
       "z": 270
     },
@@ -8936,19 +8936,19 @@
     },
     "active=true,build_stage=complete,orientation=up_east,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 270,
       "y": 270
     },
     "active=true,build_stage=complete,orientation=up_east,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 270,
       "y": 270
     },
     "active=true,build_stage=complete,orientation=up_east,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 270,
       "y": 270
     },
@@ -9008,7 +9008,7 @@
     },
     "active=true,build_stage=complete,orientation=up_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 270,
       "y": 270
     },
@@ -9032,19 +9032,19 @@
     },
     "active=true,build_stage=complete,orientation=up_north,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 270,
       "y": 180
     },
     "active=true,build_stage=complete,orientation=up_north,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 270,
       "y": 180
     },
     "active=true,build_stage=complete,orientation=up_north,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 270,
       "y": 180
     },
@@ -9104,7 +9104,7 @@
     },
     "active=true,build_stage=complete,orientation=up_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 270,
       "y": 180
     },
@@ -9127,17 +9127,17 @@
     },
     "active=true,build_stage=complete,orientation=up_south,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 270
     },
     "active=true,build_stage=complete,orientation=up_south,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 270
     },
     "active=true,build_stage=complete,orientation=up_south,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 270
     },
     "active=true,build_stage=complete,orientation=up_south,part=12": {
@@ -9187,7 +9187,7 @@
     },
     "active=true,build_stage=complete,orientation=up_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 270
     },
     "active=true,build_stage=complete,orientation=up_south,part=8": {
@@ -9208,19 +9208,19 @@
     },
     "active=true,build_stage=complete,orientation=up_west,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 270,
       "y": 90
     },
     "active=true,build_stage=complete,orientation=up_west,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 270,
       "y": 90
     },
     "active=true,build_stage=complete,orientation=up_west,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 270,
       "y": 90
     },
@@ -9280,7 +9280,7 @@
     },
     "active=true,build_stage=complete,orientation=up_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 270,
       "y": 90
     },
@@ -9304,19 +9304,19 @@
     },
     "active=true,build_stage=complete,orientation=west_down,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 180,
       "y": 90
     },
     "active=true,build_stage=complete,orientation=west_down,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 180,
       "y": 90
     },
     "active=true,build_stage=complete,orientation=west_down,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 180,
       "y": 90
     },
@@ -9376,7 +9376,7 @@
     },
     "active=true,build_stage=complete,orientation=west_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 180,
       "y": 90
     },
@@ -9400,19 +9400,19 @@
     },
     "active=true,build_stage=complete,orientation=west_north,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 90,
       "z": 90
     },
     "active=true,build_stage=complete,orientation=west_north,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 90,
       "z": 90
     },
     "active=true,build_stage=complete,orientation=west_north,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 90,
       "z": 90
     },
@@ -9472,7 +9472,7 @@
     },
     "active=true,build_stage=complete,orientation=west_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 90,
       "z": 90
     },
@@ -9496,19 +9496,19 @@
     },
     "active=true,build_stage=complete,orientation=west_south,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "x": 270,
       "z": 270
     },
     "active=true,build_stage=complete,orientation=west_south,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "x": 270,
       "z": 270
     },
     "active=true,build_stage=complete,orientation=west_south,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "x": 270,
       "z": 270
     },
@@ -9568,7 +9568,7 @@
     },
     "active=true,build_stage=complete,orientation=west_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "x": 270,
       "z": 270
     },
@@ -9591,17 +9591,17 @@
     },
     "active=true,build_stage=complete,orientation=west_up,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100",
+      "model": "spacecraft:block/refinery_100_active_true",
       "y": 270
     },
     "active=true,build_stage=complete,orientation=west_up,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011",
+      "model": "spacecraft:block/refinery_011_active_true",
       "y": 270
     },
     "active=true,build_stage=complete,orientation=west_up,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111",
+      "model": "spacecraft:block/refinery_111_active_true",
       "y": 270
     },
     "active=true,build_stage=complete,orientation=west_up,part=12": {
@@ -9651,7 +9651,7 @@
     },
     "active=true,build_stage=complete,orientation=west_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130",
+      "model": "spacecraft:block/refinery_130_active_true",
       "y": 270
     },
     "active=true,build_stage=complete,orientation=west_up,part=8": {
@@ -9672,19 +9672,19 @@
     },
     "active=true,build_stage=damaged,orientation=down_east,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 90,
       "y": 90
     },
     "active=true,build_stage=damaged,orientation=down_east,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 90,
       "y": 90
     },
     "active=true,build_stage=damaged,orientation=down_east,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 90,
       "y": 90
     },
@@ -9744,7 +9744,7 @@
     },
     "active=true,build_stage=damaged,orientation=down_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 90,
       "y": 90
     },
@@ -9767,17 +9767,17 @@
     },
     "active=true,build_stage=damaged,orientation=down_north,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 90
     },
     "active=true,build_stage=damaged,orientation=down_north,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 90
     },
     "active=true,build_stage=damaged,orientation=down_north,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 90
     },
     "active=true,build_stage=damaged,orientation=down_north,part=12": {
@@ -9827,7 +9827,7 @@
     },
     "active=true,build_stage=damaged,orientation=down_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 90
     },
     "active=true,build_stage=damaged,orientation=down_north,part=8": {
@@ -9848,19 +9848,19 @@
     },
     "active=true,build_stage=damaged,orientation=down_south,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 90,
       "y": 180
     },
     "active=true,build_stage=damaged,orientation=down_south,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 90,
       "y": 180
     },
     "active=true,build_stage=damaged,orientation=down_south,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 90,
       "y": 180
     },
@@ -9920,7 +9920,7 @@
     },
     "active=true,build_stage=damaged,orientation=down_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 90,
       "y": 180
     },
@@ -9944,19 +9944,19 @@
     },
     "active=true,build_stage=damaged,orientation=down_west,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 90,
       "y": 270
     },
     "active=true,build_stage=damaged,orientation=down_west,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 90,
       "y": 270
     },
     "active=true,build_stage=damaged,orientation=down_west,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 90,
       "y": 270
     },
@@ -10016,7 +10016,7 @@
     },
     "active=true,build_stage=damaged,orientation=down_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 90,
       "y": 270
     },
@@ -10040,19 +10040,19 @@
     },
     "active=true,build_stage=damaged,orientation=east_down,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 180,
       "y": 270
     },
     "active=true,build_stage=damaged,orientation=east_down,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 180,
       "y": 270
     },
     "active=true,build_stage=damaged,orientation=east_down,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 180,
       "y": 270
     },
@@ -10112,7 +10112,7 @@
     },
     "active=true,build_stage=damaged,orientation=east_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 180,
       "y": 270
     },
@@ -10136,19 +10136,19 @@
     },
     "active=true,build_stage=damaged,orientation=east_north,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 90,
       "z": 270
     },
     "active=true,build_stage=damaged,orientation=east_north,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 90,
       "z": 270
     },
     "active=true,build_stage=damaged,orientation=east_north,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 90,
       "z": 270
     },
@@ -10208,7 +10208,7 @@
     },
     "active=true,build_stage=damaged,orientation=east_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 90,
       "z": 270
     },
@@ -10232,19 +10232,19 @@
     },
     "active=true,build_stage=damaged,orientation=east_south,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 270,
       "z": 90
     },
     "active=true,build_stage=damaged,orientation=east_south,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 270,
       "z": 90
     },
     "active=true,build_stage=damaged,orientation=east_south,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 270,
       "z": 90
     },
@@ -10304,7 +10304,7 @@
     },
     "active=true,build_stage=damaged,orientation=east_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 270,
       "z": 90
     },
@@ -10327,17 +10327,17 @@
     },
     "active=true,build_stage=damaged,orientation=east_up,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "y": 90
     },
     "active=true,build_stage=damaged,orientation=east_up,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "y": 90
     },
     "active=true,build_stage=damaged,orientation=east_up,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "y": 90
     },
     "active=true,build_stage=damaged,orientation=east_up,part=12": {
@@ -10387,7 +10387,7 @@
     },
     "active=true,build_stage=damaged,orientation=east_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "y": 90
     },
     "active=true,build_stage=damaged,orientation=east_up,part=8": {
@@ -10407,17 +10407,17 @@
     },
     "active=true,build_stage=damaged,orientation=north_down,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "z": 180
     },
     "active=true,build_stage=damaged,orientation=north_down,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "z": 180
     },
     "active=true,build_stage=damaged,orientation=north_down,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "z": 180
     },
     "active=true,build_stage=damaged,orientation=north_down,part=12": {
@@ -10467,7 +10467,7 @@
     },
     "active=true,build_stage=damaged,orientation=north_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "z": 180
     },
     "active=true,build_stage=damaged,orientation=north_down,part=8": {
@@ -10487,17 +10487,17 @@
     },
     "active=true,build_stage=damaged,orientation=north_east,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "z": 90
     },
     "active=true,build_stage=damaged,orientation=north_east,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "z": 90
     },
     "active=true,build_stage=damaged,orientation=north_east,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "z": 90
     },
     "active=true,build_stage=damaged,orientation=north_east,part=12": {
@@ -10547,7 +10547,7 @@
     },
     "active=true,build_stage=damaged,orientation=north_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "z": 90
     },
     "active=true,build_stage=damaged,orientation=north_east,part=8": {
@@ -10566,15 +10566,15 @@
     },
     "active=true,build_stage=damaged,orientation=north_up,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged"
+      "model": "spacecraft:block/refinery_100_active_true_damaged"
     },
     "active=true,build_stage=damaged,orientation=north_up,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged"
+      "model": "spacecraft:block/refinery_011_active_true_damaged"
     },
     "active=true,build_stage=damaged,orientation=north_up,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged"
+      "model": "spacecraft:block/refinery_111_active_true_damaged"
     },
     "active=true,build_stage=damaged,orientation=north_up,part=12": {
       "fabric:type": "spacecraft:multicell_part",
@@ -10614,7 +10614,7 @@
     },
     "active=true,build_stage=damaged,orientation=north_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged"
+      "model": "spacecraft:block/refinery_130_active_true_damaged"
     },
     "active=true,build_stage=damaged,orientation=north_up,part=8": {
       "fabric:type": "spacecraft:multicell_part",
@@ -10631,17 +10631,17 @@
     },
     "active=true,build_stage=damaged,orientation=north_west,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "z": 270
     },
     "active=true,build_stage=damaged,orientation=north_west,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "z": 270
     },
     "active=true,build_stage=damaged,orientation=north_west,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "z": 270
     },
     "active=true,build_stage=damaged,orientation=north_west,part=12": {
@@ -10691,7 +10691,7 @@
     },
     "active=true,build_stage=damaged,orientation=north_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "z": 270
     },
     "active=true,build_stage=damaged,orientation=north_west,part=8": {
@@ -10711,17 +10711,17 @@
     },
     "active=true,build_stage=damaged,orientation=south_down,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 180
     },
     "active=true,build_stage=damaged,orientation=south_down,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 180
     },
     "active=true,build_stage=damaged,orientation=south_down,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 180
     },
     "active=true,build_stage=damaged,orientation=south_down,part=12": {
@@ -10771,7 +10771,7 @@
     },
     "active=true,build_stage=damaged,orientation=south_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 180
     },
     "active=true,build_stage=damaged,orientation=south_down,part=8": {
@@ -10792,19 +10792,19 @@
     },
     "active=true,build_stage=damaged,orientation=south_east,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "y": 180,
       "z": 90
     },
     "active=true,build_stage=damaged,orientation=south_east,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "y": 180,
       "z": 90
     },
     "active=true,build_stage=damaged,orientation=south_east,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "y": 180,
       "z": 90
     },
@@ -10864,7 +10864,7 @@
     },
     "active=true,build_stage=damaged,orientation=south_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "y": 180,
       "z": 90
     },
@@ -10887,17 +10887,17 @@
     },
     "active=true,build_stage=damaged,orientation=south_up,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "y": 180
     },
     "active=true,build_stage=damaged,orientation=south_up,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "y": 180
     },
     "active=true,build_stage=damaged,orientation=south_up,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "y": 180
     },
     "active=true,build_stage=damaged,orientation=south_up,part=12": {
@@ -10947,7 +10947,7 @@
     },
     "active=true,build_stage=damaged,orientation=south_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "y": 180
     },
     "active=true,build_stage=damaged,orientation=south_up,part=8": {
@@ -10968,19 +10968,19 @@
     },
     "active=true,build_stage=damaged,orientation=south_west,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "y": 180,
       "z": 270
     },
     "active=true,build_stage=damaged,orientation=south_west,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "y": 180,
       "z": 270
     },
     "active=true,build_stage=damaged,orientation=south_west,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "y": 180,
       "z": 270
     },
@@ -11040,7 +11040,7 @@
     },
     "active=true,build_stage=damaged,orientation=south_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "y": 180,
       "z": 270
     },
@@ -11064,19 +11064,19 @@
     },
     "active=true,build_stage=damaged,orientation=up_east,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 270,
       "y": 270
     },
     "active=true,build_stage=damaged,orientation=up_east,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 270,
       "y": 270
     },
     "active=true,build_stage=damaged,orientation=up_east,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 270,
       "y": 270
     },
@@ -11136,7 +11136,7 @@
     },
     "active=true,build_stage=damaged,orientation=up_east,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 270,
       "y": 270
     },
@@ -11160,19 +11160,19 @@
     },
     "active=true,build_stage=damaged,orientation=up_north,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 270,
       "y": 180
     },
     "active=true,build_stage=damaged,orientation=up_north,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 270,
       "y": 180
     },
     "active=true,build_stage=damaged,orientation=up_north,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 270,
       "y": 180
     },
@@ -11232,7 +11232,7 @@
     },
     "active=true,build_stage=damaged,orientation=up_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 270,
       "y": 180
     },
@@ -11255,17 +11255,17 @@
     },
     "active=true,build_stage=damaged,orientation=up_south,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 270
     },
     "active=true,build_stage=damaged,orientation=up_south,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 270
     },
     "active=true,build_stage=damaged,orientation=up_south,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 270
     },
     "active=true,build_stage=damaged,orientation=up_south,part=12": {
@@ -11315,7 +11315,7 @@
     },
     "active=true,build_stage=damaged,orientation=up_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 270
     },
     "active=true,build_stage=damaged,orientation=up_south,part=8": {
@@ -11336,19 +11336,19 @@
     },
     "active=true,build_stage=damaged,orientation=up_west,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 270,
       "y": 90
     },
     "active=true,build_stage=damaged,orientation=up_west,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 270,
       "y": 90
     },
     "active=true,build_stage=damaged,orientation=up_west,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 270,
       "y": 90
     },
@@ -11408,7 +11408,7 @@
     },
     "active=true,build_stage=damaged,orientation=up_west,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 270,
       "y": 90
     },
@@ -11432,19 +11432,19 @@
     },
     "active=true,build_stage=damaged,orientation=west_down,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 180,
       "y": 90
     },
     "active=true,build_stage=damaged,orientation=west_down,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 180,
       "y": 90
     },
     "active=true,build_stage=damaged,orientation=west_down,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 180,
       "y": 90
     },
@@ -11504,7 +11504,7 @@
     },
     "active=true,build_stage=damaged,orientation=west_down,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 180,
       "y": 90
     },
@@ -11528,19 +11528,19 @@
     },
     "active=true,build_stage=damaged,orientation=west_north,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 90,
       "z": 90
     },
     "active=true,build_stage=damaged,orientation=west_north,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 90,
       "z": 90
     },
     "active=true,build_stage=damaged,orientation=west_north,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 90,
       "z": 90
     },
@@ -11600,7 +11600,7 @@
     },
     "active=true,build_stage=damaged,orientation=west_north,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 90,
       "z": 90
     },
@@ -11624,19 +11624,19 @@
     },
     "active=true,build_stage=damaged,orientation=west_south,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "x": 270,
       "z": 270
     },
     "active=true,build_stage=damaged,orientation=west_south,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "x": 270,
       "z": 270
     },
     "active=true,build_stage=damaged,orientation=west_south,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "x": 270,
       "z": 270
     },
@@ -11696,7 +11696,7 @@
     },
     "active=true,build_stage=damaged,orientation=west_south,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "x": 270,
       "z": 270
     },
@@ -11719,17 +11719,17 @@
     },
     "active=true,build_stage=damaged,orientation=west_up,part=1": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_100_damaged",
+      "model": "spacecraft:block/refinery_100_active_true_damaged",
       "y": 270
     },
     "active=true,build_stage=damaged,orientation=west_up,part=10": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_011_damaged",
+      "model": "spacecraft:block/refinery_011_active_true_damaged",
       "y": 270
     },
     "active=true,build_stage=damaged,orientation=west_up,part=11": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_111_damaged",
+      "model": "spacecraft:block/refinery_111_active_true_damaged",
       "y": 270
     },
     "active=true,build_stage=damaged,orientation=west_up,part=12": {
@@ -11779,7 +11779,7 @@
     },
     "active=true,build_stage=damaged,orientation=west_up,part=7": {
       "fabric:type": "spacecraft:multicell_part",
-      "model": "spacecraft:block/refinery_130_damaged",
+      "model": "spacecraft:block/refinery_130_active_true_damaged",
       "y": 270
     },
     "active=true,build_stage=damaged,orientation=west_up,part=8": {

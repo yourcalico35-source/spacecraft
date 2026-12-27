@@ -26,11 +26,14 @@ public final class BlueprintSettings {
 	 */
 	public static final int MAX_BLOCKS_CEILING = 16_384;
 	public static final int MAX_SECTIONS_CEILING = 1_024;
-	/** Blocs au plus par plan (1 à {@link #MAX_BLOCKS_CEILING}). */
+	/** Parties mobiles au plus par plan ({@link BlueprintPart}), autant que d'articulations par groupe ({@code JointSettings}). */
+	public static final int MAX_PARTS = 32;
+	/** Blocs au plus par plan, parties mobiles comprises (1 à {@link #MAX_BLOCKS_CEILING}). */
 	public static final IntSetting MAX_BLOCKS = new IntSetting("blueprints.max_blocks", 4_096, 1, MAX_BLOCKS_CEILING,
 		"config.spacecraft.blueprints.max_blocks");
 	/**
-	 * Revue finale (I6) : sections de 16³ au plus par plan (capture, bibliothèque, projecteur ; 1 à {@link #MAX_SECTIONS_CEILING}) :
+	 * Revue finale (I6) : sections de 16³ au plus par plan, parties mobiles comprises (capture, bibliothèque, projecteur ; 1 à
+	 * {@link #MAX_SECTIONS_CEILING}) :
 	 * un vaisseau étiré sur une grande boîte coûterait autant de mémoire, de disque et de réseau qu'un plan bien plus gros.
 	 */
 	public static final IntSetting MAX_SECTIONS = new IntSetting("blueprints.max_sections", 256, 1, MAX_SECTIONS_CEILING,
@@ -51,9 +54,9 @@ public final class BlueprintSettings {
 			return new Limits(MAX_BLOCKS.get(), MAX_SECTIONS.get());
 		}
 
-		/** Le plan tient-il dans ces bornes ? */
+		/** Le plan tient-il dans ces bornes, parties mobiles comprises ? */
 		public boolean fits(BlueprintData data) {
-			return data.blockCount() <= maxBlocks && data.sectionCount() <= maxSections;
+			return data.totalBlockCount() <= maxBlocks && data.totalSectionCount() <= maxSections;
 		}
 	}
 
@@ -94,9 +97,14 @@ public final class BlueprintSettings {
 	 * pour l'enveloppe {@link Limits#CEILING}, est plus serrée).
 	 */
 	public static long uploadBytesPerPlan = 1L << 20;
-	/** Plafond du dépôt du monde : plans et octets ; atteint, un nouvel envoi est refusé, sans rien retirer. */
+	/**
+	 * Plafond du dépôt du monde : plans et octets. Atteint, un nouvel envoi prend la place des plans qui n'ont pas servi depuis
+	 * {@link #uploadIdleDays} jours, les moins récemment utilisés d'abord ; s'ils ne suffisent pas, il est refusé sans rien retirer.
+	 */
 	public static int uploadsPerWorld = 1_024;
 	public static long uploadBytesPerWorld = 256L << 20;
+	/** Jours sans servir (envoi, chargement dans un projecteur) avant qu'un plan reçu puisse être retiré, au plafond du monde seulement. */
+	public static int uploadIdleDays = 60;
 	/** Plans envoyés au plus par seconde et par joueur. */
 	public static int uploadsPerSecond = 1;
 	/**

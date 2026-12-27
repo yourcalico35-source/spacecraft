@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "spacecraft:block/hinge"
+    "model": "spacecraft:block/hinge_item"
   }
 }

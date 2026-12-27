@@ -240,6 +240,12 @@ public final class MultiCellSpec {
 			return this;
 		}
 
+		/** Tourelles : bas du modèle contre la face cliquée, avant dans le sens du regard (vers le haut sur un mur). */
+		public Builder mountOut() {
+			this.auto = AutoOrientation.MOUNT_OUT;
+			return this;
+		}
+
 		/** Case principale (block entity, entrée de construction) ; par défaut la centrale, ⌊(s − 1)/2⌋ par axe. Jamais absente. */
 		public Builder main(int x, int y, int z) {
 			if (!inBox(x, y, z)) {

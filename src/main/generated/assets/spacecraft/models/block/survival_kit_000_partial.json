@@ -2,18 +2,15 @@
   "parent": "spacecraft:block/template_survival_kit_000_unlit",
   "textures": {
     "common": "spacecraft:block/machine_parts_partial",
-    "drum": "spacecraft:block/survival_kit_drum_partial",
+    "desk": "spacecraft:block/survival_kit_desk_partial",
     "frame": "spacecraft:block/machine_frame_partial",
-    "paint": "spacecraft:block/survival_kit_paint_partial",
     "panel": "spacecraft:block/machine_panel_partial",
     "panel_port": "spacecraft:block/machine_panel_port_partial",
-    "particle": "spacecraft:block/survival_kit_paint_partial",
-    "screen": "spacecraft:block/survival_kit_screen_partial",
+    "particle": "spacecraft:block/se_plate_partial",
+    "reel": "spacecraft:block/survival_kit_reel_partial",
     "se_chrome": "spacecraft:block/se_chrome_partial",
     "se_dark": "spacecraft:block/se_dark_partial",
-    "se_grate": "spacecraft:block/se_grate_partial",
-    "se_port": "spacecraft:block/se_port_partial",
-    "se_vent": "spacecraft:block/se_vent_partial",
-    "sign": "spacecraft:block/survival_kit_sign_partial"
+    "se_plate": "spacecraft:block/se_plate_partial",
+    "se_port": "spacecraft:block/se_port_partial"
   }
 }

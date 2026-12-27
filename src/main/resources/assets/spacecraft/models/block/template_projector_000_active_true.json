@@ -1,0 +1,1607 @@
+{
+	"__comment": "Gabarit de la case 000 de projector, état active=true, découpé par tools/multicell_models.py split depuis tools/maquettes/projector.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "socle [000]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				2,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "north"
+				},
+				"south": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						14,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_dark",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "caisson [000]",
+			"from": [
+				1,
+				2,
+				7
+			],
+			"to": [
+				15,
+				16,
+				12.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						0,
+						15,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						1,
+						0,
+						15,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3.5,
+						0,
+						9,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						7,
+						0,
+						12.5,
+						14
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						1,
+						7,
+						15,
+						12.5
+					],
+					"texture": "#se_plate",
+					"cullface": "up"
+				}
+			}
+		},
+		{
+			"name": "flasque 1 [000]",
+			"from": [
+				15,
+				4,
+				8
+			],
+			"to": [
+				16,
+				14,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						2,
+						1,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						15,
+						2,
+						16,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						4.5,
+						2,
+						8,
+						12
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						15,
+						8,
+						16,
+						11.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						15,
+						4.5,
+						16,
+						8
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "flasque 2 [000]",
+			"from": [
+				0,
+				4,
+				8
+			],
+			"to": [
+				1,
+				14,
+				11.5
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						15,
+						2,
+						16,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						0,
+						2,
+						1,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						8,
+						2,
+						11.5,
+						12
+					],
+					"texture": "#se_dark",
+					"cullface": "west"
+				},
+				"up": {
+					"uv": [
+						0,
+						8,
+						1,
+						11.5
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						0,
+						4.5,
+						1,
+						8
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "cœur de cuivre [000]",
+			"from": [
+				2,
+				2,
+				12.5
+			],
+			"to": [
+				14,
+				14,
+				13.5
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						2,
+						2,
+						14,
+						14
+					],
+					"texture": "#se_copper"
+				},
+				"up": {
+					"uv": [
+						2,
+						12.5,
+						14,
+						13.5
+					],
+					"texture": "#se_copper"
+				}
+			}
+		},
+		{
+			"name": "ailette 1 [000]",
+			"from": [
+				1.5,
+				2,
+				12.5
+			],
+			"to": [
+				3,
+				14.5,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1,
+						1.5,
+						2.5,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						14.5
+					],
+					"texture": "#optic"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						14.5
+					],
+					"texture": "#optic"
+				},
+				"up": {
+					"uv": [
+						1,
+						11.5,
+						2.5,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "ailette 2 [000]",
+			"from": [
+				4.375,
+				2,
+				12.5
+			],
+			"to": [
+				5.875,
+				14.5,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1,
+						1.5,
+						2.5,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						14.5
+					],
+					"texture": "#optic"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						14.5
+					],
+					"texture": "#optic"
+				},
+				"up": {
+					"uv": [
+						1,
+						11.5,
+						2.5,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "ailette 3 [000]",
+			"from": [
+				7.25,
+				2,
+				12.5
+			],
+			"to": [
+				8.75,
+				14.5,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1,
+						1.5,
+						2.5,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						14.5
+					],
+					"texture": "#optic"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						14.5
+					],
+					"texture": "#optic"
+				},
+				"up": {
+					"uv": [
+						1,
+						11.5,
+						2.5,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "ailette 4 [000]",
+			"from": [
+				10.125,
+				2,
+				12.5
+			],
+			"to": [
+				11.625,
+				14.5,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1,
+						1.5,
+						2.5,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						14.5
+					],
+					"texture": "#optic"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						14.5
+					],
+					"texture": "#optic"
+				},
+				"up": {
+					"uv": [
+						1,
+						11.5,
+						2.5,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "ailette 5 [000]",
+			"from": [
+				13,
+				2,
+				12.5
+			],
+			"to": [
+				14.5,
+				14.5,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						1,
+						1.5,
+						2.5,
+						14
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						14.5
+					],
+					"texture": "#optic"
+				},
+				"west": {
+					"uv": [
+						12.5,
+						2,
+						16,
+						14.5
+					],
+					"texture": "#optic"
+				},
+				"up": {
+					"uv": [
+						1,
+						11.5,
+						2.5,
+						15
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "platine d'objectif [000]",
+			"from": [
+				3,
+				4,
+				6
+			],
+			"to": [
+				13,
+				14,
+				7
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						3,
+						2,
+						13,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						9,
+						2,
+						10,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						6,
+						2,
+						7,
+						12
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						3,
+						6,
+						13,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						3,
+						9,
+						13,
+						10
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 1 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"axis": "x",
+				"angle": 21.3886
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 2 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"x": 21.3886,
+				"y": 0,
+				"z": 30
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 3 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"x": 21.3886,
+				"y": 0,
+				"z": 60
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 4 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"x": 21.3886,
+				"y": 0,
+				"z": 90
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 5 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"x": 21.3886,
+				"y": 0,
+				"z": 120
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 6 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"x": 21.3886,
+				"y": 0,
+				"z": 150
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 7 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"x": 21.3886,
+				"y": 0,
+				"z": 180
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 8 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"x": 21.3886,
+				"y": 0,
+				"z": 210
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 9 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"x": 21.3886,
+				"y": 0,
+				"z": 240
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 10 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"x": 21.3886,
+				"y": 0,
+				"z": 270
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 11 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"x": 21.3886,
+				"y": 0,
+				"z": 300
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "entonnoir 12 [000]",
+			"from": [
+				6.1913,
+				14.6851,
+				-2.2117
+			],
+			"to": [
+				9.8087,
+				15.2851,
+				4.2321
+			],
+			"rotation": {
+				"origin": [
+					8,
+					9,
+					0.25
+				],
+				"x": 21.3886,
+				"y": 0,
+				"z": 330
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						8.5,
+						11.6174,
+						9.1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						1,
+						8.5,
+						1.5,
+						14.9438
+					],
+					"texture": "#optic",
+					"rotation": 270
+				},
+				"up": {
+					"uv": [
+						0,
+						8.5,
+						3.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						4,
+						8.5,
+						7.6174,
+						14.9438
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "lentille on [000]",
+			"from": [
+				5,
+				6,
+				4.5
+			],
+			"to": [
+				11,
+				12,
+				6
+			],
+			"light_emission": 14,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						0,
+						6.5,
+						6,
+						8
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"west": {
+					"uv": [
+						0,
+						6.5,
+						6,
+						8
+					],
+					"texture": "#optic",
+					"rotation": 90
+				},
+				"up": {
+					"uv": [
+						0,
+						6.5,
+						6,
+						8
+					],
+					"texture": "#optic"
+				},
+				"down": {
+					"uv": [
+						0,
+						6.5,
+						6,
+						8
+					],
+					"texture": "#optic"
+				}
+			}
+		},
+		{
+			"name": "voyant on [000]",
+			"from": [
+				2,
+				14,
+				6.5
+			],
+			"to": [
+				3,
+				15,
+				7
+			],
+			"light_emission": 15,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						13,
+						0,
+						14,
+						1
+					],
+					"texture": "#optic"
+				},
+				"east": {
+					"uv": [
+						9,
+						1,
+						9.5,
+						2
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						6.5,
+						1,
+						7,
+						2
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						2,
+						6.5,
+						3,
+						7
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						2,
+						9,
+						3,
+						9.5
+					],
+					"texture": "#se_dark"
+				}
+			}
+		}
+	]
+}

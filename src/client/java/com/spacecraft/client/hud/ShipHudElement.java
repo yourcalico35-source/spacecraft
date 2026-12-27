@@ -1,5 +1,6 @@
 package com.spacecraft.client.hud;
 
+import com.spacecraft.client.shield.ShieldHud;
 import com.spacecraft.client.ship.ClientPilotStatus;
 import com.spacecraft.client.ship.ClientShipPrediction;
 import com.spacecraft.client.ship.ClientWheels;
@@ -71,6 +72,7 @@ public final class ShipHudElement implements HudElement {
 		int y0 = suit > 0 ? MARGIN + suit + GAP : MARGIN;
 		int height = HudPalette.panelHeight(rows);
 		HudPalette.panel(graphics, font, x0, y0, height, Component.translatable("hud.spacecraft.ship.title"));
+		ShieldHud.draw(graphics, font, ship, x0, y0 + height);
 
 		int y = y0 + HudPalette.TITLE + PADDING;
 		double speed = ship.getVelocity().length();

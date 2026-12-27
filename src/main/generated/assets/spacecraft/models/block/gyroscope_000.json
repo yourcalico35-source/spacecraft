@@ -1,0 +1,14 @@
+{
+  "parent": "spacecraft:block/template_gyroscope_000",
+  "textures": {
+    "boule": "spacecraft:block/gyroscope_boule",
+    "common": "spacecraft:block/machine_parts",
+    "frame": "spacecraft:block/machine_frame",
+    "monture": "spacecraft:block/gyroscope_monture",
+    "panel": "spacecraft:block/machine_panel",
+    "panel_port": "spacecraft:block/machine_panel_port",
+    "particle": "spacecraft:block/se_plate",
+    "se_dark": "spacecraft:block/se_dark",
+    "se_plate": "spacecraft:block/se_plate"
+  }
+}

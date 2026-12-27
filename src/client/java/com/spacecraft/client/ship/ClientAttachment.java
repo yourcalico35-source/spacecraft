@@ -3,6 +3,7 @@ package com.spacecraft.client.ship;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.suit.ClientSuit;
 import com.spacecraft.client.suit.FreeOrientation;
+import com.spacecraft.client.suit.JetpackWorldMotion;
 import com.spacecraft.client.suit.ZeroGravityDrift;
 import com.spacecraft.network.payload.ShipAttachStatePayload;
 import com.spacecraft.network.payload.ShipLocalMovePayload;
@@ -12,14 +13,17 @@ import com.spacecraft.ship.ShipManager;
 import com.spacecraft.ship.attach.AttachFrames;
 import com.spacecraft.ship.attach.AttachSettings;
 import com.spacecraft.ship.attach.AttachmentHooks;
+import com.spacecraft.ship.attach.FlightBoarding;
 import com.spacecraft.ship.attach.HullPath;
 import com.spacecraft.ship.attach.ShipAttachable;
 import com.spacecraft.ship.attach.ShipAttachment;
+import com.spacecraft.ship.attach.ShipHold;
 import com.spacecraft.ship.attach.ShipLocalCollider;
 import com.spacecraft.ship.attach.ShipLocalGravity;
 import com.spacecraft.ship.attach.ShipLocalMotion;
 import com.spacecraft.ship.attach.ShipPusher;
 import com.spacecraft.ship.attach.ShipWorldShapes;
+import com.spacecraft.ship.attach.TerrainBody;
 import com.spacecraft.ship.math.ShipTransform;
 import com.spacecraft.ship.storage.ShipBlockStorage;
 import com.spacecraft.space.EntityGravity;
@@ -61,8 +65,8 @@ import org.jspecify.annotations.Nullable;
  * <p>Convention : pendant l'attache, {@code deltaMovement} vaut la vitesse <em>relative</em> au vaisseau exprimée dans
  * les axes monde ({@code R·v_local}) ; recul, explosions et balancement de vue fonctionnent donc sans changement.
  *
- * <p>Collisions : blocs du vaisseau et blocs du monde ramenés dans son repère par la pose courante
- * ({@link ShipWorldShapes}), la même règle que le rejeu du serveur (P3_DESIGN §19).
+ * <p>Collisions : blocs du vaisseau dans son repère, et blocs du monde à leurs boîtes exactes autour du corps penché par la pose
+ * courante ({@link TerrainBody}) ; la même règle que le rejeu du serveur (P3_DESIGN §19, docs/TRAVERSEE_DESIGN.md).
  *
  * <p>Orientation libre (P6, point 7) : attache, détachement et attache imposée sont signalés à {@link FreeOrientation}
  * (changements de repère) ; la base du jetpack local en vient ({@code FreeOrientation#basis(shipId)}).
@@ -79,6 +83,8 @@ public final class ClientAttachment {
 	/** Pas de ré-attache au vaisseau quitté pendant quelques ticks (sauf contact par le dessus). */
 	private static int cooldownShipId = -1;
 	private static long cooldownUntil;
+	/** Détaché par le serveur, ou téléporté : pris dans la coque de ce vaisseau, il s'y rattache sans attendre le délai, une fois. */
+	private static boolean rejoinInside;
 	/** Contact par le dessus enregistré par les collisions des entités non attachées (mixin M1). */
 	private static int contactShipId = -1;
 	/**
@@ -90,9 +96,20 @@ public final class ClientAttachment {
 	private static final Int2ObjectMap<HullPath.Crush> crushes = new Int2ObjectOpenHashMap<>();
 	/** Boîte du joueur après la dernière poussée (dixième passage) : boîte du contrôle précédent d'un vaisseau qu'il touche à peine. */
 	private static @Nullable AABB previousBox;
+	/** Coincé par une coque à la dernière poussée : aucune sortie. */
+	private static boolean pinned;
 	private static long contactTick = Long.MIN_VALUE;
-	/** Dernière pose et vitesses du vaisseau porteur : élan d'un détachement si le vaisseau disparaît. */
+	/**
+	 * Dernière pose et vitesses du vaisseau porteur, au dernier tick où le joueur n'y était pas coincé : départ du report suivant
+	 * ({@link TerrainBody#carry}), élan d'un détachement si le vaisseau disparaît.
+	 */
 	private static @Nullable LastShip lastShip;
+	/** Attache revendiquée, que le serveur n'a pas encore confirmée : lui ne le tient pas pour attaché, et peut le téléporter sans le détacher. */
+	private static boolean claiming;
+	/** Place où le serveur l'a téléporté depuis cette revendication ({@link #noteTeleport}), ou null. */
+	private static @Nullable Vec3 teleportedTo;
+	/** Coincé entre le vaisseau et un bloc du monde, sans place où le rendre au monde : figé à bord, {@link #lastShip} gardée. */
+	private static boolean wedged;
 	/** Restauration en attente (reconnexion) : mouvement gelé. */
 	private static boolean frozen;
 	/** Attache imposée visant un vaisseau pas encore connu du client (son contenu arrive). */
@@ -121,6 +138,8 @@ public final class ClientAttachment {
 				recordContact(ship, entity.level().getGameTime());
 			}
 		};
+		AttachmentHooks.clientFloats = player -> player instanceof LocalPlayer local && local == Minecraft.getInstance().player
+			&& (!pinned || local.isCreative()) && (local.getAbilities().flying || ClientSuit.jetpackEngaged(local) || ZeroGravityDrift.shouldDrift(local, ZeroGravityDrift.feltGravity(local)));
 		ClientPlayNetworking.registerGlobalReceiver(ShipAttachStatePayload.TYPE, (payload, context) -> onState(context.client(), payload));
 		ClientPlayConnectionEvents.JOIN.register((listener, sender, client) -> reset(true));
 		ClientPlayConnectionEvents.DISCONNECT.register((listener, client) -> client.execute(() -> reset(true)));
@@ -135,7 +154,11 @@ public final class ClientAttachment {
 		contactShipId = -1;
 		crushes.clear();
 		previousBox = null;
+		pinned = false;
 		lastShip = null;
+		HorizonEase.reset();
+		claiming = false;
+		teleportedTo = null;
 		frozen = false;
 		pendingServerAttach = null;
 		if (sequences) {
@@ -182,6 +205,39 @@ public final class ClientAttachment {
 		contactTick = gameTime;
 	}
 
+	/**
+	 * Au tick où quelque chose a arrêté sa descente, le joueur n'a-t-il que frôlé une coque penchée, de son flanc ou du coin de sa boîte ?
+	 * Vanilla y voit un sol et coupe le vol créatif (mixin K1d) ; posé sur un bloc du monde, sur une entité ou sur le vaisseau, il l'arrête
+	 * comme avant.
+	 */
+	public static boolean brushesHull(LocalPlayer local) {
+		if (ShipAttachable.isAttached(local) || local.mainSupportingBlockPos.isPresent()) {
+			return false;
+		}
+		ShipManager ships = ShipManager.get(local.level());
+		// La coque est là, au pas du tick près : il a pu glisser juste sous l'arête qui l'arrêtait.
+		AABB near = local.getBoundingBox().inflate(0.5);
+		boolean brushed = false;
+		for (ShipEntity ship : ships.intersecting(near)) {
+			brushed |= !ship.isUnreadable() && !ShipLocalCollider.isFree(ship.getStorage(), ship.getTransform().toLocalAabb(near));
+		}
+		ShipEntity touched = contactTick == local.level().getGameTime() ? ships.byId(contactShipId) : null;
+		return brushed && (touched == null || !standsOn(local, touched));
+	}
+
+	/** Droit dans le vaisseau {@code ship}, le joueur y aurait-il un appui, comme le serveur le demande sans vol ni jetpack ? */
+	private static boolean standsOn(LocalPlayer local, ShipEntity ship) {
+		if (!(ship.getClientExtension() instanceof ClientShipState state) || Double.isNaN(state.playbackTick())) {
+			return false;
+		}
+		ShipTransform pose = state.currentTransform();
+		Vec3 feet = freeFeet(local, ship.getStorage(), new ShipWorldShapes(local.level(), pose),
+			AttachFrames.feetFromEye(pose, local.getEyePosition(), local.getEyeHeight()));
+		double reach = AttachSettings.supportDistance;
+		// Un appui du bout du pied ne compte pas : au tick de l'attache, il peut ne plus y être.
+		return feet != null && ShipLocalCollider.supportDistance(ship.getStorage(), AttachFrames.localBox(local, feet).inflate(-0.1, 0.0, -0.1), reach) < reach;
+	}
+
 	// --- Mouvement ------------------------------------------------------------------------------
 
 	/**
@@ -211,8 +267,9 @@ public final class ClientAttachment {
 				}
 				// Poussé hors des coques même en planant (le serveur rejoue cette poussée, HullGuard) ; attache seulement si permise.
 				boolean attachable = canAttach(local);
+				Vec3 unpushed = local.getDeltaMovement();
 				List<Lift> lifts = pushOutOfShips(local, ships, attachable);
-				attachment = attachable ? tryAttach(local, ships) : null;
+				attachment = attachable ? tryAttach(local, ships, unpushed) : null;
 				if (attachment == null) {
 					// Soulevé sans attache possible : posé sur le pont au lieu de rester dedans.
 					for (Lift lift : lifts) {
@@ -224,6 +281,7 @@ public final class ClientAttachment {
 		}
 		// Attaché : hors de la poussée, mémoires oubliées (le serveur efface les siennes à l'attache).
 		forgetCrushes();
+		noteTeleport(local, attachment);
 		ShipEntity ship = ships.byId(attachment.shipId);
 		ClientShipState state = ship != null && !ship.isRemoved() && ship.getClientExtension() instanceof ClientShipState s ? s : null;
 		if (state == null || Double.isNaN(state.playbackTick()) || !isEligible(local)) {
@@ -232,17 +290,47 @@ public final class ClientAttachment {
 			return false;
 		}
 		ShipTransform pose = state.currentTransform();
+		LastShip previous = lastShip != null && lastShip.shipId == ship.getId() ? lastShip : null;
+		// Le vaisseau a bougé depuis le pas précédent : un bloc du monde qu'il amène contre le joueur le retient à bord. Le serveur refait le
+		// même calcul avec les mêmes poses.
+		AABB body = AttachFrames.localBox(local, attachment.feet);
+		Vec3 held = previous == null ? Vec3.ZERO : TerrainBody.carry(local.level(), ship.getStorage(), previous.pose, pose, body);
+		if (held == null && !TerrainBody.isFree(local.level(), previous.pose, body)) {
+			// Déjà dans un bloc avant (attache imposée par le serveur, vue en retard) : rien à garder, les blocs ne laissent que sortir.
+			held = Vec3.ZERO;
+		}
+		boolean far = wedged && previous != null && TerrainBody.tooFar(previous.pose, pose, body);
+		if (held == null || far) {
+			// Plus de place entre les deux : rendu au monde là où il était encore libre. Maintenant, son corps est dans le bloc, et la place la
+			// plus proche pourrait être derrière.
+			if (far || leavingFeet(local, attachment, previous.pose) != null) {
+				detach(local, attachment, previous, true);
+				return false;
+			}
+			wedged = true;
+			attachment.prevFeet = attachment.curFeet;
+			attachment.curFeet = attachment.feet;
+			attachment.velocity = Vec3.ZERO;
+			place(local, attachment, pose, true);
+			return true;
+		}
+		wedged = false;
 		lastShip = new LastShip(ship.getId(), pose, state.playbackTick(), AttachFrames.toVec3(ship.getVelocity()),
 			AttachFrames.toVec3(ship.getAngularVelocity()));
+		attachment.feet = attachment.feet.add(held);
 		if (!attachment.onGround) {
 			ShipEntity other = transferTarget(local, ships, ship, attachment);
 			if (other != null) {
 				// Transfert : élan absolu repris du vaisseau quitté, puis revendication auprès du nouveau (le serveur la
 				// valide comme une attache et remplace l'ancienne).
-				detach(local, attachment, lastShip, false);
+				leave(local, attachment, lastShip);
 				ClientShipState otherState = (ClientShipState) other.getClientExtension();
+				ShipAttachment left = attachment;
 				attachment = attach(local, other, otherState.currentTransform());
 				if (attachment == null) {
+					// Pas de place à bord de l'autre (bloc du monde) : simple détachement, à annoncer.
+					standUp(local, left, pose);
+					announceDetach(local, left, lastShip.poseTick);
 					return false;
 				}
 				ship = other;
@@ -256,9 +344,10 @@ public final class ClientAttachment {
 			local.stopFallFlying();
 		}
 		attachment.prevFeet = attachment.curFeet;
-		ShipLocalMotion.Params params = params(local, ShipLocalGravity.at(ship, pose, local, attachment.feet));
+		ShipLocalMotion.Params params = params(local, ShipLocalGravity.felt(ship, pose, local, attachment.feet));
 		// Testé aussi au sol : le joueur peut être posé sur un bloc du monde (sous un pont surélevé), pas sur le vaisseau.
-		if (shouldDetach(local, ship, attachment, params, pose)) {
+		ShipWorldShapes world = new ShipWorldShapes(local.level(), pose);
+		if (leavesShip(local, ship, world, pose, params.box(attachment.feet), attachment.velocity) && leavingFeet(local, attachment, pose) != null) {
 			detach(local, attachment, lastShip, true);
 			return false;
 		}
@@ -267,7 +356,7 @@ public final class ClientAttachment {
 		JetpackMotion.Command jet = params.jet();
 		boolean carried = jet != null && (!attachment.onGround || jet.vertical() > 0 || jet.basis() != null);
 		// Blocs du monde dans le repère du vaisseau, à la pose annoncée au serveur (son rejeu utilise la même).
-		ShipLocalMotion.step(ship.getStorage(), new ShipWorldShapes(local.level(), pose), attachment, params, input(local));
+		ShipLocalMotion.step(ship.getStorage(), world, attachment, params, input(local));
 		ClientSuit.recordThrottle(attachment.jetThrottle, carried);
 		place(local, attachment, pose, true);
 		attachment.curFeet = attachment.feet;
@@ -278,7 +367,8 @@ public final class ClientAttachment {
 	}
 
 	/** Paramètres du pas local, lus sur le joueur (recopie de ce que vanilla lit dans {@code travelInAir}). */
-	private static ShipLocalMotion.Params params(LocalPlayer local, Vec3 gravity) {
+	private static ShipLocalMotion.Params params(LocalPlayer local, ShipLocalGravity.Felt felt) {
+		Vec3 gravity = felt.gravity();
 		Abilities abilities = local.getAbilities();
 		boolean flying = abilities.flying;
 		float flyingSpeed = flying
@@ -296,7 +386,7 @@ public final class ClientAttachment {
 		return new ShipLocalMotion.Params(local.getBbWidth(), local.getBbHeight(), local.maxUpStep(), gravity, local.getSpeed(), flyingSpeed,
 			abilities.getFlyingSpeed(), (float) local.getAttributeValue(Attributes.JUMP_STRENGTH), local.getJumpBoostPower(), local.isSprinting(),
 			local.isShiftKeyDown(), flying, (float) local.getAttributeValue(Attributes.MOVEMENT_EFFICIENCY),
-			levitation == null ? -1 : levitation.getAmplifier(), local.hasEffect(MobEffects.SLOW_FALLING), jet, drift);
+			levitation == null ? -1 : levitation.getAmplifier(), local.hasEffect(MobEffects.SLOW_FALLING), jet, drift, felt.field());
 	}
 
 	private static ShipLocalMotion.Input input(LocalPlayer local) {
@@ -308,28 +398,57 @@ public final class ClientAttachment {
 	}
 
 	/**
-	 * Détachement avant de bouger, si aucun bloc du vaisseau ne porte plus la boîte prévue du joueur (rien à moins de
-	 * {@link AttachSettings#detachSupportDistance} dessous) et qu'elle : sort des limites élargies (bord franchi, saut ou
-	 * vol trop haut, marche sur le sol du monde hors du vaisseau), ou descend hors des limites exactes contre un bloc du
-	 * monde (chute le long de la coque, sol du monde sous un pont surélevé quitté). Hors du vaisseau, le monde reprend la
-	 * main (collisions vanilla). Sur le pont, ou en sautant au-dessus, le vaisseau porte le joueur : un mur du monde frôlé
-	 * au sommet d'un saut (boîte au-dessus des limites d'un pont d'une couche) ne le détache pas.
+	 * Un joueur à bord, de boîte {@code box} et de vitesse {@code velocity} (repère local), appartient-il au monde plutôt qu'au vaisseau
+	 * (docs/TRAVERSEE_DESIGN.md) ? Jamais tant qu'un bloc du vaisseau le porte ({@link ShipHold#holds}) : sur le pont, ou en sautant
+	 * au-dessus, un mur du monde frôlé ne le détache pas. Sinon oui si sa boîte prévue sort des limites élargies (bord franchi, saut ou vol
+	 * trop haut), ou si elle touche un bloc du monde hors d'un intérieur du vaisseau ({@link ShipHold#enclosed}) : debout sur la roche, ou
+	 * en vol contre elle, même dans la boîte englobante d'un grand vaisseau. Le monde reprend alors la main (vue droite, collisions vanilla).
+	 * En vol au bord d'un vaisseau penché, il attend que sa boîte droite soit dégagée de la coque ({@link FlightBoarding#againstHull}).
 	 */
-	private static boolean shouldDetach(LocalPlayer local, ShipEntity ship, ShipAttachment attachment, ShipLocalMotion.Params params, ShipTransform pose) {
+	private static boolean leavesShip(LocalPlayer local, ShipEntity ship, ShipWorldShapes world, ShipTransform pose, AABB box, Vec3 velocity) {
 		AABB bounds = AttachFrames.localBounds(ship);
 		if (bounds == null) {
 			return true;
 		}
-		AABB predicted = params.box(attachment.feet.add(attachment.velocity));
-		boolean inMargin = predicted.intersects(bounds.inflate(AttachSettings.detachMargin));
-		boolean fallingOutside = attachment.velocity.y < 0.0 && !predicted.intersects(bounds);
-		if (inMargin && !fallingOutside) {
+		if (ShipHold.holds(ship.getStorage(), world, box, velocity)) {
 			return false;
 		}
-		if (ShipLocalCollider.supportDistance(ship.getStorage(), predicted, AttachSettings.detachSupportDistance) < AttachSettings.detachSupportDistance) {
-			return false;
+		AABB predicted = box.move(velocity);
+		if (!predicted.intersects(bounds.inflate(AttachSettings.detachMargin))
+			&& !(flies(local) && FlightBoarding.againstHull(ship.getStorage(), pose, upright(local, pose, predicted)))) {
+			return true;
 		}
-		return !inMargin || !local.level().noCollision(local, pose.toWorldAabb(predicted));
+		return nearTerrain(local, world, pose, predicted, AttachSettings.terrainTouch) && !ShipHold.enclosed(ship.getStorage(), bounds, box);
+	}
+
+	/**
+	 * Un bloc du monde est-il à moins de {@code distance} du joueur : de son corps {@code box} (repère local), ou de la boîte droite qu'il
+	 * aurait dans le monde au même œil ? Les deux : à bord il est penché avec le vaisseau, rendu au monde il se redresse.
+	 */
+	private static boolean nearTerrain(LocalPlayer local, ShipWorldShapes world, ShipTransform pose, AABB box, double distance) {
+		AABB body = box.inflate(distance);
+		if (world.around(body, body).touches(body)) {
+			return true;
+		}
+		return !local.level().noBlockCollision(null, upright(local, pose, box).inflate(distance));
+	}
+
+	/** Boîte droite dans le monde du joueur dont le corps à bord est {@code box} (repère local) : même œil. */
+	private static AABB upright(LocalPlayer local, ShipTransform pose, AABB box) {
+		Vec3 feet = AttachFrames.worldPosition(pose, new Vec3(box.getCenter().x, box.minY, box.getCenter().z), local.getEyeHeight());
+		return AttachFrames.box(local.getBbWidth(), local.getBbHeight(), feet);
+	}
+
+	/** Rien ne le pose : vol créatif, jetpack, ou dérive en apesanteur. */
+	private static boolean flies(LocalPlayer local) {
+		return local.getAbilities().flying || ClientSuit.jetpackEngaged(local) || ZeroGravityDrift.isDrifting();
+	}
+
+	/** Pieds monde d'un joueur rendu au monde : à l'œil, ou au plus près dans une place libre du monde et du vaisseau ; null à défaut. */
+	private static @Nullable Vec3 leavingFeet(LocalPlayer local, ShipAttachment attachment, ShipTransform pose) {
+		ShipEntity ship = ShipManager.get(local.level()).byId(attachment.shipId);
+		return TerrainBody.uprightPlace(local.level(), ship != null ? ship.getStorage() : null, local.getBbWidth(), local.getBbHeight(),
+			AttachFrames.worldPosition(pose, attachment.feet, local.getEyeHeight()), pose, AttachFrames.localBox(local, attachment.feet));
 	}
 
 	/**
@@ -340,6 +459,7 @@ public final class ClientAttachment {
 		double eyeHeight = local.getEyeHeight();
 		Vec3 eye = AttachFrames.eyeWorld(pose, attachment.feet, eyeHeight);
 		local.setPos(eye.x, eye.y - eyeHeight, eye.z);
+		attachment.lastPlacedPosition = local.position();
 		local.setOnGroundWithMovement(attachment.onGround, attachment.horizontalCollision, Vec3.ZERO);
 		local.verticalCollision = attachment.verticalCollision;
 		local.verticalCollisionBelow = attachment.verticalCollision && attachment.onGround;
@@ -419,6 +539,7 @@ public final class ClientAttachment {
 	 */
 	private static List<Lift> pushOutOfShips(LocalPlayer local, ShipManager ships, boolean attachable) {
 		AABB box = local.getBoundingBox();
+		pinned = false;
 		if (!ships.anyIntersecting(box)) {
 			crushes.clear();
 			previousBox = box;
@@ -450,6 +571,12 @@ public final class ClientAttachment {
 			memory.proof(ship.shapeChanges(), now - AttachSettings.hullChangeTicks, now);
 			HullPath.Exit exit = ShipPusher.exit(local, ship, pose, state.previousTransform(), ClientHullView::poseOf, memory);
 			if (exit == null) {
+				pinned |= !ShipLocalCollider.isFree(ship.getStorage(), pose.toLocalAabb(local.getBoundingBox()));
+				if (rejoinInside && ship.getId() == cooldownShipId) {
+					// Sans attache, il tomberait à travers le plancher penché que sa boîte mord. Le serveur juge la revendication comme une autre.
+					rejoinInside = false;
+					cooldownShipId = -1;
+				}
 				continue;
 			}
 			if (attachable && exit.lifted() && pose.toWorldDir(new Vec3(0.0, 1.0, 0.0)).y > AttachSettings.attachMaxTiltCos) {
@@ -469,6 +596,7 @@ public final class ClientAttachment {
 	/** Hors de la poussée (attaché, passager, aucun vaisseau) : mémoires de l'écrasement oubliées (dixième passage). */
 	private static void forgetCrushes() {
 		crushes.clear();
+		pinned = false;
 		previousBox = null;
 	}
 
@@ -477,12 +605,18 @@ public final class ClientAttachment {
 	 * locales, un bloc à moins de 2 blocs sous la boîte, inclinaison admise : {@link ShipLocalGravity#tiltAllowsAttach}). Le
 	 * plus proche appui l'emporte. En jetpack, sans contact, la vitesse relative au vaisseau doit rester sous
 	 * {@link SuitSettings#jetpackAttachMaxRelativeSpeed} : un vaisseau rapide qui traverse un joueur en vol stationnaire le
-	 * pousse au lieu de l'avaler.
+	 * pousse au lieu de l'avaler. En jetpack ou en vol créatif, il monte aussi à bord devant l'ouverture d'un vaisseau penché, où sa boîte
+	 * droite est arrêtée avant la zone ({@link #boardsFlying}) : porte, trappe, trou. Là, le vaisseau doit rester sous cette vitesse, ou leur
+	 * vitesse relative, prise sur celle du joueur avant que ce vaisseau ne le pousse dans le tick ({@code unpushed}).
 	 */
-	private static @Nullable ShipAttachment tryAttach(LocalPlayer local, ShipManager ships) {
+	private static @Nullable ShipAttachment tryAttach(LocalPlayer local, ShipManager ships, Vec3 unpushed) {
 		long now = local.level().getGameTime();
 		boolean jetpack = ClientSuit.jetpackEngaged(local);
 		AABB search = searchBox(local, local.getDeltaMovement(), jetpack);
+		Flight flight = flight(local, jetpack);
+		if (flight != null) {
+			search = search.expandTowards(flight.velocity());
+		}
 		ShipEntity best = null;
 		double bestSupport = Double.MAX_VALUE;
 		for (ShipEntity ship : ships.intersecting(search)) {
@@ -493,20 +627,69 @@ public final class ClientAttachment {
 			if (!contact && ship.getId() == cooldownShipId && now < cooldownUntil) {
 				continue;
 			}
-			if (!contact && jetpack) {
-				Vec3 point = AttachFrames.pointVelocityPerTick(ship, state.currentTransform(), local.getEyePosition());
-				double limit = SuitSettings.jetpackAttachMaxRelativeSpeed;
-				if (local.getDeltaMovement().subtract(point).lengthSqr() > limit * limit) {
-					continue;
-				}
+			Vec3 point = AttachFrames.pointVelocityPerTick(ship, state.currentTransform(), local.getEyePosition());
+			double limit = SuitSettings.jetpackAttachMaxRelativeSpeed;
+			boolean crossed = jetpack && local.getDeltaMovement().subtract(point).lengthSqr() > limit * limit;
+			double support = contact ? 0.0 : crossed ? Double.MAX_VALUE : zoneSupport(local, ship, state.currentTransform(), local.getDeltaMovement());
+			// Devant une ouverture, un joueur peut arriver vite, pas le vaisseau.
+			double speed = Math.min(point.length(), unpushed.subtract(point).length());
+			if (support == Double.MAX_VALUE && flight != null && speed <= limit && flight.velocity().subtract(point).length() <= AttachSettings.openingMaxSpeed
+				&& boardsFlying(local, ship, state.currentTransform(), flight, point)) {
+				support = AttachSettings.supportDistance;
 			}
-			double support = contact ? 0.0 : zoneSupport(local, ship, state.currentTransform(), local.getDeltaMovement());
 			if (support < bestSupport) {
 				best = ship;
 				bestSupport = support;
 			}
 		}
 		return best == null ? null : attach(local, best, ((ClientShipState) best.getClientExtension()).currentTransform());
+	}
+
+	/** Vol créatif ou jetpack d'un joueur non attaché, ce tick (monde) : vitesse avant collisions, et sens où poussent ses touches. */
+	private record Flight(Vec3 velocity, Vec3 keys) {
+	}
+
+	private static @Nullable Flight flight(LocalPlayer local, boolean jetpack) {
+		Abilities abilities = local.getAbilities();
+		Vec3 velocity = local.getDeltaMovement();
+		if (abilities.flying) {
+			float speed = local.isSprinting() ? abilities.getFlyingSpeed() * 2.0F : abilities.getFlyingSpeed();
+			Vec3 level = ShipLocalMotion.inputVector(local.xxa, local.zza, speed, local.getYRot());
+			// La montée et la descente sont déjà dans sa vitesse (LocalPlayer#aiStep).
+			return new Flight(velocity.add(level), level.add(0.0, input(local).flyVertical() * abilities.getFlyingSpeed() * 3.0F, 0.0));
+		}
+		if (!jetpack) {
+			return null;
+		}
+		return new Flight(JetpackWorldMotion.step(local).velocity(), JetpackWorldMotion.commanded(local));
+	}
+
+	/**
+	 * En vol, hors de la zone d'un vaisseau dont le point sous son œil va à {@code point} (monde) : le joueur est-il arrêté devant une ouverture
+	 * où son corps, droit dans le vaisseau, passerait ({@link FlightBoarding#opens}) ? Mêmes refus que la zone.
+	 */
+	private static boolean boardsFlying(LocalPlayer local, ShipEntity ship, ShipTransform pose, Flight flight, Vec3 point) {
+		AABB bounds = AttachFrames.localBounds(ship);
+		if (bounds == null) {
+			return false;
+		}
+		ShipWorldShapes world = new ShipWorldShapes(local.level(), pose);
+		Vec3 feet = AttachFrames.feetFromEye(pose, local.getEyePosition(), local.getEyeHeight());
+		AABB body = AttachFrames.localBox(local, feet);
+		return FlightBoarding.opens(ship.getStorage(), world, bounds, pose, local.getBoundingBox(), body, flight.velocity(), point,
+			flight.keys())
+			&& (ClientSuit.jetpackEngaged(local) || ShipLocalGravity.tiltAllowsAttach(ship, pose, local, feet))
+			&& clearOfTerrain(local, ship, world, pose, bounds, body, AttachSettings.supportDistance);
+	}
+
+	/**
+	 * Un joueur en vol de corps {@code body} (repère local) peut-il monter à bord sans être aussitôt rendu au monde ({@link #leavesShip}) :
+	 * porté à moins de {@code reach}, dans un intérieur, ou loin des blocs du monde ?
+	 */
+	private static boolean clearOfTerrain(LocalPlayer local, ShipEntity ship, ShipWorldShapes world, ShipTransform pose, AABB bounds, AABB body,
+		double reach) {
+		return ShipHold.support(ship.getStorage(), world, body, reach) < reach || ShipHold.enclosed(ship.getStorage(), bounds, body)
+			|| !nearTerrain(local, world, pose, body, AttachSettings.terrainClearance);
 	}
 
 	/**
@@ -568,6 +751,7 @@ public final class ClientAttachment {
 		if (bounds == null) {
 			return Double.MAX_VALUE;
 		}
+		ShipWorldShapes world = new ShipWorldShapes(local.level(), pose);
 		Vec3 feet = AttachFrames.feetFromEye(pose, local.getEyePosition(), local.getEyeHeight());
 		if (feet.x < bounds.minX || feet.x > bounds.maxX || feet.z < bounds.minZ || feet.z > bounds.maxZ
 			|| feet.y < bounds.minY - 0.01) {
@@ -589,57 +773,72 @@ public final class ClientAttachment {
 			return Double.MAX_VALUE;
 		}
 		if (local.getAbilities().flying || jetpack) {
-			// Vol créatif ou jetpack : la zone suffit, sans appui (et, en jetpack, quelle que soit l'inclinaison).
-			return AttachSettings.supportDistance;
+			// Vol créatif ou jetpack : la zone suffit, sans appui (et, en jetpack, quelle que soit l'inclinaison), sauf près d'un bloc du
+			// monde hors d'un intérieur : il y serait aussitôt rendu au monde (leavesShip).
+			return clearOfTerrain(local, ship, world, pose, bounds, AttachFrames.localBox(local, feet), reach) ? AttachSettings.supportDistance
+				: Double.MAX_VALUE;
 		}
 		// Pieds relevés jusqu'à une place libre, comme à l'attache : un joueur qui passe d'un vaisseau à l'autre peut avoir
 		// les pieds légèrement enfoncés dans le pont d'arrivée, que la mesure d'appui ignorerait.
-		Vec3 free = freeFeet(local, ship.getStorage(), feet);
+		Vec3 free = freeFeet(local, ship.getStorage(), world, feet);
 		if (free == null) {
 			return Double.MAX_VALUE;
 		}
-		double support = ShipLocalCollider.supportDistance(ship.getStorage(), AttachFrames.localBox(local, free), reach);
+		double support = ShipHold.support(ship.getStorage(), world, AttachFrames.localBox(local, free), reach);
 		return support < reach ? support + (free.y - feet.y) : Double.MAX_VALUE;
 	}
 
 	/**
 	 * Attache le joueur : pieds locaux par ancrage à l'œil, relevés jusqu'à 0,6 bloc si la boîte est bloquée ; à défaut sous
 	 * l'œil, au bas de la boîte qui touche le pont (joueur debout dans le monde contre un pont retourné : l'œil recule de
-	 * 1,44 bloc) ; à défaut par ancrage aux pieds. Vitesse relative au point du vaisseau ; regard local. Null si aucune place libre.
+	 * 1,44 bloc) ; à défaut par ancrage aux pieds. Place libre du vaisseau et du monde : penché avec le vaisseau, son corps n'est pas là
+	 * où était sa boîte droite. Vitesse relative au point du vaisseau ; regard local. Null si aucune place libre, ou s'il y appartiendrait
+	 * encore au monde ({@link #leavesShip}).
 	 */
 	private static @Nullable ShipAttachment attach(LocalPlayer local, ShipEntity ship, ShipTransform pose) {
 		ShipBlockStorage storage = ship.getStorage();
+		ShipWorldShapes world = new ShipWorldShapes(local.level(), pose);
 		double eyeHeight = local.getEyeHeight();
 		Vec3 anchored = AttachFrames.feetFromEye(pose, local.getEyePosition(), eyeHeight);
-		Vec3 feet = freeFeet(local, storage, anchored);
+		Vec3 feet = freeFeet(local, storage, world, anchored);
 		if (feet == null) {
-			feet = freeFeet(local, storage, AttachFrames.uprightFeet(local, pose, anchored));
+			feet = freeFeet(local, storage, world, AttachFrames.uprightFeet(local, pose, anchored));
 		}
 		if (feet == null) {
-			feet = freeFeet(local, storage, pose.toLocal(local.position()));
+			feet = freeFeet(local, storage, world, pose.toLocal(local.position()));
 		}
 		if (feet == null) {
 			return null;
 		}
 		Vec3 eye = AttachFrames.eyeWorld(pose, feet, eyeHeight);
 		Vec3 relative = local.getDeltaMovement().subtract(AttachFrames.pointVelocityPerTick(ship, pose, eye));
+		if (leavesShip(local, ship, world, pose, AttachFrames.localBox(local, feet), pose.toLocalDir(relative))) {
+			return null;
+		}
 		Vec3 look = AttachFrames.localView(pose.rotation(), local.getLookAngle());
 		ShipAttachment attachment = new ShipAttachment(ship.getId(), ship.getUUID(), feet, AttachFrames.yawOf(look), AttachFrames.pitchOf(look));
 		attachment.velocity = pose.toLocalDir(relative);
 		attachment.onGround = ShipLocalCollider.supportDistance(storage, AttachFrames.localBox(local, feet), 0.01) < 1.0E-6;
 		ShipAttachable.set(local, attachment);
+		claiming = true;
+		attachment.lastPlacedPosition = local.position();
+		// Pose d'une attache passée : le joueur n'a pas été porté depuis.
+		lastShip = null;
 		clientSeq++;
 		cooldownShipId = -1;
 		ClientSuit.clearReference();
+		if (local.getAbilities().flying && !FreeOrientation.isActive()) {
+			HorizonEase.change(local, attachment, pose.rotation(), true);
+		}
 		FreeOrientation.onAttached(ship.getId(), pose.rotation());
 		SpaceCraft.LOGGER.debug("Attaché au vaisseau {} en {} (vitesse locale {})", ship.getId(), feet, attachment.velocity);
 		return attachment;
 	}
 
-	private static @Nullable Vec3 freeFeet(LocalPlayer local, ShipBlockStorage storage, Vec3 feet) {
+	private static @Nullable Vec3 freeFeet(LocalPlayer local, ShipBlockStorage storage, ShipWorldShapes world, Vec3 feet) {
 		for (int step = 0; step <= 12; step++) {
 			Vec3 candidate = feet.add(0.0, step * 0.05, 0.0);
-			if (ShipLocalCollider.isFree(storage, AttachFrames.localBox(local, candidate))) {
+			if (ShipLocalCollider.isFree(storage, world, AttachFrames.localBox(local, candidate))) {
 				return candidate;
 			}
 		}
@@ -647,36 +846,78 @@ public final class ClientAttachment {
 	}
 
 	/**
-	 * Détache le joueur en gardant son élan : position monde au point de la dernière pose, vitesse = vitesse du point
-	 * du vaisseau + vitesse locale tournée. {@code announce} : détachement décidé par le client (annoncé au serveur au
-	 * prochain envoi de position), sinon imposé par le serveur.
+	 * Rend le joueur au monde : {@link #leave}, puis redressé hors des blocs du monde et du vaisseau ({@link #standUp}). {@code announce} :
+	 * détachement décidé par le client (annoncé au serveur au prochain envoi de position), sinon imposé par le serveur.
 	 */
 	private static void detach(LocalPlayer local, ShipAttachment attachment, @Nullable LastShip last, boolean announce) {
+		leave(local, attachment, last);
+		if (last != null) {
+			standUp(local, attachment, last.pose);
+		}
+		if (announce) {
+			announceDetach(local, attachment, last != null ? last.poseTick : Double.NaN);
+		}
+		SpaceCraft.LOGGER.debug("Détaché du vaisseau {} ({}) en {}, vitesse {}", attachment.shipId, announce ? "client" : "serveur",
+			local.position(), local.getDeltaMovement());
+	}
+
+	/** Hors des blocs du monde et du vaisseau ; le serveur refait le même calcul depuis les pieds locaux annoncés. */
+	private static void standUp(LocalPlayer local, ShipAttachment attachment, ShipTransform pose) {
+		Vec3 placed = leavingFeet(local, attachment, pose);
+		if (placed != null) {
+			local.setPos(placed);
+		}
+	}
+
+	/**
+	 * Détache le joueur, l'œil au même endroit, en gardant son élan : position monde au point de la dernière pose, vitesse = vitesse du
+	 * point du vaisseau + vitesse locale tournée.
+	 */
+	private static void leave(LocalPlayer local, ShipAttachment attachment, @Nullable LastShip last) {
 		ShipAttachable.set(local, null);
+		wedged = false;
+		if (last == null) {
+			HorizonEase.reset();
+		} else if (local.getAbilities().flying && !FreeOrientation.isActive()) {
+			// Tourné depuis la dernière image, son regard n'est encore que dans le repère du vaisseau.
+			applyWorldAngles(local, attachment, last.pose.rotation());
+			HorizonEase.change(local, attachment, last.pose.rotation(), false);
+		}
 		FreeOrientation.onDetached(attachment.shipId, last != null ? last.pose.rotation() : null, local);
-		double poseTick = Double.NaN;
 		if (last != null) {
 			double eyeHeight = local.getEyeHeight();
 			Vec3 eye = AttachFrames.eyeWorld(last.pose, attachment.feet, eyeHeight);
 			Vec3 pointVelocity = AttachFrames.pointVelocityPerTick(last.pose, last.velocity, last.angularVelocity, eye);
 			local.setPos(eye.x, eye.y - eyeHeight, eye.z);
 			local.setDeltaMovement(pointVelocity.add(last.pose.toWorldDir(attachment.velocity)));
-			poseTick = last.poseTick;
 			// En jetpack, les amortisseurs suivent désormais le vaisseau quitté s'il bouge (amortisseurs relatifs).
 			ClientSuit.onDetached(local, attachment.shipId, pointVelocity);
 		}
 		local.setOnGround(false);
 		cooldownShipId = attachment.shipId;
 		cooldownUntil = local.level().getGameTime() + AttachSettings.reattachCooldown;
-		if (announce) {
-			clientSeq++;
-			// Sans pose connue (vaisseau disparu côté client), la date courante : le serveur prendra sa pose la plus récente.
-			double announcedTick = Double.isNaN(poseTick) ? local.level().getGameTime() : poseTick;
-			pendingDetach = new ShipLocalMovePayload(clientSeq, serverSeqSeen, -1, announcedTick, attachment.feet,
-				attachment.velocity, attachment.yaw, attachment.pitch, flags(local, attachment));
+		rejoinInside = false;
+		claiming = false;
+		teleportedTo = null;
+	}
+
+	/**
+	 * Le serveur a-t-il déplacé le joueur pendant que sa revendication était en route ? Il l'aura refusée : la téléportation l'emporte,
+	 * alors que le placement à bord de ce tick l'effacerait (en solo, le serveur accepterait ensuite cette position).
+	 */
+	private static void noteTeleport(LocalPlayer local, ShipAttachment attachment) {
+		if (claiming && !local.position().equals(attachment.lastPlacedPosition)) {
+			teleportedTo = local.position();
 		}
-		SpaceCraft.LOGGER.debug("Détaché du vaisseau {} ({}) en {}, vitesse {}", attachment.shipId, announce ? "client" : "serveur",
-			local.position(), local.getDeltaMovement());
+	}
+
+	/** Détachement décidé par le client : annoncé au serveur au prochain envoi de position. */
+	private static void announceDetach(LocalPlayer local, ShipAttachment attachment, double poseTick) {
+		clientSeq++;
+		// Sans pose connue (vaisseau disparu côté client), la date courante : le serveur prendra sa pose la plus récente.
+		double announcedTick = Double.isNaN(poseTick) ? local.level().getGameTime() : poseTick;
+		pendingDetach = new ShipLocalMovePayload(clientSeq, serverSeqSeen, -1, announcedTick, attachment.feet, attachment.velocity, attachment.yaw,
+			attachment.pitch, flags(local, attachment));
 	}
 
 	// --- Réseau ----------------------------------------------------------------------------------
@@ -726,7 +967,8 @@ public final class ClientAttachment {
 		}
 		resendState = false;
 		ShipEntity ship = shipOf(local);
-		double poseTick = ship != null ? ((ClientShipState) ship.getClientExtension()).playbackTick() : 0.0;
+		double poseTick = wedged && lastShip != null ? lastShip.poseTick
+			: ship != null ? ((ClientShipState) ship.getClientExtension()).playbackTick() : 0.0;
 		send(new ShipLocalMovePayload(clientSeq, serverSeqSeen, attachment.shipId, poseTick, attachment.feet, attachment.velocity, attachment.yaw,
 			attachment.pitch, flags(local, attachment)));
 		attachment.jumped = false;
@@ -750,14 +992,14 @@ public final class ClientAttachment {
 		}
 	}
 
-	/** Décision du serveur ; appliquée seulement si elle répond à notre séquence courante. */
+	/** Décision du serveur ; appliquée seulement si elle répond à notre séquence courante, ou si elle règle notre demande ({@link #settlesClaim}). */
 	static void onState(Minecraft minecraft, ShipAttachStatePayload payload) {
 		serverSeqSeen = Math.max(serverSeqSeen, payload.serverSeq());
 		LocalPlayer local = minecraft.player;
 		if (local == null) {
 			return;
 		}
-		if (payload.ackClientSeq() != clientSeq) {
+		if (payload.ackClientSeq() != clientSeq && !settlesClaim(ShipAttachable.of(local), payload)) {
 			// Nous avons changé d'état depuis : le serveur jugeait un état périmé. On lui réémet l'état courant.
 			resendState = true;
 			return;
@@ -765,6 +1007,8 @@ public final class ClientAttachment {
 		ShipAttachment attachment = ShipAttachable.of(local);
 		switch (payload.kind()) {
 			case CONFIRM -> {
+				claiming = false;
+				teleportedTo = null;
 			}
 			case REJECT, FORCED_DETACH -> {
 				if (payload.kind() == ShipAttachStatePayload.Kind.REJECT) {
@@ -775,8 +1019,16 @@ public final class ClientAttachment {
 				frozen = false;
 				pendingServerAttach = null;
 				if (attachment != null) {
-					LastShip last = lastShip != null && lastShip.shipId == attachment.shipId ? lastShip : null;
+					noteTeleport(local, attachment);
+					Vec3 destination = teleportedTo;
+					LastShip last = destination == null && lastShip != null && lastShip.shipId == attachment.shipId ? lastShip : null;
 					detach(local, attachment, last, false);
+					if (destination != null && !local.position().equals(destination)) {
+						local.setPos(destination);
+						local.setDeltaMovement(Vec3.ZERO);
+					}
+					// Pas après un simple refus : il se répéterait à chaque aller-retour.
+					rejoinInside = destination != null || payload.kind() == ShipAttachStatePayload.Kind.FORCED_DETACH;
 				}
 			}
 			case CORRECTION -> {
@@ -800,6 +1052,14 @@ public final class ClientAttachment {
 		}
 	}
 
+	/**
+	 * Le serveur nous a mis à bord du vaisseau que nous demandions, notre demande encore en route : il l'ignorera, sa place l'emporte. Lui
+	 * réémettre la nôtre ne vaudrait qu'une correction, un aller-retour plus tard.
+	 */
+	private static boolean settlesClaim(@Nullable ShipAttachment attachment, ShipAttachStatePayload payload) {
+		return claiming && payload.kind() == ShipAttachStatePayload.Kind.SERVER_ATTACH && attachment != null && attachment.shipId == payload.shipId();
+	}
+
 	/** Attache imposée par le serveur ; mise en attente si le vaisseau n'est pas encore connu (contenu en route). */
 	private static void applyServerAttach(LocalPlayer local, ShipAttachStatePayload payload) {
 		ShipEntity ship = ShipManager.get(local.level()).byId(payload.shipId());
@@ -816,6 +1076,10 @@ public final class ClientAttachment {
 		pendingServerAttach = null;
 		ShipAttachment attachment = new ShipAttachment(ship.getId(), ship.getUUID(), payload.feet(), payload.yaw(), payload.pitch());
 		ShipAttachable.set(local, attachment);
+		claiming = false;
+		teleportedTo = null;
+		lastShip = null;
+		HorizonEase.reset();
 		FreeOrientation.onServerAttach(ship.getId(), payload.yaw(), payload.pitch());
 		place(local, attachment, state.currentTransform(), true);
 		local.setOldPosAndRot();

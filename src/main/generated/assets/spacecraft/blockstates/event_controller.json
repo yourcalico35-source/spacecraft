@@ -1,220 +1,268 @@
 {
   "variants": {
     "active=false,build_stage=complete,facing=down,roll=0": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 90
     },
     "active=false,build_stage=complete,facing=down,roll=1": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 90,
       "y": 90
     },
     "active=false,build_stage=complete,facing=down,roll=2": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 90,
       "y": 180
     },
     "active=false,build_stage=complete,facing=down,roll=3": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 90,
       "y": 270
     },
     "active=false,build_stage=complete,facing=east,roll=0": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "y": 90
     },
     "active=false,build_stage=complete,facing=east,roll=1": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 270,
       "z": 90
     },
     "active=false,build_stage=complete,facing=east,roll=2": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 180,
       "y": 270
     },
     "active=false,build_stage=complete,facing=east,roll=3": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 90,
       "z": 270
     },
     "active=false,build_stage=complete,facing=north,roll=0": {
-      "model": "spacecraft:block/event_controller"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000"
     },
     "active=false,build_stage=complete,facing=north,roll=1": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "z": 90
     },
     "active=false,build_stage=complete,facing=north,roll=2": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "z": 180
     },
     "active=false,build_stage=complete,facing=north,roll=3": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "z": 270
     },
     "active=false,build_stage=complete,facing=south,roll=0": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "y": 180
     },
     "active=false,build_stage=complete,facing=south,roll=1": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "y": 180,
       "z": 270
     },
     "active=false,build_stage=complete,facing=south,roll=2": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 180
     },
     "active=false,build_stage=complete,facing=south,roll=3": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "y": 180,
       "z": 90
     },
     "active=false,build_stage=complete,facing=up,roll=0": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 270
     },
     "active=false,build_stage=complete,facing=up,roll=1": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 270,
       "y": 270
     },
     "active=false,build_stage=complete,facing=up,roll=2": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 270,
       "y": 180
     },
     "active=false,build_stage=complete,facing=up,roll=3": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 270,
       "y": 90
     },
     "active=false,build_stage=complete,facing=west,roll=0": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "y": 270
     },
     "active=false,build_stage=complete,facing=west,roll=1": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 90,
       "z": 90
     },
     "active=false,build_stage=complete,facing=west,roll=2": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 180,
       "y": 90
     },
     "active=false,build_stage=complete,facing=west,roll=3": {
-      "model": "spacecraft:block/event_controller",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000",
       "x": 270,
       "z": 270
     },
     "active=false,build_stage=damaged,facing=down,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 90
     },
     "active=false,build_stage=damaged,facing=down,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 90,
       "y": 90
     },
     "active=false,build_stage=damaged,facing=down,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 90,
       "y": 180
     },
     "active=false,build_stage=damaged,facing=down,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 90,
       "y": 270
     },
     "active=false,build_stage=damaged,facing=east,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "y": 90
     },
     "active=false,build_stage=damaged,facing=east,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 270,
       "z": 90
     },
     "active=false,build_stage=damaged,facing=east,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 180,
       "y": 270
     },
     "active=false,build_stage=damaged,facing=east,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 90,
       "z": 270
     },
     "active=false,build_stage=damaged,facing=north,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged"
     },
     "active=false,build_stage=damaged,facing=north,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "z": 90
     },
     "active=false,build_stage=damaged,facing=north,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "z": 180
     },
     "active=false,build_stage=damaged,facing=north,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "z": 270
     },
     "active=false,build_stage=damaged,facing=south,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "y": 180
     },
     "active=false,build_stage=damaged,facing=south,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "y": 180,
       "z": 270
     },
     "active=false,build_stage=damaged,facing=south,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 180
     },
     "active=false,build_stage=damaged,facing=south,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "y": 180,
       "z": 90
     },
     "active=false,build_stage=damaged,facing=up,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 270
     },
     "active=false,build_stage=damaged,facing=up,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 270,
       "y": 270
     },
     "active=false,build_stage=damaged,facing=up,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 270,
       "y": 180
     },
     "active=false,build_stage=damaged,facing=up,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 270,
       "y": 90
     },
     "active=false,build_stage=damaged,facing=west,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "y": 270
     },
     "active=false,build_stage=damaged,facing=west,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 90,
       "z": 90
     },
     "active=false,build_stage=damaged,facing=west,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 180,
       "y": 90
     },
     "active=false,build_stage=damaged,facing=west,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_damaged",
       "x": 270,
       "z": 270
     },
@@ -328,329 +376,401 @@
       "z": 270
     },
     "active=false,build_stage=partial,facing=down,roll=0": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90
     },
     "active=false,build_stage=partial,facing=down,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90,
       "y": 90
     },
     "active=false,build_stage=partial,facing=down,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90,
       "y": 180
     },
     "active=false,build_stage=partial,facing=down,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90,
       "y": 270
     },
     "active=false,build_stage=partial,facing=east,roll=0": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "y": 90
     },
     "active=false,build_stage=partial,facing=east,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270,
       "z": 90
     },
     "active=false,build_stage=partial,facing=east,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 180,
       "y": 270
     },
     "active=false,build_stage=partial,facing=east,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90,
       "z": 270
     },
     "active=false,build_stage=partial,facing=north,roll=0": {
-      "model": "spacecraft:block/event_controller_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial"
     },
     "active=false,build_stage=partial,facing=north,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "z": 90
     },
     "active=false,build_stage=partial,facing=north,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "z": 180
     },
     "active=false,build_stage=partial,facing=north,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "z": 270
     },
     "active=false,build_stage=partial,facing=south,roll=0": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "y": 180
     },
     "active=false,build_stage=partial,facing=south,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "y": 180,
       "z": 270
     },
     "active=false,build_stage=partial,facing=south,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 180
     },
     "active=false,build_stage=partial,facing=south,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "y": 180,
       "z": 90
     },
     "active=false,build_stage=partial,facing=up,roll=0": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270
     },
     "active=false,build_stage=partial,facing=up,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270,
       "y": 270
     },
     "active=false,build_stage=partial,facing=up,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270,
       "y": 180
     },
     "active=false,build_stage=partial,facing=up,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270,
       "y": 90
     },
     "active=false,build_stage=partial,facing=west,roll=0": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "y": 270
     },
     "active=false,build_stage=partial,facing=west,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90,
       "z": 90
     },
     "active=false,build_stage=partial,facing=west,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 180,
       "y": 90
     },
     "active=false,build_stage=partial,facing=west,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270,
       "z": 270
     },
     "active=true,build_stage=complete,facing=down,roll=0": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 90
     },
     "active=true,build_stage=complete,facing=down,roll=1": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 90,
       "y": 90
     },
     "active=true,build_stage=complete,facing=down,roll=2": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 90,
       "y": 180
     },
     "active=true,build_stage=complete,facing=down,roll=3": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 90,
       "y": 270
     },
     "active=true,build_stage=complete,facing=east,roll=0": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "y": 90
     },
     "active=true,build_stage=complete,facing=east,roll=1": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 270,
       "z": 90
     },
     "active=true,build_stage=complete,facing=east,roll=2": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 180,
       "y": 270
     },
     "active=true,build_stage=complete,facing=east,roll=3": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 90,
       "z": 270
     },
     "active=true,build_stage=complete,facing=north,roll=0": {
-      "model": "spacecraft:block/event_controller_active"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true"
     },
     "active=true,build_stage=complete,facing=north,roll=1": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "z": 90
     },
     "active=true,build_stage=complete,facing=north,roll=2": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "z": 180
     },
     "active=true,build_stage=complete,facing=north,roll=3": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "z": 270
     },
     "active=true,build_stage=complete,facing=south,roll=0": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "y": 180
     },
     "active=true,build_stage=complete,facing=south,roll=1": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "y": 180,
       "z": 270
     },
     "active=true,build_stage=complete,facing=south,roll=2": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 180
     },
     "active=true,build_stage=complete,facing=south,roll=3": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "y": 180,
       "z": 90
     },
     "active=true,build_stage=complete,facing=up,roll=0": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 270
     },
     "active=true,build_stage=complete,facing=up,roll=1": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 270,
       "y": 270
     },
     "active=true,build_stage=complete,facing=up,roll=2": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 270,
       "y": 180
     },
     "active=true,build_stage=complete,facing=up,roll=3": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 270,
       "y": 90
     },
     "active=true,build_stage=complete,facing=west,roll=0": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "y": 270
     },
     "active=true,build_stage=complete,facing=west,roll=1": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 90,
       "z": 90
     },
     "active=true,build_stage=complete,facing=west,roll=2": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 180,
       "y": 90
     },
     "active=true,build_stage=complete,facing=west,roll=3": {
-      "model": "spacecraft:block/event_controller_active",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true",
       "x": 270,
       "z": 270
     },
     "active=true,build_stage=damaged,facing=down,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 90
     },
     "active=true,build_stage=damaged,facing=down,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 90,
       "y": 90
     },
     "active=true,build_stage=damaged,facing=down,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 90,
       "y": 180
     },
     "active=true,build_stage=damaged,facing=down,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 90,
       "y": 270
     },
     "active=true,build_stage=damaged,facing=east,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "y": 90
     },
     "active=true,build_stage=damaged,facing=east,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 270,
       "z": 90
     },
     "active=true,build_stage=damaged,facing=east,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 180,
       "y": 270
     },
     "active=true,build_stage=damaged,facing=east,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 90,
       "z": 270
     },
     "active=true,build_stage=damaged,facing=north,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged"
     },
     "active=true,build_stage=damaged,facing=north,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "z": 90
     },
     "active=true,build_stage=damaged,facing=north,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "z": 180
     },
     "active=true,build_stage=damaged,facing=north,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "z": 270
     },
     "active=true,build_stage=damaged,facing=south,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "y": 180
     },
     "active=true,build_stage=damaged,facing=south,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "y": 180,
       "z": 270
     },
     "active=true,build_stage=damaged,facing=south,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 180
     },
     "active=true,build_stage=damaged,facing=south,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "y": 180,
       "z": 90
     },
     "active=true,build_stage=damaged,facing=up,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 270
     },
     "active=true,build_stage=damaged,facing=up,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 270,
       "y": 270
     },
     "active=true,build_stage=damaged,facing=up,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 270,
       "y": 180
     },
     "active=true,build_stage=damaged,facing=up,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 270,
       "y": 90
     },
     "active=true,build_stage=damaged,facing=west,roll=0": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "y": 270
     },
     "active=true,build_stage=damaged,facing=west,roll=1": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 90,
       "z": 90
     },
     "active=true,build_stage=damaged,facing=west,roll=2": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 180,
       "y": 90
     },
     "active=true,build_stage=damaged,facing=west,roll=3": {
-      "model": "spacecraft:block/event_controller_damaged",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_active_true_damaged",
       "x": 270,
       "z": 270
     },
@@ -764,111 +884,135 @@
       "z": 270
     },
     "active=true,build_stage=partial,facing=down,roll=0": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90
     },
     "active=true,build_stage=partial,facing=down,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90,
       "y": 90
     },
     "active=true,build_stage=partial,facing=down,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90,
       "y": 180
     },
     "active=true,build_stage=partial,facing=down,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90,
       "y": 270
     },
     "active=true,build_stage=partial,facing=east,roll=0": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "y": 90
     },
     "active=true,build_stage=partial,facing=east,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270,
       "z": 90
     },
     "active=true,build_stage=partial,facing=east,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 180,
       "y": 270
     },
     "active=true,build_stage=partial,facing=east,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90,
       "z": 270
     },
     "active=true,build_stage=partial,facing=north,roll=0": {
-      "model": "spacecraft:block/event_controller_partial"
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial"
     },
     "active=true,build_stage=partial,facing=north,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "z": 90
     },
     "active=true,build_stage=partial,facing=north,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "z": 180
     },
     "active=true,build_stage=partial,facing=north,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "z": 270
     },
     "active=true,build_stage=partial,facing=south,roll=0": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "y": 180
     },
     "active=true,build_stage=partial,facing=south,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "y": 180,
       "z": 270
     },
     "active=true,build_stage=partial,facing=south,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 180
     },
     "active=true,build_stage=partial,facing=south,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "y": 180,
       "z": 90
     },
     "active=true,build_stage=partial,facing=up,roll=0": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270
     },
     "active=true,build_stage=partial,facing=up,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270,
       "y": 270
     },
     "active=true,build_stage=partial,facing=up,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270,
       "y": 180
     },
     "active=true,build_stage=partial,facing=up,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270,
       "y": 90
     },
     "active=true,build_stage=partial,facing=west,roll=0": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "y": 270
     },
     "active=true,build_stage=partial,facing=west,roll=1": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 90,
       "z": 90
     },
     "active=true,build_stage=partial,facing=west,roll=2": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 180,
       "y": 90
     },
     "active=true,build_stage=partial,facing=west,roll=3": {
-      "model": "spacecraft:block/event_controller_partial",
+      "fabric:type": "spacecraft:multicell_part",
+      "model": "spacecraft:block/event_controller_000_partial",
       "x": 270,
       "z": 270
     }

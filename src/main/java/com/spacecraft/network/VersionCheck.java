@@ -51,8 +51,13 @@ public final class VersionCheck {
 	 * <p>6 (2026-12-23, peinture) : peinture de chaque section de vaisseau et de plan ({@code ShipSection#write} :
 	 * {@code ShipContentsPayload}, plans), peintures dans {@code ShipBlockDeltaPayload} et {@code GhostShipDeltaPayload} ; un client 5
 	 * lirait mal la suite de ces paquets.
+	 *
+	 * <p>7 (0.4.0) : {@code SeatToolbarPayload} porte plusieurs barres numérotées et l'indice « rassis d'office »,
+	 * {@code ToolbarTriggerPayload} la barre avant l'emplacement, l'en-tête du terminal ({@code TerminalHeader}) les six barres du poste,
+	 * et {@code ShipGravityFieldsPayload} l'angle de la gravité ; un client 6 lirait mal ces formats. Le bit de vol de {@code SuitStatus}
+	 * et le quinzième casque n'y sont pour rien : ils tiennent dans les octets d'avant.
 	 */
-	public static final int PROTOCOL_VERSION = 6;
+	public static final int PROTOCOL_VERSION = 7;
 
 	/** Longueur d'une empreinte : SHA-256 en hexadécimal minuscule. */
 	public static final int FINGERPRINT_LENGTH = 64;
@@ -157,6 +162,15 @@ public final class VersionCheck {
 		String safeCommit = commit != null && commit.matches(COMMIT_FORMAT) ? commit : UNKNOWN_COMMIT;
 		String identity = displayBuild(version) + " (" + safeCommit + ")";
 		return identity.length() <= MAX_BUILD_LENGTH ? identity : identity.substring(0, MAX_BUILD_LENGTH);
+	}
+
+	/**
+	 * Vrai si l'identité {@code build} ({@link #buildIdentity}) ne peut pas désigner deux jars différents : commit connu, et modifications
+	 * de l'arbre résumées s'il y en a. Faux sans git ({@value #UNKNOWN_COMMIT}) et pour {@code +dirty} seul : rien de ce qui dépend du
+	 * code du mod ne doit alors être gardé d'un lancement à l'autre sous cette identité.
+	 */
+	public static boolean identifiesJar(String build) {
+		return build.matches(".+ \\(" + COMMIT_FORMAT + "\\)") && !build.endsWith("+dirty)");
 	}
 
 	/**

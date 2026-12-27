@@ -15,11 +15,12 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
  * écrans des blocs logiques (choix des cibles de l'éditeur d'actions, §6.7). Toutes les 10 ticks tant que le menu est
  * ouvert, seulement s'il y a du nouveau : {@code full} remplace tout (en-tête compris), sinon différentiel (entrées
  * nouvelles ou changées, identifiants disparus ; en-tête présent s'il a changé). Enregistré « grand » ({@value #MAX_SIZE}
- * octets) ; au plus {@code LogicSettings#terminalMaxEntries} entrées. Envoyé au seul titulaire du menu.
+ * octets, 256 par entrée au réglage le plus haut) ; au plus {@code TerminalSettings#MAX_BLOCKS} entrées. Envoyé au seul titulaire du
+ * menu.
  */
 public record GridTerminalPayload(int containerId, boolean full, Optional<TerminalHeader> header, List<TerminalEntry> upserts, long[] removed)
 		implements CustomPacketPayload {
-	public static final int MAX_SIZE = 256 * 1024;
+	public static final int MAX_SIZE = 1024 * 1024;
 	public static final int MAX_ENTRIES = 4096;
 	public static final Type<GridTerminalPayload> TYPE = new Type<>(SpaceCraft.id("grid_terminal"));
 	public static final StreamCodec<RegistryFriendlyByteBuf, GridTerminalPayload> CODEC = StreamCodec.composite(

@@ -13,9 +13,12 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import com.spacecraft.blueprint.BlueprintSettings;
 import com.spacecraft.combat.VanillaBlockSettings;
+import com.spacecraft.forcefield.ForceFieldSettings;
 import com.spacecraft.group.GroupSettings;
+import com.spacecraft.network.payload.TerminalGroupsPayload;
 import com.spacecraft.remote.RemoteSettings;
 import com.spacecraft.remote.camera.CameraSettings;
+import com.spacecraft.shield.ShieldSettings;
 import com.spacecraft.ship.ShipSettings;
 import com.spacecraft.ship.dock.DockSettings;
 import com.spacecraft.ship.limit.ShipLimitSettings;
@@ -50,7 +53,10 @@ class ServerConfigDataTest {
 		assertEquals(1_440, GroupSettings.DECLINE_COOLDOWN_MINUTES.max());
 		// Lot 3 de la commande à distance : remote.far_view, 17e réglage ; lot 5 : remote.max_autopilots_per_owner et
 		// remote.autopilot_keep_range, 18e et 19e ; lot 6 : cameras.max_scan_range, 20e ; lot 6B : cameras.linked_view_radius, 21e.
-		assertEquals(21, ServerSettings.ALL.size());
+		// Bouclier et champ de force : leurs réglages suivent, comptés par leur famille ; terminal.max_blocks ferme la liste.
+		assertEquals(22 + ShieldSettings.ALL.size() + ForceFieldSettings.ALL.size(), ServerSettings.ALL.size());
+		assertEquals(7, ShieldSettings.ALL.size());
+		assertEquals(3, ForceFieldSettings.ALL.size());
 		IntSetting linked = ServerSettings.find("cameras.linked_view_radius");
 		assertEquals(CameraSettings.LINKED_VIEW_RADIUS, linked);
 		assertEquals(4, linked.get(), "défaut : 4 chunks (81 chunks chargés sans simulation)");
@@ -168,27 +174,59 @@ class ServerConfigDataTest {
 	}
 
 	/**
-	 * Amarrage : débit d'éjection d'un connecteur en mode Éjecter (revue I1 du trieur), 64 objets par seconde par défaut, 0 = mode
-	 * Éjecter désactivé ; dernier de la famille. Gardé puis relu ; hors bornes dans le fichier : défaut.
+	 * Amarrage : débit d'éjection d'un connecteur en mode Éjecter (revue I1 du trieur), 1 280 objets par seconde par défaut (64 jusqu'à la
+	 * 0.3.0), 0 = mode Éjecter désactivé ; dernier de la famille. Gardé puis relu ; hors bornes dans le fichier : défaut. Seules les
+	 * valeurs différentes du défaut sont écrites : un monde resté à l'ancien défaut n'a rien dans son fichier et prend le nouveau, une
+	 * valeur choisie par un administrateur reste la sienne.
 	 */
 	@Test
 	void ejectRateHasItsDefaultBoundsAndIsReadBack() {
 		IntSetting rate = ServerSettings.find("connectors.eject_items_per_second");
 		assertNotNull(rate, "réglage du débit d'éjection");
 		assertEquals(rate, DockSettings.ALL.getLast());
-		assertEquals(64, rate.get());
+		assertEquals(1_280, rate.get());
 		assertEquals(0, rate.min());
-		assertEquals(1_024, rate.max());
+		assertEquals(12_800, rate.max());
 		assertEquals("config.spacecraft.connectors.eject_items_per_second", rate.descriptionKey());
 		rate.set(0);
 		JsonElement json = ServerConfigData.CODEC.encodeStart(JsonOps.INSTANCE, dataOf(ServerSettings.overrides())).getOrThrow();
 		ServerSettings.resetAll();
-		assertEquals(64, rate.get());
+		assertEquals(1_280, rate.get());
 		ServerSettings.apply(ServerConfigData.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow().values());
 		assertEquals(0, rate.get());
 		ServerSettings.resetAll();
-		assertTrue(read("{\"settings\": {\"connectors.eject_items_per_second\": 1025}}").values().isEmpty());
+		ServerSettings.apply(read("{\"settings\": {}}").values());
+		assertEquals(1_280, rate.get(), "monde resté à l'ancien défaut : rien d'écrit, nouveau défaut");
+		ServerSettings.apply(read("{\"settings\": {\"connectors.eject_items_per_second\": 200}}").values());
+		assertEquals(200, rate.get(), "valeur choisie : gardée");
+		ServerSettings.resetAll();
+		assertTrue(read("{\"settings\": {\"connectors.eject_items_per_second\": 12801}}").values().isEmpty());
 		assertTrue(read("{\"settings\": {\"connectors.eject_items_per_second\": -1}}").values().isEmpty());
+	}
+
+	/**
+	 * Terminal : nombre de blocs listés dans le menu K, 1 024 par défaut, 4 000 au plus (ce qu'un paquet du client peut choisir d'un
+	 * coup). Gardé puis relu ; hors bornes dans le fichier : défaut.
+	 */
+	@Test
+	void terminalListHasItsDefaultBoundsAndIsReadBack() {
+		IntSetting blocks = ServerSettings.find("terminal.max_blocks");
+		assertNotNull(blocks, "réglage de la liste du menu K");
+		assertEquals(blocks, ServerSettings.ALL.getLast());
+		assertEquals(1_024, blocks.get());
+		assertEquals(1, blocks.min());
+		assertEquals(TerminalGroupsPayload.MAX_BLOCKS, blocks.max());
+		assertEquals(4_000, blocks.max());
+		assertEquals("config.spacecraft.terminal.max_blocks", blocks.descriptionKey());
+		blocks.set(4_000);
+		JsonElement json = ServerConfigData.CODEC.encodeStart(JsonOps.INSTANCE, dataOf(ServerSettings.overrides())).getOrThrow();
+		ServerSettings.resetAll();
+		assertEquals(1_024, blocks.get());
+		ServerSettings.apply(ServerConfigData.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow().values());
+		assertEquals(4_000, blocks.get());
+		ServerSettings.resetAll();
+		assertTrue(read("{\"settings\": {\"terminal.max_blocks\": 4001}}").values().isEmpty());
+		assertTrue(read("{\"settings\": {\"terminal.max_blocks\": 0}}").values().isEmpty());
 	}
 
 	/**
@@ -199,9 +237,9 @@ class ServerConfigDataTest {
 	void remoteEnabledHasItsDefaultBoundsAndIsReadBack() {
 		IntSetting enabled = ServerSettings.find("remote.enabled");
 		assertEquals(RemoteSettings.ENABLED, enabled);
-		int remoteEnd = ServerSettings.ALL.size() - CameraSettings.ALL.size();
+		int remoteEnd = ServerSettings.ALL.indexOf(CameraSettings.ALL.getFirst());
 		assertEquals(RemoteSettings.ALL, ServerSettings.ALL.subList(remoteEnd - RemoteSettings.ALL.size(), remoteEnd));
-		assertEquals(CameraSettings.ALL, ServerSettings.ALL.subList(remoteEnd, ServerSettings.ALL.size()));
+		assertEquals(CameraSettings.ALL, ServerSettings.ALL.subList(remoteEnd, remoteEnd + CameraSettings.ALL.size()));
 		assertEquals(1, enabled.get());
 		assertTrue(RemoteSettings.enabled());
 		assertEquals(0, enabled.min());

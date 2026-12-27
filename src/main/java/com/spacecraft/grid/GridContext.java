@@ -1,5 +1,6 @@
 package com.spacecraft.grid;
 
+import com.spacecraft.content.blockentity.BulkDrops;
 import com.spacecraft.grid.construction.ConstructionAccess;
 import com.spacecraft.grid.construction.ConstructionState;
 import com.spacecraft.grid.construction.MultiCellBlock;
@@ -116,6 +117,9 @@ public interface GridContext {
 
 	/** Donne l'objet au joueur s'il y en a un et qu'il a la place, sinon le lâche près du bloc. */
 	void dropOrGive(BlockPos gridPos, ItemStack stack, @Nullable Player to);
+
+	/** Comme {@link #dropOrGive}, mais ce qui tombe reste en une seule pile (contenu d'un très grand conteneur : {@link BulkDrops}). */
+	void dropWholeOrGive(BlockPos gridPos, ItemStack stack, @Nullable Player to);
 
 	void playSound(BlockPos gridPos, SoundEvent sound, float volume, float pitch);
 

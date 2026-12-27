@@ -21,6 +21,7 @@ import com.spacecraft.core.TestHooks;
 import com.spacecraft.logic.RateLimits;
 import com.spacecraft.network.payload.BlueprintPreviewHidePayload;
 import com.spacecraft.network.payload.BlueprintPreviewShowPayload;
+import com.spacecraft.network.payload.BlueprintSavePayload;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.registry.ModDataComponents;
 import com.spacecraft.registry.ModItems;
@@ -76,11 +77,15 @@ public class BlueprintMarketGameTests {
 
 	/** Plan de {@code blocks} armures en ligne. */
 	private static BlueprintData plan(String name, int blocks) {
+		return BlueprintData.capture(UUID.randomUUID(), name, UUID.randomUUID(), "Testeur", System.currentTimeMillis(), storageOf(blocks), state -> false);
+	}
+
+	private static ShipBlockStorage storageOf(int blocks) {
 		ShipBlockStorage storage = new ShipBlockStorage();
 		for (int i = 0; i < blocks; i++) {
 			storage.setBlockState(new BlockPos(i, 0, 0), TopologyTests.armor());
 		}
-		return BlueprintData.capture(UUID.randomUUID(), name, UUID.randomUUID(), "Testeur", System.currentTimeMillis(), storage, state -> false);
+		return storage;
 	}
 
 	private static byte[] bytes(BlueprintData data) {
@@ -291,6 +296,45 @@ public class BlueprintMarketGameTests {
 		helper.assertValueEqual(BlueprintMarketApi.plan(written(data, 1)).orElseThrow(),
 			new BlueprintMarketApi.PlanRef(data.id(), data.name(), data.blockCount()), "plan");
 		helper.assertTrue(BlueprintMarketApi.plan(new ItemStack(ModItems.BLUEPRINT)).isEmpty() && BlueprintMarketApi.version() >= 1, "plan vide, version");
+		helper.succeed();
+	}
+
+	/**
+	 * Un plan vendu ne part en fichier que chez son auteur (audit de sécurité de la 0.3.0) : {@code download} ne connaît, pour l'acheteur, ni
+	 * la copie protégée, ni l'envoi du vendeur, ni le plan du vendeur dans la bibliothèque, par identifiant comme par nom. Le renvoi d'un
+	 * plan, qui le signe du nom de l'envoyeur, demande ce fichier. Le vendeur, lui, reçoit le sien.
+	 */
+	@GameTest(maxTicks = 20)
+	public void soldPlansNeverReachTheBuyerAsFiles(GameTestHelper helper) {
+		MinecraftServer server = server(helper);
+		BlueprintLibrary library = BlueprintLibrary.get(server);
+		PacketProbe seller = PacketProbe.spawn(helper, GameType.SURVIVAL, new BlockPos(2, 1, 4), "vend-" + suffix());
+		PacketProbe buyer = PacketProbe.spawn(helper, GameType.CREATIVE, new BlockPos(4, 1, 4), "achat-" + suffix());
+		TestHooks.setAssumeBlueprintChannel(seller.player.getUUID(), true);
+		TestHooks.setAssumeBlueprintChannel(buyer.player.getUUID(), true);
+		BlueprintData shelved = BlueprintData.capture(UUID.randomUUID(), "Rayon " + suffix(), seller.player.getUUID(), seller.player.getScoreboardName(),
+			System.currentTimeMillis(), storageOf(2), state -> false);
+		try {
+			helper.assertTrue(library.save(shelved) instanceof BlueprintLibrary.SaveResult.Saved, "plan du vendeur dans la bibliothèque");
+			BlueprintData sent = uploaded(helper, seller.player.getUUID(), "Vendu", 3);
+			UUID sentCopy = done(helper, BlueprintMarketApi.protect(server, written(sent, 1), seller.player.getUUID())).copy().id();
+			UUID shelvedCopy = done(helper, BlueprintMarketApi.protect(server, written(shelved, 1), seller.player.getUUID())).copy().id();
+			for (String query : List.of(sent.id().toString(), sentCopy.toString(), sent.name(), shelved.id().toString(), shelvedCopy.toString(),
+				shelved.name())) {
+				RateLimits.forget(buyer.player);
+				helper.assertValueEqual(BlueprintCommands.download(buyer.player.createCommandSourceStack(), library, query), 0, "téléchargement de " + query);
+			}
+			helper.assertTrue(buyer.payloads(BlueprintSavePayload.class).isEmpty(), "fichier envoyé à l'acheteur");
+			helper.assertValueEqual(BlueprintCommands.download(seller.player.createCommandSourceStack(), library, shelved.id().toString()), 1, "son auteur");
+			helper.assertValueEqual(seller.payloads(BlueprintSavePayload.class).size(), 1, "fichier envoyé à son auteur");
+		} finally {
+			library.delete(shelved.id());
+			for (PacketProbe probe : List.of(seller, buyer)) {
+				TestHooks.setAssumeBlueprintChannel(probe.player.getUUID(), false);
+				RateLimits.forget(probe.player);
+				probe.remove(helper);
+			}
+		}
 		helper.succeed();
 	}
 

@@ -5,7 +5,9 @@ import com.spacecraft.pressure.Airtightness;
 import com.spacecraft.pressure.LeakReason;
 import com.spacecraft.pressure.RoomSpace;
 import com.spacecraft.ship.storage.ShipBlockStorage;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import org.jspecify.annotations.Nullable;
 
@@ -16,12 +18,19 @@ import org.jspecify.annotations.Nullable;
  */
 public final class ShipRoomSpace implements RoomSpace {
 	private final ShipBlockStorage storage;
+	private final Function<BlockState, AirtightProfile> rule;
 	private final @Nullable BoundingBox bounds;
 	private AirtightProfile profile = AirtightProfile.EMPTY;
 	private boolean exposed;
 
 	public ShipRoomSpace(ShipBlockStorage storage) {
+		this(storage, Airtightness::profile);
+	}
+
+	/** Vue avec une autre règle de profil ({@link Airtightness#oldProfile}). */
+	ShipRoomSpace(ShipBlockStorage storage, Function<BlockState, AirtightProfile> rule) {
 		this.storage = storage;
+		this.rule = rule;
 		this.bounds = storage.bounds();
 	}
 
@@ -35,7 +44,7 @@ public final class ShipRoomSpace implements RoomSpace {
 			exposed = true;
 			return CELL;
 		}
-		profile = Airtightness.profile(storage.getBlockState(x, y, z));
+		profile = rule.apply(storage.getBlockState(x, y, z));
 		exposed = false;
 		return CELL;
 	}

@@ -11,6 +11,7 @@ import com.spacecraft.registry.ModEntities;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipRegistry;
 import com.spacecraft.ship.attach.AttachFrames;
+import com.spacecraft.ship.attach.SafeArrival;
 import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.attach.ShipAnchor;
 import com.spacecraft.ship.attach.ShipAttachable;
@@ -242,7 +243,7 @@ public final class ShipTransfer {
 		for (ServerPlayer player : ServerShipAttachments.attachedTo(ship)) {
 			ShipAttachment attachment = ShipAttachable.of(player);
 			if (attachment != null && player.isAlive()) {
-				attached.add(new Attached(player, attachment.feet, attachment.yaw, attachment.pitch, attachment.velocity, attachment.onGround));
+				attached.add(new Attached(player, attachment.actualFeet(), attachment.yaw, attachment.pitch, attachment.velocity, attachment.onGround));
 			}
 		}
 		List<ServerPlayer> restoring = new ArrayList<>();
@@ -383,8 +384,8 @@ public final class ShipTransfer {
 			Vec3 view = AttachFrames.worldView(pose.rotation(), entry.yaw, entry.pitch);
 			ServerPlayer arrived = player.teleport(new TeleportTransition(dest, eye.subtract(0.0, eyeHeight, 0.0), velocity, AttachFrames.yawOf(view),
 				AttachFrames.pitchOf(view), TeleportTransition.DO_NOTHING));
-			if (arrived == null || !ServerShipAttachments.serverAttach(arrived, newShip, feet, entry.yaw, entry.pitch, localVelocity,
-				setDown || entry.onGround)) {
+			if (arrived == null || !SafeArrival.attach(arrived, newShip, feet, entry.yaw, entry.pitch, localVelocity, setDown || entry.onGround,
+				SafeArrival.Cause.DETACHED)) {
 				SpaceCraft.LOGGER.warn("Transition orbitale du vaisseau {} : {} n'a pas pu être ré-attaché en {}", uuid, player.getScoreboardName(),
 					feet);
 			} else if (setDown) {
@@ -590,7 +591,7 @@ public final class ShipTransfer {
 			entry.player.sendOverlayMessage(message);
 		}
 		for (Attached entry : attached) {
-			ServerShipAttachments.serverAttach(entry.player, ship, entry.feet, entry.yaw, entry.pitch, entry.velocity, entry.onGround);
+			SafeArrival.attach(entry.player, ship, entry.feet, entry.yaw, entry.pitch, entry.velocity, entry.onGround, SafeArrival.Cause.DETACHED);
 			entry.player.sendOverlayMessage(message);
 		}
 		for (Taken<?> taken : participants) {

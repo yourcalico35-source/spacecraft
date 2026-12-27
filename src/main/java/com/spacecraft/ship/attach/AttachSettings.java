@@ -15,12 +15,55 @@ public final class AttachSettings {
 	public static double fieldAttachReach = 1.0;
 	/** Détachement : la boîte prévue doit sortir des limites du vaisseau élargies de cette marge (hystérésis). */
 	public static double detachMargin = 0.5;
+	/**
+	 * En vol au bord d'un vaisseau penché, encore à bord tant que sa boîte, redressée dans le monde, serait à moins de cette distance (blocs)
+	 * de la coque ({@link FlightBoarding}, hystérésis). Plus que la poussée d'un tick : elle n'est pas dans la vitesse à l'attache.
+	 */
+	public static double uprightClearance = 0.25;
+	/**
+	 * Revendication en vol : distance maximale (blocs) du corps aux limites du vaisseau. Debout dans le monde contre un vaisseau penché, l'œil
+	 * en est à 1,68 bloc au plus (coin le plus loin de la boîte) ; à bord, le corps va de 0,3 bloc vers une paroi, mais de 0,18 seulement vers
+	 * un plancher au-dessus de sa tête : 1,5 bloc, plus le premier pas à bord, qui peut l'en éloigner (0,15 en vol créatif).
+	 */
+	public static double flightClaimMargin = 1.75;
+
+	/**
+	 * Plus vite (blocs par tick, par rapport au vaisseau), un joueur en vol ne monte pas à bord devant une ouverture ({@link FlightBoarding}) :
+	 * son premier pas serait trop long pour la continuité exigée par le serveur ({@link #attachContinuity}).
+	 */
+	public static double openingMaxSpeed = 1.25;
 	/** Distance d'appui qui garde un joueur en l'air attaché au-dessus du pont (saut, vol créatif bas). */
 	public static double detachSupportDistance = 2.5;
+	/** Un bloc du monde plus haut de cette distance que le bloc du vaisseau, sous le joueur, le porte à sa place ({@link ShipHold#support}). */
+	public static double supportHidden = 0.1;
+	/** Distance (blocs) à laquelle un joueur que le vaisseau ne porte pas touche un bloc du monde : il est rendu au monde. */
+	public static double terrainTouch = 0.02;
+	/** En vol sans appui, pas d'attache à moins de cette distance (blocs) d'un bloc du monde (hystérésis de {@link #terrainTouch}). */
+	public static double terrainClearance = 1.0;
+	/** Portée (blocs) de la recherche des parois d'un intérieur du vaisseau ({@link ShipHold#enclosed}). */
+	public static int interiorReach = 32;
+	/** Écart maximal (blocs) dont un bloc du monde repousse un joueur porté que la rotation du vaisseau y enfonce ({@link TerrainBody#carry}). */
+	public static double terrainPush = 0.6;
+	/**
+	 * Ticks sans pas accepté après lesquels les pieds annoncés d'un joueur qu'un bloc du monde retient à bord rejoignent sa place. Plus qu'un
+	 * aller-retour à 300 ms : un client normal, qui envoie un pas par tick, n'est pas concerné.
+	 */
+	public static int heldAlignTicks = 10;
+	/** Déplacement (blocs par tick) au-delà duquel un vaisseau s'est téléporté, pas déplacé ({@link TerrainBody#carry}). */
+	public static double terrainCarryLimit = 8.0;
+	/** Écart maximal (blocs) entre l'œil et la place libre d'un joueur rendu au monde ({@link TerrainBody#uprightPlace}). */
+	public static double uprightPush = 1.5;
+	/** Boîtes comparées au plus pour chercher cette place (0,5 ms environ) : au-delà, il n'y en a pas. */
+	public static int uprightTests = 100_000;
 	/** Après un détachement, pas de ré-attache au même vaisseau pendant ce délai (sauf contact par le dessus). */
 	public static int reattachCooldown = 5;
 	/** Adhérence statique : pas de glissade tant que la pente gravitaire reste sous ce rapport (≈ 31°). */
 	public static double stiction = 0.6;
+	/**
+	 * La même dans le champ d'un vaisseau (≈ 46°, donc 45° compris) : un générateur se penche ({@code GravityPull}), et l'équipage doit tenir
+	 * debout jusque-là. Sans champ, ou là où la gravité naturelle les annule, c'est {@link #stiction} ({@link #grip}).
+	 */
+	public static double fieldStiction = 1.05;
 	/** Pas local maximal par tick client accepté par le serveur. */
 	public static double maxStepPerTick = 2.0;
 	/**
@@ -185,5 +228,10 @@ public final class AttachSettings {
 	public static int hullServerSamplesPerTick = 512;
 
 	private AttachSettings() {
+	}
+
+	/** Adhérence statique dans le champ d'un vaisseau atténué de {@code attenuation} par la gravité naturelle (1 : plein, dans l'espace). */
+	public static double grip(double attenuation) {
+		return stiction + (fieldStiction - stiction) * attenuation;
 	}
 }

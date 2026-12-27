@@ -2,15 +2,22 @@ package com.spacecraft.test;
 
 import static com.spacecraft.test.DockingTests.CONNECTOR_B;
 
+import com.spacecraft.SpaceCraft;
 import com.spacecraft.config.IntSetting;
 import com.spacecraft.config.ServerSettings;
+import com.spacecraft.content.block.armor.shape.ShapeOrientation;
 import com.spacecraft.content.block.ship.ConnectorBlock;
 import com.spacecraft.content.blockentity.CargoContainerBlockEntity;
+import com.spacecraft.content.blockentity.ConveyorSorterBlockEntity;
+import com.spacecraft.content.blockentity.mech.JointBaseBlockEntity;
 import com.spacecraft.content.blockentity.ship.ConnectorBlockEntity;
 import com.spacecraft.content.blockentity.ship.ConnectorBlockEntity.TransferMode;
+import com.spacecraft.core.TestHooks;
+import com.spacecraft.core.definition.BlockDefinitions;
 import com.spacecraft.core.definition.ConstructionDefinition;
 import com.spacecraft.core.definition.ConstructionDefinitions;
 import com.spacecraft.grid.GridContext;
+import com.spacecraft.grid.construction.ConstructionRules;
 import com.spacecraft.grid.construction.ConstructionService;
 import com.spacecraft.grid.construction.ConstructionState;
 import com.spacecraft.grid.conveyor.ConveyorNetwork;
@@ -22,37 +29,48 @@ import com.spacecraft.logic.ActionSlot;
 import com.spacecraft.logic.ActionTarget;
 import com.spacecraft.logic.Agent;
 import com.spacecraft.logic.PropertyRegistry;
+import com.spacecraft.logic.StatusDetail;
+import com.spacecraft.network.payload.ConnectorEjectPayload;
 import com.spacecraft.registry.ModBlocks;
 import com.spacecraft.ship.ShipEntity;
+import com.spacecraft.ship.ShipRegistry;
 import com.spacecraft.ship.attach.CarriedRules;
 import com.spacecraft.ship.dock.ConnectorEject;
 import com.spacecraft.ship.dock.DockingService;
 import com.spacecraft.ship.storage.ShipBlockStorage;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.fabric.impl.networking.RegistrationPayload;
+import net.fabricmc.fabric.impl.networking.server.ServerNetworkingImpl;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
 
 /**
- * Connecteur en mode Éjecter (2026-12-16) : puits de dernier recours de son réseau. Objets devant le port, au sol comme dans l'espace
- * (vitesse du point de sortie plus 0,2 bloc par tick vers l'extérieur, jamais embarqués juste après) ; plafond des objets au sol et
- * fusion par tick ; débit borné ; les cargos d'abord ; rien verrouillé ni port bouché ; anciens modes intacts.
+ * Connecteur en mode Éjecter (2026-12-16, destruction depuis le 2026-12-25) : puits de dernier recours de son réseau. Ce qu'il reçoit est
+ * détruit au débit réglé, sans aucune entité d'objet, au sol comme dans l'espace ; les cargos d'abord ; rien verrouillé ni port bouché ;
+ * annonce bornée aux seuls joueurs proches ; grand conteneur vidé en moins d'une minute ; anciens modes intacts. Dans le doute, rien n'est
+ * détruit : délai d'armement, conteneur ou partie de la construction indisponible, vaisseau amarré, connecteur sans propriétaire.
  */
 public class ConnectorEjectGameTests {
 	private static final String NO_GRAVITY = TopologyTests.NO_GRAVITY;
@@ -60,6 +78,9 @@ public class ConnectorEjectGameTests {
 	/** Ligne du monde : cargo, puis connecteur tourné vers l'est (port vers l'est, à l'air libre). */
 	private static final BlockPos CARGO = new BlockPos(2, 2, 3);
 	private static final BlockPos CONNECTOR = new BlockPos(3, 2, 3);
+
+	/** Attente après la pose : délai d'armement passé, réseau construit. */
+	private static final int READY = ConnectorEject.ARM_TICKS + 2;
 
 	private record Line(CargoContainerBlockEntity cargo, ConnectorBlockEntity connector) {
 	}
@@ -93,25 +114,14 @@ public class ConnectorEjectGameTests {
 		return network;
 	}
 
-	/** Entités d'objets éjectées (étiquetées) dans la structure. */
-	private static List<ItemEntity> ejected(GameTestHelper helper) {
-		List<ItemEntity> found = new ArrayList<>();
-		for (ItemEntity entity : helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(4.0))) {
-			if (entity.entityTags().contains(ConnectorEject.TAG)) {
-				found.add(entity);
-			}
-		}
-		return found;
+	/** Entités d'objets de la structure, quelle qu'en soit l'origine : l'éjection n'en crée aucune. */
+	private static List<ItemEntity> onGround(GameTestHelper helper) {
+		return helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(1.0));
 	}
 
-	private static int ejectedCount(GameTestHelper helper, Item item) {
-		int total = 0;
-		for (ItemEntity entity : ejected(helper)) {
-			if (entity.getItem().is(item)) {
-				total += entity.getItem().getCount();
-			}
-		}
-		return total;
+	private static void assertNothingOnGround(GameTestHelper helper) {
+		List<ItemEntity> found = onGround(helper);
+		helper.assertTrue(found.isEmpty(), "aucune entité d'objet : " + found);
 	}
 
 	private static String statusKey(ConnectorBlockEntity connector) {
@@ -128,43 +138,122 @@ public class ConnectorEjectGameTests {
 
 	// --- Au sol -------------------------------------------------------------------------------------
 
-	/** Cargo plein : les objets sortent devant le port (aucun dans un bloc), étiquetés, total conservé ; états du connecteur. */
-	@GameTest(maxTicks = 100)
+	/** Cargo plein : les objets poussés sont détruits, aucun ne tombe dans le monde, le cargo ne change pas ; états du connecteur. */
+	@GameTest(maxTicks = 160)
 	public void connectorEjectOnGround(GameTestHelper helper) {
 		Line line = line(helper, true);
+		helper.onEachTick(() -> assertNothingOnGround(helper));
 		helper.startSequence()
-			.thenExecuteAfter(2, () -> {
+			.thenExecuteAfter(READY, () -> {
 				helper.assertValueEqual(statusKey(line.connector()), ConnectorBlockEntity.STATUS_EJECT_IDLE, "prêt, rien à éjecter");
 				ItemStack rest = push(helper, network(helper, CARGO), new ItemStack(Items.COBBLESTONE, 20));
 				helper.assertValueEqual(rest.getCount(), 0, "tout est éjecté");
+				helper.assertValueEqual(line.connector().ejectedItems(), 20L, "vingt objets détruits");
 				helper.assertValueEqual(statusKey(line.connector()), ConnectorBlockEntity.STATUS_EJECTING, "éjection en cours");
 				helper.assertTrue(!line.connector().statusDetail().bad(), "pas d'alerte");
-				for (ItemEntity entity : ejected(helper)) {
-					helper.assertTrue(entity.getX() > helper.absolutePos(CONNECTOR).getX() + 1.0, "sortie devant le port : " + entity.position());
-				}
 			})
-			.thenExecuteAfter(30, () -> {
-				helper.assertValueEqual(ejectedCount(helper, Items.COBBLESTONE), 20, "vingt objets au sol");
-				for (ItemEntity entity : ejected(helper)) {
-					BlockPos at = entity.blockPosition();
-					helper.assertTrue(helper.getLevel().getBlockState(at).getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty(),
-						"objet dans un bloc : " + entity.position());
-					helper.assertTrue(entity.getX() > helper.absolutePos(CONNECTOR).getX() + 1.0, "devant le port : " + entity.position());
-				}
+			.thenExecuteAfter(ConnectorEject.RECENT_TICKS + 1, () -> {
+				helper.assertValueEqual(statusKey(line.connector()), ConnectorBlockEntity.STATUS_EJECT_IDLE, "de nouveau au repos");
+				helper.assertValueEqual(line.connector().ejectedItems(), 20L, "rien d'autre détruit");
 				helper.assertValueEqual(TopologyTests.count(line.cargo(), Items.DIRT), 64 * line.cargo().getContainerSize(), "cargo inchangé");
 			})
-			.thenExecuteAfter(ConnectorEject.RECENT_TICKS + 1, () -> helper.assertValueEqual(statusKey(line.connector()),
-				ConnectorBlockEntity.STATUS_EJECT_IDLE, "de nouveau au repos"))
+			.thenSucceed();
+	}
+
+	/**
+	 * Des objets déjà au sol devant le port ne limitent plus rien : la réserve entière part d'un coup. Ceux d'une ancienne version, encore
+	 * étiquetés, sont des objets ordinaires : ils ne s'effacent plus au bout d'une minute et un vaisseau peut les embarquer.
+	 */
+	@GameTest(maxTicks = 160)
+	public void connectorEjectIgnoresItemsOnTheGround(GameTestHelper helper) {
+		Line line = line(helper, true);
+		ServerLevel level = helper.getLevel();
+		List<ItemEntity> crowd = new ArrayList<>();
+		Vec3 exit = Vec3.atCenterOf(helper.absolutePos(CONNECTOR)).add(ConnectorEject.EXIT_DISTANCE, 0.0, 0.0);
+		helper.startSequence()
+			.thenExecuteAfter(READY, () -> {
+				// Cisailles : non empilables, les entités ne fusionnent pas entre elles.
+				for (int i = 0; i < 40; i++) {
+					ItemEntity shears = new ItemEntity(level, exit.x + 0.4 * (i % 4), exit.y - 1.0, exit.z - 1.0 + 0.2 * (i / 4), new ItemStack(Items.SHEARS),
+						0.0, 0.0, 0.0);
+					shears.setPickUpDelay(32_000);
+					shears.addTag("spacecraft_ejected");
+					shears.addTag("spacecraft_ejected_at:" + (level.getGameTime() - 1_190L));
+					level.addFreshEntity(shears);
+					crowd.add(shears);
+				}
+			})
+			.thenExecuteAfter(1, () -> {
+				ConveyorNetwork network = network(helper, CARGO);
+				for (int pushed = 0; pushed < ConnectorEject.BURST; pushed += 64) {
+					helper.assertValueEqual(push(helper, network, new ItemStack(Items.COBBLESTONE, 64)).getCount(), 0, "pile " + pushed / 64);
+				}
+				helper.assertValueEqual(push(helper, network, new ItemStack(Items.COBBLESTONE, 5)).getCount(), 5, "réserve vide");
+				helper.assertValueEqual(line.connector().ejectedItems(), (long) ConnectorEject.BURST, "réserve détruite");
+			})
+			.thenExecuteAfter(45, () -> {
+				helper.assertValueEqual(onGround(helper).size(), crowd.size(), "seuls les objets d'avant sont au sol");
+				for (ItemEntity shears : crowd) {
+					helper.assertTrue(!shears.isRemoved(), "objet d'une ancienne version effacé");
+					helper.assertTrue(CarriedRules.eligibleKind(shears) != CarriedRules.Kind.NONE, "objet d'une ancienne version embarquable");
+					shears.discard();
+				}
+			})
+			.thenSucceed();
+	}
+
+	// --- Annonce aux joueurs ------------------------------------------------------------------------
+
+	/** Joueur sonde, dont le client connaîtrait l'annonce d'éjection ; retiré à la fin du test. */
+	private static PacketProbe probe(GameTestHelper helper, BlockPos feet, String name) {
+		PacketProbe probe = PacketProbe.spawn(helper, GameType.SPECTATOR, feet, name);
+		ServerNetworkingImpl.getAddon(probe.player.connection).handle(
+			new RegistrationPayload(RegistrationPayload.REGISTER, List.of(ConnectorEjectPayload.TYPE.id())));
+		TestCleanups.always(helper, () -> probe.remove(helper));
+		return probe;
+	}
+
+	private static List<ConnectorEjectPayload> announced(PacketProbe probe, int shipId, BlockPos pos) {
+		return probe.payloads(ConnectorEjectPayload.class).stream().filter(eject -> eject.shipId() == shipId && eject.pos().equals(pos)).toList();
+	}
+
+	/**
+	 * Dix sortes poussées à chaque tick pendant 50 ticks : un joueur proche reçoit au plus une annonce tous les {@value
+	 * ConnectorEject#EFFECT_INTERVAL} ticks, bornée en sortes et en objets ; un joueur hors de portée n'en reçoit aucune.
+	 */
+	@GameTest(maxTicks = 160)
+	public void connectorEjectTellsNearbyPlayersOnly(GameTestHelper helper) {
+		Line line = line(helper, true);
+		PacketProbe near = probe(helper, new BlockPos(6, 2, 6), "ejection_pres");
+		PacketProbe far = probe(helper, new BlockPos(6, 2 + (int) ConnectorEjectPayload.RANGE + 16, 6), "ejection_loin");
+		List<Item> kinds = List.of(Items.COBBLESTONE, Items.SAND, Items.GRAVEL, Items.ANDESITE, Items.DIORITE, Items.GRANITE, Items.TUFF,
+			Items.CALCITE, Items.NETHERRACK, Items.END_STONE);
+		int[] ticks = {0};
+		helper.startSequence()
+			.thenExecuteAfter(READY, () -> helper.onEachTick(() -> {
+				if (ticks[0]++ < 50) {
+					kinds.forEach(kind -> network(helper, CARGO).push(new ItemStack(kind, 4), null));
+				}
+			}))
+			.thenExecuteAfter(60, () -> {
+				List<ConnectorEjectPayload> heard = announced(near, ConnectorEjectPayload.WORLD, helper.absolutePos(CONNECTOR));
+				int most = 50 / ConnectorEject.EFFECT_INTERVAL + 1;
+				helper.assertTrue(heard.size() >= most - 2 && heard.size() <= most, "annonces reçues : " + heard.size());
+				for (ConnectorEjectPayload eject : heard) {
+					helper.assertTrue(eject.kinds().size() <= ConnectorEjectPayload.MAX_KINDS && kinds.containsAll(eject.kinds()), "sortes : " + eject.kinds());
+					helper.assertTrue(eject.pieces() >= 1 && eject.pieces() <= ConnectorEjectPayload.MAX_PIECES, "objets : " + eject.pieces());
+				}
+				helper.assertValueEqual(announced(far, ConnectorEjectPayload.WORLD, helper.absolutePos(CONNECTOR)).size(), 0, "hors de portée : rien");
+				helper.assertValueEqual(line.connector().ejectedItems(), 2_000L, "tout est détruit");
+				assertNothingOnGround(helper);
+			})
 			.thenSucceed();
 	}
 
 	// --- Dans l'espace ------------------------------------------------------------------------------
 
-	/**
-	 * Vaisseau lancé sans gravité naturelle, port vers l'arrière : vitesse des objets égale à la vitesse du point de sortie plus 0,2 bloc
-	 * par tick vers l'extérieur (à la dispersion près) ; pas embarqués par le vaisseau ; hors de son volume au bout de 40 ticks.
-	 */
-	@GameTest(environment = SPACE, maxTicks = 100)
+	/** Vaisseau lancé sans gravité naturelle : tout est détruit, aucune entité ; l'annonce porte le vaisseau et la case de bord. */
+	@GameTest(environment = SPACE, maxTicks = 160)
 	public void connectorEjectInSpace(GameTestHelper helper) {
 		ShipBlockStorage storage = DockingTests.blocks(BlockPos.ZERO, DockingTests.connector(Direction.WEST), new BlockPos(1, 0, 0),
 			ModBlocks.SMALL_CARGO_CONTAINER.defaultBlockState());
@@ -173,140 +262,180 @@ public class ConnectorEjectGameTests {
 		fill(cargo);
 		ConnectorBlockEntity connector = TopologyTests.hosted(helper, ship, BlockPos.ZERO, ConnectorBlockEntity.class);
 		connector.setTransferMode(TransferMode.EJECT);
-		double speed = 1.5;
-		List<ItemEntity> launched = new ArrayList<>();
+		PacketProbe probe = probe(helper, new BlockPos(3, 3, 6), "ejection_espace");
 		helper.startSequence()
-			.thenExecuteAfter(2, () -> {
-				ship.setVelocity(new Vector3d(speed, 0.0, 0.0));
+			.thenExecuteAfter(READY, () -> {
+				ship.setVelocity(new Vector3d(1.5, 0.0, 0.0));
 				ConveyorNetwork network = ship.blockEntityHost().grid().conveyorNetwork(BlockPos.ZERO);
 				helper.assertTrue(network != null, "réseau de bord");
 				ItemStack rest = push(helper, network, new ItemStack(Items.COBBLESTONE, 12));
 				helper.assertValueEqual(rest.getCount(), 0, "tout est éjecté");
-				launched.addAll(ejected(helper));
-				helper.assertTrue(!launched.isEmpty(), "objets éjectés");
-				Vec3 expected = new Vec3(speed / 20.0 - ConnectorEject.EXIT_SPEED, 0.0, 0.0);
-				for (ItemEntity entity : launched) {
-					Vec3 velocity = entity.getDeltaMovement();
-					helper.assertTrue(Math.abs(velocity.x - expected.x) <= 0.031 && Math.abs(velocity.y) <= 0.031 && Math.abs(velocity.z) <= 0.031,
-						"vitesse " + velocity + ", attendue " + expected);
-					helper.assertValueEqual(CarriedRules.eligibleKind(entity), CarriedRules.Kind.NONE, "objet frais jamais embarqué");
-					helper.assertTrue(ConnectorEject.freshlyEjected(entity), "protégé");
-				}
+				helper.assertValueEqual(connector.ejectedItems(), 12L, "douze objets détruits");
 			})
-			.thenExecuteAfter(40, () -> {
-				AABB hull = ship.getBoundingBox().inflate(0.25);
-				for (ItemEntity entity : launched) {
-					helper.assertTrue(!entity.isRemoved(), "objet disparu");
-					helper.assertTrue(!hull.intersects(entity.getBoundingBox()), "objet encore dans le volume du vaisseau : " + entity.position() + " / "
-						+ hull);
-				}
+			.thenExecuteAfter(5, () -> {
+				assertNothingOnGround(helper);
+				helper.assertValueEqual(announced(probe, ship.getId(), BlockPos.ZERO), List.of(new ConnectorEjectPayload(ship.getId(), BlockPos.ZERO,
+					List.of(Items.COBBLESTONE), ConnectorEjectPayload.MAX_PIECES)), "annonce à bord");
 				ship.discard();
 			})
 			.thenSucceed();
 	}
 
-	// --- Plafond, fusion, débit ---------------------------------------------------------------------
+	// --- Débit --------------------------------------------------------------------------------------
 
-	/**
-	 * 24 objets au sol devant le port : plus rien n'est accepté (« trop d'objets »), rien perdu. Place libérée : deux poussées du même
-	 * tick font une seule entité ; une pile de 64 poussée d'un coup : la réserve (32) en une entité ; des perles (piles de 16) : deux.
-	 */
-	@GameTest(maxTicks = 100)
-	public void connectorEjectCapMerges(GameTestHelper helper) {
-		Line line = line(helper, true);
-		ServerLevel level = helper.getLevel();
-		List<ItemEntity> crowd = new ArrayList<>();
-		Vec3 exit = Vec3.atCenterOf(helper.absolutePos(CONNECTOR)).add(ConnectorEject.EXIT_DISTANCE, 0.0, 0.0);
-		helper.startSequence()
-			.thenExecuteAfter(2, () -> {
-				// Cisailles : non empilables, les entités ne fusionnent pas entre elles.
-				for (int i = 0; i < ConnectorEject.CROWD_LIMIT; i++) {
-					ItemEntity shears = new ItemEntity(level, exit.x + 0.4 * (i % 4), exit.y - 1.0, exit.z - 1.0 + 0.4 * (i / 4), new ItemStack(Items.SHEARS),
-						0.0, 0.0, 0.0);
-					shears.setPickUpDelay(32_000);
-					level.addFreshEntity(shears);
-					crowd.add(shears);
-				}
-			})
-			.thenExecuteAfter(1, () -> {
-				ItemStack rest = push(helper, network(helper, CARGO), new ItemStack(Items.COBBLESTONE, 10));
-				helper.assertValueEqual(rest.getCount(), 10, "plafond atteint : rien d'accepté");
-				helper.assertValueEqual(line.connector().ejectCondition(), ConnectorEject.Condition.CROWDED, "trop d'objets");
-				helper.assertValueEqual(statusKey(line.connector()), ConnectorBlockEntity.STATUS_EJECT_CROWDED, "état trop d'objets");
-				helper.assertTrue(line.connector().statusDetail().bad(), "alerte");
-				helper.assertValueEqual(ejected(helper).size(), 0, "aucune entité créée");
-				crowd.forEach(ItemEntity::discard);
-			})
-			.thenExecuteAfter(1, () -> {
-				ConveyorNetwork network = network(helper, CARGO);
-				helper.assertValueEqual(push(helper, network, new ItemStack(Items.COBBLESTONE, 16)).getCount(), 0, "première poussée");
-				helper.assertValueEqual(push(helper, network, new ItemStack(Items.COBBLESTONE, 16)).getCount(), 0, "seconde poussée du tick");
-				List<ItemEntity> created = ejected(helper);
-				helper.assertValueEqual(created.size(), 1, "une seule entité par sorte et par tick");
-				helper.assertValueEqual(created.getFirst().getItem().getCount(), 32, "pile fusionnée");
-				helper.assertValueEqual(push(helper, network, new ItemStack(Items.COBBLESTONE, 5)).getCount(), 5, "réserve vide");
-				created.forEach(ItemEntity::discard);
-			})
-			.thenExecuteAfter(12, () -> {
-				ConveyorNetwork network = network(helper, CARGO);
-				helper.assertValueEqual(push(helper, network, new ItemStack(Items.COBBLESTONE, 64)).getCount(), 32, "64 d'un coup : la réserve passe");
-				List<ItemEntity> created = ejected(helper);
-				helper.assertValueEqual(created.size(), 1, "une entité");
-				created.forEach(ItemEntity::discard);
-			})
-			.thenExecuteAfter(12, () -> {
-				helper.assertValueEqual(push(helper, network(helper, CARGO), new ItemStack(Items.ENDER_PEARL, 16)).getCount(), 0, "perles");
-				helper.assertValueEqual(push(helper, network(helper, CARGO), new ItemStack(Items.ENDER_PEARL, 16)).getCount(), 0, "perles encore");
-				List<ItemEntity> created = ejected(helper);
-				helper.assertValueEqual(created.size(), 2, "piles de 16 : deux entités");
-				int pearls = 0;
-				for (ItemEntity entity : created) {
-					pearls += entity.getItem().getCount();
-				}
-				helper.assertValueEqual(pearls, 32, "rien perdu");
-			})
-			.thenSucceed();
-	}
-
-	/** Poussée continue pendant 100 ticks : au plus 32 + 64 × 5 objets éjectés, jamais plus de 32 par tick. */
-	@GameTest(maxTicks = 160)
+	/** Poussée continue pendant 100 ticks : au plus la réserve et cinq secondes de débit, jamais plus que la réserve en un tick. */
+	@GameTest(maxTicks = 220)
 	public void connectorEjectRateLimited(GameTestHelper helper) {
-		line(helper, true);
-		int[] accepted = {0};
+		Line line = line(helper, true);
 		int[] ticks = {0};
+		int perTick = (int) ConnectorEject.BURST + 64;
 		int budget = (int) (ConnectorEject.BURST + ConnectorEject.ITEMS_PER_SECOND * 5);
 		helper.startSequence()
-			.thenExecuteAfter(2, () -> helper.onEachTick(() -> {
+			.thenExecuteAfter(READY, () -> helper.onEachTick(() -> {
 				if (ticks[0] >= 100) {
 					return;
 				}
-				// Les objets éjectés sont retirés à chaque tick : seul le débit compte ici, pas le plafond au sol.
-				ejected(helper).forEach(ItemEntity::discard);
-				ItemStack rest = network(helper, CARGO).push(new ItemStack(Items.COBBLESTONE, 64), null);
-				int now = 64 - rest.getCount();
+				long before = line.connector().ejectedItems();
+				ConveyorNetwork network = network(helper, CARGO);
+				int rest = 0;
+				for (int pushed = 0; pushed < perTick; pushed += 64) {
+					rest += network.push(new ItemStack(Items.COBBLESTONE, 64), null).getCount();
+				}
+				long now = line.connector().ejectedItems() - before;
+				helper.assertValueEqual(now + rest, (long) perTick, "ni perdu ni inventé");
 				helper.assertTrue(now <= ConnectorEject.BURST, "plus que la réserve en un tick : " + now);
-				accepted[0] += now;
 				ticks[0]++;
 			}))
 			.thenWaitUntil(() -> helper.assertTrue(ticks[0] >= 100, "100 ticks"))
 			.thenExecute(() -> {
-				helper.assertTrue(accepted[0] <= budget, "débit dépassé : " + accepted[0] + " > " + budget);
-				helper.assertTrue(accepted[0] >= budget - 8, "débit trop faible : " + accepted[0]);
-				ejected(helper).forEach(ItemEntity::discard);
+				long total = line.connector().ejectedItems();
+				helper.assertTrue(total <= budget, "débit dépassé : " + total + " > " + budget);
+				// La réserve est pleine au premier tick, et onEachTick rejoue une fois le tick où il est posé : deux ticks de débit en moins.
+				helper.assertTrue(total >= budget - 2 * 64, "débit trop faible : " + total);
+				assertNothingOnGround(helper);
 			})
 			.thenSucceed();
 	}
 
+	/** Grand conteneur (729 emplacements), trieur sur sa face est, connecteur Éjecter devant le trieur. */
+	private record LargeLine(CargoContainerBlockEntity cargo, ConveyorSorterBlockEntity sorter, ConnectorBlockEntity connector, BlockPos cargoPos,
+		BlockPos connectorPos) {
+	}
+
+	private static LargeLine largeLine(GameTestHelper helper) {
+		BlockPos main = Footprints.mainAt(ModBlocks.LARGE_CARGO_CONTAINER_3X3X3, new BlockPos(4, 1, 6), ShapeOrientation.SOUTH_UP);
+		Footprints.place(helper, ModBlocks.LARGE_CARGO_CONTAINER_3X3X3, main, ShapeOrientation.SOUTH_UP);
+		BlockPos sorterPos = new BlockPos(7, 2, 7);
+		Footprints.place(helper, ModBlocks.CONVEYOR_SORTER, sorterPos, ShapeOrientation.EAST_UP);
+		ShipToolGameTests.placeBattery(helper, sorterPos.above());
+		helper.setBlock(sorterPos.east(), DockingTests.connector(Direction.EAST));
+		ConnectorBlockEntity connector = helper.getBlockEntity(sorterPos.east(), ConnectorBlockEntity.class);
+		connector.setTransferMode(TransferMode.EJECT);
+		CargoContainerBlockEntity cargo = helper.getBlockEntity(main, CargoContainerBlockEntity.class);
+		helper.assertValueEqual(cargo.getContainerSize(), 729, "emplacements");
+		return new LargeLine(cargo, helper.getBlockEntity(sorterPos, ConveyorSorterBlockEntity.class), connector, main, sorterPos.east());
+	}
+
+	/**
+	 * Vitesse de bout en bout : un grand conteneur plein (729 piles de 64, 46 656 objets) vidé par un trieur et un connecteur Éjecter au
+	 * débit par défaut, en moins de 40 secondes de jeu ; à chaque tick, ce qui manque au conteneur est exactement ce qui est détruit.
+	 */
+	@GameTest(structure = TopologyTests.WIDE, maxTicks = 960)
+	public void connectorEjectEmptiesALargeCargo(GameTestHelper helper) {
+		LargeLine line = largeLine(helper);
+		int full = 729 * 64;
+		for (int slot = 0; slot < 729; slot++) {
+			line.cargo().setItem(slot, new ItemStack(slot % 3 == 0 ? Items.GRAVEL : Items.COBBLESTONE, 64));
+		}
+		long[] ticks = {0, 0};
+		helper.onEachTick(() -> {
+			ticks[0]++;
+			helper.assertValueEqual(TopologyTests.count(line.cargo(), null) + line.connector().ejectedItems(), (long) full, "ni perdu ni inventé");
+		});
+		helper.startSequence()
+			.thenExecuteAfter(READY, () -> {
+				line.sorter().setFilterSlot(0, new ItemStack(Items.COBBLESTONE));
+				line.sorter().setFilterSlot(1, new ItemStack(Items.GRAVEL));
+				ticks[1] = ticks[0];
+			})
+			.thenWaitUntil(() -> helper.assertTrue(line.cargo().isEmpty(), "conteneur pas encore vide"))
+			.thenExecute(() -> {
+				long spent = ticks[0] - ticks[1];
+				SpaceCraft.LOGGER.info("[Éjection] 729 piles ({} objets) détruites en {} ticks, soit {} s", full, spent, spent / 20.0);
+				helper.assertTrue(spent <= 800, "plus de 40 s : " + spent + " ticks");
+				assertNothingOnGround(helper);
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Coût d'un passage du trieur vers l'éjection (tous les 10 ticks), grand conteneur plein : piles de 64 d'une sorte, puis 729 épées
+	 * d'usures toutes différentes (le pire cas : chaque objet est sa propre sorte). Mesuré à la main, trieur à l'arrêt.
+	 */
+	@GameTest(structure = TopologyTests.WIDE, maxTicks = 760)
+	public void connectorEjectCostPerPass(GameTestHelper helper) {
+		LargeLine line = largeLine(helper);
+		line.sorter().setEnabled(false);
+		List<Long> stacked = new ArrayList<>();
+		List<Long> unique = new ArrayList<>();
+		int[] cursor = {0};
+		for (int slot = 0; slot < 729; slot++) {
+			line.cargo().setItem(slot, new ItemStack(Items.COBBLESTONE, 64));
+		}
+		helper.startSequence()
+			.thenExecuteAfter(READY, () -> helper.onEachTick(() -> {
+				if (helper.getTick() % BlockDefinitions.CONVEYOR_INTERVAL != 0 || unique.size() >= 20) {
+					return;
+				}
+				if (stacked.size() == 30) {
+					for (int slot = 0; slot < 729; slot++) {
+						ItemStack sword = new ItemStack(Items.NETHERITE_SWORD);
+						sword.setDamageValue(slot + 1);
+						line.cargo().setItem(slot, sword);
+					}
+					cursor[0] = 0;
+				}
+				List<Long> costs = stacked.size() < 30 ? stacked : unique;
+				ConveyorNetwork back = network(helper, line.cargoPos());
+				ConveyorNetwork front = network(helper, line.connectorPos());
+				long start = System.nanoTime();
+				ConveyorNetwork.MoveResult result = back.moveTo(front, stack -> true, BlockDefinitions.SORTER_ITEMS_PER_CYCLE,
+					front.sinkRoom(line.sorter()), BlockDefinitions.SORTER_MAX_REFUSALS, line.sorter(), cursor[0]);
+				costs.add(System.nanoTime() - start);
+				cursor[0] = result.cursor();
+				if (costs == stacked) {
+					helper.assertValueEqual(result.moved(), (int) ConnectorEject.BURST, "une réserve entière par passage");
+				} else {
+					helper.assertTrue(result.moved() > 0, "des épées partent à chaque passage");
+				}
+			}))
+			.thenWaitUntil(() -> helper.assertTrue(unique.size() >= 20, "passages mesurés"))
+			.thenExecute(() -> {
+				double stackedMs = median(stacked);
+				double uniqueMs = median(unique);
+				SpaceCraft.LOGGER.info("[Éjection] coût d'un passage (tous les 10 ticks) : {} ms pour 640 objets empilés, {} ms pour des objets tous différents",
+					String.format(Locale.ROOT, "%.3f", stackedMs), String.format(Locale.ROOT, "%.3f", uniqueMs));
+				// Bornes larges : la machine peut être chargée par d'autres tests.
+				helper.assertTrue(stackedMs < 5.0 && uniqueMs < 10.0, "coût : " + stackedMs + " ms, " + uniqueMs + " ms");
+				line.cargo().clearContent();
+			})
+			.thenSucceed();
+	}
+
+	private static double median(List<Long> nanos) {
+		return nanos.stream().sorted().skip(nanos.size() / 2).findFirst().orElseThrow() / 1.0E6;
+	}
+
 	/** Les cargos de l'avant se remplissent d'abord ; seul le trop-plein est éjecté, le reste rendu. */
-	@GameTest(maxTicks = 60)
+	@GameTest(maxTicks = 120)
 	public void connectorEjectIsLastResort(GameTestHelper helper) {
 		Line line = line(helper, false);
 		helper.startSequence()
-			.thenExecuteAfter(2, () -> {
+			.thenExecuteAfter(READY, () -> {
 				ConveyorNetwork network = network(helper, CARGO);
 				helper.assertValueEqual(push(helper, network, new ItemStack(Items.COBBLESTONE, 20)).getCount(), 0, "rangé");
 				helper.assertValueEqual(TopologyTests.count(line.cargo(), Items.COBBLESTONE), 20, "au cargo");
-				helper.assertValueEqual(ejected(helper).size(), 0, "rien éjecté tant que le cargo a de la place");
+				helper.assertValueEqual(line.connector().ejectedItems(), 0L, "rien éjecté tant que le cargo a de la place");
 				// Le cargo n'a plus que la pile de pierre taillée entamée : 44 places.
 				int cobbleSlot = -1;
 				for (int slot = 0; slot < line.cargo().getContainerSize(); slot++) {
@@ -317,10 +446,15 @@ public class ConnectorEjectGameTests {
 					}
 				}
 				helper.assertTrue(cobbleSlot >= 0, "pile de pierre taillée");
-				ItemStack rest = push(helper, network, new ItemStack(Items.COBBLESTONE, 100));
+				// Une pile de plus que la réserve et la place du cargo.
+				List<ItemStack> stacks = Collections.nCopies((int) ConnectorEject.BURST / 64 + 1, new ItemStack(Items.COBBLESTONE, 64));
+				int predicted = network.simulatePush(stacks, null).stream().mapToInt(ItemStack::getCount).sum();
+				int rest = network.pushAll(stacks, null, null).stream().mapToInt(ItemStack::getCount).sum();
 				helper.assertValueEqual(TopologyTests.count(line.cargo(), Items.COBBLESTONE), 64, "le cargo d'abord");
-				helper.assertValueEqual(ejectedCount(helper, Items.COBBLESTONE), 32, "trop-plein éjecté (réserve)");
-				helper.assertValueEqual(rest.getCount(), 100 - 44 - 32, "reste rendu");
+				helper.assertValueEqual(line.connector().ejectedItems(), (long) ConnectorEject.BURST, "trop-plein éjecté (réserve)");
+				helper.assertValueEqual(rest, 64 - 44, "reste rendu");
+				helper.assertValueEqual(rest, predicted, "simulation égale à la poussée");
+				assertNothingOnGround(helper);
 			})
 			.thenSucceed();
 	}
@@ -363,7 +497,7 @@ public class ConnectorEjectGameTests {
 					"verrouillé : rien d'éjecté (réseau combiné plein)");
 			})
 			.thenExecuteAfter(10, () -> {
-				helper.assertValueEqual(ejected(helper).size(), 0, "rien au sol");
+				assertNothingOnGround(helper);
 				ship.discard();
 			})
 			.thenSucceed();
@@ -425,115 +559,30 @@ public class ConnectorEjectGameTests {
 				helper.assertTrue(!key.equals(ConnectorBlockEntity.STATUS_WAITING_DRAIN) && !key.equals(ConnectorBlockEntity.STATUS_WAITING_RECEIVE),
 					"Éjecter n'attend jamais un connecteur Vider/Recevoir : " + key);
 				helper.assertValueEqual(key, ConnectorBlockEntity.STATUS_EJECT_LOCKED, "verrouillé : éjection suspendue");
-				helper.assertValueEqual(ejected(helper).size(), 0, "rien au sol");
+				assertNothingOnGround(helper);
 				ship.discard();
 			})
 			.thenSucceed();
 	}
 
-	// --- Revue du 2026-12-16 : plafond propre, durée de vie, réglage, port face à un connecteur ou à une coque --------------------
+	// --- Revue du 2026-12-16 : réglage, port face à un connecteur ou à une coque --------------------
 
 	/** Nom du réglage serveur du débit d'éjection (0 : mode Éjecter désactivé). */
 	private static final String RATE_SETTING = "connectors.eject_items_per_second";
-	/** Préfixe de l'étiquette horodatée d'un objet éjecté (heure de jeu de l'éjection). */
-	private static final String STAMP_PREFIX = ConnectorEject.TAG + "_at:";
-	/** Quarante sortes distinctes : des entités d'éjection qui ne fusionnent pas entre elles. */
-	private static final List<Item> KINDS = List.of(Items.COBBLESTONE, Items.DIRT, Items.SAND, Items.GRAVEL, Items.ANDESITE, Items.DIORITE,
-		Items.GRANITE, Items.DEEPSLATE, Items.COBBLED_DEEPSLATE, Items.TUFF, Items.CALCITE, Items.NETHERRACK, Items.END_STONE, Items.CLAY_BALL,
-		Items.FLINT, Items.COAL, Items.CHARCOAL, Items.RAW_IRON, Items.RAW_COPPER, Items.RAW_GOLD, Items.IRON_INGOT, Items.COPPER_INGOT,
-		Items.GOLD_INGOT, Items.REDSTONE, Items.LAPIS_LAZULI, Items.QUARTZ, Items.AMETHYST_SHARD, Items.STICK, Items.OAK_PLANKS,
-		Items.SPRUCE_PLANKS, Items.BIRCH_PLANKS, Items.OAK_LOG, Items.BONE, Items.STRING, Items.FEATHER, Items.LEATHER, Items.PAPER, Items.WHEAT,
-		Items.BREAD, Items.APPLE);
-
-	private static int ejectedItems(GameTestHelper helper) {
-		int total = 0;
-		for (ItemEntity entity : ejected(helper)) {
-			total += entity.getItem().getCount();
-		}
-		return total;
-	}
-
 	private static String conditionName(ConnectorBlockEntity connector) {
 		return connector.ejectCondition().name();
 	}
 
-	/**
-	 * Port en hauteur tourné vers le bas (revue I1) : les objets tombent loin du point de sortie, hors du cube de comptage autour du
-	 * port. Une sorte nouvelle à chaque tick (aucune fusion entre entités) : le connecteur s'arrête quand {@value
-	 * ConnectorEject#CROWD_LIMIT} de <em>ses</em> entités sont en vie (« Trop d'objets »), le réseau attend, rien n'est perdu.
-	 */
-	@GameTest(maxTicks = 120)
-	public void connectorEjectCapsItsOwnItems(GameTestHelper helper) {
-		// Sous le plafond de la structure (8 de haut) : la sortie est à 4,75 blocs du sol, hors du cube de comptage autour du port.
-		BlockPos cargoPos = new BlockPos(3, 7, 3);
-		BlockPos connectorPos = new BlockPos(3, 6, 3);
-		helper.setBlock(cargoPos, ModBlocks.SMALL_CARGO_CONTAINER);
-		helper.setBlock(connectorPos, DockingTests.connector(Direction.DOWN));
-		fill(helper.getBlockEntity(cargoPos, CargoContainerBlockEntity.class));
-		ConnectorBlockEntity connector = helper.getBlockEntity(connectorPos, ConnectorBlockEntity.class);
-		connector.setTransferMode(TransferMode.EJECT);
-		int[] accepted = {0};
-		int[] ticks = {0};
-		helper.startSequence()
-			.thenExecuteAfter(2, () -> helper.onEachTick(() -> {
-				if (ticks[0] >= 70) {
-					return;
-				}
-				Item kind = KINDS.get(ticks[0] % KINDS.size());
-				ItemStack rest = network(helper, cargoPos).push(new ItemStack(kind, 64), null);
-				accepted[0] += 64 - rest.getCount();
-				ticks[0]++;
-			}))
-			.thenWaitUntil(() -> helper.assertTrue(ticks[0] >= 70, "70 ticks"))
-			.thenExecute(() -> {
-				int alive = ejected(helper).size();
-				helper.assertTrue(alive <= ConnectorEject.CROWD_LIMIT + 1, "entités éjectées en vie : " + alive + " (plafond "
-					+ ConnectorEject.CROWD_LIMIT + ")");
-				helper.assertValueEqual(conditionName(connector), "CROWDED", "plafond atteint");
-				helper.assertValueEqual(statusKey(connector), ConnectorBlockEntity.STATUS_EJECT_CROWDED, "état trop d'objets");
-				helper.assertValueEqual(ejectedItems(helper), accepted[0], "rien perdu : tout ce qui a été accepté est au sol");
-				ejected(helper).forEach(ItemEntity::discard);
-			})
-			.thenSucceed();
-	}
-
-	/**
-	 * Durée de vie (revue I1) : un objet éjecté porte l'heure de jeu de son éjection dans une étiquette ; il disparaît 60 s après,
-	 * même si son âge vanilla dit le contraire (étiquette reculée à 59,5 s : retiré dans la seconde).
-	 */
-	@GameTest(maxTicks = 100)
-	public void connectorEjectedItemsExpireAfterAMinute(GameTestHelper helper) {
-		line(helper, true);
-		List<ItemEntity> launched = new ArrayList<>();
-		helper.startSequence()
-			.thenExecuteAfter(2, () -> {
-				helper.assertValueEqual(push(helper, network(helper, CARGO), new ItemStack(Items.COBBLESTONE, 5)).getCount(), 0, "éjecté");
-				launched.addAll(ejected(helper));
-				helper.assertValueEqual(launched.size(), 1, "une entité");
-				ItemEntity item = launched.getFirst();
-				long now = helper.getLevel().getGameTime();
-				String stamp = item.entityTags().stream().filter(tag -> tag.startsWith(STAMP_PREFIX)).findFirst().orElse(null);
-				helper.assertTrue(stamp != null, "étiquette horodatée absente : " + item.entityTags());
-				helper.assertValueEqual(stamp, STAMP_PREFIX + now, "étiquette horodatée");
-				helper.assertTrue(ConnectorEject.freshlyEjected(item), "protégé juste après l'éjection");
-				item.removeTag(stamp);
-				item.addTag(STAMP_PREFIX + (now - 1190));
-				helper.assertTrue(!ConnectorEject.freshlyEjected(item), "plus protégé : l'heure compte, pas l'âge");
-			})
-			.thenWaitUntil(() -> helper.assertTrue(launched.getFirst().isRemoved(), "objet éjecté depuis 60 s encore là"))
-			.thenSucceed();
-	}
-
 	/** Réglage serveur {@value #RATE_SETTING} : 0 désactive le mode Éjecter (état dédié), un débit plus haut élargit la réserve. */
-	@GameTest(maxTicks = 60)
+	@GameTest(maxTicks = 120)
 	public void connectorEjectRateSetting(GameTestHelper helper) {
 		IntSetting setting = ServerSettings.find(RATE_SETTING);
 		helper.assertTrue(setting != null, "réglage " + RATE_SETTING + " absent");
-		helper.assertValueEqual(setting.defaultValue(), 64, "64 par seconde par défaut");
+		helper.assertValueEqual(setting.defaultValue(), 1_280, "une pile par tick par défaut");
 		helper.assertValueEqual(setting.min(), 0, "0 : désactivé");
 		Line line = line(helper, true);
 		helper.startSequence()
-			.thenExecuteAfter(2, () -> {
+			.thenExecuteAfter(READY, () -> {
 				try {
 					setting.set(0);
 					helper.assertValueEqual(push(helper, network(helper, CARGO), new ItemStack(Items.COBBLESTONE, 10)).getCount(), 10, "désactivé");
@@ -545,15 +594,14 @@ public class ConnectorEjectGameTests {
 				} finally {
 					setting.reset();
 				}
-				helper.assertValueEqual(ejectedCount(helper, Items.COBBLESTONE), 64, "rien perdu");
-				ejected(helper).forEach(ItemEntity::discard);
+				helper.assertValueEqual(line.connector().ejectedItems(), 64L, "rien perdu");
+				assertNothingOnGround(helper);
 			})
 			.thenSucceed();
 	}
 
 	/**
-	 * Connecteur Éjecter face à un connecteur prêt (revue I2) : l'éjection est suspendue (rien n'est jeté dans le connecteur d'en face),
-	 * état dédié ; le reste attend à bord.
+	 * Connecteur Éjecter face à un connecteur prêt (revue I2) : l'éjection est suspendue, état dédié ; le reste attend à bord.
 	 */
 	@GameTest(environment = NO_GRAVITY, maxTicks = 80)
 	public void connectorEjectSuspendedWhenReady(GameTestHelper helper) {
@@ -568,16 +616,16 @@ public class ConnectorEjectGameTests {
 			.thenExecute(() -> {
 				helper.assertValueEqual(conditionName(station.connector()), "DOCKING", "prêt : éjection suspendue");
 				helper.assertValueEqual(push(helper, network(helper, CARGO), new ItemStack(Items.COBBLESTONE, 10)).getCount(), 10,
-					"rien jeté vers le connecteur d'en face");
+					"éjection suspendue : tout est rendu");
 				helper.assertValueEqual(statusKey(station.connector()), "gui.spacecraft.connector.status.eject_docking", "état dédié");
 				helper.assertTrue(station.connector().statusDetail().bad(), "alerte");
-				helper.assertValueEqual(ejected(helper).size(), 0, "rien au sol");
+				assertNothingOnGround(helper);
 				ship.discard();
 			})
 			.thenSucceed();
 	}
 
-	/** Point de sortie dans la coque d'un vaisseau garé devant le port (revue I2) : port obstrué, rien n'est jeté dans la coque. */
+	/** Point de sortie dans la coque d'un vaisseau garé devant le port (revue I2) : port obstrué, rien n'est détruit. */
 	@GameTest(environment = NO_GRAVITY, maxTicks = 60)
 	public void connectorEjectBlockedByAShipHull(GameTestHelper helper) {
 		Line station = line(helper, true);
@@ -587,9 +635,9 @@ public class ConnectorEjectGameTests {
 			.thenExecuteAfter(3, () -> {
 				helper.assertValueEqual(conditionName(station.connector()), "BLOCKED", "coque devant le port");
 				helper.assertValueEqual(push(helper, network(helper, CARGO), new ItemStack(Items.COBBLESTONE, 10)).getCount(), 10,
-					"rien jeté dans la coque");
+					"port obstrué : tout est rendu");
 				helper.assertValueEqual(statusKey(station.connector()), ConnectorBlockEntity.STATUS_EJECT_BLOCKED, "port obstrué");
-				helper.assertValueEqual(ejected(helper).size(), 0, "rien au sol");
+				assertNothingOnGround(helper);
 				ship.discard();
 			})
 			.thenSucceed();
@@ -607,7 +655,7 @@ public class ConnectorEjectGameTests {
 		helper.assertValueEqual(conditionName(line.connector()), "OFF", "hors service : n'éjecte pas");
 		helper.assertValueEqual(statusKey(line.connector()), "gui.spacecraft.connector.status.eject_off", "état propre");
 		helper.assertTrue(line.connector().statusDetail().bad(), "alerte");
-		helper.assertValueEqual(push(helper, network(helper, CARGO), new ItemStack(Items.COBBLESTONE, 10)).getCount(), 10, "rien jeté");
+		helper.assertValueEqual(push(helper, network(helper, CARGO), new ItemStack(Items.COBBLESTONE, 10)).getCount(), 10, "rien détruit");
 		helper.succeed();
 	}
 
@@ -658,6 +706,344 @@ public class ConnectorEjectGameTests {
 				} finally {
 					release.run();
 				}
+			})
+			.thenSucceed();
+	}
+
+	// --- Dans le doute, rien n'est détruit (relecture du 2026-12-26) ----------------------------------
+
+	private static void assertWaits(GameTestHelper helper, Line line, ConveyorNetwork network, String status, String label) {
+		long before = line.connector().ejectedItems();
+		helper.assertValueEqual(push(helper, network, new ItemStack(Items.COBBLESTONE, 10)).getCount(), 10, label + " : tout attend");
+		helper.assertValueEqual(line.connector().ejectedItems(), before, label + " : rien détruit");
+		helper.assertValueEqual(statusKey(line.connector()), status, label + " : état");
+	}
+
+	private static void assertEjects(GameTestHelper helper, Line line, ConveyorNetwork network, String label) {
+		long before = line.connector().ejectedItems();
+		helper.assertValueEqual(push(helper, network, new ItemStack(Items.COBBLESTONE, 10)).getCount(), 0, label + " : tout part");
+		helper.assertValueEqual(line.connector().ejectedItems(), before + 10L, label + " : détruit");
+	}
+
+	private static void perform(GameTestHelper helper, ConnectorBlockEntity connector, String action, ActionService.Result expected) {
+		helper.assertValueEqual(ActionService.perform(connector.gridContext(), new Agent.BlockAgent(connector), new ActionSlot(
+			new ActionTarget.BlockRef(connector.blockId()), action, ActionArg.NONE)), expected, action);
+	}
+
+	/**
+	 * De Recevoir à Normal, le réglage passe par Éjecter : pendant ce passage rien n'est détruit, même si des objets arrivent à chaque
+	 * tick. Resté sur Éjecter, le connecteur attend {@value ConnectorEject#ARM_TICKS} ticks, puis éjecte ; Éjecter redemandé ne change rien
+	 * au délai. Relu de sa sauvegarde, il garde son mode et attend de nouveau, Éjecter redemandé ou non.
+	 */
+	@GameTest(maxTicks = 300)
+	public void connectorEjectArmsBeforeDestroying(GameTestHelper helper) {
+		Line line = line(helper, true);
+		ConnectorBlockEntity connector = line.connector();
+		connector.setTransferMode(TransferMode.RECEIVE);
+		ConveyorNetwork[] network = new ConveyorNetwork[1];
+		helper.startSequence()
+			.thenExecuteAfter(READY, () -> {
+				network[0] = network(helper, CARGO);
+				perform(helper, connector, "transfer_eject", ActionService.Result.OK);
+				assertWaits(helper, line, network[0], ConnectorBlockEntity.STATUS_EJECT_ARMING, "clic sur Éjecter, même tick");
+				helper.assertTrue(!connector.statusDetail().bad(), "attente, pas d'alerte");
+			})
+			.thenExecuteAfter(1, () -> {
+				assertWaits(helper, line, network[0], ConnectorBlockEntity.STATUS_EJECT_ARMING, "tick suivant");
+				perform(helper, connector, "transfer_normal", ActionService.Result.OK);
+				helper.assertValueEqual(push(helper, network[0], new ItemStack(Items.COBBLESTONE, 10)).getCount(), 10, "Normal : tout attend");
+			})
+			.thenExecuteAfter(1, () -> {
+				helper.assertValueEqual(connector.ejectedItems(), 0L, "deux changements rapides : rien détruit");
+				perform(helper, connector, "transfer_eject", ActionService.Result.OK);
+			})
+			.thenExecuteAfter(ConnectorEject.ARM_TICKS / 2, () -> perform(helper, connector, "transfer_eject", ActionService.Result.NO_EFFECT))
+			.thenExecuteAfter(ConnectorEject.ARM_TICKS - ConnectorEject.ARM_TICKS / 2 - 1,
+				() -> assertWaits(helper, line, network[0], ConnectorBlockEntity.STATUS_EJECT_ARMING, "dernier tick du délai"))
+			.thenExecuteAfter(1, () -> {
+				assertEjects(helper, line, network[0], "délai passé");
+				ServerLevel level = helper.getLevel();
+				CompoundTag saved = connector.saveWithFullMetadata(level.registryAccess());
+				try (ProblemReporter.ScopedCollector reporter = new ProblemReporter.ScopedCollector(SpaceCraft.LOGGER)) {
+					connector.loadWithComponents(TagValueInput.create(reporter, level.registryAccess(), saved));
+				}
+				helper.assertValueEqual(connector.transferMode(), TransferMode.EJECT, "mode gardé");
+				assertWaits(helper, line, network[0], ConnectorBlockEntity.STATUS_EJECT_ARMING, "relu");
+				perform(helper, connector, "transfer_eject", ActionService.Result.NO_EFFECT);
+				assertWaits(helper, line, network[0], ConnectorBlockEntity.STATUS_EJECT_ARMING, "relu, Éjecter redemandé");
+			})
+			.thenExecuteAfter(ConnectorEject.ARM_TICKS, () -> {
+				assertEjects(helper, line, network[0], "relu, délai passé");
+				helper.assertValueEqual(connector.transferMode(), TransferMode.EJECT, "mode toujours gardé");
+				assertNothingOnGround(helper);
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Conteneur vide relié mais sous son seuil critique : le réseau ne peut rien y ranger, et rien n'est détruit pour autant ; l'état le
+	 * nomme. Soudé, il reçoit ; plein, le trop-plein part.
+	 */
+	@GameTest(maxTicks = 140)
+	public void connectorEjectWaitsForADamagedCargo(GameTestHelper helper) {
+		Line line = line(helper, true);
+		BlockPos damagedPos = CARGO.west();
+		helper.setBlock(damagedPos, ModBlocks.SMALL_CARGO_CONTAINER);
+		CargoContainerBlockEntity damaged = helper.getBlockEntity(damagedPos, CargoContainerBlockEntity.class);
+		ConstructionDefinition def = ConstructionDefinitions.get(ModBlocks.SMALL_CARGO_CONTAINER);
+		helper.assertTrue(def != null, "conteneur constructible");
+		helper.startSequence()
+			.thenExecuteAfter(READY, () -> {
+				GridContext context = line.connector().gridContext();
+				ConstructionService.set(context, helper.absolutePos(damagedPos), new ConstructionState(def.criticalUnit() + 1, def.criticalIntegrity() - 1.0F));
+				helper.assertTrue(!damaged.isFunctional(), "conteneur sous son seuil critique");
+				ConveyorNetwork network = network(helper, CARGO);
+				helper.assertTrue(network.endpoints().contains(damaged), "toujours relié");
+				assertWaits(helper, line, network, ConnectorBlockEntity.STATUS_EJECT_STORAGE, "conteneur abîmé");
+				StatusDetail.Status status = line.connector().statusDetail();
+				helper.assertTrue(status.bad(), "alerte");
+				helper.assertValueEqual(status.argument(), ModBlocks.SMALL_CARGO_CONTAINER.getDescriptionId(), "bloc à souder");
+				List<ItemStack> many = Collections.nCopies(80, new ItemStack(Items.COBBLESTONE, 64));
+				helper.assertValueEqual(network.pushAll(many, null, null).stream().mapToInt(ItemStack::getCount).sum(), 80 * 64, "longue liste : tout attend");
+				helper.assertValueEqual(network.simulatePush(many, null).stream().mapToInt(ItemStack::getCount).sum(), 80 * 64, "longue liste simulée");
+				ConstructionService.set(context, helper.absolutePos(damagedPos), ConstructionRules.full(def));
+				helper.assertTrue(damaged.isFunctional(), "conteneur soudé");
+			})
+			.thenExecuteAfter(2, () -> {
+				ConveyorNetwork network = network(helper, CARGO);
+				helper.assertValueEqual(push(helper, network, new ItemStack(Items.COBBLESTONE, 10)).getCount(), 0, "rangé");
+				helper.assertValueEqual(TopologyTests.count(damaged, Items.COBBLESTONE), 10, "au conteneur soudé");
+				helper.assertValueEqual(line.connector().ejectedItems(), 0L, "rien détruit");
+				fill(damaged);
+				assertEjects(helper, line, network, "conteneurs pleins");
+				assertNothingOnGround(helper);
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Conteneur vide dans un chunk pas chargé, réseau reconstruit sans lui : l'éjection attend, et l'état dit pourquoi. Chunk revenu, il
+	 * reçoit ; plein, le trop-plein part. Deux chunks du Nether propres à ce test, au-dessus de son plafond.
+	 */
+	@GameTest(maxTicks = 900)
+	public void connectorEjectWaitsForAnUnloadedCargo(GameTestHelper helper) {
+		ServerLevel nether = helper.getLevel().getServer().getLevel(Level.NETHER);
+		helper.assertTrue(nether != null, "Nether absent");
+		BlockPos farAt = new BlockPos(5296, 200, 5128);
+		BlockPos nearAt = farAt.west(2);
+		BlockPos connectorAt = farAt.west(3);
+		long hidden = ChunkPos.pack(farAt.getX() >> 4, farAt.getZ() >> 4);
+		helper.assertTrue(hidden != ChunkPos.pack(nearAt.getX() >> 4, nearAt.getZ() >> 4), "conteneurs dans deux chunks");
+		StaticGridManager grids = StaticGridManager.get(nether);
+		Runnable cleanup = () -> {
+			TestHooks.setChunkHidden(Level.NETHER, hidden, false);
+			grids.simulateChunkAccessibility(hidden, true);
+			for (BlockPos pos : BlockPos.betweenClosed(connectorAt, farAt)) {
+				if (nether.getBlockEntity(pos) instanceof CargoContainerBlockEntity cargo) {
+					cargo.clearContent();
+				}
+				nether.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+			}
+			OrbitGameTests.forceNether(nether, Vec3.atCenterOf(farAt), false);
+		};
+		Line[] line = new Line[1];
+		helper.startSequence()
+			.thenWaitUntil(() -> helper.assertTrue(OrbitGameTests.netherReady(nether, Vec3.atCenterOf(farAt)), "chunks du Nether prêts"))
+			.thenExecute(StationPowerGameTests.guarded(() -> {
+				nether.setBlock(farAt, ModBlocks.SMALL_CARGO_CONTAINER.defaultBlockState(), Block.UPDATE_ALL);
+				nether.setBlock(farAt.west(), ModBlocks.CONVEYOR_TUBE.defaultBlockState(), Block.UPDATE_ALL);
+				nether.setBlock(nearAt, ModBlocks.SMALL_CARGO_CONTAINER.defaultBlockState(), Block.UPDATE_ALL);
+				nether.setBlock(connectorAt, DockingTests.connector(Direction.WEST), Block.UPDATE_ALL);
+				line[0] = new Line((CargoContainerBlockEntity) nether.getBlockEntity(nearAt), (ConnectorBlockEntity) nether.getBlockEntity(connectorAt));
+				fill(line[0].cargo());
+				line[0].connector().setTransferMode(TransferMode.EJECT);
+			}, cleanup))
+			.thenExecuteAfter(READY, StationPowerGameTests.guarded(() -> {
+				helper.assertTrue(grids.gridAt(nearAt).conveyorNetwork(nearAt).endpoints().contains(nether.getBlockEntity(farAt)), "conteneurs reliés");
+				helper.assertValueEqual(statusKey(line[0].connector()), ConnectorBlockEntity.STATUS_EJECT_IDLE, "construction entière : prêt");
+				TestHooks.setChunkHidden(Level.NETHER, hidden, true);
+				grids.simulateChunkAccessibility(hidden, false);
+			}, cleanup))
+			.thenExecuteAfter(StaticGridManager.REBUILD_COOLDOWN + 2, StationPowerGameTests.guarded(() -> {
+				helper.assertTrue(grids.gridAt(nearAt) != null && grids.gridAt(farAt) == null, "chunk caché : base partielle");
+				assertWaits(helper, line[0], grids.gridAt(nearAt).conveyorNetwork(nearAt), ConnectorBlockEntity.STATUS_EJECT_UNLOADED, "conteneur pas chargé");
+				helper.assertTrue(line[0].connector().statusDetail().bad(), "alerte");
+				TestHooks.setChunkHidden(Level.NETHER, hidden, false);
+				grids.simulateChunkAccessibility(hidden, true);
+			}, cleanup))
+			.thenExecuteAfter(StaticGridManager.REBUILD_COOLDOWN + 2, StationPowerGameTests.guarded(() -> {
+				ConveyorNetwork network = grids.gridAt(nearAt).conveyorNetwork(nearAt);
+				CargoContainerBlockEntity far = (CargoContainerBlockEntity) nether.getBlockEntity(farAt);
+				helper.assertValueEqual(push(helper, network, new ItemStack(Items.COBBLESTONE, 10)).getCount(), 0, "chunk revenu : rangé");
+				helper.assertValueEqual(TopologyTests.count(far, Items.COBBLESTONE), 10, "au conteneur revenu");
+				helper.assertValueEqual(line[0].connector().ejectedItems(), 0L, "rien détruit");
+				fill(far);
+				assertEjects(helper, line[0], network, "conteneurs pleins");
+				cleanup.run();
+			}, cleanup))
+			.thenSucceed();
+	}
+
+	/**
+	 * Pièce articulée : ce que la tête d'un piston pousse est éjecté par la base, même construction. Tête pas chargée : l'éjection attend,
+	 * un conteneur peut s'y trouver ; tête détruite : elle reprend.
+	 */
+	@GameTest(maxTicks = 300)
+	public void connectorEjectWaitsForAnUnloadedArm(GameTestHelper helper) {
+		JointBaseBlockEntity base = JointTests.worldBase(helper, new BlockPos(3, 1, 3), ModBlocks.PISTON, Direction.UP, 1);
+		BlockPos cargoPos = new BlockPos(2, 1, 3);
+		CargoContainerBlockEntity cargo = helper.getBlockEntity(cargoPos, CargoContainerBlockEntity.class);
+		helper.setBlock(cargoPos.west(), DockingTests.connector(Direction.WEST));
+		Line line = new Line(cargo, helper.getBlockEntity(cargoPos.west(), ConnectorBlockEntity.class));
+		line.connector().setTransferMode(TransferMode.EJECT);
+		ShipEntity[] head = new ShipEntity[1];
+		helper.startSequence()
+			.thenWaitUntil(() -> head[0] = StationPowerGameTests.formed(helper, base))
+			.thenExecute(() -> {
+				base.setAutoHead(false);
+				JointTests.weldHead(head[0]);
+				head[0].setBlockState(new BlockPos(1, 0, 0), ModBlocks.SMALL_CARGO_CONTAINER.defaultBlockState());
+				fill(cargo);
+			})
+			.thenExecuteAfter(READY, () -> {
+				CargoContainerBlockEntity arm = TopologyTests.hosted(helper, head[0], new BlockPos(1, 0, 0), CargoContainerBlockEntity.class);
+				fill(arm);
+				ConveyorNetwork fromArm = arm.gridContext().grid().conveyorNetwork(arm.gridPos());
+				helper.assertTrue(fromArm != null && fromArm.endpoints().contains(cargo), "la tête et la base partagent leurs convoyeurs");
+				assertEjects(helper, line, fromArm, "poussé par la tête");
+				assertEjects(helper, line, network(helper, cargoPos), "poussé par la base");
+				StationPowerGameTests.unload(helper, head[0]);
+			})
+			.thenExecuteAfter(3, () -> {
+				helper.assertTrue(base.hasHead(), "la base attend sa tête");
+				assertWaits(helper, line, network(helper, cargoPos), ConnectorBlockEntity.STATUS_EJECT_UNLOADED, "tête pas chargée");
+				ShipRegistry.get(helper.getLevel().getServer()).remove(head[0].getUUID());
+			})
+			.thenExecuteAfter(3, () -> assertEjects(helper, line, network(helper, cargoPos), "tête détruite"))
+			.thenSucceed();
+	}
+
+	/** Vaisseau garé contre {@code connector} (port vers l'est) : connecteur, conteneur, puis un second connecteur vers l'est. */
+	private static ShipEntity visitor(GameTestHelper helper, BlockPos connector) {
+		ShipEntity ship = DockingTests.spawn(helper, DockingTests.blocks(BlockPos.ZERO, DockingTests.connector(Direction.WEST), new BlockPos(1, 0, 0),
+			ModBlocks.SMALL_CARGO_CONTAINER.defaultBlockState(), new BlockPos(2, 0, 0), DockingTests.connector(Direction.EAST)), connector.east());
+		ship.setPose(new Vector3d(ship.getTransform().position()).add(0.25, 0.0, -0.1), ship.getTransform().rotation());
+		return ship;
+	}
+
+	/**
+	 * L'éjection ne franchit pas un amarrage : station et vaisseau amarré partagent leurs conteneurs, mais le trop-plein de l'un n'est
+	 * jamais détruit par l'éjecteur de l'autre, dans aucun sens ; chacun garde le sien.
+	 */
+	@GameTest(environment = NO_GRAVITY, structure = TopologyTests.WIDE, maxTicks = 240)
+	public void connectorEjectDoesNotCrossADocking(GameTestHelper helper) {
+		BlockPos cargoPos = new BlockPos(4, 2, 5);
+		BlockPos dock = cargoPos.east();
+		helper.setBlock(cargoPos, ModBlocks.SMALL_CARGO_CONTAINER);
+		helper.setBlock(dock, DockingTests.connector(Direction.EAST));
+		helper.setBlock(cargoPos.west(), DockingTests.connector(Direction.WEST));
+		Line station = new Line(helper.getBlockEntity(cargoPos, CargoContainerBlockEntity.class),
+			helper.getBlockEntity(cargoPos.west(), ConnectorBlockEntity.class));
+		fill(station.cargo());
+		ShipEntity ship = visitor(helper, dock);
+		Line visitor = new Line(TopologyTests.hosted(helper, ship, new BlockPos(1, 0, 0), CargoContainerBlockEntity.class),
+			TopologyTests.hosted(helper, ship, new BlockPos(2, 0, 0), ConnectorBlockEntity.class));
+		fill(visitor.cargo());
+		visitor.connector().setTransferMode(TransferMode.EJECT);
+		helper.startSequence()
+			.thenExecuteAfter(3, () -> helper.assertValueEqual(DockingTests.docking(helper).lockForTests(null, helper.absolutePos(dock), ship, CONNECTOR_B),
+				DockingService.LockResult.LOCKED, "verrouillage"))
+			.thenExecuteAfter(READY, () -> {
+				ConveyorNetwork fromStation = network(helper, cargoPos);
+				ConveyorNetwork fromShip = ship.blockEntityHost().grid().conveyorNetwork(new BlockPos(1, 0, 0));
+				helper.assertTrue(fromStation.endpoints().contains(visitor.cargo()) && fromStation.sameAs(fromShip), "conteneurs partagés");
+				assertWaits(helper, visitor, fromStation, ConnectorBlockEntity.STATUS_EJECT_IDLE, "station vers l'éjecteur du vaisseau");
+				assertEjects(helper, visitor, fromShip, "vaisseau vers le sien");
+				visitor.connector().setTransferMode(TransferMode.NORMAL);
+				station.connector().setTransferMode(TransferMode.EJECT);
+			})
+			.thenExecuteAfter(READY, () -> {
+				ConveyorNetwork fromShip = ship.blockEntityHost().grid().conveyorNetwork(new BlockPos(1, 0, 0));
+				assertWaits(helper, station, fromShip, ConnectorBlockEntity.STATUS_EJECT_IDLE, "vaisseau vers l'éjecteur de la station");
+				assertEjects(helper, station, network(helper, cargoPos), "station vers le sien");
+				assertNothingOnGround(helper);
+				ship.discard();
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Trieur de la station vers son éjecteur : il vide les conteneurs de la station, jamais ceux du vaisseau amarré, qu'il voit pourtant à
+	 * l'arrière.
+	 */
+	@GameTest(environment = NO_GRAVITY, structure = TopologyTests.WIDE, maxTicks = 240)
+	public void connectorEjectSorterSparesTheDockedShip(GameTestHelper helper) {
+		BlockPos cargoPos = new BlockPos(4, 2, 5);
+		BlockPos dock = cargoPos.east();
+		BlockPos sorterPos = cargoPos.west();
+		helper.setBlock(cargoPos, ModBlocks.SMALL_CARGO_CONTAINER);
+		helper.setBlock(dock, DockingTests.connector(Direction.EAST));
+		Footprints.place(helper, ModBlocks.CONVEYOR_SORTER, sorterPos, ShapeOrientation.WEST_UP);
+		ShipToolGameTests.placeBattery(helper, sorterPos.above());
+		helper.setBlock(sorterPos.west(), DockingTests.connector(Direction.WEST));
+		CargoContainerBlockEntity cargo = helper.getBlockEntity(cargoPos, CargoContainerBlockEntity.class);
+		ConnectorBlockEntity eject = helper.getBlockEntity(sorterPos.west(), ConnectorBlockEntity.class);
+		eject.setTransferMode(TransferMode.EJECT);
+		ConveyorSorterBlockEntity sorter = helper.getBlockEntity(sorterPos, ConveyorSorterBlockEntity.class);
+		sorter.setFilterSlot(0, new ItemStack(Items.COBBLESTONE));
+		ShipEntity ship = visitor(helper, dock);
+		CargoContainerBlockEntity shipCargo = TopologyTests.hosted(helper, ship, new BlockPos(1, 0, 0), CargoContainerBlockEntity.class);
+		shipCargo.setItem(0, new ItemStack(Items.COBBLESTONE, 64));
+		shipCargo.setItem(5, new ItemStack(Items.COBBLESTONE, 64));
+		helper.startSequence()
+			.thenExecuteAfter(3, () -> helper.assertValueEqual(DockingTests.docking(helper).lockForTests(null, helper.absolutePos(dock), ship, CONNECTOR_B),
+				DockingService.LockResult.LOCKED, "verrouillage"))
+			.thenExecuteAfter(3, () -> {
+				helper.assertTrue(network(helper, cargoPos).endpoints().contains(shipCargo), "conteneur du vaisseau vu par le trieur");
+				cargo.setItem(0, new ItemStack(Items.COBBLESTONE, 64));
+				cargo.setItem(3, new ItemStack(Items.COBBLESTONE, 64));
+			})
+			.thenExecuteAfter(READY + 3 * BlockDefinitions.CONVEYOR_INTERVAL, () -> {
+				helper.assertValueEqual(TopologyTests.count(cargo, Items.COBBLESTONE), 0, "conteneur de la station vidé");
+				helper.assertValueEqual(TopologyTests.count(shipCargo, Items.COBBLESTONE), 128, "conteneur du vaisseau intact");
+				helper.assertValueEqual(eject.ejectedItems(), 128L, "seulement ce qui est à la station");
+				assertNothingOnGround(helper);
+				ship.discard();
+			})
+			.thenSucceed();
+	}
+
+	/**
+	 * Protection active : un connecteur sans propriétaire connu ne détruit pas ce qui est à quelqu'un, un conteneur sans propriétaire reçoit
+	 * toujours ; le connecteur du même propriétaire éjecte, et ce qui n'est à personne peut toujours partir par un connecteur sans
+	 * propriétaire.
+	 */
+	@GameTest(environment = TopologyTests.PROTECTION, maxTicks = 120)
+	public void connectorEjectNeedsAnOwnerForOwnedItems(GameTestHelper helper) {
+		Line line = line(helper, true);
+		UUID owner = UUID.randomUUID();
+		line.cargo().setPlacer(owner);
+		line.connector().setPlacer(null);
+		helper.startSequence()
+			.thenExecuteAfter(READY, () -> {
+				ConveyorNetwork network = network(helper, CARGO);
+				ItemStack stack = new ItemStack(Items.COBBLESTONE, 10);
+				helper.assertValueEqual(statusKey(line.connector()), ConnectorBlockEntity.STATUS_EJECT_IDLE, "connecteur prêt");
+				helper.assertValueEqual(network.sinkRoom(line.cargo()), 0, "aucune place pour ce qui est à quelqu'un");
+				helper.assertValueEqual(network.simulatePush(List.of(stack), null, line.cargo()).getFirst().getCount(), 10, "simulation");
+				helper.assertValueEqual(network.push(stack, null, line.cargo()).getCount(), 10, "connecteur sans propriétaire : tout attend");
+				helper.assertValueEqual(line.connector().ejectedItems(), 0L, "rien détruit");
+				line.connector().setPlacer(owner);
+				helper.assertValueEqual(network.simulatePush(List.of(stack), null, line.cargo()).getFirst().getCount(), 0, "simulation, même propriétaire");
+				helper.assertValueEqual(network.push(stack, null, line.cargo()).getCount(), 0, "même propriétaire : éjecté");
+				line.connector().setPlacer(null);
+				line.cargo().setPlacer(null);
+				helper.assertValueEqual(network.push(stack, null, line.cargo()).getCount(), 0, "personne des deux côtés : éjecté");
+				line.cargo().setItem(0, ItemStack.EMPTY);
+				line.connector().setPlacer(owner);
+				helper.assertValueEqual(network.push(stack, null, line.connector()).getCount(), 0, "conteneur sans propriétaire : rangé, comme avant");
+				helper.assertValueEqual(TopologyTests.count(line.cargo(), Items.COBBLESTONE), 10, "au conteneur");
+				helper.assertValueEqual(line.connector().ejectedItems(), 20L, "deux éjections en tout");
 			})
 			.thenSucceed();
 	}

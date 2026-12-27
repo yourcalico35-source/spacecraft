@@ -7,10 +7,14 @@ import com.spacecraft.grid.power.PowerConsumer;
 import com.spacecraft.grid.power.PowerPriority;
 import com.spacecraft.grid.power.SuppliedPower;
 import com.spacecraft.logic.config.Configurable;
+import com.spacecraft.logic.config.CopiedExtra;
 import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -102,6 +106,62 @@ public abstract class LogicBlockEntity extends SEBlockEntity implements PowerCon
 			lists[index] = list;
 			setChanged();
 		}
+	}
+
+	/** « Copier » : les listes du moment, et l'identifiant de ce bloc pour reconnaître les actions qui le visent lui-même. */
+	@Override
+	public @Nullable CopiedExtra copyExtra() {
+		long self = blockId();
+		List<ActionList> copied = List.of(lists);
+		return (player, target) -> ((LogicBlockEntity) target).pasteLists(player, self, copied);
+	}
+
+	/**
+	 * « Coller » des listes d'actions, emplacement par emplacement, avec les contrôles de l'édition à la main
+	 * ({@link ActionListService#validate}, droits du joueur qui colle) dans la construction de ce bloc. Une action que le joueur ne
+	 * pourrait pas choisir ici (cible d'autrui, action inconnue, argument hors bornes) laisse son emplacement vide ; déjà en place
+	 * au même emplacement, elle y reste. Une cible absente de cette construction est gardée : un groupe sert dès qu'il y existe, un bloc s'affiche comme une cible disparue. Aucun droit
+	 * n'en vient, chaque exécution revoit la cible et les droits ({@link ActionService}). Une action du bloc copié sur lui-même
+	 * (minuterie en boucle) vise ce bloc-ci.
+	 */
+	private CopiedExtra.Effect pasteLists(ServerPlayer player, long copiedId, List<ActionList> copied) {
+		GridContext context = gridContext();
+		if (context == null) {
+			return new CopiedExtra.Effect(false, true);
+		}
+		Construct construct = ConstructResolver.resolve(context);
+		TargetRights rights = new TargetRights(new Agent.PlayerAgent(player), player.level());
+		boolean changed = false;
+		boolean refused = false;
+		for (int index = 0; index < lists.length; index++) {
+			ActionList pasted = copied.get(index);
+			for (int i = 0; i < ActionList.SIZE; i++) {
+				ActionSlot slot = pasted.get(i).orElse(null);
+				if (slot == null) {
+					continue;
+				}
+				slot = slot.withTarget(retarget(slot.target(), copiedId));
+				if (lists[index].get(i).filter(slot::equals).isPresent()) {
+					// Déjà en place, peut-être par un coéquipier qui en a le droit : rien n'est donné, rien n'est revu.
+					pasted = pasted.with(i, Optional.of(slot));
+					continue;
+				}
+				boolean kept = switch (ActionListService.validate(construct, this, slot, rights)) {
+					case CHANGED, MISSING_TARGET -> true;
+					default -> false;
+				};
+				refused |= !kept;
+				pasted = pasted.with(i, kept ? Optional.of(slot) : Optional.empty());
+			}
+			changed |= !pasted.equals(lists[index]);
+			setActionList(index, pasted);
+		}
+		return new CopiedExtra.Effect(changed, refused);
+	}
+
+	/** Cible collée : ce bloc-ci à la place du bloc copié ({@code copiedId}), sinon la même. */
+	protected ActionTarget retarget(ActionTarget target, long copiedId) {
+		return target instanceof ActionTarget.BlockRef block && block.blockId() == copiedId ? new ActionTarget.BlockRef(blockId()) : target;
 	}
 
 	/**

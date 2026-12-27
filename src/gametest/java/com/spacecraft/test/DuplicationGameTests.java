@@ -1,5 +1,6 @@
 package com.spacecraft.test;
 
+import com.spacecraft.content.block.armor.shape.ShapeOrientation;
 import com.spacecraft.content.blockentity.CargoContainerBlockEntity;
 import com.spacecraft.content.item.ToolTarget;
 import com.spacecraft.content.item.ToolTargets;
@@ -15,6 +16,8 @@ import com.spacecraft.registry.ModItems;
 import com.spacecraft.ship.ShipEntity;
 import com.spacecraft.ship.ShipRegistry;
 import com.spacecraft.ship.ShipSaves;
+import com.spacecraft.ship.assembly.ShipAssembler;
+import com.spacecraft.ship.assembly.ShipOperationResult;
 import com.spacecraft.ship.attach.ServerShipAttachments;
 import com.spacecraft.ship.dock.DockingService;
 import com.spacecraft.space.orbit.ShipTransfer;
@@ -45,6 +48,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.entity.Visibility;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -138,20 +142,43 @@ public class DuplicationGameTests {
 	 */
 	@GameTest(environment = NO_GRAVITY, maxTicks = 3000)
 	public void openCargoDuringATransferNeverDuplicates(GameTestHelper helper) {
-		transferWithOpenCargo(helper, false);
+		ShipEntity ship = OrbitGameTests.buildShip(helper);
+		transferWithOpenCargo(helper, ship, deck(ship), new BlockPos(1, 2, 1), 0, false);
+	}
+
+	/** Le même passage avec le grand conteneur de 729 emplacements, lingots dans les dix derniers. */
+	@GameTest(environment = NO_GRAVITY, maxTicks = 3000)
+	public void openLargeCargoDuringATransferNeverDuplicates(GameTestHelper helper) {
+		for (int x = 1; x <= 5; x++) {
+			for (int z = 1; z <= 5; z++) {
+				helper.setBlock(new BlockPos(x, 1, z), ModBlocks.LIGHT_ARMOR_BLOCK);
+			}
+		}
+		BlockPos main = Footprints.mainAt(ModBlocks.LARGE_CARGO_CONTAINER_3X3X3, new BlockPos(1, 2, 1), ShapeOrientation.SOUTH_UP);
+		Footprints.place(helper, ModBlocks.LARGE_CARGO_CONTAINER_3X3X3, main, ShapeOrientation.SOUTH_UP);
+		CargoContainerBlockEntity cargo = helper.getBlockEntity(main, CargoContainerBlockEntity.class);
+		for (int slot = 719; slot < 729; slot++) {
+			cargo.setItem(slot, new ItemStack(Items.IRON_INGOT, 64));
+		}
+		ShipOperationResult result = ShipAssembler.assemble(helper.getLevel(), helper.absolutePos(new BlockPos(5, 1, 5)));
+		helper.assertTrue(result.success(), "assemblage refusé : " + result.message().getString());
+		// Passager dans le coin du pont que le conteneur laisse libre.
+		transferWithOpenCargo(helper, result.ship(), deck(result.ship()).add(3.0, 0.0, 2.0), main, 719, false);
 	}
 
 	/** Le même passage, inventaire du passager plein : la pile du curseur reste avec le vaisseau, pas dans l'ancien niveau. */
 	@GameTest(environment = NO_GRAVITY, maxTicks = 3000)
 	public void carriedStackFollowsTheShip(GameTestHelper helper) {
-		transferWithOpenCargo(helper, true);
+		ShipEntity ship = OrbitGameTests.buildShip(helper);
+		transferWithOpenCargo(helper, ship, deck(ship), new BlockPos(1, 2, 1), 0, true);
 	}
 
-	private static void transferWithOpenCargo(GameTestHelper helper, boolean fullInventory) {
+	/** {@code feet} : passager (local). {@code cargoAt} : conteneur (relatif) de dix piles de fer à partir de l'emplacement {@code first}. */
+	private static void transferWithOpenCargo(GameTestHelper helper, ShipEntity ship, Vec3 feet, BlockPos cargoAt, int first,
+		boolean fullInventory) {
 		ServerLevel level = helper.getLevel();
 		ServerLevel dest = OrbitGameTests.nether(helper);
-		ShipEntity ship = OrbitGameTests.buildShip(helper);
-		BlockPos at = OrbitGameTests.local(helper, ship, new BlockPos(1, 2, 1));
+		BlockPos at = OrbitGameTests.local(helper, ship, cargoAt);
 		ServerPlayer aboard = ShipAttachGameTests.survivalPlayer(helper);
 		ServerPlayer outside = ConstructionTests.player(helper, GameType.SURVIVAL, new BlockPos(0, 2, 1), "dupe-" + UUID.randomUUID().toString()
 			.substring(0, 6));
@@ -162,7 +189,7 @@ public class DuplicationGameTests {
 		helper.startSequence()
 			.thenWaitUntil(() -> helper.assertTrue(OrbitGameTests.netherReady(dest, destination), "chunks du Nether pas encore générés"))
 			.thenExecute(() -> {
-				helper.assertTrue(ServerShipAttachments.serverAttach(aboard, ship, deck(ship), 0.0F, 0.0F), "joueur attaché");
+				helper.assertTrue(ServerShipAttachments.serverAttach(aboard, ship, feet, 0.0F, 0.0F), "joueur attaché");
 				CargoContainerBlockEntity cargo = cargo(helper, ship, at);
 				if (fullInventory) {
 					for (int slot = 0; slot < 36; slot++) {
@@ -171,8 +198,8 @@ public class DuplicationGameTests {
 				}
 				helper.assertTrue(aboard.openMenu(cargo).isPresent() && aboard.containerMenu.stillValid(aboard), "conteneur ouvert à bord");
 				helper.assertTrue(outside.openMenu(cargo).isPresent() && outside.containerMenu.stillValid(outside), "conteneur ouvert du sol");
-				click(aboard, 0, ContainerInput.PICKUP);
-				click(outside, 1, ContainerInput.QUICK_MOVE);
+				click(aboard, first, ContainerInput.PICKUP);
+				click(outside, first + 1, ContainerInput.QUICK_MOVE);
 				helper.assertValueEqual(iron(aboard.containerMenu.getCarried()), 64, "pile au curseur");
 				helper.assertValueEqual(iron(outside), 64, "pile prise du sol");
 				helper.assertValueEqual(iron(cargo), 512, "reste à bord");
@@ -183,12 +210,12 @@ public class DuplicationGameTests {
 				helper.assertTrue(moved[0] != null, "transfert refusé");
 				// Clics partis avant que les clients ne sachent : même tick, ancien menu.
 				for (int slot = 2; slot < 6; slot++) {
-					click(aboard, aboardMenu, 0, slot, ContainerInput.QUICK_MOVE);
-					click(outside, outsideMenu, 0, slot, ContainerInput.QUICK_MOVE);
+					click(aboard, aboardMenu, 0, first + slot, ContainerInput.QUICK_MOVE);
+					click(outside, outsideMenu, 0, first + slot, ContainerInput.QUICK_MOVE);
 				}
 			})
 			.thenExecuteAfter(3, () -> {
-				click(outside, 6, ContainerInput.QUICK_MOVE);
+				click(outside, outside.containerMenu.slots.size() > first + 6 ? first + 6 : 6, ContainerInput.QUICK_MOVE);
 				int board = iron(cargo(helper, moved[0], at));
 				int left = dropped(level, departure);
 				int there = dropped(dest, moved[0].position());
@@ -388,6 +415,8 @@ public class DuplicationGameTests {
 			.thenWaitUntil(() -> helper.assertTrue(DockingTests.cluster(ships[0]) != null && DockingTests.cluster(ships[0]).size() == 2, "groupe pas encore formé"))
 			.thenExecute(() -> {
 				if (undock) {
+					// Présent dans la dimension des vaisseaux : la demande d'un auteur parti ailleurs est abandonnée.
+					player.teleport(new TeleportTransition(end, Vec3.atCenterOf(at.above(3)), Vec3.ZERO, 0.0F, 0.0F, TeleportTransition.DO_NOTHING));
 					DockingService.get(end).requestToggle(ships[0].gridContext(), DockingTests.CONNECTOR_A, player);
 				}
 			})
@@ -542,7 +571,7 @@ public class DuplicationGameTests {
 	}
 
 	/** Lingots de l'inventaire de ce joueur dans son fichier. */
-	private static int ironOnDisk(ServerLevel level, ServerPlayer player) {
+	static int ironOnDisk(ServerLevel level, ServerPlayer player) {
 		return level.getServer().getPlayerList().loadPlayerData(new NameAndId(player.getGameProfile())).stream()
 			.flatMap(root -> root.getListOrEmpty("Inventory").compoundStream())
 			.filter(item -> item.getStringOr("id", "").equals("minecraft:iron_ingot")).mapToInt(item -> item.getIntOr("count", 0)).sum();

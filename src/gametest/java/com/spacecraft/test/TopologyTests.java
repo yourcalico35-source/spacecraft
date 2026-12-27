@@ -17,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.util.ProblemReporter;
@@ -25,6 +26,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.AABB;
@@ -175,6 +177,30 @@ final class TopologyTests {
 			}
 		}
 		return added;
+	}
+
+	/**
+	 * {@code body} une fois tous les chunks de la boîte simulés, tenus jusqu'à la fin du test ; puis le test est réussi. Pour un montage
+	 * qui dépasse sa structure : selon la place de celle-ci dans son chunk, une partie tomberait sinon dans un chunk pas encore chargé, où
+	 * ni les vaisseaux ni les blocs ne sont vus.
+	 */
+	static void whenTicking(GameTestHelper helper, BlockPos from, BlockPos to, Runnable body) {
+		ServerLevel level = helper.getLevel();
+		BlockPos first = helper.absolutePos(from);
+		BlockPos last = helper.absolutePos(to);
+		LongSet forced = forceChunks(level, first, last);
+		TestCleanups.always(helper, () -> releaseChunks(level, forced));
+		helper.startSequence()
+			.thenWaitUntil(() -> {
+				for (int cx = Math.min(first.getX(), last.getX()) >> 4; cx <= Math.max(first.getX(), last.getX()) >> 4; cx++) {
+					for (int cz = Math.min(first.getZ(), last.getZ()) >> 4; cz <= Math.max(first.getZ(), last.getZ()) >> 4; cz++) {
+						LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+						helper.assertTrue(chunk != null && chunk.getFullStatus().isOrAfter(FullChunkStatus.ENTITY_TICKING), "chunk pas encore simulé : " + cx + ", " + cz);
+					}
+				}
+			})
+			.thenExecuteAfter(1, body)
+			.thenSucceed();
 	}
 
 	static void releaseChunks(ServerLevel level, LongSet chunks) {

@@ -1,6 +1,7 @@
 package com.spacecraft.logic.config;
 
 import com.spacecraft.content.blockentity.SEBlockEntity;
+import com.spacecraft.core.definition.BlockSuccessors;
 import com.spacecraft.grid.BlockGrid;
 import com.spacecraft.grid.GridContext;
 import com.spacecraft.logic.Agent;
@@ -19,24 +20,26 @@ import java.util.UUID;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Report des réglages d'un bloc sur d'autres du même type (P9_DESIGN §4.4), demandé depuis l'écran générique
+ * Report des réglages d'un bloc sur d'autres du même type (P9_DESIGN §4.4 ; un ancien bloc et son successeur à la vraie taille sont du
+ * même type, {@link BlockSuccessors#sameType}), demandé depuis l'écran du bloc
  * ({@link BlockSettingsPayload}) : régler une roue puis donner ses réglages à toutes celles du véhicule, au lieu de les
  * ressaisir une à une.
  * <ul>
  *   <li><b>Appliquer à tous</b> : réglages communs ({@link CopyableSettings#shared}) du bloc ouvert, sur les autres blocs du même
- *       {@link Block} de sa grille. La grille, pas la construction : un vaisseau amarré n'est pas touché. Le rôle propre à la
+ *       type de sa grille. La grille, pas la construction : un vaisseau amarré n'est pas touché. Le rôle propre à la
  *       place de chaque bloc ({@link CopyableSettings#own}) ne bouge pas ;</li>
- *   <li><b>Copier</b>, <b>Coller</b> : copie conforme, rôle compris, sur un bloc choisi du même {@link Block}, de n'importe quelle
+ *   <li><b>Copier</b>, <b>Coller</b> : copie conforme, rôle compris, sur un bloc choisi du même type, de n'importe quelle
  *       grille. Le presse-papiers est un instantané gardé ici, un par joueur, oublié à la déconnexion.</li>
  * </ul>
  * Nom, groupes et marche/arrêt ({@link CommonConfig}) ne sont jamais reportés. Le paquet ne porte aucune valeur : les réglages
- * sont lus ici, sur le bloc.
+ * sont lus ici, sur le bloc. Ceux qui ne sont pas des champs du schéma (listes d'actions, filtre, programme : {@link CopiedExtra})
+ * suivent « Copier » et « Coller », jamais « Appliquer à tous ». Un collage ne démarre rien ({@link Configurable#settingsPasted}).
  *
  * <p>Contrôles, dans l'ordre de {@link BlockConfigService#onConfig} : menu de ce numéro ouvert et valide ; un jeton de débit par
  * opération, quel que soit le nombre de blocs ({@link LogicSettings#settingsCopyPerSecond}) ; droit de configurer le bloc
@@ -56,12 +59,14 @@ public final class SettingsCopyService {
 		OTHER_TYPE,
 		/** Aucun autre bloc de ce type sur la grille. */
 		NO_TARGET,
-		DONE
+		DONE,
+		/** Programme copié vide, sur un bloc qui en a un : rien n'est collé. */
+		EMPTY_PROGRAM
 	}
 
 	/**
-	 * Résultat d'une opération. Comptes exclusifs par bloc visé : {@code changed} (au moins un réglage modifié, aucun refusé),
-	 * {@code unchanged} (déjà réglé), {@code denied} (pas le droit de le commander), {@code refused} (au moins un champ non pris),
+	 * Résultat d'une opération. Comptes exclusifs par bloc visé, sauf pour « Coller », dont le seul bloc peut être à la fois modifié et
+	 * refusé (collé en partie) : {@code changed} (au moins un réglage modifié, aucun refusé), {@code unchanged} (déjà réglé), {@code denied} (pas le droit de le commander), {@code refused} (au moins un champ non pris),
 	 * {@code skipped} (pas encore vus : {@link LogicSettings#settingsCopyMaxBlocks} blocs ont déjà été modifiés). Tous à zéro pour une copie et pour toute issue
 	 * autre que {@link Outcome#DONE}.
 	 */
@@ -72,13 +77,11 @@ public final class SettingsCopyService {
 		}
 	}
 
-	/** Effet du report sur un bloc. */
-	private enum Effect {
-		CHANGED, UNCHANGED, REFUSED
-	}
-
-	/** Réglages copiés : valeurs lues sur un bloc {@code block}, dans l'ordre d'application. */
-	private record Clipboard(Block block, List<BlockConfigService.FieldValue> values) {
+	/**
+	 * Réglages copiés : valeurs lues sur un bloc {@code block} de block entity {@code type}, dans l'ordre d'application, et ceux qui ne
+	 * sont pas des champs ({@code extra}, null s'il n'en a pas).
+	 */
+	private record Clipboard(Block block, BlockEntityType<?> type, List<BlockConfigService.FieldValue> values, @Nullable CopiedExtra extra) {
 	}
 
 	/** Écart sous lequel deux nombres sont la même valeur (erreurs d'arrondi du pas des champs). */
@@ -121,7 +124,8 @@ public final class SettingsCopyService {
 		}
 		Result result = switch (op) {
 			case COPY -> {
-				CLIPBOARDS.put(player.getUUID(), new Clipboard(blockEntity.getBlockState().getBlock(), read(configurable, copyable.all())));
+				CLIPBOARDS.put(player.getUUID(), new Clipboard(blockEntity.getBlockState().getBlock(), blockEntity.getType(),
+					read(configurable, copyable.all()), configurable.copyExtra()));
 				yield Result.of(op, Outcome.DONE);
 			}
 			case PASTE -> paste(player, blockEntity, configurable);
@@ -148,14 +152,24 @@ public final class SettingsCopyService {
 		if (clipboard == null) {
 			return Result.of(op, Outcome.NOTHING_COPIED);
 		}
-		if (clipboard.block() != blockEntity.getBlockState().getBlock()) {
+		if (!sameType(clipboard.block(), clipboard.type(), blockEntity)) {
 			return Result.of(op, Outcome.OTHER_TYPE);
 		}
-		Effect effect = apply(player, configurable, clipboard.values());
-		if (effect != Effect.UNCHANGED) {
+		Outcome refusal = clipboard.extra() == null ? null : clipboard.extra().refusal(blockEntity);
+		if (refusal != null) {
+			return Result.of(op, refusal);
+		}
+		CopiedExtra.Effect effect = apply(player, configurable, clipboard.values());
+		if (clipboard.extra() != null) {
+			effect = effect.and(clipboard.extra().pasteOn(player, blockEntity));
+		}
+		if (effect.changed()) {
+			configurable.settingsPasted();
+		}
+		if (effect.changed() || effect.refused()) {
 			BlockConfigService.broadcastState(player, blockEntity);
 		}
-		return new Result(op, Outcome.DONE, effect == Effect.CHANGED ? 1 : 0, effect == Effect.UNCHANGED ? 1 : 0, 0, effect == Effect.REFUSED ? 1 : 0, 0);
+		return new Result(op, Outcome.DONE, effect.changed() ? 1 : 0, effect.changed() || effect.refused() ? 0 : 1, 0, effect.refused() ? 1 : 0, 0);
 	}
 
 	/**
@@ -174,7 +188,7 @@ public final class SettingsCopyService {
 		int skipped = 0;
 		// Copie de la liste : un réglage peut toucher la grille pendant le parcours.
 		for (SEBlockEntity target : List.copyOf(grid.blockEntities())) {
-			if (target == source || target.isRemoved() || target.getBlockState().getBlock() != block || !(target instanceof Configurable configurable)) {
+			if (target == source || target.isRemoved() || !sameType(block, source.getType(), target) || !(target instanceof Configurable configurable)) {
 				continue;
 			}
 			GridContext context = target.gridContext();
@@ -190,16 +204,24 @@ public final class SettingsCopyService {
 				denied++;
 				continue;
 			}
-			switch (apply(player, configurable, values)) {
-				case CHANGED -> changed++;
-				case UNCHANGED -> unchanged++;
-				case REFUSED -> refused++;
+			CopiedExtra.Effect effect = apply(player, configurable, values);
+			if (effect.refused()) {
+				refused++;
+			} else if (effect.changed()) {
+				changed++;
+			} else {
+				unchanged++;
 			}
 		}
 		if (changed + unchanged + denied + refused + skipped == 0) {
 			return Result.of(op, Outcome.NO_TARGET);
 		}
 		return new Result(op, Outcome.DONE, changed, unchanged, denied, refused, skipped);
+	}
+
+	/** Même bloc pour un joueur, et mêmes réglages : la même block entity (les numéros de champ n'ont de sens que pour elle). */
+	private static boolean sameType(Block block, BlockEntityType<?> type, SEBlockEntity target) {
+		return target.getType() == type && BlockSuccessors.sameType(block, target.getBlockState().getBlock());
 	}
 
 	/** Valeurs courantes de ces champs, dans leur ordre ; une valeur inconnue du bloc est omise. */
@@ -220,7 +242,7 @@ public final class SettingsCopyService {
 	 * pas une modification, telle quelle ou ramenée au pas du champ : une valeur posée hors du pas par une action ou un programme
 	 * (vitesse d'une roue) serait sinon refusée au second report, le bloc visé l'ayant déjà ramenée au pas.
 	 */
-	private static Effect apply(ServerPlayer player, Configurable target, List<BlockConfigService.FieldValue> values) {
+	private static CopiedExtra.Effect apply(ServerPlayer player, Configurable target, List<BlockConfigService.FieldValue> values) {
 		boolean changed = false;
 		boolean refused = false;
 		for (BlockConfigService.FieldValue copied : values) {
@@ -232,13 +254,13 @@ public final class SettingsCopyService {
 			if (normalized.isPresent() && same(current, normalized.get())) {
 				continue;
 			}
-			if (normalized.isPresent() && target.configure(player, copied.id(), normalized.get())) {
+			if (normalized.isPresent() && target.acceptsPaste(copied.id(), normalized.get()) && target.configure(player, copied.id(), normalized.get())) {
 				changed = true;
 			} else {
 				refused = true;
 			}
 		}
-		return refused ? Effect.REFUSED : changed ? Effect.CHANGED : Effect.UNCHANGED;
+		return new CopiedExtra.Effect(changed, refused);
 	}
 
 	private static boolean same(@Nullable ConfigValue current, ConfigValue wanted) {
@@ -248,12 +270,12 @@ public final class SettingsCopyService {
 		return wanted.equals(current);
 	}
 
-	/** Envoie le résultat au joueur, avec le bloc de son presse-papiers, et le rend. */
+	/** Envoie le résultat au joueur, avec le type du bloc de son presse-papiers, et le rend. */
 	private static Result answer(ServerPlayer player, int containerId, Result result) {
 		if (ServerPlayNetworking.canSend(player, BlockSettingsResultPayload.TYPE)) {
 			Block copied = copiedBlock(player);
 			ServerPlayNetworking.send(player, new BlockSettingsResultPayload(containerId, result,
-				copied == null ? "" : BuiltInRegistries.BLOCK.getKey(copied).toString()));
+				copied == null ? "" : BlockSuccessors.typeId(copied).toString()));
 		}
 		return result;
 	}

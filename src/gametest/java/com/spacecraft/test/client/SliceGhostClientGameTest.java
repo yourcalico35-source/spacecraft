@@ -4,6 +4,8 @@ import com.mojang.authlib.GameProfile;
 import com.spacecraft.SpaceCraft;
 import com.spacecraft.client.ship.ClientShipState;
 import com.spacecraft.client.space.ghost.ClientGhosts;
+import com.spacecraft.client.suit.FlightMotion;
+import com.spacecraft.client.suit.JetpackPose;
 import com.spacecraft.network.payload.BodyOrientationPayload;
 import com.spacecraft.network.payload.GhostPlayerPayload;
 import com.spacecraft.registry.ModAttachments;
@@ -110,6 +112,8 @@ public class SliceGhostClientGameTest implements FabricClientGameTest {
 	/** Poste de pilotage et pieds du joueur attaché du vaisseau piloté ({@link #crewDeck}), en coordonnées locales. */
 	private static final BlockPos COCKPIT = new BlockPos(2, 1, 0);
 	private static final Vec3 WALKER_FEET = new Vec3(1.5, 1.0, 3.5);
+	/** Au-dessus du pont, sans appui : le pilote y vole au jetpack avant de se rasseoir. */
+	private static final Vec3 HOVER_FEET = new Vec3(3.5, 2.5, 3.5);
 	/** Vitesse du vaisseau piloté qui passe la frontière (m/s) : surtout verticale, un peu de dérive à recopier. */
 	private static final Vector3d CROSSING_VELOCITY = new Vector3d(0.4, 5.0, -0.2);
 	/** Actions en fin de tick serveur (phase par défaut, comme la file des transitions) ; vraies une fois faites. */
@@ -299,6 +303,9 @@ public class SliceGhostClientGameTest implements FabricClientGameTest {
 		expect(Math.abs(view.y() - (spot.y + SpaceSlices.PITCH)) < 1.0e-6, "joueur fantôme à y " + view.y());
 		expect(stats.playersExtracted() > 0 && stats.freeOrientationApplied() > before, "joueur fantôme non dessiné incliné : " + stats);
 		Shots.take(context, "tranche_02_fantome_joueur");
+		// Sa pose de vol : les membres seulement, le corps est déjà orienté.
+		FlightMotion.Pose flight = view.flight();
+		expect(flight != null && flight.limbs() > 0.5F && flight.limbs() < 0.8F && flight.body() < 0.1F, "pose de vol du joueur fantôme : " + flight);
 		// Sa tenue, composée en cours de route, arrive au fantôme sans qu'il reparaisse.
 		expect(view.look() == null, "tenue d'un joueur qui n'en a pas : " + view.look());
 		SuitLook look = SuitLook.DEFAULT.withEnabled(true);
@@ -464,7 +471,40 @@ public class SliceGhostClientGameTest implements FabricClientGameTest {
 		context.waitTicks(5);
 		Shots.take(context, "tranche_06_vaisseau_qui_passe");
 		pilotAtPost(context, server, pilotId);
+		pilotTakesHisSeat(context, server, id, pilotId);
 		return id;
+	}
+
+	/** Le pilote fantôme vole au-dessus du pont, le corps penché, puis se rassied : dès l'image où il est assis, rien ne reste de son vol. */
+	private static void pilotTakesHisSeat(ClientGameTestContext context, TestServerContext server, UUID id, UUID pilotId) {
+		expect(context.computeOnClient(minecraft -> playerGhost(pilotId).flight()) == null, "pose de vol d'un pilote fantôme assis");
+		server.runOnServer(s -> {
+			ServerPlayer pilot = s.getPlayerList().getPlayer(pilotId);
+			pilot.stopRiding();
+			SuitService.runtime(pilot).set(SuitState.JETPACK_ON, true);
+			if (!ServerShipAttachments.serverAttach(pilot, ship(s, SLICE1, id), HOVER_FEET, 0.0F, 0.0F)) {
+				throw new IllegalStateException("pilote non attaché au-dessus du pont");
+			}
+		});
+		for (int i = 0; i < 100 && !context.computeOnClient(minecraft -> flies(playerGhost(pilotId))); i++) {
+			context.waitTick();
+		}
+		ClientGhosts.PlayerView flying = context.computeOnClient(minecraft -> playerGhost(pilotId));
+		expect(flies(flying) && (flying.flags() & GhostPlayerPayload.FRAMED) != 0, "pilote fantôme sans pose de vol au-dessus du pont : " + flying);
+		server.runOnServer(s -> {
+			if (!ship(s, SLICE1, id).trySeat(s.getPlayerList().getPlayer(pilotId), COCKPIT).consumesAction()) {
+				throw new IllegalStateException("pilote non rassis");
+			}
+		});
+		context.waitFor(minecraft -> playerGhost(pilotId) != null && (playerGhost(pilotId).flags() & GhostPlayerPayload.SEATED) != 0, 60);
+		context.waitTick();
+		ClientGhosts.PlayerView seated = context.computeOnClient(minecraft -> playerGhost(pilotId));
+		expect((seated.flags() & GhostPlayerPayload.SEATED) != 0 && seated.flight() == null, "pose de vol gardée une fois assis : " + seated);
+		expect(!context.computeOnClient(minecraft -> JetpackPose.known(pilotId)), "vol gardé en mémoire une fois assis : il reviendrait en se levant");
+	}
+
+	private static boolean flies(ClientGhosts.@Nullable PlayerView view) {
+		return view != null && view.flight() != null && view.flight().limbs() > 0.9F && view.flight().body() > 0.9F;
 	}
 
 	/** De près, le pilote fantôme est dessiné dans le poste fermé comme un vrai pilote (poste reconnu dans le vaisseau fantôme). */

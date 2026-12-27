@@ -86,7 +86,9 @@ import org.jspecify.annotations.Nullable;
  * propre du joueur, {@link ImpactTracker.Impact#ownSpeedChange}) relève du vaisseau qui bouge ({@code GridDamage#blameOf} : son
  * joueur responsable, ou l'éperonneur qui l'a lancé). Ses règles des dégâts physiques ({@code WeaponRules#mayHurtPhysically} :
  * équipage toujours, autre joueur avec la règle {@code pvp}) la permettent : choc entier, imputé au joueur responsable s'il est
- * connecté et que la victime n'est pas de l'équipage ; sinon, seule la part propre compte (comme contre une coque immobile).
+ * connecté et que la victime n'est pas de l'équipage ; sinon, seule la part propre compte (comme contre une coque immobile). Armes
+ * coupées ({@link WeaponRules#sparesOthers}), la vitesse que cette coque lui a donnée ne compte pas non plus dans le choc suivant : être
+ * projeté contre un mur est la suite du même choc.
  * Vaisseau sans propriétaire ni pilote : choc entier, sans attaquant.
  *
  * <p><b>Jamais un choc</b> : téléportation (commande, portail, passage de tranche, montée ou entrée dans la Terre,
@@ -149,8 +151,10 @@ public final class PlayerImpacts {
 		long excusedUntil = Long.MIN_VALUE / 2;
 		/** Vitesse (m/s) retirée des chocs jusqu'à {@link #excusedUntil} (souffle de décompression). */
 		double excusedSpeed;
-		/** Dernier tick où un souffle a poussé le joueur. */
+		/** Dernier tick où un souffle a poussé le joueur, ou une coque ({@link #thrown}). */
 		long excuseRefreshTick = Long.MIN_VALUE / 2;
+		/** La vitesse excusée vient d'une coque qui n'avait pas le droit de le blesser : elle ne dépasse jamais celle qu'il garde. */
+		boolean thrown;
 		/** Tick du dernier échantillon (position acceptée). */
 		long lastSampleTick = Long.MIN_VALUE / 2;
 		/**
@@ -240,10 +244,30 @@ public final class PlayerImpacts {
 		state.excusedUntil = now + SuitSettings.impactBlowoutGraceTicks;
 		state.excusedSpeed = Math.max(0.0, speedPerTick) * ImpactModel.TICKS_PER_SECOND;
 		state.excuseRefreshTick = now;
+		state.thrown = false;
 	}
 
 	/**
-	 * Fin de l'élan donné par un souffle : une fois le souffle passé (plus de poussée depuis 2 ticks), la marge cesse dès que
+	 * Armes coupées, une coque dont le choc vient d'être refusé a donné au joueur {@code speed} (m/s) : le mur où elle l'envoie ne le
+	 * blesse pas non plus de cette vitesse. Même excuse qu'un souffle, jusqu'à son premier choc ou son premier arrêt, sans jamais réduire
+	 * celle qui court déjà ; elle fond avec l'élan ({@link #settleThrown}), et dure donc plus longtemps : dériver jusqu'au mur prend du temps.
+	 */
+	private static void excuseThrow(State state, double speed, long now) {
+		state.excusedSpeed = now <= state.excusedUntil ? Math.max(state.excusedSpeed, speed) : speed;
+		state.thrown = true;
+		state.excusedUntil = Math.max(state.excusedUntil, now + SuitSettings.impactThrownGraceTicks);
+		state.excuseRefreshTick = now;
+	}
+
+	/** Un joueur projeté par une coque qui ralentit perd d'autant son excuse : la vitesse qu'il reprend ensuite est la sienne. */
+	private static void settleThrown(State state, long now, Vec3 movement) {
+		if (state.thrown && now <= state.excusedUntil && now - state.excuseRefreshTick > 2) {
+			state.excusedSpeed = Math.min(state.excusedSpeed, movement.length() * ImpactModel.TICKS_PER_SECOND);
+		}
+	}
+
+	/**
+	 * Fin de l'élan donné par un souffle ou une coque : une fois le souffle passé (plus de poussée depuis 2 ticks), la marge cesse dès que
 	 * le joueur s'arrête ou heurte quelque chose ({@code settled}).
 	 */
 	private static void settleExcuse(State state, long now, boolean settled) {
@@ -278,20 +302,41 @@ public final class PlayerImpacts {
 	/**
 	 * Détachement (annoncé ou imposé) au point local {@code feet}, à la pose {@code pose} du tick {@code poseTick} : la dernière
 	 * vitesse locale devient une vitesse monde (vitesse du point du vaisseau comprise). Sans vaisseau, on repart sans historique.
+	 * {@code heldMotion} : vitesse monde (blocs/tick) d'un joueur qu'un bloc du monde retenait ({@link #onHeld} a déjà jugé ce choc), sinon null.
 	 */
-	public static void onDetached(ServerPlayer player, @Nullable ShipEntity ship, @Nullable ShipTransform pose, double poseTick, Vec3 feet) {
+	public static void onDetached(ServerPlayer player, @Nullable ShipEntity ship, @Nullable ShipTransform pose, double poseTick, Vec3 feet,
+		@Nullable Vec3 heldMotion) {
 		State state = state(player);
 		Vec3 local = ship != null && state.frameShip == ship.getId() ? state.tracker.lastVelocity() : null;
 		Vec3 world = null;
 		if (local != null && pose != null) {
 			Vec3 eye = AttachFrames.eyeWorld(pose, feet, player.getEyeHeight());
-			world = ship.poseHistory().pointVelocityPerTick(poseTick, eye).add(pose.toWorldDir(local));
+			world = heldMotion != null ? heldMotion : ship.poseHistory().pointVelocityPerTick(poseTick, eye).add(pose.toWorldDir(local));
 		}
 		state.frameShip = -1;
 		state.tracker.rebase(world);
 		if (world == null) {
 			state.stats.resets++;
 		}
+	}
+
+	/**
+	 * Un bloc du monde retient à bord un joueur que son vaisseau y portait (docs/TRAVERSEE_DESIGN.md) : {@code stopped}, la vitesse monde
+	 * (blocs/tick) qu'il y perd, est un choc comme un autre (mêmes seuils, même régime). La part du vaisseau relève de ses règles, comme celle
+	 * de toute coque en mouvement ; seul ce que le joueur y ajoutait en se déplaçant à bord est la sienne.
+	 */
+	public static void onHeld(ServerPlayer player, ShipEntity ship, ShipAttachment attachment, Vec3 stopped) {
+		double speed = stopped.length();
+		if (speed < ImpactModel.watchedApproach()) {
+			return;
+		}
+		Vec3 direction = stopped.scale(1.0 / speed);
+		double own = Mth.clamp(speed - AttachFrames.pointVelocityPerTick(ship, ship.getTransform(), player.getEyePosition()).dot(direction), 0.0, speed);
+		ServerLevel level = player.level();
+		float multiplier = Direction.getApproximateNearest(direction) == Direction.DOWN
+			? landingMultiplier(player, slab(player.getBoundingBox(), Direction.DOWN, CONTACT_GAP, 0.0, CONTACT_INSET), level::getBlockState) : 1.0F;
+		apply(player, state(player), new ImpactTracker.Impact(speed * ImpactModel.TICKS_PER_SECOND, multiplier, direction,
+			own * ImpactModel.TICKS_PER_SECOND, ship.getUUID()), active(player, SuitService.jetpackUsable(player), attachment, ship));
 	}
 
 	/** Pas local refusé (correction imposée) : le client repart du point du serveur, à l'arrêt. */
@@ -346,6 +391,7 @@ public final class PlayerImpacts {
 		if (impact != null) {
 			apply(player, state, impact, active);
 		}
+		settleThrown(state, level.getGameTime(), movement);
 		settleExcuse(state, level.getGameTime(), movement.lengthSqr() < STILL_SPEED * STILL_SPEED);
 	}
 
@@ -391,6 +437,7 @@ public final class PlayerImpacts {
 		if (impact != null) {
 			apply(player, state, impact, active);
 		}
+		settleThrown(state, player.level().getGameTime(), movement);
 		settleExcuse(state, player.level().getGameTime(), movement.lengthSqr() < STILL_SPEED * STILL_SPEED);
 	}
 
@@ -429,7 +476,7 @@ public final class PlayerImpacts {
 			} else if (state.tracker.pendingCount() > 0 && now - state.lastSampleTick >= STILL_TICKS) {
 				// Choc de coque en attente, plus aucune position : le joueur est arrêté (échantillon immobile).
 				state.lastSampleTick = now;
-				double gravity = attachment != null && ship != null ? ShipLocalGravity.at(ship, ship.getTransform(), player, attachment.feet).length()
+				double gravity = attachment != null && ship != null ? ShipLocalGravity.at(ship, ship.getTransform(), player, attachment.actualFeet()).length()
 					: EntityGravity.feltStrength(player);
 				ImpactTracker.Impact impact = state.tracker.observe(Vec3.ZERO, List.of(), ImpactModel.braking(jetpack, gravity));
 				if (impact != null) {
@@ -465,7 +512,7 @@ public final class PlayerImpacts {
 			if (ship == null) {
 				return false;
 			}
-			gravity = ShipLocalGravity.at(ship, ship.getTransform(), player, attachment.feet).length();
+			gravity = ShipLocalGravity.at(ship, ship.getTransform(), player, attachment.actualFeet()).length();
 		} else {
 			gravity = EntityGravity.feltStrength(player);
 		}
@@ -479,7 +526,7 @@ public final class PlayerImpacts {
 	 */
 	private static boolean weightlessWithoutOtherShips(ServerPlayer player, ShipAttachment attachment, @Nullable ShipEntity ship) {
 		return ship != null && !heldOtherwise(player)
-			&& ShipLocalGravity.withoutOtherShips(ship, ship.getTransform(), player, attachment.feet).length() <= SuitSettings.freeOrientationExitGravity;
+			&& ShipLocalGravity.withoutOtherShips(ship, ship.getTransform(), player, attachment.actualFeet()).length() <= SuitSettings.freeOrientationExitGravity;
 	}
 
 	/** Porté par autre chose que la gravité : ni dérive ni chute. */
@@ -506,7 +553,7 @@ public final class PlayerImpacts {
 				player.fallDistance = Math.max(player.fallDistance, down * down / (2.0 * gravity));
 			}
 		} else if (ship != null && state.frameShip == ship.getId()) {
-			Vec3 gravity = ShipLocalGravity.at(ship, ship.getTransform(), player, attachment.feet);
+			Vec3 gravity = ShipLocalGravity.at(ship, ship.getTransform(), player, attachment.actualFeet());
 			double g = gravity.length();
 			double down = g > 1.0E-6 ? velocity.dot(gravity) / g : 0.0;
 			if (down > 0.0) {
@@ -545,6 +592,9 @@ public final class PlayerImpacts {
 				double own = impact.ownSpeedChange();
 				speedChange = blownOut ? Math.max(0.0, own - excusedSpeed) : own;
 				stats.foreignRefused++;
+				if (WeaponRules.sparesOthers(level)) {
+					excuseThrow(state, impact.speedChange() - own, now);
+				}
 			} else if (WeaponRules.answersForEntities(hull) && !hull.isCrew(player)) {
 				attacker = hull.attacker(level);
 			}

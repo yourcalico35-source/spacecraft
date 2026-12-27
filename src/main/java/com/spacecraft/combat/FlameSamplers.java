@@ -1,6 +1,7 @@
 package com.spacecraft.combat;
 
 import com.spacecraft.content.block.Constructible;
+import com.spacecraft.forcefield.ForceFieldBlock;
 import com.spacecraft.grid.construction.MultiCellBlock;
 import com.spacecraft.ship.interact.ShipBlockGetter;
 import com.spacecraft.ship.storage.ShipBlockStorage;
@@ -62,6 +63,10 @@ public final class FlameSamplers {
 	 * sort avant ce point d'essai, que {@code clip} laisserait passer, s'arrête ici.
 	 */
 	public static FlameRays.Sample classify(BlockState state, BlockGetter getter, BlockPos pos, FlameRays.Segment segment) {
+		if (ForceFieldBlock.is(state)) {
+			// Le voile d'un champ de force laisse tout passer, flammes comprises.
+			return FlameRays.Sample.EMPTY;
+		}
 		if (!Constructible.is(state) && VanillaBlockDamage.immune(state, getter, pos)) {
 			return FlameRays.Sample.STOP;
 		}

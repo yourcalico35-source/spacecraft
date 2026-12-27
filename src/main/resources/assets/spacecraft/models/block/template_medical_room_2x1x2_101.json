@@ -1,0 +1,898 @@
+{
+	"__comment": "Gabarit de la case 101 de medical_room_2x1x2, découpé par tools/multicell_models.py split depuis tools/maquettes/medical_room_2x1x2.json (ne pas modifier à la main).",
+	"textures": {
+		"particle": "#se_plate"
+	},
+	"elements": [
+		{
+			"name": "dalle [101]",
+			"from": [
+				0,
+				0,
+				0
+			],
+			"to": [
+				16,
+				1,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						15,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#se_plate",
+					"cullface": "down"
+				}
+			}
+		},
+		{
+			"name": "socle couchette [101]",
+			"from": [
+				0,
+				1,
+				0
+			],
+			"to": [
+				3.5,
+				3,
+				5.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						10.5,
+						13,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						3.5,
+						5.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "socle fond [101]",
+			"from": [
+				0,
+				1,
+				5.5
+			],
+			"to": [
+				16,
+				3,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						13,
+						16,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						13,
+						16,
+						15
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						13,
+						10.5,
+						15
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						5.5,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "rive est [101]",
+			"from": [
+				14.5,
+				1,
+				0
+			],
+			"to": [
+				16,
+				3,
+				5.5
+			],
+			"faces": {
+				"east": {
+					"uv": [
+						10.5,
+						13,
+						16,
+						15
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						0,
+						13,
+						5.5,
+						15
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						14.5,
+						0,
+						16,
+						5.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "caillebotis [101]",
+			"from": [
+				3.5,
+				1,
+				0
+			],
+			"to": [
+				14.5,
+				1.75,
+				5.5
+			],
+			"faces": {
+				"up": {
+					"uv": [
+						3.5,
+						0,
+						14.5,
+						5.5
+					],
+					"texture": "#se_grate"
+				}
+			}
+		},
+		{
+			"name": "armoires [101]",
+			"from": [
+				0,
+				3,
+				8
+			],
+			"to": [
+				16,
+				9,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						7,
+						16,
+						13
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						3,
+						7,
+						8,
+						13
+					],
+					"texture": "#se_dark",
+					"cullface": "east"
+				}
+			}
+		},
+		{
+			"name": "vitrine [101]",
+			"from": [
+				7,
+				2.5,
+				7.5
+			],
+			"to": [
+				13,
+				9,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						8,
+						6,
+						14,
+						12.5
+					],
+					"texture": "#poste"
+				},
+				"east": {
+					"uv": [
+						8,
+						7,
+						8.5,
+						13.5
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						7.5,
+						7,
+						8,
+						13.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "tiroir 1, morceau 101 [101]",
+			"from": [
+				0,
+				3.25,
+				7.5
+			],
+			"to": [
+				5.75,
+				5.875,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						2,
+						15.75,
+						4.625
+					],
+					"texture": "#poste"
+				},
+				"east": {
+					"uv": [
+						8,
+						10.125,
+						8.5,
+						12.75
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						7.5,
+						5.75,
+						8
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "tiroir 2, morceau 101 [101]",
+			"from": [
+				0,
+				6.125,
+				7.5
+			],
+			"to": [
+				5.75,
+				8.75,
+				8
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						10,
+						2,
+						15.75,
+						4.625
+					],
+					"texture": "#poste"
+				},
+				"east": {
+					"uv": [
+						8,
+						7.25,
+						8.5,
+						9.875
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						0,
+						7.5,
+						5.75,
+						8
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "comptoir [101]",
+			"from": [
+				0,
+				9,
+				6.5
+			],
+			"to": [
+				16,
+				11,
+				13
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5,
+						16,
+						7
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3,
+						5,
+						9.5,
+						7
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						6.5,
+						16,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						3,
+						16,
+						9.5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "fond [101]",
+			"from": [
+				0,
+				3,
+				13
+			],
+			"to": [
+				13,
+				11,
+				15
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						5,
+						13,
+						13
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "montant est [101]",
+			"from": [
+				13,
+				3,
+				13
+			],
+			"to": [
+				16,
+				11,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						5,
+						3,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						13,
+						5,
+						16,
+						13
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						5,
+						3,
+						13
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"west": {
+					"uv": [
+						13,
+						5,
+						16,
+						13
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "dosseret [101]",
+			"from": [
+				0,
+				11,
+				13
+			],
+			"to": [
+				16,
+				13,
+				16
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						3,
+						16,
+						5
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						0,
+						3,
+						16,
+						5
+					],
+					"texture": "#se_plate",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						0,
+						3,
+						3,
+						5
+					],
+					"texture": "#se_plate",
+					"cullface": "east"
+				},
+				"up": {
+					"uv": [
+						0,
+						13,
+						16,
+						16
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						3
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "pupitre [101]",
+			"from": [
+				5.5,
+				11,
+				7
+			],
+			"to": [
+				14.5,
+				11.5,
+				10
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1.5,
+						4.5,
+						10.5,
+						5
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						5.5,
+						4.5,
+						14.5,
+						5
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						6,
+						4.5,
+						9,
+						5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						7,
+						4.5,
+						10,
+						5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						5.5,
+						7,
+						14.5,
+						10
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "clavier [101]",
+			"from": [
+				6.5,
+				11.5,
+				7.5
+			],
+			"to": [
+				13.5,
+				12,
+				9.5
+			],
+			"light_emission": 8,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						2.5,
+						4,
+						9.5,
+						4.5
+					],
+					"texture": "#se_dark"
+				},
+				"south": {
+					"uv": [
+						6.5,
+						4,
+						13.5,
+						4.5
+					],
+					"texture": "#se_dark"
+				},
+				"east": {
+					"uv": [
+						6.5,
+						4,
+						8.5,
+						4.5
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						7.5,
+						4,
+						9.5,
+						4.5
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						7,
+						8
+					],
+					"texture": "#poste"
+				}
+			}
+		},
+		{
+			"name": "caisson d'écran [101]",
+			"from": [
+				4,
+				10.5,
+				11
+			],
+			"to": [
+				15.5,
+				15.5,
+				13
+			],
+			"rotation": {
+				"origin": [
+					10,
+					11,
+					11.5
+				],
+				"axis": "x",
+				"angle": 15
+			},
+			"faces": {
+				"north": {
+					"uv": [
+						0.5,
+						0.5,
+						12,
+						5.5
+					],
+					"texture": "#se_plate"
+				},
+				"south": {
+					"uv": [
+						4,
+						0.5,
+						15.5,
+						5.5
+					],
+					"texture": "#se_plate"
+				},
+				"east": {
+					"uv": [
+						3,
+						0.5,
+						5,
+						5.5
+					],
+					"texture": "#se_plate"
+				},
+				"west": {
+					"uv": [
+						11,
+						0.5,
+						13,
+						5.5
+					],
+					"texture": "#se_plate"
+				},
+				"up": {
+					"uv": [
+						4,
+						11,
+						15.5,
+						13
+					],
+					"texture": "#se_plate"
+				},
+				"down": {
+					"uv": [
+						4,
+						3,
+						15.5,
+						5
+					],
+					"texture": "#se_plate"
+				}
+			}
+		},
+		{
+			"name": "écran [101]",
+			"from": [
+				5.25,
+				10.6,
+				10.6
+			],
+			"to": [
+				14.25,
+				15.1,
+				11
+			],
+			"rotation": {
+				"origin": [
+					10,
+					11,
+					11.5
+				],
+				"axis": "x",
+				"angle": 15
+			},
+			"light_emission": 10,
+			"shade": false,
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						9,
+						4.5
+					],
+					"texture": "#poste"
+				},
+				"east": {
+					"uv": [
+						5,
+						0.9,
+						5.4,
+						5.4
+					],
+					"texture": "#se_dark"
+				},
+				"west": {
+					"uv": [
+						10.6,
+						0.9,
+						11,
+						5.4
+					],
+					"texture": "#se_dark"
+				},
+				"up": {
+					"uv": [
+						5.25,
+						10.6,
+						14.25,
+						11
+					],
+					"texture": "#se_dark"
+				},
+				"down": {
+					"uv": [
+						5.25,
+						5,
+						14.25,
+						5.4
+					],
+					"texture": "#se_dark"
+				}
+			}
+		},
+		{
+			"name": "port arrière est [101]",
+			"from": [
+				5,
+				5,
+				14.5
+			],
+			"to": [
+				11,
+				11,
+				16
+			],
+			"faces": {
+				"south": {
+					"uv": [
+						0,
+						0,
+						6,
+						6
+					],
+					"texture": "#se_port",
+					"cullface": "south"
+				},
+				"east": {
+					"uv": [
+						6,
+						0,
+						7.5,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"west": {
+					"uv": [
+						6,
+						0,
+						7.5,
+						6
+					],
+					"texture": "#se_port"
+				},
+				"up": {
+					"uv": [
+						0,
+						6,
+						6,
+						7.5
+					],
+					"texture": "#se_port"
+				},
+				"down": {
+					"uv": [
+						0,
+						6,
+						6,
+						7.5
+					],
+					"texture": "#se_port"
+				}
+			}
+		}
+	]
+}
